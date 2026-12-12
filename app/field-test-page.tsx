@@ -12,9 +12,10 @@ import { ForgeFiveReceipt, PayrollReceipt } from "./career-payroll";
 import { recordForgeMatch, type ForgeMatchRecord } from "./forge-ledger-record";
 import { useFaceOffBanter } from "./banter-runtime";
 import { fighterShortName, ownedFighters } from "./fighter-roster";
-import { matchTable } from "./match-edition";
-import { boutSetup, canAfford, eliteReward, cardName, chooseIncident, currentStop, endingFor, incidentFor, isFight, rerollOffers, rerollsLeft, flavorFor, floorsCleared, FLOORS, INFIRMARY_HEAL, newRun, offersFor, passStop, readFieldTest, recordBout, references, runForgeFive, STOPS, takeOffer, writeFieldTest, type FieldBest, type FieldRun } from "./field-test";
-import { currentForgeFive } from "./forge-five";
+import { matchEdition, matchTable } from "./match-edition";
+import { boutSetup, canAfford, eliteReward, runCardName, runEdition, chooseIncident, currentStop, endingFor, incidentFor, isFight, rerollOffers, rerollsLeft, flavorFor, floorsCleared, FLOORS, INFIRMARY_HEAL, newRun, offersFor, passStop, readFieldTest, recordBout, references, runForgeFive, STOPS, takeOffer, writeFieldTest, type FieldBest, type FieldRun } from "./field-test";
+import { currentForgeFive, forgeFiveSitsOut } from "./forge-five";
+import { withEdition } from "./editions.ts";
 import type { BoutStory } from "./field-test-story";
 import { autoBattle, type Reel } from "./ladder-bout";
 import { BoutReelDialog } from "./bout-reel-dialog";
@@ -40,10 +41,10 @@ type Card = { catalogId: string; name: string; cardType: string; stats?: Record<
 const CARDS = (cardsJson as unknown as { cards: Card[] }).cards;
 const BY_ID = new Map(CARDS.map((card) => [card.catalogId, card]));
 const FIGHTERS = CARDS.filter((card) => card.cardType === "Character");
-// The edition policy names the Field Test's printing (content/edition-policy.json): the First Printing until its finds,
-// Locker and shredder are rewritten for the Second Printing (docs/second-printing-backlog.md).
-/** A bout's table: the run's own copy of the Forge Five joins its Market (app/forge-five.ts). */
-const TABLE = (run: FieldRun) => matchTable("field-test", { tempo: true, locations: false, balancedMarket: true, houseRules: [] as string[] }, "quick-duel", runForgeFive(run));
+// The edition policy names the Ladder's printing when a run starts (content/edition-policy.json "field-test"); the run
+// keeps it, so a run begun on the First Printing finishes there (app/field-test.ts runEdition).
+/** A bout's table: the run's printing, and the run's own copy of the Forge Five joins its Market (app/forge-five.ts). */
+const TABLE = (run: FieldRun) => matchTable("field-test", { tempo: true, locations: false, balancedMarket: true, houseRules: [] as string[] }, "quick-duel", runForgeFive(run), undefined, runEdition(run));
 const portrait = (id: string) => { const card = BY_ID.get(id); return card ? fighterIllustrationUrl(card) ?? artistUrl(card) : undefined; };
 const AUTO_TABLE = economy.packs.earnRules.tables.find((table) => table.id === "auto-battle");
 const AUTO_SHARE = AUTO_TABLE?.meritShare ?? 0;
@@ -62,7 +63,9 @@ type Report = { won: boolean; hpAfter: number; rounds: number; boss: boolean; op
 function Kit({ run }: { run: FieldRun }) {
   const forge = run.forge?.specs.length ? [{ term: "Forge Five", text: `Forge Five on this run: ${run.forge.specs.length} (${run.forge.specs.map((spec) => spec.name).join(", ")}), in every bout's Market` }] : [];
   const references = (run.references ?? 0) > 0 ? [{ term: "References", text: `+${run.references} Max HP from fighters who vouched for you` }] : [];
-  return <RunKitPanel kit={run} fighterName={BY_ID.get(run.fighterId)?.name ?? ""} portrait={portrait(run.fighterId)} rerolls={rerollsLeft(run)} rerollText="swap all three finds at a stop for new ones" rows={[...forge, ...references]} />;
+  // The run's printing, said once it is not the First Printing every older run was on.
+  const printing = runEdition(run) === "second-printing" ? [{ term: "Printing", text: "Second Printing: finds, Locker Keys and bouts deal the redesigned cards" }] : [];
+  return <RunKitPanel kit={run} fighterName={BY_ID.get(run.fighterId)?.name ?? ""} portrait={portrait(run.fighterId)} rerolls={rerollsLeft(run)} rerollText="swap all three finds at a stop for new ones" rows={[...printing, ...forge, ...references]} nameOf={(id) => runCardName(run, id)} />;
 }
 
 /** Who vouches for the next run, and how to earn more references. */
@@ -232,7 +235,14 @@ export function FieldTestPage() {
     save({ ...run, commended: true });
   }, [run?.id, run?.status]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const freshRun = (fighterId: string) => newRun(fighterId, newRunSeed(), undefined, references(saved.best).bonusHp, currentForgeFive(), [...currentWorldFlags()]);
+  // A new run stamps the printing the policy deals now; the Forge Five rides along only where it can sit at the table
+  // (it sits out of Second Printing tables until forged cards are Second Printing programs, app/forge-five.ts).
+  const freshRun = (fighterId: string) => {
+    const edition = matchEdition("field-test");
+    const five = currentForgeFive();
+    const forge = forgeFiveSitsOut("field-test", withEdition({}, edition), five) === "second-printing" ? null : five;
+    return newRun(fighterId, newRunSeed(), undefined, references(saved.best).bonusHp, forge, [...currentWorldFlags()], edition);
+  };
   // Run it back: after a run on orders, the same fighter straight onto orders again, while the Timesheet has room.
   const runItBack = run && run.status !== "active" && run.orderLog?.length && chain.handFloor >= 1 && !careerStore.timesheet()?.full
     ? () => { setCommendation(null); chain.runItBack(freshRun(run.fighterId)); }
@@ -300,9 +310,9 @@ export function FieldTestPage() {
         {chain.stop && chain.stop !== "run-over" && run.status === "active" && !report && <StopCard reason={chain.stop} headingRef={chain.stopHeading} onResume={chain.resume} onUnpaid={chain.keepGoingUnpaid} onDismiss={chain.dismiss} />}
         {chain.stop && chain.stop !== "run-over" && run.status === "active" && !report && <OrdersLog entries={run.orderLog ?? []} limit={5} label="Last steps on orders" />}
         {chain.failed && <p className="field-auto-error" role="alert">Auto-continue could not finish that step. Nothing more was filed: try again, or take it from here.</p>}
-        {chain.reel && <BoutReelDialog beats={chain.reel.beats} start={chain.reel.start} place={chain.reel.place} cardName={cardName} fighters={[reelFighter(chain.reel, 0), reelFighter(chain.reel, 1)]} eyebrow={`Auto-continue · ${chain.reel.place}`} finishLabel="Carry on" fastStart closeAfterMs={1400} onClose={chain.reelDone}
+        {chain.reel && <BoutReelDialog beats={chain.reel.beats} start={chain.reel.start} place={chain.reel.place} cardName={(id: string) => runCardName(run, id)} fighters={[reelFighter(chain.reel, 0), reelFighter(chain.reel, 1)]} eyebrow={`Auto-continue · ${chain.reel.place}`} finishLabel="Carry on" fastStart closeAfterMs={1400} onClose={chain.reelDone}
           ticker={<ChainTicker compact entries={logBeforeReel(run.orderLog ?? [])} view={chain.view} handBack={chain.handBack} onStop={chain.stopNow} onHandBack={chain.toggleHandBack} />} />}
-        {reel && <><p className="field-flavor">The bout is under way…</p><BoutReelDialog beats={reel.beats} start={reel.start} place={reel.place} cardName={cardName} fighters={[reelFighter(reel, 0), reelFighter(reel, 1)]} onClose={() => setReel(null)} /></>}
+        {reel && <><p className="field-flavor">The bout is under way…</p><BoutReelDialog beats={reel.beats} start={reel.start} place={reel.place} cardName={(id: string) => runCardName(run, id)} fighters={[reelFighter(reel, 0), reelFighter(reel, 1)]} onClose={() => setReel(null)} /></>}
         {report && !reel && <BoutReport report={report} fighterId={run.fighterId} onContinue={() => setReport(null)} />}
         {!report && run.status !== "active" && <RunReport run={run} best={saved.best} commendation={commendation} onNew={() => { setCommendation(null); save(null); }} onRunItBack={runItBack} />}
         {!report && !chain.running && run.status === "active" && stop && <>
@@ -317,7 +327,7 @@ export function FieldTestPage() {
             return <div className="field-bout">
               <div className="field-versus"><img src={portrait(run.fighterId)} alt="" {...facingProps(portrait(run.fighterId))} /><span aria-hidden="true">vs</span><img src={portrait(setup.opponentId)} alt="" {...facingProps(portrait(setup.opponentId))} /></div>
               <h2>{opponent?.name}{stop.kind === "boss" ? ", floor boss" : stop.kind === "elite" ? ", elite" : ""}</h2>
-              <p>{hp} HP · {setup.difficulty} difficulty{stop.kind === "elite" ? ` · drops a Locker Key: ${cardName(eliteReward(run))}` : ""}</p>
+              <p>{hp} HP · {setup.difficulty} difficulty{stop.kind === "elite" ? ` · drops a Locker Key: ${runCardName(run, eliteReward(run))}` : ""}</p>
               <BoutTalk matchId={setup.event.id} left={run.fighterId} right={setup.opponentId} />
               <div className="field-bout-controls pf-pinned-cta">
                 <button type="button" className="button primary" onClick={auto} disabled={battling}>{battling ? "Battling…" : "Auto-battle"}</button>

@@ -35,9 +35,9 @@ duels already deal the Second Printing, but only to players who pick "Second Pri
 (Daily Bout, Weekly Incident, Quarterly Review, Orientation Day, The Fundamentals) are wired for it and wait for the
 switch.
 
-**What still only plays the First Printing.** Three things: the Corporate Ladder, the Job Board, and the Card Forge's
-test bench and sparring. Each names First Printing cards. (Tag Team and Free-for-All, the Six-Fighter Brawl included,
-moved to the Second Printing engine on Dec 11: milestone 9.) Several smaller screens also still name First Printing cards after a Second Printing match (the
+**What still only plays the First Printing.** Two things: the Job Board, and the Card Forge's test bench and sparring.
+Each names First Printing cards. (Tag Team and Free-for-All, the Six-Fighter Brawl included, moved to the Second Printing
+engine on Dec 11: milestone 9; the Corporate Ladder followed on Dec 12: milestone 5.) Several smaller screens also still name First Printing cards after a Second Printing match (the
 Instant Replay, Incident Report, K.O. Comic Strip, Sensei's Review, the replay page and the Personnel favourites).
 
 **Your remade starter cards are real, and they are not lost.** Basic Jab, Basic Body Kick, Basic Shin Kick, Wild
@@ -98,7 +98,7 @@ Verdicts: **Works** (plays the Second Printing today when the policy deals it, w
 | The Fundamentals | `exam`: main | **Works** | Exams play to a finish on the Second Printing; practice and technique links follow the exam's printing (backlog item 2, built). The retune the owner asked for (shorter, one lesson each) is parked and independent. |
 | Kata Problems, Second Printing set (18) | always Second Printing | **Works** | Solver-checked in tests. |
 | Kata Problems, First Printing set (18) | `kata`: first-printing | **Depends on the First Printing** (by design) | Positions built from First Printing cards. See section 4. |
-| Corporate Ladder | `field-test`: first-printing | **Depends on the First Printing** | `app/field-test.ts` deals finds, Locker, elite rewards and shredder by First Printing catalog ID (`dealCardOffers(..., { edition: "first-printing" })`); stories and the bout reel name First Printing cards. Backlog item 4. Milestone 5. |
+| Corporate Ladder | `field-test`: player (M5) | **Works** (M5, Dec 12) | A run stamps its printing when it starts (`app/field-test.ts` `runEdition`); finds, the Supply Closet, vending, Locker Keys, elite rewards, the shredder, incidents, bouts, the kit, the bout reel and story and Standing Orders' card values all follow it; a run begun on the First Printing finishes there. Offline sparring deals the same printing. |
 | Job Board (fought) | `contract`: first-printing | **Depends on the First Printing** | Twists hand out Equipment by First Printing catalog ID; 7 contracts name cards the Second Printing does not deal at all. Backlog item 6. Milestone 6, after the Job Board rethink. |
 | Job Board (dispatched) | `dispatch`: first-printing | **Depends on the First Printing** | Field kits come from First Printing boosters (`app/job-dispatch.ts` reads `app/data/cards.json`). Milestone 6. |
 | Card Forge: design, binder, stamps | not a match | **Works** as a designer | The designer, binder, ledger, Commendation Stamps and showcase are printing-free. |
@@ -121,9 +121,9 @@ Verdicts: **Works** (plays the Second Printing today when the policy deals it, w
 | Durability house rule | Second Printing only | **Works** | Greyed out on First Printing tables today; after retirement the "tagged Second Printing" label goes. |
 | Three cards that cannot run | n/a | **Needs work** (copy) | Blitzed Expectations, Policy Reference Library, Mail-Canal Sorting Dock: `docs/for-chatgpt/printing-2.5-card-fixes.md` (ready to send). Not a blocker for the switch: those cards are simply not dealt. |
 
-**Count:** 20 rows work today, 12 need work, 7 depend on the First Printing (the Corporate Ladder, the two Job Board
+**Count:** 23 rows work today, 10 need work, 6 depend on the First Printing (the two Job Board
 activities, the Forge test bench and the Forge Five, the First Printing Kata set and the classic mat). Tag Team and
-Free-for-All moved to "Works" with M9 (Dec 11).
+Free-for-All moved to "Works" with M9 (Dec 11); packs, search (M10) and the Corporate Ladder (M5) on Dec 12.
 
 ---
 
@@ -168,7 +168,7 @@ the Daily Bout stays one table (recommended: yes, one printing now).
 *Acceptance:* a test plays every Incident and a week of Daily Bouts to a finish on the Second Printing with the switch
 on; the notices match the rules data.
 
-**M5. The Corporate Ladder.** The run records its printing when it starts; finds, Locker, elite rewards, shredder and
+**M5. The Corporate Ladder.** *Done (Dec 12, branch `sp-cutover-2`):* runs stamp their printing; every deal and name follows it (`tests/field-test-second-printing.test.mjs`, with a whole seeded run on Standing Orders on each printing); auto-continue and offline sparring follow the Ladder's printing; checked in the browser (two floors, auto-battle, take-over, both themes, phone and desktop). Ruling: `field-test` takes rule `"player"` (not `"main"`) like the other personal activities, so a preview pick plays it now and everyone gets it at the switch. Floors are unchanged (the owner's "more stops per floor" study is separate). *Original brief:* The run records its printing when it starts; finds, Locker, elite rewards, shredder and
 incidents draw from that printing's dealt cards by data rule (subtype, rarity, price), not by catalog ID; stories and
 the bout reel name cards from that printing. `field-test` becomes rule `"main"`.
 *Acceptance:* `tests/field-test.test.mjs` runs a whole seeded run on each printing; an old First Printing run in

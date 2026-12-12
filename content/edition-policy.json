@@ -18,7 +18,7 @@
     "orientation": { "label": "Orientation Day", "rule": "main" },
     "exam": { "label": "The Fundamentals", "rule": "main" },
     "kata": { "label": "Kata Problems", "rule": "first-printing", "note": "The First Printing set: always the First Printing and never locked, because its 18 problems are positions built from First Printing cards. The Second Printing set (content/kata-problems-second-printing.json) names its own printing and is always dealt in the Second Printing, whatever the switch says. Both sets are always open, on two tabs of the Kata page." },
-    "field-test": { "label": "Corporate Ladder", "rule": "first-printing", "waitsFor": "corporate-ladder", "note": "Its finds, Locker, elite rewards and bout stories use First Printing cards by catalog ID." },
+    "field-test": { "label": "Corporate Ladder", "rule": "player", "note": "A run stamps the player's printing when it starts (app/field-test.ts runEdition) and keeps it: finds, Locker Keys, elite rewards, the shredder, incidents, bouts and names all follow it, and a run begun on the First Printing finishes there. Offline sparring deals the same printing." },
     "weekly": { "label": "Quarterly Review", "rule": "main", "note": "One table for everyone. The Regional Manager's Equipment is drawn from the printing dealt (content/quarterly-review.json bossEquipment), so the same week can carry a different card in each printing." },
     "contract": { "label": "Job Board (fought)", "rule": "first-printing", "waitsFor": "job-board", "note": "Contract twists hand out First Printing Equipment by catalog ID." },
     "dispatch": { "label": "Job Board (dispatched)", "rule": "first-printing", "waitsFor": "job-board" },

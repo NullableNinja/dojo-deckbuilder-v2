@@ -27,16 +27,28 @@ export type Card = { catalogId: string; name: string; cardType: string; subtype:
 const FIRST_CARDS = (cardsJson as unknown as { cards: Card[] }).cards;
 const SECOND_CARDS = (secondPrintingPack as unknown as { cards: Card[] }).cards;
 const FIRST_MARKET = FIRST_CARDS.filter((card) => card.deck === "Technique Deck" || card.deck === "Item Deck");
-// The Second Printing runtime pack holds only the market cards its engine runs (Techniques and Items).
-const SECOND_MARKET = SECOND_CARDS.filter((card) => card.cardType === "Technique" || card.cardType === "Item");
+/** The starter deck's catalog IDs (content/dojo-game.json): never in a Market, in either printing. */
+const STARTER_IDS = new Set((gameDefinition as unknown as { starterDeck: { catalogId: string }[] }).starterDeck.map((entry) => entry.catalogId));
+// The Second Printing runtime pack holds only the market cards its engine runs (Techniques and Items), plus the
+// rewritten starters it deals as the starter deck (cut-over M1), which a run never offers.
+const SECOND_MARKET = SECOND_CARDS.filter((card) => (card.cardType === "Technique" || card.cardType === "Item") && !STARTER_IDS.has(card.catalogId));
 const EQUIPMENT_SUBTYPES = ["Weapon", "Gear", "Defense Equipment"];
-const NAMES = new Map([...SECOND_CARDS, ...FIRST_CARDS].map((card) => [card.catalogId, card.name]));
+const FIRST_BY_ID = new Map(FIRST_CARDS.map((card) => [card.catalogId, card]));
+const SECOND_BY_ID = new Map(SECOND_CARDS.map((card) => [card.catalogId, card]));
 
 /** The cards a run may add (finds, the Supply Closet, vending, loaners) in a printing. */
 export const marketFor = (edition: Edition = "first-printing"): Card[] => edition === "second-printing" ? SECOND_MARKET : FIRST_MARKET;
 /** The Equipment a Locker Key may hand out in a printing. */
 export const equipmentFor = (edition: Edition = "first-printing"): Card[] => marketFor(edition).filter((card) => EQUIPMENT_SUBTYPES.includes(card.subtype));
-export const cardName = (catalogId: string) => NAMES.get(catalogId) ?? catalogId;
+/**
+ * A card by catalog ID in a printing. The two printings share catalog IDs for different cards, so a run reads its own
+ * printing first; a card that printing does not deal (a fighter, an older run's card) falls back to the First Printing.
+ */
+export const cardIn = (catalogId: string, edition: Edition = "first-printing"): Card | undefined => (edition === "second-printing" ? SECOND_BY_ID.get(catalogId) : undefined) ?? FIRST_BY_ID.get(catalogId) ?? SECOND_BY_ID.get(catalogId);
+/** A card's name in a printing. */
+export const cardNameIn = (catalogId: string, edition: Edition) => cardIn(catalogId, edition)?.name ?? catalogId;
+/** A card's name, the First Printing's for a shared catalog ID (one argument, so it can be handed to map()). */
+export const cardName = (catalogId: string) => cardNameIn(catalogId, "first-printing");
 /** The Character cards (every fighter). */
 export const FIGHTERS = FIRST_CARDS.filter((card) => card.cardType === "Character").map((card) => card.catalogId);
 
@@ -71,7 +83,7 @@ export function boonsAllowed(kit: Pick<RunKit, "picks" | "removed" | "hp" | "max
 export function offerFor(kit: Pick<RunKit, "removed">, boon: Boon, rng: SeededRng, edition: Edition = "first-printing"): Offer {
   if (boon.id === "requisition") { const card = rng.pick(marketFor(edition))!; return { boon: boon.id, catalogId: card.catalogId, label: `Requisition: ${card.name}`, text: card.rulesText || "Add this card to your deck." }; }
   if (boon.id === "gear-up") { const card = rng.pick(equipmentFor(edition))!; return { boon: boon.id, catalogId: card.catalogId, label: `Locker Key: ${card.name}`, text: `Start every bout with ${card.name} equipped.` }; }
-  if (boon.id === "shred") { const id = rng.pick(shreddable(kit))!; return { boon: boon.id, catalogId: id, label: `Shredder: ${cardName(id)}`, text: `Remove one ${cardName(id)} from your deck for good.` }; }
+  if (boon.id === "shred") { const id = rng.pick(shreddable(kit))!; return { boon: boon.id, catalogId: id, label: `Shredder: ${cardNameIn(id, edition)}`, text: `Remove one ${cardNameIn(id, edition)} from your deck for good.` }; }
   return { boon: boon.id, label: boon.name, text: boon.text };
 }
 
@@ -105,8 +117,8 @@ export function dealCardOffers(rng: SeededRng, count: number, { edition = "first
 }
 
 /** Up to `count` different starter cards to shred (never more than the deck still holds). */
-export const dealShredOffers = (kit: Pick<RunKit, "removed">, rng: SeededRng, count: number): Offer[] =>
-  distinctOffers(Math.min(count, shreddable(kit).length), () => offerFor(kit, SHREDDER, rng));
+export const dealShredOffers = (kit: Pick<RunKit, "removed">, rng: SeededRng, count: number, edition: Edition = "first-printing"): Offer[] =>
+  distinctOffers(Math.min(count, shreddable(kit).length), () => offerFor(kit, SHREDDER, rng, edition));
 
 /** How far apart the salts of successive rerolls sit, so each reroll of the same offers deals from a fresh generator. */
 const REROLL_SALT = 1000;
@@ -156,16 +168,16 @@ export type Dealt = Omit<Effects, "card" | "equipment" | "shred" | "copy" | "gam
 
 const signed = (value: number) => (value > 0 ? `+${value}` : `−${Math.abs(value)}`);
 /** A choice's effects in words. */
-export function describeEffects(effects: Dealt): string {
+export function describeEffects(effects: Dealt, edition: Edition = "first-printing"): string {
   const parts = [
     effects.hp ? `${signed(effects.hp)} HP` : "",
     effects.maxHp ? `${signed(effects.maxHp)} Max HP` : "",
     effects.focus ? `+${effects.focus} Focus at the start of each bout` : "",
     effects.spare ? `+${effects.spare} Spare Uniform` : "",
-    effects.card ? `Add ${cardName(effects.card)} to your deck` : "",
-    effects.equipment ? `Locker Key: ${cardName(effects.equipment)}` : "",
-    effects.shred ? `Shred one ${cardName(effects.shred)}` : "",
-    effects.gamble ? `${Math.round(effects.gamble.chance * 100)}% chance: ${describeEffects(effects.gamble.win)}. Otherwise: ${describeEffects(effects.gamble.lose)}` : "",
+    effects.card ? `Add ${cardNameIn(effects.card, edition)} to your deck` : "",
+    effects.equipment ? `Locker Key: ${cardNameIn(effects.equipment, edition)}` : "",
+    effects.shred ? `Shred one ${cardNameIn(effects.shred, edition)}` : "",
+    effects.gamble ? `${Math.round(effects.gamble.chance * 100)}% chance: ${describeEffects(effects.gamble.win, edition)}. Otherwise: ${describeEffects(effects.gamble.lose, edition)}` : "",
   ].filter(Boolean);
   return parts.length ? parts.join(" · ") : "Nothing happens";
 }
@@ -198,11 +210,11 @@ export function applyEffects<K extends RunKit>(kit: K, effects: Dealt): K {
 }
 
 /** A gamble's roll: its dealt effects merged with the outcome's, and the words for what happened. */
-export function settleGamble(effects: Dealt, lucky: boolean): { effects: Dealt; outcome: string } {
-  if (!effects.gamble) return { effects, outcome: describeEffects(effects) };
+export function settleGamble(effects: Dealt, lucky: boolean, edition: Edition = "first-printing"): { effects: Dealt; outcome: string } {
+  if (!effects.gamble) return { effects, outcome: describeEffects(effects, edition) };
   const { gamble, ...rest } = effects;
   const result = lucky ? gamble.win : gamble.lose;
-  return { effects: { ...rest, ...result, hp: (rest.hp ?? 0) + (result.hp ?? 0) }, outcome: `${lucky ? "It worked" : "It did not work"}: ${describeEffects(result)}.` };
+  return { effects: { ...rest, ...result, hp: (rest.hp ?? 0) + (result.hp ?? 0) }, outcome: `${lucky ? "It worked" : "It did not work"}: ${describeEffects(result, edition)}.` };
 }
 
 // ---------- Bouts ----------
