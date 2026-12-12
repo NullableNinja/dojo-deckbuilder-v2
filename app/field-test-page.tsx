@@ -14,10 +14,9 @@ import { recordForgeMatch, type ForgeMatchRecord } from "./forge-ledger-record";
 import { useFaceOffBanter } from "./banter-runtime";
 import { fighterShortName, ownedFighters } from "./fighter-roster";
 import { matchEdition, matchTable } from "./match-edition";
-import { withEdition } from "./editions.ts";
 import { opponentHpWords } from "./spare-uniform";
 import { boutSetup, canAfford, eliteReward, runCardName, runEdition, chooseIncident, currentStop, endingFor, incidentFor, isFight, rerollOffers, rerollsLeft, flavorFor, floorsCleared, FLOORS, INFIRMARY_HEAL, newRun, offersFor, passStop, readFieldTest, recordBout, references, runForgeFive, STOPS, takeOffer, writeFieldTest, type FieldBest, type FieldRun } from "./field-test";
-import { currentForgeFive, forgeFiveSitsOut } from "./forge-five";
+import { currentForgeFive } from "./forge-five";
 import type { BoutStory } from "./field-test-story";
 import { autoBattle, type Reel } from "./ladder-bout";
 import { BoutReelDialog } from "./bout-reel-dialog";
@@ -242,13 +241,11 @@ export function FieldTestPage() {
     save({ ...run, commended: true });
   }, [run?.id, run?.status]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // A new run records the printing the policy deals now; the Forge Five rides along only where it can sit at the table
-  // (it sits out of Second Printing tables until forged cards are Second Printing programs, cut-over M7, app/forge-five.ts).
+  // A new run records the printing the policy deals now, and takes a copy of the Forge Five: forged cards sit at the
+  // tables of either printing (cut-over M7: a Second Printing table plays each as its effect program, app/forge-five.ts).
   const freshRun = (fighterId: string) => {
     const edition = matchEdition("field-test");
-    const five = currentForgeFive();
-    const forge = forgeFiveSitsOut("field-test", withEdition({}, edition), five) === "second-printing" ? null : five;
-    return newRun(fighterId, newRunSeed(), undefined, references(saved.best).bonusHp, forge, [...currentWorldFlags()], edition);
+    return newRun(fighterId, newRunSeed(), undefined, references(saved.best).bonusHp, currentForgeFive(), [...currentWorldFlags()], edition);
   };
   // Run it back: after a run on orders, the same fighter straight onto orders again, while the Timesheet has room.
   const runItBack = run && run.status !== "active" && run.orderLog?.length && chain.handFloor >= 1 && !careerStore.timesheet()?.full

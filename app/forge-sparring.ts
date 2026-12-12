@@ -1,8 +1,11 @@
 // The Card Forge's sparring report: a quick, seeded check of a forged card's balance before (or after) it joins real
-// matches. Certified bots play paired Quick Duels on the First Printing: each seed once with the card guaranteed in the
+// matches. Certified bots play paired Quick Duels in the card's printing (cut-over M7: a Second Printing card plays as
+// its effect program; the First Printing is the default): each seed once with the card guaranteed in the
 // opening Market row and once without it, so the same deal shows what the card changed. The report gives the buy rate,
 // how the buyer fared, what it did per play, and how printed cards of the same kind and cost fared in the Field Data
 // (app/data/field-data.json, scripts/field-data.mjs), with a verdict: under, on or over budget. Bots, not people.
+// The Field Data measures the First Printing; a Second Printing study has no printed peers yet, so it is judged
+// against an even match (50%) until Second Printing field data exists.
 //
 // Framework-free and deterministic: the study plays the card under one fixed sparring ID and seeds from its rules hash
 // alone (no Math.random), so the same rules always get the same report, whoever made the card and whoever it was shared
@@ -43,7 +46,8 @@ type FieldCard = { bought: number; buyRate: number; winRate: number; damagePerPl
 const PRINTED = (cardsJson as unknown as { cards: PrintedCard[] }).cards;
 const FIELD = (fieldDataJson as unknown as { cards: Record<string, FieldCard> }).cards;
 const FIGHTERS = PRINTED.filter((card) => card.cardType === "Character").map((card) => card.catalogId);
-const TABLE = { ...withEdition({ tempo: true, locations: true, balancedMarket: true, houseRules: [] as string[] }, "first-printing"), cardPool: null };
+export type SparringPrinting = "first-printing" | "second-printing";
+const tableFor = (printing: SparringPrinting) => ({ ...withEdition({ tempo: true, locations: true, balancedMarket: true, houseRules: [] as string[] }, printing), cardPool: null });
 
 /** A whole number from text (FNV-1a), to seed the study from the card's uid and rules hash. */
 function seedOf(text: string) {
@@ -103,8 +107,9 @@ const ratio = (part: number, whole: number) => whole ? part / whole : 0;
  * Play the study and report. `onProgress(done, total)` is called after every match, so the page can show a bar; the
  * worker is simply terminated to cancel.
  */
-export function runSparring(design: SparringSpec, pairs: number, onProgress: (done: number, total: number) => void = () => {}): SparringReport {
+export function runSparring(design: SparringSpec, pairs: number, onProgress: (done: number, total: number) => void = () => {}, printing: SparringPrinting = "first-printing"): SparringReport {
   const spec = { ...design, catalogId: SPARRING_ID, name: "Sparring card" };
+  const TABLE = tableFor(printing);
   const withCard = { ...TABLE, customCards: [spec], customCardPlacement: "market" as const };
   let bought = 0, buyerWins = 0, buyerWinsWithout = 0, plays = 0, damage = 0, prevented = 0, done = 0;
   const total = pairs * 2;
@@ -122,7 +127,7 @@ export function runSparring(design: SparringSpec, pairs: number, onProgress: (do
     if (played.winner === buyer) buyerWins += 1;
     if (without?.winner === buyer) buyerWinsWithout += 1;
   }
-  const peers = printedPeers(spec);
+  const peers = printing === "first-printing" ? printedPeers(spec) : null;
   const winWhenBought = ratio(buyerWins, bought);
   return {
     pairs, bought, buyRate: ratio(bought, pairs),
