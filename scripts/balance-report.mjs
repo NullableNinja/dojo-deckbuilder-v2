@@ -1,15 +1,15 @@
-// Balance report: a seeded round robin of Quick Duels between every pair of fighters, both seat orders, with the same
+// Balance report (Second Printing): a seeded round robin of Quick Duels between every pair of fighters, both seat orders, with the same
 // bot on both sides, so differences come from the fighters, not the players. Writes docs/BALANCE.md (generated).
 //   node scripts/balance-report.mjs [gamesPerOrderedPair=2] [difficulty=certified]
 // Win rates outside 40–60% are flagged as outliers to look at; a small sample is noisy, so read the ± column.
 import { writeFile } from "node:fs/promises";
-import { loadGameData } from "../engine/rules-loader.mjs";
-import { createModeGame } from "../engine/game-factory.mjs";
+import { loadSecondPrintingGameData } from "../engine/rules-loader.mjs";
+import { createSecondPrintingModeGame } from "../engine/game-factory.mjs";
 import { difficultyPolicy } from "../engine/difficulty.mjs";
 
 const perPair = Math.max(1, Number.parseInt(process.argv[2] ?? "2", 10) || 2);
 const difficulty = process.argv[3] ?? "certified";
-const data = await loadGameData();
+const data = await loadSecondPrintingGameData();
 const fighters = data.cards.filter((card) => card.cardType === "Character");
 const policy = difficultyPolicy(difficulty);
 const LOW = 0.4;
@@ -28,7 +28,7 @@ for (const [i, a] of fighters.entries()) {
     for (let game = 0; game < perPair; game += 1) {
       const seed = 1 + ((i * fighters.length + j) * perPair + game) * 7919;
       let result;
-      try { result = createModeGame(data, { seed, mode: "quick-duel", characters: [a, b] }).run({ policy, maxSteps: 60000 }); } catch { unfinished += 1; continue; }
+      try { result = createSecondPrintingModeGame(data, { seed, mode: "quick-duel", characters: [a, b] }).run({ policy, maxSteps: 60000 }); } catch { unfinished += 1; continue; }
       if (result.winner !== 0 && result.winner !== 1) { unfinished += 1; continue; }
       played += 1;
       if (result.winner === 0) firstSeatWins += 1;

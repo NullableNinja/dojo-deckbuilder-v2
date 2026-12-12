@@ -10,14 +10,14 @@ import { voiceLine } from "../fighter-voices";
 import { matchHighlights, type Highlights } from "../match-highlights.ts";
 
 export type ScenarioId = "win" | "loss" | "auto" | "story" | "ladder";
-type Scenario = { id: ScenarioId; mode: string; edition: "first-printing" | "second-printing"; fighters: [string, string]; want: 0 | 1; prefer?: (h: Highlights) => number; auto?: boolean };
+type Scenario = { id: ScenarioId; mode: string; edition: "second-printing"; fighters: [string, string]; want: 0 | 1; prefer?: (h: Highlights) => number; auto?: boolean };
 
 const SCENARIOS: Scenario[] = [
   { id: "win", mode: "Quick Duel", edition: "second-printing", fighters: ["DDB-CHR-CORE-001", "DDB-CHR-CORE-016"], want: 0, prefer: (h) => (h.low?.comeback ? 2 : 0) },
   { id: "loss", mode: "Quick Duel", edition: "second-printing", fighters: ["DDB-CHR-CORE-001", "DDB-CHR-CORE-027"], want: 1 },
   { id: "auto", mode: "Quick Duel", edition: "second-printing", fighters: ["DDB-CHR-CORE-030", "DDB-CHR-CORE-019"], want: 0, auto: true, prefer: (h) => (h.turn ? 1 : 0) },
   { id: "story", mode: "Story Mode", edition: "second-printing", fighters: ["DDB-CHR-CORE-001", "DDB-CHR-CORE-014"], want: 0, prefer: (h) => (h.rounds >= 7 ? 1 : 0) },
-  { id: "ladder", mode: "Corporate Ladder", edition: "first-printing", fighters: ["DDB-CHR-CORE-008", "DDB-CHR-CORE-031"], want: 0 },
+  { id: "ladder", mode: "Corporate Ladder", edition: "second-printing", fighters: ["DDB-CHR-CORE-008", "DDB-CHR-CORE-031"], want: 0 },
 ];
 
 export type LabFighter = { card: ArtCard & Record<string, unknown>; name: string; short: string; maxHp: number; catalogId: string };

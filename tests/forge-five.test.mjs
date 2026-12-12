@@ -14,7 +14,8 @@ import { withEdition } from "../app/editions.ts";
 const policy = JSON.parse(readFileSync(new URL("../content/edition-policy.json", import.meta.url), "utf8"));
 const packs = JSON.parse(readFileSync(new URL("../content/packs.json", import.meta.url), "utf8"));
 const ACTIVITIES = Object.keys(policy.activities);
-const TABLE = { tempo: true, locations: true, balancedMarket: true, houseRules: [] };
+/** A Second Printing table: every match deals it, and it is the only one that plays forged cards (cut-over M12). */
+const TABLE = withEdition({ tempo: true, locations: true, balancedMarket: true, houseRules: [] }, "second-printing");
 let seed = 1;
 const random = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
 const design = (name, patch = {}) => cleanDesign({ ...blankDesign(), name, ...patch });
@@ -35,37 +36,31 @@ test("the policy is data: every activity is either in or out, and the shared one
   assert.deepEqual(FORGE_MARKET, { copiesEach: 1, openingRow: 1, maxCards: 5 });
 });
 
-test("walking every activity: excluded ones never get customCards; included ones do, in either printing, unless the switch is off or nothing is starred", () => {
+test("walking every activity: excluded ones never get customCards; included ones do, unless the switch is off or nothing is starred", () => {
   for (const activity of ACTIVITIES) {
-    const first = withEdition(TABLE, "first-printing");
-    const table = withForgeFive(activity, first, THREE);
-    if (FORGE_FIVE_POLICY.excluded.includes(activity)) { assert.equal(table, first, `${activity} stays as it is`); continue; }
+    const table = withForgeFive(activity, TABLE, THREE);
+    if (FORGE_FIVE_POLICY.excluded.includes(activity)) { assert.equal(table, TABLE, `${activity} stays as it is`); continue; }
+    assert.equal(forgeFiveSitsOut(activity, TABLE, THREE), null, activity);
     assert.equal(table.customCards.length, 3, activity);
     assert.equal(table.customCardPlacement, "market", activity);
     assert.match(table.customCards[0].catalogId, /^FORGE-[A-Z0-9]{8}$/);
-    assert.equal(withForgeFive(activity, first, { ...THREE, on: false }), first, `${activity}: switch off`);
-    assert.equal(withForgeFive(activity, first, { specs: [], on: true }), first, `${activity}: nothing starred`);
-    // Cut-over M7: a Second Printing table deals them too, as effect programs, and needs no status experiment.
-    const second = withEdition(TABLE, "second-printing");
-    const secondTable = withForgeFive(activity, second, THREE);
-    assert.equal(forgeFiveSitsOut(activity, second, THREE), null, activity);
-    assert.equal(secondTable.customCards.length, 3, `${activity}: Second Printing deals take them`);
-    assert.equal("experiments" in secondTable, false);
+    assert.equal("experiments" in table, false, `${activity}: statuses are built in, no experiment`);
+    assert.equal(withForgeFive(activity, TABLE, { ...THREE, on: false }), TABLE, `${activity}: switch off`);
+    assert.equal(withForgeFive(activity, TABLE, { specs: [], on: true }), TABLE, `${activity}: nothing starred`);
   }
 });
 
+test("a table the Second Printing does not deal never gets them (cut-over M12: no First Printing path)", () => {
+  const retired = withEdition(TABLE, "first-printing");
+  assert.equal(forgeFiveSitsOut("play", retired, THREE), "printing");
+  assert.equal(withForgeFive("play", retired, THREE), retired);
+});
+
 test("on the Play mat, the player's own match adds the five; an event launch or a resumed match never does", () => {
-  const table = withEdition(TABLE, "first-printing");
+  const table = TABLE;
   assert.equal(withForgeFiveOnMat(table, { mode: "quick-duel" }, THREE).customCards.length, 3);
   for (const kind of ["daily", "orientation", "exam", "kata", "incident", "case", "forge", "story"]) assert.equal(withForgeFiveOnMat(table, { mode: "quick-duel", event: { kind } }, THREE), table, kind);
   assert.equal(withForgeFiveOnMat(table, "resume", THREE), table);
-});
-
-test("a forged card with a status turns the status layer on, keeping any experiments already on", () => {
-  const { hand } = handOf([design("Ink Jab", { effects: [{ id: "inkblot", amount: 1 }] })]);
-  const table = withForgeFive("play", { ...TABLE, experiments: { modules: ["other"] } }, hand);
-  assert.deepEqual(table.experiments.modules, ["other", "status-effects"]);
-  assert.equal("experiments" in withForgeFive("play", TABLE, THREE), false, "no status, no experiment");
 });
 
 test("slots open on the Clearance Level track with the Forge at Level 7, then 12, 17, 22 and 27, as forge-slot rewards in the data", () => {
@@ -91,7 +86,7 @@ test("only the open slots reach the Market: one slot, one card, however many are
 
 test("every Play format with the Forge Five plays to the end, and either side can buy them", () => {
   const fighters = ["DDB-CHR-CORE-001", "DDB-CHR-CORE-002", "DDB-CHR-CORE-003", "DDB-CHR-CORE-004"];
-  const table = withForgeFive("play", withEdition(TABLE, "first-printing"), THREE);
+  const table = withForgeFive("play", TABLE, THREE);
   const setups = [
     { mode: "quick-duel", fighters: fighters.slice(0, 2) },
     { mode: "standard-clash", fighters: fighters.slice(0, 3) },
@@ -100,6 +95,7 @@ test("every Play format with the Forge Five plays to the end, and either side ca
   ];
   for (const setup of setups) {
     const session = new EngineSession({ ...setup, seed: 7, humanSeats: [], rulesVersion: "test", difficulty: "certified", table });
+    assert.equal(session.game.data.edition, "second-printing", `${setup.mode} deals the Second Printing`);
     assert.ok(session.game.market.some((card) => card.custom), `${setup.mode}: a forged card in the opening row`);
     for (let guard = 0; guard < 4000 && session.game.winner === null; guard += 1) session.stepBots(200);
     assert.notEqual(session.game.winner, null, `${setup.mode} finishes`);
@@ -108,7 +104,7 @@ test("every Play format with the Forge Five plays to the end, and either side ca
 
 test("a Forge Five table records and replays: a new one at the current table revision, an older one with its fixed Market caps", async () => {
   const { TABLE_REVISION, currentSetup } = await import("../app/engine-session.ts");
-  const table = { ...withForgeFive("play", withEdition(TABLE, "first-printing"), THREE), cardPool: null };
+  const table = { ...withForgeFive("play", TABLE, THREE), cardPool: null };
   const setup = { mode: "quick-duel", fighters: ["DDB-CHR-CORE-001", "DDB-CHR-CORE-002"], seed: 11, humanSeats: [], rulesVersion: "test", difficulty: "certified", table };
   const snapshot = (session) => JSON.stringify({ round: session.game.round, winner: session.game.winner, market: session.game.market.map((card) => card.instanceId), players: session.game.players.map((seat) => [seat.hp, seat.focus, seat.hand.map((card) => card.instanceId), seat.deck.length]) });
   const session = new EngineSession(setup);
