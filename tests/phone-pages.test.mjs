@@ -251,3 +251,15 @@ test("mobile audit batch 12: coach call fits, Boss named, slimmer landscape bars
   assert.match(read("app/saga-play.tsx"), /onResume=\{\(\) => \{ setMenu\(false\); window\.requestAnimationFrame\(\(\) => document\.querySelector<HTMLElement>\("\.saga-strip \.saga-icon-button"\)\?\.focus\(\)\); \}\}/, "focus back on the menu button (story-10)");
   assert.match(read("app/shell.css"), /@media \(max-width: 600px\), \(max-height: 500px\) and \(orientation: landscape\) \{/, "compact notes sideways too");
 });
+
+test("mobile audit batch 13: polish (labels, brass, hover, sheets, tour ring, bulletin, inspector preload)", () => {
+  assert.match(read("app/globals.css"), /--pf-brass-text: #7a5610;/, "light brass text clears 4.5:1 on the dimmest paper (collection-13)");
+  assert.match(read("app/settings-record.css"), /\.settings-row span \{[^}]*-webkit-line-clamp: 2;/, "row subtitles wrap to two lines (shell-8)");
+  assert.match(read("app/second-printing-page.css"), /@media \(hover: hover\) \{ \.sp-tile:hover/, "no sticky hover lift on touch (collection-14)");
+  assert.match(read("app/forge-pose-sheet.tsx"), /if \(at > 0\) cell\?\.scrollIntoView\(\{ block: "nearest" \}\);/, "the pose sheet opens with its close button in view (collection-16)");
+  assert.match(read("app/ffa-ring.css"), /\.hud-target \{[^}]*min-height: 44px;/, "tablet target chips are 44px (modes-14)");
+  assert.match(read("app/quick-duel-table.tsx"), /usePreloadInspector\(\);/, "the inspector chunk loads while the mat is idle (mat-14)");
+  assert.match(read("app/tour/spotlight-geometry.ts"), /export function clampBox\(/, "tour rings stay on screen (shell-11)");
+  assert.match(read("app/bulletin-board.tsx"), /<BulletinSteps cork=\{cork\} \/>/, "the Bulletin says where you are and steps with buttons (shell-9)");
+  for (const file of ["app/collection-page.css", "app/pack-counter.css"]) assert.doesNotMatch(read(file), /font(-size)?:[^;]*\b(9|10|11)px/, `${file}: 12px floor (collection-12)`);
+});

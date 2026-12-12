@@ -104,7 +104,7 @@ body:has(.universal-card-inspector-backdrop) {
 .card-inspector-nav small {
   display: block;
   color: var(--pf-action-text);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 900;
   letter-spacing: .12em;
   text-transform: uppercase;
@@ -126,7 +126,7 @@ body:has(.universal-card-inspector-backdrop) {
   padding: 7px 11px;
   background: var(--pf-surface-raised);
   color: var(--pf-muted);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 900;
   letter-spacing: .09em;
   text-transform: uppercase;
@@ -212,7 +212,7 @@ body:has(.universal-card-inspector-backdrop) {
   max-width: 360px;
   margin: 0;
   color: var(--pf-muted);
-  font-size: 10px;
+  font-size: 12px;
   text-align: center;
 }
 
@@ -253,7 +253,7 @@ body:has(.universal-card-inspector-backdrop) {
   border-radius: 999px;
   padding: 6px 9px;
   background: var(--pf-surface);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 850;
   letter-spacing: .1em;
   text-transform: uppercase;
@@ -278,7 +278,7 @@ body:has(.universal-card-inspector-backdrop) {
 .card-inspector-facts span {
   margin-top: 3px;
   color: var(--pf-muted);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 850;
   letter-spacing: .09em;
   text-transform: uppercase;
@@ -303,7 +303,7 @@ body:has(.universal-card-inspector-backdrop) {
   display: block;
   margin-bottom: 6px;
   color: var(--pf-action-text);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 900;
   letter-spacing: .12em;
   text-transform: uppercase;
@@ -340,7 +340,7 @@ body:has(.universal-card-inspector-backdrop) {
   padding: 6px 9px;
   color: var(--pf-muted);
   background: var(--pf-surface);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 900;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -371,7 +371,7 @@ body:has(.universal-card-inspector-backdrop) {
 }
 .structured-effect > header span {
   color: var(--pf-blue);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 900;
   letter-spacing: .1em;
   text-transform: uppercase;
@@ -399,7 +399,7 @@ body:has(.universal-card-inspector-backdrop) {
 .structured-effect dt {
   margin-bottom: 4px;
   color: var(--pf-muted);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 900;
   letter-spacing: .1em;
   text-transform: uppercase;
@@ -411,7 +411,7 @@ body:has(.universal-card-inspector-backdrop) {
   padding: 4px 7px;
   background: color-mix(in srgb, var(--pf-action) 10%, transparent);
   color: var(--pf-action-text);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 750;
 }
 .structured-empty {
@@ -427,7 +427,7 @@ body:has(.universal-card-inspector-backdrop) {
 .structured-source {
   margin: 10px 2px 0;
   color: var(--pf-muted);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.45;
 }
 .structured-source code { font-size: 10px; }
@@ -452,7 +452,7 @@ body:has(.universal-card-inspector-backdrop) {
   border-radius: 999px;
   padding: 4px 7px;
   background: color-mix(in srgb, var(--pf-ink) 7%, transparent);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .card-inspector-design-notes {
@@ -467,7 +467,7 @@ body:has(.universal-card-inspector-backdrop) {
   gap: 15px;
   cursor: pointer;
   list-style: none;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 900;
   letter-spacing: .09em;
   text-transform: uppercase;
@@ -487,7 +487,7 @@ body:has(.universal-card-inspector-backdrop) {
   padding: 12px;
   background: var(--pf-surface);
 }
-.design-note-grid p { margin: 0; font-size: 11px; line-height: 1.5; }
+.design-note-grid p { margin: 0; font-size: 12px; line-height: 1.5; }
 .registry-note-list {
   display: grid;
   gap: 7px;
@@ -502,12 +502,12 @@ body:has(.universal-card-inspector-backdrop) {
   padding: 7px 10px;
   background: color-mix(in srgb, var(--pf-blue) 6%, transparent);
 }
-.registry-note-list b { margin-right: auto; font-size: 10px; }
+.registry-note-list b { margin-right: auto; font-size: 12px; }
 .registry-note-list code {
   border-radius: 4px;
   padding: 3px 5px;
   background: color-mix(in srgb, var(--pf-ink) 8%, transparent);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 /* The Dossier's sections as pages (app/page-tabs.tsx): compact tabs under the title, the page below a rule. The
@@ -554,7 +554,7 @@ body:has(.universal-card-inspector-backdrop) {
   .card-inspector-nav > button { min-height: 44px; gap: 5px; padding-inline: 5px; }
   .card-inspector-nav > button > span:first-child,
   .card-inspector-nav > button > span:last-child { font-size: 18px; }
-  .card-inspector-nav > span { padding: 6px; font-size: 10px; }
+  .card-inspector-nav > span { padding: 6px; font-size: 12px; }
   .card-inspector-close { position: fixed; top: calc(9px + env(safe-area-inset-top, 0px)); right: max(8px, env(safe-area-inset-right, 0px)); z-index: 10; width: 44px; height: 44px; }
   .card-inspector-layout { height: auto; display: block; }
   .card-inspector-card-stage {
@@ -739,7 +739,7 @@ body:has(.universal-card-inspector-backdrop) {
   pointer-events: none;
   box-shadow: 3px 4px 0 rgba(0, 0, 0, .18);
 }
-.card-inspector-filed small { font: 700 11px/1 var(--pf-label); letter-spacing: .16em; }
+.card-inspector-filed small { font: 700 12px/1 var(--pf-label); letter-spacing: .16em; }
 .card-inspector-filed.is-fresh { animation: pf-filed-slam .46s cubic-bezier(.2, .9, .3, 1.2) both; }
 
 .dossier-provenance { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: -6px 0 20px; border: 1px dashed var(--pf-line-strong); border-radius: 4px; padding: 11px 14px; background: var(--pf-surface); }
@@ -768,7 +768,7 @@ body:has(.universal-card-inspector-backdrop) {
 .dossier-envelope-flap { position: absolute; inset: 0 0 auto; height: 44%; transform-origin: 50% 0; background: linear-gradient(180deg, var(--pf-manila-deep), color-mix(in srgb, var(--pf-manila-deep) 82%, #000)); clip-path: polygon(0 0, 100% 0, 50% 100%); }
 .dossier-envelope-flap::after { content: ""; position: absolute; left: 50%; bottom: 5%; width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ec7a63 0 16%, var(--pf-action) 18% 62%, var(--pf-action-deep) 64%); transform: translateX(-50%); }
 .dossier-envelope-label { display: grid; justify-items: center; gap: 6px; text-align: center; }
-.dossier-envelope-label small { font: 700 11px/1 var(--pf-label); letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
+.dossier-envelope-label small { font: 700 12px/1 var(--pf-label); letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
 .dossier-envelope-label b { border: 3px solid var(--pf-action-deep); padding: 6px 14px; color: var(--pf-action-deep); font: 400 34px/1 var(--pf-impact); letter-spacing: .06em; text-transform: uppercase; transform: rotate(-5deg); }
 .dossier-envelope-label span { font: 700 14px/1.2 var(--pf-label); letter-spacing: .08em; text-transform: uppercase; }
 .dossier-envelope .button small { font-weight: 600; opacity: .85; }
