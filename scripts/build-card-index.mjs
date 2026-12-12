@@ -22,7 +22,7 @@ export function buildCardIndex({ baseCatalog, secondPrintingRuntime, secondPrint
      * The fighters (the base catalog's Characters, which the Second Printing deals as they are), in catalog order, in full
      * enough to show and to queue a bout: Home's standees, the Daily Bout, the Bulletin and the collection's roster.
      */
-    fighters: baseCatalog.cards.filter((card) => card.cardType === "Character").map((card) => pick(card, ["catalogId", "name", "cardType", "deck", "flavorText", "stats", "image", "addedWeek"])),
+    fighters: baseCatalog.cards.filter((card) => card.cardType === "Character").map((card) => pick(card, ["catalogId", "name", "cardType", "deck", "flavorText", "stats", "addedWeek"])),
     secondPrinting: {
       /** The cards the browser deals (runtime.json), by name and subtype (the Quarterly Review's Equipment). */
       runtime: secondPrintingRuntime.cards.map((card) => pick(card, ["catalogId", "name", "subtype"])),
