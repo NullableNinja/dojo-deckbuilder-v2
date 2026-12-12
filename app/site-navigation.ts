@@ -111,6 +111,28 @@ export function tabCurrent(tab: ShellTab, route: SiteRoute): "page" | "true" | u
   return ownerOfPage(route.page) === tab ? "true" : undefined;
 }
 
+/** A bar tab as drawn for this player: its own, or the stand-in that holds its place while its mode is still closed. */
+export type BarTab = { id: ShellTab; label: string; page?: PlacePage; icon: ShellTab | "learn" };
+/** What holds a closed tab's place. At Level 1 the Card Library is closed, so the Cards slot reads Learn and opens
+ *  The Fundamentals (open from the start); the bar keeps its five tabs and never looks broken. The tab's own mode
+ *  then arrives with the unlock reveal (app/mode-reveal.tsx), which flies it into this slot. */
+export const STAND_IN = { label: "Learn", page: "fundamentals" as PlacePage, icon: "learn" as const };
+
+/** The five tabs for a player: a tab whose page is closed (sealed(page) true) shows the stand-in instead. */
+export function barTabs(sealed: (page: PlacePage) => boolean): BarTab[] {
+  return SHELL_TABS.map((tab) => (tab.page && sealed(tab.page) ? { id: tab.id, ...STAND_IN } : { ...tab, icon: tab.id }));
+}
+
+/** aria-current among the bar as drawn: the tab whose page this is wins alone; otherwise the owner tab is "inside".
+ *  A stand-in is never "inside" its closed tab's pages (a direct link to #cards at Level 1 lights no tab). */
+export function barCurrent(tabs: readonly BarTab[], tab: ShellTab, route: SiteRoute): "page" | "true" | undefined {
+  const own = tabs.find((entry) => entry.page === route.page);
+  if (own) return own.id === tab ? "page" : undefined;
+  const drawn = tabs.find((entry) => entry.id === tab);
+  if (drawn?.icon === STAND_IN.icon) return undefined;
+  return tabCurrent(tab, route);
+}
+
 /** Where the top bar's back arrow goes: the owner tab's own page (the ID card's and the Desk's pages go Home). */
 export function backRoute(route: SiteRoute): SiteRoute {
   const page = SHELL_TABS.find((tab) => tab.id === ownerOfPage(route.page))?.page ?? "home";

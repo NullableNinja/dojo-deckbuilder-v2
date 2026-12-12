@@ -9,6 +9,7 @@ import { navigate, type SiteRoute } from "./routing";
 import type { CardEntry } from "./search";
 import type { UnlockSource } from "./collection";
 import { packReveal, type PackReveal } from "./pack-reveal";
+import { modeIsOpen } from "./mode-gate";
 
 const DAILY_SOURCE = (card: CardEntry): UnlockSource => ({ id: "card-of-the-day", kind: "booster", name: "Card of the Day", tagline: "Today's special issue, filed straight into your collection.", catalogIds: [card.catalogId] });
 
@@ -42,7 +43,7 @@ export function DailyClaim({ card, imageUrlFor, faceFor, openRoute }: { card: Ca
   return <div className="cotd-claim">
     {collectible && !state.openDojo && (!owned || claimedNow)
       ? (claimedNow
-        ? <p className="cotd-claim-status is-claimed" role="status"><b>Filed.</b> Today's card is in your collection. <button type="button" className="cotd-claim-link" onClick={() => navigate(openRoute ?? { page: "cards", cardId: card.catalogId })}>Open it in the Card Library →</button></p>
+        ? <p className="cotd-claim-status is-claimed" role="status"><b>Filed.</b> Today's card is in your collection.{modeIsOpen("card-library") && <> <button type="button" className="cotd-claim-link" onClick={() => navigate(openRoute ?? { page: "cards", cardId: card.catalogId })}>Open it in the Card Library →</button></>}</p>
         : <button type="button" className="button primary cotd-claim-button" onClick={claim}><span aria-hidden="true">✦</span> Unwrap today's card</button>)
       : status && <p className="cotd-claim-status" role="status">{status}</p>}
     {ceremony && <PackCeremony source={DAILY_SOURCE(card)} cards={[card]} packNumber={1} remaining={0} mode="career" daily plan={ceremony.plan} completion={ceremony.completion} imageUrlFor={imageUrlFor} faceFor={faceFor} onKeepGoing={() => undefined} onDone={() => setCeremony(null)} />}

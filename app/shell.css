@@ -118,7 +118,6 @@
   :root[data-theme="dark"] .shell-tab[aria-current="true"] { border-color: var(--pf-line-strong); }
   .shell-tab[aria-expanded="true"] { color: var(--pf-on-blue); background: var(--pf-ink-panel); border-color: var(--pf-ink-panel); }
   .shell-tab[aria-current="page"]:focus-visible, .shell-tab[aria-expanded="true"]:focus-visible { outline-color: var(--pf-focus-on-stage); }
-  .shell-tab-seal { position: absolute; top: 3px; right: 3px; padding: 1px 4px; border: 1.5px solid var(--pf-brass-text); border-radius: 3px; color: var(--pf-brass-text); background: var(--pf-surface-raised); font: 700 11px/1 var(--pf-label); letter-spacing: .04em; }
   /* PLAY: the only ember control in the chrome, a stamped tab raised above the bar. */
   .shell-tab--play {
     height: calc(var(--pf-shell-bar) - 4px); transform: translateY(-12px);
@@ -210,18 +209,6 @@
   .desk-tile--lead .desk-tile-copy small { color: var(--pf-on-action); }
   .desk-tile--lead .desk-tile-tag { top: -10px; left: 12px; }
   .desk-tile-go { display: inline-flex; align-items: center; gap: 6px; font: 700 13px/1 var(--pf-label); letter-spacing: .14em; text-transform: uppercase; }
-  /* The one sealed tile per drawer: grey art, SEALED tape, the brass level seal. */
-  .desk-tile--sealed .desk-tile-paper { border-style: dashed; background: var(--pf-surface); }
-  .desk-tile--sealed .desk-tile-art { background: var(--pf-surface-dim); }
-  .desk-tile--sealed .desk-tile-art img { filter: grayscale(1); opacity: .45; }
-  .desk-tile--sealed .desk-tile-art::after { content: "SEALED"; position: absolute; top: 16px; right: -30px; width: 140px; padding: 4px 0; color: var(--pf-manila-ink); background: color-mix(in srgb, var(--pf-manila) 78%, transparent); font: 400 11px/1 var(--pf-impact); letter-spacing: .2em; text-align: center; transform: rotate(32deg); }
-  .desk-seal { position: absolute; z-index: 2; top: 10px; left: 10px; width: 42px; height: 42px; display: grid; place-content: center; gap: 1px; border-radius: 50%; color: var(--pf-manila-ink); background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--pf-brass) 60%, var(--pf-manila)), var(--pf-brass) 60%, var(--pf-brass-text)); box-shadow: 0 0 0 2px var(--pf-surface-raised), 0 0 0 3.5px var(--pf-brass-text); font: 400 14px/1 var(--pf-impact); text-align: center; }
-  .desk-seal small { font: 700 8px/1 var(--pf-label); letter-spacing: .1em; }
-  .desk-shelf { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .desk-shelf-label { margin-right: 2px; color: var(--pf-muted); font: 700 12px/1 var(--pf-label); letter-spacing: .14em; text-transform: uppercase; }
-  .desk-chip { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; padding: 0 12px 0 6px; border: 1.5px dashed var(--pf-line-strong); color: var(--pf-ink-soft); background: var(--pf-surface); font: 700 14px/1 var(--pf-label); letter-spacing: .05em; text-transform: uppercase; cursor: pointer; }
-  .desk-chip:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
-  .desk-mini-seal { flex: none; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; color: var(--pf-manila-ink); background: var(--pf-brass); font: 400 11px/1 var(--pf-impact); }
   .desk-refs { display: grid; border-top: 1.5px solid var(--pf-ink); }
   .desk-ref { min-height: 52px; display: flex; align-items: center; gap: 10px; padding: 4px 6px; border-bottom: 1px solid var(--pf-line-strong); color: var(--pf-ink); text-decoration: none; }
   .desk-ref > span:first-child { flex: 1; display: grid; gap: 2px; }
@@ -256,18 +243,16 @@
   .desk-all-results { min-height: 48px; justify-self: start; padding: 0 14px; border: 1.5px solid var(--pf-ink); color: var(--pf-ink); background: var(--pf-surface-raised); font: 700 14px/1 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
   .desk-all-results:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
 
-  /* The sealed envelope: a sheet with the way forward, never a dead end. */
-  .desk-envelope { width: min(440px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); margin: auto; padding: 0; border: 0; color: var(--pf-ink); background: transparent; overflow: visible; }
-  .desk-envelope::backdrop { background: color-mix(in srgb, var(--pf-ink) 45%, transparent); }
-  .desk-envelope-paper { position: relative; display: grid; gap: 10px; padding: 22px 18px 18px; border: 1.5px solid var(--pf-ink); background: var(--pf-surface-raised); clip-path: var(--pf-shell-clip); box-shadow: 4px 5px 0 var(--pf-shadow-ink-color); }
-  .desk-envelope-paper h2 { margin: 0; font: 400 30px/1 var(--pf-display); text-transform: uppercase; }
-  .desk-envelope-paper p { margin: 0; color: var(--pf-ink-soft); }
-  .desk-envelope-where { font-weight: 600; }
-  /* The eyebrow keeps clear of the stamp, so the level it names is never under the brass ink (it wraps instead). */
-  .desk-envelope-paper > .eyebrow { padding-right: 118px; }
-  .desk-envelope-stamp { position: absolute; top: 14px; right: 14px; padding: 3px 8px; border: 2.5px solid var(--pf-brass-text); color: var(--pf-brass-text); font: 400 14px/1 var(--pf-impact); letter-spacing: .14em; text-transform: uppercase; transform: rotate(6deg); }
-  .desk-envelope-actions { display: grid; gap: 8px; margin-top: 4px; }
-  .desk-envelope-actions .button { min-height: 44px; justify-content: center; }
+
+  /* A mode's reveal has just landed on this tab (app/mode-reveal-stage.tsx): a brass ring pulses out once. */
+  .shell-tab.is-revealed { animation: shell-tab-revealed 1.6s ease-out; }
+  .shell-tab.is-revealed-still { outline: 3px solid var(--pf-brass); outline-offset: 2px; }
+  @keyframes shell-tab-revealed {
+    0% { transform: scale(1.14); box-shadow: 0 0 0 0 var(--pf-brass); }
+    35% { transform: scale(1); }
+    100% { box-shadow: 0 0 0 14px transparent; }
+  }
+  @media (prefers-reduced-motion: reduce) { .shell-tab.is-revealed { animation: none; outline: 3px solid var(--pf-brass); outline-offset: 2px; } }
 
   /* While the Desk is open it is "where you are": the Desk tab fills and the page's own tab steps back to an outline. */
   :root:has(.desk) .shell-tab[aria-current="page"]:not(.shell-tab--play) { color: var(--pf-ink); background: transparent; border-color: var(--pf-blue); }
@@ -379,7 +364,6 @@
     .shell-tabs { height: auto; display: flex; flex-direction: column; align-items: stretch; gap: 6px; }
     .shell-tab { height: 48px; margin: 0; display: flex; align-items: center; justify-content: flex-start; gap: 12px; padding: 0 12px; }
     .shell-tab b { font-size: 16px; }
-    .shell-tab-seal { position: static; margin-left: auto; }
     .shell-tab[aria-current="page"]::before { top: 50%; left: 0; width: 4px; height: 20px; transform: translateY(-50%); }
     .shell-tab--play { order: -1; height: 52px; margin-bottom: 4px; transform: none; }
     .shell-tab--play b { font-size: 19px; }
