@@ -31,6 +31,12 @@ const FIGHTERS = (cardsJson as unknown as { cards: Fighter[] }).cards.filter((ca
 const byId = new Map(FIGHTERS.map((card) => [card.catalogId, card]));
 type PlayedCard = { catalogId: string; name: string; edition?: string };
 const SECOND_PRINTING = new Map((secondPrintingPack as unknown as { cards: PlayedCard[] }).cards.map((card) => [card.catalogId, { ...card, edition: "second-printing" }]));
+/** A card the lore names opens in the printing it describes: the Second Printing card when it prints the same name,
+ * otherwise the First Printing card the lore was written about (a renamed card). */
+function openLoreCard(catalogId: string, name: string) {
+  if (SECOND_PRINTING.get(catalogId)?.name === name) navigate({ page: "cards", edition: "second-printing", cardId: catalogId });
+  else navigate({ page: "cards", cardId: catalogId });
+}
 /** A favourite as the printing it was played in ("SP:<id>" is a Second Printing card), and where its Library page is. */
 function playedCard(key: string): { card: PlayedCard; open: () => void } | null {
   const secondPrinting = key.startsWith("SP:") ? SECOND_PRINTING.get(key.slice(3)) : undefined;
@@ -187,7 +193,7 @@ function CasesPanel({ dossier, facts, onOpenCase }: { dossier: Dossier; facts: F
     </div>
     <div>
       <h3>In the Card Library</h3>
-      {dossier.cardLore.length ? <ul className="personnel-lore">{dossier.cardLore.map((lore) => <li key={lore.id}><button type="button" className="text-link" onClick={() => navigate({ page: "cards", cardId: lore.cardCatalogId })}>{lore.cardName}</button><p>{lore.lore}</p></li>)}</ul> : <p className="personnel-empty">No cards on file yet.</p>}
+      {dossier.cardLore.length ? <ul className="personnel-lore">{dossier.cardLore.map((lore) => <li key={lore.id}><button type="button" className="text-link" onClick={() => openLoreCard(lore.cardCatalogId, lore.cardName)}>{lore.cardName}</button><p>{lore.lore}</p></li>)}</ul> : <p className="personnel-empty">No cards on file yet.</p>}
     </div>
   </div>;
 }

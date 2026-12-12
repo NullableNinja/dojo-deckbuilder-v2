@@ -635,7 +635,7 @@ You never declare a required deck identity. Your curriculum emerges from the car
 
 - Learned Combos are not cards in hand, do not generate Focus, are not discarded during Hide, and do not count as cards played.
 
-Combo Example — Swan Song: a Low or Mid Kick must Hit. When you later announce a High Kick against the same opponent, apply Swan Song's modifier to that High Kick, then resolve it normally. If the opening Kick did not Hit, the Combo is not ready.
+Combo Example — Swan Song (a Learned Combo): in your Yell, spend its 100 Momentum to play a High Kick from your hand. That Kick's first strike gets +4 Power and Piercing 2, then resolves normally, and you cannot play more Attacks this Yell. Without 100 Momentum from your Hits and Blocks, the Combo is not ready.
 
 ### Locations and Scene Changes
 
@@ -651,7 +651,7 @@ Combo Example — Swan Song: a Low or Mid Kick must Hit. When you later announce
 
 - If the Location Deck empties, shuffle the Location discard pile to form a new deck. If no cards remain, keep the current Location until a Location becomes available or the game ends.
 
-Location Example — Parking Lot Behind the Dojo: Makes Katas harder while rewarding Street and Improvised Weapons. The Location does not choose a winner; it changes which cards are efficient for everyone until the scene moves again.
+Location Example — Visitor Parking Validation Booth: each player's first Attack here in their Yell may give up its printed Focus to gain Flow, and the scene moves on after the third Flow draw here. The Location does not choose a winner; it changes which cards are efficient for everyone until the scene moves again.
 
 ### When a Shared Deck Empties
 
@@ -1405,7 +1405,7 @@ DDB-RUL-118 · Filed Nov 27, 2026 · Boss Blitz
 
 Knocking out the Rival or Mini-Boss gives 5 XP instead of the normal +2. Knocking out the Final Boss gives the normal +2 KO XP, as its Stage card says, then Scenario Victory is checked.
 
-### Witness Protection Stance lasts through your next turn
+### Witness Protection Stance (First Printing) lasts through your next turn
 
 DDB-RUL-119 · Filed Nov 27, 2026 · Cards
 
