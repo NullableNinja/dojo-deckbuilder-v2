@@ -31,7 +31,7 @@ import { CarePackageMark, CarePackageStamp } from "./care-package-parts";
 import { RefinedMark, refinedCardWords } from "./refined-mark";
 import { AutoButton, AutoTakeOverBar, type AutoSeat } from "./auto-battle-ui";
 import { liftedWhy, PhoneHandCard, playStateOf, useBadgedFace, useHandCardSpeech } from "./phone-hand-card";
-import { handWhy, marketWhy, type WhyReason } from "./why-chip.ts";
+import { handReasons, marketWhy, type HandWhy, type WhyReason } from "./why-chip.ts";
 import "./phone-mat.css";
 import { saveStorage } from "./save-store.ts";
 
@@ -126,7 +126,7 @@ export function PhoneMat(props: PhoneMatProps) {
     <PhoneHud game={game} seat={them} side="ai" name={props.names.them} kicker={props.names.themKicker} onLoadout={() => props.open.loadout(them.id)} />
     <PhoneArena {...props.arena} game={game} me={me} them={them} selected={selected} selectedPreview={selected ? hand.preview(selected) : null} still={still} onInspect={props.open.inspect} />
     <PhoneHud game={game} seat={me} side="player" name={props.names.me} kicker={props.names.meKicker} onLoadout={() => props.open.loadout(me.id)} onCombos={combosChip} />
-    {!over && <PhoneHandFan hand={hand} why={handWhy({ yourTurn: phase.startsWith("player-"), answering: Boolean(hand.answering), openChoice: Boolean(game.pendingChoice && game.pendingChoice.playerId === me.id && !hand.answering) })} still={still} deck={me.deck.length} discard={me.discard.length} onInspect={props.open.inspect} auto={autoOn ? { pickId: auto!.pickId } : null} />}
+    {!over && <PhoneHandFan hand={hand} why={handReasons(game, me.id)} still={still} deck={me.deck.length} discard={me.discard.length} onInspect={props.open.inspect} auto={autoOn ? { pickId: auto!.pickId } : null} />}
     {!over && (autoOn ? <footer className="pm-dock pm-dock--auto" aria-label="Auto is playing your seat"><AutoTakeOverBar auto={auto!} variant="phone" /></footer>
       : <PhoneDock {...props.dock} phase={phase} coach={selected || phase === "ai-ready" ? null : props.arena.coach} />)}
     <PhoneMenu open={menuOpen} onClose={() => setMenuOpen(false)} {...props.open} sound={props.sound} wear={wearOn} assist={carePackageOn(game.definition)} meId={me.id} themId={them.id} canDesk={phase === "player-ascend"} comboDesk={comboDesk} />
@@ -323,7 +323,7 @@ const SWIPE_BROWSE = 44;
  * 8-card hand, and a shelf-size card where the phone mat is wider than a phone. */
 const handCardWidth = (width: number, count: number) => width >= 560 ? 150 : width < 360 || count >= 8 ? 92 : 100;
 
-function PhoneHandFan({ hand, why, still, deck, discard, onInspect, auto }: { hand: PhoneHand; why: WhyReason; still: boolean; deck: number; discard: number; onInspect: (card: MatCard) => void; auto: { pickId: string | null } | null }) {
+function PhoneHandFan({ hand, why, still, deck, discard, onInspect, auto }: { hand: PhoneHand; why: HandWhy; still: boolean; deck: number; discard: number; onInspect: (card: MatCard) => void; auto: { pickId: string | null } | null }) {
   const { cards, hint, preview, play } = hand;
   // While Auto plays, the hand is only to look at: nothing is playable, a tap reads the card, and the card Auto is
   // about to play stands up out of the fan instead of a card you picked.
@@ -372,12 +372,12 @@ function PhoneHandFan({ hand, why, still, deck, discard, onInspect, auto }: { ha
       {cards.map((card, index) => {
         const playable = enabled(card);
         const isSelected = card.instanceId === selectedId;
-        return <PhoneHandCard key={card.instanceId} card={card} index={index} count={cards.length} slot={slots[index]} playable={playable} why={why} answering={Boolean(hand.answering)} selected={isSelected}
+        return <PhoneHandCard key={card.instanceId} card={card} index={index} count={cards.length} slot={slots[index]} playable={playable} why={why(card.instanceId)} answering={Boolean(hand.answering)} selected={isSelected}
           action={playable ? hint(card) : undefined} preview={playable ? preview(card) : null} auto={auto ? { pick: auto.pickId === card.instanceId } : null}
           onPress={() => { if (auto) onInspect(card as MatCard); else if (isSelected && playable) play(card); else select(isSelected ? null : card.instanceId!); }} />;
       })}
     </ol>
-    {selected && <StandingCard key={selected.instanceId} card={selected} playable={enabled(selected)} why={why} action={hint(selected)} preview={enabled(selected) ? preview(selected) : null} answering={Boolean(hand.answering)} still={still}
+    {selected && <StandingCard key={selected.instanceId} card={selected} playable={enabled(selected)} why={why(selected.instanceId)} action={hint(selected)} preview={enabled(selected) ? preview(selected) : null} answering={Boolean(hand.answering)} still={still}
       onPlay={() => { buzz(still, [6, 30, 12]); play(selected); }} onBrowse={(step) => pickAt(selectedIndex + step)} onInspect={() => onInspect(selected as MatCard)} onClose={() => select(null)} />}
   </section>;
 }
