@@ -3442,6 +3442,6 @@ const PERMANENT_ITEMS = Object.freeze({
 const isKataCard = (card) => Boolean(card) && (card.subtype === "Kata" || card.designType === "Kata" || (card.subtype === "Starter" && Boolean(card.tags?.includes("Kata"))));
 
 /** Statuses that help their fighter: removing one is not "removing a negative status". */
-const POSITIVE_STATUSES = new Set(["Barrier", "Rush Order"]);
+export const POSITIVE_STATUSES = new Set(["Barrier", "Rush Order"]);
 
 export const createSecondPrintingGame = (base, pack, config = {}) => new SecondPrintingGame(createSecondPrintingData(base, pack), config);
