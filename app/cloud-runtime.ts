@@ -95,8 +95,9 @@ export function syncNow(): Promise<SyncResult | null> {
       const session = identityRead ? await api.session() : await api.identity();
       identityRead = true;
       if (!session) { entitlements.set([]); setStatus({ state: "signed-out", email: null, provider: null, photo: null }); return null; }
-      entitlements.set(session.entitlements ?? []);
-      setStatus({ email: session.email, provider: session.provider, photo: session.photo ?? null });
+      // Checked again here, whatever the session says: only known entitlements, only a photo on the named hosts.
+      entitlements.set(KNOWN_ENTITLEMENTS.filter((name) => (session.entitlements ?? []).includes(name)));
+      setStatus({ email: session.email, provider: session.provider, photo: safePhotoUrl(session.photo) });
       const result = await syncOnce(api.backend, device);
       lastRun = Date.now();
       if (result.status === "synced" || result.status === "up-to-date") {

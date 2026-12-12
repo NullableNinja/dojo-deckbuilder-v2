@@ -17,12 +17,31 @@ type Props = {
 
 /** The largest file accepted before it is shrunk (a phone photo); the kept picture is far smaller. */
 const FILE_LIMIT = 15 * 1024 * 1024;
+/** Raster pictures only: never SVG (which can carry script) or anything else a browser might render as a document. */
+export const PICTURE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"] as const;
+/** The largest picture decoded, in pixels (about 50 megapixels): a tiny file that unpacks into a huge one is refused. */
+export const PIXEL_LIMIT = 50_000_000;
+
+/** The picture's size from its header, before any full decode: an <img> reports it once loaded, without drawing it. */
+function measure(file: File): Promise<{ width: number; height: number; url: string }> {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const probe = new Image();
+    probe.decoding = "async";
+    probe.onload = () => resolve({ width: probe.naturalWidth, height: probe.naturalHeight, url });
+    probe.onerror = () => { URL.revokeObjectURL(url); reject(new Error("That picture could not be read.")); };
+    probe.src = url;
+  });
+}
 
 /** Crop the centred square, redraw it at 256px and encode it (WebP, JPEG where WebP cannot be written). Redrawing
  *  on a canvas keeps only the pixels: location, camera and any other metadata are left behind. */
 async function shrink(file: File): Promise<string> {
-  if (!file.type.startsWith("image/")) throw new Error("That file is not a picture.");
+  if (!(PICTURE_TYPES as readonly string[]).includes(file.type)) throw new Error("Choose a JPEG, PNG, WebP, GIF or AVIF picture.");
   if (file.size > FILE_LIMIT) throw new Error("That picture is too large to read (15 MB at most).");
+  const { width, height, url } = await measure(file);
+  URL.revokeObjectURL(url);
+  if (!width || !height || width * height > PIXEL_LIMIT) throw new Error("That picture is too large to read (50 megapixels at most).");
   const bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
   const { x, y, side } = centreSquare(bitmap.width, bitmap.height);
   const canvas = document.createElement("canvas");
@@ -77,7 +96,7 @@ export function PictureSettings({ picture, avatarSrc, signInPhoto, onChange }: P
     <p>The face on your ID card. Your Paper-Fu avatar always stays underneath: if a picture cannot load, it shows instead.</p>
     <ul className="picture-choices">
       {choice("built-in", "Paper-Fu avatar", null, "The fighter you chose above.", () => pick(BUILT_IN))}
-      {signInPhoto && choice("sign-in", "My sign-in photo", signInPhoto, "The photo on the account you signed in with.", () => pick({ source: "sign-in" }))}
+      {signInPhoto && choice("sign-in", "My sign-in photo", picture.source === "sign-in" ? signInPhoto : null, "The photo on the account you signed in with. It is only fetched once you choose it.", () => pick({ source: "sign-in" }))}
       {choice("gravatar", "Gravatar", picture.source === "gravatar" && picture.gravatar ? gravatarUrl(picture.gravatar) : null, "The picture your e-mail has on Gravatar.", null)}
       {choice("upload", "Your own picture", picture.source === "upload" ? picture.upload ?? null : null, "Any picture of yours, cropped square.", null)}
     </ul>
@@ -85,10 +104,10 @@ export function PictureSettings({ picture, avatarSrc, signInPhoto, onChange }: P
       <label htmlFor={`${id}-email`}>Gravatar e-mail</label>
       <div><input id={`${id}-email`} type="email" autoComplete="email" inputMode="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" />
         <button type="button" className="button ghost" onClick={() => void useGravatar()}>Use my Gravatar</button></div>
-      <small>Only a one-way code of the address goes to Gravatar, and only after you press the button. The address is not kept.</small>
+      <small>Only a one-way code (a hash) of the address goes to Gravatar, and only after you press the button. The address itself is not kept, but the code is, in your cloud save: anyone who already knows your address could work out the same code and match it. Choosing another picture deletes it.</small>
     </div>
     <div className="picture-upload">
-      <input ref={fileRef} id={`${id}-file`} className="sr-only" type="file" accept="image/*" onChange={(event) => void upload(event.target.files?.[0])} />
+      <input ref={fileRef} id={`${id}-file`} className="sr-only" type="file" accept={PICTURE_TYPES.join(",")} onChange={(event) => void upload(event.target.files?.[0])} />
       <label htmlFor={`${id}-file`} className="button ghost" aria-disabled={busy}>{busy ? "Shrinking…" : "Upload a picture"}</label>
       <small>Cropped square and shrunk to {PICTURE_SIZE}px on this device; its location and camera details are dropped. It rides your save (about {Math.round(UPLOAD_LIMIT * 0.75 / 1024)} KB at most).</small>
     </div>
