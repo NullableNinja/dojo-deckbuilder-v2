@@ -45,7 +45,7 @@ export default function ExitInterview() {
         <h3>{step + 1} of 3 · {PARTS[step].title}</h3>
         <p className="il-small il-muted">{PARTS[step].hint}</p>
         <div className="il-choices">
-          {run.cards.filter((card) => !chosen.includes(card)).slice(0, 9).map((card) => <button key={card.catalogId} type="button" className="il-choice" onClick={() => setChosen([...chosen, card])} aria-label={`${PARTS[step].title} ${card.name}`}><MiniCard card={card} /></button>)}
+          {run.cards.filter((card) => !chosen.includes(card)).slice(0, 9).map((card) => <button key={card.catalogId} type="button" className="il-choice" onClick={() => setChosen([...chosen, card])}><span className="il-sr">{PARTS[step].title} </span><MiniCard card={card} /></button>)}
         </div>
       </>}
       {step > 0 && <p className="il-small" style={{ marginTop: 10 }}>{chosen.map((card, index) => `${PARTS[index].key}: ${card.name}`).join(" · ")}</p>}

@@ -48,11 +48,13 @@ export type BoutOptions = {
   difficulty?: "student" | "certified" | "master";
   /** Anything else a position may set per seat (HP, max HP, Focus): the burdens of a Pay Grade. */
   seats?: [SeatTweak?, SeatTweak?];
+  /** House rules from content/dojo-game.json tableOptions (ids only; the engine owns what they do). */
+  houseRules?: string[];
 };
 export type SeatTweak = { hp?: number; maxHp?: number; focus?: number };
 
-export function setupFor({ seed, fighters, decks, difficulty = "certified", seats: tweaks }: BoutOptions): SessionSetup {
-  const table = withEdition({ tempo: true, locations: true, balancedMarket: true, houseRules: [] }, "second-printing");
+export function setupFor({ seed, fighters, decks, difficulty = "certified", seats: tweaks, houseRules = [] }: BoutOptions): SessionSetup {
+  const table = withEdition({ tempo: true, locations: true, balancedMarket: true, houseRules }, "second-printing");
   const seats = [0, 1].map((seat) => ({ ...(decks?.[seat]?.length ? { deck: decks[seat] } : {}), ...(tweaks?.[seat] ?? {}) }));
   const position = seats.some((seat) => Object.keys(seat).length) ? { seats } : undefined;
   return { mode: "quick-duel", seed, fighters, humanSeats: [], rulesVersion: "ideas-lab", table, difficulty, edition: "second-printing", ...(position ? { position } : {}) } as SessionSetup;

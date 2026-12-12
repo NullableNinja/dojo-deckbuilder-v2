@@ -19,11 +19,11 @@ const GRADES: Burden[] = [
   { text: "Opponent's max HP +3.", apply: (o) => add(o, 1, "maxHp", 3) },
   { text: "You start 3 HP down.", apply: (o) => add(o, 0, "hp", -3) },
   { text: "The opponent plays at Master.", apply: (o) => { o.difficulty = "master"; } },
-  { text: "Opponent's max HP +3 more.", apply: (o) => add(o, 1, "maxHp", 3) },
+  { text: "House rule Durability: Weapons and Armor wear out.", apply: (o) => { o.houseRules = [...(o.houseRules ?? []), "durability"]; } },
   { text: "You start 3 more HP down.", apply: (o) => add(o, 0, "hp", -3) },
-  { text: "Opponent's max HP +4 more.", apply: (o) => add(o, 1, "maxHp", 4) },
+  { text: "House rule Market Scramble: the Market refreshes every round.", apply: (o) => { o.houseRules = [...(o.houseRules ?? []), "market-scramble"]; } },
   { text: "You start 3 more HP down.", apply: (o) => add(o, 0, "hp", -3) },
-  { text: "Opponent's max HP +5 more.", apply: (o) => add(o, 1, "maxHp", 5) },
+  { text: "Opponent's max HP +6 more.", apply: (o) => add(o, 1, "maxHp", 6) },
   { text: "Overtime: you start at half HP.", apply: (o) => { o.seats![0] = { ...(o.seats![0] ?? {}), hp: Math.ceil(printedHp(o.fighters[0]) / 2) }; } },
 ];
 
@@ -66,7 +66,7 @@ export default function PayGrades() {
       <ol className="il-rows">
         {GRADES.map((burden, index) => {
           const grade = index + 1;
-          return <li key={grade} aria-current={grade === next && best < GRADES.length ? "step" : undefined} style={{ opacity: grade > next ? 0.55 : 1 }}>
+          return <li key={grade} aria-current={grade === next && best < GRADES.length ? "step" : undefined}>
             <span><b>G{grade}</b> <span className="il-small">{burden.text}</span></span>
             {grade <= best ? <span className="il-stamp il-stamp--brass">Cleared</span> : grade === next ? <span className="il-stamp il-stamp--ember">Next</span> : <span className="il-small il-muted">Locked</span>}
           </li>;

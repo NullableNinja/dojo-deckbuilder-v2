@@ -61,8 +61,8 @@ export default function Escalate() {
         <button type="button" className="il-btn" onClick={next}>Fight the next round</button>
       </div>}
       {!settled && holder === 0 && !offer && <p className="il-small il-muted">The memo is yours: only they can escalate next.</p>}
-      {offer && !settled && <div className="il-sheet il-sheet--manila" role="alertdialog" aria-labelledby="es-offer" style={{ marginTop: 12 }}>
-        <h3 id="es-offer">They escalated to ×{offer}</h3>
+      {offer && !settled && <div className="il-sheet il-sheet--manila" role="group" aria-labelledby="es-offer" style={{ marginTop: 12 }}>
+        <h3 id="es-offer" data-focus tabIndex={-1}>They escalated to ×{offer}</h3>
         <p className="il-small">Sign and play on for {BASE * offer} Merit, or take the meeting offline and give them {BASE * stake} now.</p>
         <div className="il-actions"><button type="button" className="il-btn il-btn--primary" onClick={() => answer(true)}>Sign it</button><button type="button" className="il-btn" onClick={() => answer(false)}>Take it offline</button></div>
       </div>}

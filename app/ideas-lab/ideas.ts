@@ -98,7 +98,7 @@ export const IDEAS: Idea[] = [
     pitch: "Per fighter, climb ten pay grades; each grade adds one stacking burden, and the highest grade cleared is stamped on the Personnel File.",
     inspiration: "Roguelite ascension ladders: one numbered level at a time, each adding a single readable handicap.",
     mechanism: "Mastery shows as one number that keeps going up, and each step adds exactly one constraint, so it stays readable while adding depth without new content.",
-    systems: "Every burden is a table setting the engine already takes: bot difficulty, starting HP and max HP through positions, and the existing house rules. Personnel Files hold the grade.",
+    systems: "Every burden is a table setting the engine already takes: bot difficulty, starting HP and max HP through positions, and two existing house rules (Durability, Market Scramble). Personnel Files hold the grade.",
     size: "S",
     prototype: "Real: each grade's bout is a real engine match with that grade's burdens applied through positions and difficulty.",
   },

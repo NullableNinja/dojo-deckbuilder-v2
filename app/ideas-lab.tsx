@@ -64,4 +64,14 @@ function Lab() {
   </div>;
 }
 
+// A2 (judge review): when the control that was clicked unmounts, focus would fall to the page. Move it to the newest
+// thing to read instead: an element marked data-focus (an offer), else the last sheet's heading.
+document.addEventListener("click", () => setTimeout(() => {
+  if (document.activeElement && document.activeElement !== document.body) return;
+  const target = document.querySelector<HTMLElement>(".il-phone [data-focus]") ?? [...document.querySelectorAll<HTMLElement>(".il-phone .il-sheet h2")].at(-1);
+  if (!target) return;
+  if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
+  target.focus();
+}, 60));
+
 createRoot(document.getElementById("ideas-lab")!).render(<StrictMode><Lab /></StrictMode>);

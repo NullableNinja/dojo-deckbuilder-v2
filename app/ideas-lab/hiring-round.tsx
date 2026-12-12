@@ -35,8 +35,8 @@ export default function HiringRound() {
     <h2 id="hr-draft">Résumé {picks.length + 1} of {PICKS}</h2>
     <p className="il-muted il-small">Take one. The other two go back in the pile. {shortName(fighter)} starts with the usual starter deck plus your picks.</p>
     <div className="il-choices">
-      {offer.map((card) => <button key={card.catalogId} type="button" className="il-choice" onClick={() => setPicks([...picks, card.catalogId])} aria-label={`Hire ${card.name}`}>
-        <MiniCard card={card} full />
+      {offer.map((card) => <button key={card.catalogId} type="button" className="il-choice" onClick={() => setPicks([...picks, card.catalogId])}>
+        <span className="il-sr">Hire: </span><MiniCard card={card} full />
       </button>)}
     </div>
     {picks.length > 0 && <p className="il-small il-muted" style={{ marginTop: 10 }}>Hired so far: {picks.map(shortName).join(", ")}</p>}

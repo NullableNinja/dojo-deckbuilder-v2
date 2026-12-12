@@ -34,8 +34,8 @@ export default function Rivalry() {
       <span className="il-tape" aria-hidden="true" />
       <h2 id="rv-title">Department Rivalry · day {DAY} of 14</h2>
       <div role="meter" aria-label="Rivalry totals" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(share * 100)} aria-valuetext={`Accounts Payable ${totals.ap}, Legal ${totals.legal}`}>
-        <div style={{ display: "flex", justifyContent: "space-between", font: "700 13px/1.2 var(--pf-label)" }}><span>AP {totals.ap.toLocaleString()}</span><span>Legal {totals.legal.toLocaleString()}</span></div>
-        <div className="rv-tug"><span style={{ width: `${share * 100}%` }} /><i aria-hidden="true" style={{ left: `${share * 100}%` }} /></div>
+        <div style={{ display: "flex", justifyContent: "space-between", font: "700 13px/1.2 var(--pf-label)" }}><span>AP {totals.ap.toLocaleString()}{side === "ap" ? " (you)" : ""}</span><span>Legal {totals.legal.toLocaleString()}{side === "legal" ? " (you)" : ""}</span></div>
+        <div className="rv-tug" data-you={side ?? undefined}><span style={{ width: `${share * 100}%` }} /><i aria-hidden="true" style={{ left: `${share * 100}%` }} /></div>
       </div>
       {!side ? <>
         <p className="il-small" style={{ marginTop: 10 }}>Pick a side for the fortnight. You cannot switch until the next rivalry.</p>

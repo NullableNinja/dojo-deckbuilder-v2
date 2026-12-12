@@ -102,10 +102,22 @@
 :root[data-still="1"] .lf-slot, :root[data-still="1"] .lf-back:hover { transition: none; transform: none; }
 
 /* Department Rivalry: a tug-of-war bar in the two chart inks (them-blue against you-ember) with a brass marker. */
-.rv-tug { position: relative; height: 22px; margin-top: 4px; border: 2px solid var(--pf-ink); border-radius: 2px; background: var(--pf-chart-you); overflow: hidden; }
-.rv-tug > span { position: absolute; inset: 0 auto 0 0; background: var(--pf-chart-them); transition: width .6s ease; }
+.rv-tug { position: relative; height: 22px; margin-top: 4px; border: 2px solid var(--pf-ink); border-radius: 2px; background: var(--pf-chart-them); overflow: hidden; }
+.rv-tug > span { position: absolute; inset: 0 auto 0 0; background: var(--pf-chart-you); transition: width .6s ease; }
 .rv-tug > i { position: absolute; top: -2px; bottom: -2px; width: 4px; margin-left: -2px; background: var(--pf-brass); transition: left .6s ease; }
 :root[data-still="1"] .rv-tug > span, :root[data-still="1"] .rv-tug > i { transition: none; }
 .il-root input[type="range"] { accent-color: var(--pf-action); }
 .il-rows > li > span:first-child { flex: 1 1 0; min-width: 0; }
 .il-mini--full .il-mini-rules { -webkit-line-clamp: unset; display: block; }
+
+/* Manila sheets carry their own ink in both themes (the dark manila is mid-tone, so the theme's light ink fails there);
+   cards and stamps sitting on manila keep their own paper behind them. */
+.il-sheet--manila { color: var(--pf-manila-ink); }
+.il-sheet--manila .il-muted, .il-sheet--manila h3, .il-sheet--manila .il-receipt dt { color: var(--pf-manila-ink); }
+.il-sheet--manila .il-stamp { background: var(--pf-surface); }
+.il-mini, .il-choice { color: var(--pf-ink); }
+.il-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.il-phone h2[tabindex="-1"]:focus-visible, .il-phone h3[tabindex="-1"]:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 3px; }
+/* Your side is always drawn in the "you" ember, whichever department you joined. */
+.rv-tug[data-you="legal"] { background: var(--pf-chart-you); }
+.rv-tug[data-you="legal"] > span { background: var(--pf-chart-them); }

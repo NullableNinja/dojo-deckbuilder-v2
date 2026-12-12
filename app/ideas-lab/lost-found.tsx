@@ -28,7 +28,7 @@ export default function LostFound() {
       <span className="il-tape" aria-hidden="true" />
       <h2 id="lf-title">Lost & Found</h2>
       <p className="il-small">{stage === "look" ? `Left on the copier by ${from}: one opened pack. Have a look, then it goes in the tray face down.` : stage === "shuffled" ? "Face down and shuffled. Spend one claim slip to take one." : "Claimed. The other four go back to the copier."}</p>
-      <p className="il-small"><b>Claim slips:</b> {"▮".repeat(slips)}{"▯".repeat(3 - slips)} {slips}/3 <span className="il-muted">(one per three bouts filed)</span></p>
+      <p className="il-small"><b>Claim slips:</b> <span aria-hidden="true">{"▮".repeat(slips)}{"▯".repeat(3 - slips)}</span> {slips} of 3 <span className="il-muted">(one per three bouts filed)</span></p>
       <ul className="lf-tray" aria-label="The pack">
         {order.map((id, index) => {
           const faceUp = stage === "look" || (stage === "claimed");

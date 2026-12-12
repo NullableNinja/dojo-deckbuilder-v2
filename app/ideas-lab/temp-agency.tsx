@@ -34,11 +34,11 @@ export default function TempAgency() {
       <ul className="il-rows">
         {ghosts.map((entry, index) => <li key={entry.name}>
           <span><b>{entry.name}</b><br /><span className="il-small il-muted">{shortName(entry.fighter)} · run {entry.record}<br />{entry.deck.length ? `Bought: ${entry.deck.slice(0, 3).map(shortName).join(", ")}${entry.deck.length > 3 ? ` +${entry.deck.length - 3}` : ""}` : "Starter deck only"}</span></span>
-          <button type="button" className="il-btn" aria-expanded={open === index} onClick={() => { setOpen(open === index ? null : index); setResult(null); }}>{open === index ? "Close" : "Dossier"}</button>
+          <button type="button" className="il-btn" aria-expanded={open === index} aria-controls="ta-dossier-sheet" onClick={() => { setOpen(open === index ? null : index); setResult(null); }}>{open === index ? "Close" : "Dossier"}</button>
         </li>)}
       </ul>
     </section>
-    {ghost && <section className="il-sheet il-sheet--manila" aria-labelledby="ta-dossier">
+    {ghost && <section id="ta-dossier-sheet" className="il-sheet il-sheet--manila" aria-labelledby="ta-dossier">
       <h2 id="ta-dossier">{ghost.name}'s temp</h2>
       <p className="il-small"><b>{shortName(ghost.fighter)}</b> · "{ghost.note}"</p>
       <h3>Bought on the way up</h3>

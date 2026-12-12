@@ -79,7 +79,7 @@ export default function RedoMeeting() {
           ? <p><span className={`il-stamp ${game.winner === 0 ? "il-stamp--brass" : "il-stamp--danger"}`}>{game.winner === 0 ? "Turned it around" : "Same result"}</span> <span className="il-small">The first time: {result.winner === 0 ? "a win" : "a loss"} in round {result.rounds}.</span></p>
           : <>{pending && <p className="il-small" style={{ margin: "8px 0 0" }}><b>The engine asks:</b> {pending.kind.replace(/^sp-/, "").replace(/-/g, " ").replace(/^program$/, "a card's choice")}{game.phase === "Honor" ? " (buy from the Market, or Done)" : ""}</p>}<div className="il-actions" role="group" aria-label={pending ? "Choose" : "Your legal moves"}>
             {pending ? pending.options.map((option) => <button key={option.id} type="button" className="il-btn" onClick={() => { live.choose(option.id); after(live, before); }}>{option.cardId ? cardName(option.cardId) : option.label}</button>)
-              : legal.map((action, index) => <button key={index} type="button" className={`il-btn${action.type === "pass" ? " il-btn--quiet" : ""}`} onClick={() => { live.act(action); after(live, before); }}>{actionLabel(action)}</button>)}
+              : legal.map((action) => <button key={JSON.stringify(action)} type="button" className={`il-btn${action.type === "pass" ? " il-btn--quiet" : ""}`} onClick={() => { live.act(action); after(live, before); }}>{actionLabel(action)}</button>)}
           </div></>}
         <div className="il-actions"><button type="button" className="il-btn il-btn--quiet" onClick={() => setLive(null)}>Back to the replay</button></div>
       </section>

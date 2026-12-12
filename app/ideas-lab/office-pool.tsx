@@ -62,7 +62,7 @@ export default function OfficePool() {
               {[a, b].map((fighter, side) => {
                 const chosen = picks[round][match] === fighter && fighter !== null;
                 const mark = `${result && chosen ? (result === fighter ? " ✓ your pick" : " ✗ your pick") : ""}${result === fighter && !chosen ? " · won" : ""}`;
-                return <button key={side} type="button" className="il-choice" aria-pressed={chosen} disabled={!fighter || locked} onClick={() => pick(round, match, fighter)} style={{ minHeight: 48, justifyContent: "center" }}>
+                return <button key={side} type="button" className="il-choice" aria-pressed={chosen} disabled={!fighter} aria-disabled={locked || undefined} onClick={() => pick(round, match, fighter)} style={{ minHeight: 48, justifyContent: "center" }}>
                   <span className="il-choice-name">{fighter ? shortName(fighter) : "—"}{mark}</span>
                 </button>;
               })}
