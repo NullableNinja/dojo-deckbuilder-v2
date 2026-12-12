@@ -13,6 +13,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
+import { cloudSaveBytes, cloudSaveProblem } from "../app/cloud-save-rules.ts";
+import { cloudSaveOf, mergeSaves } from "../app/cloud-sync.ts";
+import { listRecords, readStamps, runSaveMigrations } from "../app/save-store.ts";
+import { boundarySaves } from "./fixtures/cloud-database.mjs";
+import { memoryStorage, veteranStorageEntries } from "./fixtures/veteran-device.mjs";
 
 const doc = readFileSync(new URL("../docs/supabase-setup.md", import.meta.url), "utf8");
 const SQL = doc.match(/```sql\n([\s\S]*?)```/)[1];
@@ -178,6 +183,27 @@ for (const scenario of SCENARIOS) test(`live (${scenario.name}): the setup SQL h
       age();
       assert.match(player(A, `update public.player_saves set save = ${quote(JSON.stringify(save))}, revision = revision + 1 where user_id = '${A}'`).error ?? "", /paper_fu_save_(invalid|too_large)|player_saves_save_shape/, label);
     }
+  });
+
+  await t.test("the site's pre-flight agrees with the database on every edge, and a veteran's client-built save is taken", () => {
+    // app/cloud-save-rules.ts must say "refused" exactly when this database refuses (decision 309).
+    for (const [label, save] of Object.entries(boundarySaves())) {
+      age();
+      const answer = player(A, `update public.player_saves set save = ${quote(JSON.stringify(save))}, revision = revision + 1 where user_id = '${A}' returning revision`);
+      const problem = cloudSaveProblem(save);
+      assert.equal(answer.error === null, problem === null, `${label}: database ${answer.error?.split("\n")[0] ?? "took it"}, pre-flight ${problem?.words ?? "takes it"}`);
+      if (/paper_fu_save_too_large/.test(answer.error ?? "")) assert.equal(problem.rule, "size", label);
+    }
+    const storage = memoryStorage(veteranStorageEntries());
+    runSaveMigrations(storage);
+    const veteran = mergeSaves(cloudSaveOf(listRecords(storage), readStamps(storage)), null);
+    age();
+    assert.equal(player(A, `update public.player_saves set save = ${quote(JSON.stringify(veteran))}, revision = revision + 1 where user_id = '${A}' returning (select count(*) from jsonb_object_keys(save -> 'keys'))`).out, String(Object.keys(veteran.keys).length));
+    assert.equal(psql(`select octet_length(save::text) from public.player_saves where user_id = '${A}'`).out, String(cloudSaveBytes(veteran)), "the site counts the size exactly as the database does");
+    age();
+    const old = structuredClone(veteran);
+    old.keys["auto-style:c985fe8bbc61c3537c78a92e3be4d320"] = "tempo";
+    assert.match(player(A, `update public.player_saves set save = ${quote(JSON.stringify(old))}, revision = revision + 1 where user_id = '${A}'`).error ?? "", /paper_fu_save_invalid/, "the Dec 12 refusal, reproduced");
   });
 
   await t.test("anonymous sign-ins cannot store saves", () => {

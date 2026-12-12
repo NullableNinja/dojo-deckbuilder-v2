@@ -2,7 +2,7 @@
 // through positions (engine/positions.mjs), and a run that ends on a loss or after the last boss.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { boutSetup, chooseIncident, chooseLane, currentStop, eliteReward, incidentFor, isFight, canAfford, endingFor, floorsCleared, FLOORS, newRun as dealRun, nextBest, offersFor, rerollOffers, rerollsLeft, grantReroll, opponentFor, passStop, recordBout, references, runForgeFive, shreddable, STOPS, takeOffer } from "../app/field-test.ts";
+import { boutSetup, chooseIncident, chooseLane, currentStop, eliteReward, incidentFor, isFight, canAfford, endingFor, floorsCleared, FLOORS, flavorFor, newRun as dealRun, nextBest, offersFor, rerollOffers, rerollsLeft, grantReroll, opponentFor, passStop, recordBout, references, runForgeFive, shreddable, STOPS, takeOffer } from "../app/field-test.ts";
 import { boutStory } from "../app/field-test-story.ts";
 import { reelBeats } from "../app/bout-reel.ts";
 import { EngineSession } from "../app/engine-session.ts";
@@ -361,4 +361,16 @@ test("the Forge Five sits at a run's table in either printing (cut-over M7: Seco
   assert.equal(forgeFiveSitsOut("field-test", withEdition({}, "second-printing"), hand), null);
   assert.equal(forgeFiveSitsOut("field-test", withEdition({}, "first-printing"), hand), null);
   assert.equal(withForgeFive("field-test", withEdition({}, "second-printing"), hand).customCards.length, 1);
+});
+
+test("bout flavor: a floor's own lines replace the shared list; other stops keep the shared list", async () => {
+  const config = (await import("../content/field-test.json", { with: { type: "json" } })).default;
+  for (const [index, floor] of FLOORS.entries()) {
+    const stop = STOPS.findIndex((entry) => entry.kind === "bout" && entry.floor === index && entry.segment === "floor");
+    const own = config.floorFlavor.floors[floor.id].bout;
+    assert.equal(own.length, 6, floor.id);
+    for (const seed of [1, 2, 3]) assert.ok(own.includes(flavorFor({ ...newRun(FIGHTER, seed), stop })), floor.id);
+  }
+  const boon = STOPS.findIndex((stop) => stop.kind === "boon");
+  assert.ok(config.flavor.boon.includes(flavorFor({ ...newRun(FIGHTER, 4), stop: boon })));
 });

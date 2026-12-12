@@ -3520,7 +3520,7 @@
    "text": "A beanbag, a dimmer switch and a sign that says NO MEETINGS.",
    "options": [
     {
-     "label": "Nap",
+     "label": "Nap on the beanbag",
      "effects": [
       {
        "kind": "hp",
@@ -3559,7 +3559,7 @@
    "text": "It is free. It has been free since 2009.",
    "options": [
     {
-     "label": "Run",
+     "label": "Run on the treadmill",
      "effects": [
       {
        "kind": "maxHp",
@@ -3572,7 +3572,7 @@
      ]
     },
     {
-     "label": "Stretch",
+     "label": "Stretch on the mat",
      "effects": [
       {
        "kind": "hp",
@@ -3653,7 +3653,7 @@
    "text": "It has fourteen settings and one of them works.",
    "options": [
     {
-     "label": "Espresso",
+     "label": "A double espresso",
      "effects": [
       {
        "kind": "bout.next",
