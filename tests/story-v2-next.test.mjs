@@ -1,6 +1,7 @@
 // Story Mode v2 after M2a (framework §11, M2b and M3): what is left of the M2a ledger rows, phone polish and the
 // connected Saga. Each block names the ledger rows it checks.
 import test from "node:test";
+import { readFileSync, readdirSync } from "node:fs";
 import assert from "node:assert/strict";
 import { demoEnv, demoRaw } from "./story-fixtures.mjs";
 import { checkPackage } from "../engine/story/package-check.mjs";
@@ -204,4 +205,11 @@ test("a watched bout's reel carries the bout's status on each beat", () => {
   assert.deepEqual(beats.map((beat) => beat.status?.hands[1]), [4, 3, 3]);
   const plain = reelBeats({ events, snapshots: [{ events: 2, hp: [23, 15] }], start: [25, 18], winner: 0, reason: "knockout" });
   assert.ok(plain.every((beat) => !("status" in beat)), "a reel without status is as before");
+});
+
+// SM2-038: Story Mode's HP bars are ink, ember when low; green stays the guard colour.
+test("no Story Mode v2 style borrows the guard or health green", () => {
+  const files = readdirSync("app").filter((name) => /^saga-.*\.css$|^saga\.css$/.test(name));
+  assert.ok(files.length > 0);
+  for (const name of files) assert.doesNotMatch(readFileSync(`app/${name}`, "utf8"), /--pf-health-high|--pf-guard|--green|#(?:2e7d32|3a7d44|4caf50)\b/i, name);
 });

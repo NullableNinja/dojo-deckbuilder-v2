@@ -608,10 +608,11 @@
       "baselineSource": "code: app/story-mode.css line 373, app/run-kit.css line 12",
       "target": "0",
       "milestone": "M2b",
-      "verify": "accidental-green check in tests/theme-tokens.test.mjs extended to Story Mode",
+      "verify": "tests/story-v2-next.test.mjs (no Story Mode v2 style borrows the guard or health green); M2b browser audit (strip HP bar ink, ember at 35% or less)",
       "scorecard": [
         3
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-039",
@@ -2860,10 +2861,11 @@
       "baselineSource": "docs/story-mode-v2-scorecard.md, measure 10",
       "target": "0",
       "milestone": "M2b",
-      "verify": "npm run audit:story: overlap check of fixed elements vs buttons",
+      "verify": "npm run audit:story (no control under another; the site's floating Top button is not drawn on Story Mode v2 pages)",
       "scorecard": [
         10
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-182",
