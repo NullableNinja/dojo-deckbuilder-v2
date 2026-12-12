@@ -7,6 +7,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { loadSecondPrintingGameData } from "../engine/rules-loader.mjs";
 import { secondPrintingFingerprint } from "../engine/second-printing-fingerprint.mjs";
+import { baseRosterData } from "./fixtures/base-roster.mjs";
 
 // Recorded Dec 12 on sp-retire (from sp-switch 87896e89).
 const GOLDEN = {
@@ -17,7 +18,21 @@ const GOLDEN = {
 };
 
 test("seeded Second Printing games in every mode play move for move as recorded, and every one finishes", async () => {
-  const { digests, finished, games } = secondPrintingFingerprint(await loadSecondPrintingGameData(), { games: 8 });
+  // On the fixture roster (the base 41), so a fighter dropped in content/additions/ never moves a digest.
+  const { digests, finished, games } = secondPrintingFingerprint(baseRosterData(await loadSecondPrintingGameData()), { games: 8 });
   assert.deepEqual(finished, Object.fromEntries(Object.keys(GOLDEN).map((mode) => [mode, games])), "every game reaches a winner");
   assert.deepEqual(digests, GOLDEN);
+});
+
+test("a fighter dropped into the roster leaves every recorded digest byte-identical (the fixture roster)", async () => {
+  // A temporary extra fighter, as the importer adds one (engine/content/fighter-import.mjs): Auntie Parry's card and
+  // ability under a new ID. Real play deals it; the regression plays on the fixture roster and does not move.
+  const data = await loadSecondPrintingGameData();
+  const parry = data.byId.get("DDB-CHR-CORE-001");
+  const extra = { ...parry, catalogId: "DDB-CHR-CORE-099", id: "core-character-temp-examiner", name: "Temp Examiner" };
+  const cards = [...data.cards, extra];
+  const grown = { ...data, cards, byId: new Map(cards.map((card) => [card.catalogId, card])), cardEffectById: new Map(data.cardEffectById).set(extra.catalogId, data.cardEffectById.get(parry.catalogId)) };
+  assert.ok(grown.cards.some((card) => card.cardType === "Character" && card.catalogId === extra.catalogId), "real play deals the new fighter");
+  assert.equal(baseRosterData(grown).cards.some((card) => card.catalogId === extra.catalogId), false);
+  assert.deepEqual(secondPrintingFingerprint(baseRosterData(grown), { games: 8 }).digests, GOLDEN);
 });

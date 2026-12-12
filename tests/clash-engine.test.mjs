@@ -13,6 +13,7 @@ test("the browser loader builds the same engine data the Node loader does", asyn
   // The base the Second Printing builds on: every fighter and the canonical starter deck, nothing else.
   const starters = new Set(node.definition.starterDeck.map((entry) => entry.catalogId));
   assert.ok(node.cards.every((card) => card.cardType === "Character" || starters.has(card.catalogId)));
-  assert.equal(node.cards.filter((card) => card.cardType === "Character").length, 41);
+  // The 41 base fighters, plus any fighter dropped in content/additions/fighters/ (docs/content/README.md).
+  assert.ok(node.cards.filter((card) => card.cardType === "Character").length >= 41);
   assert.ok([...starters].every((id) => data.byId.has(id) && data.cardEffectById.has(id)));
 });

@@ -8,6 +8,10 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } f
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 
+import { BASE_ROSTER } from "./fixtures/base-roster.mjs";
+
+/** The catalog ID content:check --assign reserves for the test's playable fighter (set by that test). */
+let QUILL = null;
 const TMP = mkdtempSync(join(tmpdir(), "paperfu-drop-ins-"));
 const ADDITIONS = join(TMP, "additions");
 process.env.PAPERFU_ADDITIONS_DIR = ADDITIONS;
@@ -45,13 +49,27 @@ drop("cards", "no-name.json", { ...cardFields(priority), name: undefined, cost: 
 drop("statuses", "jammed.json", { name: "Jammed", cap: 2, rules: "A Jammed fighter's next Attack costs 1 more Focus." });
 drop("statuses", "bad-status.json", { name: "Jammed Again", cap: 0, rules: "" });
 
-drop("fighters", "the-dummy/fighter.json", { name: "The Dummy", card: { hp: 20, atk: 1, def: 3, speed: 1, ability: "Takes the hit." }, personnel: { title: "Training Dummy", summary: "Stands in for anyone." } });
-drop("fighters", "bad-fighter/fighter.json", "{ \"name\": \"Oops\", }");
+// Fighters, in the round-2 request template. Quill has engine effects (a resolver the engine has), so it is playable;
+// the Dummy's ability has none yet, so it is staged with the reason.
+const parryEffects = read("content/card-effects/characters.json").cards["DDB-CHR-CORE-001"].effects.map(({ id: _id, ...effect }) => effect);
+const personnel = (lines) => ({ delivery: "spoken", biography: { origin: "Came with the binder.", motivation: "Pass the student." }, profile: { public: { routine: "Waits." }, confidential: "Keeps every failed form.", highlyClassified: "Failed one, once.", voiceGuide: "Patient." }, sayings: [{ context: "philosophy", text: "Read the card, then read the table." }], rivals: ["Auntie Parry"], relationships: [{ with: "Auntie Parry", type: "ally", intensity: 2, title: "Lunch Duty", sharedHistory: "They share a table.", banter: [{ variant: "first_or_general", turns: [{ speaker: "Quill", text: "Plate?" }, { speaker: "Auntie Parry", text: "Two." }, { speaker: "Quill", text: "Noted." }] }] }], lines });
+const alice = { fighter: "Quill", card: { name: "Quill the Test Examiner", stats: { HP: 26, ATK: 3, DEF: 4, Speed: 3 }, rulesText: "Once per round, after a Defense you played Blocks, your Reversal against that attacker this round gets +1 Attack Power.", flavorText: "Waits for you to finish.", weakness: "Never acts first.", effects: parryEffects }, personnel: personnel([{ context: "victory", text: "You may now turn the page.", audience: "general_teen_plus" }]) };
+drop("fighters", "quill-the-test-examiner/fighter.json", alice);
+drop("fighters", "the-dummy/fighter.json", { fighter: "The Dummy", card: { name: "The Dummy", stats: { HP: 28, ATK: 1, DEF: 5, Speed: 1 }, rulesText: "Takes the hit. Your first Block each round gives +1 Focus.", flavorText: "Stands in for anyone.", weakness: "Speed 1." }, personnel: personnel([{ context: "general", text: "(stands there)" }]) });
+drop("fighters", "bad-fighter/fighter.json", "{ \"fighter\": \"Oops\", }");
+drop("fighters", "wrong-folder/fighter.json", { ...alice, fighter: "Quark", card: { ...alice.card, name: "Quark the Test Examiner" } });
+
+// Errata: an existing card's named fields only.
+drop("errata", "ddb-atk-core-001.json", { catalogId: "DDB-ATK-CORE-001", reason: "Printing 2.5: cheaper.", set: { cost: 3, flavor: "Escalated, at a discount." } });
+drop("errata", "ddb-chr-core-033.json", { catalogId: "DDB-CHR-CORE-033", reason: "Speed and Tempo tuning.", set: { stats: { Speed: 2 } } });
+drop("errata", "bad-errata.json", { catalogId: "DDB-ATK-ZZZ-999", reason: "No such card.", set: { cost: 2 } });
+drop("errata", "fighter-field-on-card.json", { catalogId: "DDB-ATK-CORE-002", reason: "Wrong kind.", set: { stats: { HP: 30 } } });
+drop("errata", "new-rule-errata.json", { catalogId: "DDB-ATK-CORE-003", reason: "Needs a rule.", set: { effectProgram: [{ trigger: "onAttackDeclared", action: "faxEverything", target: "self" }] } });
 
 // ---------- Picked up: the game's own loaders see the good files ----------
 
 test("every kind's folder is discovered with no code edit (node twin of import.meta.glob)", async () => {
-  for (const kind of ["ladder-events", "job-board", "kata-problems", "banter", "voice-lines", "cards", "statuses", "fighters"]) {
+  for (const kind of ["ladder-events", "job-board", "kata-problems", "banter", "voice-lines", "cards", "errata", "statuses", "fighters"]) {
     const files = (await import(`#drop-ins/${kind}`)).default;
     assert.ok(files.length >= 1, `${kind}: ${files.length} files`);
     assert.ok(files.every((file) => file.path.startsWith(`content/additions/${kind}/`)), kind);
@@ -102,8 +120,15 @@ test("content:check passes good drop-ins and explains each broken one (file, fie
   says("cards", "no-name.json", "error", /"cost" should be a whole number/);
   says("statuses", "jammed.json", "waiting", /needs a new engine rule: the status "Jammed"/);
   says("statuses", "bad-status.json", "error", /"cap" is 0/);
-  says("fighters", "the-dummy/fighter.json", "waiting", /staged/);
+  says("fighters", "the-dummy/fighter.json", "waiting", /needs a new engine rule: the ability .* has no engine effects yet/);
+  says("fighters", "quill-the-test-examiner/fighter.json", "waiting", /playable but has no catalog ID yet/);
   says("fighters", "bad-fighter/fighter.json", "error", /is not valid JSON/);
+  says("fighters", "wrong-folder/fighter.json", "error", /the folder is "wrong-folder" but the card is named "Quark the Test Examiner"/);
+  says("errata", "ddb-atk-core-001.json", "waiting", /errata for Priority Stamp \(DDB-ATK-CORE-001\): cost 4 → 3, flavor\. Not applied yet/);
+  says("errata", "ddb-chr-core-033.json", "waiting", /Speed \d → 2\. Not applied yet/);
+  says("errata", "bad-errata.json", "error", /DDB-ATK-ZZZ-999 is no Second Printing card/);
+  says("errata", "fighter-field-on-card.json", "error", /stats is a fighter's field/);
+  says("errata", "new-rule-errata.json", "waiting", /needs a new engine rule: the engine has no "faxEverything" action/);
   // A duplicate of a base id is an error too.
   drop("job-board", "dup.json", { id: "job-01", title: "Again", tier: "routine", client: "DDB-CHR-CORE-001", opponent: "DDB-CHR-CORE-033", brief: "Again." });
   const again = await checkContent({ additionsDir: ADDITIONS, story: false, art: false });
@@ -114,11 +139,84 @@ test("content:check passes good drop-ins and explains each broken one (file, fie
 
 test("content:check --assign reserves a catalog ID for a new card that runs", async () => {
   const { checkContent } = await import("../scripts/content-check.mjs");
-  const result = await checkContent({ additionsDir: ADDITIONS, story: false, art: false, assign: true });
+  const result = await checkContent({ additionsDir: ADDITIONS, story: false, art: false, assign: true, now: new Date(2026, 11, 10) });
   const ledger = JSON.parse(readFileSync(join(ADDITIONS, "card-ids.json"), "utf8"));
   assert.match(ledger["Overtime Stamp"], /^DDB-ATK-EXP-\d{3}$/);
   assert.equal(ledger["Fax Tornado"], undefined, "a card waiting for an engine rule still gets an ID only when it runs");
   assert.match(textOf(result, "content/additions/cards/overtime-stamp.json"), /will be DDB-ATK-EXP-\d{3}; it is not in the printing yet/);
+  const fighterIds = JSON.parse(readFileSync(join(ADDITIONS, "fighter-ids.json"), "utf8"));
+  QUILL = fighterIds["Quill the Test Examiner"].catalogId;
+  assert.equal(fighterIds["Quill the Test Examiner"].addedWeek, "2026-W51", "the ledger records the first week that starts after the ID was given (Dec 10 is in 2026-W50)");
+  assert.match(QUILL, /^DDB-CHR-CORE-\d{3}$/);
+  assert.ok(!BASE_ROSTER.includes(QUILL), "a new fighter never takes a base fighter's ID");
+  assert.match(textOf(result, "content/additions/fighters/quill-the-test-examiner/fighter.json"), new RegExp(`playable and will be ${QUILL}; it is not in the roster yet`));
+  // An examiner takes the ID its level-30 reward reserved; anyone else the next free number.
+  const { proposeFighterId } = await import("../engine/content/fighter-import.mjs");
+  const reserved = [{ catalogId: "DDB-CHR-CORE-042", name: "The Crash Test Dummy, Examiner" }, { catalogId: "DDB-CHR-CORE-043", name: "Alice, Examiner" }];
+  assert.equal(proposeFighterId({ fighter: "Alice", card: { name: "Alice the Examiner" } }, reserved, new Set()), "DDB-CHR-CORE-043");
+  assert.equal(proposeFighterId({ fighter: "Quill", card: { name: "Quill the Examiner" } }, reserved, new Set(["DDB-CHR-CORE-041"])), "DDB-CHR-CORE-044");
+});
+
+// ---------- The importer and errata, end to end ----------
+
+test("a playable dropped-in fighter joins the catalog, the effect registry, a real match and the Personnel files", async () => {
+  const { fighterDrops } = await import("../scripts/drop-ins/fighter-drops.mjs");
+  const { catalogWithFighters, personnelRecords } = await import("../engine/content/fighter-import.mjs");
+  const { expectedCardEffectAggregate } = await import("../scripts/card-effect-registry.mjs");
+  const drops = fighterDrops(ADDITIONS);
+  assert.ok(drops.fighters.some(({ catalogId }) => catalogId === QUILL), "the playable fighter with an ID is imported");
+  assert.ok(!drops.fighters.some(({ fighter }) => fighter.fighter === "The Dummy"), "a fighter whose ability has no engine effects is not");
+  const catalog = catalogWithFighters(read("content/cards.json"), drops);
+  const row = catalog.cards.find((card) => card.catalogId === QUILL);
+  assert.equal(row.name, "Quill the Test Examiner");
+  assert.equal(row.addedWeek, "2026-W51", "week-keyed draws (the Quarterly Review) deal it from its added week on");
+  assert.deepEqual(row.stats, { "Starting HP": "26", ATK: "3", DEF: "4", Speed: "3" });
+  assert.equal(catalog.total, catalog.cards.length);
+  assert.equal(catalog.cards.find((card) => card.catalogId === "DDB-CHR-CORE-033").stats.Speed, "2", "fighter errata patch the base catalog");
+  const { aggregate } = await expectedCardEffectAggregate();
+  assert.ok(aggregate.cards[QUILL]?.effects.length, "the ability is in the validated effect registry");
+
+  const { loadGameData } = await import("../engine/rules-loader.mjs");
+  const { createSecondPrintingData, SecondPrintingGame } = await import("../engine/second-printing-game.mjs");
+  const base = await loadGameData();
+  const cards = [...base.cards, row];
+  const cardEffectById = new Map(base.cardEffectById).set(QUILL, aggregate.cards[QUILL]);
+  const runtime = read("content/editions/second-printing/runtime.json");
+  const data = createSecondPrintingData({ ...base, cards, byId: new Map(cards.map((card) => [card.catalogId, card])), cardEffectById, cardEffects: { ...base.cardEffects, cards: Object.fromEntries(cardEffectById) } }, { cards: runtime.cards, programs: runtime.programs, statuses: read("content/editions/second-printing/statuses.json"), learnedCombos: runtime.learnedCombos, tempo: runtime.tempo });
+  const result = new SecondPrintingGame(data, { seed: 4301, characters: [QUILL, "DDB-CHR-CORE-033"] }).run();
+  assert.equal(result.invariantFailures.length, 0);
+  assert.equal(result.unsupportedEffects, 0);
+
+  const names = new Map([["auntie parry", "DDB-CHR-CORE-001"], ["quill", QUILL], ["quill the test examiner", QUILL]]);
+  const { dossier, voice, indexEntry } = personnelRecords(drops.fighters.find(({ catalogId }) => catalogId === QUILL).fighter, QUILL, names);
+  assert.equal(dossier.relationships[0].targetId, "DDB-CHR-CORE-001");
+  assert.deepEqual(dossier.conversations[0].turns.map((turn) => turn.speakerId), [QUILL, "DDB-CHR-CORE-001", QUILL]);
+  assert.equal(dossier.profile.classified.length, 2);
+  assert.equal(voice.lines[0].context, "victory");
+  assert.deepEqual(voice.rivals, ["DDB-CHR-CORE-001"]);
+  assert.equal(indexEntry.name, "Quill the Test Examiner");
+});
+
+test("card errata are laid over the published model by the printing build: only the named fields change", async () => {
+  const { execFileSync } = await import("node:child_process");
+  const out = execFileSync(process.execPath, ["--input-type=module", "-e", `
+    process.env.PAPERFU_ADDITIONS_DIR = ${JSON.stringify(ADDITIONS)};
+    const { readDropIns } = await import("./scripts/drop-ins/read.mjs");
+    const { dropInEntries } = await import("./engine/content/drop-ins.mjs");
+    console.log(JSON.stringify(dropInEntries(readDropIns("errata")).map(({ entry }) => entry.catalogId)));`], { cwd: new URL("..", import.meta.url), encoding: "utf8" });
+  assert.ok(JSON.parse(out).includes("DDB-ATK-CORE-001"));
+  const { modelsWithErrata } = await import("../engine/content/drop-ins.mjs");
+  const models = read("content/editions/second-printing/source/published-models.json").models;
+  const files = (await import("#drop-ins/errata")).default;
+  const patched = modelsWithErrata(models, files, (set) => !set.effectProgram);
+  const before = models.find((model) => model.sourceCatalogId === "DDB-ATK-CORE-001");
+  const after = patched.find((model) => model.sourceCatalogId === "DDB-ATK-CORE-001");
+  assert.deepEqual([after.cost, after.flavor, after.power, after.rules, after.sourceCatalogId], [3, "Escalated, at a discount.", before.power, before.rules, "DDB-ATK-CORE-001"]);
+  assert.equal(patched.find((model) => model.sourceCatalogId === "DDB-ATK-CORE-003"), models.find((model) => model.sourceCatalogId === "DDB-ATK-CORE-003"), "an errata needing a new engine rule is not applied");
+  assert.equal(patched.find((model) => model.sourceCatalogId === "DDB-ATK-CORE-002").guard, models.find((model) => model.sourceCatalogId === "DDB-ATK-CORE-002").guard);
+  // The build itself, in check mode, against the temporary folder: it reads the errata and still builds.
+  const report = execFileSync(process.execPath, ["scripts/build-second-printing.mjs", "--check"], { cwd: new URL("..", import.meta.url), encoding: "utf8", env: { ...process.env, PAPERFU_ADDITIONS_DIR: ADDITIONS } });
+  assert.match(report, /Second Printing: \d+ cards/);
 });
 
 // ---------- Story packages and art ----------

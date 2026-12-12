@@ -6,7 +6,8 @@ import { EXAMINER_ACTORS } from "./examiner-actors";
 
 export type ArtCard = { name: string; catalogId: string; image?: string | null; cardType?: string; edition?: string };
 
-const fighterIllustrationModules = import.meta.glob<string>("./assets/fighters/*/portrait.webp", { eager: true, query: "?url", import: "default" });
+// The roster's portraits, and those of fighters dropped in content/additions/fighters/<slug>/ (docs/content/README.md).
+const fighterIllustrationModules = import.meta.glob<string>(["./assets/fighters/*/portrait.webp", "../content/additions/fighters/*/portrait.webp"], { eager: true, query: "?url", import: "default" });
 const FIGHTER_ILLUSTRATION_BY_SLUG = Object.fromEntries(
   Object.entries(fighterIllustrationModules).map(([path, url]) => [path.split("/").at(-2), url]),
 );

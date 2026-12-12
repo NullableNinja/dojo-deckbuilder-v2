@@ -4,10 +4,12 @@ import { readFileSync } from "node:fs";
 import { loadGameData } from "../engine/rules-loader.mjs";
 import { createSecondPrintingData } from "../engine/second-printing-game.mjs";
 import { createSecondPrintingModeGame } from "../engine/game-factory.mjs";
+import { baseRosterData } from "./fixtures/base-roster.mjs";
 
 const read = (file) => JSON.parse(readFileSync(new URL(`../content/editions/second-printing/${file}`, import.meta.url), "utf8"));
 const runtime = read("runtime.json");
-const base = await loadGameData();
+// The fixture roster (the base 41): seed-picked seats never move when a fighter is dropped in.
+const base = baseRosterData(await loadGameData());
 export const data = createSecondPrintingData(base, { cards: runtime.cards, programs: runtime.programs, statuses: read("statuses.json"), learnedCombos: runtime.learnedCombos });
 export const fighters = base.cards.filter((card) => card.cardType === "Character");
 

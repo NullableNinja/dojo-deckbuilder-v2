@@ -248,7 +248,8 @@ test("each fighter can take Conditioning and exactly one of Fast-tracked or Seco
     assert.equal(ids[1], hasBeltAbility(fighter.catalogId) ? "fast-tracked" : "second-wind");
     counts[hasBeltAbility(fighter.catalogId) ? "belt" : "plain"] += 1;
   }
-  assert.deepEqual(counts, { belt: 21, plain: 20 });
+  // The 41 base fighters split 21 / 20; a fighter dropped in content/additions/fighters/ adds to one side.
+  assert.ok(counts.belt >= 21 && counts.plain >= 20 && counts.belt + counts.plain === FIGHTERS.length, JSON.stringify(counts));
 });
 
 test("a commendation costs one Stamp to open, changes for free, and can be returned only in the same visit", () => {
