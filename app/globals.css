@@ -825,8 +825,6 @@
     .settings-avatar-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
     .settings-profile-actions { grid-column: auto; }
     .search-page-paper-art { min-height: 130px; }
-
-    .site-footer { padding-bottom: 58px; }
   }
   @media (max-width: 600px) {
     .shell { width: calc(100% - 28px); }
@@ -885,9 +883,6 @@
     .settings-current-swatch, .settings-profile-badge { width: fit-content; }
     .accent-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .settings-control-grid { grid-template-columns: 1fr; }
-    .footer-inner { min-height: 190px; align-items: flex-start; flex-direction: column; justify-content: center; gap: 12px; padding-block: 26px; }
-    .footer-inner p { margin: 0; }
-    .footer-inner > span { font-size: 8px; }
     .back-to-top { right: 14px; bottom: 73px; }
   }
   @media (hover: none), (pointer: coarse) {
@@ -1245,7 +1240,6 @@
 }
 @layer responsive {
   @media (max-width: 860px) {
-    .site-footer { padding-bottom: 0; }
     /* Touch widths: a compact stacked tab (arrow over label) so it fits the 72px gutter the Play ready bar leaves. */
     .back-to-top { bottom: calc(18px + var(--pf-dock-space)); width: 52px; height: 52px; flex-direction: column; gap: 4px; padding: 0; }
     .back-to-top b { font-size: 10px; letter-spacing: .08em; }
