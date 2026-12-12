@@ -16,7 +16,7 @@
 //     without scrolling, and Escape closes it back to the badge.
 //
 //   npm run build && npm run shell:check
-//   npm run shell:check -- --base http://localhost:4700/dojo-deckbuilder-v2/   (an already running server)
+//   npm run shell:check -- --base http://localhost:4700/dojo-deckbuilder/   (an already running server)
 import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
 import { createServer } from "node:net";
@@ -49,7 +49,7 @@ async function serve() {
     child.stdout.on("data", (chunk) => { if (String(chunk).includes(String(port))) { clearTimeout(timer); resolve(); } });
     child.on("exit", (code) => reject(new Error(`vite preview exited ${code}`)));
   });
-  return { base: `http://localhost:${port}/dojo-deckbuilder-v2/`, stop: () => child.kill() };
+  return { base: `http://localhost:${port}/dojo-deckbuilder/`, stop: () => child.kill() };
 }
 
 const server = flag("--base") ? { base: flag("--base"), stop: () => {} } : await serve();

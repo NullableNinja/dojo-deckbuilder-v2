@@ -1,12 +1,12 @@
 // Measures every character card in the dev harness (character-cards-dev.html): no visible text under 10 px, no text
 // overflowing its card, every stat with its word, in both themes. Run with `npm run dev` going:
-//   node scripts/character-card-check.mjs [base-url]   (default http://localhost:5173/dojo-deckbuilder-v2/)
+//   node scripts/character-card-check.mjs [base-url]   (default http://localhost:5173/dojo-deckbuilder/)
 // Writes a summary and exits 1 on any failure.
 import { createRequire } from "node:module";
 
 const { chromium } = createRequire(import.meta.url)("playwright");
 
-const base = process.argv[2] ?? "http://localhost:5173/dojo-deckbuilder-v2/";
+const base = process.argv[2] ?? "http://localhost:5173/dojo-deckbuilder/";
 const browser = await chromium.launch();
 let failures = 0;
 for (const theme of ["light", "dark"]) {

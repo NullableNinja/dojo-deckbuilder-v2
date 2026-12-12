@@ -190,9 +190,9 @@ test("every record name the code uses is in the record list", () => {
   const missing = [];
   for (const { path, text } of sources) {
     const names = [
-      ...[...text.matchAll(/["`]dojo-deckbuilder-v2:([a-z0-9._-]*)/g)].map((match) => match[1]),
-      ...[...text.matchAll(/usePageTab\([^,]+,\s*"([^"]+)"/g)].map((match) => match[1].replace(/^dojo-deckbuilder-v2:/, "")),
-      ...[...text.matchAll(/_KEY\s*=\s*"([a-z0-9][a-z0-9._:-]+)"/g)].map((match) => match[1].replace(/^dojo-deckbuilder-v2:/, "")),
+      ...[...text.matchAll(/\bsaveKey\(["`]([a-z0-9._-]*)/g)].map((match) => match[1]),
+      ...[...text.matchAll(/usePageTab\([^,]+,\s*"([^"]+)"/g)].map((match) => match[1].replace(/^paper-fu:/, "")),
+      ...[...text.matchAll(/_KEY\s*=\s*"([a-z0-9][a-z0-9._:-]+)"/g)].map((match) => match[1].replace(/^paper-fu:/, "")),
     ];
     for (const name of names) if (!NOT_RECORDS.has(name) && !recordSpec(name, "local") && !recordSpec(name, "visit")) missing.push(`${name} (${path})`);
   }

@@ -174,7 +174,7 @@ See the generated table in §1 (the "none" row). Steve is delivery order 1; the 
 - **Canvas:** 1147 x 1372 px (or 2x), transparent PNG, facing right, feet on `groundAnchorY` 1360, the same scale
   and baseline in every pose.
 - **Steve's reference:** his card art,
-  `https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/main/app/assets/cards/characters/some-guy-named-steve.webp`,
+  `https://github.com/NullableNinja/dojo-deckbuilder/blob/main/app/assets/cards/characters/some-guy-named-steve.webp`,
   and his portrait, `app/assets/fighters/some-guy-named-steve/portrait.webp`. His card name is "Some guy named Steve"
   (`DDB-CHR-CORE-033`).
 - **Master names:** `art-sources/sprites/<fighter slug>/NN-<pose>.png`, for example

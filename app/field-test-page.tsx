@@ -48,6 +48,7 @@ import { logBeforeReel } from "./auto-continue";
 import { ChainTicker, handFloorNote, liveLine, OrdersLog, OrdersSheet, OrdersTally, StopCard } from "./ladder-orders-ui";
 import { currentWorldFlags } from "./world-state.ts";
 
+import { saveKey } from "./save-manifest.ts";
 type Card = { catalogId: string; name: string; cardType: string; stats?: Record<string, string> };
 const CARDS = (cardsJson as unknown as { cards: Card[] }).cards;
 const BY_ID = new Map(CARDS.map((card) => [card.catalogId, card]));
@@ -64,7 +65,7 @@ const TIMESHEET_CARRY = economy.timesheetRules?.carryDays ?? 0;
 const shortName = fighterShortName;
 
 const reelFighter = (reel: Reel, side: 0 | 1) => ({ card: BY_ID.get(reel.ids[side]) as unknown as ArtCard, name: shortName(reel.ids[side]), maxHp: reel.maxHp[side] });
-const WATCH_KEY = "dojo-deckbuilder-v2:paper-fu-field-test-watch";
+const WATCH_KEY = saveKey("paper-fu-field-test-watch");
 const readWatch = () => { try { return saveStorage.getItem(WATCH_KEY) !== "off"; } catch { return true; } };
 const writeWatch = (on: boolean) => { try { saveStorage.setItem(WATCH_KEY, on ? "on" : "off"); } catch { /* a per-browser convenience only */ } };
 

@@ -4,11 +4,12 @@ import { useState } from "react";
 import type { OwnershipLook } from "./collection";
 import { visitStorage } from "./save-store.ts";
 
+import { saveKey } from "./save-manifest.ts";
 export type OwnershipFilter = "all" | "filed" | "unfiled" | "foil";
 export const OWNERSHIP_FILTERS: { id: OwnershipFilter; label: string }[] = [
   { id: "all", label: "All" }, { id: "filed", label: "Filed" }, { id: "unfiled", label: "Unfiled" }, { id: "foil", label: "Foil" },
 ];
-const KEY = "dojo-deckbuilder-v2:paper-fu-collection-filter";
+const KEY = saveKey("paper-fu-collection-filter");
 
 function readFilter(): OwnershipFilter {
   try {

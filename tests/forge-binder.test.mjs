@@ -15,7 +15,7 @@ const NOW = "2026-12-06T10:00:00.000Z";
 const seeded = (seed = 1) => () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
 const design = (name, patch = {}) => cleanDesign({ ...blankDesign(), name, ...patch });
 const memory = (entries = {}) => { const map = new Map(Object.entries(entries)); return { getItem: (key) => map.get(key) ?? null, setItem: (key, value) => map.set(key, value), map }; };
-const PREFIX = "dojo-deckbuilder-v2:";
+const PREFIX = "paper-fu:";
 /** A binder holding these designs, saved one after another (the last saved is first). */
 function binderOf(names, random = seeded()) {
   return names.reduce((binder, name) => saveDesign(binder, design(name), { now: NOW, random }).binder, emptyBinder());

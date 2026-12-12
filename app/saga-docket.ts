@@ -5,12 +5,13 @@
 import { indexPackage } from "../engine/story/package.mjs";
 import { saveStorage } from "./save-store.ts";
 import { docketFor, type Docket } from "./saga-docket-words.ts";
+import { saveKey } from "./save-manifest.ts";
 export type { Docket };
 
 type Json = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 const ROOT = "../content/story/packages/";
 const META = import.meta.glob<Json>(["../content/story/packages/*/package.json", "../content/story/packages/*/arcs/*.json", "../content/story/packages/*/chapters/*/chapter.json"], { eager: true, import: "default" });
-const SAGA_RECORD = "dojo-deckbuilder-v2:paper-fu-story-saga-v1";
+const SAGA_RECORD = saveKey("paper-fu-story-saga-v1");
 
 
 let outline: ReturnType<typeof indexPackage> | null = null;
