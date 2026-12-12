@@ -9,6 +9,7 @@ import { CardInspector } from "./card-inspector";
 import type { ReadTarget } from "./pack-reading";
 import { PERSONAL_STORAGE_KEYS, readStoredList, writeStoredList } from "./personal-record";
 import { dossierEntry, usePrograms, type ProofCard } from "./second-printing-dossier";
+import { PROGRAM_REVISION, PROGRAM_SOURCE, programEntry } from "./program-entry";
 import "./foil.css";
 import "./pack-card-dossier.css";
 
@@ -75,9 +76,9 @@ export function PackCardDossier({ target, from, note, positionLabel, previousNam
     card={dossierEntry(proof, null, undefined)}
     imageUrl=""
     face={<CardFace card={proof} size="lg" finish={target.foil ? "foil" : "plain"} stampKey={target.key} className="pack-dossier-face" price />}
-    effectEntry={{ name: proof.name, effects: (programs?.[proof.catalogId] ?? []) as never }}
-    effectRevision={programs ? "Current rules" : "loading…"}
-    effectSource="editions/second-printing/effects.json"
+    effectEntry={programEntry(proof.name, programs?.[proof.catalogId])}
+    effectRevision={programs ? PROGRAM_REVISION : "loading…"}
+    effectSource={PROGRAM_SOURCE}
     fieldData={false}
     edition="second-printing"
     saved={binder.saved} onToggleSaved={binder.toggle}

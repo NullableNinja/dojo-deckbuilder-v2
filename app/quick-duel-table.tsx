@@ -43,6 +43,7 @@ import { FIRST_MATCH_TOUR } from "./tour/tours.ts";
 import { skipOrientation } from "./orientation-launch.ts";
 import { EventVerdict } from "./match-verdicts";
 import { isRetiredSave } from "./retired-match.ts";
+import { PROGRAM_REVISION, PROGRAM_SOURCE, sessionProgramEntry, type ProgramSource } from "./program-entry.ts";
 import { RetiredMatchNotice } from "./retired-match-notice";
 import { DUEL_SAVE_KEY, finishSavedDuel, markUnattended } from "./auto-runner";
 import { liveBout, type LiveOrigin, type ReleaseMode } from "./live-bout.ts";
@@ -318,6 +319,9 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [deskView, setDeskView] = useState<DeskView | null>(null);
   const [inspected, setInspected] = useState<MatCard | null>(null);
+  // The inspected card's Technique Breakdown: the program this session's engine runs for it, the one the Card Library shows.
+  const inspectedEntry = inspected ? sessionProgramEntry(game as unknown as ProgramSource, inspected) : undefined;
+  const inspectedProgram = inspectedEntry ? { effectEntry: inspectedEntry, effectRevision: PROGRAM_REVISION, effectSource: PROGRAM_SOURCE } : {};
   const [logOpen, setLogOpen] = useState(false);
   const moreMenu = useRef<HTMLDetailsElement>(null);
   /** Picking from "More" folds the menu away (left open, it covers Market and Leave the mat) and leaves focus on "More",
@@ -778,7 +782,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
       : <ChoiceDialog game={game} pending={dialogChoice} zones={zonePreview.current} onChoose={choose} />)}
     {offerSheetOpen && <ComboOfferSheet key={offerSheet.offers[0]?.instanceId} sheet={offerSheet} eyebrow="Breakthrough · offered once this match" title="Breakthrough!" prompt={`You performed the pattern of ${offerSheet.offers[0]?.name ?? "a Combo"}. Learn it free now, or close this and open the chip again before it lapses. Once it passes, it is not offered again this match.`} onAnswer={(action) => { setOfferOpen(false); act(action); }} onLater={() => setOfferOpen(false)} />}
     {logOpen && <FightLogDialog transcript={<CommentaryTranscript lines={commentary} />} onClose={() => setLogOpen(false)}>{autoLog ? <AutoLogLines lines={autoLog} /> : log.map((line, index) => <li key={`${index}-${line}`}>{line}</li>)}</FightLogDialog>}
-    {inspected && <Suspense fallback={null}><CardInspector card={inspected as never} imageUrl={artistUrl(inspected) ?? cardPlaceholderUrl} face={isDigitalCard(inspected) ? <CardPicture card={inspected} lazy={false} price /> : inspected.cardType === "Character" ? <CharacterCard fighter={inspected as unknown as CharacterCardData} lazy={false} /> : undefined} edition={isDigitalCard(inspected) ? "second-printing" : undefined} saved={false} positionLabel="Quick Duel card" onToggleSaved={() => undefined} onClose={() => setInspected(null)} /></Suspense>}
+    {inspected && <Suspense fallback={null}><CardInspector card={inspected as never} imageUrl={artistUrl(inspected) ?? cardPlaceholderUrl} face={isDigitalCard(inspected) ? <CardPicture card={inspected} lazy={false} price /> : inspected.cardType === "Character" ? <CharacterCard fighter={inspected as unknown as CharacterCardData} lazy={false} /> : undefined} edition={isDigitalCard(inspected) ? "second-printing" : undefined} {...inspectedProgram} saved={false} positionLabel="Quick Duel card" onToggleSaved={() => undefined} onClose={() => setInspected(null)} /></Suspense>}
   </main></WearTableContext.Provider></SeatContext.Provider>;
 }
 

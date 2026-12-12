@@ -16,6 +16,7 @@ import { CARD_PRINTS, pickCardPrint, printOf, useCardLook, type CardPrint } from
 import { navigate, replaceRoute } from "./routing";
 import { PriceExplainer, WearGlyph } from "./durability-parts";
 import { dossierEntry, usePrograms, type ProofCard } from "./second-printing-dossier";
+import { PROGRAM_REVISION, PROGRAM_SOURCE, programEntry } from "./program-entry";
 import "./second-printing-page.css";
 import { Term } from "./term";
 
@@ -179,9 +180,9 @@ function Dossier({ card, cards, runs, series, starter, owned, foil, binder, onOp
     card={dossierEntry(card, runs, series)}
     imageUrl=""
     face={<CardFace card={card} size="lg" finish={foil ? "foil" : undefined} stampKey={stampKeyOf(card)} className="sp-detail-face" price />}
-    effectEntry={{ name: card.name, effects: (program ?? []) as never }}
-    effectRevision={programs ? "Current rules" : "loading…"}
-    effectSource="editions/second-printing/effects.json"
+    effectEntry={programEntry(card.name, program)}
+    effectRevision={programs ? PROGRAM_REVISION : "loading…"}
+    effectSource={PROGRAM_SOURCE}
     edition="second-printing"
     saved={Boolean(binder?.savedIds.has(key))}
     onToggleSaved={() => binder?.toggle(key)}

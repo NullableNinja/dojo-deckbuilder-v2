@@ -155,3 +155,36 @@ test("the places that hold an entry can take a retired one out", async () => {
   removeDuel("d1");
   assert.deepEqual(duelEntries(), [], "the postcard list's Remove");
 });
+
+// Cut-over M12 step 4a: the mat's card Dossier shows a Second Printing card's own effect program (the one its engine
+// runs, and the one the Card Library shows), never the First Printing registry record of the same catalog ID.
+test("the mat's Dossier shows each Market card's own Second Printing program, never a First Printing registry record", async () => {
+  const { programEntry, sessionProgramEntry } = await import("../app/program-entry.ts");
+  const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
+  const library = read("../content/editions/second-printing/effects.json").programs;
+  const registry = read("../app/data/card-effects.json").cards;
+  let differs = 0, checked = 0;
+  for (const seed of [41, 42, 43]) {
+    const session = new EngineSession({ ...setupIn("second-printing"), seed });
+    assert.equal(session.setup.edition, "second-printing");
+    assert.ok(session.game.market.length > 0, `seed ${seed}: a Market is dealt`);
+    for (const card of session.game.market) {
+      const entry = sessionProgramEntry(session.game, card);
+      assert.ok(entry, `${card.catalogId} has a program`);
+      assert.deepEqual(entry, programEntry(card.name, library[card.catalogId]), `${card.catalogId}: the Card Library's breakdown`);
+      assert.ok(entry.effects.length > 0, `${card.catalogId}: a non-empty breakdown`);
+      const old = registry[card.catalogId];
+      if (old?.effects?.length) { assert.notDeepEqual(entry.effects, old.effects, `${card.catalogId}: not the First Printing record`); differs += 1; }
+      checked += 1;
+    }
+  }
+  assert.ok(checked >= 15 && differs > 0, `${checked} Market cards checked, ${differs} sharing an ID with a First Printing record`);
+  // A fighter has no program and keeps the Dossier's own text.
+  const session = new EngineSession(setupIn("second-printing"));
+  assert.equal(sessionProgramEntry(session.game, { catalogId: FIGHTERS[0], name: "fighter" }), undefined);
+  // The mat hands the Dossier this entry, with the Library's source and revision lines.
+  const mat = readFileSync(new URL("../app/quick-duel-table.tsx", import.meta.url), "utf8");
+  assert.match(mat, /sessionProgramEntry\(game as unknown as ProgramSource, inspected\)/);
+  assert.match(mat, /\{ effectEntry: inspectedEntry, effectRevision: PROGRAM_REVISION, effectSource: PROGRAM_SOURCE \}/);
+  assert.match(mat, /\{\.\.\.inspectedProgram\} saved=\{false\} positionLabel="Quick Duel card"/);
+});

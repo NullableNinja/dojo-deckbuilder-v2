@@ -259,94 +259,136 @@ test("a run copies the Forge Five when it starts: editing the binder afterwards 
   assert.deepEqual(runForgeFive(newRun(FIGHTER, 53)), { specs: [], on: false }, "an older run or no Forge Five");
 });
 
-// Cut-over M5 (docs/second-printing-cutover-plan.md): a run records its printing when it starts and deals every find,
-// Locker Key, elite reward, shredder and incident from it; its bouts play in it; an older run finishes in the First.
-test("a whole seeded run draws its finds from the printing it started in, on each printing, with real (Second Printing) bouts", async () => {
-  const { marketFor, equipmentFor } = await import("../app/run-kit.ts");
-  const { runEdition, runCardName } = await import("../app/field-test.ts");
-  for (const edition of ["first-printing", "second-printing"]) {
-    let run = newRun(FIGHTER, 909, "2026-12-12T00:00:00.000Z", 0, null, [], edition);
-    assert.equal(runEdition(run), edition);
-    const market = new Set(marketFor(edition).map((card) => card.catalogId));
-    const lockers = new Set(equipmentFor(edition).map((card) => card.catalogId));
-    const table = withEdition({ tempo: true, locations: false, balancedMarket: true, houseRules: [] }, edition);
-    let bouts = 0;
-    for (let guard = 0; guard < 400 && run.status === "active"; guard += 1) {
-      const stop = currentStop(run);
-      if (!isFight(stop.kind)) { run = clearStop(run); continue; }
-      const setup = boutSetup(run);
-      const session = new EngineSession({ mode: "quick-duel", seed: setup.seed, fighters: [setup.fighterId, setup.opponentId], humanSeats: [], rulesVersion: "test", difficulty: setup.difficulty, position: setup.position, event: setup.event, table });
-      for (let step = 0; step < 3000 && session.game.winner === null; step += 1) session.stepBots(200);
-      assert.notEqual(session.game.winner, null, `${edition}: the bout at stop ${run.stop} finished`);
-      // The First Printing is retired (cut-over M12): a run that started in it still draws its finds from it, but its
-      // bouts are new matches, and a new match always deals the Second Printing.
-      assert.equal(session.setup.edition, "second-printing", "every bout is dealt in the Second Printing");
-      bouts += 1;
-      // Filed as a win, so the whole Ladder is walked whatever the bots did.
-      run = recordBout(run, { stop: run.stop, won: true, hpAfter: Math.max(1, Math.min(run.hp, session.game.players[0].hp || run.hp)), opponentId: opponentFor(run), auto: true });
+// Cut-over M12 (step 4a): every run deals the Second Printing. Its finds, Locker Keys, elite rewards, shredder and
+// incidents draw from the Second Printing by data rule, its bouts play in it, and its cards are named from it. A run
+// started on the First Printing (recorded, or from before runs recorded a printing) simply continues on the Second.
+test("a whole seeded run draws its finds from the Second Printing, with Second Printing bouts", async () => {
+  const { RUN_EQUIPMENT, RUN_MARKET, cardName } = await import("../app/run-kit.ts");
+  let run = newRun(FIGHTER, 909, "2026-12-12T00:00:00.000Z");
+  assert.equal(run.edition, "second-printing", "a new run records the printing it is dealt");
+  const market = new Set(RUN_MARKET.map((card) => card.catalogId));
+  const lockers = new Set(RUN_EQUIPMENT.map((card) => card.catalogId));
+  const table = withEdition({ tempo: true, locations: false, balancedMarket: true, houseRules: [] }, "second-printing");
+  let bouts = 0;
+  for (let guard = 0; guard < 400 && run.status === "active"; guard += 1) {
+    const stop = currentStop(run);
+    if (!isFight(stop.kind)) { run = clearStop(run); continue; }
+    const setup = boutSetup(run);
+    const session = new EngineSession({ mode: "quick-duel", seed: setup.seed, fighters: [setup.fighterId, setup.opponentId], humanSeats: [], rulesVersion: "test", difficulty: setup.difficulty, position: setup.position, event: setup.event, table });
+    for (let step = 0; step < 3000 && session.game.winner === null; step += 1) session.stepBots(200);
+    assert.notEqual(session.game.winner, null, `the bout at stop ${run.stop} finished`);
+    assert.equal(session.setup.edition, "second-printing", "every bout is dealt in the Second Printing");
+    bouts += 1;
+    // Filed as a win, so the whole Ladder is walked whatever the bots did.
+    run = recordBout(run, { stop: run.stop, won: true, hpAfter: Math.max(1, Math.min(run.hp, session.game.players[0].hp || run.hp)), opponentId: opponentFor(run), auto: true });
+  }
+  assert.equal(run.status, "won", "the run reaches the top");
+  assert.ok(bouts >= FLOORS.length, `${bouts} bouts`);
+  for (const id of run.added) assert.ok(market.has(id), `added ${id} is a Second Printing Market card`);
+  for (const id of run.equipment) assert.ok(lockers.has(id), `Locker ${id} is Second Printing Equipment`);
+  assert.ok(run.added.length + run.equipment.length > 0, "the run took finds");
+  for (const id of [...run.added, ...run.equipment]) assert.notEqual(cardName(id), id, `${id} is named`);
+});
+
+test("a run started on the First Printing continues on the Second Printing: the same finds as a Second Printing run", async () => {
+  const { RUN_EQUIPMENT, RUN_MARKET } = await import("../app/run-kit.ts");
+  const market = new Set(RUN_MARKET.map((card) => card.catalogId));
+  const fresh = newRun(FIGHTER, 77, "2026-12-01T00:00:00.000Z");
+  const { edition: _edition, ...unrecorded } = fresh;
+  const recorded = { ...fresh, edition: "first-printing" };
+  for (const [name, old] of Object.entries({ unrecorded, recorded })) {
+    assert.ok(RUN_EQUIPMENT.some((card) => card.catalogId === eliteReward(old)), `${name}: an elite drops Second Printing Equipment`);
+    assert.equal(eliteReward(old), eliteReward(fresh), `${name}: the recorded printing is ignored`);
+    let dealt = 0;
+    for (let stop = 0; stop < STOPS.length; stop += 1) {
+      const offers = offersFor({ ...old, stop });
+      assert.deepEqual(offers, offersFor({ ...fresh, stop }), `${name}: stop ${stop} deals as a Second Printing run does`);
+      for (const offer of offers) if (offer.catalogId && offer.boon !== "shred") { dealt += 1; assert.ok(market.has(offer.catalogId), `${offer.catalogId} is a Second Printing card`); }
     }
-    assert.equal(run.status, "won", `${edition}: the run reaches the top`);
-    assert.ok(bouts >= FLOORS.length, `${edition}: ${bouts} bouts`);
-    for (const id of run.added) assert.ok(market.has(id), `${edition}: added ${id} is a card of its printing`);
-    for (const id of run.equipment) assert.ok(lockers.has(id), `${edition}: Locker ${id} is Equipment of its printing`);
-    assert.ok(run.added.length + run.equipment.length > 0, `${edition}: the run took finds`);
-    const named = runCardName(run);
-    for (const id of [...run.added, ...run.equipment]) assert.notEqual(named(id), id, `${edition}: ${id} is named from its printing`);
+    assert.ok(dealt > 0, `${name}: the old run's stops dealt cards`);
   }
 });
 
-test("a run saved before runs recorded a printing finishes in the First Printing", async () => {
-  const { runEdition, eliteReward } = await import("../app/field-test.ts");
-  const { equipmentFor, marketFor } = await import("../app/run-kit.ts");
-  const firstMarket = new Set(marketFor("first-printing").map((card) => card.catalogId));
-  const secondOnly = marketFor("second-printing").filter((card) => !firstMarket.has(card.catalogId)).map((card) => card.catalogId);
-  assert.ok(secondOnly.length > 0, "the printings differ");
-  const { edition: _edition, ...old } = newRun(FIGHTER, 77, "2026-12-01T00:00:00.000Z");
-  assert.equal(runEdition(old), "first-printing");
-  const firstLockers = new Set(equipmentFor("first-printing").map((card) => card.catalogId));
-  assert.ok(firstLockers.has(eliteReward(old)));
-  let dealt = 0;
-  for (let stop = 0; stop < STOPS.length; stop += 1) for (const offer of offersFor({ ...old, stop })) if (offer.catalogId && offer.boon !== "shred") { dealt += 1; assert.ok(firstMarket.has(offer.catalogId), `${offer.catalogId} is a First Printing card`); }
-  assert.ok(dealt > 0, "the old run's stops dealt cards");
+test("an old run's kit keeps the Second Printing card of each catalog ID and drops, by data, an ID it does not deal there", async () => {
+  const { RUN_EQUIPMENT, RUN_MARKET, secondPrintingKit } = await import("../app/run-kit.ts");
+  const { readFieldTest } = await import("../app/field-test.ts");
+  const { FIELD_TEST_KEY } = await import("../app/field-test-status.ts");
+  const { resetSaveBackends, setSaveBackend } = await import("../app/save-store.ts");
+  const cards = JSON.parse((await import("node:fs")).readFileSync(new URL("../app/data/cards.json", import.meta.url), "utf8")).cards;
+  const market = new Set(RUN_MARKET.map((card) => card.catalogId));
+  const lockers = new Set(RUN_EQUIPMENT.map((card) => card.catalogId));
+  // Picked by data: a Second Printing Market card, its Equipment, a catalog card the Second Printing Market does not
+  // deal (every First Printing Technique and Item ID is dealt there, so a card of another type), and a Second Printing
+  // Market card that is not its Equipment.
+  const kept = RUN_MARKET[0].catalogId;
+  const keptLocker = RUN_EQUIPMENT[0].catalogId;
+  const notDealt = cards.find((card) => card.cardType !== "Character" && !market.has(card.catalogId)).catalogId;
+  const notEquipment = RUN_MARKET.find((card) => !lockers.has(card.catalogId)).catalogId;
+  const old = { ...newRun(FIGHTER, 61, "2026-12-01T00:00:00.000Z"), edition: "first-printing", added: [kept, notDealt, kept], equipment: [keptLocker, notEquipment] };
+  assert.deepEqual(secondPrintingKit(old).added, [kept, kept]);
+  assert.deepEqual(secondPrintingKit(old).equipment, [keptLocker]);
+  const fresh = newRun(FIGHTER, 61);
+  assert.equal(secondPrintingKit(fresh), fresh, "a Second Printing kit is unchanged");
+  // Read back from the device, and carried into a bout.
+  const data = new Map([[FIELD_TEST_KEY, JSON.stringify({ run: old, best: {} })]]);
+  setSaveBackend("local", () => ({ get length() { return data.size; }, key: (index) => [...data.keys()][index] ?? null, getItem: (key) => data.get(key) ?? null, setItem: (key, value) => { data.set(key, String(value)); }, removeItem: (key) => { data.delete(key); } }));
+  try {
+    const { run } = readFieldTest();
+    assert.deepEqual(run.added, [kept, kept]);
+    assert.deepEqual(run.equipment, [keptLocker]);
+    assert.equal(run.edition, "first-printing", "the recorded printing stays readable");
+  } finally { resetSaveBackends(); }
+  const bout = boutSetup({ ...old, stop: STOPS.findIndex((stop) => stop.kind === "bout") });
+  assert.ok(!bout.position.seats[0].deck.includes(notDealt), "a bout never deals an ID the Second Printing Market does not");
+  assert.ok(!bout.position.seats[0].equipment.includes(notEquipment), "nor equips a card that is not its Equipment");
 });
 
 // ---- Reconciled from the sp-cutover-2 branch ---------------------------------------------------------------------------
 
-test("neither printing's run market offers the starter deck (the rewritten starters joined the Second Printing pack in M1)", async () => {
-  const { marketFor } = await import("../app/run-kit.ts");
+test("the run market never offers the starter deck (the rewritten starters joined the Second Printing pack in M1)", async () => {
+  const { RUN_MARKET } = await import("../app/run-kit.ts");
   const starters = new Set(JSON.parse((await import("node:fs")).readFileSync(new URL("../app/data/game-definition.json", import.meta.url), "utf8")).starterDeck.map((entry) => entry.catalogId));
-  for (const edition of ["first-printing", "second-printing"]) assert.ok(marketFor(edition).every((card) => !starters.has(card.catalogId)), edition);
+  assert.ok(RUN_MARKET.every((card) => !starters.has(card.catalogId)));
   for (let seed = 1; seed <= 60; seed += 1) for (const kind of ["boon", "supply", "vending"]) {
-    const run = { ...newRun(FIGHTER, seed, undefined, 0, null, [], "second-printing"), stop: STOPS.findIndex((stop) => stop.kind === kind) };
+    const run = { ...newRun(FIGHTER, seed), stop: STOPS.findIndex((stop) => stop.kind === kind) };
     for (const offer of offersFor(run)) if (offer.boon !== "shred") assert.ok(!starters.has(offer.catalogId), `${offer.label} is not a starter`);
   }
 });
 
-test("a Second Printing run names its shredder offers and gamble outcomes in the Second Printing", async () => {
-  const { cardNameIn } = await import("../app/run-kit.ts");
+test("a run names its shredder offers and gamble outcomes in the Second Printing", async () => {
+  const { cardName } = await import("../app/run-kit.ts");
+  const spNames = new Map(JSON.parse((await import("node:fs")).readFileSync(new URL("../content/editions/second-printing/runtime.json", import.meta.url), "utf8")).cards.map((card) => [card.catalogId, card.name]));
   let shredSeen = false;
   for (let seed = 1; seed <= 200 && !shredSeen; seed += 1) {
-    const offer = offersFor({ ...newRun(FIGHTER, seed, undefined, 0, null, [], "second-printing"), stop: STOPS.findIndex((stop) => stop.kind === "boon") }).find((entry) => entry.boon === "shred");
-    if (offer) { assert.equal(offer.label, `Shredder: ${cardNameIn(offer.catalogId, "second-printing")}`); shredSeen = true; }
+    const offer = offersFor({ ...newRun(FIGHTER, seed), stop: STOPS.findIndex((stop) => stop.kind === "boon") }).find((entry) => entry.boon === "shred");
+    if (offer) { assert.equal(offer.label, `Shredder: ${spNames.get(offer.catalogId)}`); shredSeen = true; }
   }
   assert.ok(shredSeen);
   for (let seed = 1; seed <= 80; seed += 1) {
-    const run = { ...newRun(FIGHTER, seed, undefined, 0, null, [], "second-printing"), stop: STOPS.findIndex((stop) => stop.kind === "event") };
+    const run = { ...newRun(FIGHTER, seed), stop: STOPS.findIndex((stop) => stop.kind === "event") };
     const incident = incidentFor(run);
     const index = incident.choices.findIndex((choice) => choice.effects.gamble && (choice.effects.gamble.win.card || choice.effects.gamble.win.equipment || choice.effects.gamble.lose.card || choice.effects.gamble.lose.equipment));
     if (index < 0) continue;
     const after = chooseIncident(run, index);
-    for (const id of [...after.added, ...after.equipment]) assert.ok(after.notice.text.includes(cardNameIn(id, "second-printing")), after.notice.text);
+    for (const id of [...after.added, ...after.equipment]) assert.ok(after.notice.text.includes(cardName(id)), after.notice.text);
     return;
   }
 });
 
-test("Standing Orders value a card as the run's printing prints it", async () => {
+test("Standing Orders value a card as the Second Printing prints it; a card it does not print is worth nothing", async () => {
   const { styleCardScore } = await import("../app/ladder-orders.ts");
-  const { marketFor } = await import("../app/run-kit.ts");
-  const first = new Map(marketFor("first-printing").map((card) => [card.catalogId, card]));
-  const shared = marketFor("second-printing").filter((card) => first.has(card.catalogId));
-  assert.ok(shared.some((card) => styleCardScore(card.catalogId, "balanced", "second-printing") !== styleCardScore(card.catalogId, "balanced", "first-printing")));
+  const { RUN_MARKET } = await import("../app/run-kit.ts");
+  const { cardScore } = await import("../engine/bots.mjs");
+  const cards = JSON.parse((await import("node:fs")).readFileSync(new URL("../app/data/cards.json", import.meta.url), "utf8")).cards;
+  const sp = new Set(JSON.parse((await import("node:fs")).readFileSync(new URL("../content/editions/second-printing/runtime.json", import.meta.url), "utf8")).cards.map((card) => card.catalogId));
+  const catalogOnly = cards.find((card) => card.cardType !== "Character" && !sp.has(card.catalogId));
+  assert.equal(styleCardScore(catalogOnly.catalogId, "balanced"), 0);
+  // The balanced style tilts nothing, so its score is the printed card's own: the Second Printing card's, where a
+  // catalog ID prints a different card in the canonical catalog.
+  const byId = new Map(cards.map((card) => [card.catalogId, card]));
+  const shared = RUN_MARKET.filter((card) => byId.has(card.catalogId) && cardScore(card, "balanced") !== cardScore(byId.get(card.catalogId), "balanced"));
+  assert.ok(shared.length > 0, "some catalog IDs print different cards");
+  for (const card of shared) assert.equal(styleCardScore(card.catalogId, "balanced"), cardScore(card, "balanced"), card.catalogId);
 });
 
 test("the Ladder deals the Second Printing to everyone now the switch is on", async () => {

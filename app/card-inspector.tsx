@@ -59,7 +59,7 @@ type StructuredEffect = {
   [key: string]: unknown;
 };
 
-type CardEffectEntry = { name?: string; effects?: StructuredEffect[] };
+export type CardEffectEntry = { name?: string; effects?: StructuredEffect[] };
 
 export type CardInspectorProps = {
   card: CardEntry;
