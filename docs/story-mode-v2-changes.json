@@ -4,6 +4,7 @@
   "plan": "docs/story-mode-v2-framework.md",
   "supersedes": "version 1 (Dec 7, docs/story-mode-v2-plan.md, milestones M1a-M4)",
   "status": [
+    "Dec 12, story-v2-m3: the rest of M3's tools. World Changes add pre-bout banter (banter.add). Writers can deliver script.md (npm run story:script; story:check keeps it in step with script.json). Laps change the board: at least 3 spaces each new lap with 'New' tabs, including an optional Carbon challenge that never costs the run. Dice are build pieces: Third and Loaded dice join Slow, Sprint and the wheel, with a face picker and a dominance check in story:check. A dev-only spot picker places spaces on delivered board art. The Arc Ledger (#campaigns/story/ledger) shows every act, arc and chapter with Gold Stars paid and the best run.",
     "Dec 12, later: seasonal and special event sets (owner's ask) ship as data in events/sets/<id>.json, switched on in content or by a date window, layered on or replacing the general pool, with their own perks; fixed per run so replays match; validated and simulated by story:check; the writers' guide explains how to ship a season.",
     "Dec 12, story-v2-next: M3 under way. Bento's arc plays to the end (chapters 2-4 cut from his v1 campaign, generated boards, 18 draft events each marked 'Draft:'). World Changes fire once from data and reach the mat, the Job Board, the Corporate Ladder and Home through engine/world-flags.mjs; scenes show Crossed Paths notes and 'Lead in a later arc' tabs. Parry's chapter 1 is gentle (elite and boss at the lowest difficulty: a weak player wins it about four times in five, measured with real engine bouts). npm run audit:story checks six viewports in both themes and with all story art removed. M2a: all rows delivered except SM2-197 and SM2-210 (the owner's printing call). Open: banter gated on World Changes, the phone-landscape layout, and the app-wide bundle split the M2b budgets need (the front page loads 2.6 MB of card data for every page)."
   ],
@@ -813,10 +814,12 @@
       "baselineSource": "content/story/story-mode.json",
       "target": "≥ 5",
       "milestone": "M3",
-      "verify": "tests/saga-dice.test.mjs",
+      "verify": "tests/story-dice.test.mjs; npm run story:check -- --sim 200 (dice report)",
       "scorecard": [
         7
-      ]
+      ],
+      "status": "delivered",
+      "statusNote": "Five build dice in data, each from a perk: Slow, Sprint, Third (lands with every pair, no pocket that turn), Loaded (pick its face once, then a plain die) and the prize wheel."
     },
     {
       "id": "SM2-052",
@@ -1730,10 +1733,12 @@
       "baselineSource": "content/story/campaigns",
       "target": "2 (JSON, Markdown)",
       "milestone": "M3",
-      "verify": "tests/saga-script-import.test.mjs",
+      "verify": "tests/story-script-md.test.mjs; npm run story:check (script.md matches script.json)",
       "scorecard": [
         12
-      ]
+      ],
+      "status": "delivered",
+      "statusNote": "npm run story:script converts script.md to script.json (and --to-md back); all eight demo scripts round-trip."
     },
     {
       "id": "SM2-110",
@@ -2508,11 +2513,13 @@
       "baselineSource": "docs/story-mode-v2-scorecard.md, measure 1",
       "target": "1 Ledger, 6 acts and the finale",
       "milestone": "M3",
-      "verify": "tests/story-meta.test.mjs (Ledger keeps the heaviest Clause set)",
+      "verify": "tests/story-ledger.test.mjs",
       "scorecard": [
         1,
         2
-      ]
+      ],
+      "status": "partial",
+      "statusNote": "The Ledger lists acts I-VI and the finale, each arc's chapters with Gold Stars paid of possible and the best winning run. Acts II-VI and the finale fill in as the writers' arcs land."
     },
     {
       "id": "SM2-159",
@@ -3464,13 +3471,13 @@
       "baselineSource": "docs/story-mode-v2-framework.md rev 3 §1.3 (Story-internal kinds only)",
       "target": "≥ 4",
       "milestone": "M3",
-      "verify": "tests/story-world.test.mjs (the Job Board posts a World Change's contract only once its flag is set; the Ladder deals its event stop only in a run begun after it)",
+      "verify": "tests/story-world.test.mjs (the Job Board posts a World Change's contract only once its flag is set; the Ladder deals its event stop only in a run begun after it); tests/story-world.test.mjs (banter: a World Change's lines join the pre-match talk only once its flag is set)",
       "scorecard": [
         1,
         7
       ],
       "status": "delivered",
-      "statusNote": "Four kinds show outside Story Mode: the mat's location variant (backdrop and taped note), a Job Board contract, a Corporate Ladder event stop and a Bulletin pinned on Home. Banter lines are not gated yet."
+      "statusNote": "Five kinds show outside Story Mode: the mat's location variant (backdrop and taped note), a Job Board contract, a Corporate Ladder event stop, a Bulletin pinned on Home, and pre-bout banter lines (content/world-banter.json) gated on the World Change's flag."
     },
     {
       "id": "SM2-221",
@@ -3548,11 +3555,13 @@
       "baselineSource": "docs/story-mode-v2-framework.md rev 3 §3.5",
       "target": "≥ 3 per lap",
       "milestone": "M3",
-      "verify": "tests/story-engine-board.test.mjs (lap mutations from data)",
+      "verify": "tests/story-laps.test.mjs; npm run story:check -- --sim 200 (board changes a new lap)",
       "scorecard": [
         2,
         7
-      ]
+      ],
+      "status": "partial",
+      "statusNote": "Every new lap changes at least three spaces (demo median 4): shops restock, a visited event becomes a Carbon challenge, a new event is planted, won fights become training, a door is propped open, plus each chapter's own. Left: a story tile moving to its next anchor waits for anchors in the writers' boards."
     },
     {
       "id": "SM2-226",
@@ -3594,10 +3603,12 @@
       "baselineSource": "docs/story-mode-v2-framework.md rev 3 §3.3",
       "target": "up to 3 (tray, keep, pocket)",
       "milestone": "M3",
-      "verify": "tests/story-engine-dice.test.mjs",
+      "verify": "tests/story-dice.test.mjs; tests/story-engine.test.mjs",
       "scorecard": [
         7
-      ]
+      ],
+      "status": "delivered",
+      "statusNote": "Pick the pair to throw from the tray, keep one, pocket the other (not while a Third die is in the throw); the auto policy picks pairs by expected landing."
     },
     {
       "id": "SM2-229",
@@ -3609,10 +3620,12 @@
       "baselineSource": "docs/story-mode-v2-framework.md rev 3 §3.3",
       "target": "0",
       "milestone": "M3",
-      "verify": "npm run story:check -- --sim 200 (die dominance report)",
+      "verify": "tests/story-dice.test.mjs; npm run story:check -- --sim 200 (dice report)",
       "scorecard": [
         7
-      ]
+      ],
+      "status": "delivered",
+      "statusNote": "story:check plays each die in the starting tray across every chapter and fails one that beats another on win rate, XP and goal rate beyond the noise margins; the demo has none."
     },
     {
       "id": "SM2-230",
@@ -3624,11 +3637,13 @@
       "baselineSource": "docs/story-mode-v2-framework.md rev 3 §3.3",
       "target": "2 (dice, wheel)",
       "milestone": "M3",
-      "verify": "tests/story-engine-dice.test.mjs (wheel segments)",
+      "verify": "tests/story-engine.test.mjs; tests/story-dice.test.mjs",
       "scorecard": [
         1,
         7
-      ]
+      ],
+      "status": "delivered",
+      "statusNote": "The wheel is a die of type wheel with weighted segments in data; its 'any 1-6' segment uses the same face picker as the Loaded die."
     },
     {
       "id": "SM2-231",
@@ -3864,10 +3879,12 @@
       "baselineSource": "docs/story-mode-v2-framework.md rev 3 §3.1",
       "target": "2 (by hand, spot picker); 0 in production builds",
       "milestone": "M3",
-      "verify": "tests/spot-picker.test.mjs (export round-trip; absent from the production bundle)",
+      "verify": "tests/story-spot-picker.test.mjs",
       "scorecard": [
         2
-      ]
+      ],
+      "status": "delivered",
+      "statusNote": "spot-picker.html, dev only: drag spaces onto the art, nudge by keyboard, warns when spaces are too close to tap, exports board.json."
     },
     {
       "id": "SM2-246",
