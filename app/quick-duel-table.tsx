@@ -273,6 +273,9 @@ const IMPACT_WORDS = [
 ];
 
 /** The mat's heading for screen readers (focus lands here after a bout is started over). */
+/** How long the mat holds the match's last strike before the result's K.O. beat: long enough to see it land. */
+const FINAL_HIT_MS = 900;
+const FINAL_HIT_STILL_MS = 400;
 const matHeading = (kind: string | undefined, round: number) => `${eventLabel(kind) ?? "Quick Duel"} mat, round ${round}`;
 
 /** The engine-driven game mat. Exported for the experimental status-effects feature, which hosts it with the arena rule variant. */
@@ -502,7 +505,10 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
   useEffect(() => () => window.clearTimeout(vfxTimer.current), []);
   useEffect(() => {
     if (!over) { setLastBeatDone(false); return; }
-    const timer = window.setTimeout(() => setLastBeatDone(true), Math.max(0, beatUntil.current - performance.now()));
+    // The last strike is seen to land (wind-up, then impact), not played out in full: the K.O. beat retells the
+    // knockout next, so anything longer is dead mat (mobile audit modes-12).
+    const left = Math.max(0, beatUntil.current - performance.now());
+    const timer = window.setTimeout(() => setLastBeatDone(true), Math.min(left, reducedMotion ? FINAL_HIT_STILL_MS : FINAL_HIT_MS));
     return () => window.clearTimeout(timer);
   }, [over]);
 
