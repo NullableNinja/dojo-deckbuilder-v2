@@ -3,10 +3,10 @@
 // another tab's change picked up through the storage event. Every read and write goes through the storage adapter
 // (app/save-store.ts) and is wrapped: blocked storage means an empty workshop and a refused write, never a crash.
 import { useSyncExternalStore } from "react";
-import { careerStore } from "./career";
+import { careerStore } from "./career.ts";
 import { saveStorage } from "./save-store.ts";
-import { cleanWorkshop, emptyWorkshop, forStorage, grantStamps, paidUpgrades, type Workshop } from "./workshop";
-import { NO_UPGRADES, type UpgradeProfile } from "./workshop-table";
+import { cleanWorkshop, emptyWorkshop, forStorage, grantStamps, paidUpgrades, type Workshop } from "./workshop.ts";
+import { NO_UPGRADES, type UpgradeProfile } from "./workshop-table.ts";
 
 export const WORKSHOP_KEY = "dojo-deckbuilder-v2:paper-fu-forge-workshop-v1";
 /** This visit: a Gold Star spent during it can be returned until the page is left (app/workshop.ts returnSpend). */
@@ -18,10 +18,21 @@ let cached: Workshop | null = null;
 const storage = () => (saveStorage.available ? saveStorage : null);
 const notify = () => { for (const listener of listeners) listener(); };
 
+/**
+ * The stored record, made safe. A First Printing record is moved onto the Second Printing on the way in
+ * (app/workshop.ts reprintRefinements) and written back once, so the move runs a single time per device.
+ */
 function read(): Workshop {
   try {
-    const raw = storage()?.getItem(WORKSHOP_KEY);
-    return raw ? cleanWorkshop(JSON.parse(raw)) : emptyWorkshop();
+    const store = storage();
+    const raw = store?.getItem(WORKSHOP_KEY);
+    if (!raw) return emptyWorkshop();
+    const stored = JSON.parse(raw);
+    const workshop = cleanWorkshop(stored);
+    if (stored?.v !== workshop.v) {
+      try { store?.setItem(WORKSHOP_KEY, JSON.stringify(forStorage(workshop))); } catch { /* Kept in memory; the move runs again next visit. */ }
+    }
+    return workshop;
   } catch { return emptyWorkshop(); }
 }
 

@@ -62,8 +62,10 @@ test("4. the Founder SQL is keyed on the user id, merges, returns the row, and h
   const doc = read("docs/supabase-setup.md");
   const section = doc.slice(doc.indexOf("### 10. Founder"), doc.indexOf("## Security checklist"));
   const blocks = [...section.matchAll(/```sql\n([^`]+)```/g)].map((match) => match[1].trim());
-  assert.equal(blocks.length, 2, "the grant and the undo");
-  for (const sql of blocks) assert.match(sql, /where id = '0{8}-0{4}-0{4}-0{4}-0{12}' returning id/);
+  const writes = blocks.filter((sql) => !sql.startsWith("select "));
+  assert.equal(writes.length, 2, "the grant and the undo");
+  for (const sql of writes) assert.match(sql, /where id = '0{8}-0{4}-0{4}-0{4}-0{12}' returning id/);
+  for (const sql of blocks) assert.match(sql, /where id = '0{8}-0{4}-0{4}-0{4}-0{12}'/, "every statement, the read-only check too, touches one account by id");
   assert.match(section, /Authentication, Users/, "where to find the User UID");
 });
 
