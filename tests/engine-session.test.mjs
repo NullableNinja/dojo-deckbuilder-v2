@@ -64,7 +64,7 @@ test("a balanced table set up before table revision 3 keeps its fixed Market pri
   const { withEdition } = await import("../app/editions.ts");
   const balanced = (seed, edition, tableRevision) => ({ ...setup(seed), table: withEdition({ tempo: true, locations: true, balancedMarket: true, houseRules: [], cardPool: null }, edition), ...(tableRevision ? { tableRevision } : {}) });
   const marketIds = (session) => session.game.market.map((card) => card.catalogId).join();
-  assert.equal(TABLE_REVISION, 5);
+  assert.equal(TABLE_REVISION, 6);
   for (const edition of ["first-printing", "second-printing"]) {
     assert.equal(currentSetup(balanced(1, edition, 2)).table.balancedMarketCaps, "fixed", `an older ${edition} balanced table keeps fixed caps`);
     assert.equal(currentSetup(balanced(1, edition)).table.balancedMarketCaps, "fixed", `an unrevised ${edition} save keeps fixed caps`);
@@ -76,7 +76,9 @@ test("a balanced table set up before table revision 3 keeps its fixed Market pri
       assert.equal(fresh.setup.tableRevision, TABLE_REVISION);
       assert.equal("balancedMarketCaps" in fresh.setup.table, false, "a new table widens its caps");
       const old = EngineSession.restore({ format: 1, setup: balanced(seed, edition, 2), decisions: [] });
-      const narrow = new EngineSession({ ...balanced(seed, edition), table: { ...balanced(seed, edition).table, balancedMarketCaps: "fixed" } });
+      // The older save also keeps the canonical starters (revision 6); only the caps are under test here.
+      const kept = edition === "second-printing" ? { starters: "canonical" } : {};
+      const narrow = new EngineSession({ ...balanced(seed, edition), table: { ...balanced(seed, edition).table, balancedMarketCaps: "fixed", ...kept } });
       assert.equal(marketIds(old), marketIds(narrow), `an older ${edition} save deals the older row (seed ${seed})`);
       assert.equal(marketIds(new EngineSession(balanced(seed, edition, 2))), marketIds(narrow), "a setup stamped with an older revision plays it, restored or not");
       if (marketIds(fresh) !== marketIds(narrow)) differs += 1;
@@ -108,4 +110,25 @@ test("a Second Printing table set up at table revision 4 keeps the first Combo l
   const restored = EngineSession.restore({ format: 1, setup: table("second-printing", 4), decisions: [] });
   assert.equal(restored.game.comboRules.breakthrough.offer, "prompt");
   assert.equal(new EngineSession(table("second-printing")).game.comboRules.breakthrough.offer, "quiet");
+});
+
+test("a Second Printing table deals the rewritten starters; one set up before table revision 6 keeps the canonical starters and replays", async () => {
+  const { currentSetup, TABLE_REVISION } = await import("../app/engine-session.ts");
+  const { withEdition } = await import("../app/editions.ts");
+  const table = (edition, tableRevision) => ({ ...setup(5), table: withEdition({ tempo: true, locations: true, balancedMarket: false, houseRules: [], cardPool: null }, edition), ...(tableRevision ? { tableRevision } : {}) });
+  assert.equal(TABLE_REVISION, 6);
+  assert.equal(currentSetup(table("second-printing", 5)).table.starters, "canonical", "an older Second Printing save keeps its starters");
+  assert.equal("starters" in currentSetup(table("first-printing", 5)).table, false, "the First Printing has nothing to keep");
+  const starterOf = (session) => session.game.players[0].deck.concat(session.game.players[0].hand).find((card) => card.cardType === "Starter" && card.zone === "High");
+  const fresh = new EngineSession(table("second-printing"));
+  assert.equal("starters" in fresh.setup.table, false);
+  assert.equal(starterOf(fresh).edition, "second-printing", "a new table deals the Second Printing starter");
+  assert.ok(fresh.game.data.secondPrinting.programs.get(starterOf(fresh).catalogId), "with its program");
+  const older = new EngineSession(table("second-printing", 5));
+  assert.equal(starterOf(older).edition, undefined, "an older table deals the canonical starter");
+  assert.equal(older.game.data.secondPrinting.programs.get(starterOf(older).catalogId), undefined);
+  for (let beat = 0; beat < 400 && !older.over; beat += 1) older.stepBots();
+  const restored = EngineSession.restore(JSON.parse(JSON.stringify(older.save())));
+  assert.ok(restored, "a revision 5 save rebuilds move for move");
+  assert.equal(snapshot(restored), snapshot(older));
 });

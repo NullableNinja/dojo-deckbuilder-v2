@@ -21,13 +21,12 @@ export type ForgeDesign = {
   picture?: string | null;
 };
 export type MenuEffect = { id: string; kinds: string[]; label: string; min: number; max: number; weight: number; text: string; status?: string; help?: string };
-/** A starting point or a composition from the menu: plain data, cleaned before use. */
-type MenuTemplate = Partial<ForgeDesign> & { id: string };
+/** A composition from the menu: plain data, cleaned before use. */
 type MenuStage = { id: string; label: string; scene: Scene };
 export type ForgeMenu = {
   kinds: Record<ForgeKind, { stat: string | null; min: number; max: number; zone: boolean; minEffects?: number; triggerLabel: string; verb: string }>;
   zones: string[]; zoneCost?: Record<string, number>; maxEffects: number; maxCost: number; focusValue: number; effects: MenuEffect[];
-  templates: MenuTemplate[]; backdrops: { id: string; label: string }[]; stagePresets: MenuStage[];
+  backdrops: { id: string; label: string }[]; stagePresets: MenuStage[];
 };
 export const FORGE_MENU = menuJson as unknown as ForgeMenu;
 /** FNV-1a, 32 bits, as 8 hex digits: a short, stable fingerprint of a text. */

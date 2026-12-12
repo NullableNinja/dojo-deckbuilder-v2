@@ -1,63 +1,68 @@
-// The Card Forge (#forge, #forge/<code>): build a playable card from the menu (Attack, Defense or Kata; zone and power
-// where the type has them; up to two effects, status effects among them), stage its art from the cast and props, see
-// it on the live card with the cost the Forge sets and why, and test it on the mat. Four pages (Rules, Art, Play,
-// Binder) share one pager. The phone's Rules page compares the draft with its starting point, and a fixed dock keeps
-// Save in reach. Wider screens place a sticky preview next to the editor: the original and the forged preview side by
-// side with the change list, then Save and the Market line, so Save comes after the card it saves on every screen. The unsaved draft is kept on this
-// device as you work (app/forge-draft.ts) and offered back when you return ("Pick up where you left off"). Every path
-// that deals a forged card checks it first (app/forge-readiness.ts). Designs are kept in a binder on this device
-// without a limit (app/forge-binder.ts), and the starred ones, the Forge Five, join the Market in the player's own
-// matches (app/forge-five.ts): one slot from the start, more as Clearance Level rewards. What each one did in those
-// matches is kept in a ledger (app/forge-ledger.ts) and shown on its binder card. Designs are shared as a short link
-// (app/forge-code.ts) and a postcard image (app/forge-postcard.ts), through the phone's share sheet where there is one.
-// The first save of a design is filed with a rubber stamp. Forged cards are unofficial and for fun: every forged card
-// says "Forged · Unofficial". #forge/binder opens the Binder page.
+// The Card Forge (#forge): make a card that really plays (docs/card-forge-v6-plan.md). The Forge's home says what it is
+// for and puts each job in its own place: make a card, start from a recipe, the Forge Five (the cards in the player's
+// matches) and the Gold Stars. Making a card is five steps, one decision each (Type, Power, Effect, Look, Finish), with
+// the card and its price always in view (app/forge-builder.tsx), ending in "Save and add to my Market": one tap saves
+// the card and puts it in a Forge Five slot, and the card's own screen then says so, with Play a Quick Duel with it.
+// Each screen has its own address (app/routing.ts), so Back works and a how-to can point at every step.
+//
+// What it keeps from before: the unsaved draft is kept on this device as you work (app/forge-draft.ts) and offered back
+// on the home ("Continue"); every path that deals a forged card checks it first (app/forge-readiness.ts); designs are
+// kept in a binder on this device without a limit (app/forge-binder.ts), and the starred ones, the Forge Five, join the
+// Market in the player's own matches (app/forge-five.ts): one slot from the start, more as Clearance Level rewards.
+// What each one did in those matches is kept in a ledger (app/forge-ledger.ts). Designs are shared as a short link
+// (app/forge-code.ts) and a postcard image (app/forge-postcard.ts). Forged cards are unofficial and for fun.
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import cardsJson from "./data/cards.json";
-import { BINDER_MATCH, blankDesign, cleanDesign, costOf, encodeDesign, needsStatuses, rulesOf, specOf, type ForgeDesign } from "./card-forge";
-import { decodeShared, shortCode } from "./forge-code";
-import { activeFive, binderFileName, clearNotice, exportBinder, importBinder, importMessage, isPictureRef, MAX_FILE_BYTES, moveFive, pictureRef, removeDesign, restoreDesign, saveDesign, serialLabel, setPicture, swapFive, toggleFive, type BinderEntry, type Removal } from "./forge-binder";
+import { BINDER_MATCH, blankDesign, cleanDesign, costOf, needsStatuses, rulesOf, specOf, type ForgeDesign } from "./card-forge";
+import { decodeShared } from "./forge-code";
+import { activeFive, binderFileName, clearNotice, exportBinder, fiveEntries, importBinder, importMessage, isPictureRef, MAX_FILE_BYTES, moveFive, pictureRef, removeDesign, restoreDesign, saveDesign, serialLabel, setPicture, swapFive, toggleFive, type Binder, type BinderEntry, type Removal } from "./forge-binder";
 import { binderNow, commitBinder, useForgeBinder } from "./forge-binder-store";
 import { forgetForgedCard, useForgeLedger } from "./forge-ledger-store";
 import { deleteDraftPicture, deletePicture, getDraftPicture, getPicture, putDraftPicture, putPicture } from "./forge-pictures";
-import { forgeSlots, marketLine, nextSlotLine, slotsLine } from "./forge-five";
+import { forgeSlots, slotsLine } from "./forge-five";
 import { clearDraftFrom, draftOffer, draftRecord, draftWorthKeeping, DRAFT_WRITE_MS, readDraftFrom, readLegacyVisitFrom, VISIT_KEY, writeDraftTo, type Desk, type DraftRecord } from "./forge-draft";
+import { ALL_AUTO, FORGE_STEPS, finishPlan, freshName, newDesign, NO_AUTO, RECIPES, recipeDesign, withChange, type AutoParts, type Destination, type ForgeRecipe, type ForgeStep } from "./forge-flow";
+import { changeList, changeText } from "./forge-changes";
 import { forgeReadiness } from "./forge-readiness";
 import { useMatchEdition } from "./match-edition";
-import { ResumeBanner } from "./forge-resume-banner";
-import { ForgeFiveSwapSheet } from "./forge-binder-panel";
+import { ForgeFiveSwapSheet, ForgeBinderPanel, type BinderFocus } from "./forge-binder-panel";
 import { useCareer } from "./use-career";
-import { saveStorage, visitStorage } from "./save-store.ts";
+import { saveKey, saveStorage, visitStorage } from "./save-store.ts";
 import type { Scene } from "./forge-scene";
 import { emptyHistory, recordEdit, redoEdit, undoEdit, type History } from "./forge-history";
 import { ForgeArtDesk } from "./forge-art-desk";
-import { ForgeRulesPanel } from "./forge-rules-panel";
-import { ForgePlayPanel } from "./forge-play-panel";
-import { ForgeBinderPanel, type BinderFocus } from "./forge-binder-panel";
-import { ForgeComparison, ForgeMarketLine, ForgeProofDock, type DockAction, type DockSlots } from "./forge-proof-dock";
-import { PageTabs, usePageTab, type PageTab } from "./page-tabs";
 import { careerStore } from "./career";
 import { readCollection } from "./collection";
 import { matchTable } from "./match-edition";
 import { newSeed } from "./engine-session";
 import { queueLaunch } from "./launch-queue";
-import { paperScrollBehavior, prefersReducedMotion, usePaperToast, type ToastInput } from "./paper-toast-context";
-import { navigate } from "./routing";
-import "./card-forge.css";
-import { HeroIntro } from "./hero-intro";
+import { usePaperToast, type ToastInput } from "./paper-toast-context";
+import { navigate, replaceRoute, type SiteRoute } from "./routing";
 import { useMediaQuery } from "./use-media-query";
-import { drawPostcard } from "./forge-postcard";
+import { useForgeSharing } from "./forge-sharing";
 import { ForgeSparring } from "./forge-sparring-panel";
-import { ForgeWorkshopPanel } from "./forge-workshop-panel";
+import { ForgeFighterScreen, ForgeImproveScreen, GoldHeader, useGoldStars } from "./forge-gold-stars";
+import type { GoldNotice } from "./forge-gold-notice";
+import { ForgeHome, isReturning, RecipeRow, startLabel, type DraftOffer } from "./forge-home";
+import { ForgeBuilder, type SaveAction } from "./forge-builder";
+import { EffectStep, FinishStep, LookStep, PowerStep, TypeStep } from "./forge-steps";
+import { ForgeCardScreen } from "./forge-card-screen";
+import { FIRST_MATCH_TOUR, TOURS } from "./tour/tours";
+import { holdOffer } from "./tour/offer-hold";
+import { TourOffer } from "./tour/guided-tours";
+import { ForgeHowToOverlay, useForgeHowTo } from "./forge-how-to";
+import "./card-forge.css";
 
-type ForgeTab = "rules" | "art" | "play" | "binder" | "workshop";
-const TABS: PageTab<ForgeTab>[] = [{ id: "rules", label: "Rules" }, { id: "art", label: "Art" }, { id: "play", label: "Play" }, { id: "binder", label: "Binder" }, { id: "workshop", label: "Workshop" }];
-const TAB_KEY = "dojo-deckbuilder-v2:paper-fu-forge-tab";
+type ForgeRoute = Extract<SiteRoute, { page: "forge" }>;
 const ANNOUNCE_DELAY_MS = 400;
-/** How long the "FILED" stamp stays on the card after a first save. */
-const FILED_MS = 1800;
-/** Where the proof dock shows (app/card-forge.css): phones and narrow windows. */
-const DOCK_MEDIA = "(max-width: 860px), (max-width: 1000px) and (max-height: 500px) and (orientation: landscape)";
+/** Where the builder lays out for a phone (app/card-forge.css): the bench, the progress bar and the fixed dock. */
+const NARROW_MEDIA = "(max-width: 860px), (max-width: 1000px) and (max-height: 500px) and (orientation: landscape)";
+/** The builder's layout preference: "page" (all five steps on one page) or "steps". A setting on this device. */
+const LAYOUT_KEY = saveKey("paper-fu-forge-layout-v1");
+/** How many recipes the home lists before "All recipes". */
+const HOME_RECIPES = 3;
+/** The Forge's how-to (content/tours/forge-first-card.json): the tour file for the Forge's surface. */
+const FORGE_TOUR = TOURS.find((tour) => tour.surface === "forge")!;
 
 /** Shrink an uploaded picture to the art box (640x480, cover) as a small data URL. */
 function pictureFrom(file: File): Promise<string> {
@@ -82,7 +87,7 @@ function pictureFrom(file: File): Promise<string> {
 
 const FIGHTERS = (cardsJson as unknown as { cards: { catalogId: string; name: string; cardType: string }[] }).cards.filter((card) => card.cardType === "Character");
 
-/** A test match on the mat: your fighter (picked or random) against a random opponent, the forged cards shuffled in. */
+/** A practice match on the mat: your fighter (picked or random) against a random opponent, the forged cards shuffled in. */
 function launchForgeMatch(designs: ForgeDesign[], copies: number, fighterId: string) {
   const specs = designs.map((design, index) => specOf(design, index + 1));
   const opponents = FIGHTERS.filter((card) => card.catalogId !== fighterId);
@@ -101,6 +106,10 @@ function launchForgeMatch(designs: ForgeDesign[], copies: number, fighterId: str
 /** The adapter's device or visit store (app/save-store.ts), or null where browser storage is blocked. */
 const storageOf = (kind: "local" | "session") => { const store = kind === "local" ? saveStorage : visitStorage; return store.available ? store : null; };
 const blankDesk = (): Desk => { const design = blankDesign(); return { design, original: design, openUid: null, fromShare: false }; };
+const readOnePage = () => { try { return saveStorage.getItem(LAYOUT_KEY) === "page"; } catch { return false; } };
+const writeOnePage = (on: boolean) => { try { saveStorage.setItem(LAYOUT_KEY, on ? "page" : "steps"); } catch { /* storage blocked: the choice lasts this visit */ } };
+const stepAt = (step: ForgeStep | undefined) => Math.max(0, FORGE_STEPS.indexOf(step ?? "type"));
+const LAST_STEP = FORGE_STEPS.length - 1;
 
 /**
  * What the desk opens with: a shared design from the link, else this visit's desk (a trip to the Card Library and back
@@ -109,7 +118,7 @@ const blankDesk = (): Desk => { const design = blankDesign(); return { design, o
  */
 function openingDesk(code?: string): { desk: Desk; fromVisit: boolean; visitPicture: boolean } {
   const shared = code ? decodeShared(code) : null;
-  if (shared) return { desk: { design: shared, original: shared, openUid: null, fromShare: true, origin: "share" }, fromVisit: false, visitPicture: false };
+  if (shared) return { desk: { design: shared, original: shared, openUid: null, fromShare: true, origin: "share", step: "finish" }, fromVisit: false, visitPicture: false };
   const session = storageOf("session");
   const visit = readDraftFrom(session, VISIT_KEY) ?? readLegacyVisitFrom(session);
   return visit ? { desk: visit.desk, fromVisit: true, visitPicture: visit.picture } : { desk: blankDesk(), fromVisit: false, visitPicture: false };
@@ -166,7 +175,7 @@ function useChangeFeedback(signature: string) {
 type ForgeToast = Omit<ToastInput, "eyebrow" | "group">;
 /** A toast as the status region says it. */
 const spoken = (input: ForgeToast) => `${input.title}. ${input.message ?? ""}`.trim();
-const NOT_KEPT: ForgeToast = { kind: "warning", title: "Not saved", message: "This browser's storage is full or blocked, so nothing was changed. Export your binder from Binder tools to keep a copy.", duration: 6000 };
+const NOT_KEPT: ForgeToast = { kind: "warning", title: "Not saved", message: "This browser's storage is full or blocked, so nothing was changed. Export your cards from My cards to keep a copy.", duration: 6000 };
 
 const sameDesign = (a: ForgeDesign, b: ForgeDesign) => JSON.stringify(a) === JSON.stringify(b);
 
@@ -205,39 +214,38 @@ function useMovePicturesOut() {
   }, []);
 }
 
-/** The rubber stamp a design's first save lands on its card. Decoration: the status region says the same. */
-const FiledStamp = ({ serial }: { serial: string }) => <span className="forge-filed-stamp" aria-hidden="true">Filed · {serial}</span>;
+/** The names a new or edited card should not repeat: every card in the binder except the one being edited. */
+const namesBesides = (binder: Binder, uid: string | null) => binder.designs.filter((entry) => entry.uid !== uid).map((entry) => entry.design.name);
 
-export function CardForgePage({ code, tab: routeTab, fighterId: routeFighter }: { code?: string; tab?: "binder" | "workshop"; fighterId?: string }) {
+export function CardForgePage({ route }: { route: ForgeRoute }) {
+  const screen = route.code ? "build" : route.screen ?? "home";
+  const routeStep: ForgeStep = route.step ?? "type";
   const pushToast = usePaperToast();
   const [message, setMessage] = useState("");
   // A repeated message gets a trailing no-break space, so the status region still announces it.
-  const say = (text: string) => setMessage((previous) => (previous === text ? `${text} ` : text));
+  const say = (text: string) => setMessage((previous) => (previous === text ? `${text} ` : text));
   /** Forge news: one Forge toast at a time (the "forge" group, each replacing the last), always also said in the status region. */
   const toast = (input: ForgeToast) => {
     say(spoken(input));
     pushToast({ eyebrow: "Card Forge", group: "forge", ...input });
   };
-  /**
-   * News the page already shows where it happened (a save on the dock, a removal's Undo in the binder grid): on phones,
-   * where a toast would cover the work, only the status region says it.
-   */
-  const confirmInPlace = (input: ForgeToast) => {
-    if (window.matchMedia(DOCK_MEDIA).matches) say(spoken(input));
-    else toast(input);
-  };
-  const [opening] = useState(() => openingDesk(code));
+  const [opening] = useState(() => openingDesk(route.code));
   const [desk, setDesk] = useState<Desk>(opening.desk);
   const { design, openUid, fromShare } = desk;
-  /** The draft offered back by the Resume banner; while it waits, the desk does not overwrite it. */
+  /** The draft left on this device by an earlier visit, offered back on the home; while it waits, the desk does not overwrite it. */
   const [pending, setPending] = useState<DraftRecord | null>(() => draftToOffer(opening.fromVisit));
   const binder = useForgeBinder();
   const ledger = useForgeLedger();
   const slots = forgeSlots(useCareer().state);
-  const [tab, chooseTab] = usePageTab(TABS, TAB_KEY, code ? "rules" : routeTab);
-  useEffect(() => { if (routeTab) chooseTab(routeTab); }, [routeTab]); // eslint-disable-line react-hooks/exhaustive-deps
-  const [filed, setFiled] = useState<{ serial: string; at: number } | null>(null);
-  useEffect(() => { if (!filed) return; const timer = window.setTimeout(() => setFiled(null), FILED_MS); return () => window.clearTimeout(timer); }, [filed]);
+  const { wallet } = useGoldStars();
+  const [reached, setReached] = useState(() => opening.desk.fromShare || opening.desk.openUid ? LAST_STEP : stepAt(opening.desk.step));
+  const [auto, setAuto] = useState<AutoParts>(NO_AUTO);
+  const [dest, setDest] = useState<Destination>("market");
+  const [swapOut, setSwapOut] = useState<string | null>(null);
+  const [onePage, setOnePage] = useState(readOnePage);
+  const [justSaved, setJustSaved] = useState<string | null>(null);
+  /** The card this visit saved last: the how-to ends once it is saved (and says whether it is in the Market). */
+  const [made, setMade] = useState<string | null>(null);
   const [history, setHistory] = useState<History<Scene>>(emptyHistory);
   const [selected, setSelected] = useState<number | null>(null);
   const [removal, setRemoval] = useState<Removal | null>(null);
@@ -245,30 +253,57 @@ export function CardForgePage({ code, tab: routeTab, fighterId: routeFighter }: 
   const [swapFor, setSwapFor] = useState<BinderEntry | null>(null);
   const { pictures, remember } = usePictures([design, desk.original, ...binder.designs.map((entry) => entry.design)]);
   const nameRef = useRef<HTMLInputElement>(null);
-  const phone = useMediaQuery(DOCK_MEDIA);
-  const focusName = useRef(false);
+  const narrow = useMediaQuery(NARROW_MEDIA);
+  const secondPrinting = useMatchEdition("play") === "second-printing";
   useMovePicturesOut();
 
-  const update = (patch: Partial<ForgeDesign>) => setDesk((current) => ({ ...current, design: cleanDesign({ ...current.design, ...patch }) }));
+  const taken = namesBesides(binder, openUid);
+  const update = (patch: Partial<ForgeDesign>, parts: AutoParts = auto) => setDesk((current) => ({ ...current, design: withChange(current.design, patch, parts, taken) }));
   const load = (next: ForgeDesign, from: Omit<Desk, "design" | "original">, announcement: string) => {
     const original = cleanDesign(next);
     setDesk({ design: original, original, ...from });
     setHistory(emptyHistory());
     setSelected(null);
+    setDest("market");
+    setSwapOut(null);
     say(announcement);
   };
-  // A share link opened while the Forge is already open (the first one opened the desk above).
-  const openedCode = useRef(code);
+  const goStep = (step: ForgeStep, replace = false) => {
+    setReached((current) => Math.max(current, stepAt(step)));
+    (replace ? replaceRoute : navigate)({ page: "forge", screen: "build", step });
+  };
+  const goHome = () => navigate({ page: "forge" });
+  const openCard = (uid: string) => navigate({ page: "forge", screen: "card", uid });
+
+  // A share link: its card opens on the builder's Finish step, ready to keep (the first one opened the desk above).
+  const openedCode = useRef<string | undefined>(undefined);
   useEffect(() => {
-    if (!code || code === openedCode.current) return;
-    openedCode.current = code;
-    const shared = decodeShared(code);
-    if (shared) load(shared, { openUid: null, fromShare: true, origin: "share" }, `Opened ${shared.name}, a shared card. Keep it to add it to your binder.`);
-  }, [code]); // eslint-disable-line react-hooks/exhaustive-deps
+    if (!route.code || route.code === openedCode.current) return;
+    const first = openedCode.current === undefined;
+    openedCode.current = route.code;
+    const shared = first ? (desk.fromShare ? desk.design : null) : decodeShared(route.code);
+    if (!shared) { say("That link does not hold a card the Forge can open."); replaceRoute({ page: "forge" }); return; }
+    if (!first) load(shared, { openUid: null, fromShare: true, origin: "share" }, `Opened ${shared.name}, a shared card. Save it to keep it.`);
+    else say(`Opened ${shared.name}, a shared card. Save it to keep it.`);
+    setAuto(NO_AUTO);
+    setReached(LAST_STEP);
+    replaceRoute({ page: "forge", screen: "build", step: "finish" });
+  }, [route.code]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // The builder's step lives in the address; the desk remembers it so "Continue" opens there.
+  useEffect(() => {
+    if (screen !== "build") return;
+    setReached((current) => Math.max(current, stepAt(routeStep)));
+    setDesk((current) => (current.step === routeStep ? current : { ...current, step: routeStep }));
+  }, [screen, routeStep]);
+  // Any screen but the builder starts at its top (the builder scrolls itself, step by step).
+  useEffect(() => { if (screen !== "build") window.scrollTo({ top: 0, behavior: "auto" }); }, [screen, route.uid]);
+  // The Done stamp lands once: leaving the card's screen ends it.
+  useEffect(() => { if (screen !== "card") setJustSaved(null); }, [screen]);
 
   // The draft: this visit's desk in sessionStorage, and a draft worth offering back in localStorage, written at most
-  // every DRAFT_WRITE_MS while editing and again when the page is hidden. While the Resume banner waits, the offered
-  // draft is left as it is. `draftPicture` is the uploaded picture last kept in IndexedDB (undefined while this visit's
+  // every DRAFT_WRITE_MS while editing and again when the page is hidden. While an earlier draft waits on the home, it
+  // is left as it is. `draftPicture` is the uploaded picture last kept in IndexedDB (undefined while this visit's
   // picture is still loading, so nothing deletes it first).
   const draftPicture = useRef<string | null | undefined>(opening.visitPicture ? undefined : null);
   const warnedNotKept = useRef(false);
@@ -281,7 +316,7 @@ export function CardForgePage({ code, tab: routeTab, fighterId: routeFighter }: 
     if (!draftWorthKeeping(record, binderNow())) { clearDraftFrom(storageOf("local")); return; }
     if (!writeDraftTo(storageOf("local"), record).ok && !warnedNotKept.current) {
       warnedNotKept.current = true;
-      toast({ kind: "note", title: "Drafts are not kept in this window", message: "Save to your binder to keep a card: an unsaved card goes when this window closes.", duration: 5200 });
+      toast({ kind: "note", title: "Drafts are not kept in this window", message: "Save a card to keep it: an unsaved card goes when this window closes.", duration: 5200 });
     }
   };
   useEffect(() => { const timer = window.setTimeout(() => writeDraft.current(), DRAFT_WRITE_MS); return () => window.clearTimeout(timer); }, [desk, pending]);
@@ -305,29 +340,20 @@ export function CardForgePage({ code, tab: routeTab, fighterId: routeFighter }: 
   const restoreDraft = (record: DraftRecord, picture: string | null) => {
     setPending(null);
     draftPicture.current = picture;
-    load(picture ? { ...record.desk.design, picture } : record.desk.design, { openUid: record.desk.openUid, fromShare: record.desk.fromShare, ...(record.desk.origin ? { origin: record.desk.origin } : {}) }, `Picked up ${record.desk.design.name} where you left off.`);
+    load(picture ? { ...record.desk.design, picture } : record.desk.design, { openUid: record.desk.openUid, fromShare: record.desk.fromShare, ...(record.desk.origin ? { origin: record.desk.origin } : {}), ...(record.desk.step ? { step: record.desk.step } : {}) }, `Picked up ${record.desk.design.name} where you left off.`);
     setDesk((current) => ({ ...current, original: record.desk.original }));
-    if (code) navigate({ page: "forge" });
+    setAuto(NO_AUTO);
+    setReached(record.desk.openUid || record.desk.fromShare ? LAST_STEP : stepAt(record.desk.step));
   };
   const pictureOf = async (record: DraftRecord) => record.picture ? await getDraftPicture() : null;
   const resumeDraft = async (record: DraftRecord) => restoreDraft(record, await pictureOf(record));
   /** Start fresh: the offered draft is set aside, kept in memory for one Undo. */
   const setAsideDraft = async (record: DraftRecord) => {
     const picture = await pictureOf(record);
-    setPending(null);
-    toast({ kind: "note", title: "Draft set aside", message: `${record.desk.design.name} is set aside. Undo brings it back.`, duration: UNDO_MS, action: { label: "Undo", onAct: () => restoreDraft(record, picture) } });
+    toast({ kind: "note", title: "Draft set aside", message: `${record.desk.design.name} is set aside. Undo brings it back.`, duration: UNDO_MS, action: { label: "Undo", onAct: () => { restoreDraft(record, picture); goStep(record.desk.step ?? "type"); } } });
   };
-  // Editing while the banner waits is starting fresh.
-  const openedDesk = useRef(desk);
-  useEffect(() => { if (pending && desk !== openedDesk.current) void setAsideDraft(pending); }, [desk]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  // Opening a binder design lands on the Rules page with the Name field in view and focused.
-  useEffect(() => {
-    if (!focusName.current || tab !== "rules") return;
-    focusName.current = false;
-    nameRef.current?.scrollIntoView({ behavior: paperScrollBehavior(), block: "center" });
-    nameRef.current?.focus({ preventScroll: true });
-  }, [tab, desk]);
+  // The builder opened straight from an address while an earlier draft waits: that draft is the one to carry on.
+  useEffect(() => { if (screen === "build" && pending && !route.code) void resumeDraft(pending); }, [screen]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // A removed design waits UNDO_MS for Undo (here or on its toast); then its stored picture and its record go too.
   useEffect(() => {
@@ -341,17 +367,22 @@ export function CardForgePage({ code, tab: routeTab, fighterId: routeFighter }: 
     return () => window.clearTimeout(timer);
   }, [removal]);
 
-  const changeScene = (scene: Scene, mergeKey?: string) => { setHistory((past) => recordEdit(past, design.scene, mergeKey)); update({ scene }); };
+  const changeScene = (scene: Scene, mergeKey?: string) => {
+    setHistory((past) => recordEdit(past, design.scene, mergeKey));
+    setAuto((current) => ({ ...current, art: false }));
+    update({ scene }, { ...auto, art: false });
+  };
   const stepHistory = (step: typeof undoEdit) => {
     const result = step(history, design.scene);
     if (!result) return;
     setHistory(result.history);
-    update({ scene: result.state });
+    update({ scene: result.state }, { ...auto, art: false });
     if (selected !== null && selected >= result.state.layers.length) setSelected(null);
     say(step === undoEdit ? "Undone." : "Redone.");
   };
   const toggleEffect = (id: string) => setDesk((current) => ({ ...current, design: cleanDesign({ ...current.design, effects: current.design.effects.some((entry) => entry.id === id) ? current.design.effects.filter((entry) => entry.id !== id) : [...current.design.effects, { id, amount: 1 }] }) }));
   const setAmount = (id: string, amount: number) => setDesk((current) => ({ ...current, design: cleanDesign({ ...current.design, effects: current.design.effects.map((entry) => entry.id === id ? { ...entry, amount } : entry) }) }));
+  const typeName = (name: string) => { setAuto((current) => ({ ...current, name: false })); update({ name }, { ...auto, name: false }); };
 
   const owns = useMemo(() => readCollection("career", careerStore.get()).owns, []);
   const roster = FIGHTERS.filter((card) => owns(card.catalogId));
@@ -359,11 +390,11 @@ export function CardForgePage({ code, tab: routeTab, fighterId: routeFighter }: 
 
   const upload = async (file: File | undefined) => {
     if (!file) return;
-    try { update({ picture: await pictureFrom(file) }); } catch { toast({ kind: "warning", title: "That picture would not load", message: "Try a PNG, JPEG or WebP image.", duration: 3200 }); }
+    try { update({ picture: await pictureFrom(file) }, { ...auto, art: false }); setAuto((current) => ({ ...current, art: false })); } catch { toast({ kind: "warning", title: "That picture would not load", message: "Try a PNG, JPEG or WebP image.", duration: 3200 }); }
   };
 
   /** Keep a new binder, or say it could not be kept (and offer Export). */
-  const persist = (next: typeof binder) => {
+  const persist = (next: Binder) => {
     const result = commitBinder(next);
     if (!result.ok) toast({ ...NOT_KEPT, action: { label: "Export", onAct: () => exportNow() } });
     return result.ok;
@@ -378,27 +409,38 @@ export function CardForgePage({ code, tab: routeTab, fighterId: routeFighter }: 
     return commitBinder(setPicture(binderNow(), uid, pictureRef(uid))).ok ? "kept" : "lost";
   };
   const savedEntry = binder.designs.find((entry) => entry.uid === openUid);
-  /** Save the desk: over the open binder design, or (`asCopy`, or nothing open) as a new one with the next serial. */
+  const readiness = forgeReadiness(design, openUid ?? 1);
+  const blockedBy = !readiness.ready ? `It can't join your Market yet: ${readiness.reasons[0]}. It saves to My cards.`
+    : secondPrinting ? "Your matches deal the Second Printing, which leaves forged cards out for now. It saves to My cards." : null;
+  const plan = finishPlan({ dest, binder, slots: slots.open, uid: openUid, swapOut, blockedBy });
+  const unchanged = Boolean(savedEntry && sameDesign(savedEntry.design, design));
+
+  /**
+   * Save the desk: over the open binder design, or (`asCopy`, or nothing open) as a new one with the next serial. With
+   * the Market chosen it also takes a Forge Five slot (or the slot of the card picked to swap out), in the same write.
+   * The card's own screen then says where it went.
+   */
   const save = async (asCopy = false) => {
+    if (!asCopy && unchanged && savedEntry && plan.kind !== "room" && plan.kind !== "swap") { setMade(savedEntry.uid); openCard(savedEntry.uid); return; }
     const keepsPicture = !asCopy && savedEntry && design.picture === pictureRef(savedEntry.uid);
-    const { binder: next, entry, created } = saveDesign(binder, { ...design, picture: keepsPicture ? design.picture : null }, { openUid, asCopy, origin: desk.origin, now: new Date().toISOString(), random: cryptoRandom });
+    const { binder: filed, entry, created } = saveDesign(binder, { ...design, picture: keepsPicture ? design.picture : null }, { openUid, asCopy, origin: desk.origin, now: new Date().toISOString(), random: cryptoRandom });
+    let next = filed;
+    if (!asCopy && plan.kind === "room") next = toggleFive(next, entry.uid, slots.open).binder;
+    if (!asCopy && plan.kind === "swap" && plan.out) next = swapFive(next, plan.out, entry.uid);
     if (!persist(next)) return;
     if (!pending) { clearDraftFrom(storageOf("local")); draftPicture.current = null; void deleteDraftPicture(); }
-    setDesk((current) => ({ ...current, openUid: entry.uid, fromShare: false, origin: undefined }));
+    const kept = cleanDesign(design);
+    setDesk((current) => ({ ...current, openUid: entry.uid, fromShare: false, origin: undefined, original: kept }));
+    setAuto(NO_AUTO);
     const pictureResult = await storePicture(entry.uid);
     if (pictureResult === "kept") setDesk((current) => current.openUid === entry.uid ? { ...current, design: { ...current.design, picture: pictureRef(entry.uid) } } : current);
-    const title = asCopy ? `${design.name} filed as a copy` : created ? `${design.name} filed` : `${design.name}: changes filed`;
-    const saved: ForgeToast = { kind: "stamp", title, message: `${serialLabel(entry.serial)}, saved in your binder on this device.`, duration: 2800 };
-    if (pictureResult === "lost") toast({ kind: "warning", title, message: "This browser would not store the picture, so the card was saved without it. Your scene shows instead.", duration: 5200 });
-    else if (created) fileWithStamp(entry.serial, saved);
-    else confirmInPlace(saved);
-  };
-
-  /** A design's first filing: the rubber stamp lands on the card (in place of a toast), with one buzz where supported. */
-  const fileWithStamp = (serial: number, input: ForgeToast) => {
-    say(spoken(input));
-    setFiled({ serial: serialLabel(serial), at: Date.now() });
-    if (!prefersReducedMotion() && typeof navigator.vibrate === "function") { try { navigator.vibrate(12); } catch { /* refused without a recent tap */ } }
+    const inMarket = activeFive(next, slots.open).includes(entry.uid);
+    const words = `${design.name} ${asCopy ? "saved as a copy" : created ? "saved" : "saved with your changes"}${inMarket ? " and in your Market" : " in My cards"}. ${serialLabel(entry.serial)}.`;
+    if (pictureResult === "lost") toast({ kind: "warning", title: `${design.name} saved`, message: "This browser would not store the picture, so the card was saved without it. Your scene shows instead.", duration: 5200 });
+    else say(words);
+    setJustSaved(entry.uid);
+    setMade(entry.uid);
+    openCard(entry.uid);
   };
 
   /** Star or unstar a binder design. With every open slot filled, the swap sheet asks which card makes room. */
@@ -407,13 +449,13 @@ export function CardForgePage({ code, tab: routeTab, fighterId: routeFighter }: 
     if (result === "full") { setSwapFor(entry); return; }
     if (!persist(next)) return;
     const filled = activeFive(next, slots.open).length;
-    say(result === "added" ? `${entry.design.name} joins your Forge Five. ${slotsLine(filled, slots)}.` : `${entry.design.name} left your Forge Five. ${slotsLine(filled, slots)}.`);
+    say(result === "added" ? `${entry.design.name} is in your Market. ${slotsLine(filled, slots)}.` : `${entry.design.name} left your Market. It stays in My cards. ${slotsLine(filled, slots)}.`);
   };
   const swapIn = (out: BinderEntry) => {
     if (!swapFor) return;
     const incoming = swapFor;
     setSwapFor(null);
-    if (persist(swapFive(binder, out.uid, incoming.uid))) say(`${incoming.design.name} took ${out.design.name}'s slot in your Forge Five.`);
+    if (persist(swapFive(binder, out.uid, incoming.uid))) say(`${incoming.design.name} took ${out.design.name}'s slot in your Market. ${out.design.name} stays in My cards.`);
   };
   const moveStar = (uid: string, step: -1 | 1) => {
     const next = moveFive(binder, uid, step);
@@ -422,15 +464,14 @@ export function CardForgePage({ code, tab: routeTab, fighterId: routeFighter }: 
     say(`${entry?.design.name ?? "Card"} moved to slot ${next.five.indexOf(uid) + 1}.`);
   };
 
-  /** Undo a removal: from the Binder page's strip or the toast's button. */
+  /** Undo a removal: from My cards' strip or the toast's button. */
   const undo = (removed: Removal) => {
     const restored = restoreDesign(binderNow(), removed, slots.open);
     const slotTaken = removed.fiveIndex >= 0 && !restored.five.includes(removed.entry.uid);
     if (!persist(restored)) return;
-    // Replaces the removal's toast on desktop (one Forge toast at a time), so its Undo never outlives the removal.
-    confirmInPlace({ kind: "stamp", title: `${removed.entry.design.name} is back`, message: slotTaken ? "Its Forge Five slot is taken now; star it again to swap it in." : "Back in your binder, Forge Five slot and all.", duration: 2400 });
+    say(`${removed.entry.design.name} is back. ${slotTaken ? "Its Forge Five slot is taken now; star it again to swap it in." : "Back in My cards, Forge Five slot and all."}`);
     setRemoval(null);
-    if (tab === "binder") setBinderFocus({ uid: removed.entry.uid, at: Date.now() });
+    setBinderFocus({ uid: removed.entry.uid, at: Date.now() });
   };
   /** Remove a design; focus moves to `nextUid` (the card shown after it), and its Undo waits in its place. */
   const removeSaved = (entry: BinderEntry, nextUid: string | null) => {
@@ -438,149 +479,154 @@ export function CardForgePage({ code, tab: routeTab, fighterId: routeFighter }: 
     if (!removed || !persist(next)) return;
     setRemoval(removed);
     setBinderFocus({ uid: nextUid, at: Date.now() });
-    confirmInPlace({ kind: "note", title: `${entry.design.name} removed`, message: "Undo puts it back, Forge Five slot and all.", duration: UNDO_MS, action: { label: "Undo", onAct: () => undo(removed) } });
+    say(`${entry.design.name} removed. Undo puts it back, Forge Five slot and all.`);
   };
 
   function exportNow() {
     const now = new Date();
     download(binderFileName(now), JSON.stringify(exportBinder(binderNow(), now.toISOString()), null, 1));
-    toast({ kind: "stamp", title: "Binder exported", message: "Every design and your Forge Five. Pictures you uploaded stay on this device.", duration: 3600 });
+    toast({ kind: "stamp", title: "Cards exported", message: "Every card and your Forge Five. Pictures you uploaded stay on this device.", duration: 3600 });
   }
   const importFile = async (file: File) => {
     if (file.size > MAX_FILE_BYTES) { toast({ kind: "warning", title: "Not imported", message: "That file is too large to be a Forge binder.", duration: 4200 }); return; }
     try {
       const result = importBinder(binderNow(), await file.text(), { now: new Date().toISOString(), random: cryptoRandom, slots: slots.open });
-      if (persist(result.binder)) toast({ kind: "stamp", title: "Binder imported", message: importMessage(result), duration: 5200 });
+      if (persist(result.binder)) toast({ kind: "stamp", title: "Cards imported", message: importMessage(result), duration: 5200 });
     } catch (error) { toast({ kind: "warning", title: "Not imported", message: error instanceof Error ? error.message : "That file is not a Forge binder.", duration: 4200 }); }
   };
 
-  /** This design's link: the short one when it fits under 200 characters, else the full one; and what it leaves out. */
-  const linkFor = () => {
-    const prefix = `${window.location.origin}${window.location.pathname}#forge/`;
-    const short = shortCode(design, prefix);
-    const notes = [design.picture ? "Your uploaded picture stays on this device; the link shows your scene instead." : "", short?.flavorDropped ? "The flavor text did not fit the short link." : ""].filter(Boolean).join(" ");
-    return { url: prefix + (short?.code ?? encodeDesign(design)), notes };
+  const shownEntry = screen === "card" ? binder.designs.find((entry) => entry.uid === route.uid) ?? null : null;
+  const shareActions = useForgeSharing(shownEntry, pictures, { toast, say, download });
+
+  // ---------- Starting points ----------
+
+  /** A new card: a fresh name and a picture that fits, on step 1. An earlier draft waiting on the home is set aside (with Undo). */
+  const startNew = () => {
+    if (pending) { setPending(null); void setAsideDraft(pending); }
+    load(newDesign(namesBesides(binder, null)), { openUid: null, fromShare: false }, "A new card. Step 1 of 5: what kind of card?");
+    setAuto(ALL_AUTO);
+    setReached(0);
+    goStep("type");
   };
-  const copyLink = async (url: string, notes: string) => {
-    try { await navigator.clipboard.writeText(url); toast({ kind: "stamp", title: "Link copied", message: notes || "Anyone with the link sees this card and can keep it.", duration: 3200 }); }
-    catch { window.prompt("Copy this link", url); }
+  /** A recipe: a finished card, straight to Finish (Save and add to my Market is one tap away). */
+  const startRecipe = (recipe: ForgeRecipe) => {
+    if (pending) { setPending(null); void setAsideDraft(pending); }
+    const next = recipeDesign(recipe, namesBesides(binder, null));
+    load(next, { openUid: null, fromShare: false, origin: "template" }, `Started from a recipe: ${next.name}. Change anything, or save it.`);
+    setAuto(ALL_AUTO);
+    setReached(LAST_STEP);
+    goStep("finish");
   };
-  const copyShare = () => { const { url, notes } = linkFor(); void copyLink(url, notes); };
-  /** The postcard PNG for this design, or null when this browser cannot draw it. */
-  const postcardFile = async (url: string) => {
-    try {
-      const picture = design.picture?.startsWith("idb:") ? pictures[design.picture.slice(4)] ?? null : design.picture ?? null;
-      const blob = await drawPostcard(design, { pictureUrl: picture, serial: savedEntry ? serialLabel(savedEntry.serial) : null, link: url });
-      return new File([blob], `${design.name.replace(/[^\w-]+/g, "-").replace(/^-|-$/g, "").toLowerCase() || "forged-card"}.png`, { type: "image/png" });
-    } catch { return null; }
+  const continueDraft = async () => {
+    if (pending) { await resumeDraft(pending); goStep(pending.desk.step ?? "type"); return; }
+    goStep(desk.step ?? "type");
   };
-  // iOS Safari opens the share sheet only straight from a tap, with nothing awaited first, so the postcard is drawn
-  // ahead while the Play page is open and kept for the design it shows.
-  const postcard = useRef<{ key: string; file?: File | null; drawing: Promise<File | null> } | null>(null);
-  const postcardFor = (url: string) => {
-    const key = `${url}|${savedEntry?.serial ?? ""}|${design.picture ?? ""}`;
-    if (postcard.current?.key !== key) {
-      const entry: { key: string; file?: File | null; drawing: Promise<File | null> } = { key, drawing: postcardFile(url) };
-      entry.drawing.then((file) => { entry.file = file; });
-      postcard.current = entry;
-    }
-    return postcard.current;
-  };
-  useEffect(() => { if (tab === "play") postcardFor(linkFor().url); }, [tab, design, savedEntry?.serial, pictures]); // eslint-disable-line react-hooks/exhaustive-deps
-  const savePostcard = async () => {
-    const file = await postcardFor(linkFor().url).drawing;
-    if (!file) { toast({ kind: "warning", title: "No postcard", message: "This browser could not draw the card. The link still works.", duration: 3600 }); return; }
-    download(file.name, file);
-    toast({ kind: "stamp", title: "Postcard saved", message: `${file.name}, ready to post.`, duration: 3200 });
-  };
-  /** Share: the phone's share sheet with the postcard and the link where there is one, else save the postcard and copy the link. */
-  const share = async () => {
-    const { url, notes } = linkFor();
-    const drawn = postcardFor(url);
-    const file = drawn.file !== undefined ? drawn.file : await drawn.drawing;
-    const data: ShareData = { title: design.name, text: `${design.name}: a card I forged in Paper-Fu.`, url, ...(file ? { files: [file] } : {}) };
-    if (typeof navigator.share === "function" && (!navigator.canShare || navigator.canShare(data))) {
-      try { await navigator.share(data); say(`Shared ${design.name}.`); return; }
-      catch (error) { if (error instanceof DOMException && error.name === "AbortError") return; }
-    }
-    if (file) download(file.name, file);
-    await copyLink(url, [file ? "Postcard saved too." : "", notes].filter(Boolean).join(" "));
-  };
-  const startOver = () => { load(blankDesign(), { openUid: null, fromShare: false }, "Started over with a fresh card."); if (code) navigate({ page: "forge" }); };
-  const startFrom = (next: ForgeDesign, label: string) => load(next, { openUid: null, fromShare: false, origin: "template" }, `Started from ${label}: ${next.name}. Save it when you are ready.`);
-  const openSaved = (entry: BinderEntry) => {
+  const editSaved = (entry: BinderEntry) => {
     const notice = entry.notice?.length ? ` Updated by the Forge: ${entry.notice.join(", ")}.` : "";
     if (notice) commitBinder(clearNotice(binderNow(), entry.uid));
     load(entry.design, { openUid: entry.uid, fromShare: false }, `Editing ${entry.design.name}, ${serialLabel(entry.serial)}.${notice}`);
-    focusName.current = true; chooseTab("rules");
+    setAuto(NO_AUTO);
+    setReached(LAST_STEP);
+    goStep("type");
   };
 
-  const filled = activeFive(binder, slots.open).length;
-  const inFive = Boolean(savedEntry && activeFive(binder, slots.open).includes(savedEntry.uid));
-  const starOpen = () => { if (savedEntry) toggleStar(savedEntry); else say("Save this card first, then star it into your Forge Five."); };
-  const action: DockAction = !savedEntry ? { label: fromShare ? "Keep" : "Save", onAct: () => void save() }
-    : !sameDesign(savedEntry.design, design) ? { label: "Save changes", onAct: () => void save() }
-    : inFive ? { label: "★ Forge Five ✓", done: true, onAct: () => say(`${design.name} is in your Forge Five. Unstar it on the Binder page.`) }
-    : { label: `★ Forge Five (${filled}/${slots.open})`, onAct: starOpen };
-  const dockSlots: DockSlots | null = savedEntry ? { line: slotsLine(filled, slots), next: nextSlotLine(slots) } : null;
-  const market = marketLine(design, savedEntry?.uid ?? null, binder, slots, useMatchEdition("play") === "second-printing");
-  const comparison = <ForgeComparison original={savedEntry?.design ?? desk.original} design={design} pictures={pictures} />;
   const cost = costOf(design);
   const rules = rulesOf(design);
   const { pulse, fresh } = useChangeFeedback(`${cost}|${rules}`);
-  const announcement = useDebounced(`${design.name}: cost ${cost}. ${rules || "No effect yet."}`, ANNOUNCE_DELAY_MS);
+  const announcement = useDebounced(screen === "build" ? `${design.name}: costs ${cost} to buy. ${rules || "No effect yet."}` : "", ANNOUNCE_DELAY_MS);
 
-  /** The test bench deals only designs that are ready; one that is not says what to fix instead. */
-  const testDesign = () => {
-    const readiness = forgeReadiness(design);
-    if (readiness.ready) launchForgeMatch([design], 3, fighterId);
-    else toast({ kind: "warning", title: "Fix this first", message: `${readiness.reasons.join(". ")}.`, duration: 4200 });
+  /** The practice mat deals only designs that are ready; one that is not says what to fix instead. */
+  const testDesign = (card: ForgeDesign, uid: string) => {
+    const ready = forgeReadiness(card, uid);
+    if (ready.ready) launchForgeMatch([card], 3, fighterId);
+    else toast({ kind: "warning", title: "Fix this first", message: `${ready.reasons.join(". ")}.`, duration: 4200 });
   };
   const playBinder = () => {
     const ready = binder.designs.filter((entry) => forgeReadiness(entry.design, entry.uid).ready).slice(0, BINDER_MATCH.designs);
     if (ready.length) launchForgeMatch(ready.map((entry) => entry.design), BINDER_MATCH.copies, fighterId);
-    else toast({ kind: "warning", title: "Nothing ready to play", message: "Every design in your binder needs fixing first: open one to see what.", duration: 4200 });
+    else toast({ kind: "warning", title: "Nothing ready to play", message: "Every card needs fixing first: open one to see what.", duration: 4200 });
   };
 
-  const panels: Record<ForgeTab, () => ReactNode> = {
-    rules: () => <ForgeRulesPanel design={design} nameRef={nameRef} onChange={update} onToggleEffect={toggleEffect} onAmount={setAmount} starters={binder.designs.length === 0} startersLast={phone} onStart={startFrom} say={say}
-      comparison={phone ? comparison : undefined} />,
-    art: () => <ForgeArtDesk design={design} onScene={changeScene} onField={(key, value) => update({ [key]: value })} onUpload={upload} selected={selected} onSelect={setSelected}
-      undo={{ can: history.past.length > 0, run: () => stepHistory(undoEdit) }} redo={{ can: history.future.length > 0, run: () => stepHistory(redoEdit) }} />,
-    play: () => <ForgePlayPanel roster={roster} fighterId={fighterId} onFighter={setFighterId} onTest={testDesign} onStartOver={startOver}
-      share={{ onShare: () => void share(), onCopyLink: copyShare, onPostcard: () => void savePostcard() }}
-      five={{ saved: Boolean(savedEntry), inFive, filled, slots, on: binder.fiveOn }} onToggleFive={starOpen} onSaveCopy={savedEntry ? () => void save(true) : null}
-      sparring={<ForgeSparring design={design} />} />,
-    binder: () => <ForgeBinderPanel binder={binder} slots={slots} openUid={openUid} pictures={pictures} ledger={ledger} removal={removal} focus={binderFocus} onFocused={() => setBinderFocus(null)} storedBytes={JSON.stringify(binder).length}
-      onOpen={openSaved} onRemove={removeSaved} onUndo={() => { if (removal) undo(removal); }} onToggleFive={toggleStar} onMoveFive={moveStar} onPlay={playBinder}
-      onStart={(start, label) => { startFrom(start, label); chooseTab("rules"); }} onExport={exportNow} onImport={(file) => void importFile(file)} />,
-    workshop: () => <ForgeWorkshopPanel fighterId={routeFighter} say={say} />,
-  };
-  // The Workshop spends Gold Stars, not this design: it takes the full width, without the card's preview or dock.
-  const designing = tab !== "workshop";
+  // ---------- Screens ----------
 
-  return <main className="page-shell shell forge-page" aria-labelledby="forge-title">
-    <header className="page-hero forge-hero">
-      <div>
-        <span className="eyebrow">Department of Creative Requisitions</span>
-        <h1 id="forge-title">Card Forge</h1>
-        <HeroIntro>Build a card from the Forge's menu and it really plays: pick an Attack, a Defense or a Kata, add up to two effects, and the Forge sets a fair Focus cost, shows you why, and writes the rules. Keep as many as you like in your binder, and star your favourites into the Forge Five: they join the Market in your own matches. You start with one slot; your Clearance Level opens more. Forged cards are unofficial.</HeroIntro>
-      </div>
-    </header>
-    {pending && <ResumeBanner record={pending} shared={fromShare} onResume={() => void resumeDraft(pending)} onFresh={() => void setAsideDraft(pending)} />}
-    {/* On a phone the dock is fixed above the thumb bar: under the builder, in reach from every page. */}
-    {designing && <ForgeProofDock design={design} pictures={pictures} action={action} pulse={pulse} fresh={fresh} slots={dockSlots} actionOnly={phone && tab === "rules"} filed={filed && <FiledStamp key={filed.at} serial={filed.serial} />} market={market} />}
-    <div className={`forge-desk${designing ? "" : " is-workshop"}`}>
-      {!phone && designing && <aside className="forge-preview" aria-label="Live preview" data-pulse={pulse} data-fresh={fresh || undefined}>
-        {/* The mockup's order: the original and the forged preview, what changed, then Save and what it means. */}
-        <ForgeComparison original={savedEntry?.design ?? desk.original} design={design} pictures={pictures} stamp={filed && <FiledStamp key={filed.at} serial={filed.serial} />} />
-        <button type="button" className={`button primary forge-preview-act${action.done ? " is-done" : ""}`} aria-disabled={action.done || undefined} aria-describedby="forge-market-line" onClick={action.onAct}>{action.label === "Save" ? "Save to my binder" : action.label}</button>
-        <ForgeMarketLine market={market} id="forge-market-line" />
-        {dockSlots && <p className="forge-preview-slots">{dockSlots.line}{dockSlots.next ? <><br />{dockSlots.next}</> : null}</p>}
-      </aside>}
-      <PageTabs id="forge-pages" label="Card Forge pages" tabs={TABS} value={tab} onChange={chooseTab} className="forge-pages">{panels[tab]()}</PageTabs>
-    </div>
+  const draft: DraftOffer | null = pending ? { design: pending.desk.design, step: pending.desk.step ?? "type" }
+    : draftWorthKeeping(draftRecord(desk, ""), binder) ? { design: desk.design, step: desk.step ?? "type" } : null;
+  const back = <button type="button" className="text-link forge-back" onClick={goHome}><span aria-hidden="true">‹ </span>Forge</button>;
+  const goldHeader = (title: string, crumbs: string[], at: number) => <GoldHeader back={back} balance={wallet.balance} title={title} crumbs={crumbs} at={at} />;
+  /** Gold Star news is a toast (and the status region): spending one is never silent. */
+  const goldReport = (notice: GoldNotice) => toast({ ...notice, duration: notice.kind === "stamp" ? 4200 : 5200 });
+  /** Play a Quick Duel with the card: the Play page's one-time guided-match offer waits (its match never deals the Forge Five). */
+  const playQuickDuel = () => { holdOffer(FIRST_MATCH_TOUR.id); navigate({ page: "playtest" }); };
+
+  const five = fiveEntries(binder, slots.open);
+  const changes = savedEntry ? changeList(savedEntry.design, design).map(changeText) : null;
+  const saveAction: SaveAction = {
+    label: plan.kind === "room" || plan.kind === "swap" ? "★ Save and add to my Market"
+      : unchanged ? "Done"
+      : savedEntry ? "Save changes" : fromShare ? "Keep it in My cards" : "Save to My cards",
+    blocked: plan.kind === "swap" && !plan.out ? "Pick a card to swap out first, or just save it to My cards." : null,
+    onSave: () => void save(),
+  };
+  const madeEntry = made ? binder.designs.find((entry) => entry.uid === made) ?? null : null;
+  const howTo = useForgeHowTo(FORGE_TOUR, {
+    screen, step: screen === "build" ? routeStep : null, onePage, design, dest, plan, marketOpen: !blockedBy,
+    startLabel: startLabel(isReturning(binder, draft)), saveLabel: saveAction.label,
+    made: madeEntry ? { name: madeEntry.design.name, inMarket: activeFive(binder, slots.open).includes(madeEntry.uid) } : null,
+  });
+  const showMeHow = <button type="button" className="text-link forge-show-me-how" data-tour="forge-show-me-how" onClick={howTo.start}>Show me how{draft ? " (the how-to tour)" : ""}</button>;
+  const artDesk = <ForgeArtDesk design={design} onScene={changeScene} onField={(key, value) => update({ [key]: value }, key === "picture" ? { ...auto, art: false } : auto)} onUpload={upload} selected={selected} onSelect={setSelected}
+    undo={{ can: history.past.length > 0, run: () => stepHistory(undoEdit) }} redo={{ can: history.future.length > 0, run: () => stepHistory(redoEdit) }} />;
+  const stepBodies: Record<ForgeStep, ReactNode> = {
+    type: <TypeStep design={design} onChange={update} />,
+    power: <PowerStep design={design} onChange={update} />,
+    effect: <EffectStep design={design} onToggle={toggleEffect} onAmount={setAmount} say={say} />,
+    look: <LookStep design={design} nameRef={nameRef} onName={typeName} onNewName={() => update({ name: freshName(design.kind, taken) })} onPose={(scene) => changeScene(scene)} artDesk={artDesk} onNext={() => goStep("finish")} />,
+    finish: <FinishStep design={design} plan={plan} dest={dest} onDest={(next) => { setDest(next); say(next === "market" ? "Save and add to my Market." : "Just save it to My cards."); }} five={five} openSlots={slots.open}
+      onSwapOut={setSwapOut} blockedBy={blockedBy} changes={changes} note={fromShare ? "A shared card. Save it to keep it in My cards." : null} onSaveCopy={savedEntry ? () => void save(true) : null} />,
+  };
+
+  const body = (() => {
+    switch (screen) {
+      case "build": return <ForgeBuilder design={design} pictures={pictures} step={routeStep} reached={reached} onePage={howTo.onePage} narrow={narrow} title={savedEntry ? savedEntry.design.name : "New card"}
+        steps={stepBodies} save={saveAction} pulse={pulse} fresh={fresh} say={say}
+        onStep={(step) => goStep(step)} onOnePage={(on) => { setOnePage(on); writeOnePage(on); if (on) setReached(LAST_STEP); }} onClose={goHome} />;
+      case "card": {
+        if (!shownEntry) return <section className="forge-screen" aria-labelledby="forge-missing-title">{back}<h1 id="forge-missing-title">That card is not in My cards</h1><p className="forge-hint">It may have been removed. Your other cards are in My cards.</p><button type="button" className="button ghost" onClick={() => navigate({ page: "forge", screen: "binder" })}>My cards</button></section>;
+        const slot = activeFive(binder, slots.open).indexOf(shownEntry.uid);
+        const ready = forgeReadiness(shownEntry.design, shownEntry.uid);
+        const sitsOut = !ready.ready ? `It sits out of matches until it is fixed: ${ready.reasons.join(". ")}.` : secondPrinting ? "Your matches deal the Second Printing, which leaves forged cards out for now." : slot >= 0 && !binder.fiveOn ? "Your Forge Five are switched off on the Play setup, so it sits out until you switch them back on." : null;
+        return <ForgeCardScreen entry={shownEntry} pictures={pictures} slot={slot >= 0 ? slot + 1 : null} filled={five.length} sitsOut={sitsOut} fresh={justSaved === shownEntry.uid}
+          roster={roster} fighterId={fighterId} onFighter={setFighterId} onPlay={playQuickDuel} onAddToMarket={() => toggleStar(shownEntry)}
+          onTest={() => testDesign(shownEntry.design, shownEntry.uid)} onEdit={() => editSaved(shownEntry)} onNew={startNew} onCards={() => navigate({ page: "forge", screen: "binder" })}
+          share={shareActions!} sparring={<ForgeSparring design={shownEntry.design} />} />;
+      }
+      case "binder": return <div className="forge-screen">
+        <div className="forge-screen-bar">{back}<button type="button" className="button primary" onClick={startNew}>+ New card</button></div>
+        <ForgeBinderPanel binder={binder} slots={slots} openUid={null} pictures={pictures} ledger={ledger} removal={removal} focus={binderFocus} onFocused={() => setBinderFocus(null)} storedBytes={JSON.stringify(binder).length}
+          onOpen={(entry) => openCard(entry.uid)} onRemove={removeSaved} onUndo={() => { if (removal) undo(removal); }} onToggleFive={toggleStar} onMoveFive={moveStar} onPlay={playBinder}
+          empty={<><p className="forge-hint">No cards yet. Make one in five short steps, or start from a recipe.</p><div className="forge-start-actions"><button type="button" className="button primary" onClick={startNew}>Start my first card</button><button type="button" className="button ghost" onClick={() => navigate({ page: "forge", screen: "recipes" })}>Recipes</button></div></>}
+          onExport={exportNow} onImport={(file) => void importFile(file)} />
+      </div>;
+      case "recipes": return <section className="forge-screen" aria-labelledby="forge-recipes-page-title">
+        {back}
+        <span className="eyebrow">Recipes</span>
+        <h1 id="forge-recipes-page-title">Ready-made cards</h1>
+        <p className="forge-lead">Each one is a finished, fairly priced card. It opens on the last step: change anything, then save it.</p>
+        <ul className="forge-recipes">{RECIPES.map((recipe) => <RecipeRow key={recipe.id} recipe={recipe} pictures={pictures} onPick={startRecipe} />)}</ul>
+      </section>;
+      case "improve": return <ForgeImproveScreen report={goldReport} header={goldHeader} />;
+      case "fighter": return <ForgeFighterScreen fighterId={route.fighterId} report={goldReport} header={goldHeader} />;
+      default: return <ForgeHome binder={binder} slots={slots} pictures={pictures} draft={draft} recipes={RECIPES} recipesShown={HOME_RECIPES} showMeHow={showMeHow}
+        onNew={startNew} onContinue={() => void continueDraft()} onRecipe={startRecipe} onAllRecipes={() => navigate({ page: "forge", screen: "recipes" })}
+        onCards={() => navigate({ page: "forge", screen: "binder" })} onCard={openCard} onImprove={() => navigate({ page: "forge", screen: "improve" })} onFighter={() => navigate({ page: "forge", screen: "fighter" })} />;
+    }
+  })();
+
+  return <main className="page-shell shell forge-page" data-screen={screen} aria-label="Card Forge">
+    {body}
     {swapFor && <ForgeFiveSwapSheet binder={binder} slots={slots} incoming={swapFor} onSwap={swapIn} onClose={() => setSwapFor(null)} />}
+    {screen === "home" && howTo.controls.view.status === "ended" && <TourOffer tour={FORGE_TOUR} onAccept={howTo.start} />}
+    <ForgeHowToOverlay tour={FORGE_TOUR} howTo={howTo} />
     <p className="sr-only" aria-live="polite">{announcement}</p>
     <p className="sr-only" role="status">{message}</p>
   </main>;

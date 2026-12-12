@@ -12,7 +12,7 @@ import { BEAT_MS, captionFor, posesFor } from "./bout-reel.ts";
 import { ReelSide } from "./bout-reel-stage";
 import { fighterIllustrationUrl } from "./card-art";
 import { cardMotionDisabled } from "./card-motion";
-import { clashCardByCatalogId } from "./clash-engine.ts";
+import { sessionCardName, type CardNameSource } from "./session-card-name.ts";
 import { healthTierWord } from "./hp-words.ts";
 import { LIVE_WORDS, liveBout, type LiveSnapshot } from "./live-bout.ts";
 import { chipLine, chipName, type StageFighter } from "./live-reel.ts";
@@ -25,7 +25,6 @@ import "./live-bout.css";
 
 /** The hit lands this far through a strike, as in the modal reel. */
 const IMPACT = 0.45;
-const cardName = (catalogId: string) => clashCardByCatalogId(catalogId)?.name ?? "a card";
 
 /**
  * A short buzz when the bout ends: a guarded extra, never the only signal, and never with reduced motion or before the
@@ -157,6 +156,11 @@ function LiveChip({ state, popupId, chipRef, onOpen }: { state: LiveSnapshot; po
 export default function LiveBoutDock({ onPlay }: { onPlay: boolean }) {
   const bout = liveBout();
   const state = useSyncExternalStore(bout.subscribe, bout.snapshot, bout.snapshot);
+  // Cards are named as the bout's own printing dealt them (a Second Printing bout reuses First Printing catalog IDs for
+  // different cards); the game is kept past the finish so the last caption still reads it.
+  const lastGame = useRef<CardNameSource | null>(null);
+  if (bout.live) lastGame.current = bout.live.game as unknown as CardNameSource;
+  const cardName = (catalogId: string) => sessionCardName(lastGame.current ?? {}, catalogId);
   const [still] = useState(() => cardMotionDisabled());
   const [watching, setWatching] = useState<SavedSession | null>(null);
   const popupId = useId();

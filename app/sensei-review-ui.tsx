@@ -2,16 +2,14 @@
 // most, one moment worth framing, and (in a replay) a button to jump to each moment.
 import { useMemo } from "react";
 import { fighterIllustrationUrl } from "./card-art";
-import { clashCardByCatalogId } from "./clash-engine.ts";
 import { senseiReview } from "./sensei-review.ts";
 import type { SavedSession } from "./engine-session.ts";
 import "./sensei-review.css";
 
 const SENSEI_ART = fighterIllustrationUrl({ name: "Sensei Ducktape", catalogId: "" });
-const names = { card: (catalogId: string) => clashCardByCatalogId(catalogId)?.name ?? "your Attack" };
 
 export function SenseiReviewPanel({ saved, onJump }: { saved: SavedSession; onJump?: (at: number) => void }) {
-  const review = useMemo(() => senseiReview(saved, saved.setup.humanSeats[0] ?? 0, names), [saved]);
+  const review = useMemo(() => senseiReview(saved, saved.setup.humanSeats[0] ?? 0), [saved]);
   if (!review.notes.length && !review.praise) return null;
   return <section className="sensei-review" aria-labelledby="sensei-review-title">
     <header>

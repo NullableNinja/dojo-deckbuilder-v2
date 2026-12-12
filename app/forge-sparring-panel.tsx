@@ -1,4 +1,4 @@
-// The Card Forge's sparring report, on the Play page: tap to have certified bots play paired Quick Duels with and
+// The Card Forge's sparring report, on a saved card's screen: tap to have certified bots play paired Quick Duels with and
 // without this card (app/forge-sparring.ts, in a worker loaded only on tap), with a progress bar and Cancel, then a
 // verdict against printed cards of the same kind and cost. The same rules always give the same report, for everyone.
 import { useEffect, useRef, useState } from "react";

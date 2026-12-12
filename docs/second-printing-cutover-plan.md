@@ -1,7 +1,20 @@
 # Second Printing cut-over plan: one printing for everyone
 
-Status: **plan, awaiting the owner** (Dec 11). Nothing in this document is built. The edition switch
-(`secondPrintingPlayable` in `content/edition-policy.json`) is still **off**.
+Status (Dec 12, branch `sp-cutover-1`): **M1, M2, M3, M4 and M8 are built**; M9 (Tag Team and Free-for-All) was built in
+another session. The edition switch (`secondPrintingPlayable` in `content/edition-policy.json`) is still **off**.
+- **M1:** every Second Printing match deals the rewritten starters (a generic overlay at the loader seam; table revision 6
+  keeps older saves and Kata Problems on the canonical starters); the Library's Second Printing tab has a Starter deck
+  filter and shows the eleven as issued on day one.
+- **M2:** the Instant Replay reel and replay page, Incident Report, Sensei's Review, K.O. Comic, the live bout pop-up and
+  the Personnel favourites name the cards of the match's own printing (`tests/after-match-printing.test.mjs`).
+- **M3:** Orientation Day has a Second Printing tour file (`content/tours/first-match-second-printing.json`, the same seed
+  5, chosen by the edition policy, same tour id so progress carries); Quick Start's starter lesson and the rules
+  examples (Location, Combo, a First Printing ruling) follow; Personnel card-lore links open the printing they describe.
+- **M4:** every Incident and a week of Daily Bouts re-checked on the Second Printing Market; Fast Belts' notice corrected.
+- **M8:** bots answer program choices by value, see Weapon and Armor bonuses and value programs; measured on seeded Second
+  Printing duels, the new Certified beats the old one 344/600 and the new Master the old one 320/600.
+Owner answers recorded: the First Printing is retired entirely (no Clearance Level 5 unlock); its Kata Problems go to an
+archive tab that still plays; Tag Team and Free-for-All moved before the switch; the Job Board waits for its rethink.
 
 Owner (Dec 11): "where are we on having everything play on second printing? I'd really like to get rid of the first
 printing all together and want to get that done when we can, because they were right, two printings IS confusing."

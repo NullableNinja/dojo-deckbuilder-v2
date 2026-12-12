@@ -100,3 +100,11 @@ test("one toast lane at the top under the top bar; the bottom belongs to the bar
   assert.match(read("app/live-bout.css"), /@media \(max-width: 1099px\) \{\s*\/\*[^*]*\*\/\s*\.live-dock \{[^}]*var\(--pf-thumb-bar-space/, "the pop-up stands above the bar wherever the bar shows");
   assert.match(read("app/live-bout-dock.tsx"), /querySelector<HTMLElement>\("\.shell-bar"\)/, "the pop-up measures the shell's bar");
 });
+
+test("the Card Forge builder puts the Thumb Tabs bar and its space aside on phones, as it did the old bar", () => {
+  const forge = read("app/card-forge.css");
+  const phoneMedia = "@media (max-width: 860px), (max-width: 1000px) and (max-height: 500px) and (orientation: landscape) {";
+  const phone = forge.slice(forge.lastIndexOf(phoneMedia, forge.indexOf(".forge-dock.is-fixed {")));
+  assert.match(phone, /:root:has\(\.forge-builder\) \{ --pf-shell-bar: 0px; \}/);
+  assert.match(phone, /\.site-frame:has\(\.forge-builder\) \.shell-bar, body:has\(\.forge-builder\) \.back-to-top \{ display: none; \}/);
+});

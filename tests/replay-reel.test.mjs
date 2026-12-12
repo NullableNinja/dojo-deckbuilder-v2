@@ -22,7 +22,9 @@ test("a finished match replays as a reel that ends on its result, the same every
   assert.equal(reel.beats.at(-1).winner, session.game.winner);
   assert.deepEqual(reel.beats.at(-1).hp, [Math.max(0, session.game.players[0].hp), Math.max(0, session.game.players[1].hp)]);
   assert.ok(reel.beats.some((beat) => beat.kind === "attack"));
-  assert.deepEqual(buildReel(saved), reel, "deterministic");
+  // (Its card lookup is a function over the replayed game, so the data is compared without it.)
+  const data = ({ cardName: _cardName, ...rest }) => rest;
+  assert.deepEqual(data(buildReel(saved)), data(reel), "deterministic");
 });
 
 test("the fighters talk before and after, and the announcers call only some beats, never two in a row", () => {

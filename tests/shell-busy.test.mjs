@@ -66,6 +66,7 @@ test("a broken listener never stops the others", () => {
 test("overlays hold back toasts; a match or a tour does not", () => {
   assert.equal(isOverlayReason("match"), false);
   assert.equal(isOverlayReason("tour"), false);
+  assert.equal(isOverlayReason("builder"), false, "the Forge builder fills the page and leaves room for toasts");
   for (const reason of ["modal", "desk", "agent-card", "search", "sealed", "pack", "reveal"]) assert.equal(isOverlayReason(reason), true, reason);
   const match = holdShell("match");
   assert.equal(shellOverlayHeld(), false);
@@ -100,8 +101,16 @@ test("modal surfaces and live mats adopt the registry", () => {
     "app/pack-ceremony.tsx": "pack", "app/unlock-reveal.tsx": "reveal", "app/scene-reveal.tsx": "reveal", "app/ko-comic.tsx": "reveal",
     "app/face-off.tsx": "reveal", "app/series-celebration-host.tsx": "reveal", "app/detail-modal.tsx": "modal", "app/fight-log-dialog.tsx": "modal",
     "app/loadout-panel.tsx": "modal", "app/combo-offer-sheet.tsx": "modal", "app/story-runner.tsx": "modal", "app/personnel-page.tsx": "modal",
-    "app/card-inspector.tsx": "modal", "app/tour/spotlight-overlay.tsx": "tour",
+    "app/card-inspector.tsx": "modal", "app/tour/spotlight-overlay.tsx": "tour", "app/forge-builder.tsx": "builder",
   };
   for (const [path, reason] of Object.entries(holders)) assert.match(read(path), new RegExp(`useShellHold\\("${reason}"`), path);
   for (const path of ["app/quick-duel-table.tsx", "app/clash-table.tsx", "app/playtest.tsx"]) assert.match(read(path), /<ShellHold reason="match" \/>/, path);
+});
+
+test("every spotlight tour holds the shell while it is under way, and the Forge page alone does not", () => {
+  const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
+  // One overlay draws the first match (either printing's tour file) and the Forge's how-to, so one hold covers all three.
+  assert.match(read("app/tour/spotlight-overlay.tsx"), /useShellHold\("tour", view\.status !== "ended"\)/);
+  assert.match(read("app/forge-how-to.tsx"), /<SpotlightTour /);
+  assert.match(read("app/quick-duel-table.tsx"), /<SpotlightTour /);
 });
