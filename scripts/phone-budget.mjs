@@ -38,8 +38,8 @@ const ROUTES = [
   ["replay", "task"], ["search", "task"], ["ladder", "hub"], ["campaigns/story", "hub"], ["cases", "hub"],
   ["collection", "hub"], ["personnel", "hub"], ["kata", "hub"], ["forge", "hub"], ["forge/binder", "hub"],
   ["forge/improve", "hub"], ["settings", "hub"], ["save", "hub"], ["fundamentals", "hub"], ["quickstart", "hub"],
-  ["cards", "reference"], ["manual", "reference"], ["glossary", "reference"], ["rulings/official", "reference"],
-  ["rulings/house", "reference"], ["rules", "reading"], ["story", "reading"],
+  // The Glossary, Official Rulings and House Rules are the Field Manual's tabs now (their old addresses redirect).
+  ["cards", "reference"], ["manual", "reference"], ["rules", "reading"], ["story", "reading"],
 ];
 
 const SIZES = quick ? [[390, 844]] : [[360, 780], [390, 844]];
