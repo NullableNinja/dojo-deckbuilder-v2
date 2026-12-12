@@ -3,6 +3,7 @@
 //   2. Conditions: each effect owns one region of the card and escalates in stages as it stacks (never copies).
 //   3. Moments: a one-second, prop-specific scene each time an effect lands, stacks, ticks or triggers.
 // Moments replay from the engine's `arena-effect` events (engine/second-printing-game.mjs); nothing here decides a rule.
+import { momentLabel } from "./arena-moment-label";
 import type { CSSProperties, ReactNode } from "react";
 import effectsJson from "../content/experimental/status-effects.json";
 import "./arena-card-fx.css";
@@ -207,8 +208,8 @@ function Creases({ stacks }: { stacks: number }) {
 function Ledger() { return <span className="card-fx cond-ledger"><i className="ledger-slot" /></span>; }
 
 // ---- Layer 3: Moments --------------------------------------------------------------------------------------------
-function Num({ text, tone, at }: { text: string; tone: string; at: string }) {
-  return <b className={`mom-num mom-num--${tone}`} style={{ top: at }}>{text}</b>;
+function Num({ text, tone, at }: { text: string | null; tone: string; at: string }) {
+  return text && <b className={`mom-num mom-num--${tone}`} style={{ top: at }}>{text}</b>;
 }
 const BOLT = <svg className="bolt" viewBox="0 0 40 100" preserveAspectRatio="none"><path d="M24 0L6 46H20L10 100L36 38H22L30 0Z" /></svg>;
 
@@ -227,17 +228,17 @@ function Moment({ moment }: { moment: ArenaMoment }) {
   if (land && effect === "shock") return <span className="card-fx mom mom-bolt">{BOLT}<i className="mom-invert" /></span>;
   if (land && effect === "haste") return <span className="card-fx mom mom-whoosh">{[0, 1, 2, 3, 4].map((index) => <i key={index} className="whoosh-line" style={{ top: `${18 + index * 14}%`, animationDelay: `${index * 50}ms` }} />)}</span>;
   if (land && effect === "brittle") return <span className="card-fx mom mom-crumple"><i className="crumple-flash" /></span>;
-  if (kind === "tick" && effect === "burn") return <span className="card-fx mom mom-flare"><i className="mom-flash mom-flash--corner" /><Num text={`−${amount}`} tone="ember" at="62%" /></span>;
-  if (kind === "tick" && effect === "poison") return <span className="card-fx mom mom-tick-ink"><i className="fat-drip" /><Num text={`−${amount}`} tone="violet" at="30%" /></span>;
-  if (kind === "tear") return <span className="card-fx mom mom-tear"><i className="tear-half tear-half--l" /><i className="tear-half tear-half--r" />{Array.from({ length: 10 }, (_, index) => <i key={index} className="tear-scrap" style={{ "--dx": `${(index - 4.5) * 26}px`, "--dy": `${-50 + (index % 4) * 34}px`, "--r": `${index * 61}deg`, top: `${20 + (index % 5) * 14}%` } as CSSProperties} />)}<Num text={`+${amount} RIP`} tone="ice" at="20%" /></span>;
+  if (kind === "tick" && effect === "burn") return <span className="card-fx mom mom-flare"><i className="mom-flash mom-flash--corner" /><Num text={momentLabel("−", amount)} tone="ember" at="62%" /></span>;
+  if (kind === "tick" && effect === "poison") return <span className="card-fx mom mom-tick-ink"><i className="fat-drip" /><Num text={momentLabel("−", amount)} tone="violet" at="30%" /></span>;
+  if (kind === "tear") return <span className="card-fx mom mom-tear"><i className="tear-half tear-half--l" /><i className="tear-half tear-half--r" />{Array.from({ length: 10 }, (_, index) => <i key={index} className="tear-scrap" style={{ "--dx": `${(index - 4.5) * 26}px`, "--dy": `${-50 + (index % 4) * 34}px`, "--r": `${index * 61}deg`, top: `${20 + (index % 5) * 14}%` } as CSSProperties} />)}<Num text={momentLabel("+", amount, "RIP")} tone="ice" at="20%" /></span>;
   if (kind === "denied") return <span className="card-fx mom mom-void"><b className="void-stamp">VOID</b></span>;
   if (kind === "zone-locked") return <span className="card-fx mom mom-strain"><Num text="PINNED!" tone="steel" at="14%" /></span>;
-  if (kind === "cut") return <span className="card-fx mom mom-reopen"><i className="slice-blade" /><Num text={`−${amount}`} tone="blood" at="44%" /></span>;
-  if (kind === "jolt") return <span className="card-fx mom mom-bolt">{BOLT}<i className="mom-invert" /><Num text={`−${amount}`} tone="volt" at="36%" /></span>;
-  if (kind === "absorbed") return <span className="card-fx mom mom-sheets">{Array.from({ length: Math.max(1, amount ?? 1) }, (_, index) => <i key={index} className="sheet" style={{ "--dx": `${(index % 2 ? 1 : -1) * (40 + index * 12)}px`, animationDelay: `${index * 80}ms` } as CSSProperties} />)}<Num text={`${amount} BLOCKED`} tone="guard" at="24%" /></span>;
-  if (kind === "crease") return <span className="card-fx mom mom-crinkle"><i className="crumple-flash" /><Num text={`+${amount}`} tone="paper" at="40%" /></span>;
-  if (kind === "reimburse") return <span className="card-fx mom mom-receipt"><span className="receipt"><b>REIMBURSED</b><span>+{amount} HP</span><small>APPROVED</small></span></span>;
-  if (kind === "rush-draw") return <span className="card-fx mom mom-rushdraw"><Num text={`+${amount} CARD`} tone="rush" at="18%" /></span>;
+  if (kind === "cut") return <span className="card-fx mom mom-reopen"><i className="slice-blade" /><Num text={momentLabel("−", amount)} tone="blood" at="44%" /></span>;
+  if (kind === "jolt") return <span className="card-fx mom mom-bolt">{BOLT}<i className="mom-invert" /><Num text={momentLabel("−", amount)} tone="volt" at="36%" /></span>;
+  if (kind === "absorbed") return <span className="card-fx mom mom-sheets">{Array.from({ length: Math.max(1, amount ?? 1) }, (_, index) => <i key={index} className="sheet" style={{ "--dx": `${(index % 2 ? 1 : -1) * (40 + index * 12)}px`, animationDelay: `${index * 80}ms` } as CSSProperties} />)}<Num text={momentLabel("", amount, "BLOCKED")} tone="guard" at="24%" /></span>;
+  if (kind === "crease") return <span className="card-fx mom mom-crinkle"><i className="crumple-flash" /><Num text={momentLabel("+", amount)} tone="paper" at="40%" /></span>;
+  if (kind === "reimburse") return <span className="card-fx mom mom-receipt"><span className="receipt"><b>REIMBURSED</b><span>{momentLabel("+", amount, "HP", "")}</span><small>APPROVED</small></span></span>;
+  if (kind === "rush-draw") return <span className="card-fx mom mom-rushdraw"><Num text={momentLabel("+", amount, "CARD", "EXTRA CARD")} tone="rush" at="18%" /></span>;
   if (kind === "resisted") return <span className="card-fx mom mom-resist"><Num text="RESISTED" tone="steel" at="30%" /></span>;
   return null;
 }

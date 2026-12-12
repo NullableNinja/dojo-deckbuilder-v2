@@ -59,6 +59,7 @@ const device: SyncDevice = {
     applyRecords(records, stamps);
     if (CAREER in records) careerStore.reload();
   },
+  ledgerSource: () => careerStore.ledgerSource(),
 };
 
 let toast: (input: ToastInput) => void = () => undefined;

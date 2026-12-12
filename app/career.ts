@@ -27,10 +27,14 @@ import reprints from "../content/editions/second-printing/reprints.json" with { 
 export const CAREER_KEY = "dojo-deckbuilder-v2:paper-fu-career-v1";
 export const CAREER_BACKUP_KEY = "dojo-deckbuilder-v2:paper-fu-career-v1-backup";
 /** The career as it was before the one-collection migration (cut-over M11), kept once and carried in the save file. */
+/** This device's wallet ledger source (engine/collection.mjs "The wallet ledger"): never exported or synced. */
+export const CAREER_SOURCE_KEY = "dojo-deckbuilder-v2:paper-fu-career-v1-source";
 export const CAREER_BEFORE_ONE_COLLECTION_KEY = "dojo-deckbuilder-v2:paper-fu-career-v1-before-one-collection";
 const CODE_PREFIX = "PFC1";
 
 export type Wallet = Record<string, number>;
+/** Per source (a device, the starter grant, a career saved before the ledger): each currency earned and spent. */
+export type WalletLedger = Record<string, { earned: Wallet; spent: Wallet }>;
 /** `kind`: a foil drawn with a Foil Sheet ("foil-draw"); the retired foil packs and orders ("foil-reprint", "foil-order") stay in old histories. */
 export type PackRecord = { serial: number; series: string; cards: string[]; foils?: string[]; kind?: "foil-draw" | "foil-reprint" | "foil-order"; at: string | null };
 export type CareerState = {
@@ -50,7 +54,12 @@ export type CareerState = {
   /** Set once the one-collection migration ran (engine/collection.mjs COLLECTION_MIGRATION): it never runs twice. */
   collectionMigration?: { version: number; added: number; foils: number; renamed: number };
   packHistory: PackRecord[];
+  /** The balance `ledger` holds: what the pages read. */
   wallet: Wallet;
+  /** How the wallet was earned and spent, by source, so copies merge without minting or losing currency. */
+  ledger?: WalletLedger;
+  /** The device this copy books its wallet changes to: stamped by the career store, never saved. */
+  ledgerSource?: string;
   /** Merit that counted toward the Clearance Level (packs.json earnRules.clearance): the level is read from this. */
   merit: number;
   /** Merit paid that did not count toward the level (time away, Auto finished unwatched): still the player's, in Petty Cash. */
@@ -74,6 +83,10 @@ export type CareerState = {
   streak: { current: number; best: number; lastWinDay: string | null };
   stats: { wins: number; losses: number; byMode: Record<string, { wins: number; losses: number }> };
   /** `source`: the Timesheet source the receipt was charged to (engine/timesheet.mjs), when any of it was. */
+  /** Paid-once grant ids (Quarterly Review milestones, Orientation, contracts, events): kept after the receipts move on. */
+  claimedGrants?: string[];
+  /** Story chapter finishes by "<event>:<chapter>" (earnRules.storyReplay): the replay Merit share reads them. */
+  storyFinishes?: Record<string, number>;
   receipts: { matchId: string; mode: string; result: string; merit: number; tickets: number; stubs: number; at: string | null; control?: TurnControl; source?: TimesheetSource }[];
   /** The player's Open Dojo switch: play with the full catalog, earn nothing. */
   openDojo: boolean;
@@ -226,7 +239,9 @@ export type Economy = {
   manifest(state: CareerState): Manifest;
   poolIsPlayable(catalogIds: string[]): boolean;
   resolveMatchPool(manifests: Manifest[]): string[] | null;
-  mergeCareers(local: CareerState, imported: CareerState): CareerState;
+  mergeCareers(local: CareerState, imported: CareerState, options?: { source?: string }): CareerState;
+  /** Book the wallet's unbooked change to `source` (default: the copy's own) in its ledger. */
+  bookWallet(state: CareerState, source?: string): CareerState;
   /** The Merit share a story chapter's bouts pay now (earnRules.storyReplay): 1, then 0.5 for the first replay, then 0. */
   chapterReplayShare(state: CareerState, event: string, chapter: string, finishedBefore?: number): number;
 };
@@ -304,6 +319,8 @@ export async function exportCode(state: CareerState) {
     ...(state.claimedQuarters?.length ? { q: state.claimedQuarters } : {}), ...(state.curveRevision ? { cv: state.curveRevision } : {}),
     ...(state.levelFloor ? { lf: state.levelFloor } : {}), ...(state.keptRoster?.length ? { kr: state.keptRoster } : {}), ...(state.modesUsed?.length ? { mu: state.modesUsed } : {}),
     ...(state.collectionMigration ? { cm: state.collectionMigration } : {}),
+    ...(state.ledger ? { lg: state.ledger } : {}), ...(state.claimedGrants?.length ? { cg: state.claimedGrants } : {}),
+    ...(state.storyFinishes && Object.keys(state.storyFinishes).length ? { sf: state.storyFinishes } : {}),
   });
   const bytes = new TextEncoder().encode(payload);
   const [mode, body] = canCompress() ? ["z", await pipeBytes(bytes, new CompressionStream("deflate-raw"))] : ["j", bytes];
@@ -312,6 +329,15 @@ export async function exportCode(state: CareerState) {
 
 const asNumber = (value: unknown, fallback = 0) => (typeof value === "number" && Number.isFinite(value) ? value : fallback);
 const asStrings = (value: unknown) => (Array.isArray(value) ? value.filter((entry): entry is string => typeof entry === "string") : []);
+const asObject = (value: unknown) => (value && typeof value === "object" && !Array.isArray(value) ? value as Record<string, unknown> : null);
+/** A { key: whole number from 0 } record; anything else is dropped. */
+const asCounts = (value: unknown): Record<string, number> => Object.fromEntries(Object.entries(asObject(value) ?? {})
+  .filter((entry): entry is [string, number] => typeof entry[1] === "number" && Number.isFinite(entry[1]) && entry[1] >= 0).map(([key, count]) => [key, Math.floor(count)]));
+/** A stored wallet ledger, each source's totals checked; null when the record has none (saved before the ledger). */
+function asLedger(value: unknown): WalletLedger | null {
+  const ledger = asObject(value);
+  return ledger && Object.fromEntries(Object.entries(ledger).map(([source, entry]) => [source, { earned: asCounts(asObject(entry)?.earned), spent: asCounts(asObject(entry)?.spent) }]));
+}
 
 /** Shop receipts with a usable shape, once each by receipt id; anything else is dropped. */
 function asPurchases(value: unknown): Purchase[] {
@@ -354,6 +380,7 @@ export async function parseCode(code: string): Promise<CareerState> {
     merit: data.m, meritOnly: data.mo, claimedLevels: data.l, bonusRewards: data.b, streak: data.st, stats: data.x, foils: data.f, usage: data.u,
     claimedSeries: data.cs, purchases: data.pu,
     claimedQuarters: data.q, curveRevision: data.cv, levelFloor: data.lf, keptRoster: data.kr, modesUsed: data.mu, collectionMigration: data.cm,
+    ledger: data.lg, claimedGrants: data.cg, storyFinishes: data.sf,
   });
 }
 
@@ -405,6 +432,10 @@ export function normalizeState(raw: Record<string, unknown>): CareerState {
     timesheet: readTimesheet(raw.timesheet, raw.capped) as TimesheetLedger,
     // A career from before Paid Time Off has nothing banked.
     ...(raw.pto ? { pto: readPaidTimeOff(raw.pto) } : {}),
+    // A career saved before the ledger has none: the engine books its balance once, the same way on every copy.
+    ...(asLedger(raw.ledger) ? { ledger: asLedger(raw.ledger)! } : {}),
+    ...(asStrings(raw.claimedGrants).length ? { claimedGrants: [...new Set(asStrings(raw.claimedGrants))].sort() } : {}),
+    ...(Object.keys(asCounts(raw.storyFinishes)).length ? { storyFinishes: asCounts(raw.storyFinishes) } : {}),
     // The one-collection migration's stamp survives every reload, so it never runs twice (it would add stamps again).
     ...(collectionMigrationOf(raw.collectionMigration) ? { collectionMigration: collectionMigrationOf(raw.collectionMigration)! } : {}),
   };
@@ -444,7 +475,7 @@ export function createCareerStore({ storage, now = () => new Date(), random = Ma
     }
   };
 
-  const writeRecord = (state: CareerState) => {
+  const writeRecord = ({ ledgerSource: _device, ...state }: CareerState) => {
     try {
       const target = storage();
       if (!target) return false;
@@ -456,6 +487,21 @@ export function createCareerStore({ storage, now = () => new Date(), random = Ma
       return false;
     }
   };
+
+  /** This device's ledger source: made once and kept on the device (never exported or synced). */
+  let deviceSource: string | null = null;
+  const ledgerSource = () => {
+    if (deviceSource) return deviceSource;
+    const made = `device:${Array.from({ length: 2 }, () => Math.floor(random() * 2 ** 32).toString(16).padStart(8, "0")).join("")}`;
+    try {
+      const target = storage();
+      deviceSource = target?.getItem(CAREER_SOURCE_KEY) || made;
+      target?.setItem(CAREER_SOURCE_KEY, deviceSource);
+    } catch { deviceSource = made; }
+    return deviceSource;
+  };
+  /** A career as this device holds it: its wallet changes booked to this device. */
+  const onThisDevice = (state: CareerState) => economy.bookWallet({ ...state, ledgerSource: ledgerSource() });
 
   const storageWorks = () => {
     try {
@@ -498,8 +544,8 @@ export function createCareerStore({ storage, now = () => new Date(), random = Ma
     // twin once. Versioned and idempotent; the save before it stays as the backup record (writeRecord).
     const migrated = economy.migrateToOneCollection(stored);
     if (!migrated.summary.already) keepBeforeOneCollection(stored);
-    const state = economy.settle(withModeHistory(migrated.state)).state;
-    if (moved || !migrated.summary.already) writeRecord(state);
+    const state = economy.settle(withModeHistory({ ...migrated.state, ledgerSource: ledgerSource() })).state;
+    if (moved || !migrated.summary.already || !stored.ledger) writeRecord(state);
     return state;
   }
 
@@ -517,7 +563,7 @@ export function createCareerStore({ storage, now = () => new Date(), random = Ma
       return { status: "career", state: restored, restoredFromBackup: true };
     }
     // A new career starts on one collection: the migration has nothing to move and is stamped done.
-    const created = economy.migrateToOneCollection(economy.newCareer({ profileId: Array.from({ length: 4 }, () => Math.floor(random() * 2 ** 32).toString(16).padStart(8, "0")).join(""), createdAt: now().toISOString(), rngSeed: Math.floor(random() * 2 ** 32) || 1 })).state;
+    const created = onThisDevice(economy.migrateToOneCollection(economy.newCareer({ profileId: Array.from({ length: 4 }, () => Math.floor(random() * 2 ** 32).toString(16).padStart(8, "0")).join(""), createdAt: now().toISOString(), rngSeed: Math.floor(random() * 2 ** 32) || 1 })).state);
     writeRecord(created);
     return { status: "career", state: created, restoredFromBackup: false };
   }
@@ -533,8 +579,9 @@ export function createCareerStore({ storage, now = () => new Date(), random = Ma
   function update(change: (state: CareerState) => CareerState, changedBy?: CareerSnapshot["changedBy"]) {
     const current = get();
     if (current.status !== "career" || !current.state) return current.state;
-    const next = change(current.state);
-    if (next === current.state) return next;
+    const changed = change(current.state);
+    if (changed === current.state) return changed;
+    const next = onThisDevice(changed);
     writeRecord(next);
     snapshot = { status: "career", state: next, restoredFromBackup: false, ...(changedBy ? { changedBy } : {}) };
     notify();
@@ -543,6 +590,7 @@ export function createCareerStore({ storage, now = () => new Date(), random = Ma
 
   return {
     get,
+    ledgerSource,
     subscribe(listener: () => void) { listeners.add(listener); return () => { listeners.delete(listener); }; },
     /** Drop the cached snapshot (another tab wrote the record) and tell subscribers. */
     reload() { snapshot = null; notify(); },
