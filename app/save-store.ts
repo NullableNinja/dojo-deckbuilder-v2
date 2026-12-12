@@ -15,7 +15,8 @@
 //
 // Framework-free and synchronous, like the browser storage it wraps. Blocked storage behaves like the browser:
 // reads give null, writes throw, and every caller already catches.
-import { autoStyleRecord, isExported, isHeavy, isSynced, LEGACY_SAVE_PREFIX, legacyAutoStyleRecord, recordName, recordSpec, SAVE_PREFIX, SAVE_RECORDS, saveKey, type SaveArea } from "./save-manifest.ts";
+import { autoStyleRecord, isExported, isHeavy, isSynced, LEGACY_SAVE_PREFIX, legacyAutoStyleRecord, recordName, SAVE_PREFIX, SAVE_RECORDS, saveKey, type SaveArea } from "./save-manifest.ts";
+import { softFailure } from "./soft-failure.ts";
 
 export { SAVE_PREFIX, saveKey };
 export type StorageBackend = Pick<Storage, "getItem" | "setItem" | "removeItem" | "key" | "length">;
@@ -38,7 +39,7 @@ export function resetSaveBackends() { providers.local = browserProvider("local")
 
 // ---------- Change notices ----------
 
-export type SaveChange = { name: string; removed: boolean };
+type SaveChange = { name: string; removed: boolean };
 type ChangeListener = (change: SaveChange) => void;
 const listeners = new Set<ChangeListener>();
 /** Hear about every write to a record kept on the device. Returns the unsubscribe function. */
@@ -112,7 +113,7 @@ function remember(backend: StorageBackend, at: Record<string, string | null>) {
 
 const tell = (change: SaveChange) => {
   for (const listener of listeners) {
-    try { listener(change); } catch { /* a listener never breaks a save */ }
+    try { listener(change); } catch (error) { softFailure("save-listener", error); /* a listener never breaks a save */ }
   }
 };
 
@@ -199,7 +200,7 @@ export function moveSavePrefixes() { moveSavePrefix(providers.local()); moveSave
 
 // ---------- The two stores ----------
 
-export type SaveStorage = StorageBackend & { readonly available: boolean };
+type SaveStorage = StorageBackend & { readonly available: boolean };
 
 function areaStorage(area: SaveArea): SaveStorage {
   const backend = () => providers[area]();
@@ -286,14 +287,6 @@ export function applyRecords(records: Record<string, string | null>, stamps: Sav
   for (const name of written) tell({ name, removed: records[name] === null });
   return written;
 }
-
-// ---------- Migrations ----------
-//
-// The save format number lives in `save-format`. Each migration runs once, in order, before any page reads. A
-// migration copies; it removes an old record only after the copy has been read back, so a failure part-way loses
-// nothing and the next start tries again.
-
-export const SAVE_FORMAT = 2;
 const FORMAT = `${SAVE_PREFIX}save-format`;
 type Migration = { to: number; run: (backend: StorageBackend) => void };
 
@@ -317,7 +310,7 @@ export function migrateRenamedRecords(backend: StorageBackend) {
  * `auto-style.<profile>`. Copies first, removes the old record only once the copy reads back, and never overwrites a
  * style already kept under the new name. The change time moves with it, so the record is not taken for new.
  */
-export function migrateAutoStyleNames(backend: StorageBackend) {
+function migrateAutoStyleNames(backend: StorageBackend) {
   const prefix = saveKey(legacyAutoStyleRecord("-")).slice(0, -1);
   const oldKeys: string[] = [];
   for (let index = 0; index < backend.length; index += 1) {
@@ -344,7 +337,7 @@ export function migrateAutoStyleNames(backend: StorageBackend) {
   backend.setItem(PRINTS, JSON.stringify(prints));
 }
 
-export const MIGRATIONS: readonly Migration[] = [
+const MIGRATIONS: readonly Migration[] = [
   // 1: the adapter arrives. Records written before change times existed read as the epoch (oldest), so any copy
   //    stamped later wins a merge; renamed records are carried over.
   { to: 1, run: migrateRenamedRecords },
@@ -370,9 +363,6 @@ export function runSaveMigrations(backend: StorageBackend | null = providers.loc
   }
   return format;
 }
-
-/** True when a record name is one this build knows (the manifest lists it). */
-export const knownRecord = (name: string, area: SaveArea = "local") => recordSpec(name, area) !== null;
 
 // The prefix move runs as soon as the adapter loads, before any module that reads a save evaluates (startup runs it
 // again, which is a no-op once done). Outside a browser there is no store and nothing happens.

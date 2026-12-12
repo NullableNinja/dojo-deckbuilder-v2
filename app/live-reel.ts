@@ -8,7 +8,7 @@ import { healthTierWord } from "./hp-words.ts";
 
 /** What these functions read of the game: the seats, the round, the result and the event log. */
 type StageSeat = { hp: number; maxHp: number; eliminated?: boolean; character: { name: string; catalogId: string; image?: string | null } };
-export type LiveTable = { players: readonly StageSeat[]; round: number; winner: number | null; reason?: string; events: readonly { type: string; [key: string]: unknown }[] };
+type LiveTable = { players: readonly StageSeat[]; round: number; winner: number | null; reason?: string; events: readonly { type: string; [key: string]: unknown }[] };
 
 /** The seats on the stage, left then right: the player's seat always on the left. */
 export type StagePair = [number, number];

@@ -83,7 +83,7 @@ export function encounterArsenal(encounter, byId, sharedArsenal) {
 }
 
 /** The HP at or below which a phase begins, for a Boss with `maxHp`. */
-export function phaseThreshold(phase, maxHp) {
+function phaseThreshold(phase, maxHp) {
   if (!phase.at) return Infinity;
   return phase.at.hpAtMost ?? Math.floor(maxHp * phase.at.hpFractionAtMost);
 }

@@ -177,9 +177,6 @@ const LANDING = {
   key: (env, state, id) => [{ kind: "flag.set", flag: tileOf(env, state, id).sets }, { kind: "xp", amount: 1 }],
 };
 
-/** Space kinds whose landing is a decision or a bout (the rest pay at once). */
-export const LANDING_KINDS = Object.freeze(Object.keys(LANDING));
-
 /** The peg lands: the space's own extras (`exact`, `effects`, objective), then what its kind does. */
 export function landOn(env, state, id, log, { exact }) {
   const tile = tileOf(env, state, id);

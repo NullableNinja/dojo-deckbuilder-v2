@@ -1,8 +1,8 @@
 import rulesJson from "./data/rules.json" with { type: "json" };
 
-export type QuickDuelSupportStatus = "supported" | "planned" | "not-applicable";
+type QuickDuelSupportStatus = "supported" | "planned" | "not-applicable";
 
-export type QuickDuelHouseRule = {
+type QuickDuelHouseRule = {
   id: string;
   name: string;
   rule: string;
@@ -21,7 +21,6 @@ export type QuickDuelHouseRule = {
   };
 };
 
-type BeltThreshold = { xp: number };
 
 const canonicalHouseRules = (rulesJson as unknown as { houseRules: QuickDuelHouseRule[] }).houseRules;
 
@@ -35,33 +34,17 @@ export function sanitizeQuickDuelHouseRuleIds(value: unknown) {
   return [...new Set(value.filter((id): id is string => typeof id === "string" && QUICK_DUEL_HOUSE_RULE_IDS.has(id)))];
 }
 
-export function hasQuickDuelHouseRule(enabledIds: readonly string[], id: string) {
-  return enabledIds.includes(id) && QUICK_DUEL_HOUSE_RULE_IDS.has(id);
-}
 
 /** Whether a house rule can be played in this printing (a rule without `editions` fits every printing). */
 export const houseRuleFitsEdition = (rule: Pick<QuickDuelHouseRule, "editions">, edition: string) => !rule.editions || rule.editions.includes(edition);
 
 /**
  * The chosen house rules a table in this printing records: rules of another printing stay chosen on this device (the
- * player's preference) but never reach that table, so a First Printing match never asks the engine for Durability.
+ * player's preference) but never reach that table.
  */
 export function houseRulesForEdition(enabledIds: readonly string[], edition: string) {
   return enabledIds.filter((id) => {
     const rule = QUICK_DUEL_HOUSE_RULES.find((entry) => entry.id === id);
     return Boolean(rule && houseRuleFitsEdition(rule, edition));
   });
-}
-
-export function effectiveBeltThresholds(belts: readonly BeltThreshold[], enabledIds: readonly string[]) {
-  const thresholds = belts.map((belt) => Number(belt.xp) || 0);
-  if (!hasQuickDuelHouseRule(enabledIds, "fast-belts")) return thresholds;
-  for (let index = 2; index < thresholds.length; index += 1) {
-    thresholds[index] = Math.max(thresholds[index - 1] + 1, thresholds[index] - 3);
-  }
-  return thresholds;
-}
-
-export function shouldRefreshMarketAtRoundEnd(marketPurchasedThisRound: boolean, enabledIds: readonly string[]) {
-  return hasQuickDuelHouseRule(enabledIds, "market-scramble") || !marketPurchasedThisRound;
 }

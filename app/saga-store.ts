@@ -12,18 +12,19 @@ import type { RunAction, RunEnv, RunState } from "./saga-view.ts";
 import { saveStorage } from "./save-store.ts";
 import { activeEventSets } from "../engine/story/event-sets.mjs";
 import { fileNight, nightShiftFor } from "../engine/story/night-shift.mjs";
+import { softFailure } from "./soft-failure.ts";
 
 import { saveKey } from "./save-manifest.ts";
 /** A local date as "YYYY-MM-DD". */
 const localDay = (date: Date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
-export type BoutHow = "hand" | "watched";
+type BoutHow = "hand" | "watched";
 /** A bout handed to the mat: its key (the run's identity and the action it waits on) and how it is being played. */
-export type BoutOut = { key: string; how: BoutHow };
+type BoutOut = { key: string; how: BoutHow };
 /** What the Continue line shows without replaying the run. */
 /** What Home shows of a run without replaying it (app/saga-status.ts); `fighterId` is absent in saves before the v1 boards retired. */
-export type RunSnapshot = { lap: number; hp: number; maxHp: number; level: number; peg: string; fighterId?: string };
+type RunSnapshot = { lap: number; hp: number; maxHp: number; level: number; peg: string; fighterId?: string };
 export type SagaRun = {
   arcId: string; chapterId: string; seed: number; actions: RunAction[];
   /** What the Saga carried in when the run began (createChapterRun `carry`), so a replay deals the same chapter. */
@@ -34,7 +35,7 @@ export type SagaRun = {
   night?: string;
 };
 export type Saga = ReturnType<typeof emptySaga> & { run: SagaRun | null; parkedRun: SagaRun | null };
-export type Grant = { key: string; rewards: { kind: string; id?: string; amount?: number; for?: string }[] };
+type Grant = { key: string; rewards: { kind: string; id?: string; amount?: number; for?: string }[] };
 
 /** The calls the Saga save needs: the storage adapter (app/save-store.ts) in the browser, a test hands in its own. */
 type SagaStore = Pick<Storage, "getItem" | "setItem">;
@@ -107,7 +108,7 @@ export function startNight(env: RunEnv, saga: Saga, day: string): Saga {
 export function runState(env: RunEnv, run: SagaRun): RunState | null {
   try {
     return replay(env, createChapterRun(env, { arcId: run.arcId, chapterId: run.chapterId, seed: run.seed, carry: run.carry }), run.actions);
-  } catch {
+  } catch (error) { softFailure("saga-run-replay", error);
     return null;
   }
 }
@@ -142,7 +143,7 @@ export const withBoutOut = (saga: Saga, how: BoutHow): Saga =>
   saga.run ? { ...saga, run: { ...saga.run, bout: { key: boutKey(saga.run), how } } } : saga;
 
 /** The action that files a bout's result into the run (engine `boutResult`). */
-export const boutResultAction = (result: { won: boolean; hpAfter: number; opponentHpAfter?: number }, how: BoutHow): RunAction =>
+const boutResultAction = (result: { won: boolean; hpAfter: number; opponentHpAfter?: number }, how: BoutHow): RunAction =>
   ({ type: "boutResult", won: result.won, hpAfter: result.hpAfter, how, ...wholeOpponentHp(result.opponentHpAfter) });
 
 /** The opponent's HP at the end as the engine files it (a whole number, 0 or more), or nothing when it is not known. */

@@ -3,9 +3,9 @@
 // and the fighters' own sprites, each given the paper cut-out edge. Presentation only; nothing here reads the engine.
 import type { PosterModel } from "./ko-poster-model.ts";
 
-export const POSTER_SIZE = { width: 1080, height: 1350 } as const;
+const POSTER_SIZE = { width: 1080, height: 1350 } as const;
 type Sprite = { url: string; mirror: boolean; folded: boolean } | null;
-export type PosterArt = { backdrop: string | null; winner: Sprite; loser: Sprite };
+type PosterArt = { backdrop: string | null; winner: Sprite; loser: Sprite };
 
 /** The poster's colours, read from the live tokens so the picture matches the theme on screen. */
 type Palette = Record<"paper" | "surface" | "dim" | "ink" | "inkSoft" | "muted" | "panel" | "onPanel" | "ember" | "emberDeep" | "emberText" | "brass" | "brassSoft" | "brassText" | "floorTop" | "floorBottom" | "you" | "them", string>;

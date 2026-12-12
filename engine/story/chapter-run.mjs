@@ -17,7 +17,7 @@ import { conditionMet } from "./conditions.mjs";
 import { catalogDeals } from "./catalog.mjs";
 import { gambleShares } from "./events.mjs";
 
-export const RUN_VERSION = 1;
+const RUN_VERSION = 1;
 export { boutSetup, bossPreview };
 /** How many spaces a crossroads shows down each branch before you pick (SM2-057). */
 export const BRANCH_LOOK = 3;

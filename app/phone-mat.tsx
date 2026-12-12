@@ -47,7 +47,7 @@ const PHONE_QUERY = "(max-width: 720px), (max-height: 520px) and (pointer: coars
 type MatLayout = "auto" | "table";
 
 function readLayout(): MatLayout {
-  try { return saveStorage.getItem(LAYOUT_KEY) === "table" ? "table" : "auto"; } catch { return "auto"; }
+  try { return saveStorage.getItem(LAYOUT_KEY) === "table" ? "table" : "auto"; } catch { /* storage blocked or the record unreadable: use the fallback */ return "auto"; }
 }
 
 /** Whether the mat is drawn as the phone mat: on a phone-sized screen, unless the player chose the full table there. */
@@ -77,7 +77,7 @@ function buzz(still: boolean, pattern: number | number[] = 8) {
 
 // ---------- Props ----------
 
-export type PhoneHand = {
+type PhoneHand = {
   cards: EngineCard[];
   selectedId: string | null;
   select: (instanceId: string | null) => void;

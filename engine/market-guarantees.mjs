@@ -8,7 +8,7 @@
  * Nothing here knows a card by name.
  */
 
-export const FIXED_CAPS = "fixed";
+const FIXED_CAPS = "fixed";
 
 /**
  * The price cap a guarantee plays with at this table.

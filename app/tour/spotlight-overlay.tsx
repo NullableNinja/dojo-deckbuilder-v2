@@ -11,7 +11,7 @@ import { clampBox, holePath, padBox, placeNote, RING_PAD, targetSelector, type B
 import "./spotlight.css";
 import { useShellHold } from "../shell-busy-hooks";
 
-export type SpotlightProps = {
+type SpotlightProps = {
   view: TourView;
   /** The tour's title (the note's eyebrow) and this run's guide (`art`: the portrait's URL). */
   title: string;

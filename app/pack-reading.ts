@@ -6,9 +6,9 @@ import { economy } from "./career.ts";
 import type { Edition } from "./editions";
 
 /** The face-up cards (by their place in the reveal) and the card being read, if any. */
-export type RevealView = { faceUp: ReadonlySet<number>; reading: number | null };
+type RevealView = { faceUp: ReadonlySet<number>; reading: number | null };
 /** What a tap on a card in the reveal does: flip a face-down card, or open the Dossier for a face-up one. */
-export type RevealTap = { kind: "flip"; index: number } | { kind: "read"; index: number };
+type RevealTap = { kind: "flip"; index: number } | { kind: "read"; index: number };
 /** The card the Dossier opens: its collection key, its printing, its catalog id in that printing, and its finish. */
 export type ReadTarget = { key: string; printing: Edition; catalogId: string; foil: boolean };
 
@@ -23,6 +23,23 @@ export function tapRevealCard(view: RevealView, index: number): { view: RevealVi
 /** Close the Dossier: the face-up cards are untouched and focus goes back to the card that was read. */
 export function closeReading(view: RevealView): { view: RevealView; focus: number | null } {
   return { view: { ...view, reading: null }, focus: view.reading };
+}
+
+/**
+ * Who answers a key in the pack opening. The Dossier does once it is on screen. Until then (its card data is still
+ * loading) the ceremony keeps its focus trap, and Escape cancels the read instead of closing the pack opening.
+ */
+export function ceremonyKey(key: string, reading: number | null, dossierShown: boolean): "dossier" | "cancel-read" | "close" | "trap" | "none" {
+  if (reading !== null && dossierShown) return "dossier";
+  if (key === "Escape") return reading === null ? "close" : "cancel-read";
+  return key === "Tab" ? "trap" : "none";
+}
+
+/** The Dossier's card data: still loading, ready, or unavailable (the load failed, or the card has no proof record). */
+export function proofStatus({ wanted, loaded, failed, found }: { wanted: boolean; loaded: boolean; failed: boolean; found: boolean }): "loading" | "ready" | "unavailable" {
+  if (!wanted || failed) return "unavailable";
+  if (!loaded) return "loading";
+  return found ? "ready" : "unavailable";
 }
 
 /** Page the Dossier to the face-up card before or after the one being read (in reveal order), if there is one. */

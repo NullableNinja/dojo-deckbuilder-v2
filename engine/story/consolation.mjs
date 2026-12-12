@@ -5,7 +5,7 @@
 // when its content has one, goes on the Corkboard. Pure; the numbers are the package's `rules.consolation`.
 
 /** The Forge material a chapter pays on its first clear (content names it; the engine only reads the reward). */
-export const forgeMaterialOf = (chapter) => (chapter.rewards?.firstClear ?? []).find((reward) => reward.kind === "forgeMaterial")?.id ?? null;
+const forgeMaterialOf = (chapter) => (chapter.rewards?.firstClear ?? []).find((reward) => reward.kind === "forgeMaterial")?.id ?? null;
 
 /** The XP this try earned itself: the head start a lost try carried in is not earned again (no compounding). */
 const xpEarned = (state) => Math.max(0, state.xp - (state.headStart ?? 0));
@@ -14,7 +14,7 @@ const xpEarned = (state) => Math.max(0, state.xp - (state.headStart ?? 0));
  * Which run a consolation came from: its seed and how many actions it took. A reload that files the same lost run
  * again carries the same identity, so the Saga pays its shard once; a new try differs.
  */
-export const runIdentity = (state) => `${state.seed}:${state.actions}`;
+const runIdentity = (state) => `${state.seed}:${state.actions}`;
 
 /** The consolation a lost run proposes: always the XP head start, and whatever else the run earned. */
 export function consolationFor(env, state) {

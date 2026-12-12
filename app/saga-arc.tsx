@@ -9,7 +9,7 @@ import { arcChapters, arcStars, deckRows, starterDeckOf, type RunEnv } from "./s
 import { LeadFile } from "./saga-card";
 import { WorldSoFar, type Bulletin } from "./saga-world";
 
-export type SagaProgress = { won: string[]; current: string | null };
+type SagaProgress = { won: string[]; current: string | null };
 /** An arc as the spine shows it (engine sagaSpine). */
 export type SpineArc = { id: string; open: boolean; complete: boolean; won: number; chapters: { id: string; won: boolean; playable: boolean; open: boolean }[] };
 /** What the arc screen reads from the Saga: the spine, each arc's Keepsake and kept card, and hand-off stamps by chapter. */
@@ -46,13 +46,13 @@ export function SagaArcPicker({ env, progress, shelf, onPlay, initialArc }: { en
   return <section className="saga-arcs" aria-labelledby={`${listId}-title`}>
     <header className="saga-arcs-head">
       <span className="saga-eyebrow">The Saga{arc.act ? ` · Act ${arc.act}` : ""}</span>
-      <div className="saga-covers" role="tablist" aria-label="Arcs">
+      <div className="saga-covers" role="group" aria-label="Arcs">
         {spine.map((entry, index) => {
           const cover = env.pkg.arcs.get(entry.id);
           const portrait = entry.open ? sagaPortrait(cover?.protagonistId) : undefined;
           const act = cover?.act;
           const actStart = act && act !== env.pkg.arcs.get(spine[index - 1]?.id ?? "")?.act;
-          return <Fragment key={entry.id}>{actStart && <span className="saga-covers-act" aria-hidden="true">Act {act}</span>}<button type="button" role="tab" aria-selected={entry.id === arc.id} className={`saga-cover${entry.open ? "" : " is-locked"}${entry.complete ? " is-complete" : ""}`} onClick={() => { setArcId(entry.id); setPicked(null); }}
+          return <Fragment key={entry.id}>{actStart && <span className="saga-covers-act" aria-hidden="true">Act {act}</span>}<button type="button" aria-pressed={entry.id === arc.id} className={`saga-cover${entry.open ? "" : " is-locked"}${entry.complete ? " is-complete" : ""}`} onClick={() => { setArcId(entry.id); setPicked(null); }}
             aria-label={`${act ? `Act ${act}, ` : ""}${entry.open ? sagaNames.fighter(cover?.protagonistId) : "Locked arc"}: ${entry.won} of ${entry.chapters.length} chapters won${entry.complete ? ", complete" : ""}`}>
             {portrait ? <img src={portrait} alt="" decoding="async" /> : <span className="saga-silhouette" aria-hidden="true" />}
             <b>{entry.open ? sagaNames.fighter(cover?.protagonistId) : "Locked"}</b>

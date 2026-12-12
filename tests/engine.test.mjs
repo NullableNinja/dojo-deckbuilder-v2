@@ -82,14 +82,25 @@ test("Market purchase spends only the printed cost and refills one slot", async 
 test("a turn may play every legal Attack in hand", async () => {
   const data = await loadSecondPrintingGameData();
   const game = new SecondPrintingGame(data, { seed: 21 });
+  const step = () => { game.advanceAutomaticEvents(); if (game.pendingChoice) return game.resolveChoice(game.defaultChoice()); return game.applyAction(game.defaultAction(game.getLegalActions())); };
+  for (let guard = 0; !(game.phase === "Yell" && game.activePlayer === 0 && !game.pendingChoice) && guard < 200; guard += 1) step();
   const player = game.players[0];
   const defender = game.players[1];
-  const attacks = starterAttacks(data).slice(0, 3);
+  const owned = [...player.hand, ...player.deck, ...player.discard];
+  const attacks = owned.filter((card) => Number(card.stats?.["Attack Power"]) > 0).slice(0, 3);
   assert.equal(attacks.length, 3, "canonical Starter deck must contain at least three Attacks");
   player.hand = [...attacks];
   player.deck = [];
   player.discard = [];
   defender.hp = 100;
-  game.botTurn(0);
-  assert.equal(game.events.filter((event) => event.type === "attack" && event.attacker === 0).length, attacks.length);
+  const attacksSoFar = () => game.events.filter((event) => event.type === "attack" && event.attacker === 0).length;
+  const before = attacksSoFar();
+  for (let guard = 0; guard < 50; guard += 1) {
+    game.advanceAutomaticEvents();
+    if (game.pendingChoice) { if (!game.resolveChoice({ optionId: "pass" })) game.resolveChoice(game.defaultChoice()); continue; }
+    const attack = game.activePlayer === 0 && game.getLegalActions().find((action) => action.type === "play-attack");
+    if (!attack) break;
+    game.applyAction(attack);
+  }
+  assert.equal(attacksSoFar() - before, attacks.length);
 });

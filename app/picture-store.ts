@@ -16,7 +16,7 @@ export function cleanPicture(picture: AvatarPicture): AvatarPicture {
 }
 
 function read(): AvatarPicture {
-  try { return parsePicture(JSON.parse(saveStorage.getItem(KEY) ?? "null")); } catch { return BUILT_IN; }
+  try { return parsePicture(JSON.parse(saveStorage.getItem(KEY) ?? "null")); } catch { /* storage blocked or the record unreadable: use the fallback */ return BUILT_IN; }
 }
 
 let current: AvatarPicture | null = null;

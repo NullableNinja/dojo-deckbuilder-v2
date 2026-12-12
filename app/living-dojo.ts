@@ -17,7 +17,7 @@ export type CampaignNode = { id: string; order: number; title: string; opponentI
  * Mode falls back to content/story/story-mode.json). */
 export type Campaign = { id: string; title: string; format: string; template: string; style?: string; intertitles: { opening?: string; nodes?: Record<string, string>; ending?: string; postCredits?: string }; opening: Scene | null; ending: Scene | null; nodes: CampaignNode[]; postCredits: { id: string; beats: Beat[]; relatedCaseFileIds: string[] } | null; storyMode?: { tease?: string; bridge?: string } };
 export type Unlock = { kind: string; fighterId?: string; fighterIds?: string[]; requiresCampaignCompleted?: boolean };
-export type ClassifiedRecord = { id: string; classification: "confidential" | "highly_classified" | string; unlock: Unlock; text: string };
+type ClassifiedRecord = { id: string; classification: "confidential" | "highly_classified" | string; unlock: Unlock; text: string };
 export type Dossier = {
   schemaVersion: number; id: string; name: string; delivery: string; junior: boolean;
   biography: { origin?: string; innerLife?: string; offMat?: string; motivation?: string; flaw?: string; speechPattern?: string; signatureConcept?: string; arcTitle?: string; campaignArc?: string };
@@ -39,7 +39,7 @@ export type IndexEntry = { id: string; name: string; arcTitle?: string; motivati
 
 // ---------- Progress ----------
 
-export type CampaignProgress = { nodes: string[]; completedAt: string; startedAt: string };
+type CampaignProgress = { nodes: string[]; completedAt: string; startedAt: string };
 export type LivingSave = { version: 1; campaigns: Record<string, CampaignProgress>; seenPostCredits: string[] };
 export const emptyLivingSave = (): LivingSave => ({ version: 1, campaigns: {}, seenPostCredits: [] });
 
@@ -124,7 +124,7 @@ export function parseLivingSave(raw: string | null): LivingSave {
 
 export function readLivingSave(): LivingSave {
   if (cached) return cached;
-  try { cached = parseLivingSave(saveStorage.getItem(KEY)); } catch { cached = emptyLivingSave(); }
+  try { cached = parseLivingSave(saveStorage.getItem(KEY)); } catch { /* storage blocked or the record unreadable: use the fallback */ cached = emptyLivingSave(); }
   return cached;
 }
 
@@ -136,7 +136,6 @@ function write(next: LivingSave) {
 }
 
 export const recordChapterWin = (fighterId: string, nodeId: string, chapters: Pick<CampaignNode, "id" | "requiresNode">[]) => write(completeNode(readLivingSave(), fighterId, nodeId, chapters, new Date().toISOString()));
-export const markPostCreditsSeen = (id: string) => { const save = readLivingSave(); return save.seenPostCredits.includes(id) ? save : write({ ...save, seenPostCredits: [...save.seenPostCredits, id] }); };
 
 export function useLivingSave() {
   return useSyncExternalStore((listener) => { listeners.add(listener); return () => { listeners.delete(listener); }; }, readLivingSave, emptyLivingSave);

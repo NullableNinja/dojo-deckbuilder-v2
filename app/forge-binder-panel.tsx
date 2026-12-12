@@ -24,7 +24,7 @@ type FiveSlotsProps = {
 };
 
 /** The Forge Five slots: filled ones in order (← → reorder them), empty ones, and the ones a level still has to open. */
-export function ForgeFiveSlots({ binder, slots, onMove, onUnstar }: FiveSlotsProps) {
+function ForgeFiveSlots({ binder, slots, onMove, onUnstar }: FiveSlotsProps) {
   const five = fiveEntries(binder, slots.open);
   const next = nextSlotLine(slots);
   return <section className="forge-five" aria-labelledby="forge-five-title">

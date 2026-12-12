@@ -4,14 +4,14 @@ import { useSyncExternalStore } from "react";
 import { saveStorage } from "./save-store.ts";
 
 import { saveKey } from "./save-manifest.ts";
-export type ToggleStore = { get(): boolean; set(value: boolean): void; use(): boolean };
+type ToggleStore = { get(): boolean; set(value: boolean): void; use(): boolean };
 
-export function toggleStore(key: string, fallback: boolean): ToggleStore {
+function toggleStore(key: string, fallback: boolean): ToggleStore {
   let value: boolean | null = null;
   const listeners = new Set<() => void>();
   const get = () => {
     if (value !== null) return value;
-    try { const saved = saveStorage.getItem(key); value = saved === null ? fallback : saved === "1"; } catch { value = fallback; }
+    try { const saved = saveStorage.getItem(key); value = saved === null ? fallback : saved === "1"; } catch { /* storage blocked or the record unreadable: use the fallback */ value = fallback; }
     return value;
   };
   const set = (next: boolean) => {

@@ -5,7 +5,7 @@
 import type { Payroll, Reward } from "./career.ts";
 
 import { saveKey } from "./save-manifest.ts";
-export type CeremonyUnlock = { catalogId: string; kind: "fighter" | "boss" };
+type CeremonyUnlock = { catalogId: string; kind: "fighter" | "boss" };
 export type PendingCeremony = { level: number; rewards: Reward[]; unlocks: CeremonyUnlock[] };
 
 /** The ceremony a payroll owes: its new level, that level's rewards and any fighters it unmasks. Null without a level-up. */
@@ -32,7 +32,7 @@ const KEY = saveKey("paper-fu-ceremony-owed-v1");
 /** The highest level whose ceremony was already owed, so a result shown twice (a remount) never queues it twice. */
 const LEVEL_KEY = saveKey("paper-fu-ceremony-level-v1");
 
-const session = (): Storage | null => { try { return globalThis.sessionStorage ?? null; } catch { return null; } };
+const session = (): Storage | null => { try { return globalThis.sessionStorage ?? null; } catch { /* storage blocked or the record unreadable: use the fallback */ return null; } };
 let memory: PendingCeremony | null = null;
 let memoryLevel = 0;
 const listeners = new Set<() => void>();

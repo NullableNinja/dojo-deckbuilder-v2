@@ -45,7 +45,7 @@ function focusPageHeading() {
 }
 
 function readDuel(): SavedSession | null {
-  try { return JSON.parse(saveStorage.getItem(DUEL_SAVE_KEY) ?? "null") as SavedSession | null; } catch { return null; }
+  try { return JSON.parse(saveStorage.getItem(DUEL_SAVE_KEY) ?? "null") as SavedSession | null; } catch { /* storage blocked or the record unreadable: use the fallback */ return null; }
 }
 
 /**

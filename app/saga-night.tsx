@@ -6,7 +6,7 @@ import { sagaNames } from "./saga-assets";
 import type { RunEnv } from "./saga-view.ts";
 
 /** A local date as "YYYY-MM-DD", `back` days before `from`. */
-export function dayBefore(from: Date, back = 0) {
+function dayBefore(from: Date, back = 0) {
   const date = new Date(from.getFullYear(), from.getMonth(), from.getDate() - back);
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
 }

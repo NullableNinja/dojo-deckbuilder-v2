@@ -3,17 +3,17 @@
 // foil when it came foil.
 // Loaded only when a card is read (app/pack-ceremony.tsx). The Dojo Binder star saves through the storage adapter
 // (app/personal-record.ts), under the card's collection key, as the Card Library does.
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CardFace } from "./card-face";
 import { CardInspector } from "./card-inspector";
-import type { ReadTarget } from "./pack-reading";
+import { proofStatus, type ReadTarget } from "./pack-reading";
 import { PERSONAL_STORAGE_KEYS, readStoredList, writeStoredList } from "./personal-record";
 import { dossierEntry, usePrograms, type ProofCard } from "./second-printing-dossier";
 import { PROGRAM_REVISION, PROGRAM_SOURCE, programEntry } from "./program-entry";
 import "./foil.css";
 import "./pack-card-dossier.css";
 
-export type PackCardDossierProps = {
+type PackCardDossierProps = {
   target: ReadTarget;
   /** Where the card came from, in a few words: "Pulled from Iron Wall. Pack 3 · already filed." */
   from: string;
@@ -24,6 +24,8 @@ export type PackCardDossierProps = {
   onPrevious?: () => void;
   onNext?: () => void;
   onClose: () => void;
+  /** Told true once the Dossier is on screen (it then owns Escape and the focus trap), and false when it leaves. */
+  onShown?: (shown: boolean) => void;
   /** The pack opening is still (reduced motion): the printed card does not flip in. */
   still: boolean;
 };
@@ -32,15 +34,17 @@ export type PackCardDossierProps = {
 function useProofCard(target: ReadTarget) {
   const wanted = target.printing === "second-printing";
   const [proofs, setProofs] = useState<Map<string, ProofCard> | null>(null);
+  const [failed, setFailed] = useState(false);
   useEffect(() => {
-    if (!wanted || proofs) return;
+    if (!wanted || proofs || failed) return;
     let live = true;
-    void import("../content/editions/second-printing/cards.json").then((module) => {
+    import("../content/editions/second-printing/cards.json").then((module) => {
       if (live) setProofs(new Map((module.default as unknown as { cards: ProofCard[] }).cards.map((card) => [card.catalogId, card])));
-    });
+    }).catch(() => { if (live) setFailed(true); });
     return () => { live = false; };
-  }, [wanted, proofs]);
-  return { proof: proofs?.get(target.catalogId) ?? null, loading: wanted && !proofs };
+  }, [wanted, proofs, failed]);
+  const proof = proofs?.get(target.catalogId) ?? null;
+  return { proof, status: proofStatus({ wanted, loaded: Boolean(proofs), failed, found: Boolean(proof) }) };
 }
 
 /** The Dojo Binder star, as in the Card Library: saved on this device through the storage adapter. */
@@ -63,14 +67,19 @@ function Provenance({ from, note, foil }: { from: string; note: string; foil: bo
   </div>;
 }
 
-export function PackCardDossier({ target, from, note, positionLabel, previousName, nextName, onPrevious, onNext, onClose, still }: PackCardDossierProps) {
-  const { proof, loading } = useProofCard(target);
+export function PackCardDossier({ target, from, note, positionLabel, previousName, nextName, onPrevious, onNext, onClose, onShown, still }: PackCardDossierProps) {
+  const { proof, status } = useProofCard(target);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+  // A card that cannot be shown (the load failed, or it has no proof record) hands the reveal straight back.
+  useEffect(() => { if (status === "unavailable") onCloseRef.current(); }, [status]);
+  const shown = status === "ready";
+  useEffect(() => { if (!shown) return; onShown?.(true); return () => onShown?.(false); }, [shown]); // eslint-disable-line react-hooks/exhaustive-deps
   const programs = usePrograms(target.printing === "second-printing");
   const binder = useBinderStar(target.key);
   const paging = { positionLabel, previousName, nextName, previousDisabled: !onPrevious, nextDisabled: !onNext, onPrevious, onNext, onClose, reveal: !still };
   const provenance = <Provenance from={from} note={note} foil={target.foil} />;
-  // A card with no proof record (a key of the retired cards) has no Dossier.
-  if (loading || !proof) return null;
+  if (!shown || !proof) return null;
 
   return <CardInspector {...paging}
     card={dossierEntry(proof, null, undefined)}

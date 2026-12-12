@@ -28,7 +28,7 @@ export const HAND_PRIORITY = ["play-attack", "play-card", "practice", "bad-habit
 export const num = (value: unknown) => Number.parseInt(String(value ?? 0), 10) || 0;
 export const isAttackCard = (card: EngineCard) => num(card.stats?.["Attack Power"]) > 0;
 export const isDefenseCard = (card: EngineCard) => num(card.stats?.Guard) > 0 && (card.subtype === "Defense" || (card as MatCard).details?.Type === "Defense");
-export const HP_BANDS = [80, 60, 40, 20]; // above 80% band 5 … below 20% band 1
+const HP_BANDS = [80, 60, 40, 20]; // above 80% band 5 … below 20% band 1
 export const hpBand = (percent: number) => 5 - HP_BANDS.filter((edge) => percent <= edge).length;
 /** Which status look the life bar takes (strongest first): an arena draft effect, or a real damage-prevention status. */
 export function hpMood(seat: EngineSeat) {
@@ -69,7 +69,7 @@ const titleCase = (word: string) => `${word.slice(0, 1)}${word.slice(1).toLowerC
  * number and zone from the card's own data ("Play Attack · 3 Power · Low", "Block with Defense · 2 Guard · Any"),
  * since its face no longer carries an action pill.
  */
-export function playLabel(card: EngineCard, handChoice: EnginePending | null, action: EngineAction | null) {
+function playLabel(card: EngineCard, handChoice: EnginePending | null, action: EngineAction | null) {
   if (isDigitalCard(card) && !action?.replaceCardIds?.length && action?.type !== "bad-habit-focus") {
     const face = card as unknown as FaceCard;
     const model = faceModel(face);
@@ -159,7 +159,7 @@ export function TargetChips({ game, me, target, attacker, onTarget }: { game: En
   </div>;
 }
 
-export function NativeCardArt({ card }: { card: MatCard }) {
+function NativeCardArt({ card }: { card: MatCard }) {
   const glyph = isAttackCard(card) ? "✦" : isDefenseCard(card) ? "◆" : card.subtype === "Kata" ? "◎" : card.cardType === "Combo" ? "∞" : "✺";
   return <span className="native-card-art" aria-hidden="true"><span className="native-card-ribbon">{card.subtype || card.cardType}</span><b>{glyph}</b><strong>{card.name}</strong><small>{(card.rulesText ?? "No additional effect.").slice(0, 112)}</small><em>DDB · CERTIFIED COPY</em></span>;
 }
@@ -191,7 +191,7 @@ export function StatGlyph({ stat }: { stat: "HP" | "FP" | "ATK" | "DEF" | "SPD" 
 /** One button in the action dock. `tone` sets its weight; `preview` shows what pressing it costs (Take the hit). */
 export type MatButton = { id: string; label: string; tone: "primary" | "secondary" | "cancel"; className?: string; preview?: PreviewLine | null; ariaLabel?: string; title?: string; run: () => void };
 /** An Equipment use or an Equipment answer that sits beside the dock. */
-export type MatExtra = { id: string; kicker: string; label: string; title?: string; run: () => void };
+type MatExtra = { id: string; kicker: string; label: string; title?: string; run: () => void };
 
 type DockState = {
   game: EngineGame; phase: MatPhase; human: EngineSeat; legal: EngineAction[];
@@ -204,7 +204,7 @@ type DockState = {
 };
 
 /** "Take the hit" says what it costs: "Take the hit · 3 damage", or "no damage" when the strike is stopped anyway. */
-export function takeTheHitLabel(preview: PreviewLine | null): string {
+function takeTheHitLabel(preview: PreviewLine | null): string {
   if (!preview) return "Take the hit";
   return `Take the hit · ${preview.amount > 0 ? `${preview.amount} damage` : "no damage"}`;
 }

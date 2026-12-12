@@ -5,7 +5,7 @@ import { saveStorage } from "./save-store.ts";
 import { saveKey } from "./save-manifest.ts";
 export type SavedTeam = { id: string; name: string; fighters: string[] };
 
-export const SAVED_TEAMS_KEY = saveKey("ddb-saved-teams");
+const SAVED_TEAMS_KEY = saveKey("ddb-saved-teams");
 export const MAX_SAVED_TEAMS = 12;
 
 const isTeam = (value: unknown): value is SavedTeam => {
@@ -32,7 +32,7 @@ export function removeSavedTeam(list: SavedTeam[], id: string): SavedTeam[] {
 }
 
 export function loadSavedTeams(): SavedTeam[] {
-  try { return sanitizeSavedTeams(JSON.parse(saveStorage.getItem(SAVED_TEAMS_KEY) ?? "[]")); } catch { return []; }
+  try { return sanitizeSavedTeams(JSON.parse(saveStorage.getItem(SAVED_TEAMS_KEY) ?? "[]")); } catch { /* storage blocked or the record unreadable: use the fallback */ return []; }
 }
 
 export function storeSavedTeams(list: SavedTeam[]) {

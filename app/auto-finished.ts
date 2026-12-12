@@ -61,7 +61,7 @@ export function readFinishedAway(storage: Store | null = browserStorage()): Fini
   try {
     const parsed = JSON.parse(storage?.getItem(AWAY_KEY) ?? "null");
     return parsed?.saved?.format === 1 ? parsed as FinishedAway : null;
-  } catch { return null; }
+  } catch { /* storage blocked or the record unreadable: use the fallback */ return null; }
 }
 
 /** Keep the card waiting, and tell the page on screen (a storage failure still leaves the result filed). */
@@ -76,7 +76,7 @@ export function clearFinishedAway(storage: Store | null = browserStorage()) {
 
 /** The mat's saved duel, or null (unreadable, blocked or none). */
 function storedDuel(storage: Store | null): Partial<SavedSession> | null {
-  try { return JSON.parse(storage?.getItem(DUEL_SAVE_KEY) ?? "null"); } catch { return null; }
+  try { return JSON.parse(storage?.getItem(DUEL_SAVE_KEY) ?? "null"); } catch { /* storage blocked or the record unreadable: use the fallback */ return null; }
 }
 
 /** Whether the mat's saved duel was left to Auto (cheap: no engine needed to ask). */

@@ -5,7 +5,7 @@
 // page or React; cards are named only by the tour file, never by code.
 
 /** A fact's value: what a fact provider hands in. */
-export type FactValue = string | number | boolean | null | readonly string[] | { readonly [key: string]: FactValue };
+type FactValue = string | number | boolean | null | readonly string[] | { readonly [key: string]: FactValue };
 export type Facts = { readonly [key: string]: FactValue };
 
 /** The closed condition vocabulary. `has` asks whether a list fact holds a value. */
@@ -249,7 +249,7 @@ export const isDoStep = (step: TourStep) => step.advance !== "next";
 const shown = (step: TourStep, facts: Facts) => !step.showIf || holds(step.showIf, facts);
 const done = (step: TourStep, facts: Facts) => step.advance !== "next" && holds(step.advance.when, facts);
 
-export type TourPosition = { index: number; step: TourStep; waiting: boolean };
+type TourPosition = { index: number; step: TourStep; waiting: boolean };
 
 /**
  * The step that applies now, from `from` on: the first step whose `showIf` holds and whose action has not already

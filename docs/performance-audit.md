@@ -12,7 +12,7 @@ npm run perf:audit                                   # build to a temp folder, 3
 npm run perf:audit -- --no-build --dist dist --runs 1  # reuse a build
 npm run perf:audit -- --routes home,cards --new-player # some routes, an empty browser
 npm run perf:budget                                  # after npm run build: every chunk, and the shell budgets
-node scripts/route-smoke.mjs --dist dist --shots /tmp/shots   # every main route, light and dark, 390 x 844
+node scripts/probes/route-smoke.mjs --dist dist --shots /tmp/shots   # every main route, light and dark, 390 x 844
 ```
 
 - `scripts/perf-audit.mjs` serves the build the way GitHub Pages does (HTTP/2 over TLS, gzip for text files,
@@ -161,7 +161,7 @@ the same kinds as before: the three simulation workers and the internal playgrou
 
 - `npm test`: 2,032 pass, 0 fail, 2 skipped (live Postgres), after merging main.
 - `npm run build`, including the new budget check.
-- `node scripts/route-smoke.mjs`: Home, Story, Play, Cards, Collection, Forge, Ladder, Settings, Full Rules, Quick
+- `node scripts/probes/route-smoke.mjs`: Home, Story, Play, Cards, Collection, Forge, Ladder, Settings, Full Rules, Quick
   Start and Rulings at 390 x 844 in light and in dark: each renders its page with its data and logs no error (22/22).
 - The same 19 routes in the old and the new build with the same save and a seeded `Math.random` show the same text,
   except Settings' randomly rolled default agent name.

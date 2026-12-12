@@ -1,5 +1,5 @@
 // The shell's line icons (bar, rail, top bar, Desk). Decorative: every control that shows one also has a text name.
-export type ShellIconName = "home" | "story" | "play" | "cards" | "desk" | "learn" | "search" | "back" | "close";
+type ShellIconName = "home" | "story" | "play" | "cards" | "desk" | "learn" | "search" | "back" | "close";
 
 const PATHS: Record<ShellIconName, string> = {
   home: "M4 11 12 4l8 7v9h-5v-6H9v6H4Z",

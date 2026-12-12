@@ -7,7 +7,7 @@ import { eventLabel } from "./match-events.ts";
 import { isRetiredSave } from "./retired-match.ts";
 import { saveKey, saveStorage } from "./save-store.ts";
 
-export const SAVED_MATCH_RECORD = "ddb-engine-duel";
+const SAVED_MATCH_RECORD = "ddb-engine-duel";
 
 export type SavedMatch = {
   /** The player's fighter (seat 0) and the first opponent, by catalog ID. */
@@ -69,7 +69,7 @@ export function duelSaveToResume(raw: string | null): boolean {
 
 /** Whether the duel saved on this device is one Play should resume (see duelSaveToResume). */
 export function storedDuelToResume(): boolean {
-  try { return duelSaveToResume(saveStorage.getItem(saveKey(SAVED_MATCH_RECORD))); } catch { return false; }
+  try { return duelSaveToResume(saveStorage.getItem(saveKey(SAVED_MATCH_RECORD))); } catch { /* storage blocked or the record unreadable: use the fallback */ return false; }
 }
 
 /** The match kept on this device, if the mat would resume it. */

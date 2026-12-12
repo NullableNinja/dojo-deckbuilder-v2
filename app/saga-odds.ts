@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { oddsKey } from "../engine/story/odds.mjs";
 import type { TableOptions } from "./engine-session";
 import type { AutoReceipt, BoutOutcome, BoutToPlay } from "./saga-bout-play";
+import { softFailure } from "./soft-failure.ts";
 
 export type Odds = { win: number; hpLost: number; runs: number };
 type Job = { type: "odds" | "play"; setup: BoutToPlay; table: TableOptions; resolve: (value: never) => void; reject: (error: Error) => void };
@@ -37,7 +38,7 @@ function ask<T>(type: Job["type"], setup: BoutToPlay, table: TableOptions): Prom
 }
 
 /** The odds of a setup: from the cache at once, else measured in the worker (and cached). */
-export function boutOddsOf(setup: BoutToPlay, table: TableOptions): Promise<Odds> {
+function boutOddsOf(setup: BoutToPlay, table: TableOptions): Promise<Odds> {
   const key = keyOf(setup, table);
   const known = cache.get(key);
   if (known) return Promise.resolve(known);
@@ -45,7 +46,7 @@ export function boutOddsOf(setup: BoutToPlay, table: TableOptions): Promise<Odds
 }
 
 /** The odds already measured for a setup, without asking (null when not yet known). */
-export const cachedOdds = (setup: BoutToPlay | null, table: TableOptions) => (setup ? cache.get(keyOf(setup, table)) ?? null : null);
+const cachedOdds = (setup: BoutToPlay | null, table: TableOptions) => (setup ? cache.get(keyOf(setup, table)) ?? null : null);
 
 /** Quick-file: the bout played from its own seed in the worker; the result the run files, and the receipt it pays. */
 export const quickFileBout = (setup: BoutToPlay, table: TableOptions) => ask<BoutOutcome & { receipt: AutoReceipt | null }>("play", setup, table);
@@ -61,7 +62,7 @@ export function useOddsList(setups: (BoutToPlay | null)[], table: TableOptions):
       if (!setup) return;
       boutOddsOf(setup, table)
         .then((odds) => { if (live) setState((now) => now.key === key ? { ...now, odds: now.odds.map((entry, at) => (at === index ? odds : entry)) } : now); })
-        .catch(() => { if (live) setState((now) => now.key === key ? { ...now, failed: true } : now); });
+        .catch((error) => { softFailure("saga-bout-odds", error); if (live) setState((now) => now.key === key ? { ...now, failed: true } : now); });
     });
     return () => { live = false; };
   }, [key]); // eslint-disable-line react-hooks/exhaustive-deps

@@ -7,16 +7,16 @@
 
 export type ResultStamp = { top: string; mid: string; bottom: string; tone: "ember" | "ink" | "brass"; shape: "round" | "rect" };
 export type ResultTile = "comic" | "sensei" | "replay";
-export type ResultAction =
+type ResultAction =
   | { id: "rematch"; label: string }
   | { id: "setup"; label: string }
   | { id: "return"; label: string; hash: string }
   | { id: "fundamentals"; label: string }
   | { id: "cards"; label: string };
 /** What the receipt shows: the payroll, Orientation's filed certificate, a friendly's note, or nothing. */
-export type ReceiptKind = "pay" | "orientation" | "friendly" | "none";
+type ReceiptKind = "pay" | "orientation" | "friendly" | "none";
 
-export type ResultInput = {
+type ResultInput = {
   /** The match's event kind (app/match-events.ts), if it was a special match. */
   kind?: string;
   /** The event's own name ("Story Mode", "Corporate Ladder"), if any. */
@@ -39,7 +39,7 @@ export type ResultInput = {
   caseNo: string;
 };
 
-export type ResultView = {
+type ResultView = {
   modeLine: string;
   h1: string;
   sentence: string;

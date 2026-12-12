@@ -26,7 +26,7 @@ const ZONES = ["High", "Mid", "Low"];
  * current HP first (ties by the game's seeded RNG), then a different player's fighter where possible. The one policy the
  * host runs; a Stage card naming another is not run.
  */
-export const BOSS_TARGET_POLICY = Object.freeze({
+const BOSS_TARGET_POLICY = Object.freeze({
   solo: "onlyEligibleActivePlayerFighter",
   coopFirst: "lowestCurrentHPConsciousActive",
   ties: "scenarioRandomSeededForReplay",
@@ -116,7 +116,7 @@ export function hostCardMoveReasons(op) {
 /** The triggers the Second Printing Boss host runs for the Boss's ongoing sources, its Profile and its Boss Guard
  * (engine/second-printing-boss.mjs): its own strikes' passive and declaration effects, every other Attack's declaration,
  * every resolved strike's onHit or onBlock, and afterResolve for every Boss seat event. */
-export const BOSS_PROFILE_TRIGGERS = Object.freeze(["passive", "onAttackDeclared", "onHit", "onBlock", "afterResolve"]);
+const BOSS_PROFILE_TRIGGERS = Object.freeze(["passive", "onAttackDeclared", "onHit", "onBlock", "afterResolve"]);
 
 /** Of each Boss piece (Boss Attacks excepted: they strike like any Attack), the top-level operations the host runs. */
 const HOST_RUNS = {

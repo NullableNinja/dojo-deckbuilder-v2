@@ -61,7 +61,7 @@ export function playSagaBout(bout: BoutToPlay, table: TableOptions): BoutOutcome
 /** The event kind a Story Mode v2 bout files under (app/match-events.ts; app/saga-launch.ts SAGA_EVENT). */
 const SAGA_EVENT = "saga";
 /** A Story bout the computer played for the protagonist: watched in the reel, or quick-filed without watching. */
-export type AutoHow = "watched" | "quick";
+type AutoHow = "watched" | "quick";
 export type AutoReceipt = Omit<MatchReceipt, "day" | "at">;
 
 /**
@@ -159,7 +159,7 @@ export function takeOverSave(session: EngineSession, eventIndex: number, { speed
  * which the receipt keeps as theirs.
  */
 /** Where a bout was handed back from the mat: the decision it was handed back at, and who made the decisions before it. */
-export type HandedBack = { at: number; control?: SavedSession["control"]; watched?: SavedSession["watched"] };
+type HandedBack = { at: number; control?: SavedSession["control"]; watched?: SavedSession["watched"] };
 
 export function handBackSession(saved: SavedSession) {
   const onMat = EngineSession.restore(saved);

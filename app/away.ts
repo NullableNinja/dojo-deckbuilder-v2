@@ -17,10 +17,10 @@ export const AWAY_RULES = awayJson as { hoursPerReport: number; maxReports: numb
 
 export const AWAY_KEY = saveKey("paper-fu-away-v1");
 
-export type AwaySheet = { id: string; fighterId: string; style: string; edition: string; count: number };
+type AwaySheet = { id: string; fighterId: string; style: string; edition: string; count: number };
 /** A filed sheet waiting to be read: every report's facts, what each was paid, the total and what the share left unpaid. */
 export type AwaySlip = { id: string; fighterId: string; style: string; edition: string; reports: ReportFacts[]; paid: Record<number, number>; merit: number; short: number; filedAt: string };
-export type AwayRecord = { version: 1; clock: number | null; spare: number; drill: string | null; pending: number; seq: number; sheet: AwaySheet | null; slip: AwaySlip | null };
+type AwayRecord = { version: 1; clock: number | null; spare: number; drill: string | null; pending: number; seq: number; sheet: AwaySheet | null; slip: AwaySlip | null };
 
 type Store = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 /** Everything outside this module that time away touches: storage, the career, the roster and the clock. */
@@ -51,11 +51,11 @@ export type AwayDeps = {
 const sparringOpen = (deps: Pick<AwayDeps, "sparringOpen">) => deps.sparringOpen?.() ?? true;
 
 export function readAwayRecord(storage: Store | null): AwayRecord {
-  try { return readAway(JSON.parse(storage?.getItem(AWAY_KEY) ?? "null"), AWAY_RULES.maxReports) as AwayRecord; } catch { return readAway(null) as AwayRecord; }
+  try { return readAway(JSON.parse(storage?.getItem(AWAY_KEY) ?? "null"), AWAY_RULES.maxReports) as AwayRecord; } catch { /* storage blocked or the record unreadable: use the fallback */ return readAway(null) as AwayRecord; }
 }
 
 function writeAwayRecord(record: AwayRecord, storage: Store | null) {
-  try { storage?.setItem(AWAY_KEY, JSON.stringify(record)); return true; } catch { return false; }
+  try { storage?.setItem(AWAY_KEY, JSON.stringify(record)); return true; } catch { /* storage blocked or the record unreadable: use the fallback */ return false; }
 }
 
 /**

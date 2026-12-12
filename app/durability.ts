@@ -4,6 +4,7 @@
 // item breaks; this module only names those facts for card faces, the Market, the mat and the dossier.
 // Presentation only: no rule is decided here.
 import { analyzeDurability } from "../engine/paper-fu-durability.mjs";
+import { softFailure } from "./soft-failure.ts";
 
 /** The house rule's id in content/rules.json and in a table's `houseRules`. */
 export const DURABILITY = "durability";
@@ -78,7 +79,7 @@ export function priceLine(card: PricedCard) {
 
 /** How many uses an item of this Quality usually survives with Durability on (the median of its break curve). */
 export function typicalUses(quality: string) {
-  try { return (analyzeDurability(quality.replace(/\s+/g, "")) as { quantiles: { p50: number } }).quantiles.p50; } catch { return null; }
+  try { return (analyzeDurability(quality.replace(/\s+/g, "")) as { quantiles: { p50: number } }).quantiles.p50; } catch (error) { softFailure("durability-typical-uses", error); return null; }
 }
 
 /** What a Quality means at this table: it only matters with Durability on, and then it says how long the item lasts. */

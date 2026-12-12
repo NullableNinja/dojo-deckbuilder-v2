@@ -76,7 +76,7 @@ export function spotlightSlots(count: number, at: number, width: number, cardWid
 }
 
 /** What the spotlight needs to know about each card to choose the one that stands up. */
-export type UprightCard = { id: string; playable: boolean; junk: boolean };
+type UprightCard = { id: string; playable: boolean; junk: boolean };
 
 /**
  * Which card stands upright: the one picked, else the one Auto is about to play, else the one last brought up, else

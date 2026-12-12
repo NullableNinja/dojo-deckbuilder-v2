@@ -8,7 +8,7 @@ import { EngineSession, type BotPolicy, type SessionSetup } from "./engine-sessi
 import { reelBeats, type HpSnapshot, type ReelBeat, type ReelEvent } from "./bout-reel.ts";
 import { REVIEW } from "./quarterly-review.ts";
 
-export type GamePlan = { id: string; name: string; call: string; habits: Record<string, unknown> };
+type GamePlan = { id: string; name: string; call: string; habits: Record<string, unknown> };
 export const COACHING = REVIEW.coaching;
 export const PLANS = COACHING.plans as GamePlan[];
 export const planById = (id: string) => PLANS.find((plan) => plan.id === id) ?? PLANS[0];

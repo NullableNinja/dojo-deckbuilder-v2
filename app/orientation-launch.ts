@@ -8,13 +8,13 @@ import { saveStorage } from "./save-store.ts";
 
 import { saveKey } from "./save-manifest.ts";
 const KEY = saveKey("paper-fu-orientation-v1");
-export type OrientationStatus = { completed: boolean; won: boolean };
+type OrientationStatus = { completed: boolean; won: boolean };
 
 export function orientationStatus(): OrientationStatus {
   try {
     const saved = JSON.parse(saveStorage.getItem(KEY) ?? "null") as Partial<OrientationStatus> | null;
     return { completed: Boolean(saved?.completed), won: Boolean(saved?.won) };
-  } catch {
+  } catch { /* storage blocked or the record unreadable: use the fallback */
     return { completed: false, won: false };
   }
 }

@@ -5,7 +5,7 @@ import { saveStorage } from "./save-store.ts";
 
 import { saveKey } from "./save-manifest.ts";
 /** Ringside's playback rate per bout kind (0 is Step), remembered when the player changes it (SM2-144). */
-export type BoutSpeeds = Record<"fight" | "elite" | "boss" | "carbon", 0 | 1 | 2 | 4>;
+type BoutSpeeds = Record<"fight" | "elite" | "boss" | "carbon", 0 | 1 | 2 | 4>;
 export type SagaPrefs = { autoRoll: boolean; autoSteer: boolean; fast: boolean; speeds: BoutSpeeds };
 /** Routine bouts play at 2×; elites and the boss at 1×, so the big moments can be read. */
 export const DEFAULT_SPEEDS: BoutSpeeds = Object.freeze({ fight: 2, elite: 1, boss: 1, carbon: 2 });

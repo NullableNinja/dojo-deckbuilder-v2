@@ -9,7 +9,7 @@ export type ProgramStep = {
   action?: string; target?: string; amount?: number; stacks?: number; status?: string; duration?: string; trigger?: string;
   conditions?: ProgramCondition[]; then?: ProgramStep[]; options?: unknown; limit?: { per?: string } | null;
 };
-export type ProgramCondition = { kind?: string; target?: string; status?: string; value?: unknown; amount?: unknown; operator?: string };
+type ProgramCondition = { kind?: string; target?: string; status?: string; value?: unknown; amount?: unknown; operator?: string };
 type ChoiceOption = { effects?: ProgramStep[] };
 type HandlerOptions = { handler?: string; amount?: number; zones?: string[]; operation?: string; program?: ProgramStep[] };
 
@@ -77,7 +77,7 @@ export function phraseStep(step: ProgramStep): string | null {
 }
 
 /** A condition as a short "if" clause; unknown kinds are left out (the trigger label still names the timing). */
-export function phraseCondition(condition: ProgramCondition): string | null {
+function phraseCondition(condition: ProgramCondition): string | null {
   switch (condition.kind) {
     case "hasStatus": return `if ${condition.target === "opponent" ? "they have" : "you have"} ${condition.status}`;
     case "attackZone": return `if ${condition.value}`;

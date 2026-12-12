@@ -9,7 +9,7 @@ const KEY = saveKey("paper-fu-tours-v1");
 export type TourStatus = "offered-declined" | "in-progress" | "skipped" | "completed";
 /** `runs`: how many times the tour has been started on this device (its guide takes turns by it, guideFor). */
 export type TourEntry = { status: TourStatus; version: number; step?: string; runs?: number };
-export type ToursRecord = Record<string, TourEntry>;
+type ToursRecord = Record<string, TourEntry>;
 
 const STATUSES: ReadonlySet<string> = new Set<TourStatus>(["offered-declined", "in-progress", "skipped", "completed"]);
 
@@ -34,7 +34,7 @@ export function parseTours(text: string | null): ToursRecord {
 type Store = Pick<StorageBackend, "getItem" | "setItem">;
 
 export function readTours(store: Store = saveStorage): ToursRecord {
-  try { return parseTours(store.getItem(KEY)); } catch { return {}; }
+  try { return parseTours(store.getItem(KEY)); } catch { /* storage blocked or the record unreadable: use the fallback */ return {}; }
 }
 
 /** One tour's entry, or null while it is unseen. */
@@ -54,7 +54,7 @@ export function fileTour(id: string, entry: TourEntry, store: Store = saveStorag
   try {
     store.setItem(KEY, JSON.stringify({ ...record, [id]: next }));
     return true;
-  } catch {
+  } catch { /* storage blocked or the record unreadable: use the fallback */
     return false; // storage blocked: the tour still runs, it just starts over next time
   }
 }

@@ -5,8 +5,8 @@
 /** What a verdict needs to read a finished seat: HP, and for a Boss Blitz bout the boss flag and the roster. */
 import { saveStorage } from "./save-store.ts";
 import { saveKey } from "./save-manifest.ts";
-export type FinishedSeat = { hp: number; isBoss?: boolean; activeIndex?: number; roster?: { hp?: number; knockedOut: boolean }[] | null };
-export type FinishedBout = { kind: string; id: string; winner: number | null; human: number; seats: FinishedSeat[] };
+type FinishedSeat = { hp: number; isBoss?: boolean; activeIndex?: number; roster?: { hp?: number; knockedOut: boolean }[] | null };
+type FinishedBout = { kind: string; id: string; winner: number | null; human: number; seats: FinishedSeat[] };
 
 const KEY = saveKey("finished-bouts-v1");
 const KEEP = 20;
@@ -23,7 +23,7 @@ export function readFinishedBouts(store: Pick<Storage, "getItem" | "setItem"> | 
   try {
     const parsed = JSON.parse(store?.getItem(KEY) ?? "[]");
     return Array.isArray(parsed) ? parsed.filter(isBout) : [];
-  } catch { return []; }
+  } catch { /* storage blocked or the record unreadable: use the fallback */ return []; }
 }
 
 /** Remember a finished bout (once per kind and id; the newest few are kept). */

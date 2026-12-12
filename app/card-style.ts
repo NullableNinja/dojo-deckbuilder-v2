@@ -21,7 +21,7 @@ const STORED: Record<CardPrint, string> = { plain: "proof", index: "index", comi
 const listeners = new Set<() => void>();
 const notify = () => { for (const listener of listeners) listener(); };
 const subscribe = (listener: () => void) => { listeners.add(listener); const off = careerStore.subscribe(listener); return () => { listeners.delete(listener); off(); }; };
-const read = (key: string) => { try { return saveStorage.getItem(key); } catch { return null; } };
+const read = (key: string) => { try { return saveStorage.getItem(key); } catch { /* storage blocked or the record unreadable: use the fallback */ return null; } };
 const write = (key: string, value: string) => { try { saveStorage.setItem(key, value); } catch { /* storage blocked: lasts this visit */ } };
 
 // ---------- The face (account-wide) ----------
@@ -33,7 +33,7 @@ function hasHistory() {
   return Boolean(read(PRINT_KEY) || read(PICK_KEY) || (state && state.merit > 0));
 }
 /** The face record, migrating the save once (app/card-style-rules.ts, migrateFaceRecord). */
-export function readFaceRecord(): FaceRecord {
+function readFaceRecord(): FaceRecord {
   if (faceRecord) return faceRecord;
   const stored = parseFaceRecord(read(FACE_KEY));
   faceRecord = migrateFaceRecord(stored, stored ? false : hasHistory());
@@ -47,13 +47,13 @@ function saveFaceRecord(next: FaceRecord) {
 }
 
 /** Who is choosing: their level, the grandfathered Case File, and Open Dojo (or no records), where every face is open. */
-export function faceAccess(): FaceAccess {
+function faceAccess(): FaceAccess {
   const snapshot = careerStore.get();
   const state = snapshot.status === "career" ? snapshot.state : null;
   const everything = !state || Boolean(state.openDojo);
   return { level: state ? economy.levelFor(state.merit) : 1, caseFileGranted: readFaceRecord().caseFileGranted, everything };
 }
-export const readCardFace = () => readFaceRecord().face;
+const readCardFace = () => readFaceRecord().face;
 export function saveCardFace(face: CardFaceStyle) {
   if (!faceUnlocked(face, faceAccess())) return false;
   saveFaceRecord({ ...readFaceRecord(), face });
@@ -83,7 +83,7 @@ export function useFaceChoice() {
 // ---------- The print (per card, opened by card stamps) ----------
 
 let defaultPrint: CardPrint | null = null;
-export function readDefaultPrint(): CardPrint {
+function readDefaultPrint(): CardPrint {
   return defaultPrint ??= printOf(read(PRINT_KEY)) ?? "plain";
 }
 export function saveDefaultPrint(print: CardPrint) {
@@ -118,7 +118,7 @@ export type CardLook = { face: CardFaceStyle; print: CardPrint; foil: boolean; s
  * long as the card's stamps have opened that print (the plain print always is); the foil once it is held in foil.
  * Without a career (Open Dojo, or a browser that keeps no records) every print is open, and nothing is stamped.
  */
-export function cardLook(key: string, wanted: CardPrint = readDefaultPrint()): CardLook {
+function cardLook(key: string, wanted: CardPrint = readDefaultPrint()): CardLook {
   const face = wornFace(readCardFace(), faceAccess());
   const snapshot = careerStore.get();
   const state = snapshot.status === "career" ? snapshot.state : null;

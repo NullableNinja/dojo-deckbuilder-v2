@@ -30,8 +30,8 @@ export const LEGACY_SAVE_PREFIX = "dojo-deckbuilder-v2:";
 export const saveKey = (name: string) => `${SAVE_PREFIX}${name}`;
 
 export type SaveArea = "local" | "visit";
-export type SavePolicy = "career" | "progress" | "setting" | "device" | "account" | "internal" | "private";
-export type SaveRecordSpec = {
+type SavePolicy = "career" | "progress" | "setting" | "device" | "account" | "internal" | "private";
+type SaveRecordSpec = {
   name: string;
   area: SaveArea;
   policy: SavePolicy;

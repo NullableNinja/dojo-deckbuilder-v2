@@ -4,6 +4,7 @@
 // shows its trigger label instead of the summary.
 import { useSyncExternalStore } from "react";
 import type { ProgramStep } from "./card-summary.ts";
+import { softFailure } from "./soft-failure.ts";
 
 type Programs = Record<string, readonly ProgramStep[]>;
 let programs: Programs | null = null;
@@ -13,7 +14,7 @@ const listeners = new Set<() => void>();
 function load() {
   loading ??= import("../content/editions/second-printing/effects.json")
     .then((module) => { programs = (module.default as unknown as { programs: Programs }).programs; for (const listener of listeners) listener(); })
-    .catch(() => { loading = null; });
+    .catch((error) => { softFailure("card-programs-load", error); loading = null; });
   return loading;
 }
 const subscribe = (listener: () => void) => { listeners.add(listener); void load(); return () => { listeners.delete(listener); }; };

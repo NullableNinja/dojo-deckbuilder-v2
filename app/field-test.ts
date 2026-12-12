@@ -20,7 +20,7 @@ import { opponentSeat } from "./spare-uniform.ts";
 import { FIGHTERS, RUN_EQUIPMENT, RUN_MARKET, afterBout, canAfford as kitCanAfford, cardName, dealCardOffers, dealFinds, grantReroll as kitGrantReroll, offerRng, pickWeighted, rerollsAt, rerollsLeft as kitRerollsLeft, seatPosition, secondPrintingKit, shreddable as kitShreddable, spendReroll, stepRng, stepUp, takeOfferInto, type Boon, type Offer } from "./run-kit.ts";
 import { saveStorage } from "./save-store.ts";
 import type { OrderLogEntry, StandingOrders } from "./ladder-orders.ts";
-import { applyRunEffects, cashCost, dealRunEffects, describeEffects as describeRunEffects, describeTwist, mergeTwists, settleGamble as settleRunGamble, takeEdge } from "../engine/run/effects.mjs";
+import { applyRunEffects, cashCost, dealRunEffects, describeEffects as describeRunEffects, mergeTwists, settleGamble as settleRunGamble, takeEdge } from "../engine/run/effects.mjs";
 import { dealEvent, duePayoff, secondBeat } from "../engine/run/events.mjs";
 import { buildStops, dealLayouts, LAYOUT_STEP, nextStopIndex } from "../engine/run/ladder-path.mjs";
 import { applyTwist, bandOf, bossCaseFor, eliteTwistFor, localDateKey, noticeFor, reputationHp } from "../engine/run/twists.mjs";
@@ -33,10 +33,10 @@ export { cardName } from "./run-kit.ts";
 // ---------- Data shapes (content/field-test.json plan 3, content/ladder-events.json) ----------
 
 /** A seat-only change: HP, Focus and an Equipment count (engine/run/twists.mjs). */
-export type SeatChange = { hp?: number; focus?: number; equipment?: number };
+type SeatChange = { hp?: number; focus?: number; equipment?: number };
 export type Twist = { you?: SeatChange; them?: SeatChange };
 /** A run effect in Story v2's `{ kind, ... }` form (engine/run/effects.mjs); `cardId` once dealt. */
-export type RunEffect = { kind: string; amount?: number; from?: string; cardId?: string; flag?: string; you?: SeatChange; them?: SeatChange; chance?: number; win?: RunEffect[]; lose?: RunEffect[] };
+type RunEffect = { kind: string; amount?: number; from?: string; cardId?: string; flag?: string; you?: SeatChange; them?: SeatChange; chance?: number; win?: RunEffect[]; lose?: RunEffect[] };
 type EventOption = { label: string; effects?: RunEffect[]; then?: { text: string; options: EventOption[] } };
 type LadderEvent = { id: string; deck: string; title: string; text: string; line?: string; twist?: Twist; bands?: string[]; rarity?: string; heldBack?: number; places?: string[]; requires?: Record<string, unknown>; sets?: string; payoff?: string; options: EventOption[] };
 type LaneData = { id: "a" | "b"; name: string; stamp: "fight" | "quiet" | "risk"; tags: string[]; stops: { kind: StopKind; deck?: string; twist?: string }[]; prize: string };
@@ -85,7 +85,7 @@ export const resolverOf = (kind: StopKind | string | undefined) => STOP_KINDS[ki
 export const spendsCash = (kind: StopKind | string | undefined) => STOP_KINDS[kind ?? ""]?.currency === "cash";
 
 /** `opponentHpAfter`: the opponent's HP when the bout ended; a Spare Uniform retry starts them there (absent on older runs). */
-export type BoutRecord = { stop: number; opponentId: string; won: boolean; hpAfter: number; auto: boolean; attempt?: number; opponentHpAfter?: number };
+type BoutRecord = { stop: number; opponentId: string; won: boolean; hpAfter: number; auto: boolean; attempt?: number; opponentHpAfter?: number };
 export type FieldRun = {
   version: 1; id: string; seed: number; fighterId: string; startedAt: string;
   stop: number; hp: number; maxHp: number;
@@ -152,7 +152,6 @@ export type FieldRun = {
 
 export const BOONS = config.boons as Boon[];
 export const FLOORS = config.floors as Floor[];
-export const INFIRMARY_HEAL = config.infirmaryHeal;
 
 // ---------- The walk ----------
 
@@ -171,7 +170,7 @@ function walkFor(layoutIds: readonly string[]): Stop[] {
   return walks.get(key)!;
 }
 /** The fork layouts dealt for a run seed: never the same trade twice in a row (engine/run/ladder-path.mjs). */
-export const layoutsFor = (seed: number): string[] => (dealLayouts(config, (half: number) => stepRng(seed, LAYOUT_STEP + half)) as Layout[]).map((layout) => layout.id);
+const layoutsFor = (seed: number): string[] => (dealLayouts(config, (half: number) => stepRng(seed, LAYOUT_STEP + half)) as Layout[]).map((layout) => layout.id);
 /**
  * The skeleton every plan-3 run shares: the same length and the same floor stops. Lane stops are shown with the first
  * layout; a run's own lanes come from stopsFor(run).
@@ -199,7 +198,7 @@ const noticeTwist = (run: FieldRun): Twist => NOTICES.find((notice) => notice.id
 // ---------- Starting a run ----------
 
 /** What a run copies from the career at its start: events never met, and runs finished (held-back events). */
-export type CareerFacts = { fresh: string[]; runsFinished: number };
+type CareerFacts = { fresh: string[]; runsFinished: number };
 const DEALABLE_IDS = EVENTS.filter((event) => event.deck !== NOTICE_DECK).map((event) => event.id);
 /** The career facts a new run copies (unseen-first dealing and held-back pacing). */
 export function careerFacts(best: Pick<FieldBest, "eventsSeen" | "runsFinished"> | null | undefined): CareerFacts {
@@ -231,6 +230,12 @@ export const runForgeFive = (run: FieldRun): ForgeFiveHand => ({ specs: run.forg
 export const floorsCleared = (run: FieldRun) => { const stops = stopsFor(run); return run.status === "won" ? FLOORS.length : stops[Math.min(run.stop, stops.length - 1)]?.floor ?? 0; };
 /** The floor a run reached (1-based), for records. A half floor counts as the floor above it. */
 export const floorReached = (run: FieldRun) => run.status === "won" ? FLOORS.length : (stopsFor(run)[run.stop]?.floor ?? FLOORS.length - 1) + 1;
+/** Where the run stands on its walk: its stop's number among the stops this run visits, and how many it visits in all. */
+export function walkPlace(run: Pick<FieldRun, "layouts" | "seed" | "stop" | "lanes">) {
+  const stops = stopsFor(run);
+  const visited = (stop: Stop) => !stop.lane || (run.lanes?.[stop.half!] ?? "a") === stop.lane;
+  return { at: stops.slice(0, run.stop + 1).filter(visited).length, of: stops.filter(visited).length };
+}
 /** The closing line of a finished run, stable for that run. */
 export const endingFor = (run: FieldRun) => stepRng(run.seed, FLOOR_STOP_COUNT, 98).pick(config.endings[run.status === "won" ? "won" : "lost"]) ?? "";
 const FLOOR_FLAVOR = ((config as { floorFlavor?: { floors?: Record<string, Record<string, string[]>> } }).floorFlavor?.floors) ?? {};
@@ -290,13 +295,15 @@ export function grantReroll(run: FieldRun): FieldRun {
 }
 
 /**
- * Move to the next stop, skipping the route not taken. Entering a new floor restores full HP
+ * Move to the next stop, skipping the route not taken, with the after-stop `notice` (if any) filed on the stop it lands
+ * on, so it shows there even when the route not taken lies between. Entering a new floor restores full HP
  * (content/field-test.json newFloorFullHeal): a half floor is the start of the floor above, so the heal comes on
  * entering it, and HP spent on the half floor carries into the floor.
  */
-const advance = (run: FieldRun): FieldRun => {
-  const stops = stopsFor(run);
-  const next = nextStopIndex(stops, run.stop, run.lanes ?? {});
+const advance = (moved: FieldRun, notice?: Omit<NonNullable<FieldRun["notice"]>, "at">): FieldRun => {
+  const stops = stopsFor(moved);
+  const next = nextStopIndex(stops, moved.stop, moved.lanes ?? {});
+  const run = notice ? { ...moved, notice: { at: next, ...notice } } : moved;
   const { beat: _beat, stall: _stall, ...rest } = run;
   if (next >= stops.length) return { ...rest, stop: next, status: "won" };
   const newFloor = config.newFloorFullHeal && stops[next].floor !== stops[run.stop]?.floor;
@@ -415,10 +422,6 @@ export function rivalFor(run: FieldRun): { title: string; text: string; opponent
   const variant = rivalVariant(run, stop);
   return { title: variant.title, text: variant.text, opponentId: rivalOpponent(run), stakes: stakesFor(run, variant) };
 }
-/** Walk past a grudge match without fighting (it is optional). */
-export function skipRival(run: FieldRun): FieldRun {
-  return run.status === "active" && currentStop(run)?.kind === "rival" ? advance(run) : run;
-}
 /** The match event kind for a grudge match: off the clock (app/match-events.ts: no Merit, no Timesheet). */
 export const GRUDGE_EVENT_KIND = "ladder-grudge";
 /** Whether a bout's setup event is off the clock (pays no Merit and is never charged to the Timesheet). */
@@ -493,15 +496,14 @@ export function recordBout(run: FieldRun, { stop, won, hpAfter, opponentId, auto
   const cleared = (kit: FieldRun) => takeEdge(kit, { boss: here.kind === "boss" }).kit as FieldRun;
   if (here.kind === "rival" && !won) {
     const limp = Math.max(1, Math.min(run.hp, Math.ceil(run.maxHp * RIVAL.lossHpShare)));
-    return advance({ ...cleared({ ...run, bouts }), hp: limp, notice: { at: run.stop + 1, title: "Grudge match lost", text: `Off the clock: no Merit lost and no Spare Uniform spent. You limp on at ${limp} HP.` } });
+    return advance({ ...cleared({ ...run, bouts }), hp: limp }, { title: "Grudge match lost", text: `Off the clock: no Merit lost and no Spare Uniform spent. You limp on at ${limp} HP.` });
   }
   const { kit, outcome } = afterBout({ ...run, bouts }, { won, hpAfter }, config);
   if (outcome === "spare") return kit;
   if (outcome === "out") return { ...cleared(kit), status: "lost" };
   const { run: paid, words } = spoils(cleared(kit), here);
   const title = here.kind === "elite" ? "Elite reward" : here.kind === "rival" ? "Grudge match won" : here.kind === "boss" ? "Floor boss beaten" : "";
-  const withNotice = title && words.length ? { ...paid, notice: { at: run.stop + 1, title, text: words.map(sentence).join(" ") } } : paid;
-  return advance(withNotice);
+  return advance(paid, title && words.length ? { title, text: words.map(sentence).join(" ") } : undefined);
 }
 
 // ---------- Event stops ----------
@@ -578,7 +580,7 @@ export function chooseIncident(run: FieldRun, index: number): FieldRun {
   const { run: next, outcome } = settleInto(run, choice.effects, incident.beat ? 15 : 7);
   if (choice.then && !incident.beat) return { ...next, beat: { stop: run.stop, event: incident.id, option: index } };
   const seen = { ...next, eventsSeen: [...(run.eventsSeen ?? []), incident.id] };
-  return advance({ ...seen, notice: { at: run.stop + 1, title: `${incident.title}: ${choice.label}`, text: sentence(outcome) } });
+  return advance(seen, { title: `${incident.title}: ${choice.label}`, text: sentence(outcome) });
 }
 
 // ---------- The fork ----------
@@ -668,11 +670,8 @@ export function infirmaryFor(run: FieldRun): { title: string; text: string; choi
 export function chooseInfirmary(run: FieldRun, index: number): FieldRun {
   const choice = infirmaryFor(run)?.choices[index];
   if (!choice) return run;
-  return advance({ ...applyPlain(run, settleRunGamble(choice.effects, false).effects), notice: { at: run.stop + 1, title: `Infirmary: ${choice.label}`, text: sentence(choice.summary) } });
+  return advance(applyPlain(run, settleRunGamble(choice.effects, false).effects), { title: `Infirmary: ${choice.label}`, text: sentence(choice.summary) });
 }
-
-/** A seat-only twist in words ("you +2 Focus, opponent −3 HP"). */
-export const twistWords = (twist: Twist) => describeTwist(twist) as string;
 
 // ---------- Storage ----------
 
@@ -681,7 +680,7 @@ const KEY = FIELD_TEST_KEY;
  * One fighter's Field Test record: runs finished, the furthest floor reached, runs passed, bouts won, and `handFloor`:
  * the furthest floor reached in a run they fought at least handShare of by hand, the floors auto-continue may climb.
  */
-export type FighterRuns = { runs: number; bestFloor: number; passed: number; wins: number; handFloor?: number };
+type FighterRuns = { runs: number; bestFloor: number; passed: number; wins: number; handFloor?: number };
 /**
  * The career's Ladder record. `eventsSeen`: how many finished runs met each event (unseen-first dealing reads it);
  * `runsFinished`: runs finished on any fighter (held-back events open with it). Both optional: older records still read.
@@ -725,8 +724,17 @@ export function nextBest(best: FieldBest, previous: FieldRun | null, run: FieldR
   return { ...best, floors: Math.max(best.floors, reached), wins: Math.max(best.wins, wins), runsWon: best.runsWon + (finishedNow && run.status === "won" ? 1 : 0), byFighter: { ...best.byFighter, [run.fighterId]: record }, ...career };
 }
 
-export function writeFieldTest(run: FieldRun | null) {
+/** A run as the save reads it back, for comparing two copies. */
+const savedForm = (run: FieldRun | null) => JSON.stringify(run && secondPrintingKit(run));
+
+/**
+ * Save `run`. `base` is the run the page last read or wrote: when the save no longer holds it (another tab played on,
+ * or a cloud restore landed), nothing is written and the saved record comes back, so a page that fell behind can never
+ * undo a finished run, replay a stop or count a run twice. Without storage the run lasts the visit, unguarded.
+ */
+export function writeFieldTest(run: FieldRun | null, base?: FieldRun | null) {
   const saved = readFieldTest();
+  if (base !== undefined && saveStorage.available && savedForm(saved.run) !== savedForm(base)) return saved;
   const best = nextBest(saved.best, saved.run, run);
   try { saveStorage.setItem(KEY, JSON.stringify({ run, best })); } catch { /* storage blocked: the run lasts this visit */ }
   return { run, best };

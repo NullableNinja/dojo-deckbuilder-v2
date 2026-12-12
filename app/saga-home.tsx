@@ -36,10 +36,11 @@ import { saveStorage } from "./save-store.ts";
 
 /** The bout the mat holds (a Story bout taken over and left there), for a hand-back. */
 function matSave(): SavedSession | null {
-  try { return JSON.parse(saveStorage.getItem(ENGINE_DUEL_STORAGE_KEY) ?? "null") as SavedSession | null; } catch { return null; }
+  try { return JSON.parse(saveStorage.getItem(ENGINE_DUEL_STORAGE_KEY) ?? "null") as SavedSession | null; } catch { /* storage blocked or the record unreadable: use the fallback */ return null; }
 }
 const clearMatSave = () => { try { saveStorage.removeItem(ENGINE_DUEL_STORAGE_KEY); } catch { /* storage blocked: the mat keeps it */ } };
 import "./saga.css";
+import { softFailure } from "./soft-failure.ts";
 
 const SagaWatch = lazyWithRetry(() => import("./saga-watch"));
 const SagaLedger = lazyWithRetry(() => import("./saga-ledger"));
@@ -155,7 +156,7 @@ function neededChapters(): string[] | "all" {
 export default function SagaHome(props: { board: boolean; ledger?: boolean }) {
   const [env, setEnv] = useState<RunEnv | null>(() => { const needed = neededChapters(); return needed !== "all" && needed.every((id) => sagaChapterReady(id)) ? sagaEnv() : null; });
   const ensure = useCallback<Ensure>(async (chapterIds) => { const next = await loadSagaChapters(chapterIds); setEnv(next); return next; }, []);
-  useEffect(() => { if (!env) loadSagaChapters(neededChapters()).then(setEnv).catch(() => undefined); }, [env]);
+  useEffect(() => { if (!env) loadSagaChapters(neededChapters()).then(setEnv).catch((error) => softFailure("saga-env-load", error)); }, [env]);
   if (!env) return <div className="saga-page"><p className="saga-watch-loading" role="status">Opening Story Mode…</p></div>;
   return <SagaHomeReady {...props} env={env} ensure={ensure} />;
 }

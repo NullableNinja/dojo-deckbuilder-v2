@@ -30,8 +30,13 @@ export type StopReason = "run-over" | "new-ground" | "timesheet-full" | "ask" | 
  * the merchant or leave it, make the Infirmary's choice, or stop.
  */
 export type OrderStep = { kind: "fight" } | { kind: "take"; index: number } | { kind: "pass" } | { kind: "incident"; index: number } | { kind: "reroll" } | { kind: "lane"; lane: "a" | "b" } | { kind: "buy"; index: number } | { kind: "leave" } | { kind: "infirmary"; index: number } | { kind: "stop"; reason: StopReason };
-/** One line of the orders log: the stop it happened at, what was done (with the choice's index) and a bout's Merit. */
-export type OrderLogEntry = { stop: number; kind: OrderStep["kind"]; text: string; index?: number; lane?: "a" | "b"; won?: boolean; merit?: number | null; unpaid?: boolean };
+/**
+ * One line of the orders log: the stop it happened at (`stop`, the walk index; `place`, its number among the stops the
+ * run visits, as the stage counts them), what was done (with the choice's index) and a bout's Merit.
+ */
+export type OrderLogEntry = { stop: number; place?: number; kind: OrderStep["kind"]; text: string; index?: number; lane?: "a" | "b"; won?: boolean; merit?: number | null; unpaid?: boolean };
+/** The stop number a log line shows: the stage's "Stop N" (a line logged before `place` keeps its walk number). */
+export const logStopNumber = (entry: OrderLogEntry) => entry.place ?? entry.stop + 1;
 /**
  * What a decision needs besides the run: the floors this fighter reached by hand, whether the Timesheet is full and the
  * player chose to keep going unpaid, and `ack`: the stop the player told auto-continue to carry on through (pressing
@@ -114,7 +119,7 @@ const newFlags = (after: FieldRun, before: FieldRun) => (after.flags ?? []).filt
  * What a change to the run is worth on these orders: HP, Max HP, Focus, Spare Uniforms, shredded and new cards, Petty
  * Cash, errands taken on (flags) and edges on the next bout or boss.
  */
-export function gainValue(before: FieldRun, after: FieldRun, styleId: string) {
+function gainValue(before: FieldRun, after: FieldRun, styleId: string) {
   const value = AUTO_CONTINUE.findValue;
   return value.heal * (after.hp - before.hp)
     + (value.cash ?? 0) * ((after.cash ?? 0) - (before.cash ?? 0))
@@ -179,7 +184,7 @@ function scoreChoices(run: FieldRun, orders: StandingOrders, choices: { effects:
  * "Safe above my line": the best value among the choices whose worst case stays above the HP line; with none, the best
  * worst-case HP. (incidentRule "worst-case": the best worst-case HP, then value.)
  */
-export function safeAboveLine(run: FieldRun, scored: Scored[]): Scored | null {
+function safeAboveLine(run: FieldRun, scored: Scored[]): Scored | null {
   const line = AUTO_CONTINUE.hpLine * run.maxHp;
   const safe = AUTO_CONTINUE.incidentRule === "safe-above-line" ? scored.filter((entry) => entry.worstHp >= line) : [];
   return safe.length ? best(safe, (entry) => entry.expected) : best(scored, (entry) => entry.worstHp, (entry) => entry.expected);
@@ -360,7 +365,7 @@ export function readOrdersPreference(storage: Store | null): { orders: StandingO
   try {
     const saved = JSON.parse(storage?.getItem(ORDERS_KEY) ?? "null");
     return { orders: readOrders(saved?.orders), view: saved?.view === "brief" ? "brief" : "watch" };
-  } catch { return { orders: defaultOrders(), view: "watch" }; }
+  } catch { /* storage blocked or the record unreadable: use the fallback */ return { orders: defaultOrders(), view: "watch" }; }
 }
 
 export function writeOrdersPreference(storage: Store | null, value: { orders: StandingOrders; view: OrdersView }) {

@@ -27,9 +27,10 @@ import { paced, readSagaPrefs, writeSagaPrefs, type SagaPrefs } from "./saga-pre
 import { sagaCuesFor, sagaHaptic, stampsSpace, type CueTiming } from "./saga-foley";
 import { playFoleyCues } from "./paper-foley";
 import "./saga.css";
+import { softFailure } from "./soft-failure.ts";
 
 export type BoutResult = { won: boolean; hpAfter: number; opponentHpAfter?: number; how?: "hand" | "watched" | "quick" | "sim" };
-export type SagaPlayProps = {
+type SagaPlayProps = {
   env: RunEnv;
   arcId: string;
   chapterId: string;
@@ -68,7 +69,7 @@ const AUTO_PAUSE_MS = 600;
 export function SagaChapterPlay({ env, arcId, chapterId, seed, actions: savedActions = [], carry, still, onChange, onBout, onExit, onNext, nextLabel, granted = null, shardFiled = null, receiptExtra, stamp = null, boutOnMat = false, onResumeBout }: SagaPlayProps) {
   const start = useMemo(() => createChapterRun(env, { arcId, chapterId, seed, carry }), [env, arcId, chapterId, seed]); // eslint-disable-line react-hooks/exhaustive-deps
   const [run, setRun] = useState<{ state: RunState; actions: RunAction[] }>(() => {
-    try { return { state: replay(env, start, savedActions), actions: [...savedActions] }; } catch { return { state: start, actions: [] }; }
+    try { return { state: replay(env, start, savedActions), actions: [...savedActions] }; } catch (error) { softFailure("saga-chapter-start", error); return { state: start, actions: [] }; }
   });
   const [anim, setAnim] = useState<Anim>(null);
   const [notes, setNotes] = useState<string[]>([]);
@@ -97,7 +98,7 @@ export function SagaChapterPlay({ env, arcId, chapterId, seed, actions: savedAct
   const act = (action: RunAction) => {
     if (busy) return;
     let result: { state: RunState; log: LogEntry[] };
-    try { result = step(env, run.state, action); } catch { return; }
+    try { result = step(env, run.state, action); } catch (error) { softFailure("saga-step", error); return; }
     const actions = [...run.actions, action];
     const from = run.state.peg;
     setRun({ state: result.state, actions });
@@ -159,7 +160,7 @@ export function SagaChapterPlay({ env, arcId, chapterId, seed, actions: savedAct
     setQuickBusy(true);
     quickFileBout(decision.bout, sagaTable())
       .then((result) => fileAuto(result, "quick", { odds: odds.win }))
-      .catch(() => setNotes(["Quick-file could not run here: fight it or watch it"]))
+      .catch((error) => { softFailure("saga-quick-file", error); return setNotes(["Quick-file could not run here: fight it or watch it"]); })
       .finally(() => setQuickBusy(false));
   };
   const sheetsOpen = !busy && !menu && !wheel;

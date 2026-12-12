@@ -6,7 +6,7 @@
 /** One completed contract. `dispatched`: done on a dispatch rather than fought yourself. */
 import { saveStorage } from "./save-store.ts";
 import { saveKey } from "./save-manifest.ts";
-export type Completion = { day: string; contractId: string; client: string; fighters: string[]; dispatched?: boolean; at: string };
+type Completion = { day: string; contractId: string; client: string; fighters: string[]; dispatched?: boolean; at: string };
 export type JobProgress = { version: 2; completions: Completion[] };
 export type JobTally = { won: number; punches: number; cardsFilled: number; ledger: number };
 
@@ -50,7 +50,7 @@ export const completedOnDay = (progress: JobProgress, day: string) => new Set(pr
 
 // ---------- Store ----------
 export function readJobProgress(clientOf?: (contractId: string) => string): JobProgress {
-  try { return parseJobProgress(JSON.parse(saveStorage.getItem(KEY) ?? "null"), clientOf); } catch { return emptyJobProgress(); }
+  try { return parseJobProgress(JSON.parse(saveStorage.getItem(KEY) ?? "null"), clientOf); } catch { /* storage blocked or the record unreadable: use the fallback */ return emptyJobProgress(); }
 }
 export function writeJobProgress(progress: JobProgress) {
   try { saveStorage.setItem(KEY, JSON.stringify(progress)); } catch { /* storage blocked: lasts this visit */ }

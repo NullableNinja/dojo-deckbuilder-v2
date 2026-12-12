@@ -18,9 +18,10 @@ import { PERSON, autoController, controllerAt, controllerPolicies, isAuto, isPer
 import { AUTO_STYLES, autoStyleById } from "./auto-styles.ts";
 import { eventAllowsAuto } from "./match-events.ts";
 import { AUTO_SPEEDS, readAutoSpeed } from "./auto-battle-controls.ts";
+import { softFailure } from "./soft-failure.ts";
 
 /** `cardId` and `forgetId`: the card an option uses (a Combo draft names the Combo learned and the one it replaces). */
-export type EngineOption = { id: string; label: string; cardId?: string; forgetId?: string };
+type EngineOption = { id: string; label: string; cardId?: string; forgetId?: string };
 export type EnginePending = { kind: string; playerId: number; attackerId?: number; targetPlayerId?: number; cardId?: string; zone?: string; options: EngineOption[]; [key: string]: unknown };
 /** `forgetId` and `decline`: answering a standing Combo offer (Second Printing Breakthrough). */
 export type EngineAction = { type: string; playerId: number; cardId?: string; targetId?: number; zone?: string; fighterIndex?: number; replaceCardIds?: string[]; forgetId?: string; decline?: boolean };
@@ -120,14 +121,14 @@ export type SessionSetup = {
 export type TableOptions = { starters?: "canonical"; tempo?: boolean; locations?: boolean; balancedMarket?: boolean; balancedMarketCaps?: "fixed"; learnedCombos?: "off" | "v1"; houseRules?: string[]; cardPool?: string[] | null; experiments?: { modules: string[]; exclude?: string[] }; customCards?: unknown[]; customCardPlacement?: "deck" | "market"; seatUpgrades?: unknown[]; printing?: "combat-v3" };
 export type Decision = { kind: "action"; action: EngineAction } | { kind: "choice"; optionId: string };
 /** Who is making a seat's decisions (engine/seat-control.mjs): a person, an Auto style, or the computer opponent. */
-export type Controller = { kind: "person" } | { kind: "auto"; style: string } | { kind: "computer" };
+type Controller = { kind: "person" } | { kind: "auto"; style: string } | { kind: "computer" };
 /** A change of hands: from decision number `at` on, `seat` is played by `controller`. */
-export type ControlEntry = { at: number; seat: number; controller: Controller };
+type ControlEntry = { at: number; seat: number; controller: Controller };
 /** Who made one decision, kept beside it: the seat, whether it was the seat's own turn (`turn`: the engine's turn
  * counter), the window it answered, and whether Auto made it. Rebuilt on restore from the decisions and the control log. */
 /** `unwatched`: Auto made it while nobody watched (Skip to result, or a bout finished while its player was away). */
 /** `speed`: Auto made it while watched faster than 1x (the shared auto-speed setting of the mat and the pop-up). */
-export type DecisionMark = { seat: number; own: boolean; turn: number; window: string | null; auto: boolean; unwatched?: boolean; speed?: number };
+type DecisionMark = { seat: number; own: boolean; turn: number; window: string | null; auto: boolean; unwatched?: boolean; speed?: number };
 /**
  * A saved match: setup + decisions is the whole game. `control` (left out when a person played every decision, as in
  * every save made before Auto) says who played each owned seat when. `unattended`: Auto had the seat when the player
@@ -138,10 +139,10 @@ export type DecisionMark = { seat: number; own: boolean; turn: number; window: s
  * `watched`: how Auto's decisions were seen, by decision number, so a reload counts them as they were played (decision
  * 268): `speeds` for those watched faster than 1x, `unwatched` for those finished with nobody watching. Absent: 1x, watched.
  */
-export type SavedWatch = { speeds?: Record<string, number>; unwatched?: number[] };
+type SavedWatch = { speeds?: Record<string, number>; unwatched?: number[] };
 export type SavedSession = { format: 1; setup: SessionSetup; decisions: Decision[]; control?: ControlEntry[]; watched?: SavedWatch; unattended?: true; reel?: true };
 /** `pace: "decision"` stops after every decision an Auto seat makes, so the mat can show each Auto choice. */
-export type StepOptions = { maxSteps?: number; pace?: "beat" | "decision" };
+type StepOptions = { maxSteps?: number; pace?: "beat" | "decision" };
 export type BotPolicy = { chooseAction(game: EngineGame, legal: EngineAction[]): EngineAction; chooseChoice(game: EngineGame, pending: EnginePending): { optionId: string } };
 
 const VISIBLE_BEATS = new Set(["attack", "knockout", "elimination", "promotion", "victory", "scene-change", "combo-completed", "purchase"]);
@@ -271,7 +272,7 @@ function withDefaultPrinting(setup: SessionSetup): SessionSetup {
 }
 
 /** What a new setup that asks for the retired First Printing is told (EngineSession's constructor). */
-export const FIRST_PRINTING_REFUSED = "The First Printing is retired: a new match deals the Second Printing (no First Printing edition, Test Arena variant or v1.7 experiment modules).";
+const FIRST_PRINTING_REFUSED = "The First Printing is retired: a new match deals the Second Printing (no First Printing edition, Test Arena variant or v1.7 experiment modules).";
 
 /**
  * Whether a match's player may hand their seat to Auto (docs/auto-battle-plan.md §3.9): exactly one seat belongs to a
@@ -347,7 +348,7 @@ export class EngineSession {
         }
       } finally { session.replaying = null; }
       return session;
-    } catch {
+    } catch (error) { softFailure("session-restore", error);
       return null;
     }
   }

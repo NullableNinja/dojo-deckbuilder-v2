@@ -5,6 +5,7 @@
 
 import { useLayoutEffect, useRef, type RefObject } from "react";
 import { CARD_MOTION_DURATION, cardMotionDisabled, diffCardZones, type CardMotion, type ZoneSnapshot } from "./card-motion";
+import { softFailure } from "./soft-failure.ts";
 
 type LastSeen = { left: number; top: number; width: number; height: number; src: string | null };
 
@@ -29,7 +30,7 @@ export function useCardMotion(containerRef: RefObject<HTMLElement | null>, snaps
       const motions: CardMotion[] = !fresh && snapshot && !cardMotionDisabled(gameMotion) ? diffCardZones(previous.current ?? {}, snapshot) : [];
       if (container && motions.length) play(container, motions, lastSeen.current);
       if (container) lastSeen.current = measure(container);
-    } catch {
+    } catch (error) { softFailure("card-motion", error);
       /* presentation only: never interrupt the game */
     }
     previous.current = snapshot;

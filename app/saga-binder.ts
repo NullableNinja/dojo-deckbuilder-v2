@@ -10,7 +10,7 @@ export const BINDER_KEY = saveKey("paper-fu-highlight-binder-v1");
 export const BINDER_LIMIT = 10;
 export const BINDER_BYTES = 64 * 1024;
 /** The archive's event kinds that are Story bouts (v2 and the Classic boards). */
-export const STORY_EVENTS: readonly string[] = ["saga", "story", "story-mode"];
+const STORY_EVENTS: readonly string[] = ["saga", "story", "story-mode"];
 
 /** The kept highlights, newest first; anything unreadable is an empty binder. */
 export function readBinder(): Highlight[] {
@@ -39,7 +39,7 @@ export function keepHighlight(match: ArchivedMatch, label: string, now = new Dat
   const binder = readBinder();
   if (keepBlocker(binder, match)) return binder;
   const next = [toHighlight(match, label, now), ...binder];
-  try { saveStorage.setItem(BINDER_KEY, JSON.stringify(next)); } catch { return binder; }
+  try { saveStorage.setItem(BINDER_KEY, JSON.stringify(next)); } catch { /* storage blocked or the record unreadable: use the fallback */ return binder; }
   return next;
 }
 

@@ -13,7 +13,7 @@ import { cleanScene, sceneFromCast, type Scene } from "./forge-scene.ts";
 import type { ProgramStep } from "./card-summary.ts";
 
 export type ForgeKind = "Attack" | "Defense" | "Kata";
-export type ForgeEffect = { id: string; amount: number };
+type ForgeEffect = { id: string; amount: number };
 export type ForgeDesign = {
   v: 2;
   name: string; kind: ForgeKind; zone: string; power: number; effects: ForgeEffect[];
@@ -25,7 +25,7 @@ export type ForgeDesign = {
 export type MenuEffect = { id: string; kinds: string[]; label: string; min: number; max: number; weight: number; status?: string; help?: string; secondPrinting: { op: { action: string; target: string; status?: string; duration?: string }; text: string } };
 /** A composition from the menu: plain data, cleaned before use. */
 type MenuStage = { id: string; label: string; scene: Scene };
-export type ForgeMenu = {
+type ForgeMenu = {
   kinds: Record<ForgeKind, { stat: string | null; min: number; max: number; zone: boolean; minEffects?: number; secondPrinting: { trigger: string; label: string; timing: string } }>;
   zones: string[]; zoneCost?: Record<string, number>; maxEffects: number; maxCost: number; focusValue: number; effects: MenuEffect[];
   backdrops: { id: string; label: string }[]; stagePresets: MenuStage[];
@@ -56,11 +56,9 @@ export function randomName(kind: ForgeKind, random: () => number = Math.random) 
   return `${pick(names.second)} ${pick(names.finals[kind])}`;
 }
 
-/** Status effects, for the menu's own group. */
-export const isStatusEffect = (effect: { status?: string }) => Boolean(effect.status);
-
 const LIMITS = { name: 40, flavor: 140 } as const;
-const clip = (value: unknown, max: number) => String(value ?? "").replace(/[\u0000-\u001f]/g, " ").slice(0, max);
+/** Text cut to `max` UTF-16 units (an input's maxLength), never leaving half of a character (an emoji) at the end. */
+const clip = (value: unknown, max: number) => String(value ?? "").replace(/[\u0000-\u001f]/g, " ").slice(0, max).replace(/[\ud800-\udbff]$/, "");
 const clamp = (value: unknown, min: number, max: number) => Math.max(min, Math.min(max, Math.round(Number(value) || min)));
 
 export function blankDesign(): ForgeDesign {
@@ -166,7 +164,10 @@ export function encodeDesign(design: ForgeDesign) {
 /** A design from a code; old f1 codes (free rules text) still open, as a plain card with their name and art. */
 export function decodeDesign(code: string): ForgeDesign | null {
   if (!/^f[12]\./.test(code)) return null;
-  try { return cleanDesign(JSON.parse(fromBase64Url(code.slice(3)))); } catch { return null; }
+  try {
+    const raw = JSON.parse(fromBase64Url(code.slice(3)));
+    return raw && typeof raw === "object" && !Array.isArray(raw) ? cleanDesign(raw) : null;
+  } catch { return null; }
 }
 
 // ---------- Test matches ----------

@@ -1,8 +1,7 @@
 // The Quarterly Review (content/quarterly-review.json): the weekly boss. Pure bookkeeping plus a small local store.
 // The week (ISO, Monday to Sunday, local time) seeds the Regional Manager, its Equipment and the bout's shuffle, so
 // every attempt that week starts from the same table. Your score is the damage dealt before you go down. The
-// Equipment is drawn from the cards the Second Printing deals (content `bossEquipment`), the only printing a table
-// deals since the First Printing was retired.
+// Equipment is drawn from the cards the Second Printing deals (content `bossEquipment`).
 import config from "../content/quarterly-review.json" with { type: "json" };
 import { seedFromText } from "./run-seeds.ts";
 import { FIGHTER_CARDS, SECOND_PRINTING_RUNTIME_CARDS } from "./card-index.ts";
@@ -27,7 +26,7 @@ export function weekKey(date = new Date()) {
   const week = Math.ceil(((day.getTime() - Date.UTC(day.getUTCFullYear(), 0, 1)) / 86_400_000 + 1) / 7);
   return `${day.getUTCFullYear()}-W${String(week).padStart(2, "0")}`;
 }
-export const dayKey = (date = new Date()) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+const dayKey = (date = new Date()) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
 
 /** FNV-1a (app/run-seeds.ts): a stable seed from the week. */
 const seedOf = seedFromText;
@@ -56,7 +55,7 @@ export function reviewSetup(week: string, fighterId: string, edition: Edition = 
 }
 
 // ---------- Store ----------
-export type ReviewRecord = { week: string; best: number; bestFighter: string | null; attempts: Record<string, number>; lastWeek: { week: string; best: number } | null };
+type ReviewRecord = { week: string; best: number; bestFighter: string | null; attempts: Record<string, number>; lastWeek: { week: string; best: number } | null };
 const KEY = saveKey("paper-fu-quarterly-review-v1");
 const blank = (week: string): ReviewRecord => ({ week, best: 0, bestFighter: null, attempts: {}, lastWeek: null });
 

@@ -25,7 +25,7 @@ import { useCareer } from "./use-career";
 import "./reprinted-cards.css";
 
 // The record as this device holds it, shared by the Home note and the Collection link (read on first use).
-const readRecord = () => { try { return parseReprintRecord(saveStorage.getItem(REPRINTS_SEEN_KEY)); } catch { return null; } };
+const readRecord = () => { try { return parseReprintRecord(saveStorage.getItem(REPRINTS_SEEN_KEY)); } catch { /* storage blocked or the record unreadable: use the fallback */ return null; } };
 let current: ReprintRecord | null | undefined;
 const listeners = new Set<() => void>();
 const setRecord = (next: ReprintRecord | null) => { current = next; for (const listener of [...listeners]) listener(); };
@@ -111,7 +111,7 @@ export function ReprintedCardsLink({ className = "" }: { className?: string }) {
 }
 
 /** The sheet: what changed, then every renamed card as "Old name → New name". */
-export function ReprintedCardsSheet({ open, cards, onClose }: { open: boolean; cards: readonly ReprintedCard[]; onClose: () => void }) {
+function ReprintedCardsSheet({ open, cards, onClose }: { open: boolean; cards: readonly ReprintedCard[]; onClose: () => void }) {
   return <FileSheet open={open} onClose={onClose} className="reprint-sheet" eyebrow={`${cards.length} ${cards.length === 1 ? "card" : "cards"} renamed`} title="Your cards were reprinted" doneLabel="Got it" donePrimary>
     <p className="reprint-intro">Some of your cards have new names. Same catalog number, same copies, stamps and foils.</p>
     <ul className="reprint-list" aria-label="Renamed cards">
