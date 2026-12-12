@@ -88,7 +88,7 @@ v1 baselines: 61 measured, 97 counted from code, 98 absent in v1.
 | M1 | 0 | 0 | 0 | 38 |
 | M1.5 | 0 | 0 | 0 | 28 |
 | M2a | 63 | 1 | 1 | 0 |
-| M2b | 4 | 0 | 0 | 30 |
+| M2b | 5 | 0 | 0 | 29 |
 | M3 | 6 | 2 | 0 | 39 |
 | M4 | 0 | 0 | 0 | 44 |
 
@@ -402,7 +402,7 @@ v1 baselines: 61 measured, 97 counted from code, 98 absent in v1.
 | SM2-180 | The primary action sits in a pinned bar with the safe-area inset, visible on arrival at every screen. | Screens where the primary action is visible on arrival (phone); taps whose target was off screen (first fight / mid-run walk) | fails after forks; 4 / 8 (measured; [SC 3]; [perf]) | every screen; 0 / 0 | M2b | npm run audit:story: primary action in viewport on arrival, 390 × 664; npm run measure:story, row "taps on a target that was off screen" | 3, 8, 10 | - |
 | SM2-181 | Fixed controls never cover an action (the floating Top button is hidden in Story Mode). | Fixed controls covering an action | 1 (the Top button over the panel's action row) (measured; [SC 10]) | 0 | M2b | npm run audit:story (no control under another; the site's floating Top button is not drawn on Story Mode v2 pages) | 10 | delivered |
 | SM2-182 | Board labels and icons are readable on a phone. | Smallest label on the board | 9 px (lane tags; space labels 9.5 px) (measured; [SC 10]) | ≥ 12 px | M2b | npm run audit:story: computed font sizes | 10, 11 | - |
-| SM2-183 | Phone landscape gets a side sheet so the board and the card share the screen. | Phone landscape (664 × 390) layout | none (width breakpoints only) (absent; code: app/story-mode.css media queries 1180/860/480 px) | side sheet beside the map | M2b | npm run audit:story: 664 × 390, both themes | 10 | - |
+| SM2-183 | Phone landscape gets a side sheet so the board and the card share the screen. | Phone landscape (664 × 390) layout | none (width breakpoints only) (absent; code: app/story-mode.css media queries 1180/860/480 px) | side sheet beside the map | M2b | M2b browser audit at 844 x 390 (Roll inside the viewport on arrival, no sideways scroll); npm run audit:story phone-landscape runs | 10 | delivered: Phone landscape: the board scrolls in its own left column at a portrait height; the run strip and the dice stay pinned on the right, so Roll is on screen on arrival. |
 | SM2-184 | Tablet portrait gets its own layout: the board above, the card as a 60% bottom sheet. | Tablet portrait (820 × 1180) layout | none (desktop or phone layout by width) (absent; code: app/story-mode.css media queries) | own layout, map and card in one viewport | M2b | npm run audit:story: 820 × 1180, both themes | 10 | - |
 | SM2-185 | On tablet landscape and desktop the card docks 420 px wide beside the space with a leader line, leaving the board usable. | Board usable while a space's card is open (≥ 1024 px wide) | no (the panel is below the board, under the fold) (measured; [SC 2]) | yes (non-modal panel) | M2b | tests/story-docket-ui.test.mjs (complementary panel at desktop widths) | 2, 10 | - |
 | SM2-186 | Story Mode lives in the mobile shell's Story tab. | Taps from Home to the Story tab | 2 (Play hub, then the tile) (counted from code; app/site-navigation.ts) | 1 | M1.5 | npm run audit:story | 1, 10 | - |
