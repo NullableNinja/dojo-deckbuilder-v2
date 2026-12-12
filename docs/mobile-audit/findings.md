@@ -24,7 +24,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
   _Fix:_ app/saga-sheet.tsx:193 — make the BoutSheet's .saga-sheet-actions sticky at the bottom of .saga-sheet-paper (position: sticky; bottom: 0 with the sheet's background), or move the actions above BoutDecks/scene card and keep the decks collapsed. Shrink .saga-vs art on max-height:700px.  
   _Where:_ se 375x667, w360 (sheet 624px, content 830px+), land 844x390; light and dark; every fight, elite and boss  
   _Source:_ `app/saga-sheet.tsx:193`
-- **[polish] Closing the chapter menu with Escape loses focus** `story-10`  
+- **[polish] Closing the chapter menu with Escape loses focus** `story-10` **Fixed in mobile-fix-12 (code-checked).**  
   Opening the chapter menu (≡) and pressing Escape closes it, but keyboard focus drops to the page body instead of returning to the menu button, so a keyboard or switch user starts over from the top. The space sheet does this correctly.  
   _Fix:_ app/saga-play.tsx menu handling: on MenuSheet onResume/onDismiss, requestAnimationFrame(() => focus the .saga-icon-button) the same way the SpaceSheet onClose restores focus (app/saga-play.tsx, peek onClose).  
   _Where:_ se dark (all sizes)  
@@ -134,7 +134,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Card Library (First Printing tab)
 
-- **[bad] First Printing tab: 8-10px labels and a 7.5-screen page** `collection-11` _(for First Printing removal)_  
+- **[bad] First Printing tab: 8-10px labels and a 7.5-screen page** `collection-11` _(for First Printing removal)_ **Resolved: retired (the First Printing was removed).**  
   The First Printing tab of the Library uses the older controls: the type filter chips ('All 597', 'Technique 183') are 9px, the Dojo Binder strip and its note are 10px, and the Deck/Subtype/Timing labels are 8px. The page is 7.5 screens long at 375x667 and 10.5 in landscape.  
   _Fix:_ If this tab survives the removal: raise .type-filters and .binder-strip text to 12px+ and reuse the Second Printing filter layout. Otherwise fold it into the removal.  
   _Where:_ se, w360, w390, land; light+dark; veteran  
@@ -262,7 +262,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## End of match: payroll sheet
 
-- **[bad] Payroll sheet in landscape: Skip overlaps text, See the result off-screen** `mat-10`  
+- **[bad] Payroll sheet in landscape: Skip overlaps text, See the result off-screen** `mat-10` **Resolved: the result-page rebuild (on main: the pay slip is part of the result page).**  
   In landscape the payroll slip fills the screen. The 'Skip' button sits on top of the 'Clearance Level 14 · 13,300 / 15,600 Merit' line and is itself cut by the screen's bottom edge. 'See the result' is below the fold inside the sheet. The rows also fill in slowly: at 3-6 seconds most of the slip is still a blank block. At 375x667 'See the result' is half below the screen edge. In both cases the x still works.  
   _Fix:_ app/career-payroll.css:40 (.payroll-skip { position: absolute; right: 14px; bottom: 12px }): use the static, full-width layout from l.98 at all phone sizes, landscape included (max-height: 500px). Keep 'See the result' in a sticky footer of .payroll-dialog__sheet (l.107). With reduced data or on a second view, reveal the rows at once instead of leaving reserved blank space.  
   _Where:_ Landscape 844x390 light and dark; 375x667 dark (button half cut). 390+ portrait fine.  
@@ -270,7 +270,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## End of match: result page
 
-- **[bad] Result page: Rematch 1.5-2.6 screens down, 7-8px text** `mat-9` _(for result page batch 2)_  
+- **[bad] Result page: Rematch 1.5-2.6 screens down, 7-8px text** `mat-9` _(for result page batch 2)_ **Resolved: the result-page rebuild (on main).**  
   After the K.O. the result sheet opens on the winner's card. Rematch and Back to setup are 1.5 screens down at 390 and 2.4 at 375x667 (2.6 after a Daily Bout, under Share the receipt). The four stat labels (Rounds, XP filed, Cards acquired, Combos known) are 8px and the 'Certified by / No one verified this signature' line is 7px. The sheet is also inset about 36px on each side on phones, which wastes width.  
   _Fix:_ Being rebuilt by result page batch 2. For the rebuild: put Rematch / Back to setup in a sticky footer of .match-result (app/playtest.css:2488-2498); bring the stat dd labels and signature small text to 12px; drop the side inset below 430px.  
   _Where:_ 360-430 and landscape, light and dark, fresh and veteran (win and loss).  
@@ -326,7 +326,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Match payroll (after Tag / Boss / FFA / Case matches)
 
-- **[bad] Payroll sheet pushes 'See the result' below the screen** `modes-5` _(for result page batch 2)_  
+- **[bad] Payroll sheet pushes 'See the result' below the screen** `modes-5` _(for result page batch 2)_ **Resolved: the result-page rebuild (on main).**  
   After every match a payroll sheet opens. It has a large empty gap in the middle, so the 'See the result' button (and sometimes Skip) is below the bottom of the phone screen; you have to discover that the sheet scrolls inside itself. The sheet also runs to the very bottom edge with no margin.  
   _Fix:_ career-payroll.css .payroll-dialog__sheet: remove the reserved empty height in the slip (let the lines grow as they animate in), and make the footer sticky at the bottom of the sheet (position: sticky; bottom: 0; background: var(--pf-surface-raised)) so 'See the result' is always visible; keep max-height calc(100dvh - 32px) with the 16px margin honoured top and bottom.  
   _Where:_ se (375x667) and w360 (360x780), light + dark; Tag, FFA, Boss, Case Files. Fine at w390+ only when few lines.  
@@ -334,7 +334,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Match result (Tag / Boss / FFA / Case Files)
 
-- **[bad] Result: next actions 2 screens down, case return buried, focus lost** `modes-6` _(for result page batch 2)_  
+- **[bad] Result: next actions 2 screens down, case return buried, focus lost** `modes-6` _(for result page batch 2)_ **Resolved: the result-page rebuild (on main: Rematch and Back to setup pinned).**  
   The result certificate opens with the fighter card filling the first screen. Rematch / Back to setup sit 1.6-2.4 screens down. After a Case Files fight, 'Back to the Case Files' is a small ghost button inside the stack, 2 screens down, while the big buttons say Rematch and 'Back to setup' (which leaves Case Files). When the payroll closes, keyboard/screen-reader focus lands on the page body, not on the result. The certificate also keeps 35px side margins on phones, wasting width.  
   _Fix:_ In ResultCertificate (quick-duel-table.tsx ~1340-1380): on phones put a compact action row (primary = return to the event when there is one, else Rematch) at the top or in a sticky footer; shrink the CharacterCard to a thumbnail beside the headline below 480px; when an event return exists make it the primary button and drop 'Back to setup'. After the payroll closes, focus the result heading (tabIndex=-1). Reduce .victory-certificate side padding under 480px.  
   _Where:_ se, w360, w390; light + dark; Tag, Boss, FFA, Case Files  
@@ -342,7 +342,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Match result (all modes)
 
-- **[bad] Dark mode: winner quote box stays light grey with hardcoded colours** `modes-7` _(for result page batch 2)_  
+- **[bad] Dark mode: winner quote box stays light grey with hardcoded colours** `modes-7` _(for result page batch 2)_ **Resolved: the result-page rebuild (on main: the winner quote box is gone).**  
   On the result certificate in dark mode, the winner's quote is a pale grey box with dark navy text and a greenish name, a bright patch on an otherwise dark page. It is hardcoded for light mode.  
   _Fix:_ face-off.css:37-38 .victory-quote: replace #17263a / rgba(255,250,240,.7) / #526157 with tokens (color: var(--pf-ink); background: var(--pf-surface); cite color: var(--pf-muted)). This also removes an accidental green in the cite.  
   _Where:_ all widths, dark only (light is fine)  
@@ -382,7 +382,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Play ticket (#play)
 
-- **[bad] Landscape Play ticket leaves a 200px window** `mat-6`  
+- **[bad] Landscape Play ticket leaves a 200px window** `mat-6` **Fixed in mobile-fix-12 (partly: ready bar 68 -> 56px).**  
   Holding the phone sideways, the sticky top bar (59px), the 'Ready / Fight' bar (68px) and the bottom tab bar (52px) take almost half the 390px height, so only a strip about 200px tall shows the ticket. With step 2 open, the fighter list is 6 screens of scrolling through that strip.  
   _Fix:_ Add a landscape rule (max-height: 500px) in app/play-stepper.css for .play-ready (app/play-stepper.tsx:83): fold the Ready bar into the shell bar's row or make it a compact right-aligned 'Fight →' pill. Let the shell top bar scroll away (not sticky) in landscape. In portrait, consider a two-row fighter grid with sideways scroll, so step 2 isn't 4-5 screens long.  
   _Where:_ Landscape 844x390, light and dark, fresh and veteran.  
@@ -390,7 +390,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Quarterly Review (coach call in the fight)
 
-- **[bad] Coach-call choices fall below the fight window on a 375x667 phone** `ladder-5`  
+- **[bad] Coach-call choices fall below the fight window on a 375x667 phone** `ladder-5` **Fixed in mobile-fix-12.**  
   Every two rounds the Review pauses for "Your call, coach" with three plans. On an iPhone SE the fight picture takes most of the window, so only the first plan and half of the second are visible and "Cover up" is hidden; you have to scroll inside the pop-up at every break (about ten times a fight).  
   _Fix:_ app/bout-reel-dialog.css:12: shrink the stage while a `between` panel is shown, e.g. `.bout-reel:has(.qr-call) .bout-reel__stage { min-height: clamp(140px, 28vh, 220px) }`, and in app/quarterly-review.css:86 make the phone plans compact (name + one line, or a 3-up row of short buttons) so all three fit above the fold.  
   _Where:_ se (375x667) light + dark; w360 marginal; land OK (plans shown side by side)  
@@ -518,7 +518,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Boss Fight mat
 
-- **[polish] Phone Boss strip shows 'Rival · stage 1 of 3', never the Boss's name** `modes-13`  
+- **[polish] Phone Boss strip shows 'Rival · stage 1 of 3', never the Boss's name** `modes-13` **Fixed in mobile-fix-12.**  
   On phones the Boss's panel is titled with the stage ('Rival · stage 1 of 3') instead of the Boss (e.g. Snack-Fu 5000), so you only learn who you are fighting from the face-off. Long boss titles also get cut off at 360-390.  
   _Fix:_ phone-mat.tsx:173: use the fighter's short name as the title and move bossTitle(game) into the small kicker line (where 'Computer' sits for normal opponents).  
   _Where:_ w360-w430, light + dark  
@@ -590,7 +590,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Corporate Ladder (fighter pick)
 
-- **[polish] Greyed "Pick a fighter" bar covers the references note on arrival** `ladder-8`  
+- **[polish] Greyed "Pick a fighter" bar covers the references note on arrival** `ladder-8` **Fixed in mobile-fix-12.**  
   Before you choose anyone, the pinned "Pick a fighter to clock in" bar is already floating over the Department references paragraph and the first row of fighters, at a moment when it cannot be pressed.  
   _Fix:_ app/field-test-page.tsx:100: render the .field-clock-in bar unpinned (no pf-pinned-cta class) until a fighter is chosen, or pin it only when chosen is set.  
   _Where:_ se, w360 light + dark, fresh + veteran  
@@ -614,7 +614,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Field Manual (#manual) search
 
-- **[polish] Field Manual search shows two clear (×) buttons** `reference-10`  
+- **[polish] Field Manual search shows two clear (×) buttons** `reference-10` **Fixed in mobile-fix-12.**  
   When you type in the Field Manual search, two '×' buttons appear side by side: the browser's own small one and the game's 44px one. Players can't tell which to tap.  
   _Fix:_ app/mobile-pages.css:35 hides the browser one only inside .reference-tools. Widen it to every `.search-box input[type='search']::-webkit-search-cancel-button { appearance: none; }` (the Manual's search box is .search-box.manual-search, app/field-manual-page.tsx:42).  
   _Where:_ all widths, light and dark (Chromium/WebKit). The Personnel and Rules searches are fine.  
@@ -638,7 +638,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Full Rules (#rules) · glossary words
 
-- **[polish] Rules glossary words are 29px tall with no padded hit area** `reference-9`  
+- **[polish] Rules glossary words are 29px tall with no padded hit area** `reference-9` **Resolved: no change needed (main already pads glossary words to a 44px hit area).**  
   In the Full Rules, the underlined defined words (Focus, Market, …; up to 24 per chapter) open a definition card. Each word's tap area is just the text, 29px tall. The same kind of word elsewhere in the game (the Field Manual slips) has an invisible pad that makes it about 44px. The card's 'Open in the Field Manual' link is 40px tall. The floating TOP button can sit on top of the open card.  
   _Fix:_ app/rules-reader.css:78 .gloss-term: add `position: relative` and the same `::after { content: ''; position: absolute; inset: -8px -4px; }` pad as .term-word in app/term.css; .gloss-card-link min-height 40px → 44px. Better still, render rules glossary words with the shared <Term> component so both behave the same.  
   _Where:_ all widths, light and dark  
@@ -654,7 +654,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Home Bulletin, ID card, Wardrobe
 
-- **[polish] Glossary words are 18-23px tall tap targets, stacked close together** `shell-10`  
+- **[polish] Glossary words are 18-23px tall tap targets, stacked close together** `shell-10` **Resolved: no change needed (main already pads glossary words to a 44px hit area).**  
   Dotted-underlined glossary words that open a definition ('Tempo Advantage', 'Tempo' in the Bulletin, 'Merit' on the ID card, 'Clearance Level' on Collection) are short buttons inside running text. They are allowed as inline text, but in the Bulletin two of them sit on consecutive lines 21px apart, so a thumb easily hits the wrong one.  
   _Fix:_ app/globals.css .term-word: add vertical padding with negative margin (padding-block: 10px; margin-block: -10px) so the hit area is ~44px without changing layout, or raise line-height of that note's paragraph.  
   _Where:_ all phone widths, light + dark  
@@ -662,7 +662,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Job Board, Corporate Ladder
 
-- **[polish] Floating Top button sits on top of buttons** `ladder-7`  
+- **[polish] Floating Top button sits on top of buttons** `ladder-7` **Fixed in mobile-fix-12.**  
   On the Job Board the round-cornered Top button floats over the right end of a contract's "Take the job" button while you scroll, and on the Ladder it covers the corner of the run kit and run report. A tap on that corner goes to Top instead.  
   _Fix:_ app/globals.css:294: on phones give pages without a pinned button room for it (padding-bottom on .site-frame) or hide .back-to-top on #jobs/#fieldtest; at minimum extend the hide rule to body:has(.pf-pinned-cta) at all widths (see the landscape finding).  
   _Where:_ se, w360, w390 light + dark; land  
@@ -759,6 +759,7 @@ These pages run well past the phone length budget (task and hub 1.5 screens, ref
 - **Classic Story** (story-8, story-6): Collapse the six act cards into a compact list, put the 12-fighter grid in a sheet, and make the Classic action card a bottom sheet so the board stays in view after each move (home 4.8 screens, act map 3.2).
 - **Full Rules and Quick Start** (reference-5): One rules section per view with Next (chapters are 5-11 screens today), and a one-line Quick Start hero on phones.
 - **Play setup for Tag and Boss** (modes-15): Show the three picked-team slots first and the grid right after the search; title the top bar with the chosen format (it still says Quick Duel).
+- **Tablet team rails** (modes-8): On a tablet the three-fighter team rails squeeze names to one letter. Stacking one fighter per row makes them readable but three rows tall over the fight stage (tried and reverted); a wider rail or a team sheet opened from the rail is a layout call.
 - **Task pages (Fight a Friend, Daily Bout, Play)** (mat-11): Fold By link / Open an invite into tabs under Pass and Play, and the Daily Bout's record and history behind a Your record disclosure (3.3 and 2.3 screens today).
 
 ## Handed to other teams
