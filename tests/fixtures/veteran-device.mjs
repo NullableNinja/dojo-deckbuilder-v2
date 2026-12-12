@@ -44,7 +44,8 @@ const filler = (name, size) => JSON.stringify({ record: name, entries: Array.fro
 export function veteranStorageEntries({ picture = uploadedPicture() } = {}) {
   const entries = {};
   for (const spec of SAVE_RECORDS) {
-    if (spec.area !== "local" || spec.family || ["save-format", "save-stamps", "save-prints"].includes(spec.name)) continue;
+    // The device is from before account slots (app/account-slots.ts): it has no slot records yet.
+    if (spec.area !== "local" || spec.family || ["save-format", "save-stamps", "save-prints", "paper-fu-slots-v1"].includes(spec.name)) continue;
     entries[saveKey(spec.name)] = filler(spec.name, spec.heavy ? 40_000 : 3_000);
   }
   entries[saveKey("paper-fu-career-v1")] = veteranCareer();
