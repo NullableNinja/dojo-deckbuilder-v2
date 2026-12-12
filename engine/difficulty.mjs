@@ -30,15 +30,15 @@ export const DIFFICULTIES = ["student", "certified", "master"];
 const PROFILES = {
   student: {
     level: "student", skipDefenseChance: 0.28, reactionChance: 0.5, shuffledAttacks: true, readsOpponent: false, peeksAtHand: false,
-    defenseStyle: "biggest", market: "sticker-price", learnComboChance: 0.5, activatesEquipment: false, choosesTargets: false, lookahead: false, randomUpkeep: true,
+    defenseStyle: "biggest", market: "sticker-price", activatesEquipment: false, choosesTargets: false, lookahead: false, randomUpkeep: true,
   },
   certified: {
     level: "certified", skipDefenseChance: 0, reactionChance: 1, shuffledAttacks: false, readsOpponent: true, peeksAtHand: false,
-    defenseStyle: "efficient", market: "balanced", learnComboChance: 1, combosWithLeftoverFocus: true, activatesEquipment: true, choosesTargets: true, lookahead: false,
+    defenseStyle: "efficient", market: "balanced", activatesEquipment: true, choosesTargets: true, lookahead: false,
   },
   master: {
     level: "master", skipDefenseChance: 0, reactionChance: 1, shuffledAttacks: false, readsOpponent: true, peeksAtHand: true,
-    defenseStyle: "efficient", market: "planned", learnComboChance: 1, combosWithLeftoverFocus: true, activatesEquipment: true, choosesTargets: true, lookahead: true,
+    defenseStyle: "efficient", market: "planned", activatesEquipment: true, choosesTargets: true, lookahead: true,
   },
 };
 
@@ -338,16 +338,9 @@ function bestPurchasePlan(candidates, focusAvailable, score) {
   return best.picks;
 }
 
-/** The cheapest Combo the player could learn now (`spendFocus: "save-for-combo"` keeps its price back), else 0. */
-function comboReserve(game, player, profile) {
-  if (profile.spendFocus !== "save-for-combo" || !player.comboOffered || player.comboAttemptedThisTurn) return 0;
-  return typeof game.comboLearnCost === "function" ? game.comboLearnCost(player, player.comboOffered) : cost(player.comboOffered);
-}
-
 function choosePurchase(game, player, legal, profile) {
-  const reserve = comboReserve(game, player, profile);
-  const budget = player.focus - reserve;
-  const candidates = purchaseCandidates(game, player, legal).filter((entry) => !reserve || entry.price <= budget);
+  const budget = player.focus;
+  const candidates = purchaseCandidates(game, player, legal);
   if (!candidates.length) return null;
   const score = (entry) => MARKET_SCORES[profile.market](game, player, entry.card, profile);
   // "Spend it all": the set that buys the most cards (the best such set first), whatever each adds.
@@ -473,9 +466,6 @@ function supportCardAction(game, player, legal, { afterAttacks }) {
   const options = legal.filter((action) => action.type === "play-card").map((action) => ({ action, card: cardFor(player, action) }))
     .filter(({ card }) => card && waitsForAttacks(game, player, card) === afterAttacks && player.hp > selfDamageAtHide(game, card) + 3);
   if (!options.length) return null;
-  const setup = typeof game.comboSetupCard === "function" ? game.comboSetupCard(player) : null;
-  const setupOption = setup && options.find((entry) => entry.card === setup);
-  if (setupOption) return setupOption.action;
   return maxBy(options, ({ card }) => (drawsCards(game, card) ? 10 : 0) + (card.subtype === "Kata" ? 2 : 0) + focus(card)).action;
 }
 
@@ -553,13 +543,7 @@ function ascendAction(game, player, legal, profile) {
   // A Learned Combo of the Ascend window (Second Printing): `useCombos: "always"` cashes it before buying.
   const ascendCombo = profile.useCombos === "always" ? comboAction(legal) : null;
   if (ascendCombo) return ascendCombo;
-  // A Combo is a long-term investment; Master only learns one with Focus no purchase needs. `learnCombo`: "always"
-  // learns at once, "never" declines, "leftover" (the default) keeps the level's own rule.
-  const learn = profile.learnCombo === "never" ? null : legal.find((action) => action.type === "learn-combo");
-  if (learn && profile.learnCombo === "always") return learn;
-  const learnsCombo = learn && chance(game, "combo") < profile.learnComboChance;
-  if (learnsCombo && !profile.combosWithLeftoverFocus) return learn;
-  return choosePurchase(game, player, legal, profile) ?? (learnsCombo ? learn : null) ?? passOrHide(legal);
+  return choosePurchase(game, player, legal, profile) ?? passOrHide(legal);
 }
 
 function chooseActionFor(game, legal, profile) {

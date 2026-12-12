@@ -137,8 +137,8 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
 .phone-mat .pm-their-hand > i:nth-child(4) { transform: rotate(13deg) translateX(7px); }
 .phone-mat .pm-their-hand > i:nth-child(5) { transform: rotate(21deg) translateX(11px); }
 .phone-mat .pm-their-hand > b { position: relative; z-index: 1; display: grid; place-items: center; min-width: 22px; height: 22px; margin-top: 22px; color: var(--pm-dock-ink); background: var(--pf-ink-panel); border: 1.5px solid var(--pf-brass-on-ink); border-radius: 50%; font: 900 12px/1 var(--pf-mono); }
-.phone-mat .pm-combos { min-width: 44px; min-height: 44px; padding: 0 8px; color: var(--pf-ink); background: var(--pf-surface); border: 1.5px solid var(--pf-violet); border-radius: var(--pf-radius-small); font: 800 14px/1 var(--pf-mono); cursor: pointer; }
-.phone-mat .pm-combos b { font-size: 12px; }
+/* The strip's Combos chip (app/mat-momentum.css .mat-combo-chip): narrow here, so its halves stack. */
+.phone-mat .pm-combos { max-width: 132px; padding: 3px 8px 3px 6px; font-size: 10px; }
 
 /* ---------- Arena ---------- */
 .phone-mat .pm-arena { --pm-rail-height: 58px; position: relative; z-index: 1; min-height: 0; overflow: hidden; background: radial-gradient(ellipse 90% 70% at 50% 40%, var(--pf-stage-glow), var(--pf-stage) 62%, var(--pf-stage-deep)); color: var(--pm-dock-ink); }
@@ -399,7 +399,7 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
 .pm-desk-buy span { font: 400 17px/1 var(--pf-display); }
 .pm-desk-market li.is-affordable .pm-desk-buy:not(:disabled) { color: var(--pf-on-action); background: var(--pf-action); border-color: var(--pf-action); box-shadow: 2px 3px 0 var(--pf-action-deep); }
 .pm-desk-buy:disabled { cursor: default; }
-.pm-desk-station .ascend-combo, .pm-desk-station .belt-check { margin: 0; }
+.pm-desk-station .belt-check { margin: 0; }
 .pm-desk-foot { display: grid; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--pf-ink-panel); border-top: 3px solid var(--pf-action); }
 .pm-desk-foot button { min-height: 50px; border-radius: var(--pf-radius-small); font: 800 15px/1 var(--pf-label); letter-spacing: .04em; text-transform: uppercase; cursor: pointer; }
 .pm-desk-promote { color: var(--pf-ink-panel); background: var(--pf-brass-on-ink); border: 2px solid var(--pf-brass); box-shadow: 3px 4px 0 var(--pf-brass-text); }

@@ -59,10 +59,6 @@
   .playtest-shell.mat-v3 :is(.fighter-stats.fighter-stats--combat > b, .fighter-focus-seal) span { display: inline; font-size: 20px; font-weight: 900; line-height: 1; }
   .playtest-shell.mat-v3 :is(.fighter-stats.fighter-stats--combat > b, .fighter-focus-seal) svg { flex: none; width: 18px; height: 18px; }
   .playtest-shell.mat-v3 .fighter-xp-meter { width: 58%; }
-  /* The Combos launcher stacks its label over the count, so the narrow rail cuts neither. */
-  .playtest-shell.mat-v3 .fighter-combo-launch { width: 40%; min-height: 44px; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; justify-items: center; align-content: center; gap: 2px; padding: 0 4px; }
-  .playtest-shell.mat-v3 .fighter-combo-launch > span { font-size: 11px; letter-spacing: .02em; }
-  .playtest-shell.mat-v3 .fighter-combo-launch > b { font-size: 16px; }
   .playtest-shell.mat-v3 .fighter-xp-meter b { font-size: 12px; }
   .playtest-shell.mat-v3 .fighter-xp-meter small { font-size: 11px; }
   .playtest-shell.mat-v3 .fighter-status-tray span { font-size: 11px; }

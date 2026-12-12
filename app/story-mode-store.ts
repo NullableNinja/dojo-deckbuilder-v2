@@ -8,6 +8,7 @@ import { STORY, type ActId } from "./story-mode-data.ts";
 import { allSpaces, emptyStory, emptyStorySave, settleFinaleKit, spaceAt, type Pending, type StoryProgress, type StoryRun, type StorySave } from "./story-mode.ts";
 import { OFFER_REASONS, type FinaleKit, type PageBoard, type Witness } from "./story-mode-types.ts";
 import { STORY_MODE_KEY } from "./story-mode-status.ts";
+import { watchRecord } from "./watched-record.ts";
 
 type Raw = Record<string, unknown>;
 const isObject = (value: unknown): value is Raw => Boolean(value) && typeof value === "object" && !Array.isArray(value);
@@ -145,6 +146,8 @@ export function parseStorySave(raw: string | null): StorySave {
 
 const listeners = new Set<() => void>();
 let cached: StorySave | null = null;
+// A cloud merge, a loaded save or another tab may replace the record: read it again, never write over a stale copy.
+watchRecord(STORY_MODE_KEY, () => { cached = null; for (const listener of listeners) listener(); });
 
 export function readStorySave(): StorySave {
   if (cached) return cached;

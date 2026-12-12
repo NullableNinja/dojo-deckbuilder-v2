@@ -141,8 +141,8 @@ test("Second Printing programs: the interpreter hands shuffleDeck to the host wi
 test("core.shuffle hydrates from the vocabulary as a generic action (no resolver) and rejects unknown targets", () => {
   const vocabulary = read("../content/effects.json");
   const source = read("../content/dojo-game.json");
-  const card = data.cards.find((entry) => String(entry.catalogId).toUpperCase().includes("-KAT-"));
-  const build = (effect) => buildCardEffectAggregate({ source, vocabulary, cards: { cards: [card] }, families: [{ file: "test.json", family: "Kata", registry: { cards: { [card.catalogId]: { name: card.name, effects: [effect] } } } }] });
+  const card = data.cards.find((entry) => entry.cardType === "Starter");
+  const build = (effect) => buildCardEffectAggregate({ source, vocabulary, cards: { cards: [card] }, families: [{ file: "test.json", family: "Starter", registry: { cards: { [card.catalogId]: { name: card.name, effects: [effect] } } } }] });
   const built = build({ id: "shuffle", effect: "core.shuffle", trigger: "onPlay", conditions: [{ kind: "includeDiscard", value: true }] });
   assert.throws(() => build({ id: "shuffle", effect: "core.shuffle", trigger: "onPlay", target: "chosen-card" }), /does not allow target/);
   const [effect] = built.cards[card.catalogId].effects;

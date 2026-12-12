@@ -1,6 +1,6 @@
 // The Department Bulletin on Home: a cork board with this week's notices pinned to it. The Incident launches
 // a match with that week's table; the other notices lead to a puzzle, a fighter's file and a rivalry.
-import { FIRST_PRINTING_CHARACTERS } from "./card-index.ts";
+import { FIGHTER_CARDS } from "./card-index.ts";
 import { fighterIllustrationUrl } from "./fighter-art";
 import { bulletinFor } from "./bulletin.ts";
 import { dayLabel, utcDay } from "./daily-bout.ts";
@@ -16,7 +16,7 @@ import { markBulletinRead, pinnedBulletins } from "./world-state.ts";
 import { Term } from "./term";
 
 type Fighter = { catalogId: string; name: string; cardType: string; flavorText?: string | null };
-const FIGHTERS: Fighter[] = FIRST_PRINTING_CHARACTERS.filter((card) => fighterIllustrationUrl(card));
+const FIGHTERS: Fighter[] = FIGHTER_CARDS.filter((card) => fighterIllustrationUrl(card));
 const byId = new Map(FIGHTERS.map((card) => [card.catalogId, card]));
 // The featured Kata Problem comes from every printing's set (the catalog, not the solver: Home does not load the
 // engine). Each problem carries its printing, so it is dealt on its own cards.
