@@ -5,18 +5,41 @@
 // dice) are never overwritten.
 //   node scripts/story-import.mjs            writes the generated files
 //   node scripts/story-import.mjs --check    exits 1 when a generated file is out of date
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { DEMO } from "./story-demo-plan.mjs";
+import { DEMO as HAND_PLAN } from "./story-demo-plan.mjs";
+import { classicArcs, hearingArc } from "./story-classic-plan.mjs";
 import { splitLine } from "../engine/story/lines.mjs";
 export { splitLine };
 
 const ROOT = process.cwd();
-const OUT = join(ROOT, "content/story/packages", DEMO.package.id);
+const OUT = join(ROOT, "content/story/packages", HAND_PLAN.package.id);
 const STORY = JSON.parse(readFileSync(join(ROOT, "content/story/story-mode.json"), "utf8"));
 
 const campaign = (id) => JSON.parse(readFileSync(join(ROOT, "content/story/campaigns", `${id}.json`), "utf8"));
+
+// The hand-made arcs (Parry's and Bento's), then every other fighter's arc built from the Classic boards' data
+// (scripts/story-classic-plan.mjs): every act, in the Classic boards' order.
+const livingDojo = (id) => JSON.parse(readFileSync(join(ROOT, "app/data/living-dojo/fighters", `${id}.json`), "utf8"));
+const CLASSIC = classicArcs(STORY, {
+  planned: new Map(HAND_PLAN.arcs.map((arc) => [arc.file.protagonistId, arc.id])),
+  titleOf: (fighterId, node) => livingDojo(fighterId).campaign?.nodes?.find((entry) => entry.id === node)?.title ?? null,
+  backdrops: readdirSync(join(ROOT, "app/assets/locations/backdrops")).filter((name) => name.endsWith(".webp")).map((name) => name.replace(/\.webp$/, "")).sort(),
+  titleCardFor: (number, node) => (existsSync(join(ROOT, "app/assets/story/campaigns", number, `${node}.webp`)) ? `campaigns/${number}/${node}` : null),
+});
+const HEARING = hearingArc(STORY, {
+  planned: new Map(HAND_PLAN.arcs.map((arc) => [arc.file.protagonistId, arc.id])),
+  backdrops: readdirSync(join(ROOT, "app/assets/locations/backdrops")).filter((name) => name.endsWith(".webp")).map((name) => name.replace(/\.webp$/, "")).sort(),
+  splitLine,
+});
+const ARCS = [...HAND_PLAN.arcs, ...CLASSIC, ...(HEARING ? [HEARING] : [])];
+const DEMO = {
+  ...HAND_PLAN,
+  package: { ...HAND_PLAN.package, saga: { acts: STORY.acts.map((act) => act.id), arcs: ARCS.map((arc) => arc.id) } },
+  acts: STORY.acts.map((act) => act.id),
+  arcs: ARCS,
+};
 
 // ---------- Script: v1 boxes into beats ----------
 
@@ -209,18 +232,19 @@ function chapterFile(spec, arc) {
   if (spec.status === "planned") return { id: spec.id, title: spec.title, status: "planned", tease: spec.tease, livingDojoNode: spec.node ?? null };
   const stops = [{ scene: `${spec.id}.open`, opensOnLap: 1 }, { scene: `${spec.id}.mid`, opensOnLap: 1 }, { scene: `${spec.id}.pre-boss`, opensOnLap: 2 }];
   return {
-    id: spec.id, title: spec.title, livingDojoNode: spec.node ?? null, canonId: spec.canonId ?? spec.id, location: spec.backdrop,
+    id: spec.id, title: spec.title, ...(spec.generated ? { source: "classic" } : {}), livingDojoNode: spec.node ?? null, canonId: spec.canonId ?? spec.id, location: spec.backdrop,
     titleCard: spec.titleCard ?? null, board: { topology: spec.board.topology, file: "board.json" },
     objective: { kind: spec.objective.kind ?? "collect", count: spec.objective.count, label: spec.objective.label, reward: spec.objective.reward },
     laps: { max: 3, gateOpens: { allOf: [{ storyStopsSeen: "all" }, { lapsDone: 2 }] }, mutations: spec.mutations ?? [] },
     storyStops: stops,
     bouts: {
       fights: { count: 2, opponents: spec.fights, difficulty: arc.difficulty },
-      elite: { opponentId: spec.elite, ...(spec.eliteDifficulty ? { difficulty: spec.eliteDifficulty } : { difficultySteps: 1 }) },
-      boss: { opponentId: spec.boss, ...(spec.bossDifficulty ? { difficulty: spec.bossDifficulty } : {}), scene: `${spec.id}.vs`, onWin: `${spec.id}.won`, onLoss: `${spec.id}.lost` },
+      elite: { opponentId: spec.elite, ...(spec.eliteBoss ?? {}), ...(spec.eliteDifficulty ? { difficulty: spec.eliteDifficulty } : { difficultySteps: 1 }) },
+      boss: { opponentId: spec.boss, ...(spec.bossBoss ?? {}), ...(spec.bossDifficulty ? { difficulty: spec.bossDifficulty } : {}), scene: `${spec.id}.vs`, onWin: `${spec.id}.won`, onLoss: `${spec.id}.lost` },
       carbons: spec.fights,
     },
-    events: { file: "events.json", act: arc.act, mix: { chapter: 0.5, act: 0.2, global: 0.3 } },
+    // A chapter cut from the Classic boards has no events of its own yet: it draws from its act's pool and the global one.
+    events: spec.generated ? { act: arc.act, mix: { chapter: 0, act: 0.5, global: 0.5 } } : { file: "events.json", act: arc.act, mix: { chapter: 0.5, act: 0.2, global: 0.3 } },
     rewards: { firstClear: [{ kind: "forgeMaterial", id: "gold-star", amount: spec.retells?.length ? 3 : 2, for: "protagonist" }] },
     consolation: spec.tornPage ? { tornPage: spec.tornPage } : {},
     worldChanges: spec.worldChanges ?? [], retells: spec.retells ?? [],
@@ -239,7 +263,15 @@ const V1_DELIVERY = { night_book: "night_book", minutes: "minutes", transcript: 
  * the receipt itself, a meal or a bell is heard), so the Night Receptionist keeps her voice for her own entries.
  */
 const ENCOUNTER_VOICE = { "carbon-bout": "receipt", heal: "overheard", move: "overheard" };
-const voiceOf = (entry, box) => (box.delivery === "night_book" && ENCOUNTER_VOICE[entry.kind]) || V1_DELIVERY[box.delivery] || "night_book";
+/**
+ * A stage direction in v1 was the board describing what happens; v2 gives it the voice of the thing too (an incident's
+ * paperwork is a memo, a scene is overheard, a loaned card comes with its receipt), so no pool reads as one caption.
+ */
+const DIRECTION_VOICE = { ...ENCOUNTER_VOICE, scene: "overheard", loaner: "receipt" };
+/** An incident's paperwork, in turn by its place in the act: a memo, a sticky note, the minutes. */
+const PAPERWORK = ["memo", "sticky_note", "minutes"];
+const voiceOf = (entry, box, index = 0) => (box.delivery === "night_book" && ENCOUNTER_VOICE[entry.kind])
+  || (box.delivery === "stage_direction" && (DIRECTION_VOICE[entry.kind] ?? PAPERWORK[index % PAPERWORK.length])) || V1_DELIVERY[box.delivery] || "night_book";
 const walkAway = { label: "Walk away", walkAway: true };
 
 /** v1's incidents and encounters of an act as its event pool (gates become `chapterWon` where the package has the node). */
@@ -250,14 +282,16 @@ function actPool(act, chapters) {
     heal: (entry) => [{ label: "Take the meal", effects: v1Effects(entry.effects) }],
     move: (entry) => [{ label: "Go now", effects: v1Effects(entry.effects) }],
     scene: () => [{ label: "Take a note", effects: [{ kind: "xp", amount: 2 }, { kind: "board.reveal", ahead: 6 }] }],
+    // A Classic loaner (a card lent for the act) is a pick of three from the Market, kept for the run.
+    loaner: () => [{ label: "Take a card", effects: [{ kind: "card.add", pool: "market", offer: 3 }] }],
   };
   const items = [...STORY.incidents, ...STORY.encounters].filter((entry) => entry.act === act);
-  return items.map((entry) => {
+  return items.map((entry, index) => {
     const options = entry.choices ? entry.choices.map((choice) => ({ label: choice.label, effects: v1Effects(choice.effects) })) : ENCOUNTER_OPTIONS[entry.kind](entry);
     const event = {
       id: `act-${act.toLowerCase()}-${entry.id}`, title: entry.title, rarity: entry.choices ? "uncommon" : "common", kind: entry.choices ? "choice" : entry.kind === "carbon-bout" ? "bout" : "choice",
-      tags: ["act", "invoices"], canonEvent: entry.eventId, delivery: voiceOf(entry, entry.text[0]),
-      text: entry.text.flatMap((box) => splitLine(box.text).map((text) => ({ delivery: voiceOf(entry, box), text }))), options: [...options, walkAway],
+      tags: ["act", "invoices"], canonEvent: entry.eventId, delivery: voiceOf(entry, entry.text[0], index),
+      text: entry.text.flatMap((box) => splitLine(box.text).map((text) => ({ delivery: voiceOf(entry, box, index), text }))), options: [...options, walkAway],
     };
     const gate = chapterOfNode.get(entry.availableAfter);
     if (gate) event.requires = { chapterWon: gate };
@@ -282,7 +316,8 @@ function files() {
     for (const spec of arc.chapters) {
       put(`chapters/${spec.id}/chapter.json`, chapterFile(spec, arc));
       if (spec.status === "planned") continue;
-      put(`chapters/${spec.id}/script.json`, chapterScript(spec, sourceFor(spec)));
+      // A chapter the plan writes in full (the hearing) brings its own scenes; the others are cut from a Classic script.
+      put(`chapters/${spec.id}/script.json`, spec.script ? { scenes: spec.script } : chapterScript(spec, sourceFor(spec)));
       // A hand-authored board (`topology: "hand"`) is the designer's file: never generated, never overwritten.
       if (spec.board.topology !== "hand") put(`chapters/${spec.id}/board.json`, boardFor(spec));
     }

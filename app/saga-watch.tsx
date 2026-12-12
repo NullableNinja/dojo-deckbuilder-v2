@@ -31,7 +31,7 @@ function watchBout(bout: SagaBout, key: string, from?: SavedSession | null) {
   playToEnd(session, game, () => snapshots.push({ events: game.events.length, hp: hpNow(), status: statusOf(game) }));
   return {
     beats: reelBeats({ events: game.events, snapshots, start, winner: game.winner, reason: game.reason }).filter((beat) => !("at" in beat) || beat.at >= fromEvent), start, startStatus,
-    handedBack: back ? { round: back.round } : null,
+    handedBack: back ? { round: back.round, before: back.before } : null,
     maxHp: [game.players[0].maxHp, game.players[1].maxHp] as [number, number],
     outcome: outcomeOf(game), session,
     // The receipt is written when the reel closes, with how it was watched (its fastest speed, any part skipped).
@@ -89,6 +89,6 @@ export default function SagaWatch({ bout, boutKey, place, onDone, onTakeOver, fr
     fighters={[reelFighter(bout.protagonistId, watched.maxHp[0]), reelFighter(bout.opponentId, watched.maxHp[1])]}
     startStatus={watched.startStatus} resumedAt={watched.handedBack?.round} speed={speed} onSpeed={(next) => { fastest.current = Math.max(fastest.current, next); writeSagaPrefs(withSpeed(readSagaPrefs(), bout.kind, next)); }}
     onSkip={(share) => { skipped.current = share; }}
-    onTakeOver={onTakeOver ? (eventIndex) => { const save = takeOverSave(watched.session, eventIndex, { speed: fastest.current }); if (save) onTakeOver(save); } : undefined}
+    onTakeOver={onTakeOver ? (eventIndex) => { const save = takeOverSave(watched.session, eventIndex, { speed: fastest.current, before: watched.handedBack?.before }); if (save) onTakeOver(save); } : undefined}
     onClose={() => { archiveWatched(watched.session, watched.outcome.won); onDone({ ...watched.outcome, receipt: watched.receipt({ speed: fastest.current, skippedShare: skipped.current }) }); }} />;
 }

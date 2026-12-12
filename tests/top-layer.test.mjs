@@ -24,7 +24,7 @@ test("every modal overlay opens in the top layer, through TopLayer", () => {
   const portals = appFiles().filter((file) => read(file).includes("createPortal("));
   const strays = portals.filter((file) => !(file in OWN_PORTALS));
   assert.deepEqual(strays, [], `render these through <TopLayer>: ${strays.join(", ")}`);
-  for (const file of ["app/card-inspector.tsx", "app/detail-modal.tsx", "app/pack-ceremony.tsx", "app/match-result.tsx", "app/ko-beat.tsx", "app/loadout-panel.tsx", "app/level-up-ceremony.tsx", "app/unlock-reveal.tsx", "app/series-celebration-host.tsx", "app/story-runner.tsx", "app/scene-reveal.tsx", "app/personnel-page.tsx"]) {
+  for (const file of ["app/card-inspector.tsx", "app/detail-modal.tsx", "app/pack-ceremony.tsx", "app/match-result.tsx", "app/ko-beat.tsx", "app/loadout-panel.tsx", "app/level-up-ceremony.tsx", "app/unlock-reveal.tsx", "app/series-celebration-host.tsx", "app/scene-reveal.tsx", "app/personnel-page.tsx"]) {
     assert.match(read(file), /<TopLayer[ >]/, `${file} opens in the top layer`);
   }
 });

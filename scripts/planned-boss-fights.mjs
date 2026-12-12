@@ -1,7 +1,7 @@
 // The Boss fights content plans by catalog ID (docs/second-printing-bosses-plan.md, step 3c): every Story Mode act elite
 // and the finale (content/story/story-mode.json: one Profile on one stage, with its encounter) and every Case File
 // (content/case-files.json: one Profile per ladder stage). These are the fights the app starts with named Profiles
-// (app/story-bouts.ts, app/story-finale.ts, app/cases-page.tsx); a random Boss Blitz draws from whatever is dealt.
+// (the retired Classic boards read them; app/cases-page.tsx); a random Boss Blitz draws from whatever is dealt.
 // scripts/build-second-printing.mjs checks each against the Second Printing pack (plannedFightReasons), so Boss fights
 // keep dealing the First Printing until every one of them can be seated. Pure apart from readPlannedBossFights.
 import { readFileSync } from "node:fs";

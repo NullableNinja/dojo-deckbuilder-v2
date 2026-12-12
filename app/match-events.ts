@@ -22,24 +22,21 @@ type EventSpec = {
   /** Off the clock: the career files no Merit for it and never charges it to the Timesheet (a Ladder grudge match). */
   offClock?: true;
 };
-/**
- * `toRunAct`: the home is the Classic boards' (Story Mode v1), whose board lives on the active run's act page under this
- * address (#campaigns/story/ii), so lead there while a run is on.
- */
-export type EventReturn = { label: string; hash: string; toRunAct?: string };
+export type EventReturn = { label: string; hash: string };
 
 export const MATCH_EVENTS: Record<string, EventSpec> = {
   daily: { label: "Daily Bout", pays: true, shared: true },
   orientation: { label: "Orientation Day", pays: true, auto: false },
   incident: { label: "Weekly Incident", pays: true, shared: true },
   case: { label: "Case Files", pays: true, shared: true },
-  /** A fighter's chapter, dealt by the Story Mode board (the stand-alone Campaigns are retired). */
-  story: { label: "Story Mode chapter", pays: true, banter: "campaign", returnTo: { label: "Back to Story Mode", hash: "#campaigns/story/classic", toRunAct: "#campaigns/story" } },
+  /** A fighter's chapter on the retired Classic boards (Story Mode v1): kept so a match saved then, and the career's
+   * records of it, still read. It leads back to Story Mode. */
+  story: { label: "Story Mode chapter", pays: true, banter: "campaign", returnTo: { label: "Back to Story Mode", hash: "#campaigns/story" } },
   "field-test": { label: "Corporate Ladder", pays: true },
   /** A Corporate Ladder grudge match (app/field-test.ts GRUDGE_EVENT_KIND): filed into the run, off the clock. */
   "ladder-grudge": { label: "Grudge match", pays: false, offClock: true },
-  /** Story Mode's board bouts (encounters, elites, act elites). Chapters stay "story". */
-  "story-mode": { label: "Story Mode", pays: true, banter: "campaign", returnTo: { label: "Back to the board", hash: "#campaigns/story/classic", toRunAct: "#campaigns/story" } },
+  /** A board bout of the retired Classic boards (Story Mode v1), kept for the same reason as `story`. */
+  "story-mode": { label: "Story Mode", pays: true, banter: "campaign", returnTo: { label: "Back to Story Mode", hash: "#campaigns/story" } },
   /** A Story Mode v2 chapter's bout (app/saga-launch.ts): the board files the result when you return to it. */
   saga: { label: "Story Mode", pays: true, banter: "campaign", returnTo: { label: "Back to the board", hash: "#campaigns/story/board" }, quickReturn: true },
   weekly: { label: "Quarterly Review", pays: true, shared: true },
@@ -59,9 +56,6 @@ export const eventAllowsAuto = (kind: string | undefined) => !kind || MATCH_EVEN
 export const eventLabel = (kind: string | undefined) => (kind && MATCH_EVENTS[kind]?.label) || null;
 /** Where a finished match of this kind leads back to, if its mode has a home of its own (Story Mode's board). */
 export const eventReturn = (kind: string | undefined) => (kind && MATCH_EVENTS[kind]?.returnTo) || null;
-/** The hash the return button opens, read when it is pressed: the active Classic run's act (#campaigns/story/ii), else the home. */
-export const eventReturnHash = (returnTo: EventReturn, activeAct: string | null) =>
-  returnTo.toRunAct && activeAct ? `${returnTo.toRunAct}/${activeAct.toLocaleLowerCase()}` : returnTo.hash;
 /** Whether a finished match of this kind leads straight back (no K.O. comic or payroll pop-up in the way). */
 export const eventQuickReturn = (kind: string | undefined) => Boolean(kind && MATCH_EVENTS[kind]?.quickReturn);
 /** The banter mode around a match: campaign chapters keep their own scripts. */

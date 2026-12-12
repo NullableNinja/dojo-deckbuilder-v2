@@ -3,21 +3,22 @@
 // action log (app/saga-store.ts), so a reload mid-board restores it. Bouts go to the real mat as the protagonist
 // (app/saga-launch.ts); a result the mat noted is filed into the run when the board is opened again, so a reload
 // mid-bout loses nothing. Watching a bout plays it on the engine and shows the bout reel (app/saga-watch.tsx, loaded on
-// demand). A finished run is filed once into the Saga, which pays its Gold Stars. The Classic boards (v1) stay one tap
-// away. Bookkeeping and wiring only: the rules are the engine's.
+// demand). A finished run is filed once into the Saga, which pays its Gold Stars. Bookkeeping and wiring only: the
+// rules are the engine's.
 import { Suspense, useCallback, useEffect, useState } from "react";
 import { lazyWithRetry } from "./lazy-with-retry";
 import { cardMotionDisabled } from "./card-motion";
 import { navigate, replaceRoute } from "./routing";
 import { newRunSeed } from "./run-seeds";
-import { sagaEnv } from "./saga-package";
+import { loadSagaChapters, sagaChapterReady, sagaEnv } from "./saga-package";
+import { nightShiftFor } from "../engine/story/night-shift.mjs";
 import { SagaArcPicker, type SagaShelf, type SpineArc } from "./saga-arc";
 import { SagaArcComplete, type ArcCompleteView } from "./saga-arc-complete";
 import { KeepsakePicker } from "./saga-keepsake";
 import { fileCampaignWin } from "./campaign-rewards";
 import { WorldBulletins, type Bulletin } from "./saga-world";
 import { sagaNames } from "./saga-assets";
-import { SAGA_KEY, arcGrantKey, arcHandoff, chapterStamp, nextOnDocket, sagaSpine } from "../engine/story/saga.mjs";
+import { SAGA_KEY, V1_KEY, arcGrantKey, arcHandoff, chapterStamp, nextOnDocket, sagaSpine } from "../engine/story/saga.mjs";
 import { usePaperToast } from "./paper-toast-context";
 import { SagaChapterPlay, type BoutResult } from "./saga-play";
 import { boutContext, boutOnMat, launchSagaBout, takeOverSagaBout, resumeSagaBout, sagaBoutResult, type SagaBout } from "./saga-launch";
@@ -122,7 +123,7 @@ function afterReceipt(env: RunEnv, run: SagaRun, won: boolean): { label: string;
   if (!won) return { label: "Try again", arcId: run.arcId, chapterId: run.chapterId };
   const chapters: string[] = env.pkg.arcs.get(run.arcId)?.chapters ?? [];
   const nextId = chapters[chapters.indexOf(run.chapterId) + 1];
-  if (!nextId || !env.pkg.chapters.get(nextId)?.board) return null;
+  if (!nextId || !env.pkg.chapters.get(nextId)?.playable) return null;
   return { label: `Play chapter ${chapters.indexOf(nextId) + 1}`, arcId: run.arcId, chapterId: nextId };
 }
 
@@ -135,8 +136,31 @@ function DocketNote({ env, saga }: { env: RunEnv; saga: Saga }) {
   return <p className="saga-note saga-docket-note"><b>Next on the docket</b> {words}</p>;
 }
 
-export default function SagaHome({ board, ledger = false }: { board: boolean; ledger?: boolean }) {
-  const env = sagaEnv();
+type Ensure = (chapterIds: readonly (string | null | undefined)[]) => Promise<RunEnv>;
+
+/**
+ * The chapters a stored Saga needs loaded before it can be replayed (app/saga-package.ts loads chapters on demand): its
+ * run's and a parked run's, or every chapter the first time a v1 save is carried in (its read scenes are matched
+ * across all scripts).
+ */
+function neededChapters(): string[] | "all" {
+  const stored = readSaga();
+  let v1 = false;
+  try { v1 = Boolean(saveStorage.getItem(V1_KEY)); } catch { /* storage blocked: nothing to carry in */ }
+  if (v1 && !stored.migratedFromV1 && stored.revision === 0) return "all";
+  return [stored.run?.chapterId, stored.parkedRun?.chapterId].filter((id): id is string => Boolean(id));
+}
+
+/** Story Mode's home: loads what the stored Saga needs, then shows it; `ensure` loads more before a new run starts. */
+export default function SagaHome(props: { board: boolean; ledger?: boolean }) {
+  const [env, setEnv] = useState<RunEnv | null>(() => { const needed = neededChapters(); return needed !== "all" && needed.every((id) => sagaChapterReady(id)) ? sagaEnv() : null; });
+  const ensure = useCallback<Ensure>(async (chapterIds) => { const next = await loadSagaChapters(chapterIds); setEnv(next); return next; }, []);
+  useEffect(() => { if (!env) loadSagaChapters(neededChapters()).then(setEnv).catch(() => undefined); }, [env]);
+  if (!env) return <div className="saga-page"><p className="saga-watch-loading" role="status">Opening Story Mode…</p></div>;
+  return <SagaHomeReady {...props} env={env} ensure={ensure} />;
+}
+
+function SagaHomeReady({ board, ledger = false, env, ensure }: { board: boolean; ledger?: boolean; env: RunEnv; ensure: Ensure }) {
   const [{ saga, finished }, setState] = useState(() => settle(env));
   const [watching, setWatching] = useState<Watching | null>(null);
   const [celebrating, setCelebrating] = useState<ArcCompleteView | null>(null);
@@ -147,11 +171,13 @@ export default function SagaHome({ board, ledger = false }: { board: boolean; le
   const run = finished?.run ?? saga.run;
 
   /** Takes the stored Saga in place of this tab's (another tab moved it on, SM2-254) and says so. */
-  const takeStored = useCallback(() => {
-    setState((now) => (now.finished ? now : settle(env)));
+  const takeStored = useCallback(async () => {
+    const stored = readSaga();
+    const ready = await ensure([stored.run?.chapterId, stored.parkedRun?.chapterId]);
+    setState((now) => (now.finished ? now : settle(ready)));
     setSynced((count) => count + 1);
     toast({ kind: "note", eyebrow: "Story Mode", title: "Updated from another tab", message: "The run continues where the other tab left it.", duration: 3600 });
-  }, [env, toast]);
+  }, [ensure, toast]);
 
   // A board address with no run (an old link, a run finished in another tab) shows the picker instead.
   useEffect(() => { if (board && !run && !celebrating) replaceRoute({ page: "campaigns", story: {} }); }, [board, run, celebrating]);
@@ -162,23 +188,26 @@ export default function SagaHome({ board, ledger = false }: { board: boolean; le
     return () => window.removeEventListener("storage", onStorage);
   }, [takeStored]);
 
-  const play = useCallback((arcId: string, chapterId: string) => {
-    const next = chapterInPlay(saga, arcId, chapterId) ? saga : commitSaga((stored) => playChapter(env, stored, arcId, chapterId, newRunSeed()));
+  const play = useCallback(async (arcId: string, chapterId: string) => {
+    const ready = await ensure([chapterId]);
+    const next = chapterInPlay(saga, arcId, chapterId) ? saga : commitSaga((stored) => playChapter(ready, stored, arcId, chapterId, newRunSeed()));
     if (next) setState({ saga: next, finished: null });
     setCelebrating(null);
     navigate({ page: "campaigns", story: { view: "board" } });
-  }, [env, saga]);
+  }, [ensure, saga]);
 
   /** A Night Shift (SM2-157): the day's board, with the arc run parked beside it. */
-  const workNight = (day: string) => {
-    const next = commitSaga((stored) => startNight(env, stored, day));
+  const workNight = async (day: string) => {
+    const ready = await ensure([nightShiftFor(env.pkg, day)?.chapterId]);
+    const next = commitSaga((stored) => startNight(ready, stored, day));
     if (next) setState({ saga: next, finished: null });
     navigate({ page: "campaigns", story: { view: "board" } });
   };
 
   /** The hand-off (S14): the next lead's chapter, opened with the perspective switch. */
-  const meetNext = (arcId: string) => {
-    const next = commitSaga((stored) => startHandoff(env, stored, arcId, newRunSeed()));
+  const meetNext = async (arcId: string) => {
+    const ready = await ensure([arcHandoff(env.pkg, saga, arcId)?.chapterId]);
+    const next = commitSaga((stored) => startHandoff(ready, stored, arcId, newRunSeed()));
     if (next) setState({ saga: next, finished: null });
     setCelebrating(null);
     navigate({ page: "campaigns", story: { view: "board" } });
@@ -266,10 +295,9 @@ export default function SagaHome({ board, ledger = false }: { board: boolean; le
 
   return <div className="saga-page">
     <SagaArcPicker env={env} progress={sagaProgress(saga)} shelf={shelfOf(env, saga)} initialArc={(saga.run?.night ? saga.parkedRun : saga.run)?.arcId} onPlay={play} />
-    <div className="saga-classic">
+    <div className="saga-footer">
       <NightShift env={env} saga={saga} now={new Date()} onWork={workNight} />
       <p><button type="button" className="saga-link" onClick={() => navigate({ page: "campaigns", story: { view: "ledger" } })}>Arc Ledger</button> Every arc's chapters, the Gold Stars they paid and your best runs.</p>
-      <p><button type="button" className="saga-link" onClick={() => navigate({ page: "campaigns", story: { view: "classic" } })}>Classic boards</button> The v1 Story Mode, its six acts and your runs there.</p>
     </div>
   </div>;
 }

@@ -93,3 +93,12 @@ test("a Weapon bonus under a Location can be read without a combat opponent (the
   game.currentLocation = game.locationDeck?.find?.((card) => card.catalogId === "DDB-LOC-CORE-029") ?? game.currentLocation;
   assert.doesNotThrow(() => game.weaponAttackBonus(game.players[0], {}));
 });
+
+test("a replay code whose decisions hold an unclosed ~ escape is refused at once, without filling memory", async () => {
+  const code = (indices) => `${REPLAY_PREFIX}.j.${Buffer.from(JSON.stringify({ s: { x: 1 }, i: indices })).toString("base64url")}`;
+  for (const indices of ["~", "01~zz", "~~", "~!~"]) {
+    const started = performance.now();
+    assert.equal(await decodeReplay(code(indices)), null, indices);
+    assert.ok(performance.now() - started < 1000, `"${indices}" is refused quickly`);
+  }
+});
