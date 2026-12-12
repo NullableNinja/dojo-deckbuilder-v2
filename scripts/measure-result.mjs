@@ -23,7 +23,7 @@ const { chromium } = require("playwright");
 const arg = (name, fallback) => { const at = process.argv.indexOf(`--${name}`); return at > 0 ? process.argv[at + 1] : fallback; };
 const OUT = arg("out", join(ROOT, "result-shots"));
 const ONLY = arg("only", "")?.split(",").filter(Boolean);
-const SIZES = [[360, 780], [390, 844], [430, 932], [820, 1180], [1440, 900]].filter(([width]) => !arg("sizes") || arg("sizes").split(",").includes(String(width)))
+const SIZES = [[360, 780], [375, 667], [390, 844], [430, 932], [820, 1180], [1440, 900]].filter(([width]) => !arg("sizes") || arg("sizes").split(",").includes(String(width)))
   // --tall: a 2600 px tall window, to read a whole sheet in one shot (the fit checks then mean nothing).
   .map(([width, height]) => [width, arg("tall") ? 2600 : height]);
 const THEMES = ["light", "dark"];
@@ -37,6 +37,10 @@ const SCENARIOS = {
   orientation: { want: "any", orientation: true },
   story: { want: "win", event: { kind: "saga", id: "measure" } },
   ladder: { want: "win", event: { kind: "field-test", id: "measure" } },
+  case: { want: "win", event: { kind: "case", id: "refund-denial" } },
+  daily: { want: "win", event: { kind: "daily" } },
+  tag: { want: "any", start: { mode: "tag-team", team: ["DDB-CHR-CORE-014", "DDB-CHR-CORE-001", "DDB-CHR-CORE-006"], opponentTeam: ["DDB-CHR-CORE-031", "DDB-CHR-CORE-007", "DDB-CHR-CORE-002"] } },
+  ffa: { want: "any", start: { mode: "standard-clash", opponents: ["DDB-CHR-CORE-031", "DDB-CHR-CORE-007"] } },
 };
 
 async function serve() {
@@ -62,7 +66,7 @@ async function openResult(page, scenario, { trim = 0 } = {}) {
     for (let seed = 11; seed < 400; seed += 1) {
       const start = scenario.orientation
         ? { mode: "quick-duel", fighterId: orientation.ORIENTATION.fighterId, opponentId: orientation.ORIENTATION.opponentId, seed: orientation.ORIENTATION.seed, table: orientation.ORIENTATION.table, difficulty: orientation.ORIENTATION.difficulty, event: { kind: "orientation" }, ...orientation.orientationSetup() }
-        : { mode: "quick-duel", fighterId: "DDB-CHR-CORE-014", opponentId: "DDB-CHR-CORE-031", seed, table: {}, difficulty: "certified", ...(scenario.event ? { event: scenario.event } : {}) };
+        : { mode: "quick-duel", fighterId: "DDB-CHR-CORE-014", opponentId: "DDB-CHR-CORE-031", seed, table: {}, difficulty: "certified", ...(scenario.event ? { event: scenario.event } : {}), ...(scenario.start ?? {}) };
       const session = newMatSession(start, { rulesVersion, table: {}, difficulty: "certified", player: "" });
       if (scenario.auto) controls.handToAuto(session, 0, "balanced");
       const opponent = session.controllerOf(1);
@@ -147,7 +151,7 @@ try {
         await page.waitForSelector(".mr-paper", { timeout: 20000 });
         await page.waitForTimeout(900);
         const key = `${name}-${width}-${theme}`;
-        const facts = { ...seed, ...(await measure(page)), errors };
+        const facts = { ...seed, ...(await measure(page)), errors: [...errors] };
         report[key] = facts;
         await page.screenshot({ path: join(OUT, `${key}.png`) });
         if (width === 390) await page.screenshot({ path: join(OUT, `${key}-full.png`), fullPage: true });
@@ -170,6 +174,7 @@ try {
           const back = await page.evaluate(() => Boolean(document.querySelector(".mr-paper")) && !document.querySelector(".mr-sheet, .ko-comic"));
           if (!back) failures.push(`${key}: Escape left the ${sheet} sheet open`);
         }
+        if (errors.length > facts.errors.length) failures.push(`${key}: page errors after the sheets ${errors.slice(facts.errors.length).join("; ")}`);
       } catch (error) {
         failures.push(`${name}-${width}-${theme}: ${String(error).slice(0, 160)}`);
       }
