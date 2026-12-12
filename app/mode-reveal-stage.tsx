@@ -10,7 +10,7 @@
 //   Screen readers: one polite announcement per reveal; the card is a labelled modal dialog with focus kept inside.
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useCareer } from "./use-career";
-import { fighterPortraitUrl } from "./card-art";
+import { fighterPortraitUrl } from "./fighter-art";
 import { cardMotionDisabled } from "./card-motion";
 import { trapTab } from "./focus-trap";
 import { modeAccessFor } from "./mode-gate";

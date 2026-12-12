@@ -1,7 +1,7 @@
 // The Department Bulletin on Home: a cork board with this week's notices pinned to it. The Incident launches
 // a match with that week's table; the other notices lead to a puzzle, a fighter's file and a rivalry.
-import cardsJson from "./data/cards.json";
-import { fighterIllustrationUrl } from "./card-art";
+import { FIRST_PRINTING_CHARACTERS } from "./card-index.ts";
+import { fighterIllustrationUrl } from "./fighter-art";
 import { bulletinFor } from "./bulletin.ts";
 import { dayLabel, utcDay } from "./daily-bout.ts";
 import { KATA_POOL } from "./kata-catalog.ts";
@@ -9,7 +9,7 @@ import { EDITIONS } from "./editions.ts";
 import { allRivalries } from "./fighter-voices.ts";
 import { launchKata } from "./kata-launch.ts";
 import { OFFERS_AUTO, queueLaunch } from "./launch-queue.ts";
-import { matchTable } from "./match-edition";
+import { withMatchTable } from "./match-tables";
 import { navigate } from "./routing";
 import { useModeAccess } from "./mode-gate";
 import { useState } from "react";
@@ -17,7 +17,7 @@ import { markBulletinRead, pinnedBulletins } from "./world-state.ts";
 import { Term } from "./term";
 
 type Fighter = { catalogId: string; name: string; cardType: string; flavorText?: string | null };
-const FIGHTERS = (cardsJson as unknown as { cards: Fighter[] }).cards.filter((card) => card.cardType === "Character" && fighterIllustrationUrl(card));
+const FIGHTERS: Fighter[] = FIRST_PRINTING_CHARACTERS.filter((card) => fighterIllustrationUrl(card));
 const byId = new Map(FIGHTERS.map((card) => [card.catalogId, card]));
 // The featured Kata Problem comes from every printing's set (the catalog, not the solver: Home does not load the
 // engine). Each problem carries its printing, so it is dealt on its own cards.
@@ -51,10 +51,10 @@ export function BulletinBoard({ inFolder = false }: { inFolder?: boolean }) {
   // A Story Mode World Change pins its Bulletin here until it is read (framework §1.3, home.pin).
   const [pinned, setPinned] = useState(() => pinnedBulletins() as { id: string; headline: string; body: string }[]);
   const read = (id: string) => { markBulletinRead(id); setPinned((now) => now.filter((entry) => entry.id !== id)); };
-  const answer = () => {
+  const answer = () => withMatchTable((matchTable) => {
     queueLaunch({ mode: "quick-duel", fighterId: you.catalogId, opponentId: them.catalogId, seed: board.seed, table: matchTable("incident", board.incident.table), difficulty: "certified", event: { kind: "incident", id: `${board.incident.id}-${board.week}` }, auto: OFFERS_AUTO });
     navigate({ page: "playtest" });
-  };
+  });
   const head = <header className="bulletin-head"><span className="home-block-tab" aria-hidden="true" /><div><h2 id="bulletin-title">Department Bulletin</h2><p>Week of {dayLabel(board.startDay)}. New notices every Monday, the same for every agent.</p></div></header>;
   return <section className={inFolder ? "bulletin is-in-folder" : "shell bulletin"} aria-labelledby={inFolder ? undefined : "bulletin-title"} aria-label={inFolder ? `Department Bulletin, week of ${dayLabel(board.startDay)}` : undefined}>
     {!inFolder && head}
