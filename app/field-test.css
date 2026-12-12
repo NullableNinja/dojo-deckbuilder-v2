@@ -22,7 +22,7 @@
 .is-lost .field-stamp { color: var(--pf-danger); }
 @keyframes field-stamp { from { transform: scale(1.8) rotate(-12deg); opacity: 0; } to { transform: rotate(-4deg); opacity: 1; } }
 
-.field-abandon { grid-area: abandon; justify-self: start; }
+.field-abandon { grid-area: abandon; justify-self: start; align-self: start; }
 .field-page :is(button, summary):focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 3px; }
 
 .field-verdict { margin-top: 12px; padding: 12px 14px; border-left: 4px solid var(--pf-action); background: var(--pf-surface); }
@@ -163,6 +163,9 @@
 .field-fork > h2 { margin-bottom: 4px; }
 .field-fork > .field-flavor { margin: 0 0 12px; }
 .field-bout .lstop-twist { margin: 0 0 8px; }
+/* The day's Building Notice, repeated where it bites: every bout card names it (the owner had never noticed it). */
+.field-bout-notice { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin: 0 0 10px; padding: 6px 10px; color: var(--pf-manila-ink); background: var(--pf-manila); border-left: 4px solid var(--pf-ink-panel); border-radius: var(--pf-radius-small); font-weight: 700; }
+.field-bout-notice__stamp { padding: 0 6px; border: 1.5px solid currentColor; border-radius: 2px; font: 800 11px/1.5 var(--pf-label); letter-spacing: .12em; text-transform: uppercase; }
 .field-bout--grudge .lstop-stakes { margin: 4px 0 10px; }
 .field-run-lines { margin: 16px 0; padding: 12px 14px; background: var(--pf-surface); border: 1px solid var(--pf-line-strong); border-left: 4px solid var(--pf-ink-panel); border-radius: var(--pf-radius-small); }
 .field-run-lines h3 { margin: 0 0 6px; font: 800 13px/1.2 var(--pf-label); letter-spacing: .08em; text-transform: uppercase; }

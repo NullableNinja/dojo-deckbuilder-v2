@@ -371,10 +371,19 @@ function namedTwistAt(run: FieldRun, stop: Stop | null | undefined): (NamedTwist
   return null;
 }
 /** The twist chip for a stop: an elite's twist or a floor boss's Case, or null. */
-export function twistFor(run: FieldRun, stopIndex: number): { name: string; text: string; kind: "twist" | "case" } | null {
+export function twistFor(run: FieldRun, stopIndex: number): { name: string; text: string; kind: "twist" | "case"; noReward?: true } | null {
   const twist = namedTwistAt(run, stopsFor(run)[stopIndex]);
-  return twist ? { name: twist.name, text: twist.text, kind: twist.kind } : null;
+  return twist ? { name: twist.name, text: twist.text, kind: twist.kind, ...(twist.noReward ? { noReward: true as const } : {}) } : null;
 }
+
+/** The Locker Keys an elite at this stop drops when beaten: none when its twist says so ("Off the Clock"), one more per `rewardOffers`. */
+function eliteKeysAt(run: FieldRun, stop: Stop | null | undefined): string[] {
+  const named = namedTwistAt(run, stop);
+  if (stop?.kind !== "elite" || named?.noReward) return [];
+  return [eliteReward(run), ...Array.from({ length: named?.rewardOffers ?? 0 }, () => rngFor(run, 18).pick(equipmentFor(runEdition(run)))!.catalogId)];
+}
+/** What the elite at a stop drops, as card names in the run's printing (empty: no Locker Key). */
+export const eliteDrops = (run: FieldRun, stopIndex: number): string[] => eliteKeysAt(run, stopsFor(run)[stopIndex]).map((key) => cardNameIn(key, runEdition(run)));
 
 // ---------- Grudge matches ----------
 
@@ -456,8 +465,8 @@ function spoils(run: FieldRun, stop: Stop): { run: FieldRun; words: string[] } {
   const dealt = [...dealFor(run, variant?.win, rng), ...dealFor(run, named?.prize, rng), { kind: "cash", amount: PETTY_CASH.perWin[stop.kind] ?? 0 }];
   let next = applyPlain(run, settleRunGamble(dealt, false).effects);
   const words = [effectWords(run, dealt)].filter((text) => text !== "Nothing happens");
-  if (stop.kind === "elite" && !named?.noReward) {
-    const keys = [eliteReward(run), ...Array.from({ length: named?.rewardOffers ?? 0 }, () => rngFor(run, 18).pick(equipmentFor(runEdition(run)))!.catalogId)];
+  const keys = eliteKeysAt(run, stop);
+  if (keys.length) {
     next = { ...next, equipment: [...next.equipment, ...keys] };
     words.unshift(...keys.map((key) => `Locker Key: ${cardNameIn(key, runEdition(run))}. You start every bout with it equipped`));
   }
@@ -522,6 +531,24 @@ function choicesOf(run: FieldRun, options: EventOption[], salt: number): Inciden
     const summary = option.then ? (effects.length ? `${words} · There is more to it` : "There is more to it") : words;
     return { label: option.label, summary, effects, ...(option.then ? { then: true as const } : {}), ...(cashCost(effects) > pettyCash(run) ? { disabled: true as const } : {}) };
   });
+}
+
+/**
+ * How the errand at an errand stop went, read from the run record only: `paid` (its payoff was dealt), `waiting` (taken,
+ * payoff not yet due), `open` (taken, and the run ended before it paid), `declined`, or null (no errand met there).
+ * Errands are matched to errand stops in walk order, the order the run met them.
+ */
+export function errandOutcome(run: FieldRun, stopIndex: number): "paid" | "waiting" | "open" | "declined" | null {
+  const stops = stopsFor(run);
+  const walked = (stop: Stop, at: number) => at < run.stop && stop.deck === "errand" && (!stop.lane || run.lanes?.[String(stop.half)] === stop.lane);
+  const order = stops.flatMap((stop, at) => (walked(stop, at) ? [at] : [])).indexOf(stopIndex);
+  const seen = run.eventsSeen ?? [];
+  const errand = seen.map((id) => EVENTS.find((event) => event.id === id)).filter((event) => event?.deck === "errand")[order];
+  if (order < 0 || !errand?.sets) return null;
+  const paid = EVENTS.some((event) => event.deck === "payoff" && event.requires?.flag === errand.sets && seen.includes(event.id));
+  if (paid) return "paid";
+  if (!(run.flags ?? []).includes(errand.sets)) return "declined";
+  return run.status === "active" ? "waiting" : "open";
 }
 
 /** The incident at this event stop (any deck), with its choices dealt: never one already met this run. A second beat in progress comes back as that beat. */

@@ -19,7 +19,7 @@ import { fighterShortName, ownedFighters } from "./fighter-roster";
 import { matchEdition, matchTable } from "./match-edition";
 import { withEdition } from "./editions.ts";
 import { opponentHpWords } from "./spare-uniform";
-import { bossTitle, boutSetup, buyOffer, canAfford, chooseInfirmary, chooseLane, eliteReward, forkFor, halfFloorFor, infirmaryFor, leaveShop, pettyCash, rivalFor, runCardName, runEdition, chooseIncident, currentStop, endingFor, incidentFor, isFight, rerollOffers, rerollsLeft, flavorFor, floorsCleared, FLOORS, newRun, offersFor, passStop, readFieldTest, recordBout, references, runForgeFive, shopFor, stopsFor, takeOffer, todaysNotice, twistFor, writeFieldTest, type FieldBest, type FieldRun, type Stop } from "./field-test";
+import { bossTitle, boutSetup, buyOffer, canAfford, chooseInfirmary, chooseLane, eliteDrops, errandOutcome, forkFor, halfFloorFor, infirmaryFor, leaveShop, pettyCash, rivalFor, runCardName, runEdition, chooseIncident, currentStop, endingFor, incidentFor, isFight, rerollOffers, rerollsLeft, flavorFor, floorsCleared, FLOORS, newRun, offersFor, passStop, readFieldTest, recordBout, references, runForgeFive, shopFor, stopsFor, takeOffer, todaysNotice, twistFor, writeFieldTest, type FieldBest, type FieldRun, type Stop } from "./field-test";
 import config from "../content/field-test.json";
 import { currentForgeFive } from "./forge-five";
 import type { BoutStory } from "./field-test-story";
@@ -211,6 +211,18 @@ function BoutReport({ report, fighterId, onContinue }: { report: Report; fighter
   </div>;
 }
 
+/** What an elite drops, in the bout's line: its Locker Key(s), or none when its twist keeps it. */
+const dropWords = (keys: string[]) => keys.length ? `drops ${keys.length > 1 ? `${keys.length} Locker Keys` : "a Locker Key"}: ${keys.join(", ")}` : "no Locker Key on this one";
+
+/** The Run Report's errand words, by what the run record shows (app/field-test.ts errandOutcome). */
+const ERRAND_WORDS: Record<string, string | null> = {
+  paid: "ran an errand, and it paid off",
+  open: "ran an errand that never paid off",
+  waiting: "ran an errand, still waiting on its payoff",
+  declined: "turned an errand down",
+  unknown: null,
+};
+
 type LayoutData = { id: string; lanes: { id: string; name: string }[] };
 const LAYOUTS = (config.halfFloorShape as unknown as { layouts: LayoutData[] }).layouts;
 
@@ -228,7 +240,8 @@ function RunLines({ run }: { run: FieldRun }) {
     const lane = run.lanes?.[half];
     const route = lane ? LAYOUTS.find((layout) => layout.id === run.layouts?.[half])?.lanes.find((item) => item.id === lane)?.name : undefined;
     const taken = stops.map((stop, at) => ({ stop, at })).filter(({ stop }) => stop.half === half && stop.segment === "half" && (!stop.lane || stop.lane === lane) && stop.kind !== "fork");
-    const errand = taken.some(({ stop }) => stop.deck === "errand") ? "picked up an errand" : null;
+    const errandAt = taken.find(({ stop }) => stop.deck === "errand");
+    const errand = errandAt ? ERRAND_WORDS[errandOutcome(run, errandAt.at) ?? "unknown"] : null;
     const grudge = taken.find(({ stop }) => stop.kind === "rival");
     const grudgeWords = grudge && run.bouts.some((bout) => bout.stop === grudge.at) ? (won(grudge.at) ? "settled the grudge" : "lost the grudge match") : null;
     const parts = [route ? `took ${route}` : "never reached the fork", errand, grudgeWords].filter(Boolean);
@@ -239,7 +252,7 @@ function RunLines({ run }: { run: FieldRun }) {
   return <section className="field-run-lines" aria-labelledby="field-run-lines-title">
     <h3 id="field-run-lines-title">The climb</h3>
     <ul>
-      {run.buildingNotice && <li><b>Building Notice, {run.buildingNotice.title}:</b> {run.buildingNotice.line}</li>}
+      {run.buildingNotice && <li><b>Building Notice:</b> {run.buildingNotice.line}</li>}
       {halfLines}
       {beaten.length > 0 && <li><b>Beaten:</b> {beaten.map((twist) => `${twist.name} (${twist.kind === "case" ? "Case" : "twist"})`).join(", ")}.</li>}
     </ul>
@@ -301,6 +314,8 @@ export function FieldTestPage() {
   const stop = run ? currentStop(run) : null;
   const chain: AutoContinue = useAutoContinue({ run, best: saved.best, save, table: TABLE, names: shortName });
   const stageRef = useRef<HTMLElement>(null);
+  /** The bout card's heading: where focus lands when a grudge match's sheet (opened on arrival) closes. */
+  const boutHeading = useRef<HTMLHeadingElement>(null);
 
   // After each step taken by hand, focus moves to the new stop's heading, so a keyboard or screen reader user lands
   // on what just came up (never while auto-continue plays, and never on the first paint).
@@ -435,10 +450,11 @@ export function FieldTestPage() {
             return <div className={`field-bout${rival ? " field-bout--grudge" : ""}`}>
               <div className="field-versus"><img src={portrait(run.fighterId)} alt="" {...facingProps(portrait(run.fighterId))} /><span aria-hidden="true">vs</span><img src={portrait(setup.opponentId)} alt="" {...facingProps(portrait(setup.opponentId))} /></div>
               {rival && <span className="eyebrow">Grudge match · Off the clock</span>}
-              <h2>{title}</h2>
+              <h2 ref={boutHeading} tabIndex={-1}>{title}</h2>
               {twist && <TwistChip name={twist.name} text={twist.text} kind={twist.kind} />}
+              {run.buildingNotice && <p className="field-bout-notice"><span className="field-bout-notice__stamp">Building Notice</span> {run.buildingNotice.line}</p>}
               {rival && <p>{rival.text}</p>}
-              <p>{hp} · {setup.difficulty} difficulty{stop.kind === "elite" ? ` · drops a Locker Key: ${runCardName(run)(eliteReward(run))}` : ""}</p>
+              <p>{hp} · {setup.difficulty} difficulty{stop.kind === "elite" ? ` · ${dropWords(eliteDrops(run, run.stop))}` : ""}</p>
               {rival && <p className="lstop-stakes">{rival.stakes}</p>}
               <BoutTalk matchId={setup.event.id} left={run.fighterId} right={setup.opponentId} />
               <div className="field-bout-controls pf-pinned-cta">
@@ -454,7 +470,7 @@ export function FieldTestPage() {
                 {autoError && <p className="field-auto-error" role="alert">That auto-battle could not finish. Nothing was filed: try again, or fight it yourself.</p>}
               </div>
               {rival && <GrudgeSheet open={grudgeClosed !== grudgeKey && !battling} title={rival.title} text={rival.text} opponentName={opponent?.name ?? ""} stakes={rival.stakes}
-                onWatch={() => { setGrudgeClosed(grudgeKey); auto(); }} onTakeOver={() => { setGrudgeClosed(grudgeKey); fightYourself(); }} onClose={() => setGrudgeClosed(grudgeKey)} />}
+                onWatch={() => { setGrudgeClosed(grudgeKey); auto(); }} onTakeOver={() => { setGrudgeClosed(grudgeKey); fightYourself(); }} onClose={() => setGrudgeClosed(grudgeKey)} returnFocus={boutHeading} />}
             </div>;
           })()}
           {stop.kind === "event" && (() => {

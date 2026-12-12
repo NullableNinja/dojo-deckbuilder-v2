@@ -35,10 +35,12 @@ export const cashWords = (amount: number) => `${amount} Petty Cash`;
  * A sheet over the page: a native modal <dialog> (focus stays inside it, Escape closes it), and focus goes back to
  * whatever opened it when it closes, however it closes.
  */
-function Sheet({ open, onClose, labelledBy, className = "", initialFocus, children }: {
+function Sheet({ open, onClose, labelledBy, className = "", initialFocus, returnFocus, children }: {
   open: boolean; onClose: () => void; labelledBy: string; className?: string;
   /** What takes focus when the sheet opens (else the first focusable thing in it). */
   initialFocus?: RefObject<HTMLElement | null>;
+  /** Where focus goes on close when nothing opened the sheet (it opened on arrival, so the opener was the page body). */
+  returnFocus?: RefObject<HTMLElement | null>;
   children: ReactNode;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -49,8 +51,9 @@ function Sheet({ open, onClose, labelledBy, className = "", initialFocus, childr
     if (open) { initialFocus?.current?.focus(); return; }
     const back = opener.current;
     opener.current = null;
-    if (back instanceof HTMLElement && back.isConnected) back.focus();
-  }, [open, initialFocus]);
+    const target = back instanceof HTMLElement && back.isConnected && back !== document.body ? back : returnFocus?.current;
+    target?.focus();
+  }, [open, initialFocus, returnFocus]);
   return <dialog ref={ref} className={`lstop-sheet ${className}`.trim()} aria-labelledby={labelledBy}
     onCancel={(event) => { event.preventDefault(); onClose(); }}
     onClose={() => { if (open) onClose(); }}
@@ -222,19 +225,19 @@ export const GRUDGE_STAKES = "No Merit. Off the clock. A loss costs HP, not the 
  * The grudge match's sheet: watch it as a reel (the default, and where focus lands), take over and fight it by hand,
  * or skip it when the stop allows. The stakes line is always shown.
  */
-export function GrudgeSheet({ open, title, text, opponentName, stakes = GRUDGE_STAKES, onWatch, onTakeOver, onSkip, onClose }: {
-  open: boolean; title: string; text: string; opponentName: string; stakes?: string;
+export function GrudgeSheet({ open, title, text, opponentName, stakes = GRUDGE_STAKES, onWatch, onTakeOver, onSkip, onClose, returnFocus }: {
+  open: boolean; title: string; text: string; opponentName: string; stakes?: string; returnFocus?: RefObject<HTMLElement | null>;
   onWatch: () => void; onTakeOver: () => void; onSkip?: () => void; onClose: () => void;
 }) {
   const titleId = useId();
   const watchRef = useRef<HTMLButtonElement>(null);
-  return <Sheet open={open} onClose={onClose} labelledBy={titleId} className="lstop-sheet--grudge" initialFocus={watchRef}>
+  return <Sheet open={open} onClose={onClose} labelledBy={titleId} className="lstop-sheet--grudge" initialFocus={watchRef} returnFocus={returnFocus}>
     <header className="lstop-sheet__head">
       <span className="eyebrow">Grudge match · Off the clock</span>
       <h2 id={titleId}>{title}</h2>
       <CloseButton onClose={onClose} label="Close" />
     </header>
-    <p className="lstop-grudge__vs"><span>Rematch</span> {opponentName}</p>
+    <p className="lstop-grudge__vs"><span>Facing</span> {opponentName}</p>
     <p className="lstop-sheet__text">{text}</p>
     <p className="lstop-stakes">{stakes}</p>
     <footer className="lstop-sheet__foot lstop-grudge__foot">
