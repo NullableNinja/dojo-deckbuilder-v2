@@ -69,27 +69,36 @@ const snapshotOf = (state: RunState): RunSnapshot => ({ lap: state.lapsDone + 1,
  * perspective switch a hand-off opens the chapter with (it plays before the first roll).
  */
 export function startRun(env: RunEnv, saga: Saga, arcId: string, chapterId: string, seed: number, introScene: string | null = null, now: Date = new Date()): Saga {
+  const parked = arcRunParked(saga);
+  // A night in play is parked, never dropped: working that night again carries on where it stood.
+  const night = saga.run?.night ? saga.run : nightParked(saga);
   // The arc run parked behind a Night Shift is this chapter's: it comes back as it was.
-  if (saga.parkedRun?.arcId === arcId && saga.parkedRun.chapterId === chapterId && !introScene) return { ...saga, run: saga.parkedRun, parkedRun: null };
+  if (parked?.arcId === arcId && parked.chapterId === chapterId && !introScene) return { ...saga, run: parked, parkedRun: night };
   // The event sets on today (a season's window, or switched on in the package), fixed for the run so a replay matches.
   const carry = { ...carryFor(env.pkg, saga, arcId, undefined, chapterId), ...(introScene ? { introScene } : {}), eventSets: activeEventSets(env.pkg, { date: localDay(now) }) };
   const state = createChapterRun(env, { arcId, chapterId, seed, carry });
-  return { ...saga, run: { arcId, chapterId, seed, actions: [], carry, snapshot: snapshotOf(state), bout: null }, parkedRun: null };
+  return { ...saga, run: { arcId, chapterId, seed, actions: [], carry, snapshot: snapshotOf(state), bout: null }, parkedRun: night };
 }
+
+/** The run set aside beside the one in play (one arc run and one night at most): the arc run's, or the night's. */
+const arcRunParked = (saga: Saga) => (saga.parkedRun && !saga.parkedRun.night ? saga.parkedRun : null);
+const nightParked = (saga: Saga) => (saga.parkedRun?.night ? saga.parkedRun : null);
 
 /**
  * Starts a Night Shift (SM2-157, SM2-201): the day's chapter and seed, the same for everyone, carrying nothing from this
  * save (only the event sets on that day). The arc run in progress is parked beside it, never overwritten; a night
- * already under way for the same day is kept.
+ * already under way for the same day is kept, or brought back if it was parked while the arc run was played.
  */
 export function startNight(env: RunEnv, saga: Saga, day: string): Saga {
   if (saga.run?.night === day) return saga;
+  const parked = saga.run && !saga.run.night ? saga.run : arcRunParked(saga);
+  // The night set aside for the arc run comes back as it stood.
+  if (saga.parkedRun?.night === day) return { ...saga, run: saga.parkedRun, parkedRun: parked };
   const night = nightShiftFor(env.pkg, day);
   if (!night) return saga;
   const carry = { eventSets: activeEventSets(env.pkg, { date: day }) };
   const state = createChapterRun(env, { arcId: night.arcId, chapterId: night.chapterId, seed: night.seed, carry });
-  const parked = saga.run && !saga.run.night ? saga.run : saga.parkedRun;
-  return { ...saga, parkedRun: parked ?? null, run: { arcId: night.arcId, chapterId: night.chapterId, seed: night.seed, actions: [], carry, snapshot: snapshotOf(state), bout: null, night: day } };
+  return { ...saga, parkedRun: parked, run: { arcId: night.arcId, chapterId: night.chapterId, seed: night.seed, actions: [], carry, snapshot: snapshotOf(state), bout: null, night: day } };
 }
 
 /** The run's state now, replayed from its seed and actions (null when the package no longer fits the log). */
@@ -166,7 +175,7 @@ export function finishRun(env: RunEnv, saga: Saga, state: RunState): { saga: Sag
   // A night files into the Night Shift archive only; the parked arc run comes back.
   if (saga.run.night) {
     const filed = fileNight(saga, { day: saga.run.night, chapterId: saga.run.chapterId, won: state.status === "won", rolls: state.rolls, level: state.level }) as Saga;
-    return { saga: { ...filed, run: saga.parkedRun ?? null, parkedRun: null, revision: saga.revision + 1 }, grants: [], arcCompleted: false, worldChanges: [] };
+    return { saga: { ...filed, run: arcRunParked(saga), parkedRun: null, revision: saga.revision + 1 }, grants: [], arcCompleted: false, worldChanges: [] };
   }
   const { arcId, chapterId } = saga.run;
   const receipt = runReceipt(env, state);
@@ -194,6 +203,18 @@ export function startChapter(env: RunEnv, saga: Saga, arcId: string, chapterId: 
   const from = pendingHandoff(env.pkg, saga, arcId, chapterId);
   return from ? startHandoff(env, saga, from, seed) : startRun(env, saga, arcId, chapterId, seed);
 }
+
+/**
+ * The picker's Play / Continue: the arc run already in play carries on as it is; anything else starts the chapter (which
+ * brings back an arc run parked behind a Night Shift, and parks the night in its place).
+ */
+export function playChapter(env: RunEnv, saga: Saga, arcId: string, chapterId: string, seed: number): Saga {
+  return chapterInPlay(saga, arcId, chapterId) ? saga : startChapter(env, saga, arcId, chapterId, seed);
+}
+
+/** Whether the run in play is this chapter's arc run (a night on the same chapter is not). */
+export const chapterInPlay = (saga: Saga, arcId: string, chapterId: string) =>
+  Boolean(saga.run && !saga.run.night && saga.run.arcId === arcId && saga.run.chapterId === chapterId);
 
 /** The Keepsake and card picked on a won chapter's receipt, saved for the arc's next chapter. */
 export const pickKeepsake = (saga: Saga, arcId: string, pick: { keepsake: string | null; card: string | null }): Saga => chooseKeepsake(saga, arcId, pick) as Saga;
@@ -235,7 +256,7 @@ export function absorbV1(env: RunEnv, saga: Saga, store: SagaStore | null = save
 export function sagaProgress(saga: Saga): { won: string[]; current: string | null } {
   const won = Object.values(saga.arcs as Record<string, { chapters: Record<string, { won: boolean }> }>)
     .flatMap((arc) => Object.entries(arc.chapters).filter(([, chapter]) => chapter.won).map(([id]) => id));
-  const arcRun = saga.run?.night ? saga.parkedRun : saga.run;
+  const arcRun = saga.run?.night ? arcRunParked(saga) : saga.run;
   return { won, current: arcRun?.chapterId ?? null };
 }
 
