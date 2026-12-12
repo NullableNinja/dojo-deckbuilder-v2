@@ -31,7 +31,7 @@
 .saga-strip-title span { flex: none; color: var(--pf-brass-on-ink); font: 800 12px/1 var(--pf-mono); }
 .saga-icon-button { display: grid; flex: none; place-items: center; width: 44px; height: 44px; padding: 0; background: none; border: 0; border-radius: var(--pf-radius-small); }
 .saga-icon-button svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-.saga-loan { display: inline-block; padding: 2px 6px; color: var(--pf-ink-panel); background: var(--pf-brass-on-ink); border-radius: 2px; font: 800 10px/1.3 var(--pf-mono); letter-spacing: .08em; text-transform: uppercase; transform: rotate(-2deg); }
+.saga-loan { display: inline-block; padding: 2px 6px; color: var(--pf-ink-panel); background: var(--pf-brass-on-ink); border-radius: 2px; font: 800 12px/1.3 var(--pf-mono); letter-spacing: .06em; text-transform: uppercase; transform: rotate(-2deg); }
 .saga-strip-facts { display: grid; grid-template-columns: 1.15fr 1.6fr repeat(3, 1fr); gap: 4px; margin: 0; }
 .saga-strip-facts > div { position: relative; display: grid; gap: 1px; padding: 3px 6px 4px; overflow: hidden; background: color-mix(in srgb, var(--saga-on-ink) 9%, transparent); border-radius: var(--pf-radius-small); }
 .saga-strip-facts > div::after { content: ""; position: absolute; inset: auto 0 0; height: 3px; width: calc(var(--share, 0) * 100%); }
@@ -39,11 +39,11 @@
 .saga-strip-facts .is-hp::after { background: var(--saga-on-ink); }
 .saga-strip-facts .is-hp.is-low::after { background: var(--pf-action); }
 .saga-strip-facts .is-level::after { background: var(--pf-brass-on-ink); }
-.saga-strip-facts dt { color: color-mix(in srgb, var(--saga-on-ink) 70%, transparent); font: 800 9px/1 var(--pf-label); letter-spacing: .1em; text-transform: uppercase; }
+.saga-strip-facts dt { color: color-mix(in srgb, var(--saga-on-ink) 70%, transparent); font: 800 12px/1 var(--pf-label); letter-spacing: .02em; text-transform: uppercase; }
 .saga-strip-facts dd { margin: 0; overflow: hidden; font: 900 15px/1.1 var(--pf-mono); white-space: nowrap; text-overflow: ellipsis; }
-.saga-strip-facts dd small { font-size: 10px; font-weight: 700; opacity: .8; }
+.saga-strip-facts dd small { font-size: 12px; font-weight: 700; opacity: .8; }
 .saga-goal { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 0; font-size: 12px; line-height: 1.35; }
-.saga-goal b { margin-right: 4px; color: var(--pf-brass-on-ink); font: 800 10px/1 var(--pf-label); letter-spacing: .1em; text-transform: uppercase; }
+.saga-goal b { margin-right: 4px; color: var(--pf-brass-on-ink); font: 800 12px/1 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; }
 .saga-goal .is-done { text-decoration: line-through; text-decoration-thickness: 2px; }
 .saga-goal.is-open span:last-child { color: var(--pf-brass-on-ink); font-weight: 800; }
 .saga-slips { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; }
@@ -330,10 +330,10 @@
 .saga-chapter { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; min-height: 64px; padding: 8px; text-align: left; color: var(--pf-ink); background: var(--pf-surface); border: 1.5px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); box-shadow: 2px 3px 0 var(--pf-line); }
 .saga-chapter img, .saga-chapter-art { display: grid; place-items: center; width: 72px; height: 46px; object-fit: cover; border-radius: 3px; background: var(--pf-stage); color: var(--saga-on-ink); font: 400 22px/1 var(--pf-display); }
 .saga-chapter-text { display: grid; gap: 1px; min-width: 0; }
-.saga-chapter-text small { color: var(--pf-muted); font: 800 10px/1.2 var(--pf-label); letter-spacing: .12em; text-transform: uppercase; }
+.saga-chapter-text small { color: var(--pf-muted); font: 800 12px/1.2 var(--pf-label); letter-spacing: .12em; text-transform: uppercase; }
 .saga-chapter-text b { font: 400 18px/1.1 var(--pf-display); }
 .saga-chapter-text span { color: var(--pf-ink-soft); font-size: 12px; }
-.saga-chapter-state { padding: 2px 7px; border: 2px solid currentColor; border-radius: 2px; font: 800 10px/1.2 var(--pf-mono); font-style: normal; letter-spacing: .08em; text-transform: uppercase; transform: rotate(-3deg); }
+.saga-chapter-state { padding: 2px 7px; border: 2px solid currentColor; border-radius: 2px; font: 800 12px/1.2 var(--pf-mono); font-style: normal; letter-spacing: .06em; text-transform: uppercase; transform: rotate(-3deg); }
 .saga-chapter-state.is-won { color: var(--pf-brass-text); }
 .saga-chapter-state.is-now, .saga-chapter-state.is-open { color: var(--pf-action-text); }
 .saga-chapter-state.is-planned { color: var(--pf-muted); }
@@ -344,7 +344,7 @@
 /* ---------- Short phones ---------- */
 @media (max-height: 760px) {
   .saga-strip-facts dd { font-size: 13px; }
-  .saga-goal { font-size: 11px; }
+  .saga-goal { font-size: 12px; }
   .saga-keep-main { min-height: 56px; }
   .saga-dock { --saga-dock-room: 142px; }
 }
