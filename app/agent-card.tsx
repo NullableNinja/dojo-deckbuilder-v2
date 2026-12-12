@@ -38,6 +38,8 @@ export type AgentCardProps = {
   onAccount: (to: "sign-in" | "account") => void;
   onSealedPacks: () => void;
   onClose: () => void;
+  /** The change-name form (app/agent-name-form.tsx): roll a new handle or file your own. */
+  nameForm?: ReactNode;
 };
 
 export function AgentCard(props: AgentCardProps) {
@@ -79,6 +81,7 @@ function FrontC(props: FrontProps) {
         </>}
       </div>
     </div>
+    {props.nameForm && <details className="agent-card-rename"><summary>Change your name</summary>{props.nameForm}</details>}
     <AccountStripButton {...props} />
     <QuickRow {...props} />
     <Lighting choice={props.themeChoice} onChoice={props.onThemeChoice} />

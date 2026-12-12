@@ -30,6 +30,7 @@
   .agent-card-copy p { margin: 0; color: var(--pf-ink-soft); font-size: 14px; }
   .agent-card-copy p b { color: var(--pf-ink); font: 400 17px/1 var(--pf-display); }
   .agent-card-small { font-size: 13px !important; }
+  .agent-card-rename summary { min-height: 44px; display: flex; align-items: center; color: var(--pf-ink-soft); font: 700 13px/1 var(--pf-label); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
   .agent-card-strip { width: 100%; min-height: 56px; display: flex; align-items: center; gap: 10px; padding: 8px 12px; border: 1.5px solid var(--pf-line-strong); color: var(--pf-ink); background: var(--pf-surface); font: inherit; text-align: left; }
   button.agent-card-strip { cursor: pointer; }
   .agent-card-strip--out { border-color: var(--pf-action-deep); border-left-width: 6px; }
