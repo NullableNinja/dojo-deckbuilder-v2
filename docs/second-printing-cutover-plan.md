@@ -192,7 +192,7 @@ rethink retires dispatching, this milestone shrinks to the fought contracts.
   entries compile at every amount and pass seeded card trials on the Second Printing (`tests/forge-second-printing.test.mjs`).
 - *M7b:* `forge` is rule `"player"` (not `"main"`: with the switch off, "main" would deal the First Printing while the
   player's own matches, and so their Forge Five, are on the Second Printing preview; with the switch on both rules give
-  the main printing). The test bench, sparring (`app/forge-sparring.ts`, judged against an even match until Second
+  the main printing; the lead agreed, decision 289). The test bench, sparring (`app/forge-sparring.ts`, judged against an even match until Second
   Printing field data exists) and the Forge Five in the Market deal the player's printing; the First Printing's
   status-effects module is added on First Printing tables only. A design records its printing (`printing`); the Forge
   page moves the desk and every binder design to the Forge's printing where its effects map one to one (all of today's
