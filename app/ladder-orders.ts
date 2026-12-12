@@ -119,7 +119,7 @@ const newFlags = (after: FieldRun, before: FieldRun) => (after.flags ?? []).filt
  * What a change to the run is worth on these orders: HP, Max HP, Focus, Spare Uniforms, shredded and new cards, Petty
  * Cash, errands taken on (flags) and edges on the next bout or boss.
  */
-export function gainValue(before: FieldRun, after: FieldRun, styleId: string) {
+function gainValue(before: FieldRun, after: FieldRun, styleId: string) {
   const value = AUTO_CONTINUE.findValue;
   return value.heal * (after.hp - before.hp)
     + (value.cash ?? 0) * ((after.cash ?? 0) - (before.cash ?? 0))
@@ -184,7 +184,7 @@ function scoreChoices(run: FieldRun, orders: StandingOrders, choices: { effects:
  * "Safe above my line": the best value among the choices whose worst case stays above the HP line; with none, the best
  * worst-case HP. (incidentRule "worst-case": the best worst-case HP, then value.)
  */
-export function safeAboveLine(run: FieldRun, scored: Scored[]): Scored | null {
+function safeAboveLine(run: FieldRun, scored: Scored[]): Scored | null {
   const line = AUTO_CONTINUE.hpLine * run.maxHp;
   const safe = AUTO_CONTINUE.incidentRule === "safe-above-line" ? scored.filter((entry) => entry.worstHp >= line) : [];
   return safe.length ? best(safe, (entry) => entry.expected) : best(scored, (entry) => entry.worstHp, (entry) => entry.expected);

@@ -38,7 +38,7 @@ export function GuidedToursSettings() {
 export const firstMatchOfferDue = () => !tourEntry(FIRST_MATCH_TOUR.id) && !orientationStatus().completed;
 
 /** A one-time offer's words. */
-export type OfferWords = { eyebrow: string; title: string; text: string; accept: string; decline: string };
+type OfferWords = { eyebrow: string; title: string; text: string; accept: string; decline: string };
 
 /**
  * A one-time offer as a small modal sheet: accept starts the tour, decline is remembered on this device

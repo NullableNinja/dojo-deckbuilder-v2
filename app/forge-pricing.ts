@@ -7,7 +7,7 @@ import { customCardCostParts, customEffectCost, nearestPrintedCards } from "../e
 import { FORGE_MENU, specOf, type ForgeDesign, type ForgeKind, type MenuEffect } from "./card-forge.ts";
 
 export type CostPart = { label: string; value: number };
-export type PricedLike = { catalogId: string; name: string; fpCost: number; power: number | null; shared: number };
+type PricedLike = { catalogId: string; name: string; fpCost: number; power: number | null; shared: number };
 
 /** The design's Focus cost, part by part; the parts sum to the cost on the card. */
 export const costPartsOf = (design: ForgeDesign) => customCardCostParts(FORGE_MENU, specOf(design)) as CostPart[];

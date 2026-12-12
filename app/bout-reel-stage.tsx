@@ -11,10 +11,9 @@ export { captionFor, posesFor, type ReelSideIndex } from "./bout-reel";
 
 /** A fighter on the stage: the card that draws them, the name the caption uses and their full HP. */
 export type ReelFighter = { card: ArtCard; name: string; maxHp: number };
-export type ReelPair = [ReelFighter, ReelFighter];
 
 /** The HP bar's band: low at a quarter, mid at a half. */
-export const hpShareClass = (share: number) => share <= 0.25 ? "is-low" : share <= 0.5 ? "is-mid" : "";
+const hpShareClass = (share: number) => share <= 0.25 ? "is-low" : share <= 0.5 ? "is-mid" : "";
 
 /**
  * One side of the stage: the fighter's HP bar, their standee in the beat's pose, the damage or Belt pop when the beat

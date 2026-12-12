@@ -9,12 +9,6 @@ export function useShellHold(reason: ShellHoldReason, active = true) {
 
 const useShellVersion = () => useSyncExternalStore(subscribeShellBusy, shellBusyVersion, shellBusyVersion);
 
-/** True when nothing holds the shell (the registry only; the reminder also checks the DOM safety net). */
-export function useShellQuiet(): boolean {
-  useShellVersion();
-  return shellHolds().length === 0;
-}
-
 /** True while an overlay (not a match or a tour) holds the shell. */
 export function useShellOverlay(): boolean {
   useShellVersion();

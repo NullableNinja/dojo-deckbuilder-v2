@@ -37,7 +37,7 @@ export function gainXp(env, state, amount, log) {
 }
 
 /** How many perks the run has taken with each tag (the tag meter). */
-export function tagPicks(env, state) {
+function tagPicks(env, state) {
   const counts = {};
   for (const id of state.perks) for (const tag of env.pkg.perks.get(id)?.tags ?? []) counts[tag] = (counts[tag] ?? 0) + 1;
   return counts;
@@ -86,7 +86,7 @@ function drawRegular(rng, pool, weight, size = OFFER_SIZE) {
  * The perks a level-up offers, drawn on the `offers` stream: three regular perks (topped up from perks seen but not
  * taken only when the fresh pool is spent), plus one stronger version that has just unlocked, when there is one.
  */
-export function drawPerkOffer(env, state) {
+function drawPerkOffer(env, state) {
   const rng = nextRng(state, "offers");
   const weight = offerWeight(env, state);
   const open = perksOpen(env, state);

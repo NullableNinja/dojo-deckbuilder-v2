@@ -9,7 +9,7 @@ import { Rng } from "../engine/rng.mjs";
 import { worldAllows } from "../engine/world-flags.mjs";
 import { completedOnDay, completeContract, readJobProgress, writeJobProgress } from "./job-progress.ts";
 
-export type Tier = keyof typeof config.tiers;
+type Tier = keyof typeof config.tiers;
 export type Twist = { opponentHp?: number; yourHp?: number; yourFocus?: number; opponentEquipment?: string[]; yourEquipment?: string[] };
 /** `requires: { worldFlag }`: a contract a Story Mode World Change posts (framework §1.3), off the shared rotation. */
 export type Contract = { id: string; title: string; tier: Tier; client: string; opponent: string; brief: string; twist?: Twist; requires?: { worldFlag?: string | string[] } };

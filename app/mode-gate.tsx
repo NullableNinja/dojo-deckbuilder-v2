@@ -53,7 +53,7 @@ export function ModeGate({ route, children }: { route: SiteRoute; children: Reac
 /** The gate page. Closed modes are never browsed to (the Desk, the bar, search and Home leave them out), so this only
  *  opens from a direct link: a bookmark or an old link. It says so kindly: you found it early, it is on its way, and
  *  when it opens it will be revealed on Home. It names the level, but nothing else that level brings. */
-export function LockedMode({ access }: { access: ModeAccess }) {
+function LockedMode({ access }: { access: ModeAccess }) {
   const career = useCareer();
   const state = career.state;
   const target = economy.levels.find((entry) => entry.level === access.level);

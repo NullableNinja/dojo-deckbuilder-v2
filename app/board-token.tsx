@@ -28,7 +28,7 @@ export function BoardTokenArt({ id }: { id: string }) {
 }
 
 /** The token the player wears: their choice, or the starting crane if their level no longer pays for it. */
-export function useWornToken() {
+function useWornToken() {
   const position = useCareerSummary()?.position ?? 1;
   const id = worn(useEquipped(), position).boardToken;
   return { id, name: findCosmetic(id)?.item.name ?? "Paper Crane" };

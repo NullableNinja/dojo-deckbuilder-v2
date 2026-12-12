@@ -11,7 +11,7 @@ import { rungStates } from "./ladder-rungs";
 import { HALF_FLOOR_ICONS, HalfFloorPath, HalfStep, NoticeSlip, type MapState, type PathLane, type PathStop } from "./ladder-stops-ui";
 import "./ladder-map.css";
 
-export const STOP_LABEL: Record<StopKind, string> = { bout: "Bout", elite: "Elite", boss: "Floor boss", boon: "Lucky find", supply: "Supply Closet", vending: "Vending", event: "Incident", infirmary: "Infirmary", rival: "Grudge match", shop: "Merchant", fork: "Fork" };
+const STOP_LABEL: Record<StopKind, string> = { bout: "Bout", elite: "Elite", boss: "Floor boss", boon: "Lucky find", supply: "Supply Closet", vending: "Vending", event: "Incident", infirmary: "Infirmary", rival: "Grudge match", shop: "Merchant", fork: "Fork" };
 /** What an event stop is called by the deck it deals from (a half floor's landing, door, Coffee Break, ...). */
 export const DECK_LABEL: Record<string, string> = { office: "Incident", landing: "Landing", door: "The door", "coffee-break": "Coffee Break", wager: "Office Pool", errand: "Errand", payoff: "Errand" };
 /** A stop's name on the map and the stage: its deck's name for an event stop, else its kind's. */
@@ -43,7 +43,7 @@ const LADDER_ICONS: Record<string, ReactNode> = {
  * Every path icon, by kind: the Ladder's stops and Story Mode's spaces (app/story-board.tsx). One drawing per meaning,
  * so a bout, an elite, a find or a vending machine looks the same on both boards.
  */
-export const PATH_ICONS: Record<string, ReactNode> = {
+const PATH_ICONS: Record<string, ReactNode> = {
   ...LADDER_ICONS,
   encounter: LADDER_ICONS.bout,
   "act-elite": LADDER_ICONS.boss,

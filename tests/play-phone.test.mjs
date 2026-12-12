@@ -1,5 +1,5 @@
 // #play on a phone (the owner, Dec 12: "I think the play screen needs a do-over for mobile"): one screen, a ticket and
-// one Fight, each choice a sheet away. Presentation only; the browser walk is scripts/play-phone-check.mjs.
+// one Fight, each choice a sheet away. Presentation only; the browser walk is scripts/probes/play-phone-check.mjs.
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";

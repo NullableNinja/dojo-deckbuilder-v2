@@ -10,7 +10,7 @@ type SagaRead = { arcs: Record<string, { chapters?: Record<string, { won?: boole
 
 export type SceneEntry = { sceneId: string; label: string };
 export type SceneChapter = { arcId: string; chapterId: string; number: number; title: string; scenes: SceneEntry[] };
-export type SceneArc = { arcId: string; title: string; protagonistId: string; chapters: SceneChapter[] };
+type SceneArc = { arcId: string; title: string; protagonistId: string; chapters: SceneChapter[] };
 
 /** A scene's place in its chapter, from its id's last part ("parry-1.pre-boss" → "Before the boss"). */
 const LABELS: Record<string, string> = { open: "Opening", mid: "Midway", "pre-boss": "Before the boss", vs: "Face-off", won: "Won" };

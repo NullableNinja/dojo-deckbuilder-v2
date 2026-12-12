@@ -4,7 +4,7 @@ import { saveStorage } from "./save-store.ts";
 import { watchRecord } from "./watched-record.ts";
 
 import { saveKey } from "./save-manifest.ts";
-export type DuelEntry = { id: string; names: [string, string]; fighters: [string, string]; mySeat: number; code: string; status: "your-move" | "their-move" | "finished" | "invited"; winner: number | null; updatedAt: string };
+type DuelEntry = { id: string; names: [string, string]; fighters: [string, string]; mySeat: number; code: string; status: "your-move" | "their-move" | "finished" | "invited"; winner: number | null; updatedAt: string };
 const KEY = saveKey("paper-fu-postcards-v1");
 const listeners = new Set<() => void>();
 let cached: DuelEntry[] | null = null;

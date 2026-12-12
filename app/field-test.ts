@@ -20,7 +20,7 @@ import { opponentSeat } from "./spare-uniform.ts";
 import { FIGHTERS, RUN_EQUIPMENT, RUN_MARKET, afterBout, canAfford as kitCanAfford, cardName, dealCardOffers, dealFinds, grantReroll as kitGrantReroll, offerRng, pickWeighted, rerollsAt, rerollsLeft as kitRerollsLeft, seatPosition, secondPrintingKit, shreddable as kitShreddable, spendReroll, stepRng, stepUp, takeOfferInto, type Boon, type Offer } from "./run-kit.ts";
 import { saveStorage } from "./save-store.ts";
 import type { OrderLogEntry, StandingOrders } from "./ladder-orders.ts";
-import { applyRunEffects, cashCost, dealRunEffects, describeEffects as describeRunEffects, describeTwist, mergeTwists, settleGamble as settleRunGamble, takeEdge } from "../engine/run/effects.mjs";
+import { applyRunEffects, cashCost, dealRunEffects, describeEffects as describeRunEffects, mergeTwists, settleGamble as settleRunGamble, takeEdge } from "../engine/run/effects.mjs";
 import { dealEvent, duePayoff, secondBeat } from "../engine/run/events.mjs";
 import { buildStops, dealLayouts, LAYOUT_STEP, nextStopIndex } from "../engine/run/ladder-path.mjs";
 import { applyTwist, bandOf, bossCaseFor, eliteTwistFor, localDateKey, noticeFor, reputationHp } from "../engine/run/twists.mjs";
@@ -33,10 +33,10 @@ export { cardName } from "./run-kit.ts";
 // ---------- Data shapes (content/field-test.json plan 3, content/ladder-events.json) ----------
 
 /** A seat-only change: HP, Focus and an Equipment count (engine/run/twists.mjs). */
-export type SeatChange = { hp?: number; focus?: number; equipment?: number };
+type SeatChange = { hp?: number; focus?: number; equipment?: number };
 export type Twist = { you?: SeatChange; them?: SeatChange };
 /** A run effect in Story v2's `{ kind, ... }` form (engine/run/effects.mjs); `cardId` once dealt. */
-export type RunEffect = { kind: string; amount?: number; from?: string; cardId?: string; flag?: string; you?: SeatChange; them?: SeatChange; chance?: number; win?: RunEffect[]; lose?: RunEffect[] };
+type RunEffect = { kind: string; amount?: number; from?: string; cardId?: string; flag?: string; you?: SeatChange; them?: SeatChange; chance?: number; win?: RunEffect[]; lose?: RunEffect[] };
 type EventOption = { label: string; effects?: RunEffect[]; then?: { text: string; options: EventOption[] } };
 type LadderEvent = { id: string; deck: string; title: string; text: string; line?: string; twist?: Twist; bands?: string[]; rarity?: string; heldBack?: number; places?: string[]; requires?: Record<string, unknown>; sets?: string; payoff?: string; options: EventOption[] };
 type LaneData = { id: "a" | "b"; name: string; stamp: "fight" | "quiet" | "risk"; tags: string[]; stops: { kind: StopKind; deck?: string; twist?: string }[]; prize: string };
@@ -85,7 +85,7 @@ export const resolverOf = (kind: StopKind | string | undefined) => STOP_KINDS[ki
 export const spendsCash = (kind: StopKind | string | undefined) => STOP_KINDS[kind ?? ""]?.currency === "cash";
 
 /** `opponentHpAfter`: the opponent's HP when the bout ended; a Spare Uniform retry starts them there (absent on older runs). */
-export type BoutRecord = { stop: number; opponentId: string; won: boolean; hpAfter: number; auto: boolean; attempt?: number; opponentHpAfter?: number };
+type BoutRecord = { stop: number; opponentId: string; won: boolean; hpAfter: number; auto: boolean; attempt?: number; opponentHpAfter?: number };
 export type FieldRun = {
   version: 1; id: string; seed: number; fighterId: string; startedAt: string;
   stop: number; hp: number; maxHp: number;
@@ -152,7 +152,6 @@ export type FieldRun = {
 
 export const BOONS = config.boons as Boon[];
 export const FLOORS = config.floors as Floor[];
-export const INFIRMARY_HEAL = config.infirmaryHeal;
 
 // ---------- The walk ----------
 
@@ -171,7 +170,7 @@ function walkFor(layoutIds: readonly string[]): Stop[] {
   return walks.get(key)!;
 }
 /** The fork layouts dealt for a run seed: never the same trade twice in a row (engine/run/ladder-path.mjs). */
-export const layoutsFor = (seed: number): string[] => (dealLayouts(config, (half: number) => stepRng(seed, LAYOUT_STEP + half)) as Layout[]).map((layout) => layout.id);
+const layoutsFor = (seed: number): string[] => (dealLayouts(config, (half: number) => stepRng(seed, LAYOUT_STEP + half)) as Layout[]).map((layout) => layout.id);
 /**
  * The skeleton every plan-3 run shares: the same length and the same floor stops. Lane stops are shown with the first
  * layout; a run's own lanes come from stopsFor(run).
@@ -199,7 +198,7 @@ const noticeTwist = (run: FieldRun): Twist => NOTICES.find((notice) => notice.id
 // ---------- Starting a run ----------
 
 /** What a run copies from the career at its start: events never met, and runs finished (held-back events). */
-export type CareerFacts = { fresh: string[]; runsFinished: number };
+type CareerFacts = { fresh: string[]; runsFinished: number };
 const DEALABLE_IDS = EVENTS.filter((event) => event.deck !== NOTICE_DECK).map((event) => event.id);
 /** The career facts a new run copies (unseen-first dealing and held-back pacing). */
 export function careerFacts(best: Pick<FieldBest, "eventsSeen" | "runsFinished"> | null | undefined): CareerFacts {
@@ -422,10 +421,6 @@ export function rivalFor(run: FieldRun): { title: string; text: string; opponent
   if (run.status !== "active" || stop?.kind !== "rival") return null;
   const variant = rivalVariant(run, stop);
   return { title: variant.title, text: variant.text, opponentId: rivalOpponent(run), stakes: stakesFor(run, variant) };
-}
-/** Walk past a grudge match without fighting (it is optional). */
-export function skipRival(run: FieldRun): FieldRun {
-  return run.status === "active" && currentStop(run)?.kind === "rival" ? advance(run) : run;
 }
 /** The match event kind for a grudge match: off the clock (app/match-events.ts: no Merit, no Timesheet). */
 export const GRUDGE_EVENT_KIND = "ladder-grudge";
@@ -678,9 +673,6 @@ export function chooseInfirmary(run: FieldRun, index: number): FieldRun {
   return advance(applyPlain(run, settleRunGamble(choice.effects, false).effects), { title: `Infirmary: ${choice.label}`, text: sentence(choice.summary) });
 }
 
-/** A seat-only twist in words ("you +2 Focus, opponent −3 HP"). */
-export const twistWords = (twist: Twist) => describeTwist(twist) as string;
-
 // ---------- Storage ----------
 
 const KEY = FIELD_TEST_KEY;
@@ -688,7 +680,7 @@ const KEY = FIELD_TEST_KEY;
  * One fighter's Field Test record: runs finished, the furthest floor reached, runs passed, bouts won, and `handFloor`:
  * the furthest floor reached in a run they fought at least handShare of by hand, the floors auto-continue may climb.
  */
-export type FighterRuns = { runs: number; bestFloor: number; passed: number; wins: number; handFloor?: number };
+type FighterRuns = { runs: number; bestFloor: number; passed: number; wins: number; handFloor?: number };
 /**
  * The career's Ladder record. `eventsSeen`: how many finished runs met each event (unseen-first dealing reads it);
  * `runsFinished`: runs finished on any fighter (held-back events open with it). Both optional: older records still read.

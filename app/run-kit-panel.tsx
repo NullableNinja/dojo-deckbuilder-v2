@@ -7,7 +7,7 @@ import { AgentBadge } from "./board-token";
 import { cardName, type RunKit } from "./run-kit";
 import "./run-kit.css";
 
-export type KitRow = { term: string; text: ReactNode };
+type KitRow = { term: string; text: ReactNode };
 
 export function RunKitPanel({ kit, fighterName, portrait, rerolls, rerollText, rows = [], label = "Your kit", eyebrow = "Field agent", className = "", nameOf = cardName, children }: {
   kit: Pick<RunKit, "hp" | "maxHp" | "focus" | "equipment" | "added" | "removed" | "spares">;

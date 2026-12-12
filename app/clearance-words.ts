@@ -10,10 +10,10 @@ type ClearanceRules = { weights: Record<string, number>; watchedBySpeed?: Record
 const RULES = (packsJson.earnRules as { clearance?: ClearanceRules }).clearance ?? null;
 
 /** The share of a source's Merit that counts toward the level, as a whole per cent (100 without rules). */
-export const countsPercent = (source: string) => Math.round((RULES?.weights[source] ?? 1) * 100);
+const countsPercent = (source: string) => Math.round((RULES?.weights[source] ?? 1) * 100);
 
 /** The share of watched Auto's Merit that counts at `speed`, as a whole per cent: the listed speed at or below it. */
-export function watchedPercent(speed: number) {
+function watchedPercent(speed: number) {
   const table = RULES?.watchedBySpeed ?? {};
   const listed = Object.keys(table).map(Number).filter((entry) => entry <= speed).sort((a, b) => b - a)[0];
   return Math.round((listed !== undefined ? table[String(listed)] : RULES?.weights.watched ?? 1) * 100);

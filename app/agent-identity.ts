@@ -12,7 +12,7 @@
 import { agentNameFor, discriminatorFor, formatHandle, isAgentSeed } from "./agent-name.ts";
 import { stripInvisible, validateScreenName, type ScreenNameCheck } from "./screen-name.ts";
 
-export type NameSource = "generated" | "custom";
+type NameSource = "generated" | "custom";
 export type AgentIdentity = { displayName: string; nameSource: NameSource; agentSeed: number };
 
 /** The single name every profile shared before names were generated, and the stand-ins pages used for an empty one. */

@@ -5,7 +5,7 @@ import { saveStorage } from "./save-store.ts";
 import { saveKey } from "./save-manifest.ts";
 export type SavedTeam = { id: string; name: string; fighters: string[] };
 
-export const SAVED_TEAMS_KEY = saveKey("ddb-saved-teams");
+const SAVED_TEAMS_KEY = saveKey("ddb-saved-teams");
 export const MAX_SAVED_TEAMS = 12;
 
 const isTeam = (value: unknown): value is SavedTeam => {

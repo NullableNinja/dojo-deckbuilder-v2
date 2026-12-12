@@ -58,7 +58,7 @@ type StructuredEffect = {
 
 export type CardEffectEntry = { name?: string; effects?: StructuredEffect[] };
 
-export type CardInspectorProps = {
+type CardInspectorProps = {
   card: CardEntry;
   imageUrl: string;
   effectEntry?: CardEffectEntry;

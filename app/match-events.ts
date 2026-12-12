@@ -56,17 +56,15 @@ export const eventAllowsAuto = (kind: string | undefined) => !kind || MATCH_EVEN
 export const eventLabel = (kind: string | undefined) => (kind && MATCH_EVENTS[kind]?.label) || null;
 /** Where a finished match of this kind leads back to, if its mode has a home of its own (Story Mode's board). */
 export const eventReturn = (kind: string | undefined) => (kind && MATCH_EVENTS[kind]?.returnTo) || null;
-/** Whether a finished match of this kind leads straight back (no K.O. comic or payroll pop-up in the way). */
-export const eventQuickReturn = (kind: string | undefined) => Boolean(kind && MATCH_EVENTS[kind]?.quickReturn);
 /** The banter mode around a match: campaign chapters keep their own scripts. */
-export const eventBanterMode = (kind: string | undefined): "campaign" | "match" => kind && MATCH_EVENTS[kind]?.banter === "campaign" ? "campaign" : "match";
+const eventBanterMode = (kind: string | undefined): "campaign" | "match" => kind && MATCH_EVENTS[kind]?.banter === "campaign" ? "campaign" : "match";
 
 /**
  * The banter mode for a match's event. A Story Mode Carbon (`event.carbon`) is "carbon": it copies a fighter's card,
  * never their voice, so nobody speaks with the copied fighter's lines before, during or after the bout
  * (docs/story/story-mode.md §5.6: its only words are its invoice, shown on the board).
  */
-export type BanterMode = "campaign" | "match" | "carbon";
+type BanterMode = "campaign" | "match" | "carbon";
 export const matchBanterMode = (event: { kind?: string; carbon?: boolean } | undefined): BanterMode =>
   event?.carbon ? "carbon" : eventBanterMode(event?.kind);
 

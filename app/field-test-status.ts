@@ -5,7 +5,7 @@ import { saveStorage } from "./save-store.ts";
 
 import { saveKey } from "./save-manifest.ts";
 export const FIELD_TEST_KEY = saveKey("paper-fu-field-test-v1");
-export type FieldTestStatus = { active: { fighterId: string; floor: number; floorName: string; hp: number; maxHp: number } | null; bestFloor: number; runsPassed: number; floors: number };
+type FieldTestStatus = { active: { fighterId: string; floor: number; floorName: string; hp: number; maxHp: number } | null; bestFloor: number; runsPassed: number; floors: number };
 
 const SHAPE = config.halfFloorShape;
 const laneStops = (layoutId: unknown) => (SHAPE.layouts.find((layout) => layout.id === layoutId) ?? SHAPE.layouts[0]).lanes.reduce((sum, lane) => sum + lane.stops.length, 0);

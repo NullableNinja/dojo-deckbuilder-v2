@@ -4,7 +4,7 @@
 import { campaignDone, readLivingSave, recordChapterWin, type CampaignNode, type LivingSave } from "./living-dojo";
 import { careerStore } from "./career";
 
-export type CampaignWin = { save: LivingSave; firstCompletion: boolean; foil: boolean };
+type CampaignWin = { save: LivingSave; firstCompletion: boolean; foil: boolean };
 
 /** Files a won chapter; `foil` is true when this win completed the campaign for the first time and paid its foil. */
 export function fileCampaignWin(fighterId: string, nodeId: string, chapters: Pick<CampaignNode, "id" | "requiresNode">[]): CampaignWin {

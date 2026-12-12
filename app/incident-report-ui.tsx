@@ -1,12 +1,12 @@
 // The Incident Report on a finished match: an HP-by-round chart, damage by round, the tale of the tape, your damage
 // by card, where the hits landed, and the biggest hit, the turning point and the MVP card, with buttons to watch the replay or copy its link. Every number comes from
 // app/incident-report.ts, which replays the match in the engine.
-import { useContext, useEffect, useMemo, useRef, useState, type ReactNode, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
-import { incidentReport, turningPointRows, type IncidentReport } from "./incident-report.ts";
+import { useContext, useEffect, useRef, useState, type ReactNode, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
+import { turningPointRows, type IncidentReport } from "./incident-report.ts";
 import { encodeReplay } from "./replay-code.ts";
 import { archiveMatch } from "./replay-archive.ts";
 import { matchIdFor } from "./career.ts";
-import { navigate, serializeRoute } from "./routing";
+import { serializeRoute } from "./routing";
 import type { SavedSession } from "./engine-session.ts";
 import { ChartTables, DamageByCard, DamageByRound, DamageByZone, TaleOfTheTape } from "./incident-charts";
 import { CARE_PACKAGE_USED } from "./care-package.ts";
@@ -17,7 +17,7 @@ const nameOf = (report: IncidentReport, catalogId: string) => report.cardNames[c
 
 /** HP after each round for two fighters: one axis, two thin lines, direct labels, a crosshair and a table view. */
 /** `compact`: drawn at phone width (the result's case file), so its labels print at their real size instead of scaled down. */
-export function HpChart({ report, labels, compact = false }: { report: IncidentReport; labels: string[]; compact?: boolean }) {
+function HpChart({ report, labels, compact = false }: { report: IncidentReport; labels: string[]; compact?: boolean }) {
   const tables = useContext(ChartTables);
   const points = report.timeline;
   const maxHp = Math.max(...report.seats.map((seat) => seat.maxHp), 1);
@@ -126,28 +126,6 @@ export function useReplayArchive(saved: SavedSession | null, report: IncidentRep
     return () => { live = false; };
   }, [saved]); // eslint-disable-line react-hooks/exhaustive-deps
   return code;
-}
-
-export function IncidentReportPanel({ saved, labels, report: given, code: givenCode }: { saved: SavedSession; labels: string[]; report?: IncidentReport | null; code?: string | null }) {
-  const human = saved.setup.humanSeats[0] ?? 0;
-  const report = useMemo(() => given !== undefined ? given : incidentReport(saved, human), [saved, human, given]);
-  const filedCode = useReplayArchive(givenCode === undefined ? saved : null, report);
-  const code = givenCode ?? filedCode;
-  const [copied, setCopied] = useState("");
-  if (!report || report.seats.length !== 2) return null;
-  const copy = async () => {
-    if (!code) return;
-    try { await navigator.clipboard.writeText(replayLink(code)); setCopied("Replay link copied."); } catch { setCopied("Copying was blocked by the browser."); }
-  };
-  return <section className="incident-report" aria-labelledby="incident-report-title">
-    <header><span className="eyebrow">Department of Competitive Safety · Form IR-7</span><h3 id="incident-report-title">Incident Report</h3></header>
-    <IncidentFindings report={report} labels={labels} human={human} />
-    <div className="incident-actions">
-      <button type="button" className="button primary" disabled={!code} onClick={() => code && navigate({ page: "replay", code })}>Watch the replay</button>
-      <button type="button" className="button ghost" disabled={!code} onClick={copy}>Copy replay link</button>
-      <span role="status" aria-live="polite">{copied}</span>
-    </div>
-  </section>;
 }
 
 /**

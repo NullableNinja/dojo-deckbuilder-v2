@@ -12,7 +12,7 @@ import { createPortal } from "react-dom";
 import { useModalDialog } from "./modal-dialog";
 import "./file-sheet.css";
 
-export type FileSheetProps = {
+type FileSheetProps = {
   open: boolean;
   onClose: () => void;
   title: ReactNode;

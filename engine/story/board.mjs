@@ -21,7 +21,7 @@ export const TOPOLOGIES = Object.freeze(["hand", "ring-wings", "figure-8", "two-
 /** Kinds an event may never plant over or swap: the board's skeleton. */
 export const FIXED_KINDS = Object.freeze(["start", "boss-gate", "story", "door", "key", "crossroads", "shortcut"]);
 
-export const boardOf = (env, state) => env.pkg.chapters.get(state.chapterId).board;
+const boardOf = (env, state) => env.pkg.chapters.get(state.chapterId).board;
 export const tileOf = (env, state, id) => boardOf(env, state).tiles.get(id);
 /** A space's kind now: an event or lap mutation may have changed it. */
 export const kindOf = (env, state, id) => state.tiles[id]?.kind ?? tileOf(env, state, id).kind;
@@ -34,7 +34,7 @@ export function doorOpen(env, state, id) {
 }
 
 /** The exits a peg may take from a space: a closed door is a wall. */
-export function openExits(env, state, id) {
+function openExits(env, state, id) {
   return (boardOf(env, state).exits.get(id) ?? []).filter((next) => kindOf(env, state, next) !== "door" || doorOpen(env, state, next));
 }
 
@@ -88,7 +88,7 @@ export function aheadOf(env, state, count, from = state.peg) {
 }
 
 /** The forward route from the peg to the nearest space of a kind, or null (breadth first over open exits). */
-export function routeToNearest(env, state, kind) {
+function routeToNearest(env, state, kind) {
   const previous = new Map([[state.peg, null]]);
   const queue = [state.peg];
   while (queue.length) {

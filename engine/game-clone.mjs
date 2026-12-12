@@ -4,7 +4,7 @@
  * read-only; draw piles nobody draws from within a turn are shared by array copy; everything
  * else is cloned, including the random-number state, so the real game's dice never advance.
  */
-export const SHARED_KEYS = new Set(["data", "definition", "effects", "mode", "rng", "events", "decisions", "lastPresentedChoice", "cardStats", "marketDeck", "locationDeck"]);
+const SHARED_KEYS = new Set(["data", "definition", "effects", "mode", "rng", "events", "decisions", "lastPresentedChoice", "cardStats", "marketDeck", "locationDeck"]);
 
 export function cloneGame(game) {
   const mutable = {};
