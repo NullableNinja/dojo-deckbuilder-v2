@@ -319,7 +319,7 @@ export function arcChapters(env: RunEnv, arcId: string, progress: { won?: string
   const arc = env.pkg.arcs.get(arcId);
   return (arc?.chapters ?? []).map((id: string, index: number) => {
     const chapter = env.pkg.chapters.get(id);
-    return { id, number: index + 1, title: chapter?.title ?? id, playable: Boolean(chapter?.board), won: Boolean(progress.won?.includes(id)), current: progress.current === id, goldStars: goldStarsOf(chapter), bossId: chapter?.bouts?.boss?.opponentId ?? null };
+    return { id, number: index + 1, title: chapter?.title ?? id, playable: Boolean(chapter?.playable), won: Boolean(progress.won?.includes(id)), current: progress.current === id, goldStars: goldStarsOf(chapter), bossId: chapter?.bouts?.boss?.opponentId ?? null };
   });
 }
 

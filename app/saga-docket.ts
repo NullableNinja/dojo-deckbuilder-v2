@@ -22,8 +22,8 @@ function packageOutline() {
   outline = indexPackage({
     package: META[`${ROOT}${id}/package.json`],
     arcs: under("arcs"),
-    // A chapter's board file is not loaded here: a non-empty stand-in marks it playable.
-    chapters: under("chapters").map((chapter) => ({ chapter, board: chapter.board ? { tiles: [], edges: [] } : null })),
+    // A chapter's board file is not loaded here: `boardLater` marks it playable.
+    chapters: under("chapters").map((chapter) => ({ chapter, boardLater: Boolean(chapter.board) })),
   });
   return outline;
 }
