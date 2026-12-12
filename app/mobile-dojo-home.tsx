@@ -7,8 +7,8 @@ import { fieldTestStatus } from "./field-test-status";
 import type { HomeHero } from "./home-hero";
 import { boardFor, completedOn } from "./job-board";
 import { attemptsLeft, readReview, REVIEW, reviewFor } from "./quarterly-review";
-import { serializeRoute, type SiteRoute, type StoryActId } from "./routing";
-import { storyModeStatus } from "./story-mode-status";
+import { serializeRoute, type SiteRoute } from "./routing";
+import { sagaRunLine, sagaStatus } from "./saga-status";
 import { useModeAccess } from "./mode-gate";
 import mailroomArt from "./assets/locations/backdrops/pneumatic-records-transfer-room.webp";
 import officeArt from "./assets/locations/backdrops/office-cubicle-maze.webp";
@@ -27,11 +27,6 @@ type HomeLead = {
   stamp?: string;
 };
 
-function storyDestination(hero: HomeHero): SiteRoute {
-  if (hero.kind === "story") return { page: "campaigns", story: { act: hero.act as StoryActId } };
-  if (hero.kind === "hearing") return { page: "campaigns", story: { view: "hearing" } };
-  return { page: "campaigns", story: {} };
-}
 
 function homeLead(hero: HomeHero): HomeLead {
   // A match left on the mat and kept leads: it is what the player walked away from last.
@@ -52,12 +47,8 @@ function homeLead(hero: HomeHero): HomeLead {
   }
   const { fighterId } = hero.faceOff;
   if (hero.kind === "story") return {
-    route: storyDestination(hero), title: `Story Mode · Act ${hero.act}`, detail: `${hero.hp}/${hero.maxHp} HP`,
+    route: { page: "campaigns", story: { view: "board" } }, title: "Story Mode", detail: sagaRunLine(hero.run),
     action: "Continue Story Mode", artwork: storyArt, fighterId, stamp: "Run in progress",
-  };
-  if (hero.kind === "hearing") return {
-    route: storyDestination(hero), title: "The Renewal Hearing", detail: "Story Mode",
-    action: "Go to the hearing", artwork: storyArt, fighterId,
   };
   return {
     route: { page: "fieldtest" }, title: "The Corporate Ladder", detail: `${ladder.floors} floors · One stop at a time`,
@@ -85,13 +76,10 @@ function useSagaDocket(): Docket | null {
   return docket;
 }
 
-/** Story Mode's card in Today: the run in progress, the hearing, else where the story stands. */
+/** Story Mode's card in Today until the docket has loaded: the run in progress, else the way in. */
 function storyCaption(): string {
-  const status = storyModeStatus();
-  if (status.active) return `Act ${status.active.act} · ${status.active.hp}/${status.active.maxHp} HP`;
-  if (status.finale === "hearing") return "The Board is sitting";
-  if (status.finale === "renewed") return "Renewed · the Night Book";
-  return status.actsFiled.length ? `${status.actsFiled.length} of 6 acts filed` : "Act I is open";
+  const { active } = sagaStatus();
+  return active ? sagaRunLine(active) : "Pick a chapter";
 }
 
 /** Today: four even cards (owner's mockup; outside UX review, points 6 and 13), so Story Mode and the Job Board are
@@ -139,7 +127,7 @@ export function MobileDojoHome({ hero }: { hero: HomeHero }) {
   const lead = homeLead(hero);
   const access = useModeAccess();
   const shown = (page: string) => access.forPage(page)?.open !== false;
-  const storyUrl = serializeRoute(storyDestination(hero));
+  const storyUrl = serializeRoute({ page: "campaigns", story: hero.kind === "story" ? { view: "board" } : {} });
   return <section className="mobile-dojo-home shell" aria-label="Dojo home">
     <section className="mobile-dojo-feature" aria-labelledby="mobile-dojo-title">
       <div className="mobile-dojo-feature-art" aria-hidden="true">

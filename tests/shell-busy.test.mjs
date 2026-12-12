@@ -100,7 +100,7 @@ test("modal surfaces and live mats adopt the registry", () => {
   const holders = {
     "app/pack-ceremony.tsx": "pack", "app/unlock-reveal.tsx": "reveal", "app/scene-reveal.tsx": "reveal", "app/ko-comic.tsx": "reveal",
     "app/face-off.tsx": "reveal", "app/series-celebration-host.tsx": "reveal", "app/detail-modal.tsx": "modal", "app/fight-log-dialog.tsx": "modal",
-    "app/loadout-panel.tsx": "modal", "app/combo-offer-sheet.tsx": "modal", "app/story-runner.tsx": "modal", "app/personnel-page.tsx": "modal",
+    "app/loadout-panel.tsx": "modal", "app/combo-offer-sheet.tsx": "modal", "app/personnel-page.tsx": "modal",
     "app/card-inspector.tsx": "modal", "app/tour/spotlight-overlay.tsx": "tour", "app/forge-builder.tsx": "builder",
   };
   for (const [path, reason] of Object.entries(holders)) assert.match(read(path), new RegExp(`useShellHold\\("${reason}"`), path);

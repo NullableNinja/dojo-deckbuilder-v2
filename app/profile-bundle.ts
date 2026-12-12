@@ -1,13 +1,15 @@
 // The profile bundle: everything this browser keeps for the player in one portable package (career, card stamps and
 // foils, Personnel, Kata, Field Test, Living Dojo, banter memory, settings, the Forge binder...). It travels two
 // ways: a save file and a transfer code (and QR). Loading a bundle merges the career (nothing is ever removed from it)
-// and replaces the rest; a career written by a newer build is never overwritten. The Forge
+// and replaces the rest; a career written by a newer build is never overwritten, a save a newer build made is refused,
+// and a page that keeps no career refuses a save rather than dropping its career. The Forge
 // binder travels as text (store v3; an older bundle's v1 binder is migrated as it loads). Pictures uploaded to forged
 // cards stay on the device they were made on (IndexedDB), so a loaded binder shows their scenes instead.
 // No account and no server: cloud sync can later upload exactly this package.
 import { CAREER_BACKUP_KEY, CAREER_KEY, careerLevel, careerRecordText, careerStore, crc32, parseStoredRecord, type CareerState } from "./career.ts";
 import { exportableRecords, saveStorage } from "./save-store.ts";
 import { isExported, SAVE_PREFIX } from "./save-manifest.ts";
+import { isNewerCareer } from "./cloud-sync.ts";
 
 export const PREFIX = SAVE_PREFIX;
 // What a bundle carries is decided by the record list (app/save-manifest.ts): bookkeeping (the career's own backup,
@@ -105,6 +107,29 @@ export async function decodeTransfer(code: string): Promise<ProfileBundle> {
 
 /** A career a newer build wrote is never overwritten: this page must be updated before a save is loaded into it. */
 const NEWER_CAREER = "This browser holds a career from a newer version of Paper-Fu. Reload the page to update it, then load the save again. Nothing was changed.";
+/** A save a newer build made may hold records this page cannot read, so it is refused as a whole, like a newer code. */
+const NEWER_SAVE = "This save comes from a newer version of Paper-Fu. Reload the page to update it, then load the save again. Nothing was changed.";
+/** A page that keeps no career cannot take a save's career, so it takes none of the save rather than half of it. */
+const NO_CAREER_HERE = {
+  unavailable: "This browser is not letting Paper-Fu store anything right now, so it keeps no career and cannot load a save. Nothing was changed.",
+  everything: "This page shows every card unlocked and keeps no career, so the save's career cannot be loaded here. Nothing was changed.",
+} as const;
+
+/** Whether the storage a save is loaded into takes writes at all. */
+function storageTakesWrites(storage: Pick<Storage, "setItem" | "removeItem">): boolean {
+  const probe = "paper-fu-load-probe"; // outside the save prefix: never stamped, synced or announced
+  try { storage.setItem(probe, "1"); storage.removeItem(probe); return true; } catch { return false; }
+}
+
+/** Why this save cannot be loaded into this page at all, or null when it can. */
+function refusal(bundle: ProfileBundle, storage: Pick<Storage, "setItem" | "removeItem">): string | null {
+  const { status } = careerStore.get();
+  if (status === "read-only") return NEWER_CAREER;
+  if (isNewerCareer(bundle.keys[CAREER])) return NEWER_SAVE;
+  if (!storageTakesWrites(storage)) return NO_CAREER_HERE.unavailable;
+  if (status === "everything" && bundle.keys[CAREER] !== undefined) return NO_CAREER_HERE.everything;
+  return null;
+}
 type Writes = (readonly [string, string | null])[];
 
 /** Write each record (null removes it). */
@@ -130,8 +155,9 @@ function careerWrites(incoming: CareerState, text: string, storage: Pick<Storage
  */
 export async function loadBundle(bundle: ProfileBundle, storage: Pick<Storage, "getItem" | "setItem" | "removeItem"> = saveStorage) {
   if (!isBundle(bundle)) throw new Error("That is not a Paper-Fu save.");
+  const refused = refusal(bundle, storage);
+  if (refused) throw new Error(refused);
   const incoming = parseStoredRecord(bundle.keys[CAREER]);
-  if (incoming && careerStore.get().status === "read-only") throw new Error(NEWER_CAREER);
   // The Forge binder's reader (it carries the Forge's rules) loads only when a save is loaded, never with the shell
   // (docs/performance-audit.md).
   const { withBinderV3 } = await import("./forge-binder.ts");

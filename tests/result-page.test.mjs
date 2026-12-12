@@ -22,7 +22,7 @@ test("every mode has exactly one primary, and at most one secondary", () => {
 });
 
 test("Story Mode leads back to the board and the Ladder back to the run, never to a Rematch", () => {
-  const story = resultView({ ...base, kind: "story-mode", returnTo: { label: "Back to the board", hash: "#campaigns/story/classic" } });
+  const story = resultView({ ...base, kind: "story-mode", returnTo: { label: "Back to the board", hash: "#campaigns/story/board" } });
   assert.equal(story.primary.label, "Back to the board");
   assert.equal(story.secondary, null);
   assert.equal(story.rematch, false);
