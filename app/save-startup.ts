@@ -3,6 +3,7 @@
 // the automatic backups, removed Dec 12) so they do not linger.
 import { moveSavePrefixes, noticeOutsideWrites, runSaveMigrations } from "./save-store.ts";
 import { settleUserProfile } from "./user-preferences.ts";
+import { softFailure } from "./soft-failure.ts";
 
 const RETIRED_DATABASES = ["paper-fu-save-mirror", "paper-fu-backups"];
 
@@ -16,7 +17,7 @@ export function prepareSaves() {
     moveSavePrefixes(); // this tab's visit records too (a reload across the update keeps them)
     noticeOutsideWrites();
     settleUserProfile();
-  } catch {
+  } catch (error) { softFailure("save-startup", error);
     // never stop the site from starting
   }
   dropRetiredDatabases();

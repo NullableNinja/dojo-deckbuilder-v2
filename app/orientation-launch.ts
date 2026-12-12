@@ -14,7 +14,7 @@ export function orientationStatus(): OrientationStatus {
   try {
     const saved = JSON.parse(saveStorage.getItem(KEY) ?? "null") as Partial<OrientationStatus> | null;
     return { completed: Boolean(saved?.completed), won: Boolean(saved?.won) };
-  } catch {
+  } catch { /* storage blocked or the record unreadable: use the fallback */
     return { completed: false, won: false };
   }
 }

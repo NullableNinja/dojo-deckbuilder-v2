@@ -14,6 +14,7 @@ import { sagaCard, sagaNames } from "./saga-assets";
 import { SAGA_EVENT, sagaTable, type SagaBout } from "./saga-launch";
 import { autoReceipt, boutChapter, handBackReceipt, handBackSession, takeOverSave, outcomeOf, playToEnd, sagaBoutSession, type AutoReceipt, type WatchRecord } from "./saga-bout-play";
 import { readSagaPrefs, withSpeed, writeSagaPrefs } from "./saga-prefs";
+import { softFailure } from "./soft-failure.ts";
 
 /**
  * Plays the whole bout on the engine with the computer on both seats, in the run's printing; the reel and the result.
@@ -68,7 +69,7 @@ function archiveWatched(session: ReturnType<typeof sagaBoutSession>["session"], 
   void encodeReplay(saved).then((code) => {
     if (!code) return;
     archiveMatch({ id: `${saved.setup.mode}:${saved.setup.seed}:${saved.setup.fighters.join("+")}`, at: new Date().toISOString(), mode: saved.setup.mode, fighters: saved.setup.fighters, human: 0, winner: won ? 0 : 1, rounds: session.game.round, code, event: "saga" });
-  }).catch(() => undefined);
+  }).catch((error) => softFailure("saga-watch-archive", error));
 }
 
 /** The watched bout as the bout reel; closing it files the result. */

@@ -81,6 +81,7 @@ import { FightLogDialog } from "./fight-log-dialog";
 import { DeckRiffle, ShuffleAnnouncer } from "./deck-shuffle";
 import { ShellHold } from "./shell-busy-hooks";
 import { currentWorldVariant } from "./world-state.ts";
+import { softFailure } from "./soft-failure.ts";
 
 const CardInspector = lazyWithRetry(() => import("./card-inspector").then((module) => ({ default: module.CardInspector })));
 /**
@@ -89,7 +90,7 @@ const CardInspector = lazyWithRetry(() => import("./card-inspector").then((modul
  */
 function usePreloadInspector() {
   useEffect(() => {
-    const load = () => { void import("./card-inspector").catch(() => undefined); };
+    const load = () => { void import("./card-inspector").catch((error) => softFailure("card-inspector-preload", error)); };
     const idle = (window as Window & { requestIdleCallback?: (run: () => void) => number }).requestIdleCallback;
     if (idle) { idle(load); return; }
     const timer = window.setTimeout(load, 1200);
@@ -436,7 +437,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
   // A save left to Auto opens here finished: Auto plays it to its end at once and the card waits (§3.7).
   useEffect(() => {
     if (!finishedAway || session.over) return;
-    try { session.runToEnd(); } catch { /* an engine fault: the bout stays open on Auto, and the player can take over */ }
+    try { session.runToEnd(); } catch (error) { softFailure("finished-away-run-to-end", error); /* an engine fault: the bout stays open on Auto, and the player can take over */ }
     afterMove();
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   // Take over from the start: once the first bell's face-off is over, focus goes to the mat's heading (§3.11).

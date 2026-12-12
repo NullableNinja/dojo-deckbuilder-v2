@@ -48,7 +48,7 @@ class CloudError extends Error {
 }
 
 function readJson<T>(storage: Deps["storage"], key: string, valid: (value: unknown) => value is T): T | null {
-  try { const value: unknown = JSON.parse(storage.getItem(key) ?? "null"); return valid(value) ? value : null; } catch { return null; }
+  try { const value: unknown = JSON.parse(storage.getItem(key) ?? "null"); return valid(value) ? value : null; } catch { /* storage blocked or the record unreadable: use the fallback */ return null; }
 }
 const isSession = (value: unknown): value is CloudSession => {
   const session = value as CloudSession;

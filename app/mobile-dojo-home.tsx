@@ -15,6 +15,7 @@ import officeArt from "./assets/locations/backdrops/office-cubicle-maze.webp";
 import storyArt from "./assets/locations/backdrops/corporate-conference-room.webp";
 import "./mobile-dojo-home.css";
 import { currentWorldFlags } from "./world-state.ts";
+import { softFailure } from "./soft-failure.ts";
 
 type HomeLead = {
   route: SiteRoute;
@@ -70,7 +71,7 @@ function useSagaDocket(): Docket | null {
   const [docket, setDocket] = useState<Docket | null>(null);
   useEffect(() => {
     let live = true;
-    import("./saga-docket").then((module) => { if (live) setDocket(module.sagaDocket()); }).catch(() => undefined);
+    import("./saga-docket").then((module) => { if (live) setDocket(module.sagaDocket()); }).catch((error) => softFailure("saga-docket-load", error));
     return () => { live = false; };
   }, []);
   return docket;

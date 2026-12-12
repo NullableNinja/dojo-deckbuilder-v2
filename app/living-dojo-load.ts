@@ -4,6 +4,7 @@
 import { useEffect, useState } from "react";
 import index from "./data/living-dojo/index.json";
 import type { CaseFile, Dossier, IndexEntry } from "./living-dojo";
+import { softFailure } from "./soft-failure.ts";
 
 const dossiers = import.meta.glob<{ default: Dossier }>("./data/living-dojo/fighters/*.json");
 const LIVING_INDEX = (index as { fighters: IndexEntry[] }).fighters;
@@ -14,13 +15,13 @@ const cache = new Map<string, Promise<Dossier | null>>();
 export function loadDossier(id: string): Promise<Dossier | null> {
   if (!cache.has(id)) {
     const load = dossiers[`./data/living-dojo/fighters/${id}.json`];
-    cache.set(id, load ? load().then((module) => module.default.schemaVersion === SUPPORTED ? module.default : null).catch(() => null) : Promise.resolve(null));
+    cache.set(id, load ? load().then((module) => module.default.schemaVersion === SUPPORTED ? module.default : null).catch((error) => { softFailure("living-dojo-dossier-load", error); return null; }) : Promise.resolve(null));
   }
   return cache.get(id)!;
 }
 
 let archive: Promise<{ caseFiles: CaseFile[]; supportingCast: { id: string; name: string; role: string; personality: string; sample: string }[] } | null> | null = null;
-const loadArchive = () => archive ??= import("./data/living-dojo/archive.json").then((module) => module.default as never).catch(() => null);
+const loadArchive = () => archive ??= import("./data/living-dojo/archive.json").then((module) => module.default as never).catch((error) => { softFailure("living-dojo-archive-load", error); return null; });
 
 /** A fighter's dossier: undefined while loading, null when there is none. */
 export function useDossier(id: string | null): Dossier | null | undefined {

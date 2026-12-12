@@ -61,7 +61,7 @@ export function readSeenPassed(): string[] | null {
   try {
     const seen: unknown = JSON.parse(visitStorage.getItem(SEEN_KEY) ?? "null");
     return Array.isArray(seen) ? seen.filter((id): id is string => typeof id === "string") : null;
-  } catch { return null; }
+  } catch { /* storage blocked or the record unreadable: use the fallback */ return null; }
 }
 
 export function rememberSeenPassed(progress: FundamentalsProgress) {

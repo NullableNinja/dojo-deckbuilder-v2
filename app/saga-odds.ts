@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { oddsKey } from "../engine/story/odds.mjs";
 import type { TableOptions } from "./engine-session";
 import type { AutoReceipt, BoutOutcome, BoutToPlay } from "./saga-bout-play";
+import { softFailure } from "./soft-failure.ts";
 
 export type Odds = { win: number; hpLost: number; runs: number };
 type Job = { type: "odds" | "play"; setup: BoutToPlay; table: TableOptions; resolve: (value: never) => void; reject: (error: Error) => void };
@@ -61,7 +62,7 @@ export function useOddsList(setups: (BoutToPlay | null)[], table: TableOptions):
       if (!setup) return;
       boutOddsOf(setup, table)
         .then((odds) => { if (live) setState((now) => now.key === key ? { ...now, odds: now.odds.map((entry, at) => (at === index ? odds : entry)) } : now); })
-        .catch(() => { if (live) setState((now) => now.key === key ? { ...now, failed: true } : now); });
+        .catch((error) => { softFailure("saga-bout-odds", error); if (live) setState((now) => now.key === key ? { ...now, failed: true } : now); });
     });
     return () => { live = false; };
   }, [key]); // eslint-disable-line react-hooks/exhaustive-deps

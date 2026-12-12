@@ -64,13 +64,14 @@ import { AgentBadge } from "./agent-badge-button";
 import { LiveBoutMount } from "./live-bout-mount";
 import { openBeforeYouGo } from "./away-events";
 import { prefetchMatchTables } from "./match-tables";
+import { softFailure } from "./soft-failure.ts";
 
 import { saveKey } from "./save-manifest.ts";
 // The game client is the largest chunk; load it only when someone opens the mat.
 const PlaytestView = lazyWithRetry(() => import("./playtest"));
 // "While you were out" and "Before you go" (docs/offline-play.md): a background helper, loaded after the page paints.
 // A failed load shows nothing rather than the new-version notice: the reports simply wait for the next visit.
-const AwayLane = lazy(() => import("./away-lane").catch(() => ({ default: (_props: { quiet?: boolean }) => null })));
+const AwayLane = lazy(() => import("./away-lane").catch((error) => { softFailure("away-reports-load", error); return ({ default: (_props: { quiet?: boolean }) => null }); }));
 const DailyBoutPage = lazyWithRetry(() => import("./daily-bout-ui"));
 const ReplayPage = lazyWithRetry(() => import("./replay-page"));
 const FriendsPage = lazyWithRetry(() => import("./friends-page"));
@@ -109,7 +110,7 @@ const CardOfTheDayLoading = () => <section className="shell home-block cotd" ari
 const loadDesk = () => import("./desk");
 const Desk = lazyWithRetry(() => loadDesk().then((module) => ({ default: module.Desk })));
 const prefetchDesk = () => {
-  const run = () => { loadDesk().catch(() => undefined); };
+  const run = () => { loadDesk().catch((error) => softFailure("desk-prefetch", error)); };
   if (typeof window.requestIdleCallback === "function") window.requestIdleCallback(run, { timeout: 4000 });
   else window.setTimeout(run, 2000);
 };
@@ -447,7 +448,7 @@ export default function CompanionApp() {
     // The shape-language card face became standard (docs/card-faces-plan.md, 4.3): once, point players who had the
     // old face to it. Settings keeps the way back; the toast is never the only route.
     // card-style.ts carries the face rules and the stamp ladder: read the one-time notice once the page is up.
-    void import("./card-style").then(({ takeCaseFileNotice }) => { if (takeCaseFileNotice()) pushToast({ kind: "note", eyebrow: "Card faces", title: "New card faces", message: "Prefer the old look? Settings → Card style → Case File.", action: { label: "Settings", onAct: () => navigate({ page: "settings" }) }, duration: 9000 }); }).catch(() => undefined);
+    void import("./card-style").then(({ takeCaseFileNotice }) => { if (takeCaseFileNotice()) pushToast({ kind: "note", eyebrow: "Card faces", title: "New card faces", message: "Prefer the old look? Settings → Card style → Case File.", action: { label: "Settings", onAct: () => navigate({ page: "settings" }) }, duration: 9000 }); }).catch((error) => softFailure("card-style-notice-load", error));
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     const handlePaperFuToast = (event: Event) => {

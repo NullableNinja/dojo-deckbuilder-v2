@@ -18,6 +18,7 @@ import { PERSON, autoController, controllerAt, controllerPolicies, isAuto, isPer
 import { AUTO_STYLES, autoStyleById } from "./auto-styles.ts";
 import { eventAllowsAuto } from "./match-events.ts";
 import { AUTO_SPEEDS, readAutoSpeed } from "./auto-battle-controls.ts";
+import { softFailure } from "./soft-failure.ts";
 
 /** `cardId` and `forgetId`: the card an option uses (a Combo draft names the Combo learned and the one it replaces). */
 type EngineOption = { id: string; label: string; cardId?: string; forgetId?: string };
@@ -347,7 +348,7 @@ export class EngineSession {
         }
       } finally { session.replaying = null; }
       return session;
-    } catch {
+    } catch (error) { softFailure("session-restore", error);
       return null;
     }
   }

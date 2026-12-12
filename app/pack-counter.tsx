@@ -28,7 +28,7 @@ type CounterAction =
   | { kind: "earn"; label: string; note: string }
   | { kind: "none"; label: string; note: string };
 
-function readSeries() { try { return visitStorage.getItem(SERIES_KEY); } catch { return null; } }
+function readSeries() { try { return visitStorage.getItem(SERIES_KEY); } catch { /* storage blocked or the record unreadable: use the fallback */ return null; } }
 function keepSeries(id: string) { try { visitStorage.setItem(SERIES_KEY, id); } catch { /* chosen for this page only */ } }
 
 /** What the counter's one button does for this series right now. */

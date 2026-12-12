@@ -8,6 +8,7 @@ import { blankDesign, cleanDesign, decodeDesign } from "../app/card-forge.ts";
 import { decodeShared, shortCode } from "../app/forge-code.ts";
 import { activeFive, emptyBinder, pictureRef, postcardKey, removeDesign, restoreDesign, saveDesign, swapFive, toggleFive } from "../app/forge-binder.ts";
 import { draftRecord, draftToOffer, draftWorthKeeping, openingDesk, readDraftFrom, writeDraftTo, writeVisitDesk } from "../app/forge-draft.ts";
+import { saveKey } from "../app/save-manifest.ts";
 
 const NOW = "2026-12-12T10:00:00.000Z";
 const seeded = (seed = 1) => () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
@@ -25,7 +26,7 @@ test("a draft waiting on the Forge home is still offered after a reload, and nev
     const pending = draftToOffer(opening.fromVisit, local, binder);
     const record = draftRecord(opening.desk, NOW);
     writeVisitDesk(session, record, Boolean(pending), binder);
-    if (!pending && !draftWorthKeeping(record, binder)) local.removeItem("dojo-deckbuilder-v2:paper-fu-forge-draft-v2");
+    if (!pending && !draftWorthKeeping(record, binder)) local.removeItem(saveKey("paper-fu-forge-draft-v2"));
     return pending;
   };
   assert.equal(visit()?.desk.design.name, "My Half-Made Card", "first visit offers the draft");

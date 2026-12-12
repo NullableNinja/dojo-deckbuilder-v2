@@ -21,7 +21,7 @@ document.documentElement.dataset.theme = theme;
 document.documentElement.style.colorScheme = theme;
 const KEY = "saga-dev-run";
 type Saved = { arcId: string; chapterId: string; seed: number; actions: RunAction[] };
-const read = (): Saved | null => { try { return JSON.parse(visitStorage.getItem(KEY) ?? "null"); } catch { return null; } };
+const read = (): Saved | null => { try { return JSON.parse(visitStorage.getItem(KEY) ?? "null"); } catch { /* storage blocked or the record unreadable: use the fallback */ return null; } };
 const write = (saved: Saved | null) => { try { if (saved) visitStorage.setItem(KEY, JSON.stringify(saved)); else visitStorage.removeItem(KEY); } catch { /* storage blocked */ } };
 
 function Harness() {

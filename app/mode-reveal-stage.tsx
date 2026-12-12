@@ -26,7 +26,7 @@ import type { SiteRoute } from "./routing";
 import "./mode-reveal.css";
 import { LAYER, TopLayer } from "./top-layer";
 
-const readRecord = () => { try { return parseRevealRecord(saveStorage.getItem(REVEAL_KEY)); } catch { return null; } };
+const readRecord = () => { try { return parseRevealRecord(saveStorage.getItem(REVEAL_KEY)); } catch { /* storage blocked or the record unreadable: use the fallback */ return null; } };
 const writeRecord = (record: RevealRecord) => {
   revealStore.set(record);
   try { saveStorage.setItem(REVEAL_KEY, JSON.stringify(record)); } catch { /* storage blocked: kept for this visit */ }

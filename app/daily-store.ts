@@ -13,7 +13,7 @@ watchRecord(KEY, () => { cached = null; for (const listener of listeners) listen
 
 export function readDailyRecord(): DailyRecord {
   if (cached) return cached;
-  try { cached = parseRecord(JSON.parse(saveStorage.getItem(KEY) ?? "null")); } catch { cached = emptyRecord(); }
+  try { cached = parseRecord(JSON.parse(saveStorage.getItem(KEY) ?? "null")); } catch { /* storage blocked or the record unreadable: use the fallback */ cached = emptyRecord(); }
   return cached;
 }
 

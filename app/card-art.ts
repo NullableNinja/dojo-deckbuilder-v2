@@ -4,7 +4,7 @@ import { presentationSlug, type ArtCard } from "./fighter-art";
 export { facingProps, fighterIllustrationUrl, fighterPortraitUrl, presentationSlug, type ArtCard } from "./fighter-art";
 
 // The base catalog's printed art (app/data/cards.json `image`): the fighters' cards and the canonical starters (older
-// tables and the Kata Problems deal them). The First Printing's other cards were retired with their art.
+// tables and the Kata Problems deal them).
 const cardArtModules = import.meta.glob<string>("./assets/cards/{characters,starters}/*.webp", { eager: true, query: "?url", import: "default" });
 
 const CARD_ART = Object.fromEntries(Object.entries(cardArtModules).map(([path, url]) => [`/cards/${path.split("/cards/")[1]}`, url]));

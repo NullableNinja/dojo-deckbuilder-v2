@@ -32,7 +32,7 @@ function visitStart(now: number) {
   } catch { /* storage blocked: this load is the visit */ }
   return now;
 }
-const readCoffee = () => { try { return parseCoffeeRecord(saveStorage.getItem(KEY)); } catch { return null; } };
+const readCoffee = () => { try { return parseCoffeeRecord(saveStorage.getItem(KEY)); } catch { /* storage blocked or the record unreadable: use the fallback */ return null; } };
 const writeCoffee = (record: CoffeeRecord) => { try { saveStorage.setItem(KEY, JSON.stringify(record)); } catch { /* storage blocked */ } };
 
 /** Home's "Coffee break?" slip: never in the first visit, only after a few finished matches, at most once a fortnight. */

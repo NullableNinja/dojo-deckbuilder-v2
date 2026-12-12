@@ -51,11 +51,11 @@ export type AwayDeps = {
 const sparringOpen = (deps: Pick<AwayDeps, "sparringOpen">) => deps.sparringOpen?.() ?? true;
 
 export function readAwayRecord(storage: Store | null): AwayRecord {
-  try { return readAway(JSON.parse(storage?.getItem(AWAY_KEY) ?? "null"), AWAY_RULES.maxReports) as AwayRecord; } catch { return readAway(null) as AwayRecord; }
+  try { return readAway(JSON.parse(storage?.getItem(AWAY_KEY) ?? "null"), AWAY_RULES.maxReports) as AwayRecord; } catch { /* storage blocked or the record unreadable: use the fallback */ return readAway(null) as AwayRecord; }
 }
 
 function writeAwayRecord(record: AwayRecord, storage: Store | null) {
-  try { storage?.setItem(AWAY_KEY, JSON.stringify(record)); return true; } catch { return false; }
+  try { storage?.setItem(AWAY_KEY, JSON.stringify(record)); return true; } catch { /* storage blocked or the record unreadable: use the fallback */ return false; }
 }
 
 /**
