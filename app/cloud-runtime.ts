@@ -4,10 +4,10 @@
 import { useSyncExternalStore } from "react";
 import { CAREER_KEY, careerStore } from "./career.ts";
 import { cloudConfig, withoutTokenFragment } from "./cloud-config.ts";
-import { SYNC_MESSAGES, syncMessage, syncOnce, travelsToCloud, type SyncDevice, type SyncResult } from "./cloud-sync.ts";
+import { SYNC_MESSAGES, syncMessage, syncOnce, travelsToCloud, type StoreFailure, type SyncDevice, type SyncResult } from "./cloud-sync.ts";
 import type { Provider, SupabaseCloud } from "./cloud-supabase.ts";
 import { ACCOUNT_ONLY_RECORDS, recordName } from "./save-manifest.ts";
-import { applyRecords, listRecords, noticeOutsideWrites, onSaveChange, readStamps, saveKey, saveStorage, visitStorage } from "./save-store.ts";
+import { applyRecords, listRecords, noticeOutsideWrites, onSaveChange, readStamps, saveKey, saveStorage, visitStorage, watchAccountSwitches } from "./save-store.ts";
 import type { ToastInput } from "./paper-toast-context.ts";
 import { entitlements, KNOWN_ENTITLEMENTS, safePhotoUrl, type Entitlement } from "./account-identity.ts";
 
@@ -92,7 +92,7 @@ export function syncNow(): Promise<SyncResult | null> {
       const session = identityRead ? await api.session() : await api.identity();
       identityRead = true;
       if (epoch !== sessionEpoch) return null;
-      if (!session) { await letGo(null, null); return null; }
+      if (!session) { await letGo("signed-out", null); return null; }
       // Only this account's own records may meet its cloud save: switch to its slot first, or wait on the guest offer.
       let entry: Awaited<ReturnType<typeof enterSlot>>;
       try { entry = await enterSlot(session.userId); } catch { setStatus({ state: "attention", email: session.email, provider: session.provider, message: SLOTS_FULL }); return null; }
@@ -104,10 +104,11 @@ export function syncNow(): Promise<SyncResult | null> {
       const result = await syncOnce(api.backend, device);
       if (epoch !== sessionEpoch) return null;
       lastRun = Date.now();
-      if (result.status === "signed-out") { await api.signOut(); await letGo(syncMessage(result), session.userId); return result; }
+      if (result.status === "signed-out") { await api.signOut(); await letGo("signed-out", session.userId); return result; }
       if (result.status === "synced" || result.status === "up-to-date") {
         const at = new Date().toISOString();
-        try { saveStorage.setItem(SYNC_RECORD, JSON.stringify({ at, revision: result.revision })); } catch { /* storage full */ }
+        // `account`: whose records these are, should the owner record of app/account-slots.ts ever be missing.
+        try { saveStorage.setItem(SYNC_RECORD, JSON.stringify({ at, revision: result.revision, account: session.userId })); } catch { /* storage full */ }
         setStatus({ state: "synced", lastSynced: at, message: null });
       } else {
         setStatus({ state: result.status === "offline" ? "offline" : "attention", message: syncMessage(result) });
@@ -154,6 +155,14 @@ export function startCloud(onToast: (input: ToastInput) => void) {
   if (started || !cloudConfig || typeof window === "undefined") return;
   started = true;
   toast = onToast;
+  // Another tab signing in or out swaps the records in use: this tab drops what it holds in memory and reads them again.
+  watchAccountSwitches(() => window.location.reload());
+  // A sign-out the service made reloaded the page: say why, once.
+  const note = takeSignedOutNote();
+  if (note) {
+    setStatus({ state: "signed-out", message: note });
+    toast({ kind: "warning", eyebrow: "Your saves", title: "You were signed out", message: `${note} Your progress on this device is safe.`, duration: 8000 });
+  }
   const cleaned = withoutTokenFragment(window.location.href);
   if (cleaned) window.history.replaceState(null, "", cleaned);
   onSaveChange(({ name }) => { if (hasSession() && travelsToCloud(name)) schedule(AFTER_CHANGE_MS); });
@@ -243,24 +252,59 @@ export async function emailSignInLink(email: string) { await (await cloud()).ema
  * The device lets go of the account (Sign out, Delete my account, or the service saying the session is gone): a sync
  * still running puts nothing back, and the account's own records (the picture) leave with it.
  */
-export function forgetAccountHere(message: string | null = null) {
+export function forgetAccountHere(message: string | null = null, account: string | null = lastAccountHere()) {
   sessionEpoch += 1;
   if (timer !== null) { window.clearTimeout(timer); timer = null; }
-  try { saveStorage.removeItem(SYNC_RECORD); } catch { /* storage blocked */ }
+  try {
+    saveStorage.removeItem(SYNC_RECORD);
+    // Only the note of whose records these were stays (app/account-slots.ts): never offered to the next account as a guest's.
+    if (account) saveStorage.setItem(SYNC_RECORD, JSON.stringify({ account }));
+  } catch { /* storage blocked */ }
   applyRecords(Object.fromEntries(ACCOUNT_ONLY_RECORDS.map((name) => [name, null])));
   entitlements.set([]);
   setStatus({ state: "signed-out", email: null, provider: null, photo: null, lastSynced: null, message, offerWaiting: false });
 }
+/** The account last signed in here: the one noted by the last sync, else the kept session's. */
+function lastAccountHere(): string | null {
+  for (const [key, field] of [[SYNC_RECORD, "account"], [saveKey("cloud-session-v1"), "userId"]] as const) {
+    try {
+      const value = (JSON.parse(saveStorage.getItem(key) ?? "null") as Record<string, unknown> | null)?.[field];
+      if (typeof value === "string" && value) return value;
+    } catch { /* unreadable: try the next */ }
+  }
+  return null;
+}
+
+const SIGNED_OUT_NOTE = saveKey("cloud-signed-out");
+/** Carry why the device signed out across the reload that follows (this tab only). Only a reason, never words. */
+export function rememberSignedOutNote(reason: StoreFailure) { try { visitStorage.setItem(SIGNED_OUT_NOTE, reason); } catch { /* storage blocked: the page reloads without it */ } }
+/** The carried note in the site's own words, once; null when there is none. */
+export function takeSignedOutNote(): string | null {
+  try {
+    const reason = visitStorage.getItem(SIGNED_OUT_NOTE);
+    if (reason === null) return null;
+    visitStorage.removeItem(SIGNED_OUT_NOTE);
+    return reason === "signed-out" ? SYNC_MESSAGES["signed-out"] : null;
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Forget the account here, then put its records away in its slot and bring the guest's back (app/account-slots.ts):
  * the page reloads in guest state. `account`: the session's account, for a device that never recorded an owner. When
  * the slot cannot be written (storage full) the records stay in use, still marked as the account's, so they never
  * merge into another account; the next sign-in tries the switch again.
  */
-async function letGo(message: string | null, account: string | null) {
-  forgetAccountHere(message);
+async function letGo(reason: "signed-out" | null, account: string | null) {
+  const owner = account ?? lastAccountHere();
+  forgetAccountHere(reason ? SYNC_MESSAGES[reason] : null, owner);
   try {
-    if ((await accountSlots()).leaveAccount(account)) { careerStore.reload(); window.location.reload(); }
+    if ((await accountSlots()).leaveAccount(owner)) {
+      careerStore.reload();
+      if (reason) rememberSignedOutNote(reason);
+      window.location.reload();
+    }
   } catch { /* storage full: see above */ }
 }
 export async function signOut() {

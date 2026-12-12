@@ -22,7 +22,7 @@ import { CLOUD_RECORD_NAME, CLOUD_SAVE_MAX_BYTES, cloudSaveProblem } from "./clo
 
 export type CloudSave = { format: "paper-fu-profile"; version: 1; savedAt: string; keys: Record<string, string>; stamps: SaveStamps };
 export type CloudRow = { save: CloudSave; revision: number; updatedAt: string };
-type StoreFailure = "conflict" | "rate-limited" | "too-large" | "offline" | "signed-out" | "refused" | "outdated";
+export type StoreFailure = "conflict" | "rate-limited" | "too-large" | "offline" | "signed-out" | "refused" | "outdated";
 /** `problem`: what was wrong, in plain words, when the site knows (app/cloud-save-rules.ts). */
 export type StoreResult = { ok: true; row: CloudRow } | { ok: false; reason: StoreFailure; problem?: string };
 

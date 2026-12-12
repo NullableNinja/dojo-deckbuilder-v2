@@ -1,9 +1,8 @@
 # Paper-Fu, round 2: your brief
 
-> **Owner's settings for this round** (the owner edits these two lines before pasting):
-> - Librarian Lin (request #1, item 4): **skip**. Write her only if this line says "Lin: yes".
-> - Repository: `NullableNinja/dojo-deckbuilder`. If the owner says the repo has moved, use
->   `NullableNinja/dojo-deckbuilder` in every link instead; the `-v2` repo becomes a read-only archive.
+> **Owner's settings for this round** (set by the owner on Dec 12):
+> - Librarian Lin (request #1, item 4): **Lin: yes**. Write her ability as a fourth errata card.
+> - Repository: `NullableNinja/dojo-deckbuilder` (the game moved here on Dec 12; the `-v2` repo is retired).
 
 ## 1. Who you are on this team
 

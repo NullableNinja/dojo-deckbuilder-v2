@@ -15,7 +15,7 @@
 //
 // Framework-free and synchronous, like the browser storage it wraps. Blocked storage behaves like the browser:
 // reads give null, writes throw, and every caller already catches.
-import { autoStyleRecord, isExported, isHeavy, isSynced, LEGACY_SAVE_PREFIX, legacyAutoStyleRecord, recordName, SAVE_PREFIX, SAVE_RECORDS, saveKey, type SaveArea } from "./save-manifest.ts";
+import { autoStyleRecord, isExported, isHeavy, isSynced, LEGACY_SAVE_PREFIX, legacyAutoStyleRecord, movesWithPlayer, recordName, SAVE_PREFIX, SAVE_RECORDS, saveKey, type SaveArea } from "./save-manifest.ts";
 import { softFailure } from "./soft-failure.ts";
 
 export { SAVE_PREFIX, saveKey };
@@ -200,6 +200,53 @@ export function moveSavePrefix(backend: StorageBackend | null): string[] {
 /** The prefix move for both areas: the device's records and this tab's visit records (a reload across the update). */
 export function moveSavePrefixes() { moveSavePrefix(providers.local()); moveSavePrefix(providers.visit()); }
 
+// ---------- Account switches in another tab ----------
+//
+// Signing in or out swaps the player records in use (app/account-slots.ts) and writes down whose they are in
+// `paper-fu-slots-v1`. Another open tab still holds the previous player's records in memory: from the moment the
+// marker changes under it, that tab may no longer write player records (a write throws, as on blocked storage, and
+// every caller already catches) and it reloads. Device records (settings, bookkeeping) are nobody's and still write.
+
+const SLOTS_KEY = `${SAVE_PREFIX}paper-fu-slots-v1`;
+/** The marker as this tab last saw it, or undefined while nothing watches (Node tests, a build without sign-in). */
+let slotsSeen: string | null | undefined;
+const switchListeners = new Set<() => void>();
+const readMarker = (backend: StorageBackend) => { try { return backend.getItem(SLOTS_KEY); } catch { return slotsSeen ?? null; } };
+
+/** True (and every watcher told) when another tab changed whose records are in use since this tab looked. */
+function switchedElsewhere(backend: StorageBackend) {
+  if (slotsSeen === undefined || readMarker(backend) === slotsSeen) return false;
+  for (const listener of switchListeners) { try { listener(); } catch { /* a listener never breaks a save */ } }
+  return true;
+}
+/** A write this tab makes to the marker is its own switch, not another tab's. */
+function noteOwnMarker(key: string, backend: StorageBackend) { if (key === SLOTS_KEY && slotsSeen !== undefined) slotsSeen = readMarker(backend); }
+
+/**
+ * Hear when another tab switches accounts (its storage event, or a write here finding the marker changed), and refuse
+ * this tab's player-record writes from then on. Returns the unsubscribe function.
+ */
+export function watchAccountSwitches(onSwitch: () => void) {
+  const backend = providers.local();
+  slotsSeen = backend ? readMarker(backend) : null;
+  switchListeners.add(onSwitch);
+  const onStorage = (event: StorageEvent) => { if (event.key === SLOTS_KEY && event.newValue !== slotsSeen) onSwitch(); };
+  const browser = typeof window !== "undefined" && typeof window.addEventListener === "function";
+  if (browser) window.addEventListener("storage", onStorage);
+  return () => {
+    switchListeners.delete(onSwitch);
+    if (browser) window.removeEventListener("storage", onStorage);
+    if (!switchListeners.size) slotsSeen = undefined;
+  };
+}
+
+const ANOTHER_TAB = "Another tab switched accounts: this page reloads before it saves.";
+/** Refuse a player-record write once another tab has switched accounts. */
+function guardPlayerWrite(key: string, backend: StorageBackend) {
+  const name = recordName(key);
+  if (name !== null && movesWithPlayer(name) && switchedElsewhere(backend)) throw new Error(ANOTHER_TAB);
+}
+
 // ---------- The two stores ----------
 
 type SaveStorage = StorageBackend & { readonly available: boolean };
@@ -226,16 +273,19 @@ function areaStorage(area: SaveArea): SaveStorage {
     },
     setItem(key: string, value: string) {
       const target = required();
+      if (area === "local") guardPlayerWrite(key, target);
       // Writing the text a record already holds is not a change: it keeps the change time of the last real one, so an
       // older choice written again (a page saving what it loaded) never reads as newer than a choice made on another
       // device (decision 307).
       const unchanged = target.getItem(key) === value;
       // Call the method on the store itself: the live mat's effects watch `localStorage.setItem` for the match record.
       target.setItem(key, value);
+      if (area === "local") noteOwnMarker(key, target);
       if (!unchanged) afterChange(area, target, key, false);
     },
     removeItem(key: string) {
       const target = required();
+      if (area === "local") guardPlayerWrite(key, target);
       const had = target.getItem(key) !== null;
       target.removeItem(key);
       if (had) afterChange(area, target, key, true);
@@ -276,6 +326,7 @@ export function applyRecords(records: Record<string, string | null>, stamps: Sav
   if (!backend) return [];
   const written: string[] = [];
   for (const [name, value] of Object.entries(records)) {
+    if (movesWithPlayer(name) && switchedElsewhere(backend)) continue; // another tab switched accounts: see above
     try {
       if (value === null) backend.removeItem(saveKey(name));
       else backend.setItem(saveKey(name), value);

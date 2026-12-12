@@ -30,7 +30,7 @@ test("signing out takes the account-only picture off the device, so the next acc
   assert.deepEqual(entitlements.get(), []);
   const signOut = runtime.slice(runtime.indexOf("export async function signOut"), runtime.indexOf("export async function downloadCloudData"));
   assert.match(signOut, /await \(await cloud\(\)\)\.signOut\(\);\n\s+await letGo\(null, account\);/, "Sign out forgets the account, then puts its records away");
-  assert.match(runtime, /async function letGo[^]*?forgetAccountHere\(message\);[^]*?leaveAccount\(account\)[^]*?window\.location\.reload\(\)/);
+  assert.match(runtime, /async function letGo[^]*?forgetAccountHere\(reason \? SYNC_MESSAGES\[reason\] : null, owner\);[^]*?leaveAccount\(owner\)[^]*?window\.location\.reload\(\)/);
   const remove = runtime.slice(runtime.indexOf("export async function deleteCloudAccount"), runtime.indexOf("export async function answerGuestOffer"));
   assert.match(remove, /deleteAccount\(\);\n\s+forgetAccountHere\(\);\n\s+try \{ if \(slots\.dropAccount\(account\)\)/, "Delete forgets the account, then drops its records and slot");
 });
@@ -46,7 +46,7 @@ test("only the signed-in account's own records meet its cloud save: the slot swi
 });
 
 test("a sync the service refuses as signed out forgets the kept session instead of showing the account", () => {
-  assert.match(runtime, /if \(result\.status === "signed-out"\) \{ await api\.signOut\(\); await letGo\(syncMessage\(result\), session\.userId\); return result; \}/);
+  assert.match(runtime, /if \(result\.status === "signed-out"\) \{ await api\.signOut\(\); await letGo\("signed-out", session\.userId\); return result; \}/);
 });
 
 test("a sign-out during a running sync wins: the sync puts back no status, entitlement or last-synced record", () => {
