@@ -45,6 +45,8 @@ export const SAVE_RECORDS: readonly SaveRecordSpec[] = [
     "paper-fu-forge-field-v1", "paper-fu-forge-workshop-v1", "paper-fu-rules-certified-v1", "ddb-saved-teams",
   ]),
   ...local("progress", ["paper-fu-postcards-v1", "paper-fu-replays-v1"], { heavy: true }),
+  // Time away (app/away.ts): the away clock, the drilled fighter, sparring reports waiting and the last sheet's slip.
+  ...local("progress", ["paper-fu-away-v1"]),
   ...local("setting", [
     "paper-fu-theme", "paper-fu-user-profile-v1", "paper-fu-sound-v1", "paper-fu-edition-v1", "ddb-experiments",
     "paper-fu-card-layout-v1", "paper-fu-commentary-v1", "paper-fu-field-test-watch", "ddb-field-settings",

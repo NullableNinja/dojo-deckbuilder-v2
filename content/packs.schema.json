@@ -271,6 +271,18 @@
             }
           }
         },
+        "paidTimeOff": {
+          "type": "object",
+          "description": "Paid Time Off (engine/paid-time-off.mjs, docs/proposals/progression-plan.md section 3.2): a bank built by whole hours away and spent only on hand-played Merit.",
+          "required": ["summary", "perHour", "bank", "bonus"],
+          "additionalProperties": false,
+          "properties": {
+            "summary": { "type": "string" },
+            "perHour": { "type": "integer", "minimum": 0 },
+            "bank": { "type": "integer", "minimum": 0 },
+            "bonus": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        },
         "jobBoard": {
           "type": "object",
           "description": "The Job Board's contract fees by tier, paid once per contract per day (engine/collection.mjs applyJobBoard).",

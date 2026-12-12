@@ -16,6 +16,7 @@ import secondPrintingCollectible from "../content/editions/second-printing/colle
 import cardStamps from "../content/card-stamps.json" with { type: "json" };
 import { CAREER_SCHEMA, createEconomy } from "../engine/collection.mjs";
 import { readTimesheet } from "../engine/timesheet.mjs";
+import { readPaidTimeOff } from "../engine/paid-time-off.mjs";
 import { saveStorage } from "./save-store.ts";
 
 export const CAREER_KEY = "dojo-deckbuilder-v2:paper-fu-career-v1";
@@ -52,21 +53,28 @@ export type CareerState = {
   capped?: Record<string, { day: string | null; merit: number }>;
   /** The Timesheet (engine/timesheet.mjs): one daily ledger for Merit earned without the player. */
   timesheet?: TimesheetLedger;
+  /** Paid Time Off (engine/paid-time-off.mjs): Merit banked by hours away, spent only on hand-played matches. */
+  pto?: { bank: number };
 };
 /** Who played a match: its turns, those Auto played, and those Auto finished while nobody watched (Skip, away). */
 export type TurnControl = { turns: number; autoTurns: number; unwatchedTurns?: number };
 /** Where unattended Merit came from (content/packs.json earnRules.timesheet.sources). */
 export type TimesheetSource = "ladder-auto" | "auto-continue" | "offline" | "unwatched";
 export type TimesheetLedger = { day: string | null; used: number; carried: number; bySource: Partial<Record<TimesheetSource, number>> };
+/** A sheet of offline sparring reports to file (engine/away.mjs): its id, and each report's result. */
+export type SparringSheetFiling = { sheetId: string; reports: { won: boolean }[]; difficulty?: string };
+/** The Paid Time Off bank: what is banked, the cap, what an hour away adds, and the bonus on hand-played Merit. */
+export type PaidTimeOffStatus = { bank: number; cap: number; perHour: number; bonus: number };
 /** The brass meter's numbers: "Timesheet 310 / 750 today (+2 days banked)". */
 export type TimesheetStatus = { day: string | null; allowance: number; used: number; leftToday: number; carried: number; bankedDays: number; bankCap: number; available: number; full: boolean; bySource: Partial<Record<TimesheetSource, number>> };
 export type Reward = { kind: string; count?: number; pack?: string; catalogId?: string; name?: string; id?: string; choiceGroup?: string; edition?: string; slot?: number };
 /**
  * `turns`, `autoTurns`, `unwatchedTurns` and `rate`: the "auto-share" line, how much of the match Auto played and the
  * Merit rate it set. `source`, `charged`, `asked`, `short`, `unpaid`, `used`, `allowance` and `carried`: the
- * "timesheet" line, what was charged to the Timesheet, what did not fit, and the meter after it.
+ * "timesheet" line, what was charged to the Timesheet, what did not fit, and the meter after it. `bank`: the
+ * "paid-time-off" line, what Paid Time Off is left after this match drew its bonus.
  */
-export type PayrollLine = { id: string; merit: number; tickets: number; stubs: number; times?: number; cap?: number; tier?: string; dispatched?: boolean; multiplier?: { kind: "difficulty" | "stage" | "effort"; key: string; value: number } | null; turns?: number; autoTurns?: number; unwatchedTurns?: number; rate?: number; source?: TimesheetSource; charged?: number; asked?: number; short?: number; unpaid?: boolean; used?: number; allowance?: number; carried?: number };
+export type PayrollLine = { id: string; merit: number; tickets: number; stubs: number; times?: number; cap?: number; tier?: string; dispatched?: boolean; multiplier?: { kind: "difficulty" | "stage" | "effort"; key: string; value: number } | null; turns?: number; autoTurns?: number; unwatchedTurns?: number; rate?: number; source?: TimesheetSource; charged?: number; asked?: number; short?: number; unpaid?: boolean; used?: number; allowance?: number; carried?: number; bank?: number; wins?: number };
 export type StampEarned = { key: string; stamp: string; unlocks: string };
 export type StampRung = { id: string; name: string; plays: number; wins: number; unlocks: string };
 export type Payroll = {
@@ -151,6 +159,12 @@ export type Economy = {
   /** The Timesheet on `day` ("YYYY-MM-DD"), or null without Timesheet rules. */
   timesheet(state: CareerState, day: string | null): TimesheetStatus | null;
   timesheetRules: { dailyMerit: number; carryDays: number; sources: Record<string, { label: string; dayShare?: number }> } | null;
+  /** The Paid Time Off bank and its rules, or null without them. */
+  paidTimeOff(state: CareerState): PaidTimeOffStatus | null;
+  /** Bank whole hours away as Paid Time Off, up to the cap. */
+  applyPaidTimeOffHours(state: CareerState, hours: number): { state: CareerState; credited: number };
+  /** File a sheet of offline sparring reports once, charged to the Timesheet's offline share. */
+  applySparringSheet(state: CareerState, sheet: SparringSheetFiling & { day?: string | null; at?: string | null }): { state: CareerState; payroll: Payroll; perReport: number[] };
   manifest(state: CareerState): Manifest;
   poolIsPlayable(catalogIds: string[]): boolean;
   resolveMatchPool(manifests: Manifest[]): string[] | null;
@@ -292,6 +306,8 @@ export function normalizeState(raw: Record<string, unknown>): CareerState {
     openDojo: raw.openDojo === true,
     // A career from before the Timesheet has only the old auto-battle cap: it reads as today's use, with no carry.
     timesheet: readTimesheet(raw.timesheet, raw.capped) as TimesheetLedger,
+    // A career from before Paid Time Off has nothing banked.
+    ...(raw.pto ? { pto: readPaidTimeOff(raw.pto) } : {}),
   };
 }
 
@@ -474,6 +490,35 @@ export function createCareerStore({ storage, now = () => new Date(), random = Ma
     timesheet(): TimesheetStatus | null {
       const current = get();
       return current.state ? economy.timesheet(current.state, localDay(now())) : null;
+    },
+    /** The Paid Time Off bank, or null without a career. */
+    paidTimeOff(): PaidTimeOffStatus | null {
+      const current = get();
+      return current.state ? economy.paidTimeOff(current.state) : null;
+    },
+    /** Bank whole hours away as Paid Time Off (app/away.ts). Returns what was added. */
+    creditPaidTimeOff(hours: number): number {
+      let credited = 0;
+      update((state) => {
+        const banked = economy.applyPaidTimeOffHours(state, hours);
+        credited = banked.credited;
+        return banked.state;
+      });
+      return credited;
+    },
+    /** File a sheet of offline sparring reports once (app/away.ts). `perReport`: what each report was paid. */
+    recordSparringSheet(sheet: SparringSheetFiling): { payroll: Payroll; perReport: number[] } {
+      const current = get();
+      const none = (reason: Payroll["reason"]) => ({ payroll: emptyPayroll(reason), perReport: sheet.reports.map(() => 0) });
+      if (current.status !== "career" || !current.state) return none(current.status === "everything" ? "unlock-everything" : "no-career");
+      let filed = none("no-career");
+      update((state) => {
+        const date = now();
+        const paid = economy.applySparringSheet(state, { ...sheet, day: localDay(date), at: date.toISOString() });
+        filed = { payroll: paid.payroll, perReport: paid.perReport };
+        return paid.state;
+      });
+      return filed;
     },
     /** File the Quarterly Review milestones this week's damage reaches, once each (packs.json earnRules.weeklyBoss). */
     recordWeeklyBoss(result: { week: string; damage: number }): Payroll {

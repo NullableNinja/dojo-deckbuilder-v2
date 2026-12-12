@@ -30,3 +30,23 @@ export function timesheetLineWords(line: Pick<PayrollLine, "source" | "charged" 
   if ((line.short ?? 0) > 0) return `Timesheet full · ${label}: ${line.short} Merit not paid (${meter})`;
   return `Timesheet · ${label}: ${line.charged ?? 0} Merit charged (${meter})`;
 }
+
+/** The payroll's "paid-time-off" line: the bonus hand play drew from the bank, and what is left. */
+export const paidTimeOffLineWords = (line: Pick<PayrollLine, "bank">) => `Paid Time Off bonus · ${line.bank ?? 0} left in the bank`;
+
+/** "Paid Time Off 240 / 720: your next hand-played bouts pay +50% Merit." */
+export function paidTimeOffWords(status: { bank: number; cap: number; bonus: number }) {
+  const bonus = `+${Math.round(status.bonus * 100)}%`;
+  if (status.bank <= 0) return `Paid Time Off: none banked. Each hour away banks some; hand-played bouts then pay ${bonus} Merit.`;
+  return `Paid Time Off ${status.bank} / ${status.cap}${status.bank >= status.cap ? " (full)" : ""}: your next hand-played bouts pay ${bonus} Merit until it is spent.`;
+}
+
+/**
+ * Offline sparring's own daily share on the "While you were out" sheet: "Sparring pays up to 250 Merit a day." When
+ * the share was full, what the bouts earned past it, and that the next day's share starts fresh.
+ */
+export function offlineShareWords({ share, short }: { share: number; short: number }) {
+  const cap = `Sparring pays up to ${share} Merit a day.`;
+  if (short <= 0) return cap;
+  return `${cap} That day's share filled up, so the other ${short} Merit these bouts earned was not paid. The next day starts fresh, and every report still counts.`;
+}

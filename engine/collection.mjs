@@ -12,6 +12,7 @@ import { Rng } from "./rng.mjs";
 export const CAREER_SCHEMA = 1;
 import { mergeUsage, recordPlays, stampLadder, stampsOf } from "./card-stamps.mjs";
 import { chargeTimesheet, mergeTimesheets, readTimesheet, timesheetStatus, validateTimesheetRules } from "./timesheet.mjs";
+import { creditPaidTimeOff, mergePaidTimeOff, readPaidTimeOff, spendPaidTimeOff, validatePaidTimeOffRules } from "./paid-time-off.mjs";
 const TICKET = "booster-ticket";
 const STUB = "ticket-stub";
 const ZONES = ["High", "Mid", "Low"];
@@ -19,6 +20,17 @@ const ZONES = ["High", "Mid", "Low"];
 const cardZones = (card) => (String(card.zone ?? "").trim() === "Any" ? ZONES : String(card.zone ?? "").split(/,\s*/).filter((zone) => ZONES.includes(zone)));
 const sortedUnique = (values) => [...new Set(values)].sort();
 const wholeMerit = (value) => Math.round(value);
+/** `total` split over `weights` in proportion, in whole numbers that add up to it (largest remainder, ties to the earlier). */
+export function shareOut(total, weights) {
+  const sum = weights.reduce((acc, weight) => acc + weight, 0);
+  if (sum <= 0 || total <= 0) return weights.map(() => 0);
+  const exact = weights.map((weight) => (total * weight) / sum);
+  const parts = exact.map(Math.floor);
+  let left = total - parts.reduce((acc, part) => acc + part, 0);
+  const order = exact.map((value, index) => [value - Math.floor(value), index]).sort((a, b) => b[0] - a[0] || a[1] - b[1]);
+  for (const [, index] of order) { if (left <= 0) break; parts[index] += 1; left -= 1; }
+  return parts;
+}
 
 /**
  * Bind the economy to one packs.json and one card catalog. Everything is precomputed once, so the
@@ -54,6 +66,8 @@ export function createEconomy(packs, cards, stamps = null) {
   const earn = packs.earnRules;
   const timesheetRules = earn.timesheet ?? null;
   if (timesheetRules) { const errors = validateTimesheetRules(timesheetRules); if (errors.length) throw new Error(errors.join("; ")); }
+  const ptoRules = earn.paidTimeOff ?? null;
+  if (ptoRules) { const errors = validatePaidTimeOffRules(ptoRules); if (errors.length) throw new Error(errors.join("; ")); }
   const stubRate = earn.currencies.find((currency) => currency.id === STUB)?.exchangeRate ?? 3;
   const foilRules = packs.boosterRules.foil ?? null;
 
@@ -444,6 +458,25 @@ export function createEconomy(packs, cards, stamps = null) {
   /** The split a receipt keeps: turns, Auto turns, and the unwatched ones when there were any. */
   const receiptControl = ({ turns, autoTurns, unwatchedTurns }) => ({ turns, autoTurns, ...(unwatchedTurns ? { unwatchedTurns } : {}) });
 
+  // ---- Paid Time Off (engine/paid-time-off.mjs): banked while away, spent only by hand play -------------------------
+  /** The bank and its rules, for Home and the "While you were out" slip (null without Paid Time Off rules). */
+  const paidTimeOff = (state) => (ptoRules ? { bank: readPaidTimeOff(state.pto).bank, cap: ptoRules.bank, perHour: ptoRules.perHour, bonus: ptoRules.bonus } : null);
+  /** Bank `hours` whole hours away. Returns { state, credited }. */
+  function applyPaidTimeOffHours(state, hours) {
+    if (!ptoRules || unlockEverything) return { state, credited: 0 };
+    const { pto, credited } = creditPaidTimeOff(state.pto, ptoRules, hours);
+    return { state: credited ? { ...state, pto } : state, credited };
+  }
+  /** The payroll's "paid-time-off" line for a hand-played match, and the bank after it (null when nothing is spent). */
+  function paidTimeOffLine(state, lines, autoShare) {
+    if (!ptoRules) return null;
+    const turns = autoShare.line?.turns ?? 0;
+    const selfShare = turns ? (turns - autoShare.line.autoTurns) / turns : 1;
+    const merit = lines.reduce((sum, line) => sum + line.merit, 0);
+    const { pto, spent } = spendPaidTimeOff(state.pto, ptoRules, { merit, selfShare });
+    return spent > 0 ? { pto, line: { id: "paid-time-off", merit: spent, tickets: 0, stubs: 0, bank: pto.bank } } : null;
+  }
+
   /** The Timesheet source of a match played wholly without its player: the receipt's own (auto-continue, a sparring report), else its table's (a Ladder auto-battle). */
   const unattendedSource = (receipt) => receipt.timesheet?.source ?? tableEntry(receipt.table).timesheet ?? null;
 
@@ -494,6 +527,10 @@ export function createEconomy(packs, cards, stamps = null) {
     const day = receipt.day ?? null;
     const parts = unattended ? lines.map((line) => line.merit) : unwatchedParts(lines, autoShare);
     const charged = chargeLines(state, lines, parts, { day, source: unattended ?? "unwatched", unpaid: Boolean(unattended && receipt.timesheet?.unpaid) });
+    // Paid Time Off (engine/paid-time-off.mjs): a match played by hand draws its bonus from the bank, scaled by the
+    // share of turns played by hand. A match played wholly without its player never touches it.
+    const pto = unattended ? null : paidTimeOffLine(state, lines, autoShare);
+    if (pto) lines.push(pto.line);
     if (autoShare.line) lines.push(autoShare.line);
     if (charged.line) lines.push(charged.line);
 
@@ -510,6 +547,7 @@ export function createEconomy(packs, cards, stamps = null) {
       stats: { wins: state.stats.wins + (won ? 1 : 0), losses: state.stats.losses + (won ? 0 : 1), byMode: { ...state.stats.byMode, [receipt.mode]: { wins: byMode.wins + (won ? 1 : 0), losses: byMode.losses + (won ? 0 : 1) } } },
       receipts: [...state.receipts, { matchId: receipt.matchId, mode: receipt.mode, result: receipt.result, merit, tickets, stubs, at: receipt.at ?? null, ...(autoShare.line ? { control: receiptControl(autoShare.line) } : {}), ...(charged.line ? { source: charged.line.source } : {}) }].slice(-100),
       ...charged.fields,
+      ...(pto ? { pto: pto.pto } : {}),
     };
     // Card stamps (content/card-stamps.json): the cards played in a match that pays climb their ladders; a Gold
     // Seal files that card's foil printing. A match played without its player stamps nothing.
@@ -575,6 +613,43 @@ export function createEconomy(packs, cards, stamps = null) {
     return {
       state: settled.state,
       payroll: { eligible: true, reason: null, stamps: [], lines, merit, tickets, stubs, levelBefore: level, levelAfter: levelFor(settled.state.merit), levels: settled.report.levels, stubsExchanged: settled.report.stubsExchanged, ticketsConverted: settled.report.ticketsConverted, meritFromTickets: settled.report.meritFromTickets, unlocked: { characters: fresh("characters"), bosses: fresh("bosses") } },
+    };
+  }
+
+  /**
+   * A sheet of offline sparring reports (docs/proposals/progression-plan.md §3.2, engine/away.mjs), filed once as
+   * `away:<sheetId>`. Each report pays its result at the auto-battle table's rate and difficulty, with no bonuses, and
+   * the sheet is charged to the Timesheet's "offline" source, so time away never pays past that source's share of the
+   * day. Merit only: no Booster Tickets, Ticket Stubs, card stamps, streak or match record. `perReport` spreads what was
+   * paid over the reports in proportion to what each earned (largest remainder), for the "While you were out" sheet.
+   */
+  function applySparringSheet(state, { sheetId, reports, difficulty = "certified", day = null, at = null }) {
+    const receiptId = `away:${sheetId}`;
+    const none = (reason) => ({ ...noGrant(state, reason), perReport: reports.map(() => 0) });
+    if (unlockEverything) return none("unlock-everything");
+    if (!reports.length) return none("too-short");
+    if (state.receipts.some((entry) => entry.matchId === receiptId)) return none("already-paid");
+    const rate = (earn.difficultyMeritMultipliers[difficulty] ?? 1) * tableShare("auto-battle");
+    const earned = reports.map((report) => wholeMerit((earn.matchResults[report.won ? "win" : "loss"].merit ?? 0) * rate));
+    const wins = reports.filter((report) => report.won).length;
+    const lines = [{ id: "sparring-reports", merit: earned.reduce((sum, merit) => sum + merit, 0), tickets: 0, stubs: 0, times: reports.length, wins }];
+    const charged = chargeLines(state, lines, [lines[0].merit], { day, source: "offline" });
+    if (charged.line) lines.push(charged.line);
+    const merit = lines[0].merit;
+    const before = unlockedRoster(state);
+    const settled = settle({
+      ...state,
+      merit: state.merit + merit,
+      receipts: [...state.receipts, { matchId: receiptId, mode: "sparring", result: `${wins}-${reports.length - wins}`, merit, tickets: 0, stubs: 0, at, ...(charged.line ? { source: "offline" } : {}) }].slice(-100),
+      ...charged.fields,
+    });
+    const after = unlockedRoster(settled.state);
+    const fresh = (key) => [...after[key]].filter((id) => !before[key].has(id));
+    const level = levelFor(state.merit);
+    return {
+      state: settled.state,
+      perReport: shareOut(merit, earned),
+      payroll: { eligible: true, reason: null, stamps: [], lines, merit, tickets: 0, stubs: 0, levelBefore: level, levelAfter: levelFor(settled.state.merit), levels: settled.report.levels, stubsExchanged: settled.report.stubsExchanged, ticketsConverted: settled.report.ticketsConverted, meritFromTickets: settled.report.meritFromTickets, unlocked: { characters: fresh("characters"), bosses: fresh("bosses") } },
     };
   }
 
@@ -724,6 +799,8 @@ export function createEconomy(packs, cards, stamps = null) {
       // Two devices' Timesheets: the later day, the larger use and the smaller bank (engine/timesheet.mjs).
       timesheet: mergeTimesheets(ledgerOf(local), ledgerOf(imported)),
       capped: undefined,
+      // Paid Time Off: the smaller bank, so merging never mints it (engine/paid-time-off.mjs).
+      pto: mergePaidTimeOff(local.pto, imported.pto),
     };
     return settle(merged).state;
   }
@@ -731,7 +808,7 @@ export function createEconomy(packs, cards, stamps = null) {
   return {
     packs, unlockEverything, cardsPerPack, boosters, kits, everyProfile, levels,
     stampLadder: ladder, levelFor, levelProgress, diplomaFor, pendingKitChoices, ownedCards, seriesStatus, unlockedRoster, editionUnlockLevel, editionUnlocked, forgeSlotLevels, forgeSlotsOpen, unlockSource,
-    collectionComplete, foilRules, ownedFoils, foilsComplete, nothingLeftToCollect, foilReprintBlocker, foilPackSize, openFoilReprint, foilOrderCost, foilOrderBlocker, orderFoil, ticketUse, foilTally, settle, newCareer, chooseStarterKit, boosterBlocker, openBooster, claimCard, isCollectible: (catalogId) => collectibleSet.has(catalogId), applyMatchResult, applyFieldTestRun, applyWeeklyBoss, applyJobBoard, applyPunchCard, timesheet, timesheetRules,
+    collectionComplete, foilRules, ownedFoils, foilsComplete, nothingLeftToCollect, foilReprintBlocker, foilPackSize, openFoilReprint, foilOrderCost, foilOrderBlocker, orderFoil, ticketUse, foilTally, settle, newCareer, chooseStarterKit, boosterBlocker, openBooster, claimCard, isCollectible: (catalogId) => collectibleSet.has(catalogId), applyMatchResult, applyFieldTestRun, applyWeeklyBoss, applyJobBoard, applyPunchCard, timesheet, timesheetRules, paidTimeOff, applyPaidTimeOffHours, applySparringSheet,
     manifest, poolIsPlayable, resolveMatchPool, mergeCareers,
   };
 }
