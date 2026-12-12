@@ -2,7 +2,7 @@
 // "odds" plays a setup from the fixed seed set (engine/story/odds.mjs) and tallies it; "play" plays one bout from its
 // own seed (Quick-file). Loaded only when a bout card or a level-up asks for odds.
 import { boutOdds } from "../engine/story/odds.mjs";
-import { playSagaBout, type BoutToPlay } from "./saga-bout-play";
+import { playSagaBout, quickFileSagaBout, type BoutToPlay } from "./saga-bout-play";
 import type { TableOptions } from "./engine-session";
 
 type Request = { id: number; type: "odds" | "play"; setup: BoutToPlay; table: TableOptions };
@@ -10,7 +10,7 @@ type Request = { id: number; type: "odds" | "play"; setup: BoutToPlay; table: Ta
 self.onmessage = (event: MessageEvent<Request>) => {
   const { id, type, setup, table } = event.data;
   try {
-    const result = type === "odds" ? boutOdds(setup, (seeded: BoutToPlay) => playSagaBout(seeded, table)) : playSagaBout(setup, table);
+    const result = type === "odds" ? boutOdds(setup, (seeded: BoutToPlay) => playSagaBout(seeded, table)) : quickFileSagaBout(setup, table);
     self.postMessage({ id, result });
   } catch (error) {
     self.postMessage({ id, error: error instanceof Error ? error.message : String(error) });

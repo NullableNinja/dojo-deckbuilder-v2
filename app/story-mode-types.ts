@@ -40,7 +40,8 @@ export type Pending =
   | { kind: "page-done" };
 export type Witness = { page: string; id: string; assist: "focus" | "loaner"; card?: string; used: boolean };
 /** `carePackage`: the bout was fought with a Care Package (app/story-care-package.ts). */
-export type BoutRecord = { key: string; won: boolean; hpAfter: number; attempt: number; carePackage?: true };
+/** `opponentHpAfter`: the opponent's HP when the bout ended; a Spare Uniform retry starts them there (absent on older runs). */
+export type BoutRecord = { key: string; won: boolean; hpAfter: number; attempt: number; opponentHpAfter?: number; carePackage?: true };
 /**
  * The Care Package offered after a restart from the checkpoint or on a Spare Uniform retry: `spaceId` is the bout it
  * is for (null until the next bout is waiting), `accepted` whether the player took it.

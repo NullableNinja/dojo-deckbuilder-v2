@@ -286,6 +286,32 @@ test("the boss gate opens after the story stops and two laps, stops the peg, and
   assert.equal(runReceipt(TEST, won).status, "won");
 });
 
+test("a Spare Uniform boss retry is the same fight going on: the boss keeps the damage dealt before the knockout", () => {
+  const ready = { ...at(fresh(), "t23"), lapsDone: 1, seenScenes: ["c1.open", "c1.pre"] };
+  const { state } = moveBy(TEST, ready, 6);
+  const answered = step(TEST, state, autoAction(TEST, state)).state;
+  const atBoss = step(TEST, answered, { type: "sceneDone" }).state;
+  const full = boutSetup(TEST, atBoss).opponentHp;
+  assert.ok(full > 9);
+  const lost = step(TEST, atBoss, { type: "boutResult", won: false, hpAfter: 0, opponentHpAfter: 9 }).state;
+  assert.match(lost.queue[0].text, /boss keeps the damage/);
+  const { state: retry, log } = step(TEST, lost, { type: "choose", option: 0 });
+  assert.equal(retry.hp, Math.ceil(retry.maxHp / 2), "back up at half HP, as before");
+  const setup = boutSetup(TEST, retry);
+  assert.equal(setup.opponentHp, 9, "the retry's opponent HP is their HP at the knockout");
+  assert.equal(setup.opponentMaxHp, full);
+  assert.deepEqual(setup.seats[1], { hp: 9, maxHp: full });
+  assert.deepEqual(log.find((entry) => entry.kind === "spareUniform"), { kind: "spareUniform", hp: retry.hp, opponentHp: 9 });
+  // The same log replays to the same retry; a log from before the rule (no opponentHpAfter) still retries at full HP.
+  assert.deepEqual(boutSetup(TEST, step(TEST, step(TEST, atBoss, { type: "boutResult", won: false, hpAfter: 0, opponentHpAfter: 9 }).state, { type: "choose", option: 0 }).state), setup);
+  const older = step(TEST, step(TEST, atBoss, { type: "boutResult", won: false, hpAfter: 0 }).state, { type: "choose", option: 0 }).state;
+  assert.deepEqual(boutSetup(TEST, older).seats[1], { hp: full, maxHp: full });
+  // A knockout that left the boss at 0 (a double knockout) brings it back at 1, never more than full.
+  const double = step(TEST, step(TEST, atBoss, { type: "boutResult", won: false, hpAfter: 0, opponentHpAfter: 0 }).state, { type: "choose", option: 0 }).state;
+  assert.equal(boutSetup(TEST, double).seats[1].hp, 1);
+  assert.throws(() => step(TEST, atBoss, { type: "boutResult", won: false, hpAfter: 0, opponentHpAfter: 2.5 }), /opponentHpAfter/);
+});
+
 test("a fight pays XP and Receipts and heals half the HP it cost; a loss spends a Spare Uniform, then ends the run", () => {
   const atFight = moveBy(TEST, at(fresh(), "t03"), 1).state;
   const won = step(TEST, atFight, { type: "boutResult", won: true, hpAfter: 15 }).state;

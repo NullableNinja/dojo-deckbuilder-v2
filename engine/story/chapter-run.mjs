@@ -116,7 +116,10 @@ function chooseOption(env, state, pending, index, log) {
   if (option.internal === "retryBoss") {
     state.tokens.spareUniform -= 1;
     state.hp = Math.ceil(state.maxHp / 2);
-    enqueue(state, { kind: "bout", boutKind: "boss", tile: option.tile, attempt: option.attempt, opponentId: option.opponentId });
+    // The retry is the same fight going on: the boss keeps the damage it took before the knockout.
+    const carried = Number.isInteger(option.opponentHp) ? { opponentHp: option.opponentHp } : {};
+    log.push({ kind: "spareUniform", hp: state.hp, ...carried });
+    enqueue(state, { kind: "bout", boutKind: "boss", tile: option.tile, attempt: option.attempt, opponentId: option.opponentId, ...carried });
     return;
   }
   if (option.perk) takePerk(state, option.perk);

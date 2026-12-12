@@ -319,6 +319,17 @@
                   "dayShare": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 }
                 }
               }
+            },
+            "exempt": {
+              "type": "object",
+              "description": "Match event kinds never charged to the Timesheet (engine/timesheet.mjs timesheetExempt): they pay in full however they were played, and the payroll says so with `label`.",
+              "required": ["summary", "label", "events"],
+              "additionalProperties": false,
+              "properties": {
+                "summary": { "type": "string" },
+                "label": { "type": "string", "minLength": 1 },
+                "events": { "type": "array", "items": { "type": "string", "pattern": "^[a-z][a-z-]*$" }, "uniqueItems": true }
+              }
             }
           }
         },
