@@ -36,6 +36,11 @@
 .wardrobe-frame--orange-diploma i { outline: 4px double #e8833a; outline-offset: 3px; }
 .wardrobe-frame--black-diploma i { outline: 4px double #e3b457; outline-offset: 3px; box-shadow: 0 0 0 9px #16181b, 0 0 0 10px #e3b457; }
 .wardrobe-title { padding: 6px 10px; border: 2px solid var(--pf-ink); font: 700 11px/1.2 var(--pf-mono); letter-spacing: .06em; text-transform: uppercase; }
+/* The Founder's Frame and title (an account entitlement, only ever listed for the account that holds it): a brass double
+   rule, a ring of stage ink, a brass hairline. Tokens, so the frame holds in light and dark. */
+:root[data-mat-frame="founder"] .playtest-shell--engine .playtest-arena { outline: 5px double var(--pf-brass); outline-offset: 5px; border-radius: 10px; box-shadow: 0 0 0 13px var(--pf-stage-deep), 0 0 0 15px var(--pf-brass); }
+.wardrobe-frame--founder i { outline: 4px double var(--pf-brass); outline-offset: 3px; box-shadow: 0 0 0 9px var(--pf-stage-deep), 0 0 0 10px var(--pf-brass); }
+.wardrobe-title--founder { border: 3px double var(--pf-brass-text); color: var(--pf-brass-text); box-shadow: 2px 2px 0 var(--pf-ink); }
 .diploma-wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
 .diploma-frame { display: block; padding: 8px; border-radius: 3px; background: linear-gradient(135deg, #6b4a2b, #3e2a18); box-shadow: 4px 6px 0 rgba(0, 0, 0, .3); }
 .diploma-paper { position: relative; display: grid; justify-items: center; gap: 6px; padding: 16px 10px 14px; border: 2px solid var(--diploma); color: #17263a; background: #fffaf0; text-align: center; }

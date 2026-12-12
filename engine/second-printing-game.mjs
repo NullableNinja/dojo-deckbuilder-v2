@@ -2884,6 +2884,10 @@ export class SecondPrintingGame extends Game {
         if (op.target === "opponent") ctx.opponentAttackPowerModifier = (ctx.opponentAttackPowerModifier ?? 0) + amount;
         else ctx.attackPowerModifier = (ctx.attackPowerModifier ?? 0) + amount;
       },
+      // "Your (or the opponent's) next Attack gets ±N Power": a status the core spends on that fighter's next strike.
+      holdNextAttackPower: (run, id, amount) => { const fighter = seat(id); if (fighter && amount) game.addStatus(fighter, { action: "modifyAttackPower", amount, duration: "nextAttack", sourceId: run.sourceId }); },
+      // "Gain +N Speed until the end of the round".
+      modifySpeed: (run, id, amount) => { const fighter = seat(id); if (fighter && amount) game.changeSpeed(fighter, amount, "endOfRound", run.sourceId); },
       /** "You cannot make a Reversal from this Block": the core keeps this Block's Reversal window shut. */
       forgoBlockReversal: (run) => { seat(run.actorId).forgoBlockReversal = true; },
       modifyGuard: (run, op, amount) => {
@@ -3442,6 +3446,6 @@ const PERMANENT_ITEMS = Object.freeze({
 const isKataCard = (card) => Boolean(card) && (card.subtype === "Kata" || card.designType === "Kata" || (card.subtype === "Starter" && Boolean(card.tags?.includes("Kata"))));
 
 /** Statuses that help their fighter: removing one is not "removing a negative status". */
-const POSITIVE_STATUSES = new Set(["Barrier", "Rush Order"]);
+export const POSITIVE_STATUSES = new Set(["Barrier", "Rush Order"]);
 
 export const createSecondPrintingGame = (base, pack, config = {}) => new SecondPrintingGame(createSecondPrintingData(base, pack), config);

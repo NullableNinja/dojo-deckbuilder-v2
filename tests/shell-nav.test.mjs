@@ -148,6 +148,13 @@ test("closing the Desk puts focus back on a control at once, on the rail as on t
 test("Escape closes the Desk wherever focus is, but never under a sheet or dialog open above it", () => {
   const desk = read("app/desk.tsx");
   assert.match(desk, /window\.addEventListener\("keydown", listen\)/, "listens on the window, not only inside the Desk");
-  assert.match(desk, /sealedPlace \|\| document\.querySelector\("dialog\[open\]"\)\) return;/, "a sealed envelope or another dialog handles its own Escape");
+  assert.match(desk, /event\.defaultPrevented \|\| document\.querySelector\("dialog\[open\]"\)\) return;/, "a sheet or dialog above it handles its own Escape");
   assert.doesNotMatch(desk, /onKeyDown=\{onKeyDown\}/);
+});
+
+test("raised PLAY is never covered by the open Desk sheet (the bar stacks over it while the Desk is open)", () => {
+  const css = read("app/shell.css");
+  assert.match(css, /:root:has\(\.desk\) \.shell-bar \{ z-index: calc\(var\(--pf-z-desk\) \+ 1\); \}/);
+  assert.match(css, /\.shell-tab--play \{\s*height: calc\(var\(--pf-shell-bar\) - 4px\); transform: translateY\(-12px\);/, "PLAY is the one raised tab");
+  assert.match(read("scripts/shell-check.mjs"), /PLAY covered at/, "the browser check samples PLAY's top edge at 360, 390 and 430");
 });

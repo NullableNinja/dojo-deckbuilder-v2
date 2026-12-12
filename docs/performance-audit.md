@@ -166,13 +166,14 @@ the same kinds as before: the three simulation workers and the internal playgrou
 - The same 19 routes in the old and the new build with the same save and a seeded `Math.random` show the same text,
   except Settings' randomly rolled default agent name.
 
-## On main (merged 2026-12-12, decision 285)
+## On main (merged 2026-12-12, decision 292)
 
 perf-split was merged after the new app shell (decision 271), the Field Agent ID card (272), the phone pages (273, 274),
-the one-collection cut-over (275 to 280), the Field Manual (281), the deck shuffle (282) and the Second Printing
-cut-over with the character cards (283, 284), which brought their own code into Home's first paint (309 KB gzip with
-the shell pieces static, 272 KB with the Field Manual's term slip). These now load on demand, so the budget holds with
-room to spare:
+the one-collection cut-over (275 to 280), the Field Manual (281), the deck shuffle (282), the Second Printing cut-over
+with the character cards (283, 284) and the Fine Print series, mode reveal, avatars and Forge on the Second Printing
+(285 to 291), which brought their own code into Home's first paint (309 KB gzip with the shell pieces static, 272 KB
+with the Field Manual's term slip, 342 KB with the Forge's effect programs). These now load on demand, so the budget
+holds with room to spare:
 
 - **The Desk** (the one menu): its own chunk, fetched once the page is idle; its search index loads on the first
   keystroke (the old search palette did the same).
@@ -183,8 +184,12 @@ room to spare:
 - **The Field Manual** (it replaced the Glossary and Rulings): its own page chunk; the old #glossary, #rulings and
   #house-rules addresses preload it. The level meter's Merit slip (app/term-lazy.tsx) reads as a plain word until the
   slip's file (the Field Manual and the rulebook) arrives.
+- **The Forge's rules and effect programs** (the Forge on the Second Printing, decision 289, made them import the
+  effect-program engine): Personnel records read forged card IDs from app/forge-table-ids.ts, and loading a save reads
+  the binder through a dynamic import. The mode reveal takes fighter portraits from app/fighter-art.ts, not the map of
+  every card picture.
 
-Home's first-paint JS on main: **236.0 KB gzip**, 15 files (perf-split alone: 238.9 KB); CSS 86.0 KB gzip. The service
+Home's first-paint JS on main: **234.3 KB gzip**, 18 files (perf-split alone: 238.9 KB); CSS 86.8 KB gzip. The service
 worker still precaches every lazy chunk, and now matches kept files with `ignoreVary` (vite preview answers
 `Vary: Origin`, which made every kept module script miss offline). Not precached, as before: the three engine workers
 (Story odds, offline sparring, Forge sparring, about 590 KB gzip each) and card and fighter art, which is kept as it is

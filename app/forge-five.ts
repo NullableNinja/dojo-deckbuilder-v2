@@ -5,7 +5,7 @@
 // slot 1 from the start and more as Clearance Level rewards (content/packs.json `forge-slot`). The binder may hold any
 // number of designs; only the open slots play. Pure, apart from `currentForgeFive`, which reads this device.
 import menuJson from "../content/card-forge.json" with { type: "json" };
-import { customCardsNeedStatuses, marketRules } from "../engine/custom-cards.mjs";
+import { customCardProgramProblems, customCardsNeedStatuses, marketRules } from "../engine/custom-cards.mjs";
 import { careerStore, economy, type CareerState } from "./career.ts";
 import { playsSecondPrintingPack } from "./editions.ts";
 import { activeFive, fiveEntries, entrySpec, readBinderFrom, type Binder } from "./forge-binder.ts";
@@ -58,27 +58,36 @@ export function forgeFiveHand(binder: Binder, slots: ForgeSlots): ForgeFiveHand 
 }
 
 /** Why the Forge Five sit out a match, or null when they play. */
-export type SitOut = "excluded" | "off" | "empty" | "second-printing" | null;
+export type SitOut = "excluded" | "off" | "empty" | null;
+
+/**
+ * The specs a table of this printing can deal: on a Second Printing table (cut-over M7) only those whose every effect
+ * has a Second Printing form (all of today's menu); a First Printing table takes them all.
+ */
+const dealable = (specs: ForgeSpec[], table: { printing?: unknown }, mode: string) =>
+  playsSecondPrintingPack({ table, mode }) ? specs.filter((spec) => !(customCardProgramProblems(menuJson, spec) as string[]).length) : specs;
+
 export function forgeFiveSitsOut(activity: string, table: { printing?: unknown }, hand: ForgeFiveHand, mode = "quick-duel"): SitOut {
   if (!FORGE_FIVE_POLICY.activities.includes(activity) || FORGE_FIVE_POLICY.excluded.includes(activity)) return "excluded";
-  if (playsSecondPrintingPack({ table, mode })) return "second-printing";
   if (!hand.on) return "off";
-  if (!hand.specs.length) return "empty";
+  if (!dealable(hand.specs, table, mode).length) return "empty";
   return null;
 }
 
 /**
- * The table with the Forge Five in its Market: their specs as `customCards`, placed in the Market, and the status
- * layer switched on when one of them applies a status. Unchanged when they sit out (an excluded activity, the switch
- * off, nothing starred, or a Second Printing deal). Run it after the printing is decided (app/match-edition.ts).
+ * The table with the Forge Five in its Market: their specs as `customCards`, placed in the Market. A First Printing
+ * table also gets the status layer when one of them applies a status (the Second Printing has statuses built in).
+ * Unchanged when they sit out (an excluded activity, the switch off, nothing starred). Run it after the printing is
+ * decided (app/match-edition.ts): a Second Printing table plays each forged card as its effect program.
  */
 type ForgeTable = { experiments?: { modules: string[]; exclude?: string[] }; printing?: unknown };
 export function withForgeFive<T extends object>(activity: string, table: T, hand: ForgeFiveHand, mode = "quick-duel"): T {
   const current = table as T & ForgeTable;
   if (forgeFiveSitsOut(activity, current, hand, mode)) return table;
-  const specs = hand.specs.slice(0, FORGE_MARKET.maxCards);
+  const specs = dealable(hand.specs, current, mode).slice(0, FORGE_MARKET.maxCards);
   const modules = current.experiments?.modules ?? [];
-  const experiments = fiveNeedsStatuses(specs) && !modules.includes(STATUS_MODULE) ? { experiments: { ...current.experiments, modules: [...modules, STATUS_MODULE] } } : {};
+  const firstPrinting = !playsSecondPrintingPack({ table: current, mode });
+  const experiments = firstPrinting && fiveNeedsStatuses(specs) && !modules.includes(STATUS_MODULE) ? { experiments: { ...current.experiments, modules: [...modules, STATUS_MODULE] } } : {};
   return { ...table, customCards: specs, customCardPlacement: "market", ...experiments };
 }
 
@@ -108,14 +117,12 @@ export type MarketLine = { text: string; tone: "brass" | "ink" | "fix" };
 
 /**
  * What saving this design means for the player's Market, said before they save: whether it can join (and how many
- * Forge slots are used), the slot it holds once starred, that Second Printing matches leave forged cards out, or what
- * to fix first. `uid` is the binder design the desk saves over (null for a new card); `secondPrinting` is whether the
- * player's own matches deal the Second Printing.
+ * Forge slots are used), the slot it holds once starred, or what to fix first. `uid` is the binder design the desk
+ * saves over (null for a new card).
  */
-export function marketLine(design: ForgeDesign, uid: string | null, binder: Binder, slots: ForgeSlots, secondPrinting: boolean): MarketLine {
+export function marketLine(design: ForgeDesign, uid: string | null, binder: Binder, slots: ForgeSlots): MarketLine {
   const readiness = forgeReadiness(design, uid ?? 1);
   if (!readiness.ready) return { text: `Fix this first: ${readiness.reasons[0]}`, tone: "fix" };
-  if (secondPrinting) return { text: "Test bench only: Second Printing matches leave forged cards out", tone: "ink" };
   const five = activeFive(binder, slots.open);
   const slot = uid ? five.indexOf(uid) : -1;
   const off = binder.fiveOn ? "" : " (switched off in Play)";
@@ -127,7 +134,7 @@ export function marketLine(design: ForgeDesign, uid: string | null, binder: Bind
 // ---------- After the match ----------
 
 /** The catalog IDs of the forged cards on a table (engine/custom-cards.mjs): they have no card stamps or favourites. */
-export const forgedCardIds = (table: { customCards?: unknown[] } | null | undefined) => new Set(((table?.customCards ?? []) as { catalogId?: string }[]).map((spec) => String(spec?.catalogId)));
+export { forgedCardIds } from "./forge-table-ids.ts";
 
 /** Whether a table carried forged cards in its Market (the Forge Five), rather than in a deck (the Forge's test bench). */
 export const marketForged = (table: { customCards?: unknown[]; customCardPlacement?: string } | null | undefined) => Boolean(table?.customCards?.length) && table?.customCardPlacement === "market";

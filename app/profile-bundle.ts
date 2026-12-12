@@ -6,7 +6,6 @@
 // cards stay on the device they were made on (IndexedDB), so a loaded binder shows their scenes instead.
 // No account and no server: cloud sync can later upload exactly this package.
 import { CAREER_KEY, careerLevel, careerStore, crc32, parseStoredRecord } from "./career.ts";
-import { withBinderV3 } from "./forge-binder.ts";
 import { exportableRecords, saveStorage } from "./save-store.ts";
 import { isExported, SAVE_PREFIX } from "./save-manifest.ts";
 
@@ -111,6 +110,9 @@ export async function decodeTransfer(code: string): Promise<ProfileBundle> {
 export async function loadBundle(bundle: ProfileBundle, storage: Pick<Storage, "getItem" | "setItem" | "removeItem"> = saveStorage) {
   if (!isBundle(bundle)) throw new Error("That is not a Paper-Fu save.");
   await saveBackup("before-load");
+  // The Forge binder's reader (it carries the Forge's rules) loads only when a save is loaded, never with the shell
+  // (docs/performance-audit.md).
+  const { withBinderV3 } = await import("./forge-binder.ts");
   // Staged: remember what each record held, and if any write fails (storage full) put every record back as it was.
   const writes = Object.entries(withBinderV3(bundle.keys)).filter(([key]) => key !== CAREER && isExported(key));
   const previous = writes.map(([key]) => [key, storage.getItem(PREFIX + key)] as const);

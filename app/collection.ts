@@ -12,7 +12,7 @@
 // Pages call readCollection() and never learn where ownership came from.
 import packsJson from "../content/packs.json";
 import { FIRST_PRINTING_CARDS } from "./card-index.ts";
-import { economy, type CareerSnapshot, type CareerState, type SeriesStatus } from "./career";
+import { economy, type CareerSnapshot, type CareerState, type SeriesStatus, type SeriesLook } from "./career";
 
 export type UnlockSourceKind = "starter" | "booster" | "roster";
 export type UnlockSource = {
@@ -25,6 +25,8 @@ export type UnlockSource = {
   /** Clearance Level at which a booster series opens, from the level track. */
   unlockLevel?: number;
   catalogIds: string[];
+  /** A Second Printing series' bag colours and stamp (series.json `look`). */
+  look?: SeriesLook | null;
 };
 export type CollectionView = "career" | "open-dojo";
 /**

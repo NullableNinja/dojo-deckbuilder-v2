@@ -2,7 +2,6 @@
 // match in the career once (app/career-match.ts) and shows what it paid: Merit, tickets and stubs,
 // any Clearance Level reached with its rewards, and the wallet afterwards.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { createPortal } from "react-dom";
 import { LevelUpCeremony } from "./level-up-ceremony";
 import { quarterWhere } from "./level-meter";
 import { modeIsOpen, packsLockedAt } from "./mode-gate";
@@ -18,7 +17,7 @@ import type { FiledMatch } from "./match-filing";
 import { navigate } from "./routing";
 import { payrollSplitWords } from "./merit-split";
 import { paidTimeOffLineWords, timesheetExemptWords, timesheetLineWords } from "./timesheet-words";
-import { plural, rewardLabel, ticketActionLabel, titleCase } from "./career-labels";
+import { plural, rewardLabel, surpriseLabels, ticketActionLabel, titleCase } from "./career-labels";
 import { cardMotionDisabled } from "./card-motion";
 import { levelMeritOf, revealBeats, revealState, type RevealInput } from "./payroll-reveal";
 import { clearanceSplitWords } from "./clearance-words";
@@ -26,6 +25,7 @@ import { playFoley } from "./paper-foley";
 import "./career-payroll.css";
 import cardsJson from "./data/cards.json";
 import secondPrintingPack from "../content/editions/second-printing/runtime.json";
+import { LAYER, TopLayer } from "./top-layer";
 
 // Labels for the earn rules' `when` vocabulary (content/packs.json earnRules.bonuses).
 const BONUS_LABELS: Record<string, (times: number) => string> = {
@@ -223,7 +223,8 @@ function FiledSlip({ payroll, motion, startDelay }: { payroll: Payroll; motion?:
     </div>}
     {levelled && <div className={`payroll-level-up${shown.levelUpShown ? (finished ? " is-filed" : " is-burst") : " is-pending"}`} role="status">
       <b>Clearance Level {payroll.levelAfter}</b>
-      <ul>{levelUps.flatMap((entry) => entry.rewards.map((reward, index) => <li key={`${entry.level}-${entry.bonus ?? 0}-${index}`} style={{ "--reward-index": index } as React.CSSProperties}>{rewardLabel(reward)}</li>))}</ul>
+      {/* The modes this opened stay unnamed here: the unlock reveal on Home shows them (app/mode-reveal.tsx). */}
+      <ul>{levelUps.flatMap((entry) => surpriseLabels(entry.rewards).map((label, index) => <li key={`${entry.level}-${entry.bonus ?? 0}-${index}`} style={{ "--reward-index": index } as React.CSSProperties}>{label}</li>))}</ul>
     </div>}
     {quarters.length > 0 && <div className="payroll-milestones" role="status">
       <b>Milestones</b>
@@ -273,11 +274,11 @@ export function PayrollDialog({ open, onClose, delay, children }: { open: boolea
     return () => window.removeEventListener("keydown", onKey);
   }, [ready, open]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!ready) return null;
-  return createPortal(<div className="payroll-dialog" role="dialog" aria-modal="true" aria-label="Payroll for this match" hidden={!open}>
+  return <TopLayer open={open} rank={LAYER.payroll}><div className="payroll-dialog" role="dialog" aria-modal="true" aria-label="Payroll for this match" hidden={!open}>
     <div className="payroll-dialog__sheet">
       <button type="button" ref={closeRef} className="payroll-dialog__close" onClick={onClose} aria-label="Close the payroll and see the result">×</button>
       <div ref={bodyRef}>{children}</div>
       <footer><button type="button" className="button primary" onClick={onClose}>See the result <span aria-hidden="true">→</span></button></footer>
     </div>
-  </div>, document.body);
+  </div></TopLayer>;
 }
