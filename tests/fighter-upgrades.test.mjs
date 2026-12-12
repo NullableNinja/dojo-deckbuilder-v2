@@ -27,6 +27,11 @@ const POWER = "Attack Power";
 const marketCard = (printing, subtype, stat) => printing.cards.find((card) => printing.definition.economy.market.decks.includes(card.deck) && card.subtype === subtype && card.stats?.[stat] !== undefined && (card.rarity ?? "Common") === "Common");
 const ATTACK = marketCard(data, "Attack", POWER);
 const DEFENSE = marketCard(data, "Defense", "Guard");
+// The Workshop refines Second Printing cards (docs/gold-stars-sp.md); a Second Printing table is `printing: SP_PACK`.
+const SP_ATTACK = marketCard(second, "Attack", POWER);
+const SP_DEFENSE = marketCard(second, "Defense", "Guard");
+const SP_PACK = "combat-v3";
+const spGame = (table, seed = 7) => { const fighters = second.cards.filter((card) => card.cardType === "Character"); return new SecondPrintingGame(second, { seed, characters: [fighters[0], fighters[1]], table }); };
 const beltFighter = FIGHTERS.find((fighter) => hasBeltAbility(fighter.catalogId));
 const plainFighter = FIGHTERS.find((fighter) => !hasBeltAbility(fighter.catalogId));
 const upgraded = (commendations = [], refinements = [], seat = 0) => ({ seatUpgrades: [{ seat, commendations, refinements }] });
@@ -203,7 +208,6 @@ test("seeded simulations: each shipped upgrade stays within the limit when the g
   };
   for (const [printingName, printing, GameClass] of [["first", data, createModeGame(data, { mode: "quick-duel" }).constructor], ["second", second, SecondPrintingGame]]) {
     for (const [id, make] of Object.entries(upgrades)) {
-      if (printingName === "second" && id === "power") continue; // refinements are First Printing cards (app/workshop.ts)
       const { change, count } = pairedChange(printing, GameClass, make, 40);
       assert.ok(count >= 15, `${id}: enough seeds played`);
       assert.ok(change <= limit + allowance, `${id} on the ${printingName} printing measured ${change.toFixed(1)} points over 40 seeds`);
@@ -269,10 +273,14 @@ test("a commendation costs one Stamp to open, changes for free, and can be retur
   assert.ok(returnSpend(stored, "commendation", fighter, "visit-a").error, "after a reload the spend is permanent");
 });
 
-test("refinement: owned Market Attacks and Defenses only, once per card; starter cards are never offered", () => {
+test("refinement: owned Second Printing Market Attacks and Defenses only, once per card; starter cards are never offered", () => {
+  const ATTACK = SP_ATTACK, DEFENSE = SP_DEFENSE;
   const offered = new Set(refinableCards().map((entry) => entry.card.catalogId));
   for (const entry of data.definition.starterDeck) assert.equal(offered.has(entry.catalogId), false, entry.catalogId);
   assert.ok(offered.has(ATTACK.catalogId) && offered.has(DEFENSE.catalogId));
+  const asked = [];
+  refineCard(emptyWorkshop(), stampWallet(emptyWorkshop(), careerAt(meritFor(12))), ATTACK.catalogId, (key) => { asked.push(key); return false; }, "x", "v");
+  assert.deepEqual(asked, [`SP:${ATTACK.catalogId}`], "ownership is checked by the Second Printing collection key");
   const state = careerAt(meritFor(12));
   let workshop = emptyWorkshop();
   const earned = stampWallet(workshop, state).balance;
@@ -285,7 +293,7 @@ test("refinement: owned Market Attacks and Defenses only, once per card; starter
   const picked = carryFirst(workshop, DEFENSE.catalogId).workshop;
   assert.deepEqual(picked.refinements.map((entry) => entry.catalogId), [DEFENSE.catalogId, ATTACK.catalogId], "the player picks which refined card a match carries");
   assert.equal(stampWallet(picked, state).balance, earned - 2, "picking is free");
-  assert.deepEqual(playerSeatUpgrades({ commendations: {}, refinements: picked.refinements, upgradesOn: true }, {})[0].refinements.map((entry) => entry.catalogId), [DEFENSE.catalogId]);
+  assert.deepEqual(playerSeatUpgrades({ commendations: {}, refinements: picked.refinements, upgradesOn: true }, { printing: SP_PACK })[0].refinements.map((entry) => entry.catalogId), [DEFENSE.catalogId]);
 });
 
 test("a stored upgrade without the Stamp spent on it is dropped, never granted", () => {
@@ -319,7 +327,7 @@ test("a spend on an upgrade the rules retired is refunded on read", () => {
 
 const profile = {
   commendations: { [FIGHTERS[0].catalogId]: "conditioning" },
-  refinements: [{ catalogId: ATTACK.catalogId, option: "power", at: "x" }, { catalogId: DEFENSE.catalogId, option: "guard", at: "x" }],
+  refinements: [{ catalogId: SP_ATTACK.catalogId, option: "power", at: "x" }, { catalogId: SP_DEFENSE.catalogId, option: "guard", at: "x" }],
   upgradesOn: true,
 };
 
@@ -340,18 +348,19 @@ test("upgrades play only in the Forge Five's activities: every activity and ever
   assert.equal(withUpgrades("play", {}, { ...profile, upgradesOn: false }).seatUpgrades, undefined);
 });
 
-test("refined cards share the five Forge slots with the Forge Five, at most one a match; Second Printing tables carry commendations only", () => {
+test("refined cards share the five Forge slots with the Forge Five, at most one a match; a table of another printing carries commendations only", () => {
   assert.equal(rules.cardRefinement.maxPerMatch, 1, "the measured stack (Conditioning and two placed refinements) was over the limit");
   assert.equal(refinementRoom({}), 1);
   assert.equal(refinementRoom({ customCards: [1, 2, 3, 4], customCardPlacement: "market" }), 1);
   assert.equal(refinementRoom({ customCards: [1, 2, 3, 4, 5], customCardPlacement: "market" }), 0);
   assert.equal(refinementRoom({ customCards: [1, 2, 3, 4, 5], customCardPlacement: "deck" }), 1, "the test bench's deck cards are not in the Market");
-  assert.equal(playerSeatUpgrades(profile, { customCards: [1, 2, 3, 4], customCardPlacement: "market" })[0].refinements.length, 1);
-  const sp = playerSeatUpgrades(profile, { printing: "combat-v3" });
-  assert.deepEqual([sp[0].commendations.length, sp[0].refinements.length], [1, 0]);
-  const table = withUpgrades("play", {}, profile);
-  assert.doesNotThrow(() => game(table), "what the host sends, the engine accepts");
+  assert.equal(playerSeatUpgrades(profile, { printing: SP_PACK, customCards: [1, 2, 3, 4], customCardPlacement: "market" })[0].refinements.length, 1);
+  const first = playerSeatUpgrades(profile, {});
+  assert.deepEqual([first[0].commendations.length, first[0].refinements.length], [1, 0], "a First Printing table (archive replays only) never takes a Second Printing refinement");
+  const table = withUpgrades("play", { printing: SP_PACK }, profile);
+  const { printing: _pack, ...engineTable } = table; // the host reads `printing` to pick the engine, which never sees it
+  assert.doesNotThrow(() => spGame(engineTable), "what the host sends, the engine accepts");
   assert.equal(carriedUpgrades(table, 0, FIGHTERS[0].catalogId).commendation.id, "conditioning");
-  assert.deepEqual(carriedUpgrades(table, 0, FIGHTERS[0].catalogId).refined, [ATTACK.catalogId], "the first refined card, as many as the Market has room for");
+  assert.deepEqual(carriedUpgrades(table, 0, FIGHTERS[0].catalogId).refined, [SP_ATTACK.catalogId], "the first refined card, as many as the Market has room for");
   assert.equal(UPGRADE_RULES.material.id, "gold-star");
 });

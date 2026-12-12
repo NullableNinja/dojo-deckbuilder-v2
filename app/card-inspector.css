@@ -745,6 +745,13 @@ body:has(.universal-card-inspector-backdrop) {
 .dossier-provenance { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: -6px 0 20px; border: 1px dashed var(--pf-line-strong); border-radius: 4px; padding: 11px 14px; background: var(--pf-surface); }
 .dossier-provenance p { flex: 1 1 260px; margin: 0; color: var(--pf-ink-soft); font-size: 13px; line-height: 1.5; }
 .dossier-provenance p b { color: var(--pf-ink); }
+/* A Gold Star refinement (RefinedNote at the table, the Library's GoldStarLine): brass certification, never green. */
+.card-inspector-refined, .dossier-gold-star { margin: -6px 0 20px; border: 2px solid var(--pf-brass); border-radius: 4px; padding: 10px 14px; color: var(--pf-ink-soft); background: color-mix(in srgb, var(--pf-brass-soft) 55%, var(--pf-surface)); font-size: 13px; line-height: 1.5; }
+.card-inspector-refined b, .dossier-gold-star b { color: var(--pf-ink); }
+.card-inspector-refined > span[aria-hidden], .dossier-gold-star > span[aria-hidden] { color: var(--pf-brass-text); }
+.dossier-gold-star { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.dossier-gold-star p { flex: 1 1 240px; margin: 0; }
+.dossier-gold-star .button { min-height: 44px; }
 .dossier-provenance-status { display: inline-block; margin-left: 4px; border-bottom: 2px solid var(--pf-brass); color: var(--pf-ink); font-weight: 700; }
 .dossier-provenance.is-sealed { border-color: var(--pf-manila-deep); background: color-mix(in srgb, var(--pf-manila) 22%, var(--pf-surface)); }
 .dossier-provenance.is-sealed .dossier-provenance-status { border-bottom-color: var(--pf-action); }
