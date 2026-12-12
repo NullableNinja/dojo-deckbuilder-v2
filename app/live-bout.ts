@@ -15,6 +15,7 @@ import { BEAT_GAP_MS } from "./pose-sequence.ts";
 import { matchLabelOf } from "./saved-match.ts";
 import { saveStorage, visitStorage } from "./save-store.ts";
 
+import { saveKey } from "./save-manifest.ts";
 /** The calls these records need; app/save-store.ts provides them in the browser, a test hands in its own. */
 type Store = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 
@@ -73,7 +74,7 @@ export type LiveBoutDeps = {
   writeSpeed: (speed: AutoSpeed) => void;
 };
 
-const VIEW_KEY = "dojo-deckbuilder-v2:live-bout-view";
+const VIEW_KEY = saveKey("live-bout-view");
 const NO_HP: readonly [number, number] = [0, 0];
 
 export const LIVE_WORDS = {

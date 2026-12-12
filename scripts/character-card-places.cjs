@@ -7,7 +7,7 @@ const { createRequire } = require("node:module");
 const { mkdirSync } = require("node:fs");
 const { chromium } = createRequire(__filename)("playwright");
 
-const [out = "character-card-shots", base = "http://localhost:5173/dojo-deckbuilder-v2/", onlyArg = ""] = process.argv.slice(2);
+const [out = "character-card-shots", base = "http://localhost:5173/dojo-deckbuilder/", onlyArg = ""] = process.argv.slice(2);
 const only = new Set(onlyArg.split(",").filter(Boolean));
 const VIEWPORTS = [[360, 780], [390, 844], [820, 1180], [1440, 900]];
 const THEMES = ["light", "dark"];

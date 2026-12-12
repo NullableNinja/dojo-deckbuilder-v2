@@ -1,11 +1,12 @@
 import { derivePlaytestEvents, dispatchPlaytestEvent, PLAYTEST_EVENT_NAME, type FighterSide, type PlaytestEvent, type PlaytestMatchSnapshot } from "./playtest-events";
 import { buildVfxPresentationCues, type VfxPresentationCue } from "./playtest-vfx-presentation";
 
+import { saveKey } from "../app/save-manifest.ts";
 type VfxWindow = Window & { __ddbPlaytestVfxInstalled?: boolean };
 type VfxMode = "full" | "reduced" | "off";
 
-const MATCH_KEY = "dojo-deckbuilder-v2:ddb-field-match";
-const MODE_KEY = "dojo-deckbuilder-v2:ddb-vfx-mode";
+const MATCH_KEY = saveKey("ddb-field-match");
+const MODE_KEY = saveKey("ddb-vfx-mode");
 const CUE_GAP_MS = 35;
 const MAX_PENDING_CUES = 4;
 const vfxWindow = window as VfxWindow;

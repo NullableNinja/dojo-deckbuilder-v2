@@ -41,7 +41,7 @@ function parseArgs(argv) {
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
   const server = await serveDist(opts.dist);
-  const origin = `${server.origin}/dojo-deckbuilder-v2/`;
+  const origin = `${server.origin}/dojo-deckbuilder/`;
   const { chromium } = loadPlaywright();
   const browser = await chromium.launch();
   const save = veteranSave();

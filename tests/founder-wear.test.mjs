@@ -8,7 +8,7 @@ import { setSaveBackend, resetSaveBackends } from "../app/save-store.ts";
 import { entitlements } from "../app/account-identity.ts";
 import { equip, equipped, wearNewEntitlements, worn } from "../app/cosmetics.ts";
 
-const KEY = "dojo-deckbuilder-v2:paper-fu-cosmetics-v1";
+const KEY = "paper-fu:paper-fu-cosmetics-v1";
 const NO_KATA = { solved: 0, clean: 0 };
 const data = new Map();
 setSaveBackend("local", () => ({ get length() { return data.size; }, key: (index) => [...data.keys()][index] ?? null, getItem: (key) => data.get(key) ?? null, setItem: (key, value) => { data.set(key, String(value)); }, removeItem: (key) => { data.delete(key); } }));

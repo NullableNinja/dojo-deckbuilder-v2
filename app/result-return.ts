@@ -5,7 +5,8 @@
 import type { SavedSession } from "./engine-session.ts";
 import { visitStorage } from "./save-store.ts";
 
-const KEY = "dojo-deckbuilder-v2:paper-fu-result-return-v1";
+import { saveKey } from "./save-manifest.ts";
+const KEY = saveKey("paper-fu-result-return-v1");
 type Kept = { code: string; saved: SavedSession };
 
 /** Keep the result's finished save for its replay code, just before the replay page opens. */

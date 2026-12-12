@@ -3,6 +3,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { defineConfig, loadEnv, type Plugin } from "vite";
 import { fillServiceWorker, shellAssets, supabaseHost, withContentSecurityPolicy } from "./scripts/app-shell.mjs";
+import { pagesBase } from "./scripts/pages-base.mjs";
 import { routePreloads, withRoutePreload } from "./scripts/route-preload.mjs";
 import { loadSecondPrintingData } from "./scripts/story-package-fs.mjs";
 import { storyCardIndex } from "./engine/story/catalog.mjs";
@@ -61,13 +62,13 @@ function routePreload(): Plugin {
 }
 
 export default defineConfig(({ mode }) => {
-  const repositoryName = process.env.GITHUB_REPOSITORY?.split("/").at(-1);
-  const pagesBase = repositoryName ? `/${repositoryName}/` : "/dojo-deckbuilder-v2/";
   // Public by design (docs/supabase-setup.md); absent by default, which leaves sign-in off.
   const env = loadEnv(mode, process.cwd(), "VITE_");
 
   return {
-    base: mode === "offline" ? "./" : pagesBase,
+    // The Pages path follows the repository name (scripts/pages-base.mjs); the service worker's scope, the manifest's
+    // start_url and scope (relative), the route preloads and the sign-in redirect all follow the base.
+    base: mode === "offline" ? "./" : pagesBase(),
     plugins: [react(), sagaCards(), ...(mode === "offline" ? [] : [routePreload(), appShell(supabaseHost(env.VITE_SUPABASE_URL))])],
     build: {
       outDir: "dist",

@@ -33,7 +33,7 @@ export function veteranRecords() {
   state = { ...state, wallet: { ...state.wallet, [ticket]: TICKETS_LEFT } };
   store.importState(state);
   const records = Object.fromEntries(storage.map);
-  records["dojo-deckbuilder-v2:paper-fu-orientation-v1"] = JSON.stringify({ completed: true, won: true });
+  records["paper-fu:paper-fu-orientation-v1"] = JSON.stringify({ completed: true, won: true });
   if (!records[CAREER_KEY]) throw new Error("the veteran career was not written");
   return records;
 }

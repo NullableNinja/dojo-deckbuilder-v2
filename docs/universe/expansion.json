@@ -3,7 +3,7 @@
   "namespace": "dojo.universe.expansion",
   "status": "development_proposal_not_runtime",
   "sourceCommit": "9c48db18c586fa478415d7ae7879cf0bf754d4ed",
-  "sourceRepository": "https://github.com/NullableNinja/dojo-deckbuilder-v2",
+  "sourceRepository": "https://github.com/NullableNinja/dojo-deckbuilder",
   "worldBackstory": [
     {
       "id": "world-01",
@@ -1265,7 +1265,7 @@
         "DDB-CHR-CORE-027"
       ],
       "status": "proposed",
-      "identitySource": "https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/content/cards.json",
+      "identitySource": "https://github.com/NullableNinja/dojo-deckbuilder/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/content/cards.json",
       "mechanicsNote": "Narrative phase concepts only. Current and Second Printing boss rules differ; preserve current catalog and validate edition coverage."
     },
     {
@@ -1296,7 +1296,7 @@
         "DDB-CHR-CORE-039"
       ],
       "status": "proposed",
-      "identitySource": "https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/content/cards.json",
+      "identitySource": "https://github.com/NullableNinja/dojo-deckbuilder/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/content/cards.json",
       "mechanicsNote": "Narrative phase concepts only. Current and Second Printing boss rules differ; preserve current catalog and validate edition coverage."
     },
     {
@@ -1327,7 +1327,7 @@
         "DDB-CHR-CORE-030"
       ],
       "status": "proposed",
-      "identitySource": "https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/content/cards.json",
+      "identitySource": "https://github.com/NullableNinja/dojo-deckbuilder/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/content/cards.json",
       "mechanicsNote": "Narrative phase concepts only. Current and Second Printing boss rules differ; preserve current catalog and validate edition coverage."
     },
     {
@@ -1358,7 +1358,7 @@
         "DDB-CHR-CORE-017"
       ],
       "status": "proposed",
-      "identitySource": "https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/content/cards.json",
+      "identitySource": "https://github.com/NullableNinja/dojo-deckbuilder/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/content/cards.json",
       "mechanicsNote": "Narrative phase concepts only. Current and Second Printing boss rules differ; preserve current catalog and validate edition coverage."
     },
     {
@@ -1390,7 +1390,7 @@
         "DDB-CHR-CORE-006"
       ],
       "status": "proposed",
-      "identitySource": "https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/content/cards.json",
+      "identitySource": "https://github.com/NullableNinja/dojo-deckbuilder/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/content/cards.json",
       "mechanicsNote": "Narrative phase concepts only. Current and Second Printing boss rules differ; preserve current catalog and validate edition coverage."
     },
     {
@@ -1421,7 +1421,7 @@
         "DDB-CHR-CORE-032"
       ],
       "status": "proposed",
-      "identitySource": "https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/content/cards.json",
+      "identitySource": "https://github.com/NullableNinja/dojo-deckbuilder/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/content/cards.json",
       "mechanicsNote": "Narrative phase concepts only. Current and Second Printing boss rules differ; preserve current catalog and validate edition coverage."
     },
     {
@@ -1452,7 +1452,7 @@
         "DDB-CHR-CORE-005"
       ],
       "status": "proposed",
-      "identitySource": "https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/content/cards.json",
+      "identitySource": "https://github.com/NullableNinja/dojo-deckbuilder/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/content/cards.json",
       "mechanicsNote": "Narrative phase concepts only. Current and Second Printing boss rules differ; preserve current catalog and validate edition coverage."
     },
     {
@@ -1483,7 +1483,7 @@
         "DDB-CHR-CORE-023"
       ],
       "status": "proposed",
-      "identitySource": "https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/content/cards.json",
+      "identitySource": "https://github.com/NullableNinja/dojo-deckbuilder/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/content/cards.json",
       "mechanicsNote": "Narrative phase concepts only. Current and Second Printing boss rules differ; preserve current catalog and validate edition coverage."
     },
     {
@@ -1515,7 +1515,7 @@
         "DDB-CHR-CORE-040"
       ],
       "status": "proposed",
-      "identitySource": "https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/content/cards.json",
+      "identitySource": "https://github.com/NullableNinja/dojo-deckbuilder/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/content/cards.json",
       "mechanicsNote": "Narrative phase concepts only. Current and Second Printing boss rules differ; preserve current catalog and validate edition coverage."
     },
     {
@@ -1547,7 +1547,7 @@
         "DDB-CHR-CORE-030"
       ],
       "status": "proposed",
-      "identitySource": "https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/content/cards.json",
+      "identitySource": "https://github.com/NullableNinja/dojo-deckbuilder/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/content/cards.json",
       "mechanicsNote": "Narrative phase concepts only. Current and Second Printing boss rules differ; preserve current catalog and validate edition coverage."
     }
   ],
@@ -2178,7 +2178,7 @@
       "files": "source-briefing.txt; canon.json; prior/Continuity_Audit_v3.md",
       "acceptance": "All canon statuses traceable; no invented Card Crew material; founder signs proposed changes.",
       "status": "ready_for_assignment",
-      "prompt": "You own UNI-00 — Source reconciliation & canon approval.\nRole: Tommy / ChatGPT. Repository: NullableNinja/dojo-deckbuilder-v2. Verify current HEAD and assigned branch; read AGENTS.md.\nRead the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Confirm current main commit, prior approved decisions, Card Crew origin and conflict policy.\nRelevant files: source-briefing.txt; canon.json; prior/Continuity_Audit_v3.md\nDependencies: None; verify baseline.\nAcceptance: All canon statuses traceable; no invented Card Crew material; founder signs proposed changes.\nConstraints: Preserve stable catalog IDs, existing JSON schema and saves; one deterministic engine; no factions, no mandatory new art; keep proposed material distinct from implemented mechanics. Never edit generated projections as source. Work only on this assignment; no production merge without founder approval. Return exact changes, commit or patch, actual tests, blockers, decisions and next steps."
+      "prompt": "You own UNI-00 — Source reconciliation & canon approval.\nRole: Tommy / ChatGPT. Repository: NullableNinja/dojo-deckbuilder. Verify current HEAD and assigned branch; read AGENTS.md.\nRead the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Confirm current main commit, prior approved decisions, Card Crew origin and conflict policy.\nRelevant files: source-briefing.txt; canon.json; prior/Continuity_Audit_v3.md\nDependencies: None; verify baseline.\nAcceptance: All canon statuses traceable; no invented Card Crew material; founder signs proposed changes.\nConstraints: Preserve stable catalog IDs, existing JSON schema and saves; one deterministic engine; no factions, no mandatory new art; keep proposed material distinct from implemented mechanics. Never edit generated projections as source. Work only on this assignment; no production merge without founder approval. Return exact changes, commit or patch, actual tests, blockers, decisions and next steps."
     },
     {
       "id": "UNI-01",
@@ -2192,7 +2192,7 @@
       "files": "expansion.json; content/rules.json; app/companion-app.tsx",
       "acceptance": "Approved prose; original origin retained; Corporate Ladder terminology consistent; no mechanical edits.",
       "status": "awaiting_dependencies",
-      "prompt": "You own UNI-01 — World backstory and terminology.\nRole: ChatGPT. Repository: NullableNinja/dojo-deckbuilder-v2. Verify current HEAD and assigned branch; read AGENTS.md.\nRead the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Edit the eight-part backstory, distinguish Expo vs Carbon Copy, reconcile timeline and 17 activities.\nRelevant files: expansion.json; content/rules.json; app/companion-app.tsx\nDependencies: UNI-00.\nAcceptance: Approved prose; original origin retained; Corporate Ladder terminology consistent; no mechanical edits.\nConstraints: Preserve stable catalog IDs, existing JSON schema and saves; one deterministic engine; no factions, no mandatory new art; keep proposed material distinct from implemented mechanics. Never edit generated projections as source. Work only on this assignment; no production merge without founder approval. Return exact changes, commit or patch, actual tests, blockers, decisions and next steps."
+      "prompt": "You own UNI-01 — World backstory and terminology.\nRole: ChatGPT. Repository: NullableNinja/dojo-deckbuilder. Verify current HEAD and assigned branch; read AGENTS.md.\nRead the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Edit the eight-part backstory, distinguish Expo vs Carbon Copy, reconcile timeline and 17 activities.\nRelevant files: expansion.json; content/rules.json; app/companion-app.tsx\nDependencies: UNI-00.\nAcceptance: Approved prose; original origin retained; Corporate Ladder terminology consistent; no mechanical edits.\nConstraints: Preserve stable catalog IDs, existing JSON schema and saves; one deterministic engine; no factions, no mandatory new art; keep proposed material distinct from implemented mechanics. Never edit generated projections as source. Work only on this assignment; no production merge without founder approval. Return exact changes, commit or patch, actual tests, blockers, decisions and next steps."
     },
     {
       "id": "UNI-02",
@@ -2204,7 +2204,7 @@
       "files": "personnel/roster.json; personnel/Dialogue_Revision_Changes.json; personnel/Dialogue_Revision_Integration.md",
       "acceptance": "Stable IDs; outcome-specific dialogue; no unsupported event references; human review ledger and junior/delivery checks.",
       "status": "ready_for_assignment",
-      "prompt": "You own UNI-02 — Dialogue editorial recovery.\nRole: ChatGPT. Repository: NullableNinja/dojo-deckbuilder-v2. Verify current HEAD and assigned branch; read AGENTS.md.\nRead the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Review Draft 7 ledger, all base/reactive lines, all campaign outcomes and banter; read each exchange as actual conversation.\nRelevant files: personnel/roster.json; personnel/Dialogue_Revision_Changes.json; personnel/Dialogue_Revision_Integration.md\nDependencies: None; verify baseline.\nAcceptance: Stable IDs; outcome-specific dialogue; no unsupported event references; human review ledger and junior/delivery checks.\nConstraints: Preserve stable catalog IDs, existing JSON schema and saves; one deterministic engine; no factions, no mandatory new art; keep proposed material distinct from implemented mechanics. Never edit generated projections as source. Work only on this assignment; no production merge without founder approval. Return exact changes, commit or patch, actual tests, blockers, decisions and next steps."
+      "prompt": "You own UNI-02 — Dialogue editorial recovery.\nRole: ChatGPT. Repository: NullableNinja/dojo-deckbuilder. Verify current HEAD and assigned branch; read AGENTS.md.\nRead the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Review Draft 7 ledger, all base/reactive lines, all campaign outcomes and banter; read each exchange as actual conversation.\nRelevant files: personnel/roster.json; personnel/Dialogue_Revision_Changes.json; personnel/Dialogue_Revision_Integration.md\nDependencies: None; verify baseline.\nAcceptance: Stable IDs; outcome-specific dialogue; no unsupported event references; human review ledger and junior/delivery checks.\nConstraints: Preserve stable catalog IDs, existing JSON schema and saves; one deterministic engine; no factions, no mandatory new art; keep proposed material distinct from implemented mechanics. Never edit generated projections as source. Work only on this assignment; no production merge without founder approval. Return exact changes, commit or patch, actual tests, blockers, decisions and next steps."
     },
     {
       "id": "UNI-03",
@@ -2218,7 +2218,7 @@
       "files": "app/banter.ts; app/banter-runtime.ts; app/face-off.tsx; scripts/project-living-dojo.mjs",
       "acceptance": "Regression tests for both seats, mirror, fallback, boss, campaign, saves, cooldowns and junior safety; no unrelated replies.",
       "status": "awaiting_dependencies",
-      "prompt": "You own UNI-03 — Dialogue runtime repair.\nRole: Claude. Repository: NullableNinja/dojo-deckbuilder-v2. Verify current HEAD and assigned branch; read AGENTS.md.\nRead the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Apply approved text with conflict checks; project JSON; keep authored conversations atomic and independent taunts separate.\nRelevant files: app/banter.ts; app/banter-runtime.ts; app/face-off.tsx; scripts/project-living-dojo.mjs\nDependencies: UNI-02.\nAcceptance: Regression tests for both seats, mirror, fallback, boss, campaign, saves, cooldowns and junior safety; no unrelated replies.\nConstraints: Preserve stable catalog IDs, existing JSON schema and saves; one deterministic engine; no factions, no mandatory new art; keep proposed material distinct from implemented mechanics. Never edit generated projections as source. Work only on this assignment; no production merge without founder approval. Return exact changes, commit or patch, actual tests, blockers, decisions and next steps."
+      "prompt": "You own UNI-03 — Dialogue runtime repair.\nRole: Claude. Repository: NullableNinja/dojo-deckbuilder. Verify current HEAD and assigned branch; read AGENTS.md.\nRead the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Apply approved text with conflict checks; project JSON; keep authored conversations atomic and independent taunts separate.\nRelevant files: app/banter.ts; app/banter-runtime.ts; app/face-off.tsx; scripts/project-living-dojo.mjs\nDependencies: UNI-02.\nAcceptance: Regression tests for both seats, mirror, fallback, boss, campaign, saves, cooldowns and junior safety; no unrelated replies.\nConstraints: Preserve stable catalog IDs, existing JSON schema and saves; one deterministic engine; no factions, no mandatory new art; keep proposed material distinct from implemented mechanics. Never edit generated projections as source. Work only on this assignment; no production merge without founder approval. Return exact changes, commit or patch, actual tests, blockers, decisions and next steps."
     },
     {
       "id": "UNI-04",
@@ -2232,7 +2232,7 @@
       "files": "expansion.json training and kata fields; content/kata-problems.json",
       "acceptance": "Four distinct voices; each exam teaches its promised lesson; practice optional; exact training card rewards proposed separately.",
       "status": "awaiting_dependencies",
-      "prompt": "You own UNI-04 — Training curriculum and boss scripts.\nRole: ChatGPT. Repository: NullableNinja/dojo-deckbuilder-v2. Verify current HEAD and assigned branch; read AGENTS.md.\nRead the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Complete Dummy/Alice/Bob/Formless dossiers and authored encounter/retry/certification beats; map current 18 kata IDs.\nRelevant files: expansion.json training and kata fields; content/kata-problems.json\nDependencies: UNI-01.\nAcceptance: Four distinct voices; each exam teaches its promised lesson; practice optional; exact training card rewards proposed separately.\nConstraints: Preserve stable catalog IDs, existing JSON schema and saves; one deterministic engine; no factions, no mandatory new art; keep proposed material distinct from implemented mechanics. Never edit generated projections as source. Work only on this assignment; no production merge without founder approval. Return exact changes, commit or patch, actual tests, blockers, decisions and next steps.\nUse the verified positionCards lists in kataLinks for card references. A puzzle position can include opponent cards and Bad Habit; do not treat these as a reward pool. Design and separately review a reward mapping."
+      "prompt": "You own UNI-04 — Training curriculum and boss scripts.\nRole: ChatGPT. Repository: NullableNinja/dojo-deckbuilder. Verify current HEAD and assigned branch; read AGENTS.md.\nRead the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Complete Dummy/Alice/Bob/Formless dossiers and authored encounter/retry/certification beats; map current 18 kata IDs.\nRelevant files: expansion.json training and kata fields; content/kata-problems.json\nDependencies: UNI-01.\nAcceptance: Four distinct voices; each exam teaches its promised lesson; practice optional; exact training card rewards proposed separately.\nConstraints: Preserve stable catalog IDs, existing JSON schema and saves; one deterministic engine; no factions, no mandatory new art; keep proposed material distinct from implemented mechanics. Never edit generated projections as source. Work only on this assignment; no production merge without founder approval. Return exact changes, commit or patch, actual tests, blockers, decisions and next steps.\nUse the verified positionCards lists in kataLinks for card references. A puzzle position can include opponent cards and Bad Habit; do not treat these as a reward pool. Design and separately review a reward mapping."
     },
     {
       "id": "UNI-05",
@@ -2246,7 +2246,7 @@
       "files": "app/kata-page.tsx; app/kata-progress.ts; app/story-runner.tsx; content/kata-problems.json; engine/positions.mjs",
       "acceptance": "All 18 puzzle links resolve; retry returns to correct lesson; no mandatory gate on Quick Duel; deterministic exams; no duplicate rewards.",
       "status": "awaiting_dependencies",
-      "prompt": "You own UNI-05 — Fundamentals and kata integration.\nRole: Claude. Repository: NullableNinja/dojo-deckbuilder-v2. Verify current HEAD and assigned branch; read AGENTS.md.\nRead the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Implement optional practice links, reusable exam runner and earned/retry state using shared engine.\nRelevant files: app/kata-page.tsx; app/kata-progress.ts; app/story-runner.tsx; content/kata-problems.json; engine/positions.mjs\nDependencies: UNI-04.\nAcceptance: All 18 puzzle links resolve; retry returns to correct lesson; no mandatory gate on Quick Duel; deterministic exams; no duplicate rewards.\nConstraints: Preserve stable catalog IDs, existing JSON schema and saves; one deterministic engine; no factions, no mandatory new art; keep proposed material distinct from implemented mechanics. Never edit generated projections as source. Work only on this assignment; no production merge without founder approval. Return exact changes, commit or patch, actual tests, blockers, decisions and next steps.\nPreserve existing Form 1–3 unlock behavior. Use stable kata IDs to expose recommended practice from the examiner dossier; never duplicate puzzles or change puzzle positions. Validate each positionCards reference against the catalog."
+      "prompt": "You own UNI-05 — Fundamentals and kata integration.\nRole: Claude. Repository: NullableNinja/dojo-deckbuilder. Verify current HEAD and assigned branch; read AGENTS.md.\nRead the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Implement optional practice links, reusable exam runner and earned/retry state using shared engine.\nRelevant files: app/kata-page.tsx; app/kata-progress.ts; app/story-runner.tsx; content/kata-problems.json; engine/positions.mjs\nDependencies: UNI-04.\nAcceptance: All 18 puzzle links resolve; retry returns to correct lesson; no mandatory gate on Quick Duel; deterministic exams; no duplicate rewards.\nConstraints: Preserve stable catalog IDs, existing JSON schema and saves; one deterministic engine; no factions, no mandatory new art; keep proposed material distinct from implemented mechanics. Never edit generated projections as source. Work only on this assignment; no production merge without founder approval. Return exact changes, commit or patch, actual tests, blockers, decisions and next steps.\nPreserve existing Form 1–3 unlock behavior. Use stable kata IDs to expose recommended practice from the examiner dossier; never duplicate puzzles or change puzzle positions. Validate each positionCards reference against the catalog."
     },
     {
       "id": "UNI-06",
@@ -2261,7 +2261,7 @@
       "files": "app/card-library.tsx; app/collection.ts; app/card-forge.ts; content/card-forge.json; content/packs.json",
       "acceptance": "Card IDs valid, no ownership mutation via Forge or Library; open-dojo loan preserved; mobile and both themes.",
       "status": "awaiting_dependencies",
-      "prompt": "You own UNI-06 — Card Library, Collection, Forge and training links.\nRole: Claude. Repository: NullableNinja/dojo-deckbuilder-v2. Verify current HEAD and assigned branch; read AGENTS.md.\nRead the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Make read-only library references and owned/loaned card views explicit; experimental Forge links use supported effects only.\nRelevant files: app/card-library.tsx; app/collection.ts; app/card-forge.ts; content/card-forge.json; content/packs.json\nDependencies: UNI-01, UNI-05.\nAcceptance: Card IDs valid, no ownership mutation via Forge or Library; open-dojo loan preserved; mobile and both themes.\nConstraints: Preserve stable catalog IDs, existing JSON schema and saves; one deterministic engine; no factions, no mandatory new art; keep proposed material distinct from implemented mechanics. Never edit generated projections as source. Work only on this assignment; no production merge without founder approval. Return exact changes, commit or patch, actual tests, blockers, decisions and next steps."
+      "prompt": "You own UNI-06 — Card Library, Collection, Forge and training links.\nRole: Claude. Repository: NullableNinja/dojo-deckbuilder. Verify current HEAD and assigned branch; read AGENTS.md.\nRead the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Make read-only library references and owned/loaned card views explicit; experimental Forge links use supported effects only.\nRelevant files: app/card-library.tsx; app/collection.ts; app/card-forge.ts; content/card-forge.json; content/packs.json\nDependencies: UNI-01, UNI-05.\nAcceptance: Card IDs valid, no ownership mutation via Forge or Library; open-dojo loan preserved; mobile and both themes.\nConstraints: Preserve stable catalog IDs, existing JSON schema and saves; one deterministic engine; no factions, no mandatory new art; keep proposed material distinct from implemented mechanics. Never edit generated projections as source. Work only on this assignment; no production merge without founder approval. Return exact changes, commit or patch, actual tests, blockers, decisions and next steps."
     },
     {
       "id": "UNI-07",
@@ -2275,7 +2275,7 @@
       "files": "prior archives; repo tree; source-briefing.txt",
       "acceptance": "Source-backed story map approved; no replacement story; identify natural links and unresolved chronology.",
       "status": "awaiting_dependencies",
-      "prompt": "You own UNI-07 — Card Crew recovery.\nRole: ChatGPT / Tommy. Repository: NullableNinja/dojo-deckbuilder-v2. Verify current HEAD and assigned branch; read AGENTS.md.\nRead the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Find original Card Crew script and approved history; inventory original bosses/art and consequences.\nRelevant files: prior archives; repo tree; source-briefing.txt\nDependencies: UNI-00.\nAcceptance: Source-backed story map approved; no replacement story; identify natural links and unresolved chronology.\nConstraints: Preserve stable catalog IDs, existing JSON schema and saves; one deterministic engine; no factions, no mandatory new art; keep proposed material distinct from implemented mechanics. Never edit generated projections as source. Work only on this assignment; no production merge without founder approval. Return exact changes, commit or patch, actual tests, blockers, decisions and next steps."
+      "prompt": "You own UNI-07 — Card Crew recovery.\nRole: ChatGPT / Tommy. Repository: NullableNinja/dojo-deckbuilder. Verify current HEAD and assigned branch; read AGENTS.md.\nRead the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Find original Card Crew script and approved history; inventory original bosses/art and consequences.\nRelevant files: prior archives; repo tree; source-briefing.txt\nDependencies: UNI-00.\nAcceptance: Source-backed story map approved; no replacement story; identify natural links and unresolved chronology.\nConstraints: Preserve stable catalog IDs, existing JSON schema and saves; one deterministic engine; no factions, no mandatory new art; keep proposed material distinct from implemented mechanics. Never edit generated projections as source. Work only on this assignment; no production merge without founder approval. Return exact changes, commit or patch, actual tests, blockers, decisions and next steps."
     },
     {
       "id": "UNI-08",
@@ -2290,7 +2290,7 @@
       "files": "expansion.json campaigns; existing fighter dossiers",
       "acceptance": "20 stages grounded in story; no contradiction with Card Crew or parallel personal campaigns; stable proposed encounter IDs.",
       "status": "awaiting_dependencies",
-      "prompt": "You own UNI-08 — Five major campaign writing projects.\nRole: ChatGPT. Repository: NullableNinja/dojo-deckbuilder-v2. Verify current HEAD and assigned branch; read AGENTS.md.\nRead the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Use one subproject per campaign; write four fights with real stakes, outcomes, callbacks, character cameos and distinct genres.\nRelevant files: expansion.json campaigns; existing fighter dossiers\nDependencies: UNI-01, UNI-07.\nAcceptance: 20 stages grounded in story; no contradiction with Card Crew or parallel personal campaigns; stable proposed encounter IDs.\nConstraints: Preserve stable catalog IDs, existing JSON schema and saves; one deterministic engine; no factions, no mandatory new art; keep proposed material distinct from implemented mechanics. Never edit generated projections as source. Work only on this assignment; no production merge without founder approval. Return exact changes, commit or patch, actual tests, blockers, decisions and next steps."
+      "prompt": "You own UNI-08 — Five major campaign writing projects.\nRole: ChatGPT. Repository: NullableNinja/dojo-deckbuilder. Verify current HEAD and assigned branch; read AGENTS.md.\nRead the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Use one subproject per campaign; write four fights with real stakes, outcomes, callbacks, character cameos and distinct genres.\nRelevant files: expansion.json campaigns; existing fighter dossiers\nDependencies: UNI-01, UNI-07.\nAcceptance: 20 stages grounded in story; no contradiction with Card Crew or parallel personal campaigns; stable proposed encounter IDs.\nConstraints: Preserve stable catalog IDs, existing JSON schema and saves; one deterministic engine; no factions, no mandatory new art; keep proposed material distinct from implemented mechanics. Never edit generated projections as source. Work only on this assignment; no production merge without founder approval. Return exact changes, commit or patch, actual tests, blockers, decisions and next steps."
     },
     {
       "id": "UNI-09",
@@ -2305,7 +2305,7 @@
       "files": "content/cards.json; docs/boss-blitz-review.md; expansion.json bosses",
       "acceptance": "Existing IDs and flavor retained; distinct phase motivations; no numeric rules represented as approved; no filler.",
       "status": "awaiting_dependencies",
-      "prompt": "You own UNI-09 — Boss dossier and encounter design.\nRole: ChatGPT. Repository: NullableNinja/dojo-deckbuilder-v2. Verify current HEAD and assigned branch; read AGENTS.md.\nRead the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Expand ten existing profiles and proposed new antagonists into full dossiers, authored dialogue, unique phase hooks and Arsenal themes.\nRelevant files: content/cards.json; docs/boss-blitz-review.md; expansion.json bosses\nDependencies: UNI-04, UNI-08.\nAcceptance: Existing IDs and flavor retained; distinct phase motivations; no numeric rules represented as approved; no filler.\nConstraints: Preserve stable catalog IDs, existing JSON schema and saves; one deterministic engine; no factions, no mandatory new art; keep proposed material distinct from implemented mechanics. Never edit generated projections as source. Work only on this assignment; no production merge without founder approval. Return exact changes, commit or patch, actual tests, blockers, decisions and next steps."
+      "prompt": "You own UNI-09 — Boss dossier and encounter design.\nRole: ChatGPT. Repository: NullableNinja/dojo-deckbuilder. Verify current HEAD and assigned branch; read AGENTS.md.\nRead the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Expand ten existing profiles and proposed new antagonists into full dossiers, authored dialogue, unique phase hooks and Arsenal themes.\nRelevant files: content/cards.json; docs/boss-blitz-review.md; expansion.json bosses\nDependencies: UNI-04, UNI-08.\nAcceptance: Existing IDs and flavor retained; distinct phase motivations; no numeric rules represented as approved; no filler.\nConstraints: Preserve stable catalog IDs, existing JSON schema and saves; one deterministic engine; no factions, no mandatory new art; keep proposed material distinct from implemented mechanics. Never edit generated projections as source. Work only on this assignment; no production merge without founder approval. Return exact changes, commit or patch, actual tests, blockers, decisions and next steps."
     },
     {
       "id": "UNI-10",
@@ -2319,7 +2319,7 @@
       "files": "engine/boss-blitz.mjs; app/boss-runtime.ts; content/dojo-game.json; content/card-effects",
       "acceptance": "Schema and resolver tests; deterministic phase changes, telegraphs/counterplay, co-op targeting, shared Arsenal compatibility; no card-name branching.",
       "status": "awaiting_dependencies",
-      "prompt": "You own UNI-10 — Generic boss encounter contract.\nRole: Claude. Repository: NullableNinja/dojo-deckbuilder-v2. Verify current HEAD and assigned branch; read AGENTS.md.\nRead the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Design data-driven boss encounter, phase/intention and personal Arsenal interfaces in one engine; separate printing behaviors.\nRelevant files: engine/boss-blitz.mjs; app/boss-runtime.ts; content/dojo-game.json; content/card-effects\nDependencies: UNI-09.\nAcceptance: Schema and resolver tests; deterministic phase changes, telegraphs/counterplay, co-op targeting, shared Arsenal compatibility; no card-name branching.\nConstraints: Preserve stable catalog IDs, existing JSON schema and saves; one deterministic engine; no factions, no mandatory new art; keep proposed material distinct from implemented mechanics. Never edit generated projections as source. Work only on this assignment; no production merge without founder approval. Return exact changes, commit or patch, actual tests, blockers, decisions and next steps."
+      "prompt": "You own UNI-10 — Generic boss encounter contract.\nRole: Claude. Repository: NullableNinja/dojo-deckbuilder. Verify current HEAD and assigned branch; read AGENTS.md.\nRead the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Design data-driven boss encounter, phase/intention and personal Arsenal interfaces in one engine; separate printing behaviors.\nRelevant files: engine/boss-blitz.mjs; app/boss-runtime.ts; content/dojo-game.json; content/card-effects\nDependencies: UNI-09.\nAcceptance: Schema and resolver tests; deterministic phase changes, telegraphs/counterplay, co-op targeting, shared Arsenal compatibility; no card-name branching.\nConstraints: Preserve stable catalog IDs, existing JSON schema and saves; one deterministic engine; no factions, no mandatory new art; keep proposed material distinct from implemented mechanics. Never edit generated projections as source. Work only on this assignment; no production merge without founder approval. Return exact changes, commit or patch, actual tests, blockers, decisions and next steps."
     },
     {
       "id": "UNI-11",
@@ -2334,7 +2334,7 @@
       "files": "content/field-test.json; app/field-test.ts; app/field-test-story.ts",
       "acceptance": "Seven floor IDs intact; existing run plans and retries unaffected; new guardian profiles only after engine support.",
       "status": "awaiting_dependencies",
-      "prompt": "You own UNI-11 — Corporate Ladder narrative and guardians.\nRole: ChatGPT / Claude. Repository: NullableNinja/dojo-deckbuilder-v2. Verify current HEAD and assigned branch; read AGENTS.md.\nRead the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Keep seven floors; write floor-specific narrative and guardian variants using current run/event hooks.\nRelevant files: content/field-test.json; app/field-test.ts; app/field-test-story.ts\nDependencies: UNI-01, UNI-10.\nAcceptance: Seven floor IDs intact; existing run plans and retries unaffected; new guardian profiles only after engine support.\nConstraints: Preserve stable catalog IDs, existing JSON schema and saves; one deterministic engine; no factions, no mandatory new art; keep proposed material distinct from implemented mechanics. Never edit generated projections as source. Work only on this assignment; no production merge without founder approval. Return exact changes, commit or patch, actual tests, blockers, decisions and next steps."
+      "prompt": "You own UNI-11 — Corporate Ladder narrative and guardians.\nRole: ChatGPT / Claude. Repository: NullableNinja/dojo-deckbuilder. Verify current HEAD and assigned branch; read AGENTS.md.\nRead the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Keep seven floors; write floor-specific narrative and guardian variants using current run/event hooks.\nRelevant files: content/field-test.json; app/field-test.ts; app/field-test-story.ts\nDependencies: UNI-01, UNI-10.\nAcceptance: Seven floor IDs intact; existing run plans and retries unaffected; new guardian profiles only after engine support.\nConstraints: Preserve stable catalog IDs, existing JSON schema and saves; one deterministic engine; no factions, no mandatory new art; keep proposed material distinct from implemented mechanics. Never edit generated projections as source. Work only on this assignment; no production merge without founder approval. Return exact changes, commit or patch, actual tests, blockers, decisions and next steps."
     },
     {
       "id": "UNI-12",
@@ -2348,7 +2348,7 @@
       "files": "expansion.json legends; prior boss briefing",
       "acceptance": "Original identities, no endorsement; explicit approvals; launch shortlist, archive/replay narrative and no mandatory art.",
       "status": "awaiting_dependencies",
-      "prompt": "You own UNI-12 — Legends roster and weekly event writing.\nRole: ChatGPT / Tommy. Repository: NullableNinja/dojo-deckbuilder-v2. Verify current HEAD and assigned branch; read AGENTS.md.\nRead the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Review 25 candidates, approve 5 original launch guests, write dossiers and weekly return dialogue; review rights risk.\nRelevant files: expansion.json legends; prior boss briefing\nDependencies: UNI-09.\nAcceptance: Original identities, no endorsement; explicit approvals; launch shortlist, archive/replay narrative and no mandatory art.\nConstraints: Preserve stable catalog IDs, existing JSON schema and saves; one deterministic engine; no factions, no mandatory new art; keep proposed material distinct from implemented mechanics. Never edit generated projections as source. Work only on this assignment; no production merge without founder approval. Return exact changes, commit or patch, actual tests, blockers, decisions and next steps."
+      "prompt": "You own UNI-12 — Legends roster and weekly event writing.\nRole: ChatGPT / Tommy. Repository: NullableNinja/dojo-deckbuilder. Verify current HEAD and assigned branch; read AGENTS.md.\nRead the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Review 25 candidates, approve 5 original launch guests, write dossiers and weekly return dialogue; review rights risk.\nRelevant files: expansion.json legends; prior boss briefing\nDependencies: UNI-09.\nAcceptance: Original identities, no endorsement; explicit approvals; launch shortlist, archive/replay narrative and no mandatory art.\nConstraints: Preserve stable catalog IDs, existing JSON schema and saves; one deterministic engine; no factions, no mandatory new art; keep proposed material distinct from implemented mechanics. Never edit generated projections as source. Work only on this assignment; no production merge without founder approval. Return exact changes, commit or patch, actual tests, blockers, decisions and next steps."
     },
     {
       "id": "UNI-13",
@@ -2363,7 +2363,7 @@
       "files": "app/routing.ts; app/collection.ts; app/personnel.ts; new boss data",
       "acceptance": "Missed weeks remain accessible; date/seed deterministic; difficulty and rewards idempotent; spoiler-safe undiscovered records.",
       "status": "awaiting_dependencies",
-      "prompt": "You own UNI-13 — Legends Invitational / Hall of Legends.\nRole: Claude. Repository: NullableNinja/dojo-deckbuilder-v2. Verify current HEAD and assigned branch; read AGENTS.md.\nRead the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Build shared boss runner scheduling/archive and trophy read model; do not duplicate career ownership.\nRelevant files: app/routing.ts; app/collection.ts; app/personnel.ts; new boss data\nDependencies: UNI-10, UNI-12.\nAcceptance: Missed weeks remain accessible; date/seed deterministic; difficulty and rewards idempotent; spoiler-safe undiscovered records.\nConstraints: Preserve stable catalog IDs, existing JSON schema and saves; one deterministic engine; no factions, no mandatory new art; keep proposed material distinct from implemented mechanics. Never edit generated projections as source. Work only on this assignment; no production merge without founder approval. Return exact changes, commit or patch, actual tests, blockers, decisions and next steps."
+      "prompt": "You own UNI-13 — Legends Invitational / Hall of Legends.\nRole: Claude. Repository: NullableNinja/dojo-deckbuilder. Verify current HEAD and assigned branch; read AGENTS.md.\nRead the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Build shared boss runner scheduling/archive and trophy read model; do not duplicate career ownership.\nRelevant files: app/routing.ts; app/collection.ts; app/personnel.ts; new boss data\nDependencies: UNI-10, UNI-12.\nAcceptance: Missed weeks remain accessible; date/seed deterministic; difficulty and rewards idempotent; spoiler-safe undiscovered records.\nConstraints: Preserve stable catalog IDs, existing JSON schema and saves; one deterministic engine; no factions, no mandatory new art; keep proposed material distinct from implemented mechanics. Never edit generated projections as source. Work only on this assignment; no production merge without founder approval. Return exact changes, commit or patch, actual tests, blockers, decisions and next steps."
     },
     {
       "id": "UNI-14",
@@ -2378,7 +2378,7 @@
       "files": "content/rules.json; content/dojo-game.json; content/effects.json; app/rules-reader.tsx",
       "acceptance": "Rule, card and engine agreement; v2.3-r5 baseline not silently overwritten; tested mode/edition matrix.",
       "status": "awaiting_dependencies",
-      "prompt": "You own UNI-14 — Canonical rules synchronization.\nRole: Claude / ChatGPT. Repository: NullableNinja/dojo-deckbuilder-v2. Verify current HEAD and assigned branch; read AGENTS.md.\nRead the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Update canonical rule sources only for approved executable changes; project rules, tutorials, glossary and edition labels.\nRelevant files: content/rules.json; content/dojo-game.json; content/effects.json; app/rules-reader.tsx\nDependencies: UNI-05, UNI-10.\nAcceptance: Rule, card and engine agreement; v2.3-r5 baseline not silently overwritten; tested mode/edition matrix.\nConstraints: Preserve stable catalog IDs, existing JSON schema and saves; one deterministic engine; no factions, no mandatory new art; keep proposed material distinct from implemented mechanics. Never edit generated projections as source. Work only on this assignment; no production merge without founder approval. Return exact changes, commit or patch, actual tests, blockers, decisions and next steps."
+      "prompt": "You own UNI-14 — Canonical rules synchronization.\nRole: Claude / ChatGPT. Repository: NullableNinja/dojo-deckbuilder. Verify current HEAD and assigned branch; read AGENTS.md.\nRead the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Update canonical rule sources only for approved executable changes; project rules, tutorials, glossary and edition labels.\nRelevant files: content/rules.json; content/dojo-game.json; content/effects.json; app/rules-reader.tsx\nDependencies: UNI-05, UNI-10.\nAcceptance: Rule, card and engine agreement; v2.3-r5 baseline not silently overwritten; tested mode/edition matrix.\nConstraints: Preserve stable catalog IDs, existing JSON schema and saves; one deterministic engine; no factions, no mandatory new art; keep proposed material distinct from implemented mechanics. Never edit generated projections as source. Work only on this assignment; no production merge without founder approval. Return exact changes, commit or patch, actual tests, blockers, decisions and next steps."
     },
     {
       "id": "UNI-15",
@@ -2390,7 +2390,7 @@
       "files": "personnel/schema/; expansion.schema.json; scripts/project-living-dojo.mjs; tests/",
       "acceptance": "Run actual checks; report counts and failing IDs; no self-certified semantic humor quality.",
       "status": "ready_for_assignment",
-      "prompt": "You own UNI-15 — JSON validation and regression automation.\nRole: DeepSeek. Repository: NullableNinja/dojo-deckbuilder-v2. Verify current HEAD and assigned branch; read AGENTS.md.\nRead the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Write schema/ID/join/duplicate checks and fixtures; verify source-to-projection parity and all unlock references. No content design or engine architecture changes.\nRelevant files: personnel/schema/; expansion.schema.json; scripts/project-living-dojo.mjs; tests/\nDependencies: None; verify baseline.\nAcceptance: Run actual checks; report counts and failing IDs; no self-certified semantic humor quality.\nConstraints: Preserve stable catalog IDs, existing JSON schema and saves; one deterministic engine; no factions, no mandatory new art; keep proposed material distinct from implemented mechanics. Never edit generated projections as source. Work only on this assignment; no production merge without founder approval. Return exact changes, commit or patch, actual tests, blockers, decisions and next steps."
+      "prompt": "You own UNI-15 — JSON validation and regression automation.\nRole: DeepSeek. Repository: NullableNinja/dojo-deckbuilder. Verify current HEAD and assigned branch; read AGENTS.md.\nRead the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Write schema/ID/join/duplicate checks and fixtures; verify source-to-projection parity and all unlock references. No content design or engine architecture changes.\nRelevant files: personnel/schema/; expansion.schema.json; scripts/project-living-dojo.mjs; tests/\nDependencies: None; verify baseline.\nAcceptance: Run actual checks; report counts and failing IDs; no self-certified semantic humor quality.\nConstraints: Preserve stable catalog IDs, existing JSON schema and saves; one deterministic engine; no factions, no mandatory new art; keep proposed material distinct from implemented mechanics. Never edit generated projections as source. Work only on this assignment; no production merge without founder approval. Return exact changes, commit or patch, actual tests, blockers, decisions and next steps."
     },
     {
       "id": "UNI-16",
@@ -2402,7 +2402,7 @@
       "files": "redesign/handoff/PUBLISHED-FOR-CODEX.md; app/assets; redesign/fighter-sprite-packs",
       "acceptance": "Real image files and paths verified; no claimed recovery of inaccessible outputs; art optional.",
       "status": "ready_for_assignment",
-      "prompt": "You own UNI-16 — Published art reconciliation.\nRole: ChatGPT. Repository: NullableNinja/dojo-deckbuilder-v2. Verify current HEAD and assigned branch; read AGENTS.md.\nRead the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Inventory published card/actor/sprite assets from main and prior chats; verify exact files and coverage before new image work.\nRelevant files: redesign/handoff/PUBLISHED-FOR-CODEX.md; app/assets; redesign/fighter-sprite-packs\nDependencies: None; verify baseline.\nAcceptance: Real image files and paths verified; no claimed recovery of inaccessible outputs; art optional.\nConstraints: Preserve stable catalog IDs, existing JSON schema and saves; one deterministic engine; no factions, no mandatory new art; keep proposed material distinct from implemented mechanics. Never edit generated projections as source. Work only on this assignment; no production merge without founder approval. Return exact changes, commit or patch, actual tests, blockers, decisions and next steps."
+      "prompt": "You own UNI-16 — Published art reconciliation.\nRole: ChatGPT. Repository: NullableNinja/dojo-deckbuilder. Verify current HEAD and assigned branch; read AGENTS.md.\nRead the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Inventory published card/actor/sprite assets from main and prior chats; verify exact files and coverage before new image work.\nRelevant files: redesign/handoff/PUBLISHED-FOR-CODEX.md; app/assets; redesign/fighter-sprite-packs\nDependencies: None; verify baseline.\nAcceptance: Real image files and paths verified; no claimed recovery of inaccessible outputs; art optional.\nConstraints: Preserve stable catalog IDs, existing JSON schema and saves; one deterministic engine; no factions, no mandatory new art; keep proposed material distinct from implemented mechanics. Never edit generated projections as source. Work only on this assignment; no production merge without founder approval. Return exact changes, commit or patch, actual tests, blockers, decisions and next steps."
     },
     {
       "id": "UNI-17",
@@ -2417,7 +2417,7 @@
       "files": "personnel/campaign-art-prompts.json; existing sprite manifests",
       "acceptance": "Reuse current portraits; 32 baseline poses; extra 40/48/64 tiers proposals, not blockers.",
       "status": "awaiting_dependencies",
-      "prompt": "You own UNI-17 — Optional animation / artwork prompts.\nRole: ChatGPT. Repository: NullableNinja/dojo-deckbuilder-v2. Verify current HEAD and assigned branch; read AGENTS.md.\nRead the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Produce optional image prompts and pose additions only after a selected character batch is approved.\nRelevant files: personnel/campaign-art-prompts.json; existing sprite manifests\nDependencies: UNI-09, UNI-16.\nAcceptance: Reuse current portraits; 32 baseline poses; extra 40/48/64 tiers proposals, not blockers.\nConstraints: Preserve stable catalog IDs, existing JSON schema and saves; one deterministic engine; no factions, no mandatory new art; keep proposed material distinct from implemented mechanics. Never edit generated projections as source. Work only on this assignment; no production merge without founder approval. Return exact changes, commit or patch, actual tests, blockers, decisions and next steps."
+      "prompt": "You own UNI-17 — Optional animation / artwork prompts.\nRole: ChatGPT. Repository: NullableNinja/dojo-deckbuilder. Verify current HEAD and assigned branch; read AGENTS.md.\nRead the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Produce optional image prompts and pose additions only after a selected character batch is approved.\nRelevant files: personnel/campaign-art-prompts.json; existing sprite manifests\nDependencies: UNI-09, UNI-16.\nAcceptance: Reuse current portraits; 32 baseline poses; extra 40/48/64 tiers proposals, not blockers.\nConstraints: Preserve stable catalog IDs, existing JSON schema and saves; one deterministic engine; no factions, no mandatory new art; keep proposed material distinct from implemented mechanics. Never edit generated projections as source. Work only on this assignment; no production merge without founder approval. Return exact changes, commit or patch, actual tests, blockers, decisions and next steps."
     },
     {
       "id": "UNI-18",
@@ -2433,7 +2433,7 @@
       "files": "app/companion-app.tsx; app/personnel-page.tsx; app/routing.ts",
       "acceptance": "Responsive light/dark, keyboard, reduced motion, valid links, no spoiler search leaks.",
       "status": "awaiting_dependencies",
-      "prompt": "You own UNI-18 — Narrative UI and canon integration.\nRole: Claude. Repository: NullableNinja/dojo-deckbuilder-v2. Verify current HEAD and assigned branch; read AGENTS.md.\nRead the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Build public Backstory, crosslinks, campaign access and classified records; keep dev hub out of public spoilers.\nRelevant files: app/companion-app.tsx; app/personnel-page.tsx; app/routing.ts\nDependencies: UNI-01, UNI-03, UNI-06.\nAcceptance: Responsive light/dark, keyboard, reduced motion, valid links, no spoiler search leaks.\nConstraints: Preserve stable catalog IDs, existing JSON schema and saves; one deterministic engine; no factions, no mandatory new art; keep proposed material distinct from implemented mechanics. Never edit generated projections as source. Work only on this assignment; no production merge without founder approval. Return exact changes, commit or patch, actual tests, blockers, decisions and next steps."
+      "prompt": "You own UNI-18 — Narrative UI and canon integration.\nRole: Claude. Repository: NullableNinja/dojo-deckbuilder. Verify current HEAD and assigned branch; read AGENTS.md.\nRead the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Build public Backstory, crosslinks, campaign access and classified records; keep dev hub out of public spoilers.\nRelevant files: app/companion-app.tsx; app/personnel-page.tsx; app/routing.ts\nDependencies: UNI-01, UNI-03, UNI-06.\nAcceptance: Responsive light/dark, keyboard, reduced motion, valid links, no spoiler search leaks.\nConstraints: Preserve stable catalog IDs, existing JSON schema and saves; one deterministic engine; no factions, no mandatory new art; keep proposed material distinct from implemented mechanics. Never edit generated projections as source. Work only on this assignment; no production merge without founder approval. Return exact changes, commit or patch, actual tests, blockers, decisions and next steps."
     },
     {
       "id": "UNI-19",
@@ -2451,7 +2451,7 @@
       "files": "AGENTS.md; current main; validation report",
       "acceptance": "Actual npm build/test; browser evidence; exact commit; rollback path; no auto merge.",
       "status": "awaiting_dependencies",
-      "prompt": "You own UNI-19 — Release and acceptance.\nRole: Tommy / Claude. Repository: NullableNinja/dojo-deckbuilder-v2. Verify current HEAD and assigned branch; read AGENTS.md.\nRead the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Review actual build/test results, scope and approvals; release only approved vertical slices.\nRelevant files: AGENTS.md; current main; validation report\nDependencies: UNI-03, UNI-05, UNI-14, UNI-15, UNI-18.\nAcceptance: Actual npm build/test; browser evidence; exact commit; rollback path; no auto merge.\nConstraints: Preserve stable catalog IDs, existing JSON schema and saves; one deterministic engine; no factions, no mandatory new art; keep proposed material distinct from implemented mechanics. Never edit generated projections as source. Work only on this assignment; no production merge without founder approval. Return exact changes, commit or patch, actual tests, blockers, decisions and next steps."
+      "prompt": "You own UNI-19 — Release and acceptance.\nRole: Tommy / Claude. Repository: NullableNinja/dojo-deckbuilder. Verify current HEAD and assigned branch; read AGENTS.md.\nRead the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Review actual build/test results, scope and approvals; release only approved vertical slices.\nRelevant files: AGENTS.md; current main; validation report\nDependencies: UNI-03, UNI-05, UNI-14, UNI-15, UNI-18.\nAcceptance: Actual npm build/test; browser evidence; exact commit; rollback path; no auto merge.\nConstraints: Preserve stable catalog IDs, existing JSON schema and saves; one deterministic engine; no factions, no mandatory new art; keep proposed material distinct from implemented mechanics. Never edit generated projections as source. Work only on this assignment; no production merge without founder approval. Return exact changes, commit or patch, actual tests, blockers, decisions and next steps."
     },
     {
       "id": "UNI-08-corporate-takeover",
@@ -2533,115 +2533,115 @@
     {
       "id": "SRC-01",
       "path": "AGENTS.md",
-      "url": "https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/AGENTS.md",
+      "url": "https://github.com/NullableNinja/dojo-deckbuilder/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/AGENTS.md",
       "status": "verified_repository"
     },
     {
       "id": "SRC-02",
       "path": "content/rules.json",
-      "url": "https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/content/rules.json",
+      "url": "https://github.com/NullableNinja/dojo-deckbuilder/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/content/rules.json",
       "status": "verified_repository"
     },
     {
       "id": "SRC-03",
       "path": "content/dojo-game.json",
-      "url": "https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/content/dojo-game.json",
+      "url": "https://github.com/NullableNinja/dojo-deckbuilder/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/content/dojo-game.json",
       "status": "verified_repository"
     },
     {
       "id": "SRC-04",
       "path": "content/cards.json",
-      "url": "https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/content/cards.json",
+      "url": "https://github.com/NullableNinja/dojo-deckbuilder/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/content/cards.json",
       "status": "verified_repository"
     },
     {
       "id": "SRC-05",
       "path": "content/field-test.json",
-      "url": "https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/content/field-test.json",
+      "url": "https://github.com/NullableNinja/dojo-deckbuilder/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/content/field-test.json",
       "status": "verified_repository"
     },
     {
       "id": "SRC-06",
       "path": "content/kata-problems.json",
-      "url": "https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/content/kata-problems.json",
+      "url": "https://github.com/NullableNinja/dojo-deckbuilder/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/content/kata-problems.json",
       "status": "verified_repository"
     },
     {
       "id": "SRC-07",
       "path": "content/card-forge.json",
-      "url": "https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/content/card-forge.json",
+      "url": "https://github.com/NullableNinja/dojo-deckbuilder/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/content/card-forge.json",
       "status": "verified_repository"
     },
     {
       "id": "SRC-08",
       "path": "content/packs.json",
-      "url": "https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/content/packs.json",
+      "url": "https://github.com/NullableNinja/dojo-deckbuilder/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/content/packs.json",
       "status": "reference_only"
     },
     {
       "id": "SRC-09",
       "path": "app/routing.ts",
-      "url": "https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/app/routing.ts",
+      "url": "https://github.com/NullableNinja/dojo-deckbuilder/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/app/routing.ts",
       "status": "verified_repository"
     },
     {
       "id": "SRC-10",
       "path": "app/companion-app.tsx",
-      "url": "https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/app/companion-app.tsx",
+      "url": "https://github.com/NullableNinja/dojo-deckbuilder/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/app/companion-app.tsx",
       "status": "verified_repository"
     },
     {
       "id": "SRC-11",
       "path": "app/collection.ts",
-      "url": "https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/app/collection.ts",
+      "url": "https://github.com/NullableNinja/dojo-deckbuilder/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/app/collection.ts",
       "status": "verified_repository"
     },
     {
       "id": "SRC-12",
       "path": "app/banter.ts",
-      "url": "https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/app/banter.ts",
+      "url": "https://github.com/NullableNinja/dojo-deckbuilder/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/app/banter.ts",
       "status": "verified_repository"
     },
     {
       "id": "SRC-13",
       "path": "app/banter-runtime.ts",
-      "url": "https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/app/banter-runtime.ts",
+      "url": "https://github.com/NullableNinja/dojo-deckbuilder/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/app/banter-runtime.ts",
       "status": "verified_repository"
     },
     {
       "id": "SRC-14",
       "path": "app/face-off.tsx",
-      "url": "https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/app/face-off.tsx",
+      "url": "https://github.com/NullableNinja/dojo-deckbuilder/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/app/face-off.tsx",
       "status": "verified_repository"
     },
     {
       "id": "SRC-15",
       "path": "app/story-runner.tsx",
-      "url": "https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/app/story-runner.tsx",
+      "url": "https://github.com/NullableNinja/dojo-deckbuilder/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/app/story-runner.tsx",
       "status": "verified_repository"
     },
     {
       "id": "SRC-16",
       "path": "scripts/project-living-dojo.mjs",
-      "url": "https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/scripts/project-living-dojo.mjs",
+      "url": "https://github.com/NullableNinja/dojo-deckbuilder/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/scripts/project-living-dojo.mjs",
       "status": "verified_repository"
     },
     {
       "id": "SRC-17",
       "path": "docs/boss-blitz-review.md",
-      "url": "https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/docs/boss-blitz-review.md",
+      "url": "https://github.com/NullableNinja/dojo-deckbuilder/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/docs/boss-blitz-review.md",
       "status": "verified_repository"
     },
     {
       "id": "SRC-18",
       "path": "redesign/exports/categories/boss-profile.cards.json",
-      "url": "https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/redesign/exports/categories/boss-profile.cards.json",
+      "url": "https://github.com/NullableNinja/dojo-deckbuilder/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/redesign/exports/categories/boss-profile.cards.json",
       "status": "verified_repository"
     },
     {
       "id": "SRC-19",
       "path": "redesign/handoff/PUBLISHED-FOR-CODEX.md",
-      "url": "https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/redesign/handoff/PUBLISHED-FOR-CODEX.md",
+      "url": "https://github.com/NullableNinja/dojo-deckbuilder/blob/9c48db18c586fa478415d7ae7879cf0bf754d4ed/redesign/handoff/PUBLISHED-FOR-CODEX.md",
       "status": "verified_repository"
     }
   ],
