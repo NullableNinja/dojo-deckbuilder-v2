@@ -118,7 +118,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Card Forge (builder steps)
 
-- **[bad] Forge builder: step controls start below the fold, under a 115px fixed bar** `collection-2`  
+- **[bad] Forge builder: step controls start below the fold, under a 115px fixed bar** `collection-2` **Fixed in mobile-fix-16 (dock 115 -> 66px, mini card on steps 1-3, first control 122px higher; a phone held sideways is still tight).**  
   In each of the five build steps on a small phone, the first screen is the step title, the progress strip and a big preview of your card. The actual choices for that step (type, zone, power -/+, effects, name) start below the fold, and the bottom 115px is a fixed price + Back/Next bar, so the player always has to scroll to find what to change and controls can rest hidden under that bar (the Power + button does at 375x667). In phone landscape the top bar plus this bar take 172 of 390px, leaving about 220px to work in.  
   _Fix:_ In app/card-forge.css phone rules: shrink the card preview on steps 1-3 (e.g. a compact row with the mini card at ~90px wide, the full preview only on Look/Finish), and fold the price meter into the dock's Next button row so .forge-dock.is-fixed is ~64px. Add `scroll-padding-bottom: var(--forge-dock-height)` on the builder so focused/scrolled controls stop above the dock. In landscape (max-height: 500px) make the dock non-fixed or a slim side rail.  
   _Where:_ se 375x667 and land 844x390, light+dark; also w360. veteran (Forge is locked for fresh)  
@@ -158,7 +158,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Classic boards (v1 act run)
 
-- **[bad] Classic board scrolls away from the board after every move** `story-6`  
+- **[bad] Classic board scrolls away from the board after every move** `story-6` **Resolved: retired (Classic Story is being deleted, owner call LP-4).**  
   In a Classic act run, each tap (Turn the page, Spin, Take the route) scrolls the page to centre the action card, which pushes the whole board and the peg above the top of the phone screen. You never see the peg move or where you landed; you have to scroll up after every spin and back down to continue.  
   _Fix:_ app/story-space.tsx:59 — on narrow screens scroll so the board's current stretch and the action card are both in view (block: 'end' on the card when the board fits above it), or make the action card a sticky bottom sheet on max-width:600px in app/story-mode.css so the board can stay in place.  
   _Where:_ se 375x667 light (fresh); same layout at all phone widths  
@@ -166,7 +166,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Classic boards, act map, Backstory (#story)
 
-- **[bad] Classic hub and act pages run past the phone budget** `story-8`  
+- **[bad] Classic hub and act pages run past the phone budget** `story-8` **Resolved: retired (Classic Story is being deleted, owner call LP-4).**  
   The Classic boards home is nearly 5 screens of scroll on a 375x667 phone (a hub page, budget 1.5), the act map over 3, and the Backstory reading page 4.3 (cap 4). The Saga chapter picker is 2.4 screens (hub). In landscape these reach 4-6 screens.  
   _Fix:_ Classic home (app/story-mode-page.tsx ~line 150 .sm-acts): collapse the six act cards into a compact list (title + stamp + one button) and move Prologue/how-it-works behind a disclosure. Act map: put the run fighter grid (12 cards) in a sheet opened from 'Begin Act I'. #story (app/story-page.tsx): on max-width:600px keep the chapter tabs as a single horizontal strip instead of 8 stacked 44px buttons.  
   _Where:_ se: classic 4.84, act I 3.23, #story 4.33, picker 2.43; w360: 4.19 / 2.87 / 3.77 / 2.08; land: 6.09 / 4.27 / 5.1 / 3.68; both themes  
@@ -190,7 +190,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Collection, Card Library, Card Forge
 
-- **[bad] Collection, Library and Forge pages are well over the phone length budget** `collection-10`  
+- **[bad] Collection, Library and Forge pages are well over the phone length budget** `collection-10` **Fixed in mobile-fix-16 (partly: the Library is three compact tiles per row and Recently filed folds behind More; Wardrobe and landscape lengths remain).**  
   Several of these pages take many screens of scrolling on a phone. The Card Library is over 5 screens with only the first 24 cards loaded (reference budget 2.5, hard cap 4). Hubs that should fit in 1.5 screens run 2-3.5: Pack Counter, Supply, Record, Wardrobe and the Forge home. On a tablet the Wardrobe is 4.2 screens, and in phone landscape the Wardrobe is 12.7 and the Library 18 screens because the page stays a narrow 638px column and the Library cards are taller than the screen.  
   _Fix:_ Library: 3 columns of smaller tiles on phones (app/second-printing-page.css:30 grid to repeat(3,1fr) under 430px) or a compact list view, plus the header trim in the search finding. Pack Counter tab: move Recently filed and Today's filing behind one 'More' row. Forge home (app/forge-home.tsx): collapse the five-step explainer and show three recipes with 'All recipes'. Wardrobe (app/cosmetics.css:27): keep the sideways rows at tablet width too, or limit each row to its earned items plus 'N locked'. Landscape: let the collection/forge column use the full width (main max-width) and use 4-5 library columns.  
   _Where:_ w360/se/w390/w430/tablet/land, light+dark, veteran  
@@ -294,7 +294,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Full Rules, Quick Start, Fundamentals, Kata, Field Manual, Personnel file
 
-- **[bad] Reference pages run far past the phone screen budget** `reference-5`  
+- **[bad] Reference pages run far past the phone screen budget** `reference-5` **Fixed in mobile-fix-16 (partly: Rules chapters 7-11 -> 3-3.6 screens at 360px, Quick Start tabs on screen 1; Fundamentals, Kata and Personnel unchanged).**  
   Several reference pages are much longer than the phone budget. Every Full Rules chapter is 5 to 11 screens at 360px (4.4 to 9.7 at 390px), over the 4-screen hard cap. On Quick Start, the first screen is only the hero, and the Setup, Round and Combat tabs each run 4 to 6.5 screens. The Fundamentals exhibits and Kata Form I / Rewards are hub pages (budget 1.5) but run 2 to 3.7 screens on a 375x667 phone. A fighter's Profile tab is 5.4 screens inside its dialog. In landscape everything roughly doubles (Quick Start Setup 8.3, Rules 7.9, Fundamentals 4.7).  
   _Fix:_ Full Rules (app/rules-reader.tsx): show each chapter's sections as collapsed headings or one section per page with Next, so no view is more than 4 screens. Quick Start (app/quickstart-setup.tsx, app/reference-pages.tsx): shrink the hero on phones (one line of copy and one primary button, with 'Read the briefing' as a link) so the tabs are on screen 1, and split Setup into its existing sub-steps. Fundamentals (app/fundamentals-page.tsx): collapse 'Recommended practice' and 'Techniques to study' into a disclosure. Kata (app/kata-page.tsx): put the printing switch and the intro behind 'How it works' so Form I starts higher. Personnel file (app/personnel-page.tsx): put the file tabs above the long sheet, or collapse the dossier sections.  
   _Where:_ w360, se, w390 portrait light and dark, fresh and veteran (lengths are the same for both). Landscape is worse. Tablet is within budget except Quick Start Setup (2.9).  
@@ -390,7 +390,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Quarterly Review (coach call in the fight)
 
-- **[bad] Coach-call choices fall below the fight window on a 375x667 phone** `ladder-5` **Fixed in mobile-fix-12.**  
+- **[bad] Coach-call choices fall below the fight window on a 375x667 phone** `ladder-5` **Fixed in mobile-fix-12 (portrait; a phone held sideways in mobile-fix-15).**  
   Every two rounds the Review pauses for "Your call, coach" with three plans. On an iPhone SE the fight picture takes most of the window, so only the first plan and half of the second are visible and "Cover up" is hidden; you have to scroll inside the pop-up at every break (about ten times a fight).  
   _Fix:_ app/bout-reel-dialog.css:12: shrink the stage while a `between` panel is shown, e.g. `.bout-reel:has(.qr-call) .bout-reel__stage { min-height: clamp(140px, 28vh, 220px) }`, and in app/quarterly-review.css:86 make the phone plans compact (name + one line, or a 3-up row of short buttons) so all three fit above the fold.  
   _Where:_ se (375x667) light + dark; w360 marginal; land OK (plans shown side by side)  
@@ -754,10 +754,6 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 These pages run well past the phone length budget (task and hub 1.5 screens, reference 2.5, reading 4). Each needs a layout decision, so none was restructured in the fix batches. One proposal each:
 
 - **Corporate Ladder** (ladder-2, modes-10): Once a run is active on a phone, drop the page hero and Timesheet, fold the 1-7 floor row into the status strip, and show the fighter picker as compact 64px rows: each stop's choice then starts on the first screen (today 2.5-5 screens; picker 4.2).
-- **Card Library** (collection-10): Three columns of smaller tiles under 430px (or a list view): the first 24 cards fit in about 2.5 screens instead of 5+.
-- **Collection hubs and Forge home** (collection-10, collection-2): Fold Recently filed / Today's filing behind one More row; in the Forge builder show a mini card on steps 1-3 and fold the price into the Next row (dock 115 -> about 64px).
-- **Classic Story** (story-8, story-6): Collapse the six act cards into a compact list, put the 12-fighter grid in a sheet, and make the Classic action card a bottom sheet so the board stays in view after each move (home 4.8 screens, act map 3.2).
-- **Full Rules and Quick Start** (reference-5): One rules section per view with Next (chapters are 5-11 screens today), and a one-line Quick Start hero on phones.
 - **Play setup for Tag and Boss** (modes-15): Show the three picked-team slots first and the grid right after the search; title the top bar with the chosen format (it still says Quick Duel).
 - **Tablet team rails** (modes-8): On a tablet the three-fighter team rails squeeze names to one letter. Stacking one fighter per row makes them readable but three rows tall over the fight stage (tried and reverted); a wider rail or a team sheet opened from the rail is a layout call.
 - **Task pages (Fight a Friend, Daily Bout, Play)** (mat-11): Fold By link / Open an invite into tabs under Pass and Play, and the Daily Bout's record and history behind a Your record disclosure (3.3 and 2.3 screens today).
