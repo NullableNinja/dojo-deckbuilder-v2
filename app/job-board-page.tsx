@@ -119,7 +119,7 @@ export default function JobBoardPage() {
     <label className="jobs-fighter"><span>Taking jobs as</span>
       <select value={fighterId} onChange={(event) => setFighterId(event.target.value)}>{roster.map((card) => <option key={card.catalogId} value={card.catalogId}>{card.name}</option>)}</select>
     </label>
-    <ul className="jobs-board" aria-label="Today's contracts">{board.map((contract) => <li key={contract.id}>
+    <ul className="jobs-board" aria-label="Today's contracts" data-pager-ignore="">{board.map((contract) => <li key={contract.id}>
       <ContractCard contract={contract} day={day} fighterId={fighterId} done={done.has(contract.id)} roster={owned.map((card) => card.catalogId)} away={away} onChange={() => refresh((value) => value + 1)} />
     </li>)}</ul>
     <details className="reference-disclosure jobs-record-drawer"><summary>Contract records</summary><JobRecords /></details>

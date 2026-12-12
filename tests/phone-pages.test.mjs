@@ -319,3 +319,12 @@ test("mobile-fix-19: selected tab and chip text holds its paper-on-ink pair what
     assert.match(tail, /aria-(selected|pressed)="true"\] \{ color:/, `${file}: the override sits after the last layer block`);
   }
 });
+
+test("mobile-fix-21: Job Board as one sideways row on phones, 44px Manual chips and Play search", () => {
+  const css = read("app/job-board.css");
+  assert.match(css, /\.jobs-board \{ display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min\(90%, 340px\);[^}]*scroll-snap-type: x mandatory;/, "contracts are one sideways row on phones (4.4 -> 1.4 screens)");
+  assert.match(read("app/job-board-page.tsx"), /<ul className="jobs-board" aria-label="Today's contracts" data-pager-ignore="">/, "the strip is not a page-swipe surface");
+  assert.match(css, /\.job-card > \.job-client \{ grid-column: 1; order: 1; \}/, "client and target share a row");
+  assert.match(read("app/field-manual-page.css"), /\.manual-chip \{ min-width: 44px; min-height: 44px;/, "short Manual chips (Hit, KO, XP) are 44px wide");
+  assert.match(read("app/play-setup.css"), /\.play-search input \{ flex: 1; align-self: stretch; min-width: 0; min-height: 44px;/, "the fighter search field is 44px tall");
+});
