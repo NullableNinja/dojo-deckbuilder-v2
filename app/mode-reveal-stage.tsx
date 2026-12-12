@@ -46,10 +46,24 @@ const artOf = (id: string) => { const art = placeOfMode(id)?.art; return art ? f
 const routeOf = (id: string): SiteRoute => { const place = placeOfMode(id); return place ? placeRoute(place) : { page: "home" }; };
 const vibrate = (pattern: number[]) => { try { if (typeof navigator.vibrate === "function") navigator.vibrate(pattern); } catch { /* not offered */ } };
 
+/** Every mode's access for this career, for the reveal's bookkeeping. */
+function useModeAccessList(): ModeAccess[] {
+  const career = useCareer();
+  return useMemo(() => { const of = modeAccessFor(career); return MODES.map((mode) => of.forMode(mode.id)).filter((entry): entry is ModeAccess => entry !== null); }, [career]);
+}
+
+/** How many reveals are still owed, or null until the record has been read. Another Home moment (the reprint note,
+ *  app/reprinted-cards.tsx) waits for 0, so the reveal always goes first and the two never show at once. */
+export function useRevealsOwed(): number | null {
+  const record = useRevealRecord();
+  const access = useModeAccessList();
+  return record ? pendingReveals(access, record).length : null;
+}
+
 export function ModeRevealMount({ route, onNavigate, onToast }: { route: SiteRoute; onNavigate: (route: SiteRoute) => void; onToast: (toast: ToastInput) => void }) {
   const career = useCareer();
   const record = useRevealRecord();
-  const access = useMemo(() => { const of = modeAccessFor(career); return MODES.map((mode) => of.forMode(mode.id)).filter((entry): entry is ModeAccess => entry !== null); }, [career]);
+  const access = useModeAccessList();
   const ready = career.status === "career" && Boolean(career.state);
 
   // Settle the record: seed it on first run, add quietly opened modes, and take another copy's record (a save file,

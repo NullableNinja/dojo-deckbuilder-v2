@@ -17,6 +17,7 @@ import { StarterKitBanner, TodaysFiling } from "./collection-desk";
 import { PackCounter } from "./pack-counter";
 import { SeriesBinder } from "./series-binder";
 import { SupplyCabinet } from "./supply-cabinet";
+import { ReprintedCardsLink } from "./reprinted-cards";
 import "./collection-page.css";
 import { DiplomaWall, Wardrobe } from "./wardrobe";
 import { PageTabs, usePageTab, type PageTab } from "./page-tabs";
@@ -152,7 +153,10 @@ export default function CollectionPage({ art, routeTab }: { art: CardArt; routeT
     <header className="collection-heading">
       <h1 id="collection-title">Collection</h1>
       <span><Term id="clearance-level">Clearance Level</Term> {summary.level} · <b className="collection-score" title="Your collection score: every card, foil, finished series and fighter adds to it">Collection {score.toLocaleString()}</b></span>
-      <button type="button" className="text-link collection-earn-link" onClick={showEarning}>How Merit is earned <span aria-hidden="true">›</span></button>
+      <div className="collection-head-links">
+        <button type="button" className="text-link collection-earn-link" onClick={showEarning}>How Merit is earned <span aria-hidden="true">›</span></button>
+        <ReprintedCardsLink className="collection-earn-link" />
+      </div>
     </header>
     <PageTabs id="collection" label="Collection" tabs={tabs} value={tab} onChange={setTab} route={tabRoute} sticky className="collection-folder">
       {tab === "packs" && <>

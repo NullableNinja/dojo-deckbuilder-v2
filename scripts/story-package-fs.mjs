@@ -51,7 +51,7 @@ export function loadSecondPrintingData(root = ".") {
   };
   const pack = readJson(join(root, "content/editions/second-printing/runtime.json"));
   const statuses = readJson(join(root, "content/editions/second-printing/statuses.json"));
-  const data = createSecondPrintingData(base, { cards: pack.cards, programs: pack.programs, statuses, learnedCombos: pack.learnedCombos });
+  const data = createSecondPrintingData(base, { cards: pack.cards, programs: pack.programs, statuses, learnedCombos: pack.learnedCombos, tempo: pack.tempo });
   secondPrinting.set(root, data);
   return data;
 }

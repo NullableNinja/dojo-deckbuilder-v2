@@ -22,11 +22,15 @@ export type FileSheetProps = {
   foot?: ReactNode;
   /** A stamp beside the title (the Manual's "draft" stamp). */
   stamp?: ReactNode;
+  /** The closing button at the foot: "Done" in ghost ink by default; a sheet whose only job is to be read can make
+   *  it the primary action ("Got it"). */
+  doneLabel?: string;
+  donePrimary?: boolean;
   className?: string;
   children: ReactNode;
 };
 
-export function FileSheet({ open, onClose, title, eyebrow, foot, stamp, className = "", children }: FileSheetProps) {
+export function FileSheet({ open, onClose, title, eyebrow, foot, stamp, doneLabel = "Done", donePrimary = false, className = "", children }: FileSheetProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const opener = useRef<HTMLElement | null>(null);
@@ -47,7 +51,7 @@ export function FileSheet({ open, onClose, title, eyebrow, foot, stamp, classNam
     return () => dialog.removeEventListener("cancel", cancel);
   }, [onClose]);
   if (typeof document === "undefined") return null;
-  return createPortal(<dialog ref={ref} className={`file-sheet${className ? ` ${className}` : ""}`} aria-labelledby={titleId} data-pager-ignore=""
+  return createPortal(<dialog ref={ref} className={`file-sheet${className ? ` ${className}` : ""}`} role="dialog" aria-modal={open ? "true" : undefined} aria-labelledby={titleId} data-pager-ignore=""
     onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}>
     {open && <>
       <header className="file-sheet-head">
@@ -56,7 +60,7 @@ export function FileSheet({ open, onClose, title, eyebrow, foot, stamp, classNam
         <button type="button" className="file-sheet-close" onClick={onClose} aria-label="Close"><span aria-hidden="true">✕</span></button>
       </header>
       <div className="file-sheet-body">{children}</div>
-      <footer className="file-sheet-foot">{foot}<button type="button" className="button ghost" onClick={onClose}>Done</button></footer>
+      <footer className="file-sheet-foot">{foot}<button type="button" className={`button ${donePrimary ? "primary" : "ghost"}`} onClick={onClose}>{doneLabel}</button></footer>
     </>}
   </dialog>, document.body);
 }
