@@ -13,6 +13,7 @@ import { recordForgeMatch, type ForgeMatchRecord } from "./forge-ledger-record";
 import { useFaceOffBanter } from "./banter-runtime";
 import { fighterShortName, ownedFighters } from "./fighter-roster";
 import { matchTable } from "./match-edition";
+import { opponentHpWords } from "./spare-uniform";
 import { boutSetup, canAfford, eliteReward, cardName, chooseIncident, currentStop, endingFor, incidentFor, isFight, rerollOffers, rerollsLeft, flavorFor, floorsCleared, FLOORS, INFIRMARY_HEAL, newRun, offersFor, passStop, readFieldTest, recordBout, references, runForgeFive, STOPS, takeOffer, writeFieldTest, type FieldBest, type FieldRun } from "./field-test";
 import { currentForgeFive } from "./forge-five";
 import type { BoutStory } from "./field-test-story";
@@ -313,11 +314,11 @@ export function FieldTestPage() {
           {isFight(stop.kind) && (() => {
             const setup = boutSetup(run);
             const opponent = BY_ID.get(setup.opponentId);
-            const hp = setup.position.seats[1].hp;
+            const hp = opponentHpWords(setup.position.seats[1]);
             return <div className="field-bout">
               <div className="field-versus"><img src={portrait(run.fighterId)} alt="" {...facingProps(portrait(run.fighterId))} /><span aria-hidden="true">vs</span><img src={portrait(setup.opponentId)} alt="" {...facingProps(portrait(setup.opponentId))} /></div>
               <h2>{opponent?.name}{stop.kind === "boss" ? ", floor boss" : stop.kind === "elite" ? ", elite" : ""}</h2>
-              <p>{hp} HP · {setup.difficulty} difficulty{stop.kind === "elite" ? ` · drops a Locker Key: ${cardName(eliteReward(run))}` : ""}</p>
+              <p>{hp} · {setup.difficulty} difficulty{stop.kind === "elite" ? ` · drops a Locker Key: ${cardName(eliteReward(run))}` : ""}</p>
               <BoutTalk matchId={setup.event.id} left={run.fighterId} right={setup.opponentId} />
               <div className="field-bout-controls pf-pinned-cta">
                 <button type="button" className="button primary" onClick={auto} disabled={battling}>{battling ? "Battling…" : "Auto-battle"}</button>

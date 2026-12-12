@@ -4,7 +4,7 @@
 // the HP they had at the knockout, through the engine's seat positions; replays stay deterministic.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { knockoutHp, opponentSeat } from "../app/spare-uniform.ts";
+import { knockoutHp, opponentHpWords, opponentSeat } from "../app/spare-uniform.ts";
 import { boutSetup, newRun, recordBout, STOPS } from "../app/field-test.ts";
 import { chainStep, startChain } from "../app/auto-continue.ts";
 import { defaultOrders } from "../app/ladder-orders.ts";
@@ -31,6 +31,8 @@ test("the opponent's seat: full HP on a first try; on a retry the HP at the knoc
   assert.equal(knockoutHp([{ hp: 0 }, { hp: 6 }], 0), 6, "a duel: the other seat");
   assert.equal(knockoutHp([{ hp: 6 }, { hp: 0 }], 1), 6);
   assert.equal(knockoutHp([{ hp: 0 }, { hp: 12, isBoss: true }], 0), 12, "a Boss Blitz: the Boss's seat");
+  assert.equal(opponentHpWords({ hp: 20, maxHp: 20 }), "20 HP");
+  assert.equal(opponentHpWords({ hp: 6, maxHp: 14 }), "6 / 14 HP, still hurt from your last try");
 });
 
 // ---------- The Corporate Ladder ----------

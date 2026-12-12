@@ -23,3 +23,7 @@ export function knockoutHp(players: readonly { hp?: number; isBoss?: boolean }[]
   const other = boss >= 0 ? boss : players.findIndex((_, index) => index !== human);
   return Math.max(0, Math.round(players[other]?.hp ?? 0));
 }
+
+/** The opponent's HP on a bout card: "14 HP" fresh, "6 / 14 HP, still hurt from your last try" on a retry. */
+export const opponentHpWords = ({ hp, maxHp }: { hp: number; maxHp?: number }) =>
+  maxHp !== undefined && hp < maxHp ? `${hp} / ${maxHp} HP, still hurt from your last try` : `${hp} HP`;
