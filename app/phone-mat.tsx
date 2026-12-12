@@ -28,6 +28,7 @@ import { buyLabel, wearPrice } from "./durability";
 import { DurabilityStamp, useWearTable, WearGlyph } from "./durability-parts";
 import { carePackageCardWords, carePackageOn } from "./care-package";
 import { CarePackageMark, CarePackageStamp } from "./care-package-parts";
+import { DeckRiffle } from "./deck-shuffle";
 import { RefinedMark, refinedCardWords } from "./refined-mark";
 import { AutoButton, AutoTakeOverBar, type AutoSeat } from "./auto-battle-ui";
 import { liftedWhy, PhoneHandCard, playStateOf, useBadgedFace, useHandCardSpeech } from "./phone-hand-card";
@@ -123,10 +124,10 @@ export function PhoneMat(props: PhoneMatProps) {
     {props.briefing && <div className="pm-briefing">{props.briefing}</div>}
     {props.crowd.on && <div className="pm-ring"><OpponentRing game={game} me={me.id} target={them.id} attacker={props.crowd.attacker} onTarget={props.crowd.target} /></div>}
     {props.telegraph}
-    <PhoneHud game={game} seat={them} side="ai" name={props.names.them} kicker={props.names.themKicker} onLoadout={() => props.open.loadout(them.id)} />
+    <PhoneHud game={game} seat={them} side="ai" name={props.names.them} kicker={props.names.themKicker} still={still} onLoadout={() => props.open.loadout(them.id)} />
     <PhoneArena {...props.arena} game={game} me={me} them={them} selected={selected} selectedPreview={selected ? hand.preview(selected) : null} still={still} onInspect={props.open.inspect} />
     <PhoneHud game={game} seat={me} side="player" name={props.names.me} kicker={props.names.meKicker} onLoadout={() => props.open.loadout(me.id)} onCombos={combosChip} />
-    {!over && <PhoneHandFan hand={hand} why={handReasons(game, me.id)} still={still} deck={me.deck.length} discard={me.discard.length} onInspect={props.open.inspect} auto={autoOn ? { pickId: auto!.pickId } : null} />}
+    {!over && <PhoneHandFan hand={hand} why={handReasons(game, me.id)} still={still} deck={me.deck.length} discard={me.discard.length} riffle={<DeckRiffle events={game.events} seat={me.id} still={still} />} onInspect={props.open.inspect} auto={autoOn ? { pickId: auto!.pickId } : null} />}
     {!over && (autoOn ? <footer className="pm-dock pm-dock--auto" aria-label="Auto is playing your seat"><AutoTakeOverBar auto={auto!} variant="phone" /></footer>
       : <PhoneDock {...props.dock} phase={phase} coach={selected || phase === "ai-ready" ? null : props.arena.coach} />)}
     <PhoneMenu open={menuOpen} onClose={() => setMenuOpen(false)} {...props.open} sound={props.sound} wear={wearOn} assist={carePackageOn(game.definition)} meId={me.id} themId={them.id} canDesk={phase === "player-ascend"} comboDesk={comboDesk} />
@@ -158,7 +159,7 @@ function PhoneTopBar({ round, phase, over, wear, assist, onMenu, onLog, auto }: 
 
 // ---------- Fighter strips ----------
 
-function PhoneHud({ game, seat, side, name, kicker, onLoadout, onCombos }: { game: EngineGame; seat: EngineSeat; side: "player" | "ai"; name: string; kicker?: string; onLoadout: () => void; onCombos?: { open: () => void; where: string } }) {
+function PhoneHud({ game, seat, side, name, kicker, still, onLoadout, onCombos }: { game: EngineGame; seat: EngineSeat; side: "player" | "ai"; name: string; kicker?: string; still?: boolean; onLoadout: () => void; onCombos?: { open: () => void; where: string } }) {
   const fighter = seat.character as MatCard;
   const belt = game.definition.progression.belts[seat.beltIndex];
   const stats = seatStats(game, seat);
@@ -193,7 +194,7 @@ function PhoneHud({ game, seat, side, name, kicker, onLoadout, onCombos }: { gam
     </div>
     <div className="pm-hud-side">
       <b className="pm-focus" aria-hidden="true"><StatGlyph stat="FP" /><span>{seat.focus}</span><small>FOCUS</small></b>
-      {side === "ai" ? <span className="pm-their-hand" aria-label={`${seat.hand.length} cards in hand`}>{Array.from({ length: Math.min(seat.hand.length, 5) }, (_, index) => <i key={index} className="cosmetic-back" />)}<b>{seat.hand.length}</b></span>
+      {side === "ai" ? <span className="pm-their-hand" aria-label={`${seat.hand.length} cards in hand`}>{Array.from({ length: Math.min(seat.hand.length, 5) }, (_, index) => <i key={index} className="cosmetic-back" />)}<b>{seat.hand.length}</b><DeckRiffle events={game.events} seat={seat.id} size="small" still={Boolean(still)} /></span>
         : onCombos && <button type="button" className="pm-combos" onClick={onCombos.open} aria-label={`${onCombos.where}, ${knownCombos(game, seat).length} of ${comboLimit(game)} learned`}>∞ <b>{knownCombos(game, seat).length}/{comboLimit(game)}</b></button>}
     </div>
   </section>;
@@ -323,7 +324,7 @@ const SWIPE_BROWSE = 44;
  * 8-card hand, and a shelf-size card where the phone mat is wider than a phone. */
 const handCardWidth = (width: number, count: number) => width >= 560 ? 150 : width < 360 || count >= 8 ? 92 : 100;
 
-function PhoneHandFan({ hand, why, still, deck, discard, onInspect, auto }: { hand: PhoneHand; why: HandWhy; still: boolean; deck: number; discard: number; onInspect: (card: MatCard) => void; auto: { pickId: string | null } | null }) {
+function PhoneHandFan({ hand, why, still, deck, discard, riffle, onInspect, auto }: { hand: PhoneHand; why: HandWhy; still: boolean; deck: number; discard: number; riffle?: ReactNode; onInspect: (card: MatCard) => void; auto: { pickId: string | null } | null }) {
   const { cards, hint, preview, play } = hand;
   // While Auto plays, the hand is only to look at: nothing is playable, a tap reads the card, and the card Auto is
   // about to play stands up out of the fan instead of a card you picked.
@@ -367,7 +368,7 @@ function PhoneHandFan({ hand, why, still, deck, discard, onInspect, auto }: { ha
   };
 
   return <section className="pm-hand" aria-label="Your hand" style={{ "--pm-card-w": `${cardWidth}px` } as CSSProperties}>
-    <p className="pm-piles" aria-label={`Deck ${deck} cards, discard ${discard} cards`}><span><i aria-hidden="true">▤</i>{deck}</span><span><i aria-hidden="true">⌫</i>{discard}</span></p>
+    <p className="pm-piles" aria-label={`Deck ${deck} cards, discard ${discard} cards`}><span><i aria-hidden="true">▤</i>{deck}{riffle}</span><span><i aria-hidden="true">⌫</i>{discard}</span></p>
     <ol ref={fanRef} className="pm-fan pf-fan" data-pager-ignore="" aria-label={`Your hand, ${cards.length} card${cards.length === 1 ? "" : "s"}. ${auto ? "Auto is playing it; tap a card to read it." : hand.heading}`} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onKeyDown={onKey}>
       {cards.map((card, index) => {
         const playable = enabled(card);

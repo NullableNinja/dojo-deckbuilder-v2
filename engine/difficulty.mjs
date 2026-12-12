@@ -173,9 +173,12 @@ const ownedCards = (player) => [...player.deck, ...player.hand, ...player.discar
 
 // ---- Replay-safe randomness ---------------------------------------------------------------
 
+/** The match record's event count: shuffle reports (docs/deck-shuffle.md) are presentation and never move a decision. */
+const recordedEvents = (game) => typeof game.recordedEventCount === "function" ? game.recordedEventCount() : game.events?.length ?? 0;
+
 /** A deterministic number in [0, 1) derived from the seeded RNG state without advancing it. */
 function chance(game, salt) {
-  let hash = (num(game.rng?.state) ^ Math.imul((game.events?.length ?? 0) + 1, 0x9e3779b1) ^ Math.imul(num(game.turns) + 1, 0x85ebca6b)) >>> 0;
+  let hash = (num(game.rng?.state) ^ Math.imul(recordedEvents(game) + 1, 0x9e3779b1) ^ Math.imul(num(game.turns) + 1, 0x85ebca6b)) >>> 0;
   for (const character of String(salt)) hash = Math.imul(hash ^ character.charCodeAt(0), 0x01000193) >>> 0;
   hash ^= hash >>> 15; hash = Math.imul(hash, 0x2c1b3c6d); hash ^= hash >>> 12; hash = Math.imul(hash, 0x297a2d39); hash ^= hash >>> 15;
   return (hash >>> 0) / 2 ** 32;

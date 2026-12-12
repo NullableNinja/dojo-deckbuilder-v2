@@ -4,7 +4,7 @@
 export type FoleySound =
   | "stamp" | "tear" | "tear-heavy" | "knockout" | "bell" | "card" | "register" | "tape" | "fanfare"
   | "stapler" | "slide" | "chime" | "victory" | "defeat" | "whoosh" | "tick" | "crackle" | "laminator"
-  | "bloop" | "zap" | "splash" | "crumple" | "buzzer" | "snap" | "rip" | "shuffle";
+  | "bloop" | "zap" | "splash" | "crumple" | "buzzer" | "snap" | "rip" | "shuffle" | "riffle";
 
 export type FoleyCue = { sound: FoleySound; delay: number; intensity: number };
 
@@ -50,6 +50,8 @@ export function foleyCuesFor(events: CueEvent[], listener: number): FoleyCue[] {
       case "boss-reveal": case "boss-stage": push("slide", 1.2, 260); break;
       case "boss-guard": push("snap", 1, 120); break;
       case "card-destroyed": push("crumple", 1, 160); break;
+      // A deck shuffled mid-match (docs/deck-shuffle.md): a riffle, softer for someone else's deck. The opening deal is silent.
+      case "shuffle": if (event.reason !== "setup") push("riffle", event.player === listener ? 1 : 0.55, 220); break;
       case "victory": push(event.player === listener ? "victory" : "defeat", 1, 0); break;
       case "arena-effect": {
         // Only the moments a status lands or bites make a sound; endings, resists and arming stay quiet.
