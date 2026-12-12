@@ -131,6 +131,8 @@ export const SAVE_RECORDS: readonly SaveRecordSpec[] = [
     "signin-reminder-shown",
     // A sign-in link merged this device with the account: the ID card opens on "Welcome back" after the reload, once.
     "cloud-arrival",
+    // The service signed this device out and the page reloaded: the card says why, once (app/cloud-runtime.ts).
+    "cloud-signed-out",
     // The phone pages' folder tabs (docs/design/pages/pages-plan.md): Home's lower folder, Personnel Files.
     "paper-fu-home-folder", "paper-fu-personnel-tab",
     // A level-up a match result owes its ceremony, played once the player leaves the result (app/deferred-ceremony.ts).
