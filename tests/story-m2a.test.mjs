@@ -12,7 +12,7 @@ import { gambleShares } from "../engine/story/events.mjs";
 import { boutOdds, oddsKey, quickFileOpen } from "../engine/story/odds.mjs";
 import { topologyReport } from "../engine/story/package-check.mjs";
 import { indexPackage } from "../engine/story/package.mjs";
-import { ARCHIVE_KEY, SAGA_KEY, V1_KEY, arcHandoff, chapterStamp, emptySaga, pendingHandoff, recordChapterResult, sagaSpine, takeHandoff } from "../engine/story/saga.mjs";
+import { ARCHIVE_KEY, SAGA_KEY, V1_KEY, arcHandoff, chapterStamp, emptySaga, parseSaga, pendingHandoff, recordChapterResult, sagaSpine, takeHandoff } from "../engine/story/saga.mjs";
 import { autoAction } from "../engine/story/sim.mjs";
 import { absorbV1, commitSaga, finishRun, holdsLog, pickKeepsake, readSaga, reconcileSaga, runState, startChapter, startHandoff, startRun, withActions } from "../app/saga-store.ts";
 import { boutPay, decisionOf, levelUpPreviews } from "../app/saga-view.ts";
@@ -74,6 +74,15 @@ test("a crossroads shows the next three spaces down each branch", () => {
     assert.equal(decision.ahead[first][0].id, first);
     assert.ok(decision.ahead[first].length <= BRANCH_LOOK && decision.ahead[first].length >= 2, JSON.stringify(decision.ahead[first]));
   }
+});
+
+test("an elite won with every Desk Item held and every rare perk seen queues no empty reward: the run can go on", () => {
+  const state = structuredClone(createChapterRun(ENV, { arcId: "arc-parry", chapterId: "parry-1", seed: 5 }));
+  state.deskItems = [...ENV.pkg.deskItems.values()].filter((item) => !item.liability).map((item) => item.id);
+  state.perksOffered.push(...[...ENV.pkg.perks.values()].filter((perk) => perk.rarity === "rare").map((perk) => perk.id));
+  fileBout(ENV, state, { kind: "bout", boutKind: "elite", tile: null, attempt: 0, opponentId: "DDB-CHR-CORE-006" }, { won: true, hpAfter: state.hp, how: "hand" }, [], settleIous);
+  assert.ok(!state.queue.some((pending) => pending.kind === "choice" && !pending.options.length), "no choice with nothing to choose");
+  assert.ok(legalActions(ENV, state).length > 0, "something can be done");
 });
 
 test("an elite won offers two Desk Items and a rare perk; Quick-file is for routine fights at the package's odds, for half XP", () => {
@@ -169,6 +178,19 @@ test("Arc 1 complete pays its Gold Stars once and hands off to Bento's Crossed P
   const after = step(ENV, state, { type: "sceneDone", picks: [] }).state;
   assert.equal(decisionOf(ENV, after).kind, "roll", "the board opens after the switch");
   assert.equal(replay(ENV, createChapterRun(ENV, { arcId: "arc-bento", chapterId: "bento-1", seed: 77, carry: started.run.carry }), [{ type: "sceneDone", picks: [] }]).peg, after.peg);
+});
+
+test("a hand-off with no stamp still counts as taken once: its switch plays on the first start only, and a save keeps it", () => {
+  const raw = demoRaw();
+  delete raw.arcs.find((arc) => arc.id === "arc-parry").next[0].stamp;
+  const env = { ...ENV, pkg: indexPackage(raw) };
+  const { saga } = sagaWithArcWon(env, env.pkg.arcs.get("arc-parry"));
+  const first = startChapter(env, saga, "arc-bento", "bento-1", 101);
+  assert.equal(first.run.carry.introScene, "bento-1.crossed", "the first start plays the switch");
+  const reloaded = parseSaga(JSON.stringify({ ...first, run: null }));
+  assert.equal(pendingHandoff(env.pkg, reloaded, "arc-bento", "bento-1"), null, "the hand-off is taken");
+  assert.equal(startChapter(env, reloaded, "arc-bento", "bento-1", 102).run.carry.introScene ?? null, null, "a retry goes straight to the board");
+  assert.equal(chapterStamp(reloaded, "bento-1"), null, "no stamp to show");
 });
 
 test("leaving or reloading the arc complete screen still opens Bento's chapter with the perspective switch, once", () => {
