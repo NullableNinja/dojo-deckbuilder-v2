@@ -260,42 +260,42 @@
     {
       "id": "title:iron-wall-archivist",
       "name": "Iron Wall Archivist",
-      "series": "iron-wall"
+      "series": "iron-wall-second-printing"
     },
     {
       "id": "title:pressure-point-archivist",
       "name": "Pressure Point Archivist",
-      "series": "pressure-point"
+      "series": "pressure-point-second-printing"
     },
     {
       "id": "title:flow-state-archivist",
       "name": "Flow State Archivist",
-      "series": "flow-state"
+      "series": "flow-state-second-printing"
     },
     {
       "id": "title:back-room-armory-archivist",
       "name": "Back-Room Armory Archivist",
-      "series": "back-room-armory"
+      "series": "back-room-armory-second-printing"
     },
     {
       "id": "title:counter-culture-archivist",
       "name": "Counter Culture Archivist",
-      "series": "counter-culture"
+      "series": "counter-culture-second-printing"
     },
     {
       "id": "title:stockroom-hustle-archivist",
       "name": "Stockroom Hustle Archivist",
-      "series": "stockroom-hustle"
+      "series": "stockroom-hustle-second-printing"
     },
     {
       "id": "title:combo-theory-archivist",
       "name": "Combo Theory Archivist",
-      "series": "combo-theory"
+      "series": "combo-theory-second-printing"
     },
     {
       "id": "title:red-tape-riot-archivist",
       "name": "Red Tape Riot Archivist",
-      "series": "red-tape-riot"
+      "series": "red-tape-riot-second-printing"
     },
     {
       "id": "title:first-printing-curator",

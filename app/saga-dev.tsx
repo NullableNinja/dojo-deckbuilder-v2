@@ -7,7 +7,7 @@ import { createRoot } from "react-dom/client";
 import { simBout } from "../engine/story/sim.mjs";
 import { replay, createChapterRun } from "../engine/story/chapter-run.mjs";
 import { emptySaga, sagaSpine } from "../engine/story/saga.mjs";
-import { sagaEnv } from "./saga-package";
+import { loadSagaChapters, sagaEnv } from "./saga-package";
 import { SagaArcPicker } from "./saga-arc";
 import { SagaChapterPlay } from "./saga-play";
 import type { RunAction } from "./saga-view.ts";
@@ -41,4 +41,5 @@ function Harness() {
     onExit={() => { write(null); setRun(null); }} />;
 }
 
-createRoot(document.getElementById("saga-dev")!).render(<StrictMode><Harness /></StrictMode>);
+// Every chapter, loaded before the first render (app/saga-package.ts loads chapters on demand).
+loadSagaChapters("all").then(() => createRoot(document.getElementById("saga-dev")!).render(<StrictMode><Harness /></StrictMode>));

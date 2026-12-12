@@ -51,7 +51,7 @@ test("reprintedAmong lists only owned renamed cards, by new name", () => {
 test("reprintedOwned reads a migrated career's collection", () => {
   const before = economy.newCareer({ profileId: "reprint", createdAt: "2026-12-01T09:00:00Z", rngSeed: 5 });
   const fresh = economy.migrateToOneCollection(before).state;
-  const target = Object.keys(reprints.cards).find((id) => economy.isCollectible(id) && !economy.ownedCards(fresh).has(`${CURRENT_KEY_PREFIX}${id}`));
+  const target = Object.keys(reprints.cards).find((id) => economy.isCollectible(`${CURRENT_KEY_PREFIX}${id}`) && !economy.ownedCards(fresh).has(`${CURRENT_KEY_PREFIX}${id}`));
   assert.ok(target, "a renamed card a new career does not own");
   const veteran = economy.migrateToOneCollection({ ...before, opened: [...before.opened, target] }).state;
   const ids = (state) => reprintedOwned(state).map((entry) => entry.catalogId);
@@ -142,4 +142,13 @@ test("Home's shell loads the note only on a device that may owe it (the gate rea
   const source = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
   assert.doesNotMatch(source("app/companion-app.tsx"), /from "\.\/reprinted-cards"/, "the note's module is lazy");
   assert.doesNotMatch(source("app/reprinted-cards-gate.ts"), /reprints\.json|from "\.\/career/, "the gate loads no card data");
+});
+
+test("the note is delivered once: leaving Home or the page while it is open closes it and marks it read", () => {
+  const sheet = read("app/reprinted-cards.tsx");
+  const mount = sheet.slice(sheet.indexOf("export function ReprintedCardsMount"), sheet.indexOf("export function ReprintedCardsLink"));
+  assert.match(mount, /const close = \(\) => \{ setOpen\(false\); markSeen\(\); \};/);
+  assert.match(mount, /useEffect\(\(\) => \{ if \(open && !onHome\) close\(\); \}, \[open, onHome\]\);/, "it belongs to Home: another page never opens under it");
+  assert.match(mount, /addEventListener\("pagehide", markSeen\)/, "a reload while it is open never brings it back");
+  assert.match(mount, /onClose=\{close\}/);
 });

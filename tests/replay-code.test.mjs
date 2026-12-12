@@ -37,7 +37,8 @@ test("a finished match round-trips through a replay code to the same result", as
 });
 
 test("a career card pool is carried through the code", async () => {
-  const pool = (await import("../app/data/cards.json", { with: { type: "json" } })).default.cards.filter((card) => ["Technique Deck", "Item Deck"].includes(card.deck)).slice(0, 160).map((card) => card.catalogId).sort();
+  const pool = (await import("../content/editions/second-printing/runtime.json", { with: { type: "json" } })).default.cards.filter((card) => ["Technique", "Item"].includes(card.cardType)).slice(0, 160).map((card) => card.catalogId).sort();
+  assert.equal(pool.length, 160);
   // A Second Printing table deals every card that runs, so the pool rides on the save as data: the code still packs it.
   const session = playOut(12);
   const saved = session.save();
@@ -91,4 +92,13 @@ test("a Weapon bonus under a Location can be read without a combat opponent (the
   game.players[0].equipment.push(staff);
   game.currentLocation = game.locationDeck?.find?.((card) => card.catalogId === "DDB-LOC-CORE-029") ?? game.currentLocation;
   assert.doesNotThrow(() => game.weaponAttackBonus(game.players[0], {}));
+});
+
+test("a replay code whose decisions hold an unclosed ~ escape is refused at once, without filling memory", async () => {
+  const code = (indices) => `${REPLAY_PREFIX}.j.${Buffer.from(JSON.stringify({ s: { x: 1 }, i: indices })).toString("base64url")}`;
+  for (const indices of ["~", "01~zz", "~~", "~!~"]) {
+    const started = performance.now();
+    assert.equal(await decodeReplay(code(indices)), null, indices);
+    assert.ok(performance.now() - started < 1000, `"${indices}" is refused quickly`);
+  }
 });

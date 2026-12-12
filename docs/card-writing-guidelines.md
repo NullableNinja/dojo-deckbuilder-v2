@@ -139,7 +139,7 @@ rather than inventing a one-off; that is the conversation we want to have before
 
 ## 8. Lead rulings for the Second Printing rewrite (2026-12-06, R1–R46)
 
-These rulings amend sections 3 and 5 for the current Second Printing. `redesign/shared-effects/standard.mjs` enforces
+These rulings amend sections 3 and 5 for the current Second Printing. `scripts/card-authoring/standard.mjs` enforces
 them; the batch builders cannot produce a card that breaks them.
 
 - **R1 Base.** Attack and Defense base is 0 (the old base of 1 priced cards about 1.2 Focus above today's printed
@@ -254,9 +254,9 @@ them; the batch builders cannot produce a card that breaks them.
   cost: base, plus its lasting stat × the permanent rate per point for its coverage, plus its `onHit`/`onBlock` riders ×
   the permanent rider factor for its coverage (Reimburse likewise, scaled from its ×1.5 price), plus every other term as
   before (start-of-Yell and Hide riders ×3, `onEquip` and once-per-game ×1, Focus Value, cross-family). Quality has no
-  effect on it. The rates are never hand-set: `node redesign/shared-effects/balance-probe.mjs --lifetime` measures how
+  effect on it. The rates are never hand-set: the engine team's lifetime probe measures how
   often items are used per match when they never break (10,000 seeded Master matches across the whole roster; 400 was
-  too few once every-zone Armor became a rare buy) and writes `redesign/shared-effects/lifetime-model.json`;
+  too few once every-zone Armor became a rare buy) and writes `scripts/card-authoring/lifetime-model.json`;
   `lifetime.mjs` derives the rates from its histograms. The table is frozen after two passes on the repriced pool
   (Dec 6): Weapon 3.25 per point and rider ×2.25; Armor one zone 1.25 and ×2, two zones 2.5 and ×2.5, every zone 5 and
   ×3 (capped at Gear's ×3). Band: at most 7 for a Common and 8 for a Rare. R21 is read at this price and at the Wear

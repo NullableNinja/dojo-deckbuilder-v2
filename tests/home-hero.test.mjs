@@ -6,9 +6,9 @@ import { readFileSync } from "node:fs";
 import { homeFighter, homeHero, sparringPartner } from "../app/home-hero.ts";
 
 const ROSTER = ["F1", "F2", "F3", "F4"];
-const NO_STORY = { active: null, actsFiled: [], awaitingChapter: null, finale: "none" };
+const NO_STORY = { active: null };
 const record = (lastPlayed, matches = 1) => ({ matches, wins: 0, damage: 0, biggest: 0, fastestWin: null, cards: {}, lastPlayed });
-const run = (overrides = {}) => ({ ...NO_STORY, active: { act: "II", page: "F3", fighterId: "F2", hp: 14, maxHp: 20, ...overrides } });
+const run = (overrides = {}) => ({ active: { chapterId: "parry-2", night: false, lap: 2, hp: 14, maxHp: 20, level: 3, fighterId: "F2", ...overrides } });
 
 test("a fresh profile gets Play, previewing the first fighter on the roster against the next", () => {
   assert.deepEqual(homeHero(NO_STORY, {}, ROSTER), { kind: "play", faceOff: { fighterId: "F1", opponentId: "F2" }, lastPlayed: false });
@@ -31,22 +31,25 @@ test("the sparring partner is the next fighter on the roster, wrapping round, an
   assert.equal(sparringPartner("F1", ["F1"]), null);
 });
 
-test("a Story Mode run in progress leads: act, page and HP, the run fighter alone (the page's fighter is on its side)", () => {
+test("a Story Mode run in progress leads: the run as saved, with its lead fighter alone on the stage", () => {
   assert.deepEqual(homeHero(run(), { F4: record("2026-12-06T10:00:00Z") }, ROSTER), {
-    kind: "story", act: "II", page: "F3", hp: 14, maxHp: 20, faceOff: { fighterId: "F2", opponentId: null },
+    kind: "story", run: run().active, faceOff: { fighterId: "F2", opponentId: null },
   });
 });
 
-test("a run whose fighter Home cannot show stands the page's fighter, else the player's own", () => {
-  assert.deepEqual(homeHero(run({ fighterId: "X9" }), { F4: record("2026-12-06T10:00:00Z") }, ROSTER).faceOff, { fighterId: "F3", opponentId: null });
-  assert.deepEqual(homeHero(run({ fighterId: "", page: "X8" }), { F4: record("2026-12-06T10:00:00Z") }, ROSTER).faceOff, { fighterId: "F4", opponentId: null });
+test("a run whose lead Home cannot show (or an older save without one) stands the player's own fighter", () => {
+  assert.deepEqual(homeHero(run({ fighterId: "X9" }), { F4: record("2026-12-06T10:00:00Z") }, ROSTER).faceOff, { fighterId: "F4", opponentId: null });
+  assert.deepEqual(homeHero(run({ fighterId: null }), {}, ROSTER).faceOff, { fighterId: "F1", opponentId: null });
 });
 
-test("the Renewal Hearing in session leads when no run is active, with the player's fighter alone on the stage", () => {
-  const hearing = { ...NO_STORY, actsFiled: ["I", "II", "III", "IV", "V", "VI"], finale: "hearing" };
-  assert.deepEqual(homeHero(hearing, {}, ROSTER), { kind: "hearing", faceOff: { fighterId: "F1", opponentId: null } });
-  assert.equal(homeHero({ ...hearing, active: run().active }, {}, ROSTER).kind, "story", "a run in progress comes first");
-  assert.equal(homeHero({ ...hearing, finale: "renewed" }, {}, ROSTER).kind, "play");
+test("Story Mode's status reads the Saga save's snapshot, and an empty or damaged save has no run", async () => {
+  const { sagaRunLine, sagaStatusFrom } = await import("../app/saga-status.ts");
+  const saved = { version: 1, run: { arcId: "arc-parry", chapterId: "parry-2", seed: 4, actions: [], snapshot: { lap: 2, hp: 14, maxHp: 20, level: 3, peg: "a", fighterId: "F2" } } };
+  assert.deepEqual(sagaStatusFrom(JSON.stringify(saved)), run());
+  assert.equal(sagaRunLine(run().active), "Lap 2 · 14/20 HP");
+  assert.equal(sagaRunLine(run({ night: true }).active), "Night Shift · Lap 2 · 14/20 HP");
+  assert.equal(sagaStatusFrom(JSON.stringify({ ...saved, run: { ...saved.run, snapshot: null } })).active.fighterId, null, "an older run has no lead on file");
+  for (const raw of [null, "", "{", JSON.stringify({ version: 1, run: null })]) assert.deepEqual(sagaStatusFrom(raw), NO_STORY);
 });
 
 test("Home's hero no longer launches the Daily Bout; Today keeps it as a quiet row and The Fundamentals is no gate", () => {

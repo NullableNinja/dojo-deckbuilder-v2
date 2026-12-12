@@ -4,7 +4,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { loadGameData } from "../engine/rules-loader.mjs";
 import { createSecondPrintingData, SecondPrintingGame } from "../engine/second-printing-game.mjs";
 import { difficultyPolicy } from "../engine/difficulty.mjs";
@@ -190,14 +190,6 @@ test("the move runs once: a moved record is stored as version 2 and reads back u
   assert.equal(emptyWorkshop().v, REPRINTED, "a new Workshop starts on the Second Printing");
   const fresh = refineCard(emptyWorkshop(), stampWallet(emptyWorkshop(), careerAt(meritFor(12))), attack.card.catalogId, () => true, "x", "v").workshop;
   assert.deepEqual(cleanWorkshop(JSON.parse(JSON.stringify(forStorage(fresh)))).refinements, fresh.refinements, "a Second Printing refinement is never re-checked as a First Printing one");
-});
-
-test("every refinable First Printing card carries its refinement over to its reprint", { skip: !existsSync(new URL("../app/data/cards.json", import.meta.url)) && "the First Printing data is retired" }, () => {
-  const old = read("../app/data/cards.json").cards.filter((card) => MARKET.has(card.deck) && optionFor(card));
-  assert.ok(old.length > 100);
-  const workshop = cleanWorkshop(v1(old.map((card) => [card.catalogId, optionFor(card).id])));
-  assert.deepEqual(workshop.reprint.returned, [], "no Gold Star had to be returned");
-  assert.equal(workshop.refinements.length, old.length);
 });
 
 test("the device's Workshop record is moved and written back once, through the storage adapter", async () => {

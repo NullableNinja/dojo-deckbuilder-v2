@@ -379,16 +379,15 @@ test("Standing Orders value a card as the Second Printing prints it; a card it d
   const { styleCardScore } = await import("../app/ladder-orders.ts");
   const { RUN_MARKET } = await import("../app/run-kit.ts");
   const { cardScore } = await import("../engine/bots.mjs");
-  const cards = JSON.parse((await import("node:fs")).readFileSync(new URL("../app/data/cards.json", import.meta.url), "utf8")).cards;
-  const sp = new Set(JSON.parse((await import("node:fs")).readFileSync(new URL("../content/editions/second-printing/runtime.json", import.meta.url), "utf8")).cards.map((card) => card.catalogId));
-  const catalogOnly = cards.find((card) => card.cardType !== "Character" && !sp.has(card.catalogId));
-  assert.equal(styleCardScore(catalogOnly.catalogId, "balanced"), 0);
-  // The balanced style tilts nothing, so its score is the printed card's own: the Second Printing card's, where a
-  // catalog ID prints a different card in the canonical catalog.
-  const byId = new Map(cards.map((card) => [card.catalogId, card]));
-  const shared = RUN_MARKET.filter((card) => byId.has(card.catalogId) && cardScore(card, "balanced") !== cardScore(byId.get(card.catalogId), "balanced"));
-  assert.ok(shared.length > 0, "some catalog IDs print different cards");
-  for (const card of shared) assert.equal(styleCardScore(card.catalogId, "balanced"), cardScore(card, "balanced"), card.catalogId);
+  const { readFileSync } = await import("node:fs");
+  const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
+  const sp = new Set(read("../content/editions/second-printing/runtime.json").cards.map((card) => card.catalogId));
+  // A retired First Printing card the Second Printing does not print (its ID is only in the migration's lists).
+  const retired = read("../content/editions/second-printing/migration.json").retiredSeries.flatMap((entry) => entry.cards).find((id) => !sp.has(id));
+  assert.ok(retired, "a retired ID the Second Printing does not print");
+  assert.equal(styleCardScore(retired, "balanced"), 0);
+  // The balanced style tilts nothing, so its score is the printed card's own: the Second Printing card's.
+  for (const card of RUN_MARKET.slice(0, 40)) assert.equal(styleCardScore(card.catalogId, "balanced"), cardScore(card, "balanced"), card.catalogId);
 });
 
 test("the Ladder deals the Second Printing to everyone now the switch is on", async () => {

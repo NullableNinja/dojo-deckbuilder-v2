@@ -13,16 +13,13 @@ This directory contains the canonical **authoring** registries for structured ex
 
 ## Family files
 
-- `starters.json`
-- `attacks.json`
-- `defenses.json`
-- `katas.json`
-- `consumables.json`
-- `equipment.json`
-- `combos.json`
-- `locations.json`
-- `characters.json`
-- `bosses.json`
+- `starters.json` (family `Starter`: the canonical starter deck)
+- `characters.json` (family `Character`: the fighters)
+
+These are the base cards the Second Printing engine keeps from `content/cards.json`. The First Printing's other
+families (Attacks, Defenses, Katas, Consumables, Equipment, Reaction Items, Combos, Locations, Bosses) were retired with
+its cards; the Second Printing's cards run as effect programs (`content/editions/second-printing/`). A family is a
+card's `cardType`.
 
 Only create a family file when it contains real migrated entries; do not add empty placeholder registries merely to satisfy the directory list.
 

@@ -3,7 +3,8 @@
 // confetti falls. One unlock at a time; Next moves on. With reduced motion it shows the revealed state at once.
 import { useEffect, useRef, useState } from "react";
 import { artistUrl, fighterIllustrationUrl } from "./card-art";
-import { clashCardByCatalogId } from "./clash-engine.ts";
+import { clashCardByCatalogId, type EngineCard } from "./clash-engine.ts";
+import { BOSS_PROFILE_CARDS } from "./card-index";
 import { cardMotionDisabled } from "./card-motion";
 import { fighterPowers } from "./fighter-abilities";
 import cardPlaceholderUrl from "./assets/art/card-placeholder-v2.webp";
@@ -13,6 +14,12 @@ import { useShellHold } from "./shell-busy-hooks";
 import { LAYER, TopLayer } from "./top-layer";
 
 export type Unlock = { catalogId: string; kind: "fighter" | "boss" };
+
+/** The unlocked card: a fighter (the base catalog), or a Boss Profile (the Second Printing's), named and pictured by name. */
+function unlockedCard(catalogId: string): EngineCard | undefined {
+  const boss = BOSS_PROFILE_CARDS.find((card) => card.catalogId === catalogId);
+  return clashCardByCatalogId(catalogId) ?? (boss && { ...boss, id: boss.catalogId, cardType: "Boss", stats: {} });
+}
 
 const STAGES = ["mask", "shake", "reveal"] as const;
 type Stage = (typeof STAGES)[number];
@@ -24,7 +31,7 @@ export function UnlockReveal({ unlocks, level, motion, onDone }: { unlocks: Unlo
   const [stage, setStage] = useState<Stage>(still ? "reveal" : "mask");
   const buttonRef = useRef<HTMLButtonElement>(null);
   const unlock = unlocks[index];
-  const card = unlock ? clashCardByCatalogId(unlock.catalogId) : undefined;
+  const card = unlock ? unlockedCard(unlock.catalogId) : undefined;
   useEffect(() => {
     if (still) { setStage("reveal"); return; }
     setStage("mask");

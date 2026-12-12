@@ -5,7 +5,18 @@ import { indexPackage } from "../engine/story/package.mjs";
 import sagaCardIndex from "virtual:saga-cards";
 
 type Json = Record<string, unknown>;
-const FILES = import.meta.glob<Json | Json[]>("../content/story/packages/*/**/*.json", { eager: true, import: "default" });
+// The outline every screen reads (the package, its arcs, each chapter's chapter.json, perks, Desk Items, dice, the global
+// and set events) is in the Story chunk. A chapter's script, board and events, and an act's event pool, load when a
+// run needs them (loadSagaChapters), so the board's download does not grow with the number of chapters.
+const OUTLINE = import.meta.glob<Json | Json[]>([
+  "../content/story/packages/*/*.json", "../content/story/packages/*/arcs/*.json", "../content/story/packages/*/chapters/*/chapter.json",
+  "../content/story/packages/*/events/global.json", "../content/story/packages/*/events/sets/*.json",
+], { eager: true, import: "default" });
+const LATER = import.meta.glob<Json | Json[]>([
+  "../content/story/packages/*/chapters/*/{script,board,events}.json", "../content/story/packages/*/events/act-*.json",
+], { import: "default" });
+/** The on-demand files loaded so far, by path. */
+const fetched = new Map<string, Json | Json[]>();
 
 /** The engine's view of a package and the catalog it deals from (chapter-run.mjs `env`). */
 export type SagaEnv = { pkg: SagaPackage; catalog: { starterDeck: string[]; pools: Record<string, string[]> } };
@@ -18,7 +29,7 @@ export type SagaPackage = {
 export type SagaArc = { id: string; title: string; protagonistId: string; act?: string; cover?: string; tease?: string; chapters: string[]; rewards?: { onComplete?: Reward[] } };
 export type Reward = { kind: string; id?: string; amount?: number; for?: string };
 export type SagaChapter = {
-  id: string; title: string; titleCard?: string; location?: string; status?: string; board: { start: string; tiles: Map<string, Json> } | null;
+  id: string; title: string; titleCard?: string; location?: string; status?: string; board: { start: string; tiles: Map<string, Json> } | null; playable: boolean;
   objective?: { label: string; count: number }; bouts?: { boss?: { opponentId?: string } }; rewards?: { firstClear?: Reward[] };
   script: { scenes?: Record<string, SagaScene> };
 };
@@ -28,28 +39,31 @@ export type SagaScene = { backdrop?: string; cast?: { id: string; side?: "left" 
 const ROOT = "../content/story/packages/";
 
 /** The package folders the build holds. */
-export const sagaPackageIds = (): string[] => [...new Set(Object.keys(FILES).map((path) => path.slice(ROOT.length).split("/")[0]))].sort();
+export const sagaPackageIds = (): string[] => [...new Set(Object.keys(OUTLINE).map((path) => path.slice(ROOT.length).split("/")[0]))].sort();
 
-function file(id: string, rest: string) { return FILES[`${ROOT}${id}/${rest}`]; }
+const file = (id: string, rest: string) => OUTLINE[`${ROOT}${id}/${rest}`] ?? fetched.get(`${ROOT}${id}/${rest}`);
 function folder(id: string, dir: string) {
   const prefix = `${ROOT}${id}/${dir}/`;
-  return Object.keys(FILES).filter((path) => path.startsWith(prefix) && !path.slice(prefix.length).includes("/")).sort().map((path) => ({ name: path.slice(prefix.length).replace(/\.json$/, ""), json: FILES[path] }));
+  return [...Object.keys(OUTLINE), ...fetched.keys()].filter((path) => path.startsWith(prefix) && !path.slice(prefix.length).includes("/")).sort()
+    .map((path) => ({ name: path.slice(prefix.length).replace(/\.json$/, ""), json: file(id, path.slice(`${ROOT}${id}/`.length)) }));
 }
+const chapterIdsOf = (id: string) => [...new Set(Object.keys(OUTLINE).filter((path) => path.startsWith(`${ROOT}${id}/chapters/`)).map((path) => path.slice(`${ROOT}${id}/chapters/`.length).split("/")[0]))].sort();
 
-/** A package folder as the raw object the engine indexes (the same shape scripts/story-package-fs.mjs builds). */
+/**
+ * A package folder as the raw object the engine indexes (the same shape scripts/story-package-fs.mjs builds), with the
+ * chapters loaded so far in full and the others as their chapter.json (`boardLater`: playable once loaded).
+ */
 export function loadSagaRaw(id: string) {
-  const chapterIds = [...new Set(Object.keys(FILES).filter((path) => path.startsWith(`${ROOT}${id}/chapters/`)).map((path) => path.slice(`${ROOT}${id}/chapters/`.length).split("/")[0]))].sort();
   const acts: Record<string, unknown> = {};
   for (const { name, json } of folder(id, "events")) if (name.startsWith("act-")) acts[name.slice(4)] = json;
   return {
     package: file(id, "package.json"),
     arcs: folder(id, "arcs").map((entry) => entry.json),
-    chapters: chapterIds.map((chapterId) => ({
-      chapter: file(id, `chapters/${chapterId}/chapter.json`),
-      script: file(id, `chapters/${chapterId}/script.json`) ?? null,
-      board: file(id, `chapters/${chapterId}/board.json`) ?? null,
-      events: file(id, `chapters/${chapterId}/events.json`) ?? [],
-    })),
+    chapters: chapterIdsOf(id).map((chapterId) => {
+      const chapter = file(id, `chapters/${chapterId}/chapter.json`) as Json;
+      const board = file(id, `chapters/${chapterId}/board.json`) ?? null;
+      return { chapter, script: file(id, `chapters/${chapterId}/script.json`) ?? null, board, boardLater: !board && Boolean(chapter.board), events: file(id, `chapters/${chapterId}/events.json`) ?? [] };
+    }),
     events: { acts, global: file(id, "events/global.json") ?? [], sets: Object.fromEntries(folder(id, "events/sets").map(({ name, json }) => [name, json])) },
     perks: file(id, "perks.json") ?? [], deskItems: file(id, "deskItems.json") ?? [], dice: file(id, "dice.json") ?? [],
   };
@@ -62,13 +76,36 @@ export function loadSagaRaw(id: string) {
  */
 export const sagaCatalog = (): SagaEnv["catalog"] => sagaCardIndex.catalog;
 
-const loaded = new Map<string, SagaEnv>();
+const indexed = new Map<string, { size: number; env: SagaEnv }>();
 
-/** The engine environment for a package, indexed once per page. */
+/**
+ * The engine environment for a package, with every chapter loaded so far (loadSagaChapters). Indexed again only when
+ * more has loaded, so it is the same object between loads.
+ */
 export function sagaEnv(id = sagaPackageIds()[0]): SagaEnv {
-  const cached = loaded.get(id);
-  if (cached) return cached;
+  const cached = indexed.get(id);
+  if (cached?.size === fetched.size) return cached.env;
   const env = { pkg: indexPackage(loadSagaRaw(id)) as SagaPackage, catalog: sagaCatalog() };
-  loaded.set(id, env);
+  indexed.set(id, { size: fetched.size, env });
   return env;
+}
+
+/** Whether a chapter's own files are loaded, so a run of it can be dealt or replayed. */
+export const sagaChapterReady = (chapterId: string, id = sagaPackageIds()[0]) => !(sagaEnv(id).pkg.chapters.get(chapterId)?.playable) || Boolean(sagaEnv(id).pkg.chapters.get(chapterId)?.board);
+
+/**
+ * Loads chapters' scripts, boards and events, and the event pools of their arcs' acts (all chapters with `"all"`), then
+ * returns the environment holding them. Chapters already loaded cost nothing.
+ */
+export async function loadSagaChapters(chapterIds: readonly (string | null | undefined)[] | "all", id = sagaPackageIds()[0]): Promise<SagaEnv> {
+  const outline = sagaEnv(id).pkg;
+  const wanted = chapterIds === "all" ? chapterIdsOf(id) : [...new Set(chapterIds.filter((chapterId): chapterId is string => Boolean(chapterId && outline.chapters.has(chapterId))))];
+  const acts = new Set(wanted.map((chapterId) => (outline.chapters.get(chapterId) as { events?: { act?: string } })?.events?.act ?? outline.arcs.get((outline as unknown as { arcOfChapter: Map<string, string> }).arcOfChapter.get(chapterId) ?? "")?.act).filter(Boolean));
+  const paths = [
+    ...wanted.flatMap((chapterId) => ["script", "board", "events"].map((name) => `${ROOT}${id}/chapters/${chapterId}/${name}.json`)),
+    ...[...acts].map((act) => `${ROOT}${id}/events/act-${act}.json`),
+  ].filter((path) => LATER[path] && !fetched.has(path));
+  const files = await Promise.all(paths.map((path) => LATER[path]()));
+  paths.forEach((path, index) => fetched.set(path, files[index]));
+  return sagaEnv(id);
 }

@@ -74,7 +74,7 @@ test("syncing again changes nothing and uploads nothing (no wallet counted twice
   await syncOnce(backend, phone);
   await syncOnce(backend, laptop);
   const tickets = careerOf(laptop.state.records).wallet["booster-ticket"];
-  assert.equal(tickets, 3, "two different careers joining add their wallets once");
+  assert.equal(tickets, 2, "two different careers joining add their wallets once; the laptop's ticket is the starter grant the phone holds too");
   const writes = backend.db.writes;
   for (let round = 0; round < 3; round += 1) { await syncOnce(backend, laptop); await syncOnce(backend, phone); }
   assert.equal(careerOf(laptop.state.records).wallet["booster-ticket"], tickets);

@@ -22,7 +22,7 @@ test("every mode has exactly one primary, and at most one secondary", () => {
 });
 
 test("Story Mode leads back to the board and the Ladder back to the run, never to a Rematch", () => {
-  const story = resultView({ ...base, kind: "story-mode", returnTo: { label: "Back to the board", hash: "#campaigns/story/classic" } });
+  const story = resultView({ ...base, kind: "story-mode", returnTo: { label: "Back to the board", hash: "#campaigns/story/board" } });
   assert.equal(story.primary.label, "Back to the board");
   assert.equal(story.secondary, null);
   assert.equal(story.rematch, false);
@@ -118,6 +118,18 @@ test("a level-up on the result is owed its ceremony, played later and only once"
   assert.equal(owedCeremony(storage), null);
   oweCeremony(payroll(1, 2), storage);
   assert.equal(owedCeremony(storage), null, "a ceremony already played is not owed again");
+  resetCeremonyMemory();
+});
+
+test("a ceremony still owed after a reload reads as the same snapshot each time (useSyncExternalStore never loops)", () => {
+  resetCeremonyMemory();
+  const storage = memoryStorage();
+  storage.setItem("dojo-deckbuilder-v2:paper-fu-ceremony-owed-v1", JSON.stringify({ level: 3, rewards: [], unlocks: [] }));
+  const first = owedCeremony(storage);
+  assert.equal(first.level, 3);
+  assert.equal(owedCeremony(storage), first, "the same object until the owed ceremony changes");
+  settleCeremony(storage);
+  assert.equal(owedCeremony(storage), null);
   resetCeremonyMemory();
 });
 

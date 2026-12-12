@@ -49,7 +49,9 @@ export const SAVE_RECORDS: readonly SaveRecordSpec[] = [
   // Story Mode v2, the Saga (app/saga-store.ts, engine/story/saga.mjs SAGA_KEY): won chapters, Gold Stars and the run in
   // progress as seed + actions. The story archive (ARCHIVE_KEY) keeps the v1 Story Mode save's permanent finds,
   // union-merged on every load by absorbV1.
-  ...local("progress", ["paper-fu-story-saga-v1", "paper-fu-story-archive-v1"]),
+  // The retired Classic boards' record (paper-fu-story-mode-v1) is still read to carry a device's Classic progress in;
+  // its backup is the copy taken before the first carry.
+  ...local("progress", ["paper-fu-story-saga-v1", "paper-fu-story-archive-v1", "paper-fu-story-mode-v1-backup"]),
   // How Story Mode v2 plays here (app/saga-prefs.ts): Auto-roll, Auto-steer and Fast animations.
   ...local("setting", ["paper-fu-story-play-v1"]),
   // Guided tours (docs/spotlight-tutorial-plan.md §3.4): where each spotlight tour stands (in progress at a step,
@@ -97,7 +99,7 @@ export const SAVE_RECORDS: readonly SaveRecordSpec[] = [
   ...local("device", ["auto-finished-v1", "filed-matches-v1"], { heavy: true }),
   // The career as it was before the one-collection migration (cut-over M11): kept once, in the save file, to restore by hand.
   ...local("device", ["paper-fu-career-v1-before-one-collection"], { heavy: true }),
-  ...local("internal", ["paper-fu-career-v1-backup", "paper-fu-career-v1-probe", "paper-fu-design-lab-v2", "save-format", "save-stamps", "save-prints", "paper-fu-cotd-v1"]),
+  ...local("internal", ["paper-fu-career-v1-backup", "paper-fu-career-v1-probe", "paper-fu-career-v1-source", "paper-fu-design-lab-v2", "save-format", "save-stamps", "save-prints", "paper-fu-cotd-v1"]),
   // The pre-Dec-3 rescue's answer. The rescue was retired Dec 12; the name stays listed so a stale copy is never exported.
   ...local("internal", ["save-rescue-v1"]),
   ...local("private", ["cloud-session-v1", "cloud-pkce-v1"]),

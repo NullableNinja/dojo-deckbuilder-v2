@@ -1,4 +1,4 @@
-import { FIRST_PRINTING_CHARACTERS as FIGHTERS } from "./card-index.ts";
+import { FIGHTER_CARDS as FIGHTERS } from "./card-index.ts";
 import { SUPPORT_URL } from "./support";
 import { searchSecondPrinting, searchSecondPrintingSeries, secondPrintingSeriesOf, seriesShortName } from "./search-second-printing.ts";
 // The rulebook itself, not app/canonical-presentation.ts (which also reads the card database for its starter examples).
@@ -122,8 +122,7 @@ const PLACES: Place[] = [
     keywords: [place.label, ...(place.aliases ?? [])],
     route: placeRoute(place),
   })),
-  { title: "The Night Book", detail: "Story Mode · every scene you have seen, to replay", keywords: ["night book", "scenes", "replay a scene"], route: { page: "campaigns", story: { view: "night-book" } } },
-  { title: "The Renewal Hearing", detail: "Story Mode · the finale", keywords: ["renewal hearing", "hearing", "finale"], route: { page: "campaigns", story: { view: "hearing" } } },
+  { title: "The Arc Ledger", detail: "Story Mode · every arc's chapters, Gold Stars and best runs", keywords: ["arc ledger", "ledger", "best runs", "highlight binder"], route: { page: "campaigns", story: { view: "ledger" } } },
   // Supporting the game (app/support.ts): found by the words players use, it opens the Field Manual's About note, which
   // carries the link. Only while a support page is set.
   ...(SUPPORT_URL ? [{ title: "Buy the dojo a coffee", detail: "Paper-Fu is free: support it on Buy Me a Coffee", keywords: ["coffee", "buy me a coffee", "support", "donate", "donation", "tip", "tip jar"], route: { page: "manual" } as SiteRoute }] : []),

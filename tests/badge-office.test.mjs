@@ -2,7 +2,7 @@
 // every cloud state mapped to a step, the e-mail check, a 60-second resend wait and a guarded Delete.
 import assert from "node:assert/strict";
 import test from "node:test";
-import { OFFICE_STAMP, STEP_FOR_STATE, deleteEnabled, emailProblem, maskedEmail, officeStep, resendLabel, resendLeft, showsAccountButtons, socialButtons } from "../app/badge-office.ts";
+import { OFFICE_STAMP, reopenedAction, STEP_FOR_STATE, deleteEnabled, emailProblem, maskedEmail, officeStep, resendLabel, resendLeft, showsAccountButtons, socialButtons } from "../app/badge-office.ts";
 
 const facts = (over = {}) => ({ configured: true, framed: false, state: "signed-out", signedIn: false, action: null, ...over });
 
@@ -87,4 +87,13 @@ test("'Load this save?' takes focus when it opens and hands it back on Cancel", 
   assert.match(saves, /const cancel = \(\) => \{ setPending\(null\); opener\.current\?\.focus\(\); \};/);
   assert.match(saves, /onClick=\{cancel\}/);
   assert.match(source("app/profile-save.css"), /\.save-confirm:focus-visible/);
+});
+
+test("a link waiting in the inbox survives the card closing: reopening shows Check your inbox, not a fresh send form", () => {
+  const reopened = reopenedAction("sent", undefined);
+  assert.equal(reopened, "sent");
+  assert.equal(officeStep(facts({ action: reopened })), "sent", "the resend wait still applies");
+  for (const done of ["senderror", "failed", "merged", "welcome", "delete", "shredded", null]) assert.equal(reopenedAction(done, undefined), null, `${done} starts fresh`);
+  assert.equal(reopenedAction("sent", "merged"), "merged", "what the opener asks for comes first");
+  assert.equal(reopenedAction("sent", null), null);
 });

@@ -181,7 +181,8 @@ export function BoutSheet({ decision, scene, pay, prizes = null, onFight, onWatc
     <div className="saga-vs">
       <Fighter sprite={you.url} portrait={sagaPortrait(bout.protagonistId)} name={you.name} hp={`${yourSeat.hp ?? "?"}/${yourSeat.maxHp ?? "?"}`} side="you" />
       <b className="saga-vs-mark" aria-hidden="true">VS</b>
-      <Fighter sprite={them.url} portrait={sagaPortrait(bout.opponentId)} name={them.name} hp={String(bout.opponentHp ?? "?")} side="them" />
+      {/* A Boss fight's Boss keeps its profile's HP (shown on the mat and in Ringside), not the run's scaling. */}
+      <Fighter sprite={them.url} portrait={sagaPortrait(bout.opponentId)} name={them.name} hp={bout.bossFight ? null : String(bout.opponentHp ?? "?")} side="them" />
     </div>
     {scene && <figure className="saga-vs-scene">
       {scene.art ? <img src={scene.art} alt="" decoding="async" loading="lazy" /> : <span className="saga-vs-scene-placeholder" aria-hidden="true" />}
@@ -229,11 +230,11 @@ function BoutDecks({ decks, added, you, them }: { decks?: string[][]; added: str
 
 const signedCount = (amount: number) => `${amount >= 0 ? "+" : "−"}${Math.abs(amount)}`;
 
-function Fighter({ sprite, portrait, name, hp, side }: { sprite: string | undefined; portrait: string | undefined; name: string; hp: string; side: "you" | "them" }) {
+function Fighter({ sprite, portrait, name, hp, side }: { sprite: string | undefined; portrait: string | undefined; name: string; hp: string | null; side: "you" | "them" }) {
   const art = sprite ?? portrait;
   return <figure className={`saga-vs-fighter is-${side}`}>
     {art ? <img src={art} alt="" decoding="async" /> : <span className="saga-silhouette" aria-hidden="true" />}
-    <figcaption><b>{name}</b><span>♥ {hp}</span></figcaption>
+    <figcaption><b>{name}</b><span>{hp === null ? "Boss fight" : `♥ ${hp}`}</span></figcaption>
   </figure>;
 }
 
