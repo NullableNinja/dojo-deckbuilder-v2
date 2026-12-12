@@ -44,6 +44,13 @@ body:has(main.forge-page) { --pf-tour-chip-lift: calc(var(--pf-thumb-bar-space, 
   --pf-surface-raised: var(--pf-cutout-paper);
 }
 :root[data-theme="dark"] :is(.forge-page, .forge-sheet-card) .pf-face-rules h4 { color: var(--face-ink); }
+/* The character face (app/character-card.tsx) also reads the soft ink, the art paper, the slot and the edge. */
+:root[data-theme="dark"] :is(.forge-page, .forge-sheet-card) .pf-face[data-face="character"] {
+  --pf-ink-soft: color-mix(in srgb, var(--pf-cutout-ink) 82%, var(--pf-cutout-paper));
+  --pf-surface: color-mix(in srgb, var(--pf-cutout-paper) 92%, var(--pf-cutout-ink));
+  --pf-canvas: var(--pf-cutout-paper);
+  --pf-type-edge: var(--pf-cutout-ink);
+}
 
 /* A game word that opens its definition: a real button, 44 px to tap, without changing the line around it. */
 .forge-term { display: inline; margin: -13px -2px; padding: 13px 2px; color: inherit; background: none; border: 0; font: inherit; font-weight: 800; text-transform: inherit; text-decoration: underline dotted var(--pf-blue) 2px; text-underline-offset: 4px; cursor: help; }

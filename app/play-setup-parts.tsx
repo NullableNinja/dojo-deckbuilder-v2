@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 
 import { artistUrl, fighterIllustrationUrl, type ArtCard } from "./card-art";
 import cardPlaceholderUrl from "./assets/art/card-placeholder-v2.webp";
 import { cardMotionDisabled } from "./card-motion";
+import { CharacterCard } from "./character-card";
 import { fighterPowers } from "./fighter-abilities";
 import { addSavedTeam, loadSavedTeams, removeSavedTeam, storeSavedTeams, type SavedTeam } from "./saved-teams";
 import "./play-setup.css";
@@ -28,11 +29,9 @@ export function RandomButton({ label, hint, onRoll, motion }: { label: string; h
 
 export function FighterTile({ fighter, picked, order, locked, onPick }: { fighter: SetupFighter; picked: boolean; order?: number; locked?: boolean; onPick: () => void }) {
   const powers = fighterPowers(fighter.rulesText);
-  return <button type="button" className={`play-fighter${picked ? " is-picked" : ""}`} aria-pressed={picked} onClick={onPick} disabled={locked}
+  return <button type="button" className={`play-fighter play-fighter--card${picked ? " is-picked" : ""}`} aria-pressed={picked} onClick={onPick} disabled={locked}
     aria-label={`${fighter.name}: ${stat(fighter, "ATK")} Attack, ${stat(fighter, "DEF")} Defense, ${stat(fighter, "Speed")} Speed${powers.length > 1 ? `, ${powers.length} powers` : ""}`}>
-    <span className="play-fighter__art"><img src={fighterArt(fighter)} alt="" loading="lazy" decoding="async" /></span>
-    <span className="play-fighter__name">{fighter.name}</span>
-    <span className="play-fighter__stats" aria-hidden="true"><i>{stat(fighter, "ATK")}</i><i>{stat(fighter, "DEF")}</i><i>{stat(fighter, "Speed")}</i></span>
+    <CharacterCard fighter={fighter} decorative />
     {picked && <b className="play-fighter__mark" aria-hidden="true">{order ?? "✓"}</b>}
   </button>;
 }

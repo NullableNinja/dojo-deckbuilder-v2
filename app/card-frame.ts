@@ -9,12 +9,12 @@
 export type Family =
   | "attack" | "defense" | "kata" | "weapon" | "armor" | "gear" | "consumable" | "reaction" | "junk"
   | "combo" | "location" | "fighter" | "boss";
-export type BadgeShape = "burst" | "shield" | "ribbon" | "tag" | "stub" | "seal" | "pin" | "plain";
-export type Silhouette = "clipped" | "arched" | "scroll" | "ticket" | "torn-ticket" | "belt" | "sheet";
-export type SpinePattern = "slashes" | "double-rule" | "dots" | "stitches" | "belt-stripes" | "none";
+export type BadgeShape = "burst" | "shield" | "ribbon" | "tag" | "stub" | "seal" | "pin" | "crest" | "plain";
+export type Silhouette = "clipped" | "arched" | "scroll" | "ticket" | "torn-ticket" | "belt" | "id" | "sheet";
+export type SpinePattern = "slashes" | "double-rule" | "dots" | "stitches" | "belt-stripes" | "tatami" | "none";
 /** The colour token group a family paints with (--pf-type-<colour> in app/globals.css). */
-export type TypeColour = "attack" | "defense" | "kata" | "item" | "combo" | "plain";
-export type FrameIcon = "enso" | "blade" | "plate" | "gear" | "cup" | "bolt" | "crumple" | "knot" | "pin" | "sheet";
+export type TypeColour = "attack" | "defense" | "kata" | "item" | "combo" | "character" | "plain";
+export type FrameIcon = "enso" | "blade" | "plate" | "gear" | "cup" | "bolt" | "crumple" | "knot" | "pin" | "person" | "sheet";
 
 export type CardFrame = {
   family: Family;
@@ -43,7 +43,7 @@ export const FRAMES: Readonly<Record<Family, CardFrame>> = {
   junk: frame("junk", "stub", "torn-ticket", "stitches", "item", "crumple"),
   combo: frame("combo", "seal", "belt", "belt-stripes", "combo", "knot"),
   location: frame("location", "pin", "sheet", "none", "plain", "pin"),
-  fighter: frame("fighter", "plain", "sheet", "none", "plain", "sheet"),
+  fighter: frame("fighter", "crest", "id", "tatami", "character", "person"),
   boss: frame("boss", "plain", "sheet", "none", "plain", "sheet"),
 };
 
@@ -79,6 +79,7 @@ export const BADGE_PATHS: Readonly<Record<BadgeShape, string>> = {
   tag: "M9 1.5 H31 L38.5 9 V41 H1.5 V9 Z M20 5.7 A2.8 2.8 0 1 0 20.01 5.7 Z",
   stub: "M2 2 H38 V15.5 A5.5 5.5 0 0 0 38 26.5 V40 H2 V26.5 A5.5 5.5 0 0 0 2 15.5 Z",
   seal: `M${star(18, 20.5, 18.2, 20, 21)} Z`,
+  crest: "M12 1 H28 L39 12 V30 L28 41 H12 L1 30 V12 Z",
   pin: "M20 1 C30 1 37 8 37 17 C37 27 27 34 20 41.5 C13 34 3 27 3 17 C3 8 10 1 20 1 Z",
   plain: "M3 3 H37 V39 H3 Z",
 };
@@ -93,6 +94,7 @@ export const ICON_PATHS: Readonly<Record<FrameIcon, string>> = {
   crumple: "M5 6 10 4 13 7 18 5 19 11 16 14 19 18 12 20 9 17 5 19 6 12Z",
   knot: "M1 3.5h5.5l7.5 8.5-7.5 8.5H1L8.5 12Z M10 3.5h5.5L23 12l-7.5 8.5H10l7.5-8.5Z",
   pin: "M12 1a8 8 0 0 1 8 8c0 6-8 14-8 14S4 15 4 9a8 8 0 0 1 8-8Zm0 4.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z",
+  person: "M12 1.5a5.2 5.2 0 1 1 0 10.4 5.2 5.2 0 0 1 0-10.4Z M2 23c0-6 4.4-9.6 10-9.6S22 17 22 23Z",
   sheet: "M4 2h11l5 5v15H4Z",
 };
 
