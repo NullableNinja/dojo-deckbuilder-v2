@@ -25,7 +25,7 @@ export const forgeBadge = (binder: Binder, slots: ForgeSlots) => binder.designs.
 function sitOutNote(reason: ReturnType<typeof forgeFiveSitsOut>, slots: ForgeSlots) {
   if (reason === "empty") return slots.open === 1 ? "Star a card in the Card Forge to fill your slot." : `Pick up to ${slots.open} in the Card Forge.`;
   if (reason === "excluded") return "This format keeps the table the same for everyone.";
-  if (reason === "printing") return "Forged cards play in Second Printing matches.";
+  if (reason === "printing") return "Forged cards don't play in this format yet.";
   return null;
 }
 
