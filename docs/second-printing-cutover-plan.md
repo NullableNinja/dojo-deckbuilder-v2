@@ -69,8 +69,8 @@ Verdicts: **Works** (plays the Second Printing today when the policy deals it, w
 | Mode or screen | Policy today | Verdict | What is needed |
 |---|---|---|---|
 | Quick Duel and Play formats (one on one) | `play`: player | **Works** | Deals every card that runs. Needs milestone 1 (starters) to deal the rewritten starter deck. |
-| Tag Team | `play`, mode `tag-team` | **Works** (M9, Dec 11) | The plain Second Printing game seated by the mode's data: rosters of three, tags, bench, 2v2 teams (`teams`), statuses that stay with their fighter (decision 260). Listed in `secondPrintingModes`; deals the Second Printing to preview players now and to everyone at the switch. |
-| Free-for-All, Six-Fighter Brawl | `play`, mode `standard-clash` | **Works** (M9, Dec 11) | 3-6 seats, the opposing-fighter list (decision 210), "each player" in seat order (decision 226) and the mat's target chips, which are now a recorded `set-target` decision so untargeted effects follow your pick (decision 260). |
+| Tag Team | `play`, mode `tag-team` | **Works** (M9, Dec 11) | The plain Second Printing game seated by the mode's data: rosters of three, tags, bench, 2v2 teams (`teams`), statuses that stay with their fighter (decision 261). Listed in `secondPrintingModes`; deals the Second Printing to preview players now and to everyone at the switch. |
+| Free-for-All, Six-Fighter Brawl | `play`, mode `standard-clash` | **Works** (M9, Dec 11) | 3-6 seats, the opposing-fighter list (decision 210), "each player" in seat order (decision 226) and the mat's target chips, which are now a recorded `set-target` decision so untargeted effects follow your pick (decision 261). |
 | Boss host (`engine/boss-seat.mjs`, `SecondPrintingBossGame`) | mode `dojo-drama`, listed | **Works** | All 45 Boss cards run, the readiness gate is open (`modes.json` waits for nothing), 16 seeded real-card Boss games replay exactly. The boss redesign is a data change later. |
 | Boss Blitz (Play) | `play`, `dojo-drama` | **Works** | Preview players get it now; everyone at the switch. |
 | Story Mode (runs, act elites, finale) | `story-mode`: player | **Works** | The run stamps its printing once (`runEdition`); offers, finds and loaners draw from that printing. Check by hand that every board offer's card name comes from the run's printing (milestone 2 covers the shared lookup). Story Mode v2 is being built in another worktree and must keep the stamp. |
@@ -181,7 +181,7 @@ program (draws, damage, Guard, statuses, Focus) so Certified and Master buy and 
 *Acceptance:* Master beats Certified on the Second Printing at least as often as on the First Printing over seeded
 games; the First Printing fingerprint does not move.
 
-**M9. Tag Team and Free-for-All on the Second Printing engine.** *Done (Dec 11, branch `sp-cutover-2`, decision 260):* both modes are in `SECOND_PRINTING_ENGINE_MODES` and `secondPrintingModes`; tests in `tests/second-printing-multiseat*.test.mjs` and 200-seed sweeps (`tests/second-printing-sweep-*.test.mjs`); checked in the browser at 390 and 1280 px in both themes. *Original brief:* Add `tag-team` and `standard-clash` to
+**M9. Tag Team and Free-for-All on the Second Printing engine.** *Done (Dec 11, branch `sp-cutover-2`, decision 261):* both modes are in `SECOND_PRINTING_ENGINE_MODES` and `secondPrintingModes`; tests in `tests/second-printing-multiseat*.test.mjs` and 200-seed sweeps (`tests/second-printing-sweep-*.test.mjs`); checked in the browser at 390 and 1280 px in both themes. *Original brief:* Add `tag-team` and `standard-clash` to
 `SECOND_PRINTING_ENGINE_MODES` and `createSecondPrintingModeGame`, then to `secondPrintingModes`. Tag swaps, bench
 fighters, 3-6 seats, "each player" effects in seat order (decision 226) and the opposing-fighter list (decision 210).
 Likely two sittings (Tag Team, then Free-for-All). *Acceptance:* seeded matches in each mode finish clean and replay
