@@ -41,9 +41,10 @@ test("a table without seat upgrades deals exactly as before (golden digests reco
   // still gives the old ones, second-11 c2f6ff8178c3abdb and second-29 743d6b558abd465a). They moved with main's card
   // round 5 (decision 245): wave 5 (dbd9d2db) and wave 6 (c960aaff) made more Second Printing Locations run, which
   // changes how these seeded tables play. They moved again with the rewritten starter deck (table revision 6, cut-over
-  // milestone 1: the Second Printing deals its own starters; before, b06a576792f063ed and bfcc20729c82a792). The First
+  // milestone 1: the Second Printing deals its own starters; before, b06a576792f063ed and bfcc20729c82a792), and again
+  // when the bots learned to read Second Printing programs (milestone 8; before, f8061304d3f3e26c and 8b48275c800aeca5). The First
   // Printing digests never moved.
-  const golden = { "first-11": "9ad93862a036acaf", "second-11": "f8061304d3f3e26c", "first-29": "74588fa4912846c8", "second-29": "8b48275c800aeca5" };
+  const golden = { "first-11": "9ad93862a036acaf", "second-11": "444e9b2770eab8cc", "first-29": "74588fa4912846c8", "second-29": "66c20f8a97291616" };
   for (const seed of [11, 29]) {
     const first = createModeGame(data, { seed, characters: [FIGHTERS[seed % 41], FIGHTERS[(seed * 7 + 3) % 41]], table: { balancedMarket: true } });
     const firstRun = first.run({ policy: difficultyPolicy("certified"), maxSteps: 60000 });
