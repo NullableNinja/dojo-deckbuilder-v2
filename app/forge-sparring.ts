@@ -29,7 +29,7 @@ const SPARRING_ID = "FORGE-SPARRING";
 
 export type SparringSpec = { catalogId: string; name: string; kind: string; zone?: string; power?: number; effects: { id: string; amount: number }[] };
 export type Verdict = "under" | "on" | "over";
-export type PeerFigures = { count: number; cost: number; buyRate: number; winRate: number; damagePerPlay: number; preventedPerPlay: number };
+type PeerFigures = { count: number; cost: number; buyRate: number; winRate: number; damagePerPlay: number; preventedPerPlay: number };
 export type SparringReport = {
   pairs: number; bought: number; buyRate: number;
   /** How often the seat that bought it won, and how often that same seat won the same deal without the card. */
@@ -89,7 +89,7 @@ export function printedPeers(spec: SparringSpec): PeerFigures | null {
 }
 
 /** The on-budget band for a study in which the card was bought `bought` times. */
-export const budgetBand = (bought: number) => Math.max(BUDGET_BAND, NOISE_ERRORS * Math.sqrt(0.25 / Math.max(1, bought)));
+const budgetBand = (bought: number) => Math.max(BUDGET_BAND, NOISE_ERRORS * Math.sqrt(0.25 / Math.max(1, bought)));
 
 /**
  * Under, on or over budget: the buyer's win rate against its printed peers', within the band for how many matches it

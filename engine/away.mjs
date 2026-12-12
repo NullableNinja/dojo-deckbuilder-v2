@@ -95,7 +95,7 @@ export function hoursAway(clock, now, maxHours, spare = 0) {
 }
 
 /** Reports a record may still earn: the cap counts the ones waiting and the sheet being played. */
-export const reportRoom = (record, rules) => Math.max(0, rules.maxReports - record.pending - (record.sheet?.count ?? 0));
+const reportRoom = (record, rules) => Math.max(0, rules.maxReports - record.pending - (record.sheet?.count ?? 0));
 
 /**
  * Accrue time away up to `now`. `ptoHours` is the longest absence Paid Time Off can still use (engine/paid-time-off.mjs

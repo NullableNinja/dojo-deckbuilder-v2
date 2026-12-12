@@ -2,7 +2,7 @@
 // Presentation only: each page supplies its own action label and click behavior.
 import { plainModeName } from "./play-stepper";
 
-export type ModeTone = "action" | "blue" | "brass" | "violet";
+type ModeTone = "action" | "blue" | "brass" | "violet";
 export type ModeMeta = { number: string; status: string; tone: ModeTone; hook: string; live: boolean };
 type ModeSummary = { id: string; title: string; players: string; fighters: string; win: string };
 
@@ -15,7 +15,7 @@ export const MODE_META: Record<string, ModeMeta> = {
 
 const FALLBACK_META: ModeMeta = { number: "00", status: "Filed", tone: "blue", hook: "A certified Paper-Fu format awaiting its next stamp.", live: false };
 
-export const modeMetaFor = (id: string): ModeMeta => MODE_META[id] ?? FALLBACK_META;
+const modeMetaFor = (id: string): ModeMeta => MODE_META[id] ?? FALLBACK_META;
 
 type ModeCardProps = {
   mode: ModeSummary;

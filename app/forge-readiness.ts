@@ -5,7 +5,7 @@
 import { customCardProblems } from "../engine/custom-cards.mjs";
 import { FORGE_MENU, specOf, type ForgeDesign } from "./card-forge.ts";
 
-export type Readiness = { ready: true; reasons: [] } | { ready: false; reasons: string[] };
+type Readiness = { ready: true; reasons: [] } | { ready: false; reasons: string[] };
 
 /** The engine's problem codes (customCardProblems) as the player reads them. */
 function reasonFor(problem: string): string {

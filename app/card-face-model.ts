@@ -8,7 +8,7 @@ import { summarize, type ProgramStep } from "./card-summary.ts";
 import { stateSpeech, type PlayState } from "./why-chip.ts";
 import type { Scene } from "./forge-scene.ts";
 
-export type RailEntry = { label: string; value: string | number; role?: string };
+type RailEntry = { label: string; value: string | number; role?: string };
 export type FaceCard = {
   catalogId: string; id?: string; name: string; designType: string; cardType?: string; fpCost?: number | null; focusValue?: number | null;
   /** A Weapon's or Armor's Wear price (the Durability house rule) and, inside a match that charges it, the printed one. */
@@ -30,7 +30,7 @@ export type FaceCard = {
 export type Refined = { stat: string; amount: number };
 
 /** The badge number and the word that says what it is: "3" "POWER", "+1" "ATK BONUS". */
-export type KeyStat = { value: string; word: string };
+type KeyStat = { value: string; word: string };
 export type FaceModel = {
   frame: CardFrame;
   typeWord: string;
@@ -81,7 +81,7 @@ export function refinedFace<T extends FaceCard>(card: T): T {
 }
 
 /** ", improved with a Gold Star: +1 Attack Power" for a refined copy, else "". */
-export const refinedSpeech = (card: Pick<FaceCard, "refined">) => card.refined ? ` Improved with a Gold Star: +${card.refined.amount} ${card.refined.stat}.` : "";
+const refinedSpeech = (card: Pick<FaceCard, "refined">) => card.refined ? ` Improved with a Gold Star: +${card.refined.amount} ${card.refined.stat}.` : "";
 
 export function faceModel(card: FaceCard, program?: readonly ProgramStep[] | null): FaceModel {
   const frame = frameOf(card.designType);

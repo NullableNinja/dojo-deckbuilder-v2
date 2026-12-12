@@ -4,7 +4,7 @@
 import { voiceLine } from "./fighter-voices.ts";
 
 export type StoryEvent = { type: string; round?: number; attacker?: number; defender?: number; damage?: number; card?: string; player?: number; belt?: string; reversal?: unknown };
-export type StoryBeat = { round: number | null; kind: "bell" | "hit" | "promotion" | "reversal" | "knockout"; text: string };
+type StoryBeat = { round: number | null; kind: "bell" | "hit" | "promotion" | "reversal" | "knockout"; text: string };
 export type BoutStory = { beats: StoryBeat[]; quotes: { speakerId: string; text: string; won: boolean }[] };
 
 const MOST_HITS = 3;

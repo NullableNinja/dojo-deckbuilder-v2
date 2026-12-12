@@ -18,7 +18,7 @@ import { SAVE_PREFIX } from "./save-manifest.ts";
 export const BINDER_V1_KEY = "paper-fu-forge-v1";
 export const BINDER_KEY = "paper-fu-forge-v3";
 const STORAGE_PREFIX = SAVE_PREFIX;
-export const BINDER_FILE_FORMAT = "paper-fu-forge-binder";
+const BINDER_FILE_FORMAT = "paper-fu-forge-binder";
 /** The largest binder file Import reads. */
 export const MAX_FILE_BYTES = 2_000_000;
 /** How many binder cards the grid renders before "Show more". */
@@ -46,12 +46,16 @@ export type BinderEntry = {
 };
 /** `menuRevision`: the menu this binder was last read under (MENU_REVISION). */
 export type Binder = { v: 3; nextSerial: number; designs: BinderEntry[]; five: string[]; fiveOn: boolean; menuRevision?: string };
-export type BinderFile = { format: typeof BINDER_FILE_FORMAT; v: 3; exportedAt: string; designs: Omit<BinderEntry, "serial">[]; five: string[] };
+type BinderFile = { format: typeof BINDER_FILE_FORMAT; v: 3; exportedAt: string; designs: Omit<BinderEntry, "serial">[]; five: string[] };
 
 export const emptyBinder = (): Binder => ({ v: 3, nextSerial: 1, designs: [], five: [], fiveOn: true, menuRevision: MENU_REVISION });
 export const serialLabel = (serial: number) => `No. ${String(serial).padStart(4, "0")}`;
 export const pictureRef = (uid: string) => `idb:${uid}`;
 export const isPictureRef = (picture: string | null | undefined): picture is string => typeof picture === "string" && picture.startsWith("idb:");
+/** The picture a design shows: its stored picture once loaded (`pictures`, by uid), an inline one, or null. */
+export const pictureUrlOf = (picture: string | null | undefined, pictures: Record<string, string>) => isPictureRef(picture) ? pictures[picture.slice(4)] ?? null : picture ?? null;
+/** What a saved card's postcard is drawn from: its link, its serial and its picture. */
+export const postcardKey = (entry: Pick<BinderEntry, "serial" | "design">, url: string, pictures: Record<string, string>) => `${url}|${entry.serial}|${pictureUrlOf(entry.design.picture, pictures) ?? ""}`;
 
 /** A new uid that is not in `taken`. `random` returns [0, 1): the browser passes a crypto-backed one, tests a seeded one. */
 export function newUid(random: () => number, taken: Iterable<string> = []): string {
@@ -240,29 +244,34 @@ export function restoreDesign(binder: Binder, { entry, index, fiveIndex }: Remov
   const designs = [...binder.designs];
   designs.splice(Math.min(index, designs.length), 0, entry);
   const five = activeFive(binder, slots);
+  const waiting = binder.five.slice(five.length);
   if (fiveIndex >= 0 && five.length < Math.min(slots, FIVE_MAX)) five.splice(Math.min(fiveIndex, five.length), 0, entry.uid);
-  return { ...binder, designs, five };
+  return { ...binder, designs, five: [...five, ...waiting] };
 }
 
 // ---------- The Forge Five ----------
 
 
-export type FiveToggle = "added" | "removed" | "full";
+type FiveToggle = "added" | "removed" | "full";
 /**
  * Star or unstar a design. With every open slot filled, nothing changes and the answer is "full": the page then
  * offers the swap sheet. `slots` is how many Forge Five slots the player has opened (app/forge-five.ts).
  */
 export function toggleFive(binder: Binder, uid: string, slots: number): { binder: Binder; result: FiveToggle } {
-  if (binder.five.includes(uid)) return { binder: { ...binder, five: binder.five.filter((other) => other !== uid) }, result: "removed" };
+  if (activeFive(binder, slots).includes(uid)) return { binder: { ...binder, five: binder.five.filter((other) => other !== uid) }, result: "removed" };
   if (!binder.designs.some((entry) => entry.uid === uid)) return { binder, result: "full" };
   if (activeFive(binder, slots).length >= Math.min(slots, FIVE_MAX)) return { binder, result: "full" };
   return { binder: { ...binder, five: [...activeFive(binder, slots), uid] }, result: "added" };
 }
 
-/** Put `inUid` in the slot `outUid` holds. */
+/**
+ * Put `inUid` in the slot `outUid` holds. A card waiting beyond the open slots (starred when more slots were open)
+ * trades places with it, so the card it replaces waits instead.
+ */
 export function swapFive(binder: Binder, outUid: string, inUid: string): Binder {
-  if (!binder.five.includes(outUid) || binder.five.includes(inUid) || !binder.designs.some((entry) => entry.uid === inUid)) return binder;
-  return { ...binder, five: binder.five.map((uid) => uid === outUid ? inUid : uid) };
+  const from = binder.five.indexOf(outUid), to = binder.five.indexOf(inUid);
+  if (from < 0 || (to >= 0 && to < from) || !binder.designs.some((entry) => entry.uid === inUid)) return binder;
+  return { ...binder, five: binder.five.map((uid) => uid === outUid ? inUid : uid === inUid ? outUid : uid) };
 }
 
 /** Move a Forge Five card one slot earlier (-1) or later (+1). */
@@ -333,7 +342,7 @@ export function exportBinder(binder: Binder, now: string): BinderFile {
   };
 }
 
-export type ImportResult = { binder: Binder; imported: number; duplicates: number; unknown: number };
+type ImportResult = { binder: Binder; imported: number; duplicates: number; unknown: number };
 
 /** Why a design from a file cannot join the binder: it names an effect or a type this version of the Forge doesn't know. */
 function unknownToThisForge(raw: Partial<ForgeDesign> | undefined): boolean {

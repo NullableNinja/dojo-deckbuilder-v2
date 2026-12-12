@@ -11,7 +11,7 @@ const FIGHTERS: Fighter[] = FIGHTER_CARDS.filter((card) => fighterIllustrationUr
 export const fighterById = new Map(FIGHTERS.map((card) => [card.catalogId, card]));
 
 /** The fighters the Daily Bout chooses from (every Character with stage art), in catalog order. */
-export const DAILY_FIGHTER_IDS = FIGHTERS.map((card) => card.catalogId);
+const DAILY_FIGHTER_IDS = FIGHTERS.map((card) => card.catalogId);
 export const todaysBout = (day = utcDay()) => dailyBout(day, DAILY_FIGHTER_IDS);
 export const fighterName = (catalogId: string) => fighterById.get(catalogId)?.name ?? "A fighter";
 

@@ -9,7 +9,7 @@ type EncounterGame = {
   boss?: { defeated?: boolean; hp?: number } | null;
 };
 
-export type BossTelegraph = {
+type BossTelegraph = {
   encounter: string; title: string | null;
   phase: { index: number; count: number; name: string; transition: string | null };
   /** The Attack the Boss has announced for its next turn, or null when nothing is telegraphed. */

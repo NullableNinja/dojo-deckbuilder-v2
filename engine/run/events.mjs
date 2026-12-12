@@ -5,7 +5,7 @@
 import { conditionMet } from "../story/conditions.mjs";
 import { hashShare, pickByWeight } from "./seeds.mjs";
 
-export const DEFAULT_RARITY_WEIGHTS = Object.freeze({ C: 3, U: 2, R: 1 });
+const DEFAULT_RARITY_WEIGHTS = Object.freeze({ C: 3, U: 2, R: 1 });
 
 /** The run facts a `requires` reads: run flags and world flags. */
 const factsFrom = (flags, worldFlags) => ({ flags: new Set(flags ?? []), worldFlags: new Set(worldFlags ?? []) });
@@ -24,7 +24,7 @@ export function unlockAfter(event, pacing) {
 }
 
 /** Whether an event fits this stop: its deck, band, place and `requires`, and not already seen this run. */
-export function eventFits(event, { deck, band, place, flags, worldFlags, seen }) {
+function eventFits(event, { deck, band, place, flags, worldFlags, seen }) {
   if (event.deck !== deck) return false;
   if (seen && (seen instanceof Set ? seen.has(event.id) : seen.includes(event.id))) return false;
   if (band && event.bands?.length && !event.bands.includes(band)) return false;

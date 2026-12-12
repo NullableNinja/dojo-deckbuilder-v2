@@ -7,6 +7,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createChapterRun, describe, replay, step } from "../engine/story/chapter-run.mjs";
 import { SagaBoard, type BoardLight } from "./saga-board";
 import { SagaDice } from "./saga-dice";
+import { Autopilot, autopilotMode, autopilotPrefs } from "./saga-autopilot";
 import { BoutSheet, BranchSheet, ChoiceSheet, LevelUpSheet, MenuSheet, SpaceSheet } from "./saga-sheet";
 import { spaceInfo } from "../engine/story/spaces.mjs";
 import { SagaStage, type ScenePick } from "./saga-stage";
@@ -28,7 +29,7 @@ import { playFoleyCues } from "./paper-foley";
 import "./saga.css";
 
 export type BoutResult = { won: boolean; hpAfter: number; opponentHpAfter?: number; how?: "hand" | "watched" | "quick" | "sim" };
-export type SagaPlayProps = {
+type SagaPlayProps = {
   env: RunEnv;
   arcId: string;
   chapterId: string;
@@ -73,6 +74,8 @@ export function SagaChapterPlay({ env, arcId, chapterId, seed, actions: savedAct
   const [notes, setNotes] = useState<string[]>([]);
   const [focusKeep, setFocusKeep] = useState<number | null>(null);
   const [peek, setPeek] = useState<string | null>(null);
+  /** A finger or the focus is on the Autopilot control: auto-play holds its next move until it lets go. */
+  const [autoHeld, setAutoHeld] = useState(false);
   const [menu, setMenu] = useState(false);
   const [wheel, setWheel] = useState<WheelDraw | null>(null);
   const [quickBusy, setQuickBusy] = useState(false);
@@ -161,12 +164,12 @@ export function SagaChapterPlay({ env, arcId, chapterId, seed, actions: savedAct
   };
   const sheetsOpen = !busy && !menu && !wheel;
   // Auto-play (framework §7): the engine says what it may do; anything it returns null for waits for the player.
-  const autoNext = prefs.autoRoll && sheetsOpen && !peek && (decision.kind === "roll" || decision.kind === "keep") ? autoPlayStep(env, run.state, { steer: prefs.autoSteer }) : null;
+  const autoNext = prefs.autoRoll && sheetsOpen && !peek && !autoHeld && (decision.kind === "roll" || decision.kind === "keep") ? autoPlayStep(env, run.state, { steer: prefs.autoSteer }) : null;
   useEffect(() => {
     if (!autoNext) return;
     const timer = window.setTimeout(() => {
       act(autoNext.action);
-      if (autoNext.steered) setNotes((now) => [`Auto-steer kept ${autoNext.steered!.steps ?? "the wheel"}${autoNext.steered!.kind ? ` (${spaceName(autoNext.steered!.kind)})` : ""}`, ...now]);
+      if (autoNext.steered) setNotes((now) => [`Autopilot kept ${autoNext.steered!.steps ?? "the wheel"}${autoNext.steered!.kind ? ` (${spaceName(autoNext.steered!.kind)})` : ""}`, ...now]);
     }, paced(AUTO_PAUSE_MS, prefs.fast));
     return () => window.clearTimeout(timer);
   }); // eslint-disable-line react-hooks/exhaustive-deps
@@ -185,8 +188,11 @@ export function SagaChapterPlay({ env, arcId, chapterId, seed, actions: savedAct
       {notes.length > 0 && <p className="saga-ticker" aria-live="polite">{notes.join(" · ")}</p>}
     </div>
     <footer className="saga-dock">
+      {/* Always mounted while the run is on the board: rolls, hops and sheets never take it away (owner, Dec 12). */}
+      <Autopilot mode={autopilotMode({ roll: prefs.autoRoll, steer: prefs.autoSteer })} running={Boolean(autoNext) || (prefs.autoRoll && busy)} onHold={setAutoHeld}
+        onChange={(mode) => { const next = autopilotPrefs(mode); savePrefs({ ...prefs, autoRoll: next.roll, autoSteer: next.steer }); }} />
       {(decision.kind === "roll" || decision.kind === "keep") ? <SagaDice decision={decision} pocket={described.strip.pocket} dieName={dieName} trayName={trayName} space={spaceOf} tumbling={Boolean(anim?.tumbling)} busy={busy && !anim?.tumbling} onAct={act} onFocusKeep={setFocusKeep}
-          auto={{ roll: prefs.autoRoll, steer: prefs.autoSteer, running: Boolean(autoNext), onChange: (next) => savePrefs({ ...prefs, autoRoll: next.roll, autoSteer: next.steer }) }} />
+          auto={{ steer: prefs.autoSteer, running: Boolean(autoNext) }} />
         : <p className="saga-dock-wait">{busy ? "Moving…" : decision.kind === "bout" ? "A bout is waiting." : "Your decision is open."}</p>}
     </footer>
     {sheetsOpen && decision.kind === "choice" && <ChoiceSheet key={run.actions.length} decision={decision} onChoose={(option) => act({ type: "choose", option })} />}

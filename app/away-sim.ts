@@ -20,7 +20,7 @@ export type ReportFacts = {
   bigHit: { damage: number; card: string } | null;
   promotions: number; reversals: number;
 };
-export type PlayedReport = { facts: ReportFacts; saved: SavedSession };
+type PlayedReport = { facts: ReportFacts; saved: SavedSession };
 
 type GameView = { winner: number | null; round: number; players: { hp: number; maxHp: number }[]; events: { type: string; attacker?: number; player?: number; damage?: number; card?: string; reversal?: unknown }[] };
 
@@ -34,7 +34,7 @@ export function sparringSetup(spec: ReportSpec): SessionSetup {
 }
 
 /** Seat 0 plays the drilled fighter's style at the away difficulty; seat 1 is the sparring partner at that difficulty. */
-export function sparringPolicy(spec: Pick<ReportSpec, "style" | "difficulty">): BotPolicy {
+function sparringPolicy(spec: Pick<ReportSpec, "style" | "difficulty">): BotPolicy {
   const mine = coachedPolicy(spec.difficulty, autoStyleById(spec.style).habits, { peeksAtHand: false }) as BotPolicy;
   const theirs = difficultyPolicy(spec.difficulty) as BotPolicy;
   const seatOf = (game: { pendingChoice?: { playerId: number } | null; activePlayer: number }) => (game.pendingChoice ? game.pendingChoice.playerId : game.activePlayer);
@@ -63,17 +63,4 @@ export function reportFacts(spec: Pick<ReportSpec, "n" | "opponentId">, game: Ga
     promotions: game.events.filter((event) => event.type === "promotion" && Number(event.player) === 0).length,
     reversals: mine.filter((event) => Boolean(event.reversal)).length,
   };
-}
-
-/** Play several reports, telling `progress` after each. A report the engine cannot finish is left out. */
-export function playReports(specs: ReportSpec[], progress: (played: PlayedReport) => void = () => {}) {
-  const played: PlayedReport[] = [];
-  for (const spec of specs) {
-    try {
-      const report = playReport(spec);
-      played.push(report);
-      progress(report);
-    } catch { /* an engine fault: this report is skipped, never a crash */ }
-  }
-  return played;
 }

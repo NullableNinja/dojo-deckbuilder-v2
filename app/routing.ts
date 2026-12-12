@@ -30,14 +30,14 @@ export type SitePage =
  * The Field Manual's tabs (content/field-manual.json). The Manual replaces the Glossary, the Official Rulings and the
  * House Rules; every old address lands on its tab and entry (docs/design/pages/pages-plan.md, M4).
  */
-export type ManualTabId = "terms" | "house" | "rulings" | "rewards" | "mat" | "modes";
+type ManualTabId = "terms" | "house" | "rulings" | "rewards" | "mat" | "modes";
 const MANUAL_TAB_IDS: readonly string[] = ["terms", "house", "rulings", "rewards", "mat", "modes"];
 
 /**
  * Story Mode's pages: with no view the chapter picker (#campaigns/story), `board` the chapter board of the run in
  * progress (#campaigns/story/board) and `ledger` the Arc Ledger (#campaigns/story/ledger).
  */
-export type StoryView = "board" | "ledger";
+type StoryView = "board" | "ledger";
 const STORY_VIEWS: StoryView[] = ["board", "ledger"];
 
 /**
@@ -45,7 +45,7 @@ const STORY_VIEWS: StoryView[] = ["board", "ledger"];
  * act such as #campaigns/story/ii, the hearing, the Night Book) and the retired Campaigns' #campaigns/<fighterId> land
  * on the board, which shows the picker when no run is on.
  */
-export type StoryRoute = { view?: StoryView };
+type StoryRoute = { view?: StoryView };
 
 function storyRoute(parts: string[]): StoryRoute {
   const part = nonEmpty(parts[1])?.toLocaleLowerCase();
@@ -152,8 +152,8 @@ const nonEmpty = (value: string | undefined) => value?.trim() || undefined;
 // The Card Forge's screens (app/card-forge-page.tsx): #forge is its home; #forge/build[/<step>] the five-step builder;
 // #forge/card/<uid> a saved card; #forge/binder My cards; #forge/recipes the recipes; #forge/improve and
 // #forge/fighter[/<fighter>] the two Gold Star doors. #forge/c/<code> is a short share link, #forge/<code> a full one.
-export type ForgeRouteScreen = "build" | "card" | "binder" | "recipes" | "improve" | "fighter";
-export type ForgeRouteStep = "type" | "power" | "effect" | "look" | "finish";
+type ForgeRouteScreen = "build" | "card" | "binder" | "recipes" | "improve" | "fighter";
+type ForgeRouteStep = "type" | "power" | "effect" | "look" | "finish";
 const FORGE_ROUTE_STEPS: readonly string[] = ["type", "power", "effect", "look", "finish"];
 type ForgeRoute = Extract<SiteRoute, { page: "forge" }>;
 function forgeRoute(parts: string[]): ForgeRoute {
@@ -175,7 +175,7 @@ function forgeHash(route: ForgeRoute): string {
 
 const fallbackRoute = (): SiteRoute => ({ page: "home" });
 /** Personnel Files' folder tabs: these words are tab addresses, never fighter files (app/personnel-page.tsx). */
-export const PERSONNEL_TABS: ReadonlySet<string> = new Set(["files", "seals", "archive"]);
+const PERSONNEL_TABS: ReadonlySet<string> = new Set(["files", "seals", "archive"]);
 const isEdition = (value: string | undefined): value is Edition => value === "first-printing" || value === "second-printing";
 
 /**

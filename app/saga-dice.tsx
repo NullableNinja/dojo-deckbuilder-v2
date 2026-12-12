@@ -16,21 +16,9 @@ function DieFace({ value, label, tumbling }: { value: number | null; label: stri
 
 const stopWords = (stop: string) => (stop === "halt" ? "story stop first" : stop === "gate" ? "stops at the gate" : stop === "branch" ? "then choose a way" : "");
 
-/** Auto-play in the dock (framework §7): the two switches, and whether it is running now (Roll becomes Stop). */
-export type DockAuto = { roll: boolean; steer: boolean; running: boolean; onChange: (next: { roll: boolean; steer: boolean }) => void };
-
-/** Auto-roll and Auto-steer switches; while auto-play runs, one tap on Stop turns it off. */
-function AutoControls({ auto, busy }: { auto: DockAuto; busy: boolean }) {
-  return <div className="saga-auto" role="group" aria-label="Auto-play">
-    <label className="saga-check"><input type="checkbox" checked={auto.roll} onChange={(event) => auto.onChange({ roll: event.target.checked, steer: event.target.checked && auto.steer })} /><span>Auto-roll</span></label>
-    <label className="saga-check"><input type="checkbox" checked={auto.steer} disabled={!auto.roll} onChange={(event) => auto.onChange({ roll: auto.roll, steer: event.target.checked })} /><span>Auto-steer</span></label>
-    {auto.running && <span className="saga-auto-note" aria-hidden={busy}>{auto.steer ? "Rolling and steering until something matters" : "Rolling until something matters"}</span>}
-  </div>;
-}
-
-const StopAuto = ({ auto }: { auto: DockAuto }) => <button type="button" className="saga-roll is-stop" onClick={() => auto.onChange({ roll: false, steer: false })}>
-  <span className="saga-die is-idle" aria-hidden="true"><i>■</i></span>Stop auto-play
-</button>;
+/** Auto-play in the dock (framework §7): whether it is moving the run now, and whether it steers. Its control is the
+ * Autopilot (app/saga-autopilot.tsx), which stays in the dock whatever the dice show. */
+type DockAuto = { steer: boolean; running: boolean };
 
 export function SagaDice({ decision, pocket: pocketed = [], dieName, trayName, space, tumbling, busy, onAct, onFocusKeep, auto }: {
   decision: Extract<Decision, { kind: "roll" } | { kind: "keep" }>;
@@ -59,14 +47,12 @@ export function SagaDice({ decision, pocket: pocketed = [], dieName, trayName, s
       {decision.pockets.length > 0 && <div className="saga-dice-row">{decision.pockets.map((index) => <button key={index} type="button" className="saga-ghost saga-pocketed" disabled={busy} onClick={() => onAct({ type: "usePocket", index })}>
         <span className="saga-die is-small" aria-hidden="true"><i>{pocketed[index] ?? "?"}</i></span>Use the pocketed {pocketed[index] ?? "die"}
       </button>)}</div>}
-      {auto?.running ? <StopAuto auto={auto} /> : <PairPicker pairs={decision.pairs} busy={busy} dieName={trayName} onRoll={(pair) => onAct({ type: "roll", pair })} />}
-      {auto && <AutoControls auto={auto} busy={busy} />}
+      {auto?.running ? <p className="saga-dice-auto" role="status">Autopilot is rolling…</p> : <PairPicker pairs={decision.pairs} busy={busy} dieName={trayName} onRoll={(pair) => onAct({ type: "roll", pair })} />}
     </section>;
   }
   const keepAction = (keep: KeepChoice, nudge = 0): RunAction => ({ ...keep.action, pocket: pocket && decision.pocketRoom, nudge });
   return <section ref={dock} className="saga-dice" aria-label="Pick a die to keep">
-    <p className="saga-dice-hint" id="saga-keep-hint">{tumbling ? "Rolling…" : auto?.running ? (auto.steer ? "Auto-steer is keeping a die…" : "Same move either way: keeping…") : "Keep one die. Both landing spaces are lit on the board."}</p>
-    {auto?.running && !tumbling && <StopAuto auto={auto} />}
+    <p className="saga-dice-hint" id="saga-keep-hint">{tumbling ? "Rolling…" : auto?.running ? (auto.steer ? "Autopilot is choosing the path…" : "Same move either way: keeping…") : "Keep one die. Both landing spaces are lit on the board."}</p>
     <div className="saga-keeps" role="group" aria-describedby="saga-keep-hint">
       {decision.keeps.map((keep) => {
         const at = keep.landing.at ? space(keep.landing.at) : undefined;

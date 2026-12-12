@@ -4,7 +4,7 @@
 import script from "../content/commentary.json" with { type: "json" };
 
 export type Voice = "pbp" | "color";
-export type CommentaryKey = keyof typeof script.lines;
+type CommentaryKey = keyof typeof script.lines;
 export type CommentaryLine = { id: string; voice: Voice; key: CommentaryKey; text: string };
 export type Script = { lines: Record<string, Partial<Record<Voice, string[]>>> };
 export const ANNOUNCERS = script.announcers;

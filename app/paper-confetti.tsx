@@ -18,7 +18,7 @@ const COLORS = ["var(--pf-action)", "var(--pf-brass)", "var(--pf-blue)", "#fffaf
 const GOLD = ["var(--pf-brass)", "#f6d77a", "#fffaf0", "#e2b84a"];
 const SHAPES = ["strip", "square", "ticket", "strip", "dot", "curl"];
 
-export type ConfettiMode = "burst" | "poppers";
+type ConfettiMode = "burst" | "poppers";
 
 export function PaperConfetti({ seed, count, delay = 0, gold = false, mode = "burst", className = "" }: { seed: number; count: number; delay?: number; gold?: boolean; mode?: ConfettiMode; className?: string }) {
   const random = seeded(seed * 7919 + count);

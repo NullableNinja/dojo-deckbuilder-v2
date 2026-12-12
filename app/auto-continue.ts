@@ -3,14 +3,14 @@
 // and what the Timesheet says, so tests run whole runs in Node. The page paces the steps (Watch or Brief view) and
 // stops when the player leaves; the run is saved after every step, so the loop resumes from the saved run.
 import { applyStep, decide, stepWords, type OrderContext, type OrderLogEntry, type OrderStep, type StandingOrders, type StopReason } from "./ladder-orders.ts";
-import { currentStop, isFight, offTheClock, type FieldRun } from "./field-test.ts";
+import { currentStop, isFight, offTheClock, walkPlace, type FieldRun } from "./field-test.ts";
 import { matchIdFor, type MatchReceipt } from "./career.ts";
 import type { AutoBout } from "./ladder-bout.ts";
 
 /** A bout auto-continue played and filed: its result, the log line, and what it paid (null without a career). */
-export type FiledBout = { won: boolean; hpAfter: number; opponentHpAfter?: number; opponentId: string; text: string; merit: number | null; unpaid: boolean };
+type FiledBout = { won: boolean; hpAfter: number; opponentHpAfter?: number; opponentId: string; text: string; merit: number | null; unpaid: boolean };
 
-export type ChainDeps = {
+type ChainDeps = {
   /** Play the run's current bout on the orders' style and file it (pay, Personnel); `unpaid`: Keep going unpaid. */
   fight(run: FieldRun, options: { style: string; unpaid: boolean }): FiledBout;
   /** Whether the Timesheet has no room left today (false without a career: nothing is paid). */
@@ -18,9 +18,9 @@ export type ChainDeps = {
 };
 
 /** The longest orders log a run keeps: the Brief view and the Run Report read the latest lines. */
-export const LOG_LIMIT = 120;
+const LOG_LIMIT = 120;
 
-export type ChainStep = { run: FieldRun; step: OrderStep; entry: OrderLogEntry | null; stop: StopReason | null; bout: FiledBout | null };
+type ChainStep = { run: FieldRun; step: OrderStep; entry: OrderLogEntry | null; stop: StopReason | null; bout: FiledBout | null };
 
 /**
  * One step of auto-continue. Returns the run after it (with the orders and the log line on it), the step taken, and
@@ -36,13 +36,13 @@ export function chainStep(run: FieldRun, context: Omit<OrderContext, "timesheetF
     const unpaid = timesheetFull && context.unpaid;
     const bout = deps.fight(run, { style: orders.style, unpaid });
     const next = applyStep(run, step, bout);
-    const entry: OrderLogEntry = { stop: run.stop, kind: "fight", text: bout.text, won: bout.won, merit: bout.merit, ...(unpaid ? { unpaid: true } : {}) };
+    const entry: OrderLogEntry = { stop: run.stop, place: walkPlace(run).at, kind: "fight", text: bout.text, won: bout.won, merit: bout.merit, ...(unpaid ? { unpaid: true } : {}) };
     // A lost bout that leaves the run on the same stop spent the Spare Uniform.
     const spareSpent = next.status === "active" && next.stop === run.stop && !bout.won;
     return { run: log(entry, next), step, entry, stop: spareSpent && orders.stops["spare-used"] ? "spare-used" : next.status !== "active" ? "run-over" : null, bout };
   }
   const next = applyStep(run, step);
-  const entry: OrderLogEntry = { stop: run.stop, kind: step.kind, text: stepWords(run, step), ...("index" in step ? { index: step.index } : {}), ...("lane" in step ? { lane: step.lane } : {}) };
+  const entry: OrderLogEntry = { stop: run.stop, place: walkPlace(run).at, kind: step.kind, text: stepWords(run, step), ...("index" in step ? { index: step.index } : {}), ...("lane" in step ? { lane: step.lane } : {}) };
   return { run: log(entry, next), step, entry, stop: next.status !== "active" ? "run-over" : null, bout: null };
 }
 
@@ -73,7 +73,7 @@ export function chainTally(run: FieldRun) {
 }
 
 /** Where a bout played on orders is filed: the career's payroll and the fighter's Personnel File. */
-export type BoutFilers = {
+type BoutFilers = {
   recordMatch(receipt: Omit<MatchReceipt, "day" | "at">): { merit: number; eligible?: boolean } | null;
   recordPersonnel(entry: { id: string; saved: ReturnType<AutoBout["session"]["save"]>; events: AutoBout["session"]["game"]["events"]; winner: number | null; rounds: number; seat: number; at: string }): void;
 };

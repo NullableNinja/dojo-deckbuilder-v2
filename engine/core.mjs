@@ -91,7 +91,7 @@ function combatLedger() {
   };
 }
 
-export const CARD_FAMILIES = Object.freeze([
+const CARD_FAMILIES = Object.freeze([
   "Attacks", "Defenses", "Consumables", "Katas", "Weapons", "Defense Equipment",
   "Gear", "Reaction Items", "Combos", "Other",
 ]);
@@ -139,15 +139,7 @@ export const HEADLESS_RESOLVER_ACTIONS = Object.freeze({
   "consumable.setSpeedToValue": "setSpeed", "consumable.modifyDefenseUntilNextTurn": "modifyDefenseUntilNextTurn", "consumable.preventAttackUntilNextTurn": "restrictAttack",
 });
 
-export const HEADLESS_GENERIC_ACTIONS = new Set([
-  "gainFocus", "draw", "modifyAttackPower", "modifySpeed", "modifyGuard", "modifyDefense", "preventDamage", "heal", "dealDamage", "minimumSpeed", "piercing", "chooseZone",
-  "discard", "destroy", "ready", "exhaust", "reveal", "gainXP", "spendFocus", "modifyDefenseContribution", "grantFlow", "modifyCost", "cycleDiscardDraw", "deckLook", "structured",
-  "removeTemporaryNegativeStatModifier", "removeTemporaryStatus", "recoverThenDiscard", "recycle", "equipFromHand", "equipFromDiscard", "setSpeed", "modifyDefenseUntilNextTurn", "restrictAttack",
-  "restrictReaction", "restrictConsumable", "restrictWeapon", "untargetable", "reactionDefense", "grantKataFocus", "hitChoice", "equipmentToggle", "discardOrDestroy", "incomingAttackChoice",
-  "moveCard", "shuffleDeck", "starter.gainFocusIfFastest",
-]);
-
-export const HEADLESS_STRUCTURED_RESOLVERS = new Set([
+const HEADLESS_STRUCTURED_RESOLVERS = new Set([
   "equipment.structured", "location.structured",
   "attack.final.defensiveReaction", "attack.final.comboMultiplicity", "attack.final.fireDrillFeint", "attack.final.cycle", "attack.final.hitChoice",
   "character.noWeaponOffenseDefenseChoice", "character.ignoreTemporaryAttackBonusesOnceGame", "character.reduceLargeAttackModifier", "character.discardToChangeDeclaredZone",
@@ -211,7 +203,7 @@ const structuredParameterKinds = new Set([
   "itemPlayedBeforeFirstAttack", "reveal", "includeDiscard",
 ]);
 
-export function resolveMode(definition, requested = null) {
+function resolveMode(definition, requested = null) {
   const id = requested ?? definition.mode?.id;
   const declared = (definition.modes ?? []).find((mode) => mode.id === id);
   if (declared) return declared;
@@ -3319,14 +3311,6 @@ export class Game {
     return this.result();
   }
 
-  botTurn(index) {
-    const player = this.players[index]; let defender = this.opponentOf(player); player.tempo = this.tableOptions.tempo; this.practice(player, choosePractice(player.hand, player.strategy)); this.cashBadHabit(player); let attackNumber = 0;
-    while (defender && defender.hp > 0 && !defender.eliminated) { const attack = chooseAttack(player.hand, player.strategy); if (!attack) break; this.resolveAttack(player, defender, attack, { useTempo: attackNumber === 0 }); attackNumber += 1; }
-    for (const card of [...player.hand]) if (["Kata", "Consumable", "Gear", "Weapon", "Defense Equipment"].includes(card.subtype)) this.playCard(player, card);
-    while (true) { const purchase = choosePurchase(this.market, player.focus, player.strategy); if (!purchase || !this.buy(player, purchase)) break; }
-    this.emit({ type: "turn-snapshot", player: player.id, xp: player.xp, focus: player.focus, hp: player.hp, purchases: player.purchases }); this.hide(player); this.turns += 1; this.checkWinner();
-  }
-
   checkInvariants() {
     const failures = []; if (!Number.isInteger(this.round) || this.round < 1) failures.push("round must be a positive integer"); if (!Number.isInteger(this.activePlayer) || !this.players[this.activePlayer]) failures.push("activePlayer must identify a player"); if (!Array.isArray(this.turnOrder) || !this.turnOrder.length) failures.push("turnOrder must contain at least one player"); if (!Number.isInteger(this.turnOrderPosition) || this.turnOrderPosition < 0 || this.turnOrderPosition >= Math.max(1, this.turnOrder.length)) failures.push("turnOrderPosition must identify a turn in the initiative order"); if (this.turnOrder?.[this.turnOrderPosition] !== this.activePlayer && this.phase !== "Honor") failures.push("activePlayer must match the locked initiative order"); if (new Set(this.turnOrder ?? []).size !== (this.turnOrder ?? []).length) failures.push("turnOrder must not contain duplicate players"); if ((this.turnOrder ?? []).some((id) => !this.players[id])) failures.push("turnOrder must contain valid players"); if (!this.definition.turn.phases.includes(this.phase)) failures.push(`unknown phase ${this.phase}`);
     const seen = new Map();
@@ -3573,5 +3557,3 @@ export const getLegalActions = (game, playerId) => game.getLegalActions(playerId
 export const applyAction = (game, action) => game.applyAction(action);
 export const resolveChoice = (game, choice) => game.resolveChoice(choice);
 export const advanceAutomaticEvents = (game) => game.advanceAutomaticEvents();
-export const isGameOver = (game) => game.winner !== null;
-export const getWinner = (game) => game.winner;

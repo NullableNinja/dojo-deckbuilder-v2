@@ -2,7 +2,7 @@
 // spot, spots too close to tap, and the board.json the picker exports. Pure, so it is tested without a browser.
 
 export type Spot = { x: number; y: number };
-export type Rect = { left: number; top: number; width: number; height: number };
+type Rect = { left: number; top: number; width: number; height: number };
 type IndexedBoard = { tiles: Map<string, { id: string; x: number; y: number }>; exits?: unknown; [key: string]: unknown };
 
 /** Board positions are kept to one decimal place, between 0 and 100. */

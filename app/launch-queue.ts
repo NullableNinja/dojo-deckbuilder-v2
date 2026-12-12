@@ -17,7 +17,7 @@ import { saveKey } from "./save-manifest.ts";
 export type AutoLaunch = { offer?: boolean; start?: { style?: string } };
 
 /** What kind of special match this is. The mat and the payroll read it; the engine never does. */
-export type MatchEvent = { kind: "daily"; day: number } | { kind: string; id?: string; day?: number; carbon?: boolean; context?: EventContext; chapter?: string; finishes?: boolean; finishedBefore?: number };
+type MatchEvent = { kind: "daily"; day: number } | { kind: string; id?: string; day?: number; carbon?: boolean; context?: EventContext; chapter?: string; finishes?: boolean; finishedBefore?: number };
 
 export type LaunchRequest = {
   mode?: SessionMode;
@@ -85,7 +85,7 @@ function knownFighters(value: Record<string, unknown>): (id: unknown) => boolean
  * Whether a stored request is one #play can start: the right shape, and fighters and a difficulty this build knows (a
  * damaged or hand-edited record, or one an older build queued, may not be).
  */
-export function isLaunchRequest(value: unknown): value is LaunchRequest {
+function isLaunchRequest(value: unknown): value is LaunchRequest {
   if (!isRecord(value) || !Number.isFinite(value.seed) || !isRecord(value.table) || !isRecord(value.event) || typeof value.event.kind !== "string") return false;
   const known = knownFighters(value);
   const teams = [value.team, value.opponentTeam].filter((team) => team !== undefined);

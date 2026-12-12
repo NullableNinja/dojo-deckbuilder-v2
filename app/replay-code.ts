@@ -105,7 +105,7 @@ export async function encodeMatch<Extra extends object>(prefix: string, saved: S
 
 /** What a match code opens to: the match, "retired" for a First Printing match (app/retired-match.ts), or null when
  * the code cannot be read or no longer replays. */
-export type MatchOutcome<Extra> = { saved: SavedSession; extra: Extra | null } | "retired" | null;
+type MatchOutcome<Extra> = { saved: SavedSession; extra: Extra | null } | "retired" | null;
 
 export async function decodeMatchOutcome<Extra extends object>(prefix: string, code: string): Promise<MatchOutcome<Extra>> {
   const parsed = await decodeBlob<{ s: SessionSetup; i: string; x?: Extra }>(prefix, code);
@@ -122,7 +122,7 @@ export async function decodeMatchOutcome<Extra extends object>(prefix: string, c
 }
 
 /** The match a code holds, or null (a retired match included: use decodeMatchOutcome to tell them apart). */
-export async function decodeMatch<Extra extends object>(prefix: string, code: string): Promise<{ saved: SavedSession; extra: Extra | null } | null> {
+async function decodeMatch<Extra extends object>(prefix: string, code: string): Promise<{ saved: SavedSession; extra: Extra | null } | null> {
   const outcome = await decodeMatchOutcome<Extra>(prefix, code);
   return outcome === "retired" ? null : outcome;
 }

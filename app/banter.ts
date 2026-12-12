@@ -12,9 +12,9 @@
 import { isScriptedBanter } from "./match-events.ts";
 
 export type Delivery = "spoken" | "silent_gesture_or_written_note" | "captioned_bag_noise_no_voice" | "named_squirrel_speakers_as_written" | string;
-export type VoiceLine = { id: string; context: string; text: string; targetId?: string; audience: string; delivery: Delivery; weight: number };
-export type ReactiveLine = { id: string; triggerId: string; event: string; text: string; audience: string; delivery: Delivery; weight: number };
-export type Conversation = { id: string; fighters: string[]; context: string; variant: string; priority: number; weight: number; audience: string; conditions: { pairExact?: boolean; modeNot?: string; minPriorPairMatches?: number }; turns: { speakerId: string; targetId?: string; text: string; delivery: Delivery }[] };
+type VoiceLine = { id: string; context: string; text: string; targetId?: string; audience: string; delivery: Delivery; weight: number };
+type ReactiveLine = { id: string; triggerId: string; event: string; text: string; audience: string; delivery: Delivery; weight: number };
+type Conversation = { id: string; fighters: string[]; context: string; variant: string; priority: number; weight: number; audience: string; conditions: { pairExact?: boolean; modeNot?: string; minPriorPairMatches?: number }; turns: { speakerId: string; targetId?: string; text: string; delivery: Delivery }[] };
 export type Voice = { schemaVersion: number; id: string; delivery: Delivery; junior: boolean; rivals: string[]; lines: VoiceLine[]; reactive: ReactiveLine[]; conversations: Conversation[] };
 export type Condition = { field: string; op: "eq" | "gte" | "lte" | "gt" | "lt"; value: number | boolean };
 export type Trigger = { id: string; event: "pre_match" | "in_match" | "post_win" | "post_loss" | string; priority: number; conditions: Condition[]; maxPerMatch?: number; cooldownMatches?: number; allowInCampaign?: boolean };
@@ -32,7 +32,7 @@ export type PreMatch = { kind: "conversation"; id: string; turns: Said[]; rivalr
 // ---------- Determinism ----------
 
 /** FNV-1a over the parts: a stable 32-bit seed for a choice. */
-export function stableSeed(parts: (string | number)[]): number {
+function stableSeed(parts: (string | number)[]): number {
   let hash = 0x811c9dc5;
   for (const char of parts.join("|")) { hash ^= char.codePointAt(0)!; hash = Math.imul(hash, 0x01000193) >>> 0; }
   return hash >>> 0;
@@ -207,7 +207,7 @@ export function selectPostMatch(context: BanterContext, input: { winner: string;
 
 // ---------- Memory on this device ----------
 
-export type FighterHistory = { wins: number; losses: number; lossStreak?: number };
+type FighterHistory = { wins: number; losses: number; lossStreak?: number };
 export type BanterMemory = {
   version: 1;
   lastPlayedAt: string;

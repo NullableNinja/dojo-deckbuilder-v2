@@ -20,7 +20,7 @@ export function loadDossier(id: string): Promise<Dossier | null> {
 }
 
 let archive: Promise<{ caseFiles: CaseFile[]; supportingCast: { id: string; name: string; role: string; personality: string; sample: string }[] } | null> | null = null;
-export const loadArchive = () => archive ??= import("./data/living-dojo/archive.json").then((module) => module.default as never).catch(() => null);
+const loadArchive = () => archive ??= import("./data/living-dojo/archive.json").then((module) => module.default as never).catch(() => null);
 
 /** A fighter's dossier: undefined while loading, null when there is none. */
 export function useDossier(id: string | null): Dossier | null | undefined {

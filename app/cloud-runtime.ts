@@ -146,7 +146,7 @@ function startVisit() { if (hasSession()) void syncNow().then(announce); else se
 
 /** "merged": the first sync merged this device with the account (the page reloads first); "welcome": a new file;
     "failed": the link did not work. The ID card opens on the matching step, once. */
-export type CloudArrival = "merged" | "welcome" | "failed";
+type CloudArrival = "merged" | "welcome" | "failed";
 const ARRIVAL_KEY = saveKey("cloud-arrival");
 const arrivalListeners = new Set<(arrival: CloudArrival) => void>();
 let pendingArrival: CloudArrival | null = null;

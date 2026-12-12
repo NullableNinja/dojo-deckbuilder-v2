@@ -12,8 +12,8 @@ import modesJson from "../content/editions/second-printing/modes.json" with { ty
 import { secondPrintingEngineRuns } from "../engine/second-printing-modes.mjs";
 import type { Edition } from "./editions.ts";
 
-export type EditionRule = "player" | "main";
-export type ActivityPolicy = { label: string; rule: EditionRule; note?: string; waitsFor?: string };
+type EditionRule = "player" | "main";
+type ActivityPolicy = { label: string; rule: EditionRule; note?: string; waitsFor?: string };
 export type EditionPolicy = {
   secondPrintingPlayable: boolean;
   /** The printing matches deal once the Second Printing is playable. */

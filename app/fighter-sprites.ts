@@ -45,7 +45,7 @@ const V2_POSES = [
   "signature-attack", "power-up", "recover-heal", "thinking", "status-affliction", "weakened", "entrance", "taunt",
 ] as const;
 export type PoseId = (typeof POSES)[number]["id"] | (typeof V2_POSES)[number];
-export type SpriteSource = "sprite" | "stand-in" | "portrait";
+type SpriteSource = "sprite" | "stand-in" | "portrait";
 export type ResolvedSprite = { url: string | undefined; source: SpriteSource; pose: PoseId | null };
 
 /** The closest substitutes for a missing pose, best first. Everything ends at Ready Stance, then the portrait. */
@@ -83,7 +83,7 @@ const V2_POSE_IDS: ReadonlySet<string> = new Set(V2_POSES);
 const ALIASES: [PoseId, string[]][] = POSES.map((pose) => [pose.id, [pose.id, presentationSlug(pose.name.replace(/\./g, "")), ...presentationSlug(pose.name.replace(/\./g, "")).split("-or-")]]);
 
 /** Which pose a file name means, or null when it cannot tell. Exported for tests. */
-export function poseFromFileName(fileName: string, fighterSlug = ""): PoseId | null {
+function poseFromFileName(fileName: string, fighterSlug = ""): PoseId | null {
   let base = presentationSlug(fileName.replace(/\.[a-z0-9]+$/i, "").replace(/\./g, ""));
   if (fighterSlug) base = base.split(fighterSlug).join("-").replace(/-+/g, "-").replace(/^-|-$/g, "");
   base = base.replace(/(^|-)(sprite|sprites|pose|poses)(?=-|$)/g, "$1").replace(/-+/g, "-").replace(/^-|-$/g, "");
@@ -131,7 +131,7 @@ for (const [examinerSlug, actor] of EXAMINER_ACTORS) {
 const slugOf = (card: ArtCard) => presentationSlug(card.name);
 
 /** The drawn poses for a fighter (empty when none). */
-export function spritesFor(card: ArtCard | null | undefined): FighterSprites {
+function spritesFor(card: ArtCard | null | undefined): FighterSprites {
   return (card && SPRITES[slugOf(card)]) || { poses: {}, unmatched: [] };
 }
 
@@ -200,7 +200,7 @@ export function restingPose(seat: { hp: number; maxHp: number; id: number }, gam
   return "ready-stance";
 }
 
-export { poseSequence, type PoseFrame } from "./pose-sequence.ts";
+export { poseSequence } from "./pose-sequence.ts";
 
 /** Whether a fighter's own sheet has this pose drawn (not a stand-in or the portrait). */
 export const hasPoseDrawn = (card: ArtCard | null | undefined, pose: PoseId) => Boolean(card) && resolveSprite(card as ArtCard, pose).source === "sprite";

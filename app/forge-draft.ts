@@ -15,11 +15,11 @@ import type { Binder, BinderOrigin } from "./forge-binder.ts";
 import { isForgeStep, type ForgeStep } from "./forge-flow.ts";
 
 import { SAVE_PREFIX } from "./save-manifest.ts";
-export const DRAFT_KEY = "paper-fu-forge-draft-v2";
+const DRAFT_KEY = "paper-fu-forge-draft-v2";
 /** The draft of one visit (sessionStorage): opened again without asking when the player comes back to the Forge. */
 export const VISIT_KEY = "paper-fu-forge-desk-v2";
 /** Where the earlier releases kept a visit's draft (sessionStorage, picture inline); read once, never written. */
-export const LEGACY_VISIT_KEY = "paper-fu-forge-draft";
+const LEGACY_VISIT_KEY = "paper-fu-forge-draft";
 const STORAGE_PREFIX = SAVE_PREFIX;
 /** How long the page waits after an edit before writing the draft. */
 export const DRAFT_WRITE_MS = 500;
@@ -103,4 +103,36 @@ export function draftWorthKeeping(record: Pick<DraftRecord, "desk" | "picture">,
 export function draftOffer(record: DraftRecord, binder: Binder): { name: string; when: string } | null {
   if (!draftWorthKeeping(record, binder)) return null;
   return { name: record.desk.design.name, when: record.savedAt };
+}
+
+const blankDesk = (): Desk => { const design = blankDesign(); return { design, original: design, openUid: null, fromShare: false }; };
+
+/**
+ * What the desk opens with: a shared design from the link, else this visit's desk (a trip to the Card Library and back
+ * opens straight onto it), else the blank design. `visitPicture`: this visit's desk had an uploaded picture, kept in
+ * IndexedDB, to put back once loaded. `shared`: the card the link holds, or null when it holds none.
+ */
+export function openingDesk(code: string | undefined, session: StorageLike | null, decode: (code: string) => ForgeDesign | null): { desk: Desk; fromVisit: boolean; visitPicture: boolean; shared: ForgeDesign | null } {
+  const shared = code ? decode(code) : null;
+  if (shared) return { desk: { design: shared, original: shared, openUid: null, fromShare: true, origin: "share", step: "finish" }, fromVisit: false, visitPicture: false, shared };
+  const visit = readDraftFrom(session, VISIT_KEY) ?? readLegacyVisitFrom(session);
+  const opening = visit ? { desk: visit.desk, fromVisit: true, visitPicture: visit.picture } : { desk: blankDesk(), fromVisit: false, visitPicture: false };
+  // A code that holds no card never presents this visit's desk (even one opened from an earlier link) as its card.
+  return { ...opening, shared: null };
+}
+
+/** The draft to offer back on opening: none when this visit already has its desk open. */
+export function draftToOffer(fromVisit: boolean, local: StorageLike | null, binder: Binder): DraftRecord | null {
+  if (fromVisit) return null;
+  const record = readDraftFrom(local);
+  return record && draftOffer(record, binder) ? record : null;
+}
+
+/**
+ * Keep this visit's desk in sessionStorage. While an earlier draft waits on the home (`pending`), a desk with nothing
+ * in it is not kept: on the next opening it would count as this visit's desk, hide the draft and let it be cleared.
+ */
+export function writeVisitDesk(session: StorageLike | null, record: DraftRecord, pending: boolean, binder: Binder): void {
+  if (pending && !draftWorthKeeping(record, binder)) return;
+  writeDraftTo(session, record, VISIT_KEY);
 }

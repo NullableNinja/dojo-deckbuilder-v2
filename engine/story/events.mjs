@@ -50,7 +50,7 @@ function rarityWeight(env, state, event) {
 }
 
 /** Draws the next event: a due chain first, then a pool by the mix, then an event by rarity (pity applied). */
-export function pickEvent(env, state) {
+function pickEvent(env, state) {
   const facts = runFacts(env, state);
   const chained = dueChain(env, state, facts);
   if (chained) return { ...chained, chained: true };
@@ -74,7 +74,7 @@ export function eventChoice(env, state, event) {
 }
 
 /** Deals an event onto the queue's next decision and records it as drawn (chapter and arc). */
-export function drawEvent(env, state, log) {
+function drawEvent(env, state, log) {
   const event = pickEvent(env, state);
   if (event.id !== QUIET_EVENT.id) {
     state.eventsSeen.push(event.id);
