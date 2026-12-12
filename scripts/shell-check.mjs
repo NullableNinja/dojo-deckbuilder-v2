@@ -10,7 +10,8 @@
 //     player no closed mode at all (no sealed tiles, no Card Library), keeps its controls at 44px, and Escape closes
 //     it back to the Desk tab; the bar shows a new player Learn in the Cards slot;
 //   - on phones (360, 390, 430) the raised PLAY tab is never covered: not by a current tab's chip, not by the open
-//     Desk sheet (the owner, Dec 12: "it covers part of the play button");
+//     Desk sheet (the owner, Dec 12: "it covers part of the play button"); the new player's one-time "First match?"
+//     sheet on #play must show, and is answered "Play normally" before PLAY is sampled (a modal covers PLAY by design);
 //   - the Field Agent ID card opens from the badge with focus on its title, keeps 30 Tabs inside, shows Settings
 //     without scrolling, and Escape closes it back to the badge.
 //
@@ -183,10 +184,19 @@ try {
     for (const hash of PLAY_ROUTES) {
       await page.goto(server.base + hash);
       await page.waitForSelector(".shell-tab--play");
+      // A new player's first visit to Play asks "First match?" in a modal sheet (app/tour/guided-tours.tsx): it covers
+      // the whole page, PLAY included, as a modal should. It must be there; answer "Play normally" (filed, never asked
+      // again) and sample PLAY on the page beneath it. Waiting for it (not sampling whatever opened within 200 ms) keeps
+      // the check steady however fast the page starts, and fails if a new player is no longer offered the match.
+      if (hash === "#play") {
+        const offer = await page.waitForSelector("dialog.tour-offer[open]", { timeout: 5000 }).catch(() => null);
+        if (!offer) failures.push(`${width} ${theme} #play: a new player is not offered the first match`);
+        else {
+          await page.locator("dialog.tour-offer").getByRole("button", { name: "Play normally" }).click();
+          await page.waitForSelector("dialog.tour-offer", { state: "detached" });
+        }
+      }
       await page.waitForTimeout(200);
-      // A fresh profile's one-time "First match?" offer is a modal over the whole page on #play, so it covers PLAY by
-      // design. Decline it (Escape) when it has opened in time; the check is about the shell's own layers.
-      if (await page.locator("dialog.tour-offer[open]").count()) { await page.keyboard.press("Escape"); await page.waitForTimeout(150); }
       const hits = await covered();
       if (hits.length) failures.push(`${width} ${theme} ${hash}: PLAY covered at ${hits.join("; ")}`);
     }

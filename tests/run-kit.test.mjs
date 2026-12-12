@@ -4,7 +4,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { STOPS, boutSetup, eliteReward, endingFor, incidentFor, isFight, newRun, offersFor, opponentFor, rerollOffers, shreddable } from "../app/field-test.ts";
+import { boutSetup, eliteReward, endingFor, incidentFor, isFight, newRun, offersFor, opponentFor, rerollOffers, shreddable, stopsFor } from "../app/field-test.ts";
 import { afterBout, canAfford, dealCardOffers, dealShredOffers, equipmentFor, grantReroll, keyedRng, marketFor, offerRng, pickWeighted, seatPosition, seedFromText, spendReroll, stepRng, stepUp, takeOfferInto } from "../app/run-kit.ts";
 import { reviewFor } from "../app/quarterly-review.ts";
 import { EngineSession } from "../app/engine-session.ts";
@@ -12,16 +12,20 @@ import { EngineSession } from "../app/engine-session.ts";
 const FIXTURE = JSON.parse(readFileSync(new URL("./fixtures/ladder-offers.json", import.meta.url), "utf8"));
 const brief = (list) => list.map(({ text, ...offer }) => offer);
 
-test("Ladder parity: every seeded offer, incident, opponent, elite reward, bout setup and ending is unchanged", () => {
+// Plan 3 keeps the floors' draws: a floor stop's seeded draws are keyed on its plan-2 number, so the half floors between
+// floors change no find, opponent or elite reward (tests/ladder-v2-run.test.mjs covers the half floors).
+test("Ladder parity: every floor stop's seeded offer, incident, opponent, elite reward, bout setup and ending is unchanged", () => {
   for (const { seed, endings, stops } of FIXTURE.seeds) {
     let base = newRun(FIXTURE.fighter, seed, "2026-12-06T00:00:00.000Z");
     if (seed % 2) base = { ...base, added: ["DDB-ATK-CORE-001"], removed: [shreddable(base)[0]], hp: 17 };
-    assert.equal(stops.length, STOPS.length, "the floor plan is the one the snapshot was taken on");
+    const floorStops = stopsFor(base).flatMap((stop, index) => (stop.segment === "floor" ? [{ stop, index }] : []));
+    assert.equal(stops.length, floorStops.length, "the floor plan is the one the snapshot was taken on");
     assert.deepEqual({ won: endingFor({ ...base, status: "won" }), lost: endingFor({ ...base, status: "lost" }) }, endings, `seed ${seed} endings`);
-    stops.forEach((expected, index) => {
+    stops.forEach((expected, at) => {
+      const { stop, index } = floorStops[at];
       const run = { ...base, stop: index };
       const where = `seed ${seed}, stop ${index}`;
-      assert.equal(STOPS[index].kind, expected.kind, where);
+      assert.equal(stop.kind, expected.kind, where);
       const offers = offersFor(run);
       if (expected.offers) {
         assert.deepEqual(brief(offers), expected.offers, `${where} offers`);
@@ -31,9 +35,9 @@ test("Ladder parity: every seeded offer, incident, opponent, elite reward, bout 
       assert.deepEqual(incident ? { id: incident.id, choices: incident.choices.map(({ label, ...choice }) => choice) } : undefined, expected.incident, `${where} incident`);
       assert.equal(opponentFor(run), expected.opponent, `${where} opponent`);
       assert.equal(eliteReward(run), expected.eliteReward, `${where} elite reward`);
-      if (isFight(STOPS[index].kind)) {
+      if (isFight(stop.kind)) {
         const setup = boutSetup(run);
-        assert.deepEqual(index === 0 ? setup : { seed: setup.seed, difficulty: setup.difficulty, opponentHp: setup.position.seats[1].hp, event: setup.event.id }, expected.boutSetup, `${where} bout setup`);
+        assert.deepEqual(at === 0 ? setup : { seed: setup.seed, difficulty: setup.difficulty, opponentHp: setup.position.seats[1].hp, event: setup.event.id }, expected.boutSetup, `${where} bout setup`);
       }
     });
   }

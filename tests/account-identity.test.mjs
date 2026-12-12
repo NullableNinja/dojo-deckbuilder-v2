@@ -53,16 +53,24 @@ test("no name, id or e-mail grants anything in code; the session parser and the 
     assert.doesNotMatch(read(file), /nullable ?ninja|@[a-z0-9-]+\.(com|net|org)/i, `${file} names nobody`);
   }
   assert.match(read("app/cloud-supabase.ts"), /photo: photoFromUser\(body\.user\), entitlements: entitlementsFromUser\(body\.user\)/);
-  assert.match(read("app/cloud-runtime.ts"), /entitlements\.set\(session\.entitlements \?\? \[\]\)/);
+  assert.match(read("app/cloud-runtime.ts"), /entitlements\.set\(KNOWN_ENTITLEMENTS\.filter\(\(name\) => \(session\.entitlements \?\? \[\]\)\.includes\(name\)\)\)/, "checked again on every sync");
   assert.match(read("app/cloud-runtime.ts"), /entitlements\.set\(\[\]\);\n\s+setStatus\(\{ state: "signed-out"/, "signing out takes it away");
 });
 
-test("the setup is one statement on app_metadata, documented once", () => {
+test("the setup is one statement keyed on the user id that merges, returns the row, and has a one-line undo", () => {
   const doc = read("docs/supabase-setup.md");
   const section = doc.slice(doc.indexOf("### 10. Founder"), doc.indexOf("## Security checklist"));
-  const sql = section.match(/```sql\n([^`]+)```/)[1].trim();
-  assert.equal(sql.split(";").filter((part) => part.trim()).length, 1, "one statement");
-  assert.match(sql, /^update auth\.users set raw_app_meta_data = coalesce\(raw_app_meta_data, '\{\}'::jsonb\) \|\| '\{"paper_fu_entitlements": \["founder"\]\}'::jsonb where email = 'you@example\.com';$/);
+  const [grant, undo] = [...section.matchAll(/```sql\n([^`]+)```/g)].map((match) => match[1].trim());
+  for (const sql of [grant, undo]) {
+    assert.equal(sql.split(";").filter((part) => part.trim()).length, 1, "one statement");
+    assert.equal(sql.split("\n").length, 1, "one line to paste");
+    assert.match(sql, /^update auth\.users set raw_app_meta_data = jsonb_set\(/, "app_metadata only");
+    assert.match(sql, / where id = '00000000-0000-0000-0000-000000000000' returning id, /, "keyed on the user id, and it shows what it changed");
+    assert.doesNotMatch(sql, /email\s*=|user_metadata|raw_user_meta_data/, "never keyed on an e-mail; never user_metadata");
+  }
+  assert.match(grant, /jsonb_array_elements_text\(coalesce\(raw_app_meta_data -> 'paper_fu_entitlements', '\[\]'::jsonb\) \|\| '\["founder"\]'::jsonb\)/, "merged into what is there");
+  assert.match(grant, /jsonb_agg\(distinct name\)/, "running it twice changes nothing");
+  assert.match(undo, /coalesce\(raw_app_meta_data -> 'paper_fu_entitlements', '\[\]'::jsonb\) - 'founder'/, "the undo removes only the Founder");
 });
 
 test("the Founder is drawn in tokens on the ID card, the mat and the Wardrobe", () => {

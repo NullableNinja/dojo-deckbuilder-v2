@@ -3,7 +3,7 @@
 // and what the Timesheet says, so tests run whole runs in Node. The page paces the steps (Watch or Brief view) and
 // stops when the player leaves; the run is saved after every step, so the loop resumes from the saved run.
 import { applyStep, decide, stepWords, type OrderContext, type OrderLogEntry, type OrderStep, type StandingOrders, type StopReason } from "./ladder-orders.ts";
-import { currentStop, isFight, type FieldRun } from "./field-test.ts";
+import { currentStop, isFight, offTheClock, type FieldRun } from "./field-test.ts";
 import { matchIdFor, type MatchReceipt } from "./career.ts";
 import type { AutoBout } from "./ladder-bout.ts";
 
@@ -42,7 +42,7 @@ export function chainStep(run: FieldRun, context: Omit<OrderContext, "timesheetF
     return { run: log(entry, next), step, entry, stop: spareSpent && orders.stops["spare-used"] ? "spare-used" : next.status !== "active" ? "run-over" : null, bout };
   }
   const next = applyStep(run, step);
-  const entry: OrderLogEntry = { stop: run.stop, kind: step.kind, text: stepWords(run, step), ...("index" in step ? { index: step.index } : {}) };
+  const entry: OrderLogEntry = { stop: run.stop, kind: step.kind, text: stepWords(run, step), ...("index" in step ? { index: step.index } : {}), ...("lane" in step ? { lane: step.lane } : {}) };
   return { run: log(entry, next), step, entry, stop: next.status !== "active" ? "run-over" : null, bout: null };
 }
 
@@ -79,11 +79,13 @@ export type BoutFilers = {
 };
 
 /**
- * File a bout played on orders: paid as an auto-battle charged to the Timesheet's auto-continue source. A bout played
+ * File a bout played on orders (a grudge match files nothing: it is off the clock): paid as an auto-battle charged to the Timesheet's auto-continue source. A bout played
  * unpaid (Keep going unpaid) pays no Merit and goes in no Personnel File, so it earns no Seniority either; the run
  * still moves on. Returns the Merit paid (null without a career).
  */
 export function fileChainBout(bout: Pick<AutoBout, "receipt" | "session">, unpaid: boolean, filers: BoutFilers, at: string): number | null {
+  // A grudge match is off the clock: it pays 0 Merit and is never charged to the Timesheet.
+  if (offTheClock({ kind: bout.receipt?.event })) return 0;
   const payroll = bout.receipt ? filers.recordMatch({ ...bout.receipt, timesheet: { source: "auto-continue", ...(unpaid ? { unpaid: true } : {}) } }) : null;
   if (!unpaid) {
     const saved = bout.session.save();
