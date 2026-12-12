@@ -101,7 +101,7 @@ test("activities waiting on rewritten content point at an item of the backlog fi
 });
 
 test("every special match kind maps to a policy activity", () => {
-  const byEvent = { daily: "daily", orientation: "orientation", incident: "incident", case: "case", story: "story", "field-test": "field-test", weekly: "weekly", contract: "contract", exam: "exam", personnel: "personnel", kata: "kata", "story-mode": "story-mode", saga: "saga" };
+  const byEvent = { daily: "daily", orientation: "orientation", incident: "incident", case: "case", story: "story", "field-test": "field-test", "ladder-grudge": "field-test", weekly: "weekly", contract: "contract", exam: "exam", personnel: "personnel", kata: "kata", "story-mode": "story-mode", saga: "saga" };
   for (const kind of Object.keys(MATCH_EVENTS)) assert.ok(ACTIVITIES.includes(byEvent[kind]), kind);
 });
 

@@ -4,13 +4,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { BOONS, boutSetup, buyOffer, canAfford, readFieldTest, chooseIncident, chooseInfirmary, chooseLane, currentStop, leaveShop, FLOORS, handFloorOf, handShare, incidentFor, isFight, newRun, nextBest, offersFor, passStop, recordBout, rerollOffers, STOPS, takeOffer } from "../app/field-test.ts";
+import { BOONS, boutSetup, buyOffer, canAfford, readFieldTest, chooseIncident, chooseInfirmary, chooseLane, currentStop, leaveShop, outcomesOf, FLOORS, handFloorOf, handShare, incidentFor, isFight, newRun, nextBest, offersFor, passStop, recordBout, rerollOffers, STOPS, takeOffer } from "../app/field-test.ts";
 import { afterHandBack, AUTO_CONTINUE, decide, defaultOrders, RESUMES_AFTER_ANSWER, STOP_WORDS, readOrders, readOrdersPreference, validateAutoContinue, writeOrdersPreference, ORDERS_KEY } from "../app/ladder-orders.ts";
 import { chainStep, chainTally, fileChainBout, logBeforeReel, startChain, stopChain } from "../app/auto-continue.ts";
 import { autoBattle } from "../app/ladder-bout.ts";
 import { withEdition } from "../app/editions.ts";
 import { createEconomy } from "../engine/collection.mjs";
-import { applyEffects, settleGamble, takeOfferInto } from "../app/run-kit.ts";
+import { takeOfferInto } from "../app/run-kit.ts";
 import { FIELD_TEST_KEY } from "../app/field-test-status.ts";
 import { resetSaveBackends, saveStorage, setSaveBackend } from "../app/save-store.ts";
 
@@ -131,10 +131,14 @@ test("the orders keep their rules on 200 seeds: vending above the line, a skippe
       }
       if (stop.kind === "supply" && orders.choices.supply === "skip") assert.notEqual(decision.kind, "take");
       if (decision.kind === "take") assert.ok(canAfford(run, offersFor(run)[decision.index]));
-      if (stop.kind === "event" && orders.choices.incident === "safe") {
-        const worstHp = (effects) => Math.min(...[true, false].map((lucky) => applyEffects(run, settleGamble(effects, lucky).effects).hp));
-        const choices = incidentFor(run).choices;
-        assert.equal(worstHp(choices[decision.index].effects), Math.max(...choices.map((choice) => worstHp(choice.effects))), `seed ${seed}: a safe incident takes the best worst case`);
+      if (stop.kind === "event" && orders.choices.incident === "safe" && decision.kind === "incident") {
+        // Safe above my line: a choice whose worst case stays above the HP line whenever one exists, else the best worst case.
+        const worstHp = (effects) => Math.min(...outcomesOf(run, effects).map((outcome) => outcome.after.hp));
+        const choices = incidentFor(run).choices.filter((choice) => !choice.disabled);
+        const line = AUTO_CONTINUE.hpLine * run.maxHp;
+        const chosen = worstHp(incidentFor(run).choices[decision.index].effects);
+        if (choices.some((choice) => worstHp(choice.effects) >= line)) assert.ok(chosen >= line, `seed ${seed}: a safe incident stays above the line`);
+        else assert.equal(chosen, Math.max(...choices.map((choice) => worstHp(choice.effects))), `seed ${seed}: with no safe choice, the best worst case`);
       }
       if (stop.kind === "boon" && orders.choices.find === "heal-below-line" && run.hp < AUTO_CONTINUE.hpLine * run.maxHp && decision.kind === "take") {
         const heals = offersFor(run).map((offer) => takeOfferInto(run, offer).hp - run.hp);
