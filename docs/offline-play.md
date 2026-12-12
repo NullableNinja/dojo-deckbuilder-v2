@@ -13,6 +13,7 @@ offline sparring runs **one bout per hour away** instead of one every four hours
 | Report pay | a bout's result at the auto-battle table's 60%, no bonuses | `content/packs.json` `earnRules.tables` |
 | **Daily cap on offline pay** | **250 Merit a day**: the Timesheet's offline share (a third of 750) | `content/packs.json` `earnRules.timesheet.sources.offline.dayShare` |
 | Paid Time Off | 10 per hour away, bank 720 (three days), +50% on hand-played Merit | `content/packs.json` `earnRules.paidTimeOff` |
+| **Toward the Clearance Level** (Dec 12) | sparring reports and the Paid Time Off bonus count **10%**; the rest is paid as Merit only (kept, fills Petty Cash) | `content/packs.json` `earnRules.clearance`, `docs/progression.md` "What counts toward your level" |
 | Sparring's mode | the Corporate Ladder (open from the start): reports accrue and play only while it is open; Paid Time Off accrues either way | `content/away.json` `mode`, `content/modes.json` |
 
 **Why 250 a day.** At one bout an hour, a day away plays 24 bouts. At the unattended rate that would be worth about
