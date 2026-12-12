@@ -93,20 +93,20 @@
 
 @keyframes live-dock-in { from { opacity: 0; transform: translateY(12px); } }
 
-/* ---------- Phones (where the bottom bar shows): above the bar, never on it ---------- */
-@media (max-width: 860px), (max-width: 1000px) and (max-height: 500px) and (orientation: landscape) {
-  .live-dock { right: 12px; left: 12px; bottom: calc(var(--pf-thumb-bar-space, 0px) + 8px + var(--live-dock-lift, 0px)); width: auto; }
+/* ---------- Phones and tablets (where the shell's bottom bar shows, below 1100px): above the bar, never on it ---------- */
+@media (max-width: 1099px) {
+  /* 20px above the bar: the shell's raised PLAY tab stands 12px over it (app/shell.css). */
+  .live-dock { right: 12px; left: 12px; bottom: calc(var(--pf-thumb-bar-space, 0px) + 20px + var(--live-dock-lift, 0px)); width: auto; }
   .live-dock.is-small { left: auto; }
   .live-dock .live-bout { max-height: min(calc(64dvh - var(--live-dock-lift, 0px)), 520px); }
   /* On a short phone the result face keeps its actions in view: the card says who won, so the stage steps back. */
   .live-bout.is-over .reel-standee img { height: clamp(64px, 11dvh, 104px); }
   /* A page that keeps its notes above its own pinned bar (the Forge) keeps them above the dock too. */
-  body:has(.forge-page):has(.live-dock) .paper-toast-stack { bottom: calc(var(--pf-thumb-bar-space) + max(112px, var(--pf-dock-space))); }
   /* The open pop-up already fills the foot of a phone: the Top button steps aside rather than float over the page. */
   body:has(.live-dock.is-open) .back-to-top { display: none; }
 }
 /* A tablet, or a phone on its side, still has the bottom bar but room beside the pop-up: it keeps to the right corner. */
-@media (min-width: 600px) and (max-width: 860px), (min-width: 600px) and (max-width: 1000px) and (max-height: 500px) and (orientation: landscape) {
+@media (min-width: 600px) and (max-width: 1099px) {
   .live-dock { left: auto; width: min(420px, calc(100vw - 24px)); }
   .live-dock.is-small { width: auto; }
 }

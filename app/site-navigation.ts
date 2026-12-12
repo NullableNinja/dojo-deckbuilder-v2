@@ -1,222 +1,115 @@
-import type { SitePage, SiteRoute } from "./routing";
+// The one place list (docs/design/nav-shell/plan.md, M2). Every destination in the game is listed here once, with
+// one name. The bottom bar (or the desktop rail), the Desk, search and the page titles all read from it, so a new mode
+// is added in one place and shows up everywhere it should.
+//
+//   owner   the bar tab the page belongs to: exactly one per page. The tab is "here" on that page and "inside" on
+//           a deeper page it owns, so Play never lights up the Ladder (and the reverse).
+//   drawer  the Desk drawer the place is filed in (Play, Today, Collect, Learn); places without one (Home, Settings)
+//           are reached from the bar or the ID card instead.
+//   mode    the mode id in content/modes.json, for places the Clearance Level can seal. The level itself is NOT here:
+//           it lives on the level track (content/packs.json) and app/mode-unlocks.ts reads it, so nothing is copied.
+//   reference  rules and reading: never sealed.
+import { topLevelRoute, type SitePage, type SiteRoute } from "./routing.ts";
 import { fieldTestSummary } from "./field-test-pitch.ts";
 
-export type MobileNavigationIcon = "home" | "run" | "cards" | "forge";
+export type ShellTab = "home" | "story" | "play" | "cards" | "desk";
+export type PlaceOwner = ShellTab | "agent";
+export type DeskDrawer = "play" | "today" | "collect" | "learn";
+export type PlacePage = Exclude<SitePage, "lab">;
 
-export type SiteNavigationItem = {
-  page: Exclude<SitePage, "search">;
+export type Place = {
+  /** Unique; usually the page id. Two places can share a page (Quick Duel and Boss Blitz both start on Play). */
+  id: string;
+  page: PlacePage;
   label: string;
-  shortLabel: string;
-  description: string;
-  order: number;
-} & (
-  { mobileBottom: false } |
-  { mobileBottom: true; mobileBottomIcon: MobileNavigationIcon; mobileRelatedPages?: ReadonlyArray<SitePage> }
-);
+  /** One line under the name in the Desk and in search results. */
+  note: string;
+  owner: PlaceOwner;
+  drawer?: DeskDrawer;
+  mode?: string;
+  reference?: boolean;
+  /** Other words players use for it, for search. */
+  aliases?: readonly string[];
+  /** The fighter on its Desk tile (a folder in app/assets/fighters). */
+  art?: string;
+  /** Where it opens, when that is not the page's own top. */
+  route?: SiteRoute;
+};
 
-const SITE_NAVIGATION_ITEMS: SiteNavigationItem[] = [
-  {
-    page: "home",
-    label: "Home",
-    shortLabel: "Dojo",
-    description: "Return to the Dojo Desk.",
-    mobileBottom: true,
-    mobileBottomIcon: "home",
-    mobileRelatedPages: ["daily", "jobs", "review"],
-    order: 0,
-  },
-  {
-    page: "playtest",
-    label: "Play the Game",
-    shortLabel: "Play",
-    description: "Fight the computer using the live card catalog.",
-    mobileBottom: false,
-    order: 10,
-  },
-  {
-    page: "campaigns",
-    label: "Story Mode",
-    shortLabel: "Story Mode",
-    description: "Every testimony in order: one board, six acts, every fighter's chapters.",
-    mobileBottom: false,
-    order: 15,
-  },
-  {
-    page: "quickstart",
-    label: "Quick Start",
-    shortLabel: "Start",
-    description: "Set up and play the first round.",
-    mobileBottom: false,
-    order: 20,
-  },
-  {
-    page: "story",
-    label: "Backstory",
-    shortLabel: "Story",
-    description: "Why a filing cabinet became sacred.",
-    mobileBottom: false,
-    order: 30,
-  },
-  {
-    page: "rules",
-    label: "Full Rules",
-    shortLabel: "Rules",
-    description: "Every official procedure.",
-    mobileBottom: false,
-    order: 40,
-  },
-  {
-    page: "cards",
-    label: "Card Library",
-    shortLabel: "Cards",
-    description: "Search the registered curriculum.",
-    mobileBottom: true,
-    mobileBottomIcon: "cards",
-    mobileRelatedPages: ["collection"],
-    order: 50,
-  },
-  {
-    page: "collection",
-    label: "Collection",
-    shortLabel: "Collection",
-    description: "Your Clearance Level, tickets, series and unlocks.",
-    mobileBottom: false,
-    order: 55,
-  },
-  {
-    page: "daily",
-    label: "Daily Bout",
-    shortLabel: "Daily",
-    description: "One seeded fight a day, the same for everyone.",
-    mobileBottom: false,
-    order: 57,
-  },
-  {
-    page: "fundamentals",
-    label: "The Fundamentals",
-    shortLabel: "Exams",
-    description: "Four examiners, from the Dummy to Formless: learn the game by passing their exams.",
-    mobileBottom: false,
-    order: 57.05,
-  },
-  {
-    page: "review",
-    label: "The Quarterly Review",
-    shortLabel: "Review",
-    description: "The weekly boss: watch your agent take it on and coach from the corner.",
-    mobileBottom: false,
-    order: 57.15,
-  },
-  {
-    page: "jobs",
-    label: "The Job Board",
-    shortLabel: "Jobs",
-    description: "Three to five contracts a day: short stories that end in a fight, with a fee for each one you win.",
-    mobileBottom: false,
-    order: 57.1,
-  },
-  {
-    page: "cases",
-    label: "Case Files",
-    shortLabel: "Cases",
-    description: "A Boss Fight series: four cases, every Boss on file.",
-    mobileBottom: false,
-    order: 55.2,
-  },
-  {
-    page: "personnel",
-    label: "Personnel Files",
-    shortLabel: "Files",
-    description: "Every fighter's record, seals and favourite cards.",
-    mobileBottom: false,
-    order: 55.5,
-  },
-  {
-    page: "fieldtest",
-    label: "The Corporate Ladder",
-    shortLabel: "Run",
-    description: fieldTestSummary,
-    mobileBottom: true,
-    mobileBottomIcon: "run",
-    mobileRelatedPages: ["playtest", "campaigns", "cases", "duel", "fundamentals", "kata", "replay"],
-    order: 55.8,
-  },
-  {
-    page: "forge",
-    label: "Card Forge",
-    shortLabel: "Forge",
-    description: "Design your own card in the Paper-Fu frame and share it.",
-    mobileBottom: true,
-    mobileBottomIcon: "forge",
-    order: 56.7,
-  },
-  {
-    page: "kata",
-    label: "Kata Problems",
-    shortLabel: "Puzzles",
-    description: "Find the knockout: puzzles on the real engine.",
-    mobileBottom: false,
-    order: 57.5,
-  },
-  {
-    page: "duel",
-    label: "Fight a Friend",
-    shortLabel: "Friends",
-    description: "Pass and play, or a postcard duel by link.",
-    mobileBottom: false,
-    order: 56,
-  },
-  {
-    page: "replay",
-    label: "Instant Replay",
-    shortLabel: "Replays",
-    description: "Watch your recent matches again, or a shared one.",
-    mobileBottom: false,
-    order: 58,
-  },
-  {
-    page: "rulings",
-    label: "Rulings & Variants",
-    shortLabel: "Rulings",
-    description: "Official clarifications and optional table variants.",
-    mobileBottom: false,
-    order: 60,
-  },
-  {
-    page: "glossary",
-    label: "Glossary",
-    shortLabel: "Terms",
-    description: "Find every defined term.",
-    mobileBottom: false,
-    order: 70,
-  },
+export const PLACES: readonly Place[] = [
+  { id: "home", page: "home", label: "Home", note: "Today's desk: your next fight and what is new.", owner: "home", aliases: ["dojo", "dojo desk", "start"] },
+  { id: "playtest", page: "playtest", label: "Quick Duel", note: "You against the computer: one fight, the core game.", owner: "play", drawer: "play", mode: "quick-duel", aliases: ["play", "play the game", "fight the computer", "match", "fight"], art: "gramma-uppercut" },
+  { id: "campaigns", page: "campaigns", label: "Story Mode", note: "Every fighter's testimony: six acts on one board.", owner: "story", drawer: "play", mode: "story-mode", aliases: ["story", "acts", "testimony", "board", "saga"], art: "paper-crane" },
+  { id: "fieldtest", page: "fieldtest", label: "Corporate Ladder", note: fieldTestSummary, owner: "play", drawer: "play", mode: "corporate-ladder", aliases: ["the corporate ladder", "ladder", "run", "roguelike", "roguelite", "field test"], art: "sensei-ducktape" },
+  { id: "boss-blitz", page: "playtest", label: "Boss Blitz", note: "Your three-fighter team climbs a Boss ladder: Rival, Mini-Boss, Final Boss.", owner: "play", drawer: "play", mode: "boss-blitz", aliases: ["boss fight", "bosses", "blitz"], art: "chairman-foldwell-supreme-director-of-seating" },
+  { id: "cases", page: "cases", label: "Case Files", note: "A Boss Fight series: four cases, every Boss on file.", owner: "play", drawer: "play", mode: "case-files", aliases: ["cases", "boss cases", "boss series"], art: "lord-leasehold-parking-lot-dragon-and-commercial-landlord" },
+  { id: "duel", page: "duel", label: "Fight a Friend", note: "Pass and play, or a postcard duel by link.", owner: "play", drawer: "play", mode: "friend-duels", aliases: ["friend", "friends", "friend duels", "pass and play", "postcard", "two player"], art: "coach-karen" },
+  { id: "daily", page: "daily", label: "Daily Bout", note: "One seeded fight a day, the same for everyone.", owner: "home", drawer: "today", mode: "daily-bout", aliases: ["daily", "bout of the day", "streak"], art: "karatesaurus" },
+  { id: "jobs", page: "jobs", label: "Job Board", note: "Three to five contracts a day, each ending in a fight with a fee.", owner: "home", drawer: "today", mode: "job-board", aliases: ["the job board", "contracts", "job", "jobs"], art: "custodian-kwon" },
+  { id: "review", page: "review", label: "Quarterly Review", note: "The weekly boss: coach your agent from the corner.", owner: "home", drawer: "today", mode: "quarterly-review", aliases: ["the quarterly review", "weekly boss", "quarterly", "review"], art: "ronin-reroll" },
+  { id: "cards", page: "cards", label: "Card Library", note: "Every card in both printings; open your boosters here.", owner: "cards", drawer: "collect", mode: "card-library", aliases: ["library", "cards", "catalog", "boosters"], art: "librarian-lin" },
+  { id: "collection", page: "collection", label: "Collection", note: "Your series, tickets, foils and the Clearance Level track.", owner: "cards", drawer: "collect", mode: "collection", aliases: ["my cards", "packs", "booster", "series", "foils"], art: "the-belt-collector" },
+  { id: "forge", page: "forge", label: "Card Forge", note: "Design your own card in the Paper-Fu frame and share it.", owner: "cards", drawer: "collect", mode: "forge", aliases: ["forge", "custom card", "make a card", "create a card", "forge five", "binder", "forged cards"], art: "janitor-joe" },
+  { id: "personnel", page: "personnel", label: "Personnel Files", note: "Every fighter's record, seals and favourite cards.", owner: "story", drawer: "collect", mode: "personnel", aliases: ["fighters", "fighter files", "dossier", "roster", "personnel"], art: "auntie-parry" },
+  { id: "replay", page: "replay", label: "Instant Replay", note: "Watch your recent matches again, or a shared one.", owner: "play", drawer: "collect", mode: "replays", aliases: ["replays", "your replays", "watch again"], art: "honorable-trash-panda" },
+  { id: "fundamentals", page: "fundamentals", label: "The Fundamentals", note: "Four examiners, from the Dummy to Formless: learn by passing their exams.", owner: "play", drawer: "learn", mode: "fundamentals", aliases: ["fundamentals", "exam", "exams", "examiners", "tutorial", "training"], art: "crash-test-dummy" },
+  { id: "kata", page: "kata", label: "Kata Problems", note: "Find the knockout: puzzles on the real engine.", owner: "play", drawer: "learn", mode: "kata", aliases: ["puzzle", "puzzles", "kata"], art: "master-mimen" },
+  { id: "quickstart", page: "quickstart", label: "Quick Start", note: "Set up and play the first round.", owner: "desk", drawer: "learn", reference: true, aliases: ["setup", "first round", "learn to play"] },
+  { id: "rules", page: "rules", label: "Full Rules", note: "Every official procedure.", owner: "desk", drawer: "learn", reference: true, aliases: ["rules", "rulebook"] },
+  { id: "rulings", page: "rulings", label: "Rulings & Variants", note: "Official clarifications and optional table variants.", owner: "desk", drawer: "learn", reference: true, aliases: ["rulings", "variants", "house rules"] },
+  { id: "glossary", page: "glossary", label: "Glossary", note: "Find every defined term.", owner: "desk", drawer: "learn", reference: true, aliases: ["terms", "glossary", "field manual"] },
+  { id: "story", page: "story", label: "Backstory", note: "Why a filing cabinet became sacred.", owner: "story", drawer: "learn", reference: true, aliases: ["lore", "world", "history"] },
+  { id: "search", page: "search", label: "Search", note: "Cards, rules, rulings and every place.", owner: "desk", reference: true },
+  { id: "settings", page: "settings", label: "Settings", note: "Your name, look, play and saves.", owner: "agent", aliases: ["preferences", "lighting", "theme", "options"] },
+  { id: "save", page: "save", label: "Your saves", note: "Save file, transfer code and backups.", owner: "agent", aliases: ["saves", "save file", "transfer", "backup", "load a save"] },
 ];
 
-export const SITE_NAVIGATION: SiteNavigationItem[] = SITE_NAVIGATION_ITEMS.sort((a, b) => a.order - b.order);
+/** The five bar tabs in order. PLAY is the only ember control in the chrome. */
+export const SHELL_TABS: readonly { id: ShellTab; label: string; page?: PlacePage }[] = [
+  { id: "home", label: "Home", page: "home" },
+  { id: "story", label: "Story", page: "campaigns" },
+  { id: "play", label: "Play", page: "playtest" },
+  { id: "cards", label: "Cards", page: "cards" },
+  { id: "desk", label: "Desk" },
+];
 
-const MOBILE_NAVIGATION_ORDER: MobileNavigationIcon[] = ["home", "run", "cards", "forge"];
-export const MOBILE_BOTTOM_NAVIGATION = SITE_NAVIGATION.filter((item) => item.mobileBottom)
-  .sort((a, b) => MOBILE_NAVIGATION_ORDER.indexOf(a.mobileBottomIcon) - MOBILE_NAVIGATION_ORDER.indexOf(b.mobileBottomIcon));
+export const DESK_DRAWERS: readonly { id: DeskDrawer; label: string }[] = [
+  { id: "play", label: "Play" },
+  { id: "today", label: "Today" },
+  { id: "collect", label: "Collect" },
+  { id: "learn", label: "Learn" },
+];
+
+const BY_ID = new Map(PLACES.map((place) => [place.id, place]));
+/** The page's own place: the first listed for it (Quick Duel for Play, not Boss Blitz). */
+const BY_PAGE = new Map<SitePage, Place>();
+for (const place of PLACES) if (!BY_PAGE.has(place.page)) BY_PAGE.set(place.page, place);
+
+export const placeById = (id: string) => BY_ID.get(id) ?? null;
+export const placeOfPage = (page: SitePage) => BY_PAGE.get(page) ?? null;
+/** The bar tab (or the ID card) a page belongs to. The internal Design Lab belongs to Home. */
+export const ownerOfPage = (page: SitePage): PlaceOwner => BY_PAGE.get(page)?.owner ?? "home";
+/** The places filed in one Desk drawer, in list order. */
+export const drawerPlaces = (drawer: DeskDrawer) => PLACES.filter((place) => place.drawer === drawer);
+/** A page's one name: its place's label. */
+export const pageLabel = (page: SitePage) => BY_PAGE.get(page)?.label ?? (page === "lab" ? "Design Lab" : "Home");
+export const placeRoute = (place: Place): SiteRoute => place.route ?? topLevelRoute(place.page);
 
 /**
- * The Index groups every page into a few hubs (owner, Dec 5: consolidate like things to limit menu options). Each hub is
- * one card in the drawer with its pages as links; the first page leads (its picture heads the card).
+ * A tab's aria-current on a route: "page" when the route is the tab's own page, "true" when the route is a deeper page
+ * the tab owns, nothing otherwise. The Desk tab owns reference pages; it shows "true" there, never "page".
  */
-export type NavigationHub = { id: string; label: string; blurb: string; pages: Exclude<SitePage, "search">[] };
-export const NAVIGATION_HUBS: NavigationHub[] = [
-  { id: "today", label: "Today", blurb: "Fresh every day and every week: the same bout, contracts and boss for everyone.", pages: ["daily", "jobs", "review"] },
-  { id: "play", label: "Play", blurb: "Every way to fight: modes, Story Mode, the Corporate Ladder and friends.", pages: ["playtest", "campaigns", "fieldtest", "cases", "duel"] },
-  { id: "train", label: "Train", blurb: "Learn the mat, pass the examiners, sharpen it with puzzles.", pages: ["fundamentals", "quickstart", "kata"] },
-  { id: "story", label: "Story", blurb: "Story Mode, the world, and the people in it.", pages: ["campaigns", "story", "personnel"] },
-  { id: "collection", label: "Collection", blurb: "Your cards, every card, and the workshop.", pages: ["collection", "cards", "forge"] },
-  { id: "rules", label: "Rules", blurb: "The rulebook, rulings and every term.", pages: ["rules", "rulings", "glossary"] },
-];
-const BY_PAGE = new Map(SITE_NAVIGATION_ITEMS.map((item) => [item.page, item]));
-export const hubItems = (hub: NavigationHub) => hub.pages.map((page) => BY_PAGE.get(page)).filter((item): item is SiteNavigationItem => Boolean(item));
-
-export const navigationItemIsActive = (item: SiteNavigationItem, route: SiteRoute) => route.page === item.page;
-
-export function mobileNavigationCurrent(item: (typeof MOBILE_BOTTOM_NAVIGATION)[number], route: SiteRoute) {
-  if (navigationItemIsActive(item, route)) return "page";
-  return item.mobileRelatedPages?.includes(route.page) ? "location" : undefined;
+export function tabCurrent(tab: ShellTab, route: SiteRoute): "page" | "true" | undefined {
+  const own = SHELL_TABS.find((entry) => entry.id === tab)?.page;
+  if (own && route.page === own) return "page";
+  return ownerOfPage(route.page) === tab ? "true" : undefined;
 }
+
+/** Where the top bar's back arrow goes: the owner tab's own page (the ID card's and the Desk's pages go Home). */
+export function backRoute(route: SiteRoute): SiteRoute {
+  const page = SHELL_TABS.find((tab) => tab.id === ownerOfPage(route.page))?.page ?? "home";
+  return topLevelRoute(page);
+}
+
+/** A tab's own page shows the brand in the top bar; anything deeper shows the way back. */
+export const isTabRoot = (route: SiteRoute) => SHELL_TABS.some((tab) => tab.page === route.page);

@@ -20,6 +20,7 @@ import { careerStore } from "./career";
 import { chapterLaunchTerms, storyModeStatus } from "./story-mode-status";
 import { CarePackageAsk } from "./care-package-parts";
 import "./story-runner.css";
+import { useShellHold } from "./shell-busy-hooks";
 
 type Card = { catalogId: string; name: string; cardType: string };
 const CHARACTERS = new Map((cardsJson as unknown as { cards: Card[] }).cards.filter((card) => card.cardType === "Character").map((card) => [card.catalogId, card]));
@@ -64,6 +65,7 @@ function SpeakerArt({ id, pose }: { id: string; pose: PoseId }) {
  * match), else through onDone. Focus stays inside and returns to where it was.
  */
 export function StoryScene({ scripts, template = "standard", label, onDone, onCancel }: { scripts: StoryScript[]; template?: string; label: string; onDone: () => void; onCancel?: () => void }) {
+  useShellHold("modal");
   const frames = scripts.flatMap((script, index) => [
     ...(script.intertitle ? [{ kind: "title" as const, script: index, text: script.intertitle, kicker: script.kicker }] : []),
     ...script.beats.map((beat) => ({ kind: "beat" as const, script: index, beat })),

@@ -1,0 +1,107 @@
+// The shell busy registry (app/shell-busy.ts, docs/design/nav-shell/plan.md M1): one shared signal that a match, a
+// tour, a pack opening or any modal has the player's attention, with a DOM safety net for dialogs that forgot to hold.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test, { beforeEach } from "node:test";
+import { domModalOpen, holdShell, isOverlayReason, resetShellBusyForTests, shellBusyReason, shellBusyVersion, shellHolds, shellOverlayHeld, shellQuiet, subscribeShellBusy } from "../app/shell-busy.ts";
+
+beforeEach(() => resetShellBusyForTests());
+
+const stubDocument = (matches) => ({ querySelector: (selector) => (matches(selector) ? {} : null) });
+
+test("a hold makes the shell busy until it is released", () => {
+  assert.equal(shellQuiet(), true);
+  const release = holdShell("pack");
+  assert.equal(shellQuiet(), false);
+  assert.equal(shellBusyReason(), "pack");
+  release();
+  assert.equal(shellQuiet(), true);
+});
+
+test("holds count: nested and overlapping holds keep the shell busy until the last one lets go", () => {
+  const modal = holdShell("modal");
+  const tour = holdShell("tour");
+  const second = holdShell("modal");
+  assert.deepEqual(shellHolds(), ["modal", "tour", "modal"]);
+  modal();
+  assert.equal(shellQuiet(), false);
+  second();
+  assert.deepEqual(shellHolds(), ["tour"]);
+  tour();
+  assert.equal(shellQuiet(), true);
+});
+
+test("releasing twice is harmless and does not drop someone else's hold", () => {
+  const first = holdShell("modal");
+  const other = holdShell("modal");
+  first();
+  first();
+  assert.deepEqual(shellHolds(), ["modal"]);
+  other();
+  assert.equal(shellQuiet(), true);
+});
+
+test("listeners hear every hold and release, and the version changes each time", () => {
+  let heard = 0;
+  const stop = subscribeShellBusy(() => { heard += 1; });
+  const before = shellBusyVersion();
+  const release = holdShell("desk");
+  release();
+  release();
+  assert.equal(heard, 2);
+  assert.equal(shellBusyVersion(), before + 2);
+  stop();
+  holdShell("desk")();
+  assert.equal(heard, 2, "an unsubscribed listener hears nothing");
+});
+
+test("a broken listener never stops the others", () => {
+  let heard = false;
+  subscribeShellBusy(() => { throw new Error("boom"); });
+  subscribeShellBusy(() => { heard = true; });
+  holdShell("search")();
+  assert.equal(heard, true);
+});
+
+test("overlays hold back toasts; a match or a tour does not", () => {
+  assert.equal(isOverlayReason("match"), false);
+  assert.equal(isOverlayReason("tour"), false);
+  for (const reason of ["modal", "desk", "agent-card", "search", "sealed", "pack", "reveal"]) assert.equal(isOverlayReason(reason), true, reason);
+  const match = holdShell("match");
+  assert.equal(shellOverlayHeld(), false);
+  const modal = holdShell("modal");
+  assert.equal(shellOverlayHeld(), true);
+  modal();
+  match();
+});
+
+test("the DOM safety net: an open dialog or an aria-modal element makes the shell busy", () => {
+  assert.equal(domModalOpen(null), false);
+  assert.equal(domModalOpen(stubDocument(() => false)), false);
+  const open = stubDocument((selector) => selector.includes("dialog[open]") && selector.includes("[aria-modal='true']"));
+  assert.equal(domModalOpen(open), true);
+  assert.equal(shellBusyReason(open), "modal");
+  assert.equal(shellQuiet(open), false);
+  assert.equal(domModalOpen({ querySelector: () => { throw new Error("detached"); } }), false, "a broken document reads as quiet");
+});
+
+test("registry holds are reported before the DOM safety net", () => {
+  const release = holdShell("tour");
+  assert.equal(shellBusyReason(stubDocument(() => true)), "tour");
+  release();
+});
+
+// Every component that draws an aria-modal surface either goes through app/modal-dialog.ts or holds the shell itself;
+// the live mats hold "match". The DOM safety net still covers anything added later.
+test("modal surfaces and live mats adopt the registry", () => {
+  const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
+  assert.match(read("app/modal-dialog.ts"), /holdShell\("modal"\)/);
+  const holders = {
+    "app/pack-ceremony.tsx": "pack", "app/unlock-reveal.tsx": "reveal", "app/scene-reveal.tsx": "reveal", "app/ko-comic.tsx": "reveal",
+    "app/face-off.tsx": "reveal", "app/series-celebration-host.tsx": "reveal", "app/detail-modal.tsx": "modal", "app/fight-log-dialog.tsx": "modal",
+    "app/loadout-panel.tsx": "modal", "app/combo-offer-sheet.tsx": "modal", "app/story-runner.tsx": "modal", "app/personnel-page.tsx": "modal",
+    "app/card-inspector.tsx": "modal", "app/tour/spotlight-overlay.tsx": "tour",
+  };
+  for (const [path, reason] of Object.entries(holders)) assert.match(read(path), new RegExp(`useShellHold\\("${reason}"`), path);
+  for (const path of ["app/quick-duel-table.tsx", "app/clash-table.tsx", "app/playtest.tsx"]) assert.match(read(path), /<ShellHold reason="match" \/>/, path);
+});

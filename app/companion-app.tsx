@@ -33,6 +33,7 @@ import { QuickstartSetup } from "./quickstart-setup";
 import { StoryPage } from "./story-page";
 import { TodayChecklist } from "./today-checklist";
 import "./rulings-docket.css";
+import "./shell.css";
 import SearchPage from "./search-page";
 import SettingsPage from "./settings-page";
 import { AgentHandle, AgentNameForm } from "./agent-name-form";
@@ -46,12 +47,13 @@ import { BulletinBoard } from "./bulletin-board";
 import { applyCosmetics, equipped } from "./cosmetics";
 import "./cosmetics.css";
 import { launchOrientation, orientationStatus, skipOrientation } from "./orientation-launch";
-import { CareerBand, CareerPanel, CareerRing, useCareerSummary } from "./career-ui";
+import { CareerBand, CareerPanel, useCareerSummary } from "./career-ui";
 import { SeriesCelebrationHost } from "./series-celebration-host";
 import { ModeCard } from "./mode-card";
 import { classicPage, isClassicStory, navigate, readRoute, replaceRoute, subscribeToRoute, topLevelRoute, type RulingsTab, type SitePage, type SiteRoute, type StoryActId } from "./routing";
-import { SEARCH_GROUP_LABELS, groupSearchResults, normalizeSearchQuery, searchDojo, type CardEntry, type SearchResult } from "./search";
-import { hubItems, MOBILE_BOTTOM_NAVIGATION, NAVIGATION_HUBS, mobileNavigationCurrent, navigationItemIsActive, type MobileNavigationIcon } from "./site-navigation";
+import { normalizeSearchQuery, type CardEntry } from "./search";
+import { pageLabel, type Place } from "./site-navigation";
+import { Desk, type DeskLive } from "./desk";
 import { AVATAR_OPTIONS, applyThemeToDocument, readThemeChoice, readUserPreferences, resolveTheme, saveThemeChoice, updateUserPreferences, type AccentKey, type AvatarKey, type PresentationPreferences, type ThemeChoice } from "./user-preferences";
 import { useMediaQuery } from "./use-media-query";
 import { saveStorage, visitStorage } from "./save-store.ts";
@@ -61,6 +63,12 @@ import { readSavedMatch } from "./saved-match.ts";
 import { AUTO_FINISHED_EVENT, LIVE_BOUT_EVENT } from "./auto-finished.ts";
 import { startCloud } from "./cloud-runtime.ts";
 import { promptInstall, useInstallOffer } from "./install-app.ts";
+import { useShellHold, useShellMatch, useShellOverlay } from "./shell-busy-hooks";
+import { ShellBar } from "./shell-bar";
+import { ShellTop } from "./shell-top";
+import { SignInReminder } from "./signin-reminder.tsx";
+import { useCareer } from "./use-career";
+import { AgentBadge } from "./agent-badge-button";
 import { LiveBoutMount } from "./live-bout-mount";
 
 // The game client is the largest chunk; load it only when someone opens the mat.
@@ -223,33 +231,6 @@ const ruleChapters = rulesData.chapters.filter((chapter) => chapter.number >= 1 
 // Development only: in a production build the import is dead code, so neither the Lab's script nor its CSS ships.
 const DesignLab = import.meta.env.DEV ? lazyWithRetry(() => import("./design-lab")) : null;
 const publicRoute = (route: SiteRoute): SiteRoute => (route.page === "lab" && !import.meta.env.DEV ? { page: "home" } : route);
-const VIEW_LABELS: Record<SitePage, string> = {
-  home: "Dojo Desk",
-  playtest: "Play the Game",
-  quickstart: "Quick Start",
-  campaigns: "Story Mode",
-  story: "Backstory",
-  rules: "Full Rules",
-  cards: "Card Library",
-  rulings: "Rulings & Variants",
-  glossary: "Glossary",
-  lab: "Design Lab",
-  settings: "Settings",
-  collection: "Collection",
-  cases: "Case Files",
-  personnel: "Personnel Files",
-  kata: "Kata Problems",
-  fieldtest: "The Corporate Ladder",
-  jobs: "The Job Board",
-  fundamentals: "The Fundamentals",
-  review: "The Quarterly Review",
-  forge: "Card Forge",
-  save: "Load a save",
-  duel: "Fight a Friend",
-  replay: "Instant Replay",
-  search: "Search",
-  daily: "Daily Bout",
-};
 const CARD_IMAGE_URLS: Record<string, string> = {
   ...CHARACTER_CARD_URLS,
   ...BOSS_CARD_URLS,
@@ -326,8 +307,13 @@ function PaperToastItem({ toast, onDismiss }: { toast: PaperToast; onDismiss: (i
   </article>;
 }
 
+/** Toasts never cover an overlay (app/shell-busy.ts): while one is open they wait their turn, except warnings. */
+const toastWaitsForOverlay = (toast: PaperToast) => toast.kind !== "warning" && toast.kind !== "critical";
+
 function PaperToastStack({ toasts, onDismiss }: { toasts: PaperToast[]; onDismiss: (id: number) => void }) {
-  return <aside className="paper-toast-stack" aria-label="Dojo notifications" aria-live="polite">{toasts.map((toast) => <PaperToastItem key={toast.id} toast={toast} onDismiss={onDismiss} />)}</aside>;
+  const overlay = useShellOverlay();
+  const shown = overlay ? toasts.filter((toast) => !toastWaitsForOverlay(toast)) : toasts;
+  return <aside className="paper-toast-stack" aria-label="Dojo notifications" aria-live="polite" data-held={overlay && shown.length < toasts.length ? "true" : undefined}>{shown.map((toast) => <PaperToastItem key={toast.id} toast={toast} onDismiss={onDismiss} />)}</aside>;
 }
 
 function StarterExampleCard({ kind, name, zone, timing, power, focus, art, catalogId }: { kind: "Attack" | "Defense"; name: string; zone: string; timing: string; power: number; focus: number; art?: string; catalogId: string }) {
@@ -399,6 +385,19 @@ type HeroCopy = { status: string; title: string; subtitle: string; action: strin
 
 /** How far a kept match got, for Home's note under Resume. */
 const movesFiled = (moves: number) => moves === 0 ? "not started yet" : `${moves} ${moves === 1 ? "move" : "moves"} filed`;
+
+/**
+ * The Desk's "pick up where you left off" strip: a match kept on the mat, else a Story Mode run, else (before the first
+ * match) the way in. Nothing otherwise: the drawers start with Quick Duel anyway.
+ */
+function deskLiveStrip(): DeskLive {
+  const match = readSavedMatch();
+  if (match) return { eyebrow: "Pick up where you left off", title: `${match.label} · your match is waiting`, artUrl: HOME_FIGHTER_BY_ID.get(match.fighterId)?.art, route: { page: "playtest" } };
+  const story = storyModeStatus().active;
+  if (story) return { eyebrow: "Pick up where you left off", title: `Story Mode · Act ${story.act}`, artUrl: HOME_FIGHTER_BY_ID.get(story.fighterId)?.art, route: { page: "campaigns", story: { act: story.act as StoryActId } } };
+  if (!orientationStatus().completed) return { eyebrow: "Start here", title: "Your first match", artUrl: HOME_FIGHTERS[0]?.art, route: { page: "playtest" } };
+  return null;
+}
 
 function heroCopy(hero: HomeHero, goTo: (view: ViewId) => void): HeroCopy {
   const onFile = `${HOME_FIGHTERS.length} fighters on file · two printings · 4 formats · one very tired clipboard`;
@@ -623,30 +622,6 @@ function RulingsView({ initialTab = "official", initialQuery = "" }: { initialTa
   </main>;
 }
 
-const THUMB_BAR_ICON_PATHS: Record<MobileNavigationIcon, string> = {
-  home: "M3 11 12 3l9 8v10H3Zm6 10v-7h6v7",
-  run: "M12 2c0 5-5 10-10 10 5 0 10 5 10 10 0-5 5-10 10-10-5 0-10-5-10-10Z",
-  cards: "M5 3h14v18H5ZM5 9h14M5 15h14",
-  forge: "m3 18 8-8 3 3-8 8ZM9 7l3-4h5l5 5-3 3-2-2-3 4Z",
-};
-
-function ThumbBar({ route, onNavigate }: { route: SiteRoute; onNavigate: (page: ViewId) => void }) {
-  const access = useModeAccess();
-  return <nav className="thumb-bar" aria-label="Quick navigation">
-    {MOBILE_BOTTOM_NAVIGATION.map((item) => {
-      const current = mobileNavigationCurrent(item, route);
-      const lock = access.forPage(item.page);
-      const sealed = lock && !lock.open ? `, locked: unlocks at Clearance Level ${lock.level}` : "";
-      // The short word stays first in the name; the full page name says where it goes ("Run: The Corporate Ladder").
-      return <button type="button" key={item.page} className={`thumb-bar-item${sealed ? " is-mode-locked" : ""}`} aria-current={current} aria-label={`${item.shortLabel}: ${item.label}${sealed}`} title={item.label} onClick={() => onNavigate(item.page)}>
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d={THUMB_BAR_ICON_PATHS[item.mobileBottomIcon]} /></svg>
-        <b>{item.shortLabel}</b>
-        {sealed && <span className="thumb-bar-seal" aria-hidden="true">Lv {lock!.level}</span>}
-      </button>;
-    })}
-  </nav>;
-}
-
 /** "Install the app" in the Field Agent menu: the browser's prompt where there is one, the Home Screen steps on iOS. */
 function InstallAppRow() {
   const offer = useInstallOffer();
@@ -664,8 +639,10 @@ export default function CompanionApp() {
     const handle = idle ? idle(run) : window.setTimeout(run, 3000);
     return () => { if (!idle) window.clearTimeout(handle); };
   }, []);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [menuClosing, setMenuClosing] = useState(false);
+  // The Desk (app/desk.tsx): closed, or open with the drawers or with the search focused.
+  const [desk, setDesk] = useState<{ search: boolean } | null>(null);
+  const deskOpen = desk !== null;
+  const deskOpenerRef = useRef<HTMLElement | null>(null);
   // One theme record (UX review, point 7): the player's choice, or "system" (the default) to follow the device.
   const [themeChoice, setThemeChoice] = useState<ThemeChoice>(readThemeChoice);
   const systemDark = useMediaQuery("(prefers-color-scheme: dark)");
@@ -678,18 +655,13 @@ export default function CompanionApp() {
   const careerSummary = useCareerSummary();
   // Worn cosmetics (card back, mat frame) follow the Clearance Level as it changes.
   useEffect(() => { applyCosmetics(equipped(), careerSummary?.position ?? 1); }, [careerSummary?.position]);
-  const [globalSearch, setGlobalSearch] = useState("");
-  const [searchOpen, setSearchOpen] = useState(false);
-  const searchRestoreRef = useRef<HTMLElement | null>(null);
-  const [globalSelection, setGlobalSelection] = useState(0);
-  const [selectionIntent, setSelectionIntent] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [toasts, setToasts] = useState<PaperToast[]>([]);
-  const searchInputRef = useRef<HTMLInputElement>(null);
   const userMenuButtonRef = useRef<HTMLButtonElement>(null);
-  const menuRestoreRef = useRef<HTMLElement | null>(null);
-  const menuCloseTimerRef = useRef<number | null>(null);
   const view = route.page;
+  useShellHold("desk", deskOpen);
+  useShellHold("agent-card", userMenuOpen);
+  const shellMatch = useShellMatch();
 
   const pushToast = useCallback((input: ToastInput) => {
     toastSequence += 1;
@@ -730,32 +702,20 @@ export default function CompanionApp() {
     window.addEventListener(PAPER_FU_TOAST_EVENT, handlePaperFuToast);
     return () => window.removeEventListener(PAPER_FU_TOAST_EVENT, handlePaperFuToast);
   }, [pushToast]);
-  const closeMenu = useCallback((restoreFocus = true, immediate = false) => {
-    if (menuCloseTimerRef.current !== null) window.clearTimeout(menuCloseTimerRef.current);
-    if (!restoreFocus) menuRestoreRef.current = null;
-    if (immediate || presentationPreferences.reducedMotion || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setMenuOpen(false);
-      setMenuClosing(false);
-      return;
-    }
-    setMenuClosing(true);
-    menuCloseTimerRef.current = window.setTimeout(() => {
-      menuCloseTimerRef.current = null;
-      setMenuOpen(false);
-      setMenuClosing(false);
-    }, 170);
-  }, [presentationPreferences.reducedMotion]);
   const closeUserMenu = useCallback(() => setUserMenuOpen(false), []);
-  const toggleMenu = useCallback((event: ReactMouseEvent<HTMLButtonElement>) => {
-    if (menuOpen) closeMenu();
-    else {
-      if (menuCloseTimerRef.current !== null) window.clearTimeout(menuCloseTimerRef.current);
-      menuCloseTimerRef.current = null;
-      setMenuClosing(false);
-      menuRestoreRef.current = event.currentTarget;
-      setMenuOpen(true);
-    }
-  }, [closeMenu, menuOpen]);
+  const closeDesk = useCallback((restoreFocus = true) => {
+    setDesk(null);
+    const opener = deskOpenerRef.current;
+    deskOpenerRef.current = null;
+    if (restoreFocus) window.requestAnimationFrame(() => (opener?.isConnected ? opener : document.querySelector<HTMLElement>(".shell-tab--desk, .shell-match-tab"))?.focus({ preventScroll: true }));
+  }, []);
+  const openDesk = useCallback((opener: HTMLElement | null, search: boolean) => {
+    if (!deskOpenerRef.current) deskOpenerRef.current = opener;
+    setUserMenuOpen(false);
+    setDesk({ search });
+  }, []);
+  const toggleDesk = (event: ReactMouseEvent<HTMLButtonElement>) => { if (deskOpen) closeDesk(); else openDesk(event.currentTarget, false); };
+  const openDeskSearch = (event: ReactMouseEvent<HTMLElement>) => openDesk(event.currentTarget, true);
 
   useEffect(() => {
     const show = (next: SiteRoute) => {
@@ -776,45 +736,9 @@ export default function CompanionApp() {
     window.scrollTo({ top: 0, behavior: "auto" });
   }, [route]);
 
-  useEffect(() => {
-    if (!menuOpen && !menuClosing) return;
-    const close = (event: KeyboardEvent) => {
-      if (event.key === "Escape") { event.preventDefault(); closeMenu(); return; }
-      if (!menuOpen) return;
-      if (event.key !== "Tab") return;
-      const menu = document.getElementById("mobile-menu");
-      const focusable = Array.from(menu?.querySelectorAll<HTMLElement>("button:not([disabled]), input:not([disabled]), [href], select:not([disabled]), [tabindex]:not([tabindex='-1'])") ?? []);
-      if (!focusable.length) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
-    };
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", close);
-    return () => { document.body.style.overflow = previous; window.removeEventListener("keydown", close); };
-  }, [closeMenu, menuClosing, menuOpen]);
 
-  // Opening the Dojo Index moves focus to the current page's card (or the first card).
-  useEffect(() => {
-    if (!menuOpen) return;
-    window.requestAnimationFrame(() => {
-      const menu = document.getElementById("mobile-menu");
-      (menu?.querySelector<HTMLElement>(".dojo-floor button[aria-current='page']") ?? menu?.querySelector<HTMLElement>(".dojo-floor button"))?.focus({ preventScroll: true });
-    });
-  }, [menuOpen]);
 
-  useEffect(() => {
-    if (menuOpen || menuClosing || !menuRestoreRef.current) return;
-    const restore = menuRestoreRef.current;
-    menuRestoreRef.current = null;
-    window.requestAnimationFrame(() => restore?.focus({ preventScroll: true }));
-  }, [menuClosing, menuOpen]);
 
-  useEffect(() => () => {
-    if (menuCloseTimerRef.current !== null) window.clearTimeout(menuCloseTimerRef.current);
-  }, []);
 
   useEffect(() => { applyThemeToDocument(theme); }, [theme]);
 
@@ -826,16 +750,15 @@ export default function CompanionApp() {
   useEffect(() => {
     const root = document.documentElement;
     root.dataset.appRoute = view;
-    root.dataset.menuState = menuClosing ? "closing" : menuOpen ? "open" : "closed";
     root.dataset.density = presentationPreferences.density;
     root.dataset.motion = presentationPreferences.reducedMotion ? "reduced" : "full";
     root.dataset.effectIntensity = presentationPreferences.effectIntensity;
     root.dataset.displayFace = presentationPreferences.displayFace;
     updateUserPreferences(presentationPreferences);
-  }, [menuClosing, menuOpen, presentationPreferences, view]);
+  }, [presentationPreferences, view]);
 
   useEffect(() => {
-    document.title = view === "home" ? "Dojo Deckbuilder — Paper. Fists. Filing." : `${VIEW_LABELS[view]} · Dojo Deckbuilder`;
+    document.title = view === "home" ? "Dojo Deckbuilder — Paper. Fists. Filing." : `${pageLabel(view)} · Dojo Deckbuilder`;
   }, [view]);
 
   const changePresentationPreferences = useCallback((update: Partial<PresentationPreferences>) => {
@@ -889,8 +812,6 @@ export default function CompanionApp() {
   useEffect(() => {
     const press = (event: PointerEvent) => {
       const target = event.target as HTMLElement | null;
-      const menuTrigger = target?.closest<HTMLButtonElement>("button[aria-controls='mobile-menu']");
-      if (menuTrigger) menuRestoreRef.current = menuTrigger;
       if (target?.closest("button, [role='button'], select")) paperHaptic(7);
     };
     document.addEventListener("pointerdown", press, { passive: true });
@@ -912,128 +833,29 @@ export default function CompanionApp() {
     return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", update); window.removeEventListener("resize", update); };
   }, [view]);
 
+  // "/" and Ctrl/Cmd+K open the Desk with its search focused (never while typing, and never over a dialog).
   useEffect(() => {
     const openSearch = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement | null;
-      const isTyping = target?.tagName === "INPUT" || target?.tagName === "TEXTAREA" || target?.isContentEditable;
-      if ((event.ctrlKey || event.metaKey) && event.key.toLocaleLowerCase() === "k") {
-        event.preventDefault();
-        if (!searchRestoreRef.current) searchRestoreRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-        setSearchOpen(true);
-      } else if (!isTyping && event.key === "/") {
-        event.preventDefault();
-        if (!searchRestoreRef.current) searchRestoreRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-        setSearchOpen(true);
-      }
+      const isTyping = target?.tagName === "INPUT" || target?.tagName === "TEXTAREA" || target?.tagName === "SELECT" || target?.isContentEditable;
+      const shortcut = ((event.ctrlKey || event.metaKey) && event.key.toLocaleLowerCase() === "k") || (!isTyping && event.key === "/");
+      if (!shortcut || document.querySelector("dialog[open]")) return;
+      event.preventDefault();
+      openDesk(document.activeElement instanceof HTMLElement ? document.activeElement : null, true);
     };
     window.addEventListener("keydown", openSearch);
     return () => window.removeEventListener("keydown", openSearch);
-  }, []);
+  }, [openDesk]);
 
-  const closeSearch = useCallback((restoreFocus = true) => {
-    setSearchOpen(false);
-    setGlobalSearch("");
-    const restore = searchRestoreRef.current;
-    searchRestoreRef.current = null;
-    if (restoreFocus && restore?.isConnected) window.requestAnimationFrame(() => restore.focus({ preventScroll: true }));
-  }, []);
-  const openSearchPalette = (event?: ReactMouseEvent<HTMLElement>) => {
-    const opener = event?.currentTarget ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
-    // Opened from inside the Index drawer, which closes now: return focus to the drawer's own trigger instead.
-    const fromDrawer = opener?.closest("#mobile-menu") ? menuRestoreRef.current ?? document.querySelector<HTMLElement>("button[aria-controls='mobile-menu']") : null;
-    searchRestoreRef.current = fromDrawer ?? opener;
-    closeMenu(false, true);
+
+  const goRoute = (next: SiteRoute) => {
+    closeDesk(false);
     closeUserMenu();
-    setSearchOpen(true);
-  };
-  useEffect(() => {
-    if (!searchOpen) return;
-    window.requestAnimationFrame(() => searchInputRef.current?.focus({ preventScroll: true }));
-    const trap = (event: KeyboardEvent) => {
-      if (event.key === "Escape") { event.preventDefault(); closeSearch(); return; }
-      if (event.key !== "Tab") return;
-      const palette = document.getElementById("dojo-search-palette");
-      const focusable = Array.from(palette?.querySelectorAll<HTMLElement>("input, button:not([disabled]):not([tabindex='-1'])") ?? []);
-      if (!focusable.length) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
-    };
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", trap);
-    return () => { document.body.style.overflow = previous; window.removeEventListener("keydown", trap); };
-  }, [closeSearch, searchOpen]);
-
-  const goTo = (next: ViewId) => {
-    closeMenu(false, true);
-    closeUserMenu();
-    setGlobalSearch("");
-    setSelectionIntent(false);
-    navigate(topLevelRoute(next));
+    navigate(next);
     window.scrollTo({ top: 0, behavior: paperScrollBehavior() });
   };
+  const goTo = (next: ViewId) => goRoute(topLevelRoute(next));
 
-  const globalResults = useMemo(() => searchDojo(globalSearch).slice(0, 14), [globalSearch]);
-  const groupedGlobalResults = useMemo(() => groupSearchResults(globalResults), [globalResults]);
-  const orderedGlobalResults = useMemo(() => groupedGlobalResults.flatMap((group) => group.results), [groupedGlobalResults]);
-  const globalActiveDescendant = selectionIntent && orderedGlobalResults[globalSelection] ? `dojo-global-results-option-${globalSelection}` : undefined;
-
-  useEffect(() => {
-    setGlobalSelection(0);
-    setSelectionIntent(false);
-  }, [globalSearch]);
-
-  const chooseResult = (result: SearchResult) => {
-    closeMenu(false, true);
-    closeSearch(false);
-    setGlobalSearch("");
-    setSelectionIntent(false);
-    navigate(result.route);
-    window.scrollTo({ top: 0, behavior: paperScrollBehavior() });
-  };
-
-  const openFullSearch = () => {
-    const query = globalSearch.normalize("NFKC").trim().replace(/\s+/g, " ");
-    if (query.length < 2) return;
-    closeMenu(false, true);
-    closeSearch(false);
-    setGlobalSearch("");
-    setSelectionIntent(false);
-    navigate({ page: "search", query });
-    window.scrollTo({ top: 0, behavior: paperScrollBehavior() });
-  };
-
-  const handleGlobalSearchKeyDown = (event: ReactKeyboardEvent<HTMLInputElement>) => {
-    if (event.key === "Escape") {
-      event.preventDefault();
-      setSelectionIntent(false);
-      closeSearch();
-      return;
-    }
-    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-      if (!orderedGlobalResults.length) return;
-      event.preventDefault();
-      const direction = event.key === "ArrowDown" ? 1 : -1;
-      // The first arrow press lands on the top result (or the last, going up); later presses move from there.
-      if (!selectionIntent) setGlobalSelection(direction === 1 ? 0 : orderedGlobalResults.length - 1);
-      else setGlobalSelection((current) => (current + direction + orderedGlobalResults.length) % orderedGlobalResults.length);
-      setSelectionIntent(true);
-      return;
-    }
-    if (event.key === "Enter") {
-      event.preventDefault();
-      if (selectionIntent && orderedGlobalResults.length) {
-        const result = orderedGlobalResults[Math.min(globalSelection, orderedGlobalResults.length - 1)];
-        if (result) chooseResult(result);
-        return;
-      }
-      openFullSearch();
-    }
-  };
-
-  const renderGlobalResults = (className: string, id: string) => <div className={className} id={id} role="listbox" aria-label="Dojo search results">{groupedGlobalResults.map((group) => <section className="global-result-group" key={group.type} role="group" aria-labelledby={`${id}-group-${group.type}`}><strong id={`${id}-group-${group.type}`}>{SEARCH_GROUP_LABELS[group.type]}</strong>{group.results.map((result) => { const index = orderedGlobalResults.indexOf(result); return <button id={`${id}-option-${index}`} type="button" tabIndex={-1} role="option" aria-selected={selectionIntent && index === globalSelection} className={selectionIntent && index === globalSelection ? "is-selected" : ""} onMouseDown={(event) => event.preventDefault()} onMouseEnter={() => { setGlobalSelection(index); setSelectionIntent(true); }} onClick={() => chooseResult(result)} key={`${result.type}-${result.title}-${result.detail}`}><span>{SEARCH_GROUP_LABELS[result.type]}</span><b>{result.title}</b><small>{result.detail}</small></button>; })}</section>)}</div>;
 
   /** Only a choice the player makes is written down; until then the device decides. */
   const chooseTheme = (choice: ThemeChoice) => {
@@ -1047,46 +869,24 @@ export default function CompanionApp() {
   const routeKey = view;
   // A page listed on two floors (Story Mode is in Play and Story) is "here" only on the first, so the Index has one
   // aria-current="page" and one "You are here".
-  const hereHub = NAVIGATION_HUBS.find((hub) => hubItems(hub).some((item) => navigationItemIsActive(item, route)))?.id;
   const modeAccessNow = useModeAccess();
+  // Sign-in opens in one place. Until the Field Agent ID card carries the Badge Office (M6), that is Settings › Your saves.
+  const openSignIn = () => goRoute({ page: "save" });
+  const careerNow = useCareer();
+  const reminderProgress = careerSummary && careerNow.state ? { level: careerSummary.level, cards: careerSummary.owned, finishedMatches: careerNow.state.stats.wins + careerNow.state.stats.losses } : null;
+  const sealOf = useCallback((place: Place) => { const lock = place.mode ? modeAccessNow.forMode(place.mode) : null; return lock && !lock.open ? { level: lock.level } : null; }, [modeAccessNow]);
+  const deskLive = desk ? deskLiveStrip() : null;
 
-  return <ToastContext.Provider value={pushToast}><div className="site-frame">
-    <header className={`site-header${route.page === "playtest" ? " site-header--gameplay" : ""}`}><div className="header-inner shell">
-      <button className="brand" onClick={() => goTo("home")} aria-label="Dojo Deckbuilder home"><BrandMark /><span><b>DOJO</b><em>DECKBUILDER</em></span></button>
-      {view !== "home" && <span className="page-tab" aria-hidden="true"><small>Filed under</small><b>{VIEW_LABELS[view]}</b></span>}
-      <div className="header-actions">
-        <button type="button" className="header-tool search-trigger" onClick={openSearchPalette} aria-label="Search the dojo" aria-keyshortcuts="/ Control+K Meta+K" aria-haspopup="dialog" aria-expanded={searchOpen}><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg><kbd aria-hidden="true">/</kbd></button>
-        {view !== "playtest" && <button type="button" className="header-play" onClick={() => goTo("playtest")}><span aria-hidden="true">✦</span>Play</button>}
-        <div className="user-menu-wrap" data-user-menu><button ref={userMenuButtonRef} type="button" className={`profile-menu-button${userMenuOpen ? " is-open" : ""}`} onClick={() => setUserMenuOpen((current) => !current)} aria-haspopup="dialog" aria-expanded={userMenuOpen} aria-label={`Open personal menu for ${agent.displayName}${careerSummary ? `. Clearance Level ${careerSummary.level}${careerSummary.tickets ? `, ${careerSummary.tickets} Booster ${careerSummary.tickets === 1 ? "Ticket" : "Tickets"} ready` : ""}` : ""}`}>{careerSummary ? <CareerRing fraction={careerSummary.fraction} size={48} stroke={3} className="header-career-ring"><img src={AVATAR_IMAGES[avatar]} alt="" /><data className="header-career-level" value={careerSummary.level} aria-hidden="true">{careerSummary.level}</data>{careerSummary.tickets > 0 && <i className="header-career-dot" aria-hidden="true" />}</CareerRing> : <img src={AVATAR_IMAGES[avatar]} alt="" />}<span><b>{agent.displayName}</b><small>FIELD AGENT</small></span><strong aria-hidden="true">⌄</strong></button>{userMenuOpen && <aside className="user-menu-panel" role="dialog" aria-label="Personal dojo menu"><header><img src={AVATAR_IMAGES[avatar]} alt="" /><div><span>Current filing</span><strong><AgentHandle agent={agent} /></strong><small>{AVATAR_OPTIONS.find((option) => option.id === avatar)?.quip}</small></div></header><details className="user-menu-rename"><summary>Change your name</summary><AgentNameForm agent={agent} onRename={renameAgent} onRoll={rollAgentName} compact /></details>{careerSummary && <CareerPanel summary={careerSummary} onGo={(page) => { setUserMenuOpen(false); goTo(page); }} />}<div className="user-menu-links"><button type="button" className="user-menu-settings" onClick={() => goTo("replay")}>Your replays<LockSeal access={modeAccessNow.forPage("replay")} /> <span>→</span></button><button type="button" className="user-menu-settings" onClick={() => goTo("personnel")}>Personnel Files<LockSeal access={modeAccessNow.forPage("personnel")} /> <span>→</span></button><button type="button" className="user-menu-settings" onClick={() => goTo("save")}>Your saves <span>→</span></button><button type="button" className="user-menu-settings" onClick={() => goTo("settings")}>Personal settings <span>→</span></button><InstallAppRow /></div><div className="user-menu-lighting"><span>Lighting</span><ThemeToggle theme={theme} onToggle={toggleTheme} full /></div><div className="user-menu-accent"><span>Accent</span><b>{accent.toLocaleUpperCase()}</b></div></aside>}</div>
-        <button type="button" className={`index-button${menuOpen ? " is-open" : ""}`} onClick={toggleMenu} aria-controls="mobile-menu" aria-expanded={menuOpen} aria-haspopup="dialog"><span className="index-button-drawer" aria-hidden="true"><i /><i /><i /></span><b>{menuOpen ? "Close" : "Index"}</b></button>
-      </div>
-    </div><div className="reading-progress" role="progressbar" aria-label={`${VIEW_LABELS[view]} reading progress`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(scrollProgress * 100)}><span style={{ width: `${scrollProgress * 100}%` }} /><b>{VIEW_LABELS[view]}</b></div>{(route.page === "playtest") && <button type="button" className="gameplay-menu-tab" onClick={toggleMenu} aria-controls="mobile-menu" aria-expanded={menuOpen} aria-haspopup="dialog"><span aria-hidden="true">☰</span> Menu <span aria-hidden="true">▾</span></button>}</header>
+  return <ToastContext.Provider value={pushToast}><div className={`site-frame${shellMatch ? " site-frame--match" : ""}`}>
+    <ShellTop route={route} match={shellMatch} deskOpen={deskOpen} brand={<BrandMark />} onNavigate={goRoute} onDesk={toggleDesk} onSearch={openDeskSearch}
+      badge={<div className="user-menu-wrap" data-user-menu><AgentBadge ref={userMenuButtonRef} name={agent.displayName} avatarSrc={AVATAR_IMAGES[avatar]} level={careerSummary?.level ?? null} open={userMenuOpen} controls="agent-card" onToggle={() => setUserMenuOpen((current) => !current)} />{userMenuOpen && <aside id="agent-card" className="user-menu-panel" role="dialog" aria-label="Your Field Agent ID card"><header><img src={AVATAR_IMAGES[avatar]} alt="" /><div><span>Current filing</span><strong><AgentHandle agent={agent} /></strong><small>{AVATAR_OPTIONS.find((option) => option.id === avatar)?.quip}</small></div></header><details className="user-menu-rename"><summary>Change your name</summary><AgentNameForm agent={agent} onRename={renameAgent} onRoll={rollAgentName} compact /></details>{careerSummary && <CareerPanel summary={careerSummary} onGo={(page) => { setUserMenuOpen(false); goTo(page); }} />}<div className="user-menu-links"><button type="button" className="user-menu-settings" onClick={() => goTo("settings")}>Settings <span>→</span></button><button type="button" className="user-menu-settings" onClick={() => goTo("save")}>Your saves <span>→</span></button><InstallAppRow /></div><div className="user-menu-lighting"><span>Lighting</span><ThemeToggle theme={theme} onToggle={toggleTheme} full /></div></aside>}</div>} />
+    <SignInReminder progress={reminderProgress} badgeRef={userMenuButtonRef} onSignIn={openSignIn} onToast={pushToast} />
     {/* A bout handed to Auto plays on here, above whatever page you are on, and its result waits here
-        (docs/auto-battle-reel-plan.md §3.1). Right after the header, so it comes early in the tab order. */}
+        (docs/auto-battle-reel-plan.md §3.1). Right after the top bar, so it comes early in the tab order. */}
     <LiveBoutMount onPlay={route.page === "playtest"} />
-    {menuOpen && <><button className="menu-scrim" onClick={() => closeMenu()} aria-label="Close the Dojo Index" tabIndex={-1} /><aside className="dojo-index" id="mobile-menu" role="dialog" aria-modal="true" aria-labelledby="dojo-index-title">
-      <div className="dojo-index-inner shell">
-        <div className="dojo-index-heading"><div><span className="eyebrow">Dojo Index · drawer 01</span><h2 id="dojo-index-title">Where to, Agent?</h2></div><button className="mobile-menu-close" onClick={() => closeMenu()} aria-label="Close the Dojo Index">×</button></div>
-        <nav className="dojo-directory" aria-label="All site pages">
-          <p className="dojo-directory-title" aria-hidden="true"><span>Department of Competitive Safety</span><b>Directory</b></p>
-          <div className="dojo-directory-floors">{NAVIGATION_HUBS.map((hub, index) => { const items = hubItems(hub); const here = hub.id === hereHub; return <section key={hub.id} className={`dojo-floor${here ? " is-here" : ""}`} aria-labelledby={`dojo-floor-${hub.id}`}>
-            <h3 id={`dojo-floor-${hub.id}`}><span aria-hidden="true">FL {index + 1}</span>{hub.label}</h3>
-            <ul>{items.map((item) => { const active = here && navigationItemIsActive(item, route); const lock = modeAccessNow.forPage(item.page); const sealed = Boolean(lock && !lock.open); return <li key={item.page}><button type="button" className={`${active ? "is-active" : ""}${sealed ? " is-mode-locked" : ""}`} aria-current={active ? "page" : undefined} onClick={() => goTo(item.page)}>
-              <b>{item.label}<LockSeal access={lock} /></b><i aria-hidden="true" /><small>{active ? "You are here" : sealed ? `Unlocks at Clearance Level ${lock!.level}: ${item.description}` : item.description}</small>
-            </button></li>; })}</ul>
-          </section>; })}</div>
-        </nav>
-        <button type="button" className="dojo-index-search" onClick={(event) => openSearchPalette(event)}><span aria-hidden="true">⌕</span>Search cards, rules and rulings<kbd>/</kbd></button>
-      </div>
-    </aside></>}
-    {searchOpen && <div className="search-palette-backdrop" onMouseDown={(event) => event.target === event.currentTarget && closeSearch()}><div className="search-palette" id="dojo-search-palette" role="dialog" aria-modal="true" aria-label="Search the dojo">
-      <div className="search-palette-field"><span aria-hidden="true">⌕</span><input ref={searchInputRef} value={globalSearch} onChange={(event) => setGlobalSearch(event.target.value)} onKeyDown={handleGlobalSearchKeyDown} placeholder="Search the Dojo" aria-label="Search cards, rules, rulings, variants, and glossary" role="combobox" aria-autocomplete="list" aria-controls="dojo-global-results" aria-expanded={globalResults.length > 0} aria-activedescendant={globalActiveDescendant} /><button type="button" className="search-palette-close" aria-label="Close search" onClick={() => closeSearch()}>×</button></div>
-      <p className="sr-only" role="status">{globalSearch.trim().length >= 2 ? `${globalResults.length} ${globalResults.length === 1 ? "result" : "results"}` : ""}</p>
-      {globalResults.length > 0 ? renderGlobalResults("global-results", "dojo-global-results") : <div className="search-palette-empty">{globalSearch.trim().length >= 2 ? <p>No matching filing number. Try a shorter search.</p> : <><span>Try a filing</span><div>{["Basic Jab", "Tempo", "Combo", "Belt", "Reaction"].map((hint) => <button type="button" key={hint} onClick={() => { setGlobalSearch(hint); searchInputRef.current?.focus(); }}>{hint}</button>)}</div></>}</div>}
-      <footer className="search-palette-foot" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></footer>
-    </div></div>}
+    {desk && <Desk route={route} focusSearch={desk.search} live={deskLive} summary={careerSummary} sealOf={sealOf} onNavigate={goRoute} onClose={closeDesk} />}
     <div key={routeKey} className="view-stage"><ModeGate route={route}>{route.page === "home" && <HomeView goTo={goTo} displayName={agent.displayName} avatar={avatar} />}{route.page === "playtest" && <Suspense fallback={<MatLoading />}><PlaytestView goTo={goTo} /></Suspense>}{route.page === "quickstart" && <QuickStartView goTo={goTo} />}{route.page === "story" && <StoryPage art={headerBackstoryUrl} goldenRule={GOLDEN_RULE} onPlay={() => goTo("quickstart")} />}{route.page === "rules" && <RulesReader initialChapterId={route.chapterId ?? ""} initialSectionId={route.sectionId ?? ""} headerArt={headerRulesUrl} />}{route.page === "cards" && <CardLibrary cardId={route.cardId} edition={libraryEditionFor(route)} headerArt={headerCardsUrl} imageUrlFor={cardImageUrl} hasArt={hasCardArt} />}{route.page === "collection" && <CollectionPage art={COLLECTION_ART} />}{route.page === "daily" && <Suspense fallback={<MatLoading />}><DailyBoutPage /></Suspense>}{route.page === "replay" && <Suspense fallback={<MatLoading />}><ReplayPage code={route.code} /></Suspense>}{route.page === "duel" && <Suspense fallback={<MatLoading />}><FriendsPage code={route.code} /></Suspense>}{route.page === "kata" && <Suspense fallback={<MatLoading />}><KataPage edition={route.edition} /></Suspense>}{route.page === "fieldtest" && <Suspense fallback={<MatLoading />}><FieldTestPage /></Suspense>}{route.page === "forge" && <Suspense fallback={<MatLoading />}><CardForgePage code={route.code} tab={route.tab} fighterId={route.fighterId} /></Suspense>}{route.page === "personnel" && <Suspense fallback={<MatLoading />}><PersonnelPage fighterId={route.fighterId} /></Suspense>}{route.page === "campaigns" && <Suspense fallback={<MatLoading />}>{isClassicStory(route.story) ? <StoryModePage act={route.story.act} view={classicPage(route.story.view)} fighter={route.story.fighter} /> : <SagaHome board={route.story.view === "board"} />}</Suspense>}{route.page === "cases" && <Suspense fallback={<MatLoading />}><CasesPage /></Suspense>}{route.page === "jobs" && <Suspense fallback={<MatLoading />}><JobBoardPage /></Suspense>}{route.page === "fundamentals" && <Suspense fallback={<MatLoading />}><FundamentalsPage /></Suspense>}{route.page === "review" && <Suspense fallback={<MatLoading />}><ReviewPage /></Suspense>}{route.page === "rulings" && <RulingsView initialTab={route.tab ?? "official"} initialQuery={route.query ?? ""} />}{route.page === "glossary" && <GlossaryPage initialQuery={route.term ?? ""} headerArt={headerGlossaryUrl} />}{route.page === "lab" && DesignLab && <Suspense fallback={null}><DesignLab theme={theme} onToggleTheme={toggleTheme} onToast={pushToast} /></Suspense>}{(route.page === "settings" || route.page === "save") && <SettingsPage saveCode={route.page === "save" ? route.code : undefined} openSaves={route.page === "save"} theme={theme} themeChoice={themeChoice} onThemeChoice={chooseTheme} accent={accent} agent={agent} onRename={renameAgent} onRollName={rollAgentName} avatar={avatar} presentationPreferences={presentationPreferences} onPresentationPreferencesChange={changePresentationPreferences} onAccentChange={(next) => { setAccent(next); pushToast({ kind: "stamp", eyebrow: "Personal settings", title: `${next.toLocaleUpperCase()} accent filed`, message: "The whole website has received the memo.", duration: 2800 }); }} onAvatarChange={(next) => { setAvatar(next); pushToast({ kind: "stamp", eyebrow: "Personal settings", title: "Avatar filed", message: "The new field agent has been cleared for the dojo.", duration: 2800 }); }} onToast={pushToast} />}{route.page === "search" && <SearchPage query={route.query ?? ""} />}</ModeGate></div>
-    <ThumbBar route={route} onNavigate={goTo} />
+    {!shellMatch && <ShellBar route={route} deskOpen={deskOpen} brand={<BrandMark />} summary={careerSummary} onNavigate={goRoute} onDesk={toggleDesk} onSearch={openDeskSearch} sealedAt={(page) => { const lock = modeAccessNow.forPage(page); return lock && !lock.open ? lock.level : null; }} />}
     <footer className="site-footer"><div className="shell footer-inner"><div className="brand footer-brand"><BrandMark /><span><b>DOJO</b><em>PAPER-FU // DECKBUILDER</em></span></div><p>Build your deck. Earn your belt. File the incident.</p><span>Filed with the Department. Probably correctly.</span></div></footer>
     {scrollProgress > .2 && <button className="back-to-top" onClick={() => window.scrollTo({ top: 0, behavior: paperScrollBehavior() })} aria-label="Back to top"><span aria-hidden="true">↑</span><b>Top</b></button>}
     <PaperToastStack toasts={toasts} onDismiss={dismissToast} />

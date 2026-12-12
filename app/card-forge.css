@@ -166,7 +166,6 @@
 
 /* Forge toasts never sit over the editor: from 861 px they stand in the right-hand column under the sticky preview,
    above the Top button (phones place them above the dock, below). */
-body:has(.forge-page) .paper-toast-stack { left: auto; right: 22px; bottom: 82px; width: min(340px, calc(100vw - 44px)); }
 
 /* Live feedback: when the cost or rules change the card settles like a dropped sheet, the cost ticks and the rules
    show in ember ink for a moment (data-fresh). The movement runs only when motion is welcome (the system setting and
@@ -358,7 +357,6 @@ body:has(.forge-page) .paper-toast-stack { left: auto; right: 22px; bottom: 82px
   .forge-dock-next { overflow: hidden; color: var(--pf-ink-soft); font-size: 11.5px; line-height: 1.25; white-space: nowrap; text-overflow: ellipsis; }
   body:has(.forge-page) .back-to-top { display: none; }
   html:has(.forge-page) { scroll-padding-bottom: calc(124px + var(--pf-thumb-bar-space)); }
-  body:has(.forge-page) .paper-toast-stack { top: auto; right: auto; left: 14px; bottom: calc(112px + var(--pf-thumb-bar-space)); width: calc(100vw - 28px); }
 }
 @media (max-width: 379px) {
   .forge-starters .forge-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }

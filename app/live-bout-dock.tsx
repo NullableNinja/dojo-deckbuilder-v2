@@ -64,8 +64,11 @@ function pickUp(onPlay: boolean) {
 
 /** Where the dock stands: the bottom bar's top (phones) or the window's bottom (wider screens). */
 function dockFloor() {
-  const bar = document.querySelector<HTMLElement>(".thumb-bar");
-  return bar && getComputedStyle(bar).display !== "none" ? bar.getBoundingClientRect().top : window.innerHeight;
+  // The shell's bar (app/shell-bar.tsx) is a bottom bar on phones and tablets and a left rail on desktop; only the
+  // bottom bar is a floor. Its raised PLAY tab stands 12px above it, so the floor is taken from there.
+  const bar = document.querySelector<HTMLElement>(".shell-bar");
+  const box = bar && getComputedStyle(bar).display !== "none" ? bar.getBoundingClientRect() : null;
+  return box && box.top > window.innerHeight / 2 ? box.top - 12 : window.innerHeight;
 }
 
 /**
@@ -79,7 +82,7 @@ function dockSpace(dock: HTMLElement | null) {
 /** A page's own bar pinned to the floor (the Forge's Save to Binder bar): fixed, short, not a dialog, not ours. */
 function pinnedBarOf(element: Element, floor: number): HTMLElement | null {
   for (let node: Element | null = element; node && node !== document.body; node = node.parentElement) {
-    if (node.matches(".live-dock, .thumb-bar, dialog, [aria-modal='true']")) return null;
+    if (node.matches(".live-dock, .shell-bar, dialog, [aria-modal='true']")) return null;
     if (getComputedStyle(node).position !== "fixed") continue;
     const box = node.getBoundingClientRect();
     return box.bottom >= floor - 4 && box.height > 0 && box.height <= window.innerHeight / 3 ? node as HTMLElement : null;

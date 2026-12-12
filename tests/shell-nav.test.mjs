@@ -1,0 +1,94 @@
+// The shell (docs/design/nav-shell/plan.md, M3): the top bar's back arrow and brand, the badge's account words, and
+// the clean-up of the old header, drawer and thumb-bar styles. The in-browser checks (aria-current, 44px targets, no
+// sideways scroll at 320/390/820/1440 in both themes) are scripts/shell-check.mjs, run against a build.
+import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
+import test from "node:test";
+import { badgeAccount, badgeSentence, badgeWord } from "../app/agent-badge.ts";
+
+const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
+
+test("the badge says where the file lives, in words, for every cloud state", () => {
+  assert.equal(badgeAccount({ configured: false, framed: false, state: "off" }), "local");
+  assert.equal(badgeAccount({ configured: true, framed: true, state: "signed-out" }), "framed");
+  assert.equal(badgeAccount({ configured: true, framed: false, state: "signed-out" }), "out");
+  assert.equal(badgeAccount({ configured: true, framed: false, state: "synced" }), "in");
+  assert.equal(badgeAccount({ configured: true, framed: false, state: "working" }), "in");
+  assert.equal(badgeAccount({ configured: true, framed: false, state: "offline" }), "attention");
+  assert.equal(badgeAccount({ configured: true, framed: false, state: "attention" }), "attention");
+  assert.equal(badgeWord("out", "signed-out"), "Not on file");
+  assert.equal(badgeWord("in", "synced"), "On file");
+  assert.equal(badgeWord("local", "off"), "Saved here");
+  assert.equal(badgeWord("attention", "offline"), "Offline");
+  assert.equal(badgeWord("attention", "attention"), "Needs a look");
+  for (const account of ["local", "framed", "out", "in", "attention"]) assert.ok(badgeSentence(account, "attention").length > 10, account);
+});
+
+test("the back arrow goes to the tab that owns the page; a tab's own page shows the brand", async () => {
+  const { backRoute: back, isTabRoot: root } = await import("../app/site-navigation.ts");
+  assert.equal(back({ page: "fieldtest" }).page, "playtest");
+  assert.equal(back({ page: "collection" }).page, "cards");
+  assert.equal(back({ page: "personnel" }).page, "campaigns");
+  assert.equal(back({ page: "daily" }).page, "home");
+  assert.equal(back({ page: "rules" }).page, "home", "the Desk's pages go Home");
+  assert.equal(back({ page: "settings" }).page, "home", "the ID card's pages go Home");
+  for (const page of ["home", "campaigns", "playtest", "cards"]) assert.ok(root({ page }), page);
+  assert.ok(!root({ page: "fieldtest" }));
+});
+
+const CSS_FILES = [...readdirSync(new URL("../app", import.meta.url)).filter((name) => name.endsWith(".css")).map((name) => `app/${name}`)];
+const OLD_SHELL = /\.(site-header|header-inner|header-actions|header-tool|header-play|profile-menu-button|header-career-[\w-]+|index-button[\w-]*|reading-progress|gameplay-menu-tab|thumb-bar[\w-]*|dojo-index[\w-]*|dojo-directory[\w-]*|dojo-floor[\w-]*|mobile-menu[\w-]*|menu-scrim|search-palette[\w-]*|global-results?)(?![\w-])|data-menu-state/;
+
+test("the old header, profile button, thumb bar, Index drawer and search palette styles are gone from every stylesheet", () => {
+  for (const file of CSS_FILES) {
+    const hits = read(file).split("\n").filter((line) => OLD_SHELL.test(line));
+    assert.deepEqual(hits, [], file);
+  }
+  const app = read("app/companion-app.tsx");
+  for (const gone of ["site-header", "thumb-bar", "reading-progress", "gameplay-menu-tab", "header-play", "index-button"]) assert.ok(!app.includes(gone), gone);
+});
+
+test("the shell styles use tokens and one cascade layer", () => {
+  const css = read("app/shell.css").replace(/\/\*[\s\S]*?\*\//g, "");
+  assert.match(read("app/globals.css"), /^@layer reset, tokens, base, components, utilities, responsive, shell;/m);
+  assert.equal((css.match(/@layer /g) ?? []).length, 1, "one shell layer block");
+  assert.match(css, /^@layer shell \{/m);
+  const hex = css.split("\n").filter((line) => /#[0-9a-f]{3,8}\b/i.test(line));
+  assert.deepEqual(hex.map((line) => line.trim().split(":")[0]), ["--pf-shell-on-stage"], "colours come from tokens");
+  assert.doesNotMatch(css, /green|#0[0-9a-f]{2}[0-9a-f]0/i, "green stays a guard semantic, never chrome");
+  // Layers on the page use the one scale; a single digit only orders the parts inside one component.
+  for (const value of css.matchAll(/z-index:\s*([^;]+);/g)) assert.match(value[1], /var\(--pf-z-|^\d$|^100$/, value[0]);
+});
+
+test("Settings stays behind the Field Agent badge: no standalone Settings control in the shell", () => {
+  for (const file of ["app/shell-bar.tsx", "app/shell-top.tsx"]) assert.doesNotMatch(read(file), /settings/i, file);
+});
+
+// M8: quiet page tabs and the two lanes (docs/design/nav-shell/plan.md, M8).
+const rule = (css, selector) => { const start = css.indexOf(`${selector} {`); return start < 0 ? "" : css.slice(start, css.indexOf("}", start)); };
+
+test("page tabs are quiet: plain labels with an ink-blue underline, no folder tabs or ember edges", () => {
+  const globals = read("app/globals.css");
+  const tab = rule(globals, "  .page-tabs button");
+  assert.match(tab, /background: transparent/);
+  assert.match(tab, /border-bottom: 3px solid transparent/);
+  assert.doesNotMatch(tab, /border-radius: 8px 8px 0 0|--pf-action/);
+  assert.match(rule(globals, "  .page-tabs button.is-on"), /border-bottom-color: var\(--pf-blue\)/);
+  assert.doesNotMatch(rule(globals, "  .page-tabs button.is-on"), /--pf-action/, "no ember edge on the open tab");
+  const tabs = read("app/page-tabs.tsx");
+  assert.match(tabs, /pager && overflowing && <PagerSteps/, "the ‹ › steps only when the row overflows");
+  assert.match(read("app/shell.css"), /\.page-tabs--desk \.page-tabs \[role="tab"\]/, "only the Desk keeps the paper-tab look");
+});
+
+test("one toast lane at the top under the top bar; the bottom belongs to the bar and the pop-up", () => {
+  const shell = read("app/shell.css");
+  assert.match(shell, /\.paper-toast-stack \{\s*z-index: var\(--pf-z-toasts\); top: calc\(var\(--pf-mobile-header-space\) \+ 8px\)/);
+  assert.match(shell, /\.site-frame--match \.paper-toast-stack \{ top: auto;/, "in a live match notes keep to the bottom, clear of the HUD");
+  // Outside a live mat no stylesheet sends the toasts back to the bottom lane.
+  for (const file of CSS_FILES.filter((path) => path !== "app/shell.css" && path !== "app/globals.css")) {
+    for (const line of read(file).split("\n").filter((text) => text.includes(".paper-toast-stack {"))) assert.match(line, /playtest-shell|site-frame--match/, `${file}: ${line.trim()}`);
+  }
+  assert.match(shell, /\.site-frame \{ padding-bottom: calc\(var\(--pf-thumb-bar-space\) \+ var\(--pf-dock-space, 0px\)\); \}/, "the page foot clears the bar and the pop-up");
+  assert.match(read("app/live-bout.css"), /@media \(max-width: 1099px\) \{\s*\/\*[^*]*\*\/\s*\.live-dock \{[^}]*var\(--pf-thumb-bar-space/, "the pop-up stands above the bar wherever the bar shows");
+  assert.match(read("app/live-bout-dock.tsx"), /querySelector<HTMLElement>\("\.shell-bar"\)/, "the pop-up measures the shell's bar");
+});

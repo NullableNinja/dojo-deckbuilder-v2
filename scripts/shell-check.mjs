@@ -1,0 +1,106 @@
+#!/usr/bin/env node
+// The app shell in a real browser (docs/design/nav-shell/plan.md, M3+). Serves the built site with `vite preview`
+// and drives Chromium at 320, 390, 820 and 1440 wide, in light and in dark, through the shell's pages:
+//   - exactly one bar tab carries aria-current, "page" on a tab's own page and "true" on a deeper page it owns
+//     (Play on #play lights Play, never the Ladder);
+//   - every shell control is at least 44 x 44 px;
+//   - no page scrolls sideways;
+//   - a note (toast) drops in under the top bar, never in the bottom lane over the bar;
+//   - the Desk opens from its tab with focus on the open drawer's tab (phones) or its title (desktop), shows one
+//     sealed tile per drawer for a new player, keeps its controls at 44px, and Escape closes it back to the Desk tab.
+//
+//   npm run build && npm run shell:check
+//   npm run shell:check -- --base http://localhost:4700/dojo-deckbuilder-v2/   (an already running server)
+import { spawn } from "node:child_process";
+import { createRequire } from "node:module";
+import { createServer } from "node:net";
+
+const require = createRequire(import.meta.url);
+const { chromium } = require("playwright");
+const args = process.argv.slice(2);
+const flag = (name) => { const index = args.indexOf(name); return index >= 0 ? args[index + 1] : null; };
+
+const SIZES = [[320, 700], [390, 844], [820, 1180], [1440, 900]];
+const THEMES = ["light", "dark"];
+// [hash, the tab that must be current, its aria-current]
+const PAGES = [
+  ["#home", "Home", "page"], ["#play", "Play", "page"], ["#fieldtest", "Play", "true"], ["#campaigns", "Story", "page"],
+  ["#personnel", "Story", "true"], ["#cards", "Cards", "page"], ["#collection", "Cards", "true"], ["#daily", "Home", "true"],
+  ["#rules", "Desk", "true"], ["#settings", null, null],
+];
+
+const freePort = () => new Promise((resolve) => { const server = createServer(); server.listen(0, () => { const { port } = server.address(); server.close(() => resolve(port)); }); });
+
+async function serve() {
+  const port = await freePort();
+  const child = spawn(process.execPath, ["node_modules/vite/bin/vite.js", "preview", "--port", String(port), "--strictPort"], { stdio: ["ignore", "pipe", "pipe"] });
+  await new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error("vite preview did not start")), 20000);
+    child.stdout.on("data", (chunk) => { if (String(chunk).includes(String(port))) { clearTimeout(timer); resolve(); } });
+    child.on("exit", (code) => reject(new Error(`vite preview exited ${code}`)));
+  });
+  return { base: `http://localhost:${port}/dojo-deckbuilder-v2/`, stop: () => child.kill() };
+}
+
+const server = flag("--base") ? { base: flag("--base"), stop: () => {} } : await serve();
+const failures = [];
+const browser = await chromium.launch();
+try {
+  for (const [width, height] of SIZES) for (const theme of THEMES) {
+    const context = await browser.newContext({ viewport: { width, height }, colorScheme: theme, serviceWorkers: "block" });
+    const page = await context.newPage();
+    page.on("pageerror", (error) => failures.push(`${width} ${theme}: page error ${error.message}`));
+    for (const [hash, tab, current] of PAGES) {
+      await page.goto(server.base + hash);
+      await page.waitForSelector(".shell-top");
+      await page.waitForTimeout(250);
+      const found = await page.evaluate(() => {
+        const shown = (element) => { const box = element.getBoundingClientRect(); return box.width > 0 && box.height > 0 && getComputedStyle(element).visibility !== "hidden"; };
+        const controls = [...document.querySelectorAll(".shell-top :is(a, button), .shell-bar :is(a, button)")].filter(shown);
+        return {
+          small: controls.filter((element) => { const box = element.getBoundingClientRect(); return box.width < 44 || box.height < 44; }).map((element) => `${element.className} ${Math.round(element.getBoundingClientRect().width)}x${Math.round(element.getBoundingClientRect().height)}`),
+          current: [...document.querySelectorAll(".shell-bar .shell-tab[aria-current]")].map((element) => [element.querySelector("b")?.textContent.trim(), element.getAttribute("aria-current")]),
+          sideways: document.documentElement.scrollWidth > window.innerWidth + 1,
+        };
+      });
+      const where = `${width} ${theme} ${hash}`;
+      if (found.small.length) failures.push(`${where}: controls under 44px: ${found.small.join(", ")}`);
+      if (found.sideways) failures.push(`${where}: scrolls sideways`);
+      const expected = tab ? [[tab, current]] : [];
+      if (JSON.stringify(found.current) !== JSON.stringify(expected)) failures.push(`${where}: aria-current ${JSON.stringify(found.current)}, expected ${JSON.stringify(expected)}`);
+    }
+    await page.goto(server.base + "#home");
+    await page.waitForSelector(".shell-tab--desk");
+    await page.evaluate(() => window.dispatchEvent(new CustomEvent("paper-fu-toast", { detail: { title: "Shell check note" } })));
+    await page.waitForSelector(".paper-toast");
+    const lane = await page.evaluate(() => ({ toast: document.querySelector(".paper-toast")?.getBoundingClientRect().top ?? 0, top: document.querySelector(".shell-top")?.getBoundingClientRect().bottom ?? 0 }));
+    if (lane.toast < lane.top || lane.toast > height / 2) failures.push(`${width} ${theme}: the note is not in the top lane (${JSON.stringify(lane)})`);
+    await page.locator(".shell-tab--desk").click();
+    await page.waitForSelector(".desk");
+    await page.waitForTimeout(200);
+    const desk = await page.evaluate(() => ({
+      focus: document.activeElement?.id ?? "",
+      sealedTiles: document.querySelectorAll(".desk-tile--sealed").length,
+      small: [...document.querySelectorAll(".desk :is(a, button, input)")].filter((element) => { const box = element.getBoundingClientRect(); return box.width > 0 && (box.width < 44 || box.height < 44); }).map((element) => element.className),
+      sideways: document.documentElement.scrollWidth > window.innerWidth + 1,
+      inert: document.querySelector(".view-stage")?.inert === true,
+    }));
+    const where = `${width} ${theme} Desk`;
+    const wide = width >= 1100;
+    if (desk.focus !== (wide ? "desk-title" : "desk-drawers-tab-play")) failures.push(`${where}: focus on "${desk.focus}"`);
+    if (desk.sealedTiles !== (wide ? 4 : 1)) failures.push(`${where}: ${desk.sealedTiles} sealed tiles`);
+    if (desk.small.length) failures.push(`${where}: controls under 44px: ${desk.small.join(", ")}`);
+    if (desk.sideways) failures.push(`${where}: scrolls sideways`);
+    if (!desk.inert) failures.push(`${where}: the page behind is not inert`);
+    await page.keyboard.press("Escape");
+    await page.waitForTimeout(200);
+    const closed = await page.evaluate(() => ({ open: Boolean(document.querySelector(".desk")), focus: document.activeElement?.className ?? "" }));
+    if (closed.open || !closed.focus.includes("shell-tab--desk")) failures.push(`${where}: Escape left ${JSON.stringify(closed)}`);
+    await context.close();
+  }
+} finally {
+  await browser.close();
+  server.stop();
+}
+if (failures.length) { console.error(failures.join("\n")); process.exit(1); }
+console.log(`shell check: ${SIZES.length * THEMES.length * PAGES.length} page views and ${SIZES.length * THEMES.length} Desk openings, all clear`);

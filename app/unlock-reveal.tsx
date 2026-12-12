@@ -10,6 +10,7 @@ import { fighterPowers } from "./fighter-abilities";
 import cardPlaceholderUrl from "./assets/art/card-placeholder-v2.webp";
 import { playFoley } from "./paper-foley";
 import "./unlock-reveal.css";
+import { useShellHold } from "./shell-busy-hooks";
 
 export type Unlock = { catalogId: string; kind: "fighter" | "boss" };
 
@@ -17,6 +18,7 @@ const STAGES = ["mask", "shake", "reveal"] as const;
 type Stage = (typeof STAGES)[number];
 
 export function UnlockReveal({ unlocks, level, motion, onDone }: { unlocks: Unlock[]; level: number; motion?: string; onDone: () => void }) {
+  useShellHold("reveal");
   const [index, setIndex] = useState(0);
   const still = cardMotionDisabled(motion);
   const [stage, setStage] = useState<Stage>(still ? "reveal" : "mask");

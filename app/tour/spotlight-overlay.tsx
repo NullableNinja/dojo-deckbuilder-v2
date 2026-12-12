@@ -8,6 +8,7 @@ import type { StepView, TourView } from "./tour-runner.ts";
 import { focusableIn, inertAround, markLit, topModalDialog, withoutTourInert } from "./page-inert.ts";
 import { holePath, padBox, placeNote, RING_PAD, targetSelector, type Box, type NotePlace, type Size } from "./spotlight-geometry.ts";
 import "./spotlight.css";
+import { useShellHold } from "../shell-busy-hooks";
 
 export type SpotlightProps = {
   view: TourView;
@@ -54,6 +55,7 @@ function useFocusReturn(active: boolean, fallback?: () => HTMLElement | null) {
 }
 
 export function SpotlightTour(props: SpotlightProps) {
+  useShellHold("tour");
   const { view, hold } = props;
   const host = usePortalHost();
   const showing = view.status !== "ended" && !hold;
