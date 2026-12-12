@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "packs.schema.json",
   "title": "Dojo Deckbuilder packs and progression",
-  "description": "Shape of content/packs.json: collection rules, unlockable Characters and Bosses, booster rules, earn rules, the Clearance Level track and pack membership. scripts/check-packs.mjs validates this shape and the cross-file rules a schema cannot express. Only a small keyword set is used (type, enum, const, required, properties, additionalProperties, items, minItems, uniqueItems, pattern, minimum, maximum, exclusiveMinimum, minLength, $ref) so the checker needs no dependency.",
+  "description": "Shape of content/packs.json: collection rules, unlockable Characters and Bosses, booster rules, earn rules, the Clearance Level track and the every-profile pack (the booster series are content/editions/second-printing/series.json). scripts/check-packs.mjs validates this shape and the cross-file rules a schema cannot express. Only a small keyword set is used (type, enum, const, required, properties, additionalProperties, items, minItems, uniqueItems, pattern, minimum, maximum, exclusiveMinimum, minLength, $ref) so the checker needs no dependency.",
   "type": "object",
   "required": ["schemaVersion", "status", "rulesVersion", "packsRevision", "description", "unlockEverything", "collection", "unlockables", "boosterRules", "earnRules", "levelTrack", "packs"],
   "additionalProperties": false,
@@ -18,16 +18,14 @@
     "unlockables": { "$ref": "#/$defs/unlockables" },
     "secondPrinting": {
       "type": "object",
-      "description": "Second Printing mirrors of every booster series (engine/collection.mjs): ids, names and keys of the mirror series and how many Clearance Levels after the original each opens.",
-      "required": ["keyPrefix", "idSuffix", "nameSuffix", "unlockLevelOffset"],
+      "description": "The collection keys (engine/collection.mjs): every collectible card is collected as keyPrefix + catalog ID. The booster series themselves are content/editions/second-printing/series.json, each with its own Clearance Level.",
+      "required": ["keyPrefix", "nameSuffix"],
       "additionalProperties": false,
       "properties": {
         "summary": { "type": "string" },
         "keyPrefix": { "type": "string", "minLength": 1 },
-        "idSuffix": { "type": "string", "minLength": 1 },
-        "nameSuffix": { "type": "string", "minLength": 1 },
-        "unlockLevelOffset": { "type": "integer", "minimum": 0 },
-        "mirrorCompletionRewards": { "type": "array", "items": { "$ref": "#/$defs/reward" }, "description": "What finishing any Second Printing mirror series pays (its fighter came with the First Printing series)." }
+        "nameSuffix": { "type": "string", "minLength": 1, "description": "The printing suffix older series names carried; a series name never ends with it (app/collection-shelf.tsx strips it from a stored name)." },
+        "mirrorCompletionRewards": { "type": "array", "items": { "$ref": "#/$defs/reward" }, "description": "What finishing a series pays when it names no completionRewards of its own." }
       }
     },
     "collectionScore": {
@@ -53,6 +51,7 @@
     "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
     "deckName": { "type": "string", "minLength": 1 },
     "catalogId": { "type": "string", "pattern": "^DDB-[A-Z]{3}-CORE-\\d{3}$" },
+    "collectionKey": { "type": "string", "pattern": "^SP:DDB-[A-Z]{3}-CORE-\\d{3}$", "description": "A collectible card's key: the printing's keyPrefix and its catalog ID." },
     "nonNegativeInteger": { "type": "integer", "minimum": 0 },
     "positiveInteger": { "type": "integer", "minimum": 1 },
     "cardRef": {
@@ -61,7 +60,16 @@
       "additionalProperties": false,
       "properties": {
         "catalogId": { "$ref": "#/$defs/catalogId" },
-        "name": { "type": "string", "minLength": 1, "description": "Must match cards.json; kept for readable diffs when rebalancing." }
+        "name": { "type": "string", "minLength": 1, "description": "Must match the card's name; kept for readable diffs when rebalancing." }
+      }
+    },
+    "packCardRef": {
+      "type": "object",
+      "required": ["catalogId", "name"],
+      "additionalProperties": false,
+      "properties": {
+        "catalogId": { "$ref": "#/$defs/collectionKey" },
+        "name": { "type": "string", "minLength": 1, "description": "Must match the collectible card's name (content/editions/second-printing/collectible.json); kept for readable diffs when rebalancing." }
       }
     },
     "grants": {
@@ -531,19 +539,18 @@
     },
     "pack": {
       "type": "object",
-      "required": ["id", "kind", "name", "tagline", "description", "themeBuildPaths", "cards"],
+      "description": "A pack granted outright. Booster series live in content/editions/second-printing/series.json; the retired Starter Kits' lists are migration data (content/editions/second-printing/migration.json).",
+      "required": ["id", "kind", "grant", "name", "tagline", "description", "themeBuildPaths", "cards"],
       "additionalProperties": false,
       "properties": {
         "id": { "$ref": "#/$defs/id" },
-        "kind": { "enum": ["starter", "booster"] },
-        "grant": { "enum": ["every-profile", "retired"], "description": "Starter packs only: granted to every new profile, or retired (a Starter Kit no longer offered; its list is read only by the one-collection migration, for a career that chose it before cut-over M12)." },
+        "kind": { "enum": ["starter"] },
+        "grant": { "enum": ["every-profile"], "description": "Granted to every profile from day one." },
         "name": { "type": "string", "minLength": 1 },
         "tagline": { "type": "string" },
         "description": { "type": "string" },
         "themeBuildPaths": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
-        "completionReward": { "$ref": "#/$defs/reward", "description": "Boosters only, older files: one reward granted once the player owns every card in the series. completionRewards replaces it." },
-        "completionRewards": { "type": "array", "items": { "$ref": "#/$defs/reward" }, "description": "Boosters only: what finishing the series pays. Fighters, Gold Stars and titles are derived from completion; wallet kinds (Foil Sheets) are paid once and recorded in the career's claimedSeries." },
-        "cards": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/cardRef" } }
+        "cards": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/packCardRef" } }
       }
     }
   }

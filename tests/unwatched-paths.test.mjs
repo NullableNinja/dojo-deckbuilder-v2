@@ -6,7 +6,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { createEconomy } from "../engine/collection.mjs";
+import { loadEconomy } from "../scripts/economy-inputs.mjs";
 import { EngineSession } from "../app/engine-session.ts";
 import { LiveBout } from "../app/live-bout.ts";
 import { DUEL_SAVE_KEY, finishSavedDuel } from "../app/auto-runner.ts";
@@ -18,7 +18,7 @@ const readJson = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url
 const packs = readJson("../content/packs.json");
 const cards = readJson("../app/data/cards.json").cards;
 const modes = readJson("../content/modes.json").modes;
-const economy = createEconomy(packs, cards);
+const economy = loadEconomy({ packs, stamps: null });
 const DAY = "2026-12-12";
 const fighters = cards.filter((card) => card.cardType === "Character").map((card) => card.catalogId);
 

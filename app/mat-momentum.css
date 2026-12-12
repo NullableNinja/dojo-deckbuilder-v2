@@ -28,6 +28,20 @@
 .qd-action-pill-extras button.is-combo:focus-visible,
 .phone-mat .pm-chips button.is-combo:focus-visible { outline: 3px solid var(--pf-brass); outline-offset: 2px; }
 
+/* The Combos chip: known Combos of the slots the rules allow, and Momentum of its cap ("Combos 1/2 · Momentum 50/100");
+   a tap opens Known Combos. Violet is the Combo family's accent (a narrow semantic, never the action colour), with a
+   solid left stamp; the two halves wrap apart on a narrow strip. At least 44px square. Tokens only, so the light and
+   dark themes each take their own values. */
+.mat-combo-chip { display: inline-flex; align-items: center; gap: 6px; min-width: 44px; min-height: 44px; padding: 4px 10px 4px 8px; color: var(--pf-ink); background: var(--pf-surface-raised); border: 1.5px solid var(--pf-violet); border-left-width: 5px; border-radius: var(--pf-radius-small); box-shadow: 2px 3px 0 color-mix(in srgb, var(--pf-violet) 40%, transparent); font: 800 11px/1.25 var(--pf-mono); letter-spacing: .02em; text-align: left; cursor: pointer; }
+.mat-combo-chip__mark { flex: none; color: var(--pf-violet); font-size: 18px; line-height: 1; }
+.mat-combo-chip__text { display: flex; flex-wrap: wrap; min-width: 0; }
+.mat-combo-chip__text > span { white-space: pre; }
+.mat-combo-chip:hover { background: color-mix(in srgb, var(--pf-violet) 12%, var(--pf-surface-raised)); }
+.mat-combo-chip:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
+.mat-combo-chip.is-ready { border-color: var(--pf-action); }
+.mat-combo-chip.is-ready .mat-combo-chip__mark { color: var(--pf-action-text); }
+@media (prefers-reduced-motion: no-preference) { .mat-combo-chip { transition: background-color .15s ease-out, border-color .15s ease-out; } }
+
 @media (prefers-reduced-motion: reduce) {
   .mat-momentum__fill { transition: none; }
   .mat-momentum.is-ready .mat-momentum__fill { animation: none; }

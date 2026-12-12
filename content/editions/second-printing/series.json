@@ -1,10 +1,9 @@
 {
-  "$comment": "The Second Printing booster series (cut-over M10): their own card lists, edited by hand. The first eight keep the ids, keys and Clearance offset of the mirrors they replace (\"from\" names that First Printing booster), so collections carry over. A series with no First Printing original leaves out \"from\" and names its own \"unlockLevel\". Optional per series: \"boosterRules\" (cardsPerPack, foil.chance) over content/packs.json boosterRules, and \"look\" (the paper bag's tape and ink colours and its stamp; a printed object, the same in both themes). Validate with node scripts/build-second-printing-series.mjs --check.",
+  "$comment": "The booster series (cut-over M10; self-contained since M13): their own card lists, edited by hand. Each series names the Clearance Level it opens at (`unlockLevel`); the level track's unlock-booster rewards announce the same level. Ids and keys are those of the mirrors they replaced, so collections carry over; which First Printing booster each replaced lives only in content/editions/second-printing/migration.json. Optional per series: \"boosterRules\" (cardsPerPack, foil.chance) over content/packs.json boosterRules, and \"look\" (the paper bag's tape and ink colours and its stamp; a printed object, the same in both themes). Validate with node scripts/build-second-printing-series.mjs --check.",
   "schemaVersion": 1,
   "series": [
     {
       "id": "iron-wall-second-printing",
-      "from": "iron-wall",
       "name": "Iron Wall",
       "tagline": "Outlast the paperwork.",
       "description": "Guards, armor, healing and the Equipment to wear it all.",
@@ -13,6 +12,7 @@
         "Sustain",
         "Anti-Weapon"
       ],
+      "unlockLevel": 1,
       "completionRewards": [
         {
           "kind": "unlock-character",
@@ -290,7 +290,6 @@
     },
     {
       "id": "pressure-point-second-printing",
-      "from": "pressure-point",
       "name": "Pressure Point",
       "tagline": "Every Attack is a deadline.",
       "description": "Heavy strikes, armor breakers and Attack Setup.",
@@ -299,6 +298,7 @@
         "Anti-Armor",
         "Momentum"
       ],
+      "unlockLevel": 1,
       "completionRewards": [
         {
           "kind": "unlock-character",
@@ -580,7 +580,6 @@
     },
     {
       "id": "flow-state-second-printing",
-      "from": "flow-state",
       "name": "Flow State",
       "tagline": "Breathe in. Kick twice.",
       "description": "Flow, Katas, Speed, spins and jumps.",
@@ -589,6 +588,7 @@
         "Kata",
         "Speed"
       ],
+      "unlockLevel": 1,
       "completionRewards": [
         {
           "kind": "unlock-character",
@@ -866,7 +866,6 @@
     },
     {
       "id": "back-room-armory-second-printing",
-      "from": "back-room-armory",
       "name": "Back-Room Armory",
       "tagline": "Everything in here is technically a weapon.",
       "description": "Traditional and improvised Weapons, and the Katas that use them.",
@@ -875,6 +874,7 @@
         "Anti-Weapon",
         "Unarmed"
       ],
+      "unlockLevel": 1,
       "completionRewards": [
         {
           "kind": "unlock-character",
@@ -1072,7 +1072,6 @@
     },
     {
       "id": "counter-culture-second-printing",
-      "from": "counter-culture",
       "name": "Counter Culture",
       "tagline": "Thank you for your Attack. Here is ours.",
       "description": "Parries, dodges, Reaction Items and punishing counters.",
@@ -1081,6 +1080,7 @@
         "Catch-Up",
         "Control"
       ],
+      "unlockLevel": 4,
       "completionRewards": [
         {
           "kind": "unlock-character",
@@ -1282,7 +1282,6 @@
     },
     {
       "id": "stockroom-hustle-second-printing",
-      "from": "stockroom-hustle",
       "name": "Stockroom Hustle",
       "tagline": "Buy low. Punch high.",
       "description": "Focus, Market tricks, Consumables and deck thinning.",
@@ -1292,6 +1291,7 @@
         "Consumable",
         "Catch-Up"
       ],
+      "unlockLevel": 6,
       "completionRewards": [
         {
           "kind": "unlock-character",
@@ -1493,7 +1493,6 @@
     },
     {
       "id": "combo-theory-second-printing",
-      "from": "combo-theory",
       "name": "Combo Theory",
       "tagline": "Two kicks are a sentence. Three are a thesis.",
       "description": "Chains, zone changes, finishers and the cards that set them up.",
@@ -1501,6 +1500,7 @@
         "Combo",
         "Momentum"
       ],
+      "unlockLevel": 8,
       "completionRewards": [
         {
           "kind": "unlock-character",
@@ -1698,7 +1698,6 @@
     },
     {
       "id": "red-tape-riot-second-printing",
-      "from": "red-tape-riot",
       "name": "Red Tape Riot",
       "tagline": "Please take a number. Then take a hit.",
       "description": "Control, disruption, Belt Exam bureaucracy and absurd gambles.",
@@ -1707,6 +1706,7 @@
         "Chaos",
         "Utility"
       ],
+      "unlockLevel": 10,
       "completionRewards": [
         {
           "kind": "unlock-character",

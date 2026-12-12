@@ -30,7 +30,7 @@ export type EngineSeat = {
   id: number; character: EngineCard; hp: number; maxHp: number; xp: number; beltIndex: number; focus: number; tempo: boolean;
   atk: number; def: number; speed: number; tempSpeed: number; eliminated?: boolean;
   hand: EngineCard[]; deck: EngineCard[]; discard: EngineCard[]; played: EngineCard[]; equipment: EngineCard[]; destroyed: EngineCard[];
-  exhaustedEquipment: string[]; statuses: EngineStatus[]; learnedCombos: EngineCard[]; comboOffered: EngineCard | null;
+  exhaustedEquipment: string[]; statuses: EngineStatus[]; learnedCombos: EngineCard[];
   comboAttemptedThisTurn?: boolean; practiceUsed?: boolean; badHabitFocusUsed?: boolean; attackCount?: number;
   completedTasks: number[]; trainingStripes?: unknown; purchases?: number; plays?: number;
   roster?: { character: EngineCard; hp?: number; maxHp?: number; knockedOut: boolean }[] | null; activeIndex?: number; isBoss?: boolean;
@@ -40,7 +40,7 @@ export type EngineSeat = {
 export type EngineGame = {
   seed: number; players: EngineSeat[]; phase: string; activePlayer: number; round: number; turnOrder: number[];
   winner: number | null; reason: string; pendingChoice: EnginePending | null;
-  market: EngineCard[]; marketDeck: EngineCard[]; comboDeck?: EngineCard[]; currentLocation: EngineCard | null; events: EngineEvent[];
+  market: EngineCard[]; marketDeck: EngineCard[]; currentLocation: EngineCard | null; events: EngineEvent[];
   definition: { rulesVersion: string; progression: { belts: { id: string; name: string; color: string; xp: number; exam: { title: string; summary: string }; reward: { summary: string } }[] }; economy: { badHabitFocus?: { catalogId: string } } };
   advanceAutomaticEvents(): void; getLegalActions(id: number): EngineAction[]; applyAction(action: EngineAction): boolean; resolveChoice(choice: { optionId: string }): boolean;
   defaultAction(legal: EngineAction[]): EngineAction; defaultChoice(): { optionId: string };
@@ -49,7 +49,7 @@ export type EngineGame = {
   /** Second Printing Learned Combos (engine/learned-combos.mjs): the Combos a player knows, their Momentum meter, a
    * known or offered Combo by instance, and the learning rules (null at a table without Combo learning). */
   knownCombos?(player: EngineSeat): EngineCard[]; momentum?(player: EngineSeat): number; comboCard?(instanceId: string): EngineCard | null;
-  comboRules?: { momentum: { cap: number }; known: { max: number } } | null;
+  comboRules?: { momentum: { cap: number }; known: { max: number }; draft?: { offers: number } | null } | null;
   /** Tempo (engine/tempo.mjs): the Speeds Honor read to lock this round's order, whether a fighter holds Tempo this
    * round, and what it would give a strike against a fighter. */
   turnOrderSpeeds?: Record<number, number>;

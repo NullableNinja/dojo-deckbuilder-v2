@@ -1,6 +1,11 @@
 # Second Printing cut-over plan: one printing for everyone
 
-Status (Dec 12, branch `sp-cutover-1`): **M1, M2, M3, M4 and M8 are built**; M5 and M10 were built after them on
+**Final status (Dec 12): every milestone is built. The switch is on (M11, decision 321) and the First Printing is gone
+from the game and the repository (M12-M13, branch `sp-retire`, decision 331), with no archive: the owner asked for it
+"gone ... from the whole game and the repo". What follows is the plan as it was written; each milestone notes what was
+built.**
+
+Earlier status (Dec 12, branch `sp-cutover-1`): **M1, M2, M3, M4 and M8 are built**; M5 and M10 were built after them on
 `story-v2-next` (see each milestone); M9 (Tag Team and Free-for-All) was built in
 another session. The edition switch (`secondPrintingPlayable` in `content/edition-policy.json`) is still **off**.
 - **M1:** every Second Printing match deals the rewritten starters (a generic overlay at the loader seam; table revision 6
@@ -302,6 +307,18 @@ and the preview plumbing. Freeze the First Printing card data and effect registr
 (read by replays only). Fighters and Bosses move to the Second Printing data, so nothing live reads the archive.
 Replace the First Printing fingerprint tests with archive replay tests (section 4).
 *Acceptance:* no live module imports the archive except the replay loader; build size drops; the full suite passes.
+*Built instead (Dec 12, branch `sp-retire`, decision 331), in steps that each kept the suite green:* step 0 recorded the
+Second Printing fingerprint (`engine/second-printing-fingerprint.mjs`) before anything was removed; step 1 deleted the
+files nothing read (downloads, FP art sources, the rules projection, the FP Kata file, FP renders in `redesign/`); the
+Job Board moved to the Second Printing; step 2 deleted the classic mat (65 modules); step 3 refused stored First
+Printing matches with one message (`app/retired-match.ts`) and removed the First Printing Library, search, kits and
+Requisition Form, Card of the Day and edition picks; step 4 removed the First Printing Forge side, the in-match
+inspector's cross-printing fallback, the Ladder's First Printing runs and every First Printing game build and engine
+module; step 5 moved the economy onto Second Printing data (`series.json` with its own levels, `migration.json` for
+older saves) and trimmed the card data to the base the Second Printing builds on (fighters, canonical starters, their
+effect records, the Breakthrough requirements). **No archive:** M12's "Archive" stamp and M13's frozen
+`content/archive/first-printing/` were dropped (lead's call on the owner's word); First Printing replays and postcards
+show "This match was played with retired cards and can't be replayed."; a First Printing career still migrates on load.
 
 ---
 
