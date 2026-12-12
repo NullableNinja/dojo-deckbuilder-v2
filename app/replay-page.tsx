@@ -20,6 +20,8 @@ import { CARE_PACKAGE_USED, carePackageUsed } from "./care-package.ts";
 import { IncidentFindings, replayLink } from "./incident-report-ui";
 import { SenseiReviewPanel } from "./sensei-review-ui";
 import { navigate } from "./routing";
+import { forgetResult, resultFor } from "./result-return.ts";
+import { openFinishedResult } from "./auto-finished-card";
 import cardPlaceholderUrl from "./assets/art/card-placeholder-v2.webp";
 import "./incident-report.css";
 import "./paste-field.css";
@@ -174,6 +176,8 @@ function Archive() {
 }
 
 export default function ReplayPage({ code }: { code?: string }) {
+  // Opened from a match result: the way back reopens that result (app/result-return.ts).
+  const backTo = useMemo(() => resultFor(code), [code]);
   const [saved, setSaved] = useState<SavedSession | null | "loading" | "invalid">(code ? "loading" : null);
   useEffect(() => {
     if (!code) { setSaved(null); return; }
@@ -183,7 +187,7 @@ export default function ReplayPage({ code }: { code?: string }) {
     return () => { live = false; };
   }, [code]);
   return <main className="page-shell shell replay-page" aria-labelledby="replay-title">
-    <header className="page-hero"><div><span className="eyebrow">Department film room</span><h1 id="replay-title">Instant Replay</h1><HeroIntro>Every match is its setup plus its moves, so the engine can play any of them back exactly. Watch a one-on-one bout again the way the Corporate Ladder plays it, trash talk and all, or step through it move by move.</HeroIntro></div>{code && <button type="button" className="button ghost" onClick={() => navigate({ page: "replay" })}>All replays</button>}</header>
+    <header className="page-hero"><div><span className="eyebrow">Department film room</span><h1 id="replay-title">Instant Replay</h1><HeroIntro>Every match is its setup plus its moves, so the engine can play any of them back exactly. Watch a one-on-one bout again the way the Corporate Ladder plays it, trash talk and all, or step through it move by move.</HeroIntro></div>{code && <div className="replay-hero-actions">{backTo && <button type="button" className="button primary" onClick={() => { forgetResult(); openFinishedResult(backTo); }}><span aria-hidden="true">‹</span> Back to the result</button>}<button type="button" className="button ghost" onClick={() => navigate({ page: "replay" })}>All replays</button></div>}</header>
     {saved === "loading" && <p className="replay-quiet">Unsealing the evidence…</p>}
     {saved === "invalid" && <p className="replay-error">That replay code could not be read. It may be cut short, or from a different version of the rules.</p>}
     {saved && typeof saved === "object" && <Viewer saved={saved} code={code ?? null} />}

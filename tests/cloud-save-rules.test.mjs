@@ -1,6 +1,6 @@
 // The cloud save's pre-flight (app/cloud-save-rules.ts) against the database's own checks (docs/supabase-setup.md).
 //
-// Dec 12, decision 304: the owner's ID card read "NEEDS A LOOK" and the Badge Office "The save service refused this
+// Dec 12, decision 309: the owner's ID card read "NEEDS A LOOK" and the Badge Office "The save service refused this
 // save." Auto kept its style as `auto-style:<profile>`, the colon broke the database's record-name pattern, and that one
 // record made every upload fail. These tests keep the site's rules equal to the SQL, check that the site never sends a
 // save the database would refuse, and run a veteran's whole device through a sync.

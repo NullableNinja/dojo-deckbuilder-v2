@@ -79,7 +79,7 @@ export const SAVE_RECORDS: readonly SaveRecordSpec[] = [
   ...local("setting", ["paper-fu-forge-layout-v1"]),
   // Auto battle (docs/auto-battle-plan.md): the watch speed, and the style each career profile used last
   // (`auto-style.<profile>`, autoStyleRecord below). Until Dec 12 the style was kept as `auto-style:<profile>`: the
-  // cloud refuses a colon in a record name, and that one record blocked every upload (decision 304). Those old copies
+  // cloud refuses a colon in a record name, and that one record blocked every upload (decision 309). Those old copies
   // stay on the device (listed first, so the family below never claims them) until save migration 2 renames them.
   ...local("setting", ["auto-speed"]),
   ...local("device", ["auto-style:"], { family: true }),
@@ -112,6 +112,8 @@ export const SAVE_RECORDS: readonly SaveRecordSpec[] = [
     "paper-fu-home-folder", "paper-fu-personnel-tab",
     // A level-up a match result owes its ceremony, played once the player leaves the result (app/deferred-ceremony.ts).
     "paper-fu-ceremony-owed-v1", "paper-fu-ceremony-level-v1",
+    // The match result the Instant Replay was opened from, for its "‹ Back to the result" (app/result-return.ts).
+    "paper-fu-result-return-v1",
   ]),
   ...visit(["ddb-reloaded-"], { family: true }),
 ];
