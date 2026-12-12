@@ -17,7 +17,7 @@ test("the index keeps every fighter and every Second Printing card, in catalog o
   assert.deepEqual(index.secondPrinting.runtime.map((card) => card.catalogId), sources.secondPrintingRuntime.cards.map((card) => card.catalogId));
   assert.deepEqual(index.secondPrinting.collectible.map((card) => card.catalogId), sources.secondPrintingCollectible.cards.map((card) => card.catalogId));
   const [fighter] = fighters;
-  assert.deepEqual(index.fighters[0], { catalogId: fighter.catalogId, name: fighter.name, cardType: fighter.cardType, deck: fighter.deck, flavorText: fighter.flavorText, stats: fighter.stats, image: fighter.image });
+  assert.deepEqual(index.fighters[0], { catalogId: fighter.catalogId, name: fighter.name, cardType: fighter.cardType, deck: fighter.deck, flavorText: fighter.flavorText, stats: fighter.stats });
 });
 
 test("the index carries no retired First Printing card list", () => {

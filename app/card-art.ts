@@ -3,27 +3,13 @@
 import { presentationSlug, type ArtCard } from "./fighter-art";
 export { facingProps, fighterIllustrationUrl, fighterPortraitUrl, presentationSlug, type ArtCard } from "./fighter-art";
 
-// The base catalog's printed art (app/data/cards.json `image`): the fighters' cards and the canonical starters (older
-// tables and the Kata Problems deal them).
-const cardArtModules = import.meta.glob<string>("./assets/cards/{characters,starters}/*.webp", { eager: true, query: "?url", import: "default" });
-
-const CARD_ART = Object.fromEntries(Object.entries(cardArtModules).map(([path, url]) => [`/cards/${path.split("/cards/")[1]}`, url]));
-const CARD_ART_BY_CATALOG_ID = Object.fromEntries(
-  Object.entries(cardArtModules).flatMap(([path, url]) => {
-    const match = path.match(/\/(ddb-sta-core-\d{3})_/i);
-    return match ? [[match[1].toUpperCase(), url]] : [];
-  }),
-);
-
-
-// Second Printing cards share catalog IDs with the First Printing, so their art is looked up by edition.
+// Every card's printed art is the Second Printing's, by catalog ID (the First Printing's own card art is retired; a card
+// from older data with the same catalog ID shows the same picture).
 const editionArtModules = import.meta.glob<string>("./assets/editions/second-printing/*.webp", { eager: true, query: "?url", import: "default" });
 const SECOND_PRINTING_ART = new Map(Object.entries(editionArtModules).map(([path, url]) => [path.split("/").at(-1)!.replace(".webp", "").toUpperCase(), url]));
 
 export function artistUrl(card: ArtCard): string | undefined {
-  if (card.edition === "second-printing") return SECOND_PRINTING_ART.get(card.catalogId);
-  if (card.image && CARD_ART[card.image]) return CARD_ART[card.image];
-  return CARD_ART_BY_CATALOG_ID[card.catalogId];
+  return SECOND_PRINTING_ART.get(card.catalogId);
 }
 
 

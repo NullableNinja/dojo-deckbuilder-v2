@@ -9,7 +9,7 @@
     "circularGroups": 2,
     "filesInCycles": 5,
     "brokenImports": 0,
-    "firstPrintingLeftovers": 430
+    "firstPrintingLeftovers": 429
   },
   "cycles": [["engine/story/board.mjs","engine/story/effects.mjs","engine/story/spaces.mjs"],["engine/story/ledger.mjs","engine/story/saga.mjs"]],
   "brokenImports": [],
@@ -41,7 +41,7 @@
     "app/career.ts": {"lines":858,"longFunctions":["createCareerStore@462:333"],"silentCatches":8,"firstPrinting":3},
     "app/case-files.ts": {"silentCatches":2},
     "app/character-card-model.ts": {"firstPrinting":2},
-    "app/character-card.tsx": {"firstPrinting":2},
+    "app/character-card.tsx": {"firstPrinting":1},
     "app/character-cards-dev.tsx": {"firstPrinting":3},
     "app/cloud-config.ts": {"silentCatches":3},
     "app/cloud-runtime.ts": {"silentCatches":13},

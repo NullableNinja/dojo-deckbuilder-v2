@@ -4,7 +4,7 @@
 // the --pf-type-character wine. Every number carries its word. Three versions chosen by the face's own width
 // (container queries in app/character-card.css): pip under 140 px (name, badge, stats), shelf to 209 px (adds the
 // tagline and the ability in one line), read from 210 px (the ability in full). The account's card face applies:
-// Case File shows a First Printing fighter's printed card, as before; Standard Issue and Two Faces wear this face.
+// Every face (Case File, Standard Issue, Two Faces) wears this face; the First Printing's printed card art is retired.
 // Presentation only: it reads fighter data and never changes it.
 import type { CSSProperties } from "react";
 import { artistUrl, fighterIllustrationUrl } from "./card-art";
@@ -37,9 +37,6 @@ type CharacterCardProps = {
 export const characterArt = (fighter: CharacterCardData) =>
   fighterIllustrationUrl(fighter) ?? (fighter.edition === "second-printing" ? artistUrl(fighter) : undefined);
 
-/** The printed First Printing card, which the Case File face keeps showing. */
-const printedCard = (fighter: CharacterCardData) => fighter.edition === "second-printing" ? undefined : artistUrl(fighter);
-
 export function CharacterCard({ fighter, stamps = [], art, face: faceProp, lazy = true, decorative = false, className = "", style }: CharacterCardProps) {
   const worn = useCardFace();
   const face = faceProp ?? worn;
@@ -47,11 +44,6 @@ export function CharacterCard({ fighter, stamps = [], art, face: faceProp, lazy 
   const label = characterSpeech(fighter, model, stamps);
   const named = decorative ? { "aria-hidden": true } as const : { "aria-label": label };
   const loading = lazy ? "lazy" : undefined;
-  const printed = face === "case-file" ? printedCard(fighter) : undefined;
-  if (printed) return <article className={`pf-face cf-printed ${className}`} data-face="case-file" data-family="fighter" style={style} {...named}>
-    <img src={printed} alt="" loading={loading} decoding="async" />
-    {stamps.length > 0 && <span className="cf-stamps" aria-hidden="true">{stamps.map((stamp) => <b key={stamp}>{stamp}</b>)}</span>}
-  </article>;
   const { frame } = model;
   const portrait = art ?? characterArt(fighter);
   const shapes = { "--cf-badge": badgeMask(frame.badge), "--cf-icon": iconMask(frame.icon), ...style } as CSSProperties;
