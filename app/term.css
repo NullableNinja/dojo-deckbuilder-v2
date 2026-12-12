@@ -4,7 +4,7 @@
   .term { display: inline; }
   .term-word { position: relative; display: inline; padding: 0; color: inherit; background: none; border: 0; border-bottom: 2px dotted var(--pf-action-text); font: inherit; letter-spacing: inherit; text-align: inherit; text-transform: inherit; cursor: help; }
   /* An invisible pad: the tap target is 44px tall without moving the line it sits in. */
-  .term-word::after { content: ""; position: absolute; inset: -12px -4px; }
+  .term-word::after { content: ""; position: absolute; inset: -14px -4px; }
   .term-word:hover, .term-word[aria-expanded="true"] { border-bottom-style: solid; }
   .term-word:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; border-radius: 2px; }
   .term-slip { position: fixed; z-index: 70; display: grid; gap: 6px; max-width: 320px; padding: 14px 14px 6px; color: var(--pf-ink-soft); background: var(--pf-surface-raised); border: 1.5px solid var(--pf-line-strong); border-radius: 3px; box-shadow: 4px 5px 0 var(--pf-shadow-ink-color); font: 400 14px/1.45 var(--pf-sans); text-align: left; text-transform: none; letter-spacing: 0; white-space: normal; }
