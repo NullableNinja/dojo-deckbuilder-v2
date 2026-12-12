@@ -502,7 +502,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Arc Ledger (#campaigns/story/ledger)
 
-- **[polish] Ledger says chapters are Open that the picker shows Locked; brass labels low contrast** `story-11`  
+- **[polish] Ledger says chapters are Open that the picker shows Locked; brass labels low contrast** `story-11` **Fixed in mobile-fix-13 (partly: brass contrast; the ledger's Open/Locked mismatch is open).**  
   On a fresh save the Arc Ledger stamps chapters 2-4 'Open' while the chapter picker shows them 'Locked'. Separately, brass text on paper in light mode is a little faint: the ledger's 'Act I…Finale' tabs (3.8:1 at 10px), the star totals, the level-up 'boss odds' line and the bout sheet's odds figure (4.0:1).  
   _Fix:_ app/saga-ledger.tsx: derive the chapter stamp from the same sagaSpine open flags the picker uses (app/saga-arc.tsx stateOf). For contrast use --pf-brass-text (darker) instead of rgb(138,98,20) on paper for small text in light mode.  
   _Where:_ all widths, light (contrast); both themes (state mismatch)  
@@ -526,7 +526,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Card Forge (pose picker) / Card inspector
 
-- **[polish] Small sheet niggles: pose picker opens past its close button; no swipe between cards** `collection-16`  
+- **[polish] Small sheet niggles: pose picker opens past its close button; no swipe between cards** `collection-16` **Fixed in mobile-fix-13 (partly: the pose picker opens with its close in view).**  
   In phone landscape the 'Pick a pose' sheet opens scrolled down to the selected pose, so its title and close button are out of view (Escape and scrolling up still work). In the card inspector, swiping sideways on the card does not go to the next card; only the small arrows do, which is the gesture most phone players try first.  
   _Fix:_ Make the detail-modal header sticky in app/card-forge.css (.detail-modal--sheet header position: sticky; top: 0) or scroll the grid, not the sheet. In app/card-inspector.tsx reuse swipeDirection from app/pager-swipe.ts on .card-inspector-card-stage to call onPrevious/onNext.  
   _Where:_ land 844x390 (pose sheet); all phone sizes (swipe); light+dark  
@@ -534,7 +534,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Card Library, Collection, Card Forge
 
-- **[polish] Hover-only bits: tooltip-only info and sticky hover lift on tiles** `collection-14`  
+- **[polish] Hover-only bits: tooltip-only info and sticky hover lift on tiles** `collection-14` **Fixed in mobile-fix-13 (partly: no sticky hover lift; tooltip-only notes remain).**  
   The Collection score explains itself only in a hover tooltip ('Your collection score: every card, foil, finished series...'), and the Forge's prop buttons are pictures whose names appear only as a tooltip; neither can be read on a phone. Library tiles lift on :hover without a hover media guard, so after tapping a tile and closing the inspector it stays lifted.  
   _Fix:_ app/collection-page.tsx:155: make the score a Term (tap for a note) like Clearance Level. app/forge-art-desk.tsx:85: show the prop name as a caption under each picture. app/second-printing-page.css:23: wrap .sp-tile:hover in @media (hover: hover).  
   _Where:_ all touch sizes, light+dark, veteran  
@@ -566,7 +566,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Collection, Card Forge
 
-- **[polish] Brass text just under AA contrast in light mode** `collection-13`  
+- **[polish] Brass text just under AA contrast in light mode** `collection-13` **Fixed in mobile-fix-13.**  
   The brass/gold text on the paper background is 4.49:1 (needs 4.5): 'Clearance Level 14 · Collection 423' in the Collection head and 'Forge slots 0 of 2...' in My cards. The 10px 'Gold Stars' eyebrow on Improve a card is 3.79:1. Dark mode is fine.  
   _Fix:_ Darken the light-mode brass text token in app/globals.css a notch (e.g. rgb(138,98,20) to rgb(128,90,16)) or use --pf-ink-soft for those lines.  
   _Where:_ all widths, light only, veteran  
@@ -574,7 +574,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Collection, Card Forge, Card inspector
 
-- **[polish] Many real labels at 10-11px outside card faces** `collection-12`  
+- **[polish] Many real labels at 10-11px outside card faces** `collection-12` **Fixed in mobile-fix-13.**  
   Below the 12px floor on real copy (not card faces): pack picker names and counts under the bags ('Iron Wall 10/42', 11px), unlock tiles' 'Cleared for duty' (11px), level track 'Lv', '13,300 Merit', '25%/50%/75%' (11px), Booster Ticket wallet labels (11px), Forge binder 'Slot 1-5' (11px), Forge step strip 'Type / Power / Effect / Look / Finish' (11px), Forge recipe chips 'Buy / Attack' (10px), inspector 'Previous / Next' and '3 of 605' (10px), pack ceremony footer (11px). Eyebrows at 10px are app-wide and left to the shell audit.  
   _Fix:_ Raise these to 12px in app/collection-page.css (.level-node-merit, .unlock-tile small, .collection-stubs small), app/pack-counter.css (bag labels), app/card-forge.css (.forge-step labels, slot labels, recipe price chip), app/card-inspector.css:553-555 (.card-inspector-nav small/span), app/pack-ceremony.css (.pack-ceremony-actions span).  
   _Where:_ all phone widths, light+dark, veteran  
@@ -622,7 +622,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## First-match tour (Orientation Day)
 
-- **[polish] Landscape tour step 1: spotlight ring runs off the bottom** `shell-11`  
+- **[polish] Landscape tour step 1: spotlight ring runs off the bottom** `shell-11` **Fixed in mobile-fix-13.**  
   In phone landscape the first tour step highlights the player's panel, but the ring around it runs past the bottom of the screen (318-396 of 390), so the highlighted thing is partly hidden. The note, Next, Pause and Skip are all on screen and 44px. Portrait 360/375/390 and tablet are fine.  
   _Fix:_ app/tour/spotlight-geometry.ts: clamp ring rects to the viewport (inset 4px) and scroll the target into view before drawing in short viewports.  
   _Where:_ land 844x390, light + dark  
@@ -630,7 +630,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Free-for-All mat (tablet)
 
-- **[polish] Tablet: Free-for-All target chips are 60x39 and hang over the opponent** `modes-14`  
+- **[polish] Tablet: Free-for-All target chips are 60x39 and hang over the opponent** `modes-14` **Fixed in mobile-fix-13 (partly: 44px chips).**  
   On tablet the opponent chips under the score bar are 39px tall (under 44) with only a portrait and HP number, and they hang over the opponent's belt badge.  
   _Fix:_ ffa-ring.css .hud-target: min-height 44px; on tablet show the short name as well; offset the hanging .hud-targets strip so it does not cover .fighter-belt-badge (or place it inside the enemy column header).  
   _Where:_ tablet 820x1180, light + dark  
@@ -646,7 +646,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Home Bulletin / floating TOP button
 
-- **[polish] Bulletin is swipe-only with no position cue; TOP button sits over content** `shell-9`  
+- **[polish] Bulletin is swipe-only with no position cue; TOP button sits over content** `shell-9` **Fixed in mobile-fix-13.**  
   On phones the Bulletin turns into a sideways swipe strip of 3-4 notes with only a peek of the next note as a hint: no dots, count or arrows, and no way to move with buttons. The floating 'TOP' button (bottom right, above the bar) covers the peeking note's button on Home and row chevrons on Settings.  
   _Fix:_ app/bulletin-board.tsx: add a '1 of 4' counter or dots plus prev/next buttons (44px) under the cork on phones; app/globals.css:1237 .back-to-top: hide it on hub pages under ~2.5 screens, or give pages bottom padding so it never overlaps the last content.  
   _Where:_ w360-w430 + land, light + dark  
@@ -686,7 +686,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Phone mat: card inspector
 
-- **[polish] First card inspector of a match takes up to 0.9s** `mat-14`  
+- **[polish] First card inspector of a match takes up to 0.9s** `mat-14` **Fixed in mobile-fix-13.**  
   The first time you tap a fighter or a card's Read during a match, the inspector takes 0.4-0.9 seconds to appear, with no pressed state or spinner. After that it opens in about 0.1 seconds. It can feel like the tap didn't register.  
   _Fix:_ Preload the card-inspector chunk when the mat mounts (app/card-inspector.tsx through lazy-with-retry, e.g. call the import on idle after the face-off), or show the button's pressed state until it opens.  
   _Where:_ 375x667 and 844x390, dark (any theme).  
@@ -718,7 +718,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Settings > Your saves, Home, Desk
 
-- **[polish] Row subtitles cut off with '…' at phone widths** `shell-8`  
+- **[polish] Row subtitles cut off with '…' at phone widths** `shell-8` **Fixed in mobile-fix-13.**  
   Settings rows and summary rows are forced onto one line, so their helpful second line is clipped: 'Move your progress as one…', 'Dojo record · White Dipl…', '0 Merit · 150 to Clearanc…' (Your saves), '13,300 Merit · 2,300 to Clearance L…' (Home record row); Desk tile notes clip at two lines ('pick o…', 'Rival…').  
   _Fix:_ app/settings-record.css:70 .settings-row span: drop white-space: nowrap / text-overflow on phones (allow 2 lines); same for the Home dojo-record row; app/shell.css:199 .desk-tile-copy small: -webkit-line-clamp 3 on phones, or shorten the notes.  
   _Where:_ w360, se, w390; light + dark  
@@ -742,7 +742,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Tablet mat (820x1180, desk table layout)
 
-- **[polish] Tablet mat: squeezed centre panel, clipped ability text, 26px Inspect tabs** `mat-12`  
+- **[polish] Tablet mat: squeezed centre panel, clipped ability text, 26px Inspect tabs** `mat-12` **Fixed in mobile-fix-13 (partly: 44px Inspect hit area).**  
   On a tablet the match uses the desktop table. The centre 'Opponent field' panel squeezes its cards to 'Foot… Drill ST…'. The opponent's registered-ability text is cut off at the panel's bottom with no ellipsis. The status chips clip ('MODIFY SPE'). The small Inspect tabs over each hand card are 65x26, though the whole card is also tappable.  
   _Fix:_ In the tablet layout (quick-duel-hand.css / playtest.css .battle-versus-hud area), give the opponent-field strip its own full-width row under the clash area. Add line-clamp with an ellipsis to the registered-ability text. Make the qd-hand-card-inspect tab at least 44px tall, or drop it, since the face opens the card.  
   _Where:_ 820x1180 light and dark, veteran.  
