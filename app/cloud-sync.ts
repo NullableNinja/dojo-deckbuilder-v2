@@ -48,6 +48,19 @@ export function cloudSaveOf(records: Record<string, string>, stamps: SaveStamps,
 }
 
 /** A cloud save is untrusted input too: the shape the database enforces, checked again on the way in. */
+/** The save envelope's version this build writes and reads. */
+export const CLOUD_SAVE_VERSION = 1;
+
+/**
+ * A cloud row in a newer envelope than this build's: it is never overwritten here (this build may not understand it);
+ * the sync stops as "outdated" until the page is reloaded onto the newer build. An unreadable row of this version or
+ * an older one may still be replaced.
+ */
+export function isNewerCloudSave(value: unknown): boolean {
+  const save = value as { format?: unknown; version?: unknown } | null;
+  return Boolean(save) && typeof save === "object" && save!.format === "paper-fu-profile" && typeof save!.version === "number" && save!.version > CLOUD_SAVE_VERSION;
+}
+
 export function isCloudSave(value: unknown): value is CloudSave {
   const save = value as CloudSave;
   if (!save || save.format !== "paper-fu-profile" || save.version !== 1 || typeof save.savedAt !== "string") return false;
@@ -141,6 +154,7 @@ export async function syncOnce(backend: CloudBackend, device: SyncDevice, { atte
   for (let attempt = 0; attempt < attempts; attempt += 1) {
     let remote: Awaited<ReturnType<CloudBackend["load"]>>;
     try { remote = await backend.load(); } catch (error) { return { status: thrownFailure(error), applied: [...applied] }; }
+    if (remote && isNewerCloudSave(remote.save)) return { status: "outdated", applied: [...applied] };
     const remoteSave = remote && isCloudSave(remote.save) ? remote.save : null;
     const { records, stamps } = device.read();
     if (isNewerCareer(records[CAREER]) || isNewerCareer(remoteSave?.keys[CAREER])) return { status: "outdated", applied: [...applied] };
