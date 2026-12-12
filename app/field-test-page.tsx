@@ -34,6 +34,7 @@ import { TimesheetMeter } from "./timesheet-meter";
 import { useAutoContinue, type AutoContinue } from "./use-auto-continue";
 import { logBeforeReel } from "./auto-continue";
 import { ChainTicker, handFloorNote, liveLine, OrdersLog, OrdersSheet, OrdersTally, StopCard } from "./ladder-orders-ui";
+import { currentWorldFlags } from "./world-state.ts";
 
 type Card = { catalogId: string; name: string; cardType: string; stats?: Record<string, string> };
 const CARDS = (cardsJson as unknown as { cards: Card[] }).cards;
@@ -231,7 +232,7 @@ export function FieldTestPage() {
     save({ ...run, commended: true });
   }, [run?.id, run?.status]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const freshRun = (fighterId: string) => newRun(fighterId, newRunSeed(), undefined, references(saved.best).bonusHp, currentForgeFive());
+  const freshRun = (fighterId: string) => newRun(fighterId, newRunSeed(), undefined, references(saved.best).bonusHp, currentForgeFive(), [...currentWorldFlags()]);
   // Run it back: after a run on orders, the same fighter straight onto orders again, while the Timesheet has room.
   const runItBack = run && run.status !== "active" && run.orderLog?.length && chain.handFloor >= 1 && !careerStore.timesheet()?.full
     ? () => { setCommendation(null); chain.runItBack(freshRun(run.fighterId)); }

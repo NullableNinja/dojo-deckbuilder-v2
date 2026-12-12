@@ -20,6 +20,9 @@ const parry = {
       id: "parry-1", noticeboard: "Sign-up sheet by the mats", tornPage: { id: "torn-parry-1-dish", title: "The Dish, Itemized", text: "A page torn from a ledger: 'One casserole dish, orange, with lid. Lid: on loan.' The loan has no end date." }, title: "The Dish", campaign: "DDB-CHR-CORE-001", node: "001-chapter-1", withOpening: true, backdrop: "break-room-sink",
       titleCard: "campaigns/001/001-chapter-1", cast: ["DDB-CHR-CORE-001", "DDB-CHR-CORE-014"],
       fights: ["DDB-CHR-CORE-012", "DDB-CHR-CORE-029"], elite: "DDB-CHR-CORE-006", boss: "DDB-CHR-CORE-014",
+      // The first chapter is gentle (the owner, Dec 11: stuck on hard early fights): its elite and boss play at the
+      // lowest difficulty, so a weak player wins it about four times in five.
+      eliteDifficulty: "student", bossDifficulty: "student",
       objective: { kind: "collect", count: 3, label: "Take three witness statements", reward: [{ kind: "deskItem.add", offer: 2 }] },
       mutations: [
         { onLap: 2, label: "A spare table appears by the hatch", effects: [{ kind: "board.plant", tileKind: "treasure", ahead: [3, 9] }] },
@@ -44,6 +47,17 @@ const parry = {
       fights: ["DDB-CHR-CORE-029", "DDB-CHR-CORE-005"], elite: "DDB-CHR-CORE-014", boss: "DDB-CHR-CORE-023",
       objective: { kind: "key", count: 3, label: "Find the archive key, then two invoices behind its door", reward: [{ kind: "token.add", token: "reroll" }, { kind: "maxHp", amount: 3 }] },
       mutations: [{ onLap: 2, label: "The canteen restocks", effects: [{ kind: "board.plant", tileKind: "shop", ahead: [2, 8] }] }],
+      // World Changes (framework §1.3). DRAFT COPY: the writers' pass replaces the headline and body.
+      worldChanges: [{
+        id: "wc-invoices-everywhere", when: "win",
+        bulletin: { headline: "WX-19 invoices are now issued Department-wide.", body: "Draft: after the terminal business, every desk has a stack of WX-19s. The cubicle maze is papered with them." },
+        effects: [
+          { kind: "flag.set", flag: "world.wx19-everywhere" },
+          { kind: "location.variant", location: "office-cubicle-maze", variant: "invoices-taped" },
+          { kind: "jobBoard.add", contracts: ["job-world-wx19-refund"], flag: "world.wx19-everywhere" },
+          { kind: "home.pin" },
+        ],
+      }],
       // A figure-8: the lower lobe climbs to the hub at the middle, the loop goes round the upper lobe (the canteen) and
       // comes back down past the hub; the hub's wing cuts up through the middle of the upper lobe, the records room sits in
       // the lower lobe.
@@ -62,6 +76,15 @@ const parry = {
       fights: ["DDB-CHR-CORE-012", "DDB-CHR-CORE-005"], elite: "DDB-CHR-CORE-023", boss: "DDB-CHR-CORE-033",
       objective: { kind: "exact", count: 1, label: "Land exactly on the Front Desk", reward: [{ kind: "card.add", pool: "market", offer: 3 }] },
       mutations: [{ onLap: 2, label: "The mats are rolled out again", effects: [{ kind: "board.plant", tileKind: "training", ahead: [2, 6] }] }],
+      // DRAFT COPY: the writers' pass replaces the headline and body.
+      worldChanges: [{
+        id: "wc-falling-class-audit", when: "win",
+        bulletin: { headline: "Falling Class is now audited.", body: "Draft: someone has asked who signed the Falling Class register. The Corporate Ladder has a new stop about it." },
+        effects: [
+          { kind: "flag.set", flag: "world.falling-class-audit" },
+          { kind: "ladder.eventAdd", events: ["world-falling-class-audit"], flag: "world.falling-class-audit" },
+        ],
+      }],
       // Two loops: one tall loop round the hall, crossed by the corridor, so the class downstairs and the first-aid room
       // upstairs are each a loop; the corridor skips the upstairs.
       board: {
@@ -126,9 +149,50 @@ const bento = {
         ],
       },
     },
-    { id: "bento-2", status: "planned", title: "Paid Instruction", tease: "The terminal calls a free meal a combat buff.", node: "023-chapter-2" },
-    { id: "bento-3", status: "planned", title: "The Ladle", tease: "Parry wants her ladle in his pot.", node: "023-chapter-3" },
-    { id: "bento-4", status: "planned", title: "Three Staff", tease: "The kitchen is returned to its staff.", node: null },
+    // Chapters 2-4 are cut from Bento's v1 campaign (chapter 2, chapter 3 and its ending) with generated boards. Copy
+    // invented here starts with "Draft:" (Torn Pages, the goal); the writers' package replaces them (docs/story/story-package-guide.md).
+    {
+      id: "bento-2", noticeboard: "Kitchen noticeboard", tornPage: { id: "torn-bento-2-envelope", title: "A Sponsor's Envelope", text: "Draft: an unopened sponsor envelope, singed at one corner. Broski says it was like that when he got it." }, title: "The Cool Lunch", campaign: "DDB-CHR-CORE-023", node: "023-chapter-2", backdrop: "canteen-tray-return-conveyor",
+      titleCard: "campaigns/023/023-chapter-2", cast: ["DDB-CHR-CORE-023", "DDB-CHR-CORE-012"],
+      fights: ["DDB-CHR-CORE-029", "DDB-CHR-CORE-005"], elite: "DDB-CHR-CORE-033", boss: "DDB-CHR-CORE-012",
+      objective: { kind: "collect", count: 3, label: "Draft: take three temperature readings", reward: [{ kind: "maxHp", amount: 3 }, { kind: "token.add", token: "reroll" }] },
+      mutations: [{ onLap: 2, label: "The hob is turned up", effects: [{ kind: "board.plant", tileKind: "hazard", ahead: [2, 7] }] }],
+      board: {
+        topology: "ring-wings",
+        ring: ["start", "boss-gate", "event", "witness*", "bout", "story:open", "event^", "crossroads", "treasure", "shortcut>t14", "hazard", "bout", "event", "shop", "witness*", "story:mid", "event^", "rest", "bout", "event", "treasure", "story:pre-boss", "rest", "event"],
+        wings: [{ at: 7, rejoin: 11, theme: "kitchen", label: "The hot line", tiles: ["event", "elite", "witness*", "training", "treasure"] }],
+      },
+    },
+    {
+      id: "bento-3", noticeboard: "Queue noticeboard", tornPage: { id: "torn-bento-3-recipe", title: "Recipe Card, Classified", text: "Draft: a recipe card stamped CLASSIFIED. Under the stamp: rice, water, patience, and 'feed whoever is in front of you.'" }, title: "The Last Free Serving", campaign: "DDB-CHR-CORE-023", node: "023-chapter-3", backdrop: "canteen-tray-return-conveyor",
+      titleCard: "campaigns/023/023-chapter-3", cast: ["DDB-CHR-CORE-023", "DDB-CHR-CORE-001"],
+      fights: ["DDB-CHR-CORE-012", "DDB-CHR-CORE-029"], elite: "DDB-CHR-CORE-014", boss: "DDB-CHR-CORE-001",
+      objective: { kind: "key", count: 3, label: "Draft: find the recipe box key, then two receipts behind its door", reward: [{ kind: "deskItem.add", offer: 2 }] },
+      mutations: [{ onLap: 2, label: "The queue reaches the door", effects: [{ kind: "board.plant", tileKind: "event", ahead: [2, 8] }] }],
+      board: {
+        topology: "figure-8",
+        ring: ["start", "boss-gate", "event", "crossroads", "key:run.recipe-key*", "bout", "story:open", "crossroads", "event^", "hazard", "treasure", "event", "witness", "bout", "rest", "event", "shop", "story:mid", "event", "shortcut>t22", "event", "rest", "bout", "story:pre-boss", "event^", "treasure"],
+        wings: [
+          { at: 3, rejoin: 6, theme: "archive", label: "The recipe cupboard", toward: [40, 76], tiles: ["door:run.recipe-key", "witness*", "elite", "witness*"] },
+          { at: 7, rejoin: 12, theme: "front-desk", label: "The donation jar line", via: [[56, 30], [48, 18]], tiles: ["event", "rest", "treasure", "event"] },
+        ],
+      },
+    },
+    {
+      id: "bento-4", noticeboard: "Staff room corkboard", tornPage: { id: "torn-bento-4-receipt", title: "The First FREE Receipt", text: "Draft: a receipt marked FREE, the first of the night. Bento meant to frame it. This one is the spare." }, title: "Three Staff", campaign: "DDB-CHR-CORE-023", node: null, canonId: "bento-ending", backdrop: "canteen-tray-return-conveyor",
+      cast: ["DDB-CHR-CORE-023", "DDB-CHR-CORE-006"], fights: ["DDB-CHR-CORE-005", "DDB-CHR-CORE-033"], elite: "DDB-CHR-CORE-014", boss: "DDB-CHR-CORE-006",
+      defeat: [{ kind: "narration", delivery: "night_book", text: "Entry. The fine print held another night. Mr. Bento washed every pot anyway." }],
+      objective: { kind: "collect", count: 3, label: "Draft: hire three staff before closing", reward: [{ kind: "hp", amount: "full" }, { kind: "deskItem.add", offer: 2 }] },
+      mutations: [{ onLap: 2, label: "Closing time is called", effects: [{ kind: "board.plant", tileKind: "rest", ahead: [2, 8] }] }],
+      board: {
+        topology: "two-loops",
+        ring: ["start!", "boss-gate", "event", "bout", "story:open", "treasure", "event^", "hazard", "event", "crossroads", "witness*", "rest", "bout", "event", "shop", "treasure", "event^", "witness*", "event", "rest", "event", "story:mid", "crossroads", "shortcut>t26", "rest", "event", "bout", "story:pre-boss", "event", "witness"],
+        wings: [
+          { at: 9, rejoin: 21, theme: "kitchen", label: "The back kitchen", via: [], tiles: ["event", "witness", "hazard", "event", "rest"] },
+          { at: 22, rejoin: 26, theme: "front-desk", label: "The till", toward: [66, 64], tiles: ["event", "elite", "training", "rest"] },
+        ],
+      },
+    },
   ],
 };
 
@@ -145,7 +209,8 @@ export const DEMO = {
       rude: { label: "Rude", text: "Word gets around: opponents start with 1 more HP until a rest.", bout: { seat: "opponent", hp: 1 } },
       caught: { label: "Caught", text: "The Sensei saw: opponents start with 2 more HP until a rest.", bout: { seat: "opponent", hp: 2 } },
     },
-    rules: { levels: [6, 14, 24, 36, 50, 66, 84], xp: { lapBonus: 5 } },
+    rules: { levels: [6, 14, 24, 36, 50, 66, 84], xp: { lapBonus: 5 }, // Each lap's first dealt event is uncommon or better (SM2-070: no lap without one).
+      pityAfter: 0 },
   },
   acts: ["I"],
   arcs: [parry, bento],

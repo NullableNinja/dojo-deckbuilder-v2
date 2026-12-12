@@ -57,3 +57,4 @@ next-env.d.ts
 
 # Python bytecode from the card art scripts
 __pycache__/
+.story-audit/

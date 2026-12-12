@@ -12,6 +12,7 @@ import mailroomArt from "./assets/locations/backdrops/pneumatic-records-transfer
 import officeArt from "./assets/locations/backdrops/office-cubicle-maze.webp";
 import storyArt from "./assets/locations/backdrops/corporate-conference-room.webp";
 import "./mobile-dojo-home.css";
+import { currentWorldFlags } from "./world-state.ts";
 
 type HomeLead = {
   route: SiteRoute;
@@ -85,7 +86,7 @@ function Today({ storyUrl, storyFighterId }: { storyUrl: string; storyFighterId:
   const review = readReview();
   const left = attemptsLeft(review);
   const { bossId } = reviewFor(review.week);
-  const board = boardFor();
+  const board = boardFor(undefined, currentWorldFlags());
   const done = completedOn();
   const open = board.filter((contract) => !done.has(contract.id));
   // A locked mode keeps its card as a teaser: the caption says when it opens, and the card opens its gate.

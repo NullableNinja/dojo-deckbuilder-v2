@@ -4,7 +4,7 @@
 // same bout again gives the same result. Loaded only when Watch is pressed,
 // so the board never carries the match runtime.
 import { useMemo } from "react";
-import { reelBeats, type HpSnapshot } from "./bout-reel";
+import { reelBeats, type HpSnapshot, type ReelStatus } from "./bout-reel";
 import { BoutReelDialog } from "./bout-reel-dialog";
 import type { ArtCard } from "./card-art";
 import { sagaCard, sagaNames } from "./saga-assets";
@@ -16,12 +16,34 @@ function watchBout(bout: SagaBout, key: string) {
   const { session, game } = sagaBoutSession(bout, sagaTable(), { kind: SAGA_EVENT, id: key });
   const hpNow = (): [number, number] => [game.players[0].hp, game.players[1].hp];
   const start = hpNow();
+  const startStatus = statusOf(game);
   const snapshots: HpSnapshot[] = [];
-  playToEnd(session, game, () => snapshots.push({ events: game.events.length, hp: hpNow() }));
+  playToEnd(session, game, () => snapshots.push({ events: game.events.length, hp: hpNow(), status: statusOf(game) }));
   return {
-    beats: reelBeats({ events: game.events, snapshots, start, winner: game.winner, reason: game.reason }), start,
+    beats: reelBeats({ events: game.events, snapshots, start, winner: game.winner, reason: game.reason }), start, startStatus,
     maxHp: [game.players[0].maxHp, game.players[1].maxHp] as [number, number],
     result: outcomeOf(game),
+  };
+}
+
+type StatusGame = {
+  players: { beltIndex?: number; hand: unknown[]; trainingStripes?: { held?: number } }[];
+  definition?: { progression?: { belts?: { name?: string; id?: string }[] } };
+  currentLocation?: { name?: string } | null;
+  momentum?: (seat: unknown) => number;
+  comboRules?: { momentum?: { cap?: number } } | null;
+};
+
+/** The status strip's facts now (SM2-132): Belts and stripes, Momentum when the printing has it, location, hands. */
+function statusOf(raw: unknown): ReelStatus {
+  const game = raw as StatusGame;
+  const belts = game.definition?.progression?.belts ?? [];
+  const beltOf = (seat: number) => { const belt = belts[game.players[seat].beltIndex ?? 0]; return belt?.name ?? belt?.id ?? "White"; };
+  const momentum = game.comboRules && game.momentum ? [game.momentum(game.players[0]), game.momentum(game.players[1])] as [number, number] : null;
+  return {
+    belts: [beltOf(0), beltOf(1)], stripes: [game.players[0].trainingStripes?.held ?? 0, game.players[1].trainingStripes?.held ?? 0],
+    momentum, momentumCap: momentum ? game.comboRules?.momentum?.cap ?? null : null,
+    location: game.currentLocation?.name ?? null, hands: [game.players[0].hand.length, game.players[1].hand.length],
   };
 }
 
@@ -32,5 +54,5 @@ export default function SagaWatch({ bout, boutKey, place, onDone }: { bout: Saga
   const watched = useMemo(() => watchBout(bout, boutKey), [bout, boutKey]);
   return <BoutReelDialog beats={watched.beats} start={watched.start} place={place} cardName={sagaNames.card} eyebrow={`Story Mode · watching · ${place}`}
     fighters={[reelFighter(bout.protagonistId, watched.maxHp[0]), reelFighter(bout.opponentId, watched.maxHp[1])]}
-    onClose={() => onDone(watched.result)} />;
+    startStatus={watched.startStatus} onClose={() => onDone(watched.result)} />;
 }

@@ -13,6 +13,7 @@ import type { ForgeFiveHand, ForgeSpec } from "./forge-five.ts";
 import { FIGHTERS, afterBout, applyEffects, canAfford as kitCanAfford, cardName, dealCardOffers, dealEffects, dealFinds, describeEffects, equipmentFor, grantReroll as kitGrantReroll, offerRng, rerollsAt, rerollsLeft as kitRerollsLeft, seatPosition, settleGamble, shreddable as kitShreddable, spendReroll, stepRng, stepUp, takeOfferInto, type Boon, type Dealt, type Effects, type Offer } from "./run-kit.ts";
 import { saveStorage } from "./save-store.ts";
 import type { OrderLogEntry, StandingOrders } from "./ladder-orders.ts";
+import { worldAllows } from "../engine/world-flags.mjs";
 
 export type { Boon, Offer } from "./run-kit.ts";
 export { cardName } from "./run-kit.ts";
@@ -28,6 +29,8 @@ export type FieldRun = {
   stop: number; hp: number; maxHp: number;
   added: string[]; removed: string[]; focus: number; equipment: string[];
   bouts: BoutRecord[]; picks: string[]; status: "active" | "won" | "lost";
+  /** The Story Mode World Changes set when the run began (engine/world-flags.mjs): gated event stops may be dealt. */
+  worldFlags?: string[];
   /** Spare Uniforms left: a knockout spends one and retries the bout at half HP (content/field-test.json). */
   spares?: number;
   /** Max HP added at the start by Department references (content/field-test.json references). */
@@ -71,10 +74,10 @@ const rngFor = (run: Pick<FieldRun, "seed">, stop: number, salt = 0) => stepRng(
  * `bonusHp`: Max HP from Department references (referenceHp), granted at the start of the run. `forge`: the Forge Five
  * that join this run's Markets (app/forge-five.ts), or null; the run keeps its own copy.
  */
-export function newRun(fighterId: string, seed: number, now = new Date().toISOString(), bonusHp = 0, forge: ForgeFiveHand | null = null): FieldRun {
+export function newRun(fighterId: string, seed: number, now = new Date().toISOString(), bonusHp = 0, forge: ForgeFiveHand | null = null, worldFlags: string[] = []): FieldRun {
   const hp = config.startingHp + Math.max(0, bonusHp);
   const specs = forge?.on ? structuredClone(forge.specs) : [];
-  return { version: 1, id: `field-${seed}`, seed, fighterId, startedAt: now, stop: 0, hp, maxHp: hp, references: Math.max(0, bonusHp), rerolls: config.rerollsPerRun, rerolled: {}, plan: config.plan, eventsSeen: [], added: [], removed: [], focus: 0, equipment: [], bouts: [], picks: [], status: "active", spares: config.spareUniforms ?? 0, forge: specs.length ? { specs } : null };
+  return { version: 1, id: `field-${seed}`, seed, fighterId, startedAt: now, stop: 0, hp, maxHp: hp, references: Math.max(0, bonusHp), rerolls: config.rerollsPerRun, rerolled: {}, plan: config.plan, eventsSeen: [], added: [], removed: [], focus: 0, equipment: [], bouts: [], picks: [], status: "active", spares: config.spareUniforms ?? 0, forge: specs.length ? { specs } : null, ...(worldFlags.length ? { worldFlags: [...worldFlags] } : {}) };
 }
 
 /** The Forge Five every bout of this run brings: the copy taken when it started. */
@@ -195,7 +198,8 @@ export function recordBout(run: FieldRun, { stop, won, hpAfter, opponentId, auto
 
 // ---------- Office Incidents ----------
 
-type IncidentConfig = { id: string; title: string; text: string; choices: { label: string; effects: Effects }[] };
+/** `requires: { worldFlag }`: an event stop a Story Mode World Change adds (framework §1.3); dealt only in a run begun after it. */
+type IncidentConfig = { id: string; title: string; text: string; choices: { label: string; effects: Effects }[]; requires?: { worldFlag?: string | string[] } };
 export type Incident = { id: string; title: string; text: string; choices: { label: string; summary: string; effects: Dealt }[] };
 const INCIDENTS = config.events as IncidentConfig[];
 
@@ -203,9 +207,12 @@ const INCIDENTS = config.events as IncidentConfig[];
 export function incidentFor(run: FieldRun): Incident | null {
   const stop = currentStop(run);
   if (!stop || stop.kind !== "event") return null;
-  const fresh = INCIDENTS.filter((incident) => !(run.eventsSeen ?? []).includes(incident.id));
+  // The World Changes this run began with (kept on the run, so a reload deals the same stop).
+  const flags = new Set(run.worldFlags ?? []);
+  const open = INCIDENTS.filter((incident) => worldAllows(incident.requires, flags));
+  const fresh = open.filter((incident) => !(run.eventsSeen ?? []).includes(incident.id));
   const rng = rngFor(run, run.stop, 4);
-  const incident: IncidentConfig = rng.pick(fresh.length ? fresh : INCIDENTS)!;
+  const incident: IncidentConfig = rng.pick(fresh.length ? fresh : open)!;
   return { id: incident.id, title: incident.title, text: incident.text, choices: incident.choices.map((choice: IncidentConfig["choices"][number]) => { const effects = dealEffects(run, choice.effects, rng, "first-printing"); return { label: choice.label, summary: describeEffects(effects), effects }; }) };
 }
 

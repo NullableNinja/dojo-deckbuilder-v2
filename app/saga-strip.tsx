@@ -22,7 +22,7 @@ export function SagaStrip({ chapterLabel, strip, objective, gate, loan, onMenu }
       {onMenu && <button type="button" className="saga-icon-button" onClick={onMenu} aria-label="Chapter menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg></button>}
     </div>
     <dl className="saga-strip-facts">
-      <div className="is-hp" style={{ "--share": hpShare } as CSSProperties}><dt>HP</dt><dd>{strip.hp}<small>/{strip.maxHp}</small></dd></div>
+      <div className={`is-hp${hpShare <= 0.35 ? " is-low" : ""}`} style={{ "--share": hpShare } as CSSProperties}><dt>HP</dt><dd>{strip.hp}<small>/{strip.maxHp}</small></dd></div>
       <div className="is-level" style={{ "--share": xpShare } as CSSProperties}><dt>Level</dt><dd>{strip.level}<small>{strip.nextLevelAt ? ` · ${strip.xp}/${strip.nextLevelAt} XP` : " · max"}</small></dd></div>
       <div><dt>Receipts</dt><dd>{strip.receipts}</dd></div>
       <div><dt>Rerolls</dt><dd>{strip.tokens.reroll ?? 0}</dd></div>
