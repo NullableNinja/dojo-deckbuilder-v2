@@ -22,15 +22,13 @@ export function GuidedToursSettings() {
   const modes = useModeAccess();
   return <section className="settings-section paper-stack" aria-labelledby="guided-tours-title">
     <div className="settings-section-heading"><div><span className="eyebrow">Guided tours</span><h2 id="guided-tours-title">Show me again</h2><p>Step-by-step tours light up what to press and explain it as you go. Replay one any time; you can pause or skip it at every step.</p></div></div>
-    <ul className="guided-tours">{TOURS.map((tour) => {
+    {/* A tour in a mode the player has not opened yet is not listed: it arrives with its mode (decision 257, app/mode-reveal.tsx). */}
+    <ul className="guided-tours">{TOURS.filter((tour) => !TOUR_MODES[tour.id] || modes.forMode(TOUR_MODES[tour.id])?.open !== false).map((tour) => {
       const start = TOUR_STARTERS[tour.id];
-      // A tour in a mode the player has not opened yet waits for it, like the mode's own page (decision 257).
-      const mode = TOUR_MODES[tour.id] ? modes.forMode(TOUR_MODES[tour.id]) : null;
-      const locked = mode && !mode.open;
       return <li key={tour.id}>
         <div className="guided-tour-copy"><b>{tour.title}</b><small>{tour.summary}</small></div>
-        <span className="guided-tour-status">{locked ? `Opens at Clearance Level ${mode.level}` : STATUS_WORDS[record[tour.id]?.status ?? "unseen"]}</span>
-        {start && !locked && <button type="button" className="button ghost" onClick={start} aria-label={`Show me again: ${tour.title}`}>Show me again</button>}
+        <span className="guided-tour-status">{STATUS_WORDS[record[tour.id]?.status ?? "unseen"]}</span>
+        {start && <button type="button" className="button ghost" onClick={start} aria-label={`Show me again: ${tour.title}`}>Show me again</button>}
       </li>;
     })}</ul>
   </section>;
