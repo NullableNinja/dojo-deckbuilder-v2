@@ -122,8 +122,10 @@ const WATCHED_STYLE = "balanced";
  * replaying prefixes: the fewest decisions after which the game holds the beat's event (`eventIndex`). Every decision
  * before the cut is filed as Auto's (watched at `speed` when faster than 1x), every one after it as the player's, so the
  * payroll pays in proportion to the share played by hand (SM2-138). `event` is what the mat files the result under.
+ * `before` is a bout handed back to Ringside (handBackSession): its decisions up to the hand-back keep the hands that
+ * made them (a span played by hand stays the player's), and only the decisions since are Auto's.
  */
-export function takeOverSave(session: EngineSession, eventIndex: number, { speed = 1, event }: { speed?: number; event?: SavedSession["setup"]["event"] } = {}): SavedSession | null {
+export function takeOverSave(session: EngineSession, eventIndex: number, { speed = 1, event, before }: { speed?: number; event?: SavedSession["setup"]["event"]; before?: HandedBack } = {}): SavedSession | null {
   const saved = session.save();
   const setup = { ...saved.setup, humanSeats: [0], ...(event ? { event } : {}) };
   const reached = (count: number) => {
@@ -136,8 +138,14 @@ export function takeOverSave(session: EngineSession, eventIndex: number, { speed
   const cut = low;
   const decisions = saved.decisions.slice(0, cut);
   const rate = Math.floor(speed);
-  const watched = rate > 1 && cut ? { speeds: Object.fromEntries(decisions.map((_, index) => [String(index), rate])) } : undefined;
-  const control = [{ at: 0, seat: 0, controller: { kind: "auto" as const, style: WATCHED_STYLE } }, { at: cut, seat: 0, controller: { kind: "person" as const } }];
+  const from = before && before.at <= cut ? before.at : 0;
+  const earlierSpeeds = from ? Object.fromEntries(Object.entries(before?.watched?.speeds ?? {}).filter(([index]) => Number(index) < from)) : {};
+  const newSpeeds = rate > 1 ? Object.fromEntries(decisions.slice(from).map((_, index) => [String(from + index), rate])) : {};
+  const speeds = { ...earlierSpeeds, ...newSpeeds };
+  const unwatched = (before?.watched?.unwatched ?? []).filter((index) => index < from);
+  const watched = Object.keys(speeds).length || unwatched.length ? { ...(Object.keys(speeds).length ? { speeds } : {}), ...(unwatched.length ? { unwatched } : {}) } : undefined;
+  const earlier = from ? (before?.control ?? []).filter((entry) => entry.at < from) : [];
+  const control = [...earlier, { at: from, seat: 0, controller: { kind: "auto" as const, style: WATCHED_STYLE } }, { at: cut, seat: 0, controller: { kind: "person" as const } }];
   const save: SavedSession = { format: 1, setup, decisions, control, ...(watched ? { watched } : {}) };
   const check = EngineSession.restore(save);
   return check && check.game.winner === null ? save : null;
@@ -150,6 +158,9 @@ export function takeOverSave(session: EngineSession, eventIndex: number, { speed
  * session, the events and round at the hand-back (the reel resumes there), and the turns the player played by hand,
  * which the receipt keeps as theirs.
  */
+/** Where a bout was handed back from the mat: the decision it was handed back at, and who made the decisions before it. */
+export type HandedBack = { at: number; control?: SavedSession["control"]; watched?: SavedSession["watched"] };
+
 export function handBackSession(saved: SavedSession) {
   const onMat = EngineSession.restore(saved);
   if (!onMat || onMat.game.winner !== null) return null;
@@ -158,7 +169,8 @@ export function handBackSession(saved: SavedSession) {
   const session = EngineSession.restore({ format: 1, setup: { ...saved.setup, humanSeats: [] }, decisions: saved.decisions }, watchPolicy(saved.setup.difficulty ?? "certified"));
   if (!session) return null;
   const game = session.game as EngineGame & { reason: string; events: ReelEvent[] };
-  return { session, game, fromEvent: game.events.length, round: game.round, handTurns };
+  const before: HandedBack = { at: saved.decisions.length, control: saved.control, watched: saved.watched };
+  return { session, game, fromEvent: game.events.length, round: game.round, handTurns, before };
 }
 
 /** The receipt of a handed-back bout: the turns played by hand are the player's, the rest Auto's, watched at `watch`. */
