@@ -25,8 +25,8 @@ setup panel shows it under the card. The notable ones:
 - **Dojo Door's** "use Flow" means no Flow draw.
 
 Everything is written against the current catalog, **v2.3, 597 entries** (`app/data/cards.json`), and the status rules in
-`docs/status-effects-rules.md`, including its **guardrails (section 6)**. The v1.7 audit merge is explained in
-`docs/v1.7-audit-response.md`.
+`docs/status-effects-rules.md`, including its **guardrails (section 6)**. The v1.7 audit outcome is decision 89 in
+`docs/owner-decisions.md`.
 
 ---
 

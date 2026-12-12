@@ -44,7 +44,7 @@ test("the spot picker is dev only: its page exists, is not indexed, and no produ
   assert.ok(existsSync("spot-picker.html"));
   assert.match(readFileSync("spot-picker.html", "utf8"), /noindex/);
   const config = readFileSync("vite.config.ts", "utf8");
-  assert.match(config, /input: mode === "offline" \? undefined : \{ main: "index.html", playground: "playground\/index.html" \}/);
+  assert.match(config, /input: mode === "offline" \? undefined : \{ main: "index.html" \}/);
   assert.ok(!config.includes("spot-picker"));
   for (const file of ["app/main.tsx", "app/App.tsx", "index.html"].filter(existsSync)) assert.ok(!readFileSync(file, "utf8").includes("spot-picker"), file);
 });

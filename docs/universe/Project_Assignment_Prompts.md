@@ -115,7 +115,7 @@ Constraints: Preserve stable catalog IDs, existing JSON schema and saves; one de
 You own UNI-09 — Boss dossier and encounter design.
 Role: ChatGPT. Repository: NullableNinja/dojo-deckbuilder-v2. Verify current HEAD and assigned branch; read AGENTS.md.
 Read the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Expand ten existing profiles and proposed new antagonists into full dossiers, authored dialogue, unique phase hooks and Arsenal themes.
-Relevant files: content/cards.json; docs/boss-blitz-review.md; expansion.json bosses
+Relevant files: content/cards.json; docs/boss-blitz-review.md (retired; in git history); expansion.json bosses
 Dependencies: UNI-04, UNI-08.
 Acceptance: Existing IDs and flavor retained; distinct phase motivations; no numeric rules represented as approved; no filler.
 Constraints: Preserve stable catalog IDs, existing JSON schema and saves; one deterministic engine; no factions, no mandatory new art; keep proposed material distinct from implemented mechanics. Never edit generated projections as source. Work only on this assignment; no production merge without founder approval. Return exact changes, commit or patch, actual tests, blockers, decisions and next steps.

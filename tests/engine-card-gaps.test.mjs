@@ -10,7 +10,7 @@ import { readFileSync } from "node:fs";
 import { loadGameData } from "../engine/rules-loader.mjs";
 import { createSecondPrintingData, SecondPrintingGame } from "../engine/second-printing-game.mjs";
 import { inspectCardProgram, inspectProgram, LIMIT_KEYWORDS, normalizeLimit } from "../engine/effect-program.mjs";
-import { keywords as authoredKeywords } from "../redesign/shared-effects/standard.mjs";
+import { keywords as authoredKeywords } from "../scripts/card-authoring/standard.mjs";
 
 const read = (file) => JSON.parse(readFileSync(new URL(`../content/editions/second-printing/${file}`, import.meta.url), "utf8"));
 const livePack = { cards: read("cards.json").cards, programs: read("effects.json").programs, statuses: read("statuses.json") };

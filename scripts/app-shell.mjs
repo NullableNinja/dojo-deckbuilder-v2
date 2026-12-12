@@ -58,7 +58,7 @@ export function withContentSecurityPolicy(html, options) {
 
 /**
  * Every script and style the game page can load: the entry chunk named `entry` and everything it imports, at once or
- * lazily, with their stylesheets. Other pages of the build (the playground) are left out. `bundle` is Rollup's.
+ * lazily, with their stylesheets. Any other entry of the build is left out. `bundle` is Rollup's.
  */
 export function shellAssets(bundle, entry = "main") {
   const chunks = Object.values(bundle).filter((output) => output.type === "chunk");

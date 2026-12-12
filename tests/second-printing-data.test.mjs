@@ -9,7 +9,7 @@ import { editionAttackTags, programReasons } from "../engine/second-printing-gam
 const read = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"));
 const dir = "content/editions/second-printing";
 const manifest = read(`${dir}/manifest.json`), cards = read(`${dir}/cards.json`).cards, effects = read(`${dir}/effects.json`).programs, coverage = read(`${dir}/coverage.json`);
-const source = readFileSync(new URL("../redesign/combat-v3/published-models.json", import.meta.url), "utf8");
+const source = readFileSync(new URL("../content/editions/second-printing/source/published-models.json", import.meta.url), "utf8");
 
 test("the pack matches the current card models (rerun node scripts/build-second-printing.mjs when this fails)", () => {
   assert.equal(manifest.sha256, createHash("sha256").update(source).digest("hex"));
