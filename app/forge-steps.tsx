@@ -201,7 +201,7 @@ export type FinishProps = {
   five: BinderEntry[];
   openSlots: number;
   onSwapOut: (uid: string) => void;
-  /** Why the Market cannot take it (not ready, or a printing that leaves forged cards out), or null. */
+  /** Why the Market cannot take it (not ready, or a design that needs reforging for the Second Printing), or null. */
   blockedBy: string | null;
   /** What changed against the saved card, when editing one. */
   changes: string[] | null;

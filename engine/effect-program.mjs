@@ -25,13 +25,18 @@ const FIGHTER_TARGETS = new Set(["self", "opponent"]);
 /** "Each opposing active fighter": every opponent still in play (host.opponentIds), never a teammate or a bench. */
 const ALL_OPPONENTS = "allOpponents";
 const OP_KEYS = new Set(["trigger", "action", "target", "amount", "status", "conditions", "limit", "options", "then", "else", "duration", "id", "nativeEffect"]);
-const OP_DURATIONS = new Set(["thisStrike", "thisAttack", "firstStrike", "currentStrike", "afterThisStrike", "nextAttackThisTurnFirstStrike", "boundPendingAttackFirstStrike", "afterCombat"]);
+const OP_DURATIONS = new Set(["thisStrike", "thisAttack", "firstStrike", "currentStrike", "afterThisStrike", "nextAttackThisTurnFirstStrike", "boundPendingAttackFirstStrike", "afterCombat", "nextAttack", "thisRound"]);
 /** Durations that belong to one action and target only (anything else under them is a different rule). */
 const DURATION_SHAPES = {
   // "Your next Attack this turn gets +N on its first strike": a bonus that waits for the next Attack, gone at your Hide.
   nextAttackThisTurnFirstStrike: (op) => op.action === "modifyAttackPower" && (op.target ?? "self") === "self",
   // "The first strike of that Attack gets -N": a Reaction's change to the Attack it answers.
   boundPendingAttackFirstStrike: (op) => op.action === "modifyAttackPower" && op.target === "opponent",
+  // "Your next Attack gets +N Power" / "the opponent's next Attack gets -N Power": held on that fighter until the next
+  // Attack they make, whichever turn it comes in (the Card Forge's "power up your next Attack" and "weaken").
+  nextAttack: (op) => op.action === "modifyAttackPower" && ["self", "opponent"].includes(op.target ?? "self") && !op.options,
+  // "Gain +N Speed until the end of the round": a Speed change that ends with the round.
+  thisRound: (op) => op.action === "modifySpeed" && (op.target ?? "self") === "self",
   // "Draw N after combat" / "refund that 1 Focus after combat": it waits for the strike to finish.
   afterCombat: (op) => op.action === "draw" || (op.action === "gainFocus" && op.amount > 0 && op.options?.refundOnly === true),
 };
@@ -940,6 +945,12 @@ const ACTION_RULES = {
     if (!from.length || from.some((zone) => !["hand", "discard"].includes(zone))) reasons.push(`destroyJunk from ${op.options?.from}`);
   },
   modifyAttackPower: (op, reasons) => strikeModifier(op, reasons, "modifyAttackPower"),
+  // "Gain +N Speed until the end of the round" (closed list: gainSpeed n): only for the round, only your own fighter.
+  modifySpeed: (op, reasons) => {
+    if (op.options !== undefined) reasons.push("modifySpeed options");
+    if (!Number.isInteger(op.amount) || op.amount === 0) reasons.push("modifySpeed amount");
+    if (op.duration !== "thisRound") reasons.push(`modifySpeed duration ${op.duration}`);
+  },
   modifyGuard: (op, reasons) => {
     const extra = only(op.options, ["component", "floor", "duration", "nativeEffect"]);
     if (extra.length) reasons.push(`modifyGuard option ${extra.join(", ")}`);
@@ -1498,6 +1509,7 @@ export function describeOps(ops) {
       case "gainFocus": return `gain ${n} Focus`;
       case "heal": return `recover ${n} HP`;
       case "loseHP": return `lose ${n} HP`;
+      case "modifySpeed": return `${op.amount < 0 ? "" : "+"}${n} Speed this round`;
       case "applyStatus": return op.target === "opponent" ? `apply ${n} ${op.status}${whose}` : `gain ${n} ${op.status}`;
       case "removeStatus": return `remove ${n === "all" ? "all" : n} ${op.status}`;
       case "choice": return op.options?.kind === "restrictActions" ? `no ${op.options.actions.map((action) => ({ playAttack: "Attacks", playKata: "Katas", normalReversal: "Reversals" })[action]).join(" or ")} for a while` : "choose";
@@ -2568,6 +2580,8 @@ function step(run, task, queue) {
       break;
     }
     case "modifyAttackPower": {
+      // Held on the fighter until their next Attack, whichever turn it comes in: no strike needed now.
+      if (op.duration === "nextAttack") { host.holdNextAttackPower(run, targetId(run, op.target), amount); break; }
       if (!onPrintedStrike(run, op)) break;
       if (op.options?.amountFormula !== undefined) { host.modifyAttackPower(run, op, formulaAmount(run, op.options), "strike"); break; }
       // "+1 per item exhausted this way, maximum +3": a count a Combo bound before playing the Attack.
@@ -2587,6 +2601,7 @@ function step(run, task, queue) {
       break;
     }
     case "modifyGuard": host.modifyGuard(run, op, amount); break;
+    case "modifySpeed": host.modifySpeed(run, targetId(run, op.target), amount); break;
     case "piercing": if (onPrintedStrike(run, op)) host.piercing(run, amount, STRIKE_SCOPES[op.options?.scope]); break;
     // "Repeat its strike exactly once": the host reads the rider as the Attack is played (its strikes follow then).
     case "repeatStrike": break;

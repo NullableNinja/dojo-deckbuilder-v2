@@ -6,7 +6,6 @@
 // chapter. Presentation and save progress only: no new rules or effects. A chapter plays on its act's terms (data
 // `acts[].chapters`: difficulty and opponent HP), and a lost chapter's retry may carry the Care Package house rule.
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { createPortal } from "react-dom";
 import { trapTab } from "./focus-trap";
 import cardsJson from "./data/cards.json";
 import { fighterIllustrationUrl } from "./card-art";
@@ -22,6 +21,7 @@ import { CarePackageAsk } from "./care-package-parts";
 import "./story-runner.css";
 import { useShellHold } from "./shell-busy-hooks";
 import { LeadOn } from "./result-primary";
+import { LAYER, TopLayer } from "./top-layer";
 
 type Card = { catalogId: string; name: string; cardType: string };
 const CHARACTERS = new Map((cardsJson as unknown as { cards: Card[] }).cards.filter((card) => card.cardType === "Character").map((card) => [card.catalogId, card]));
@@ -114,7 +114,7 @@ export function StoryScene({ scripts, template = "standard", label, onDone, onCa
   // On the page body: inside an animated result panel a fixed overlay would be confined to (and on a long phone
   // result, centred far below) that panel, which reads as a blank screen. `data-pager-ignore`: a tap or swipe here
   // belongs to the scene, never to a pager the scene was opened from (the Night Book's tabs, an act's tabs).
-  return createPortal(<div className="story-scene" data-template={template} data-pager-ignore="" role="dialog" aria-modal="true" aria-label={label} tabIndex={-1} ref={dialog} onKeyDown={onKey} onClick={(event) => { if (event.target === event.currentTarget) next(); }}>
+  return <TopLayer rank={LAYER.page}><div className="story-scene" data-template={template} data-pager-ignore="" role="dialog" aria-modal="true" aria-label={label} tabIndex={-1} ref={dialog} onKeyDown={onKey} onClick={(event) => { if (event.target === event.currentTarget) next(); }}>
     {/* A printed page of the story. Its text is written to be read as subtitles when the narrator is voiced. */}
     <div className={showArtwork ? "story-card has-scene-art" : "story-card"} onClick={next}>
       {showArtwork && <img className="story-scene-art" key={artwork} src={artwork} width={1920} height={1080} alt="" decoding="async"
@@ -138,7 +138,7 @@ export function StoryScene({ scripts, template = "standard", label, onDone, onCa
       <button type="button" className="button ghost" onClick={finish}>Skip</button>
       <button type="button" className="button primary" onClick={next} autoFocus>{at + 1 >= frames.length ? "Continue" : "Next"} <span aria-hidden="true">→</span></button>
     </div>
-  </div>, document.body);
+  </div></TopLayer>;
 }
 
 // ---------- Chapters ----------
