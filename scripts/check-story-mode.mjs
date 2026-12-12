@@ -3,8 +3,9 @@
 //   npm run story:check -- --sim 200    also plays every playable chapter from 200 seeds and checks the sim bands
 import { readFileSync } from "node:fs";
 import { loadStoryModeContext, storyModeProblems } from "./story-mode-check.mjs";
-import { loadCatalog, loadPackage, loadRefs, packageIds } from "./story-package-fs.mjs";
+import { PACKAGES_DIR, loadCatalog, loadPackage, loadRefs, packageIds } from "./story-package-fs.mjs";
 import { checkPackage, topologyReport } from "../engine/story/package-check.mjs";
+import { checkScriptMds } from "./story-script.mjs";
 import { indexPackage } from "../engine/story/package.mjs";
 import { bandFailures, simulateMany } from "../engine/story/sim.mjs";
 
@@ -23,7 +24,11 @@ const simAt = process.argv.indexOf("--sim");
 const simRuns = simAt >= 0 ? Number(process.argv[simAt + 1]) || 200 : 0;
 for (const id of packageIds(".")) {
   const raw = loadPackage(id, ".");
-  const { errors, warnings } = checkPackage(raw, refs);
+  const checked = checkPackage(raw, refs);
+  // Chapters written as script.md: each parses, and its script.json (what the game reads) is the same script.
+  const markdown = checkScriptMds(`${PACKAGES_DIR}/${id}`, ".");
+  const errors = [...checked.errors, ...markdown.errors];
+  const warnings = [...checked.warnings, ...markdown.warnings];
   for (const line of errors) console.log(`error ${line}`);
   for (const line of warnings) console.log(`warning ${line}`);
   const events = (raw.events.global?.length ?? 0) + Object.values(raw.events.acts).flat().length + raw.chapters.reduce((sum, entry) => sum + (entry.events?.length ?? 0), 0);

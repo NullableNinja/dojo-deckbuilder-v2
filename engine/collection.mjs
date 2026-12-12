@@ -49,6 +49,13 @@ export function validateClearanceRules(rules, timesheetRules = null) {
   for (const [id, weight] of Object.entries(weights)) if (!(typeof weight === "number" && weight >= 0 && weight <= 1)) errors.push(`clearance weight ${id}: must be in [0, 1]`);
   const required = ["hand", "watched", ...Object.keys(timesheetRules?.sources ?? {})];
   for (const id of required) if (weights[id] === undefined) errors.push(`clearance: no weight for ${id}`);
+  const bySpeed = rules.watchedBySpeed ?? {};
+  for (const [speed, weight] of Object.entries(bySpeed)) {
+    if (!(Number(speed) >= 1)) errors.push(`clearance watchedBySpeed ${speed}: speed must be a number from 1`);
+    if (!(typeof weight === "number" && weight >= 0 && weight <= (weights.watched ?? 1))) errors.push(`clearance watchedBySpeed ${speed}: must be in [0, watched]`);
+  }
+  const speeds = Object.keys(bySpeed).map(Number).sort((a, b) => a - b);
+  if (speeds.some((speed, index) => index > 0 && bySpeed[speed] > bySpeed[speeds[index - 1]])) errors.push("clearance watchedBySpeed: a faster speed must not count more");
   if (rules.handOffFullCreditShare !== undefined && !(rules.handOffFullCreditShare >= 0 && rules.handOffFullCreditShare <= 1)) errors.push("clearance: handOffFullCreditShare must be in [0, 1]");
   return errors;
 }
@@ -386,7 +393,10 @@ export function createEconomy(packs, cards, stamps = null) {
         .filter((key) => !foils.has(key) && stampsOf(state.usage?.[key], ladder).some((rung) => rung.id === conversion.stampedFrom)).length;
       wallet = addWallet(wallet, foilDraw.currency, Math.ceil(progressed / Math.max(1, conversion.cardsPerSheet ?? 1)));
     }
-    return { ...base, merit: Math.max(state.merit, merit), wallet, levelFloor: Math.max(Number(state.levelFloor) || 1, oldLevel), keptRoster: [...new Set([...base.keptRoster, ...kept])].sort() };
+    // The level and the share of the way to the next are kept. A track that needs more Merit for that raises it; one
+    // that needs less keeps the rest as Merit only, so lifetime Merit (and Petty Cash) never drops.
+    const meritOnly = (Number(state.meritOnly) || 0) + Math.max(0, state.merit - merit);
+    return { ...base, merit: Math.max(0, merit), meritOnly, wallet, levelFloor: Math.max(Number(state.levelFloor) || 1, oldLevel), keptRoster: [...new Set([...base.keptRoster, ...kept])].sort() };
   }
 
   /**
@@ -652,10 +662,11 @@ export function createEconomy(packs, cards, stamps = null) {
     const autoTurns = Math.min(turns, Math.max(0, Math.floor(Number(control?.autoTurns) || 0)));
     if (!earn.autoPlay || !turns || !autoTurns) return { rate: 1, ticketsPaid: true, line: null };
     const unwatchedTurns = Math.min(autoTurns, Math.max(0, Math.floor(Number(control?.unwatchedTurns) || 0)));
+    const watchedSpeeds = readWatchedSpeeds(control?.watchedSpeeds, autoTurns - unwatchedTurns);
     const self = (turns - autoTurns) / turns;
     const floor = Math.min(1, Math.max(0, earn.autoPlay.allAutoMeritShare));
     const rate = floor + (1 - floor) * self;
-    return { rate, floor, ticketsPaid: self >= (earn.autoPlay.ticketsNeedSelfShare ?? 0), line: { id: "auto-share", merit: 0, tickets: 0, stubs: 0, turns, autoTurns, rate, ...(unwatchedTurns ? { unwatchedTurns } : {}) } };
+    return { rate, floor, ticketsPaid: self >= (earn.autoPlay.ticketsNeedSelfShare ?? 0), line: { id: "auto-share", merit: 0, tickets: 0, stubs: 0, turns, autoTurns, rate, ...(unwatchedTurns ? { unwatchedTurns } : {}), ...(watchedSpeeds ? { watchedSpeeds } : {}) } };
   }
 
   /**
@@ -673,7 +684,8 @@ export function createEconomy(packs, cards, stamps = null) {
     const watched = (autoShare.floor * (autoTurns - unwatchedTurns)) / turns / autoShare.rate;
     const unwatched = (autoShare.floor * unwatchedTurns) / turns / autoShare.rate;
     const handedOff = unwatchedTurns > 0 && handTurns / turns < (clearanceRules?.handOffFullCreditShare ?? 0);
-    return handedOff ? { hand: 0, watched, unwatched: unwatched + hand } : { hand, watched, unwatched };
+    const watchedWeight = watchedTurnsWeight(autoTurns - unwatchedTurns, autoShare.line.watchedSpeeds);
+    return handedOff ? { hand: 0, watched, unwatched: unwatched + hand, watchedWeight } : { hand, watched, unwatched, watchedWeight };
   }
 
   /** How much of each line was earned without the player watching, by a match's control shares. */
@@ -683,6 +695,23 @@ export function createEconomy(packs, cards, stamps = null) {
   /** The share of a source's Merit that counts toward the Clearance Level (1 for everything without rules). */
   const clearanceWeight = (source) => (clearanceRules ? clearanceRules.weights[source] ?? 1 : 1);
   /**
+   * The share of watched Auto's Merit that counts at `speed` (packs.json earnRules.clearance.watchedBySpeed): the
+   * listed speed at or below it, else `weights.watched`. Faster watching counts less, so watching never out-levels
+   * playing per minute.
+   */
+  function watchedWeightAt(speed) {
+    const table = clearanceRules?.watchedBySpeed ?? {};
+    const listed = Object.keys(table).map(Number).filter((listedSpeed) => listedSpeed <= speed).sort((a, b) => b - a)[0];
+    return listed !== undefined ? table[listed] : clearanceWeight("watched");
+  }
+  /** The average weight of `watched` Auto turns, `speeds` of them ({ [speed]: turns }) watched faster than 1x. */
+  function watchedTurnsWeight(watched, speeds) {
+    if (watched <= 0) return watchedWeightAt(1);
+    const fast = Object.entries(speeds ?? {}).map(([speed, turns]) => [Number(speed), Math.min(watched, turns)]);
+    const fastTurns = fast.reduce((sum, [, turns]) => sum + turns, 0);
+    return (Math.max(0, watched - fastTurns) * watchedWeightAt(1) + fast.reduce((sum, [speed, turns]) => sum + turns * watchedWeightAt(speed), 0)) / Math.max(watched, fastTurns);
+  }
+  /**
    * Set each line's `counted`: the Merit of it that counts toward the Clearance Level. `before[i]` is the line's Merit
    * before the Timesheet trimmed it and `parts[i]` the part of that earned without the player (charged to `source`);
    * what the Timesheet paid of that part counts at the source's weight, the attended rest at the hand and watched
@@ -690,7 +719,8 @@ export function createEconomy(packs, cards, stamps = null) {
    */
   function countLines(lines, before, parts, shares, source) {
     const attendedShares = shares.hand + shares.watched;
-    const attendedWeight = attendedShares > 0 ? (shares.hand * clearanceWeight("hand") + shares.watched * clearanceWeight("watched")) / attendedShares : clearanceWeight("hand");
+    const watchedWeight = shares.watchedWeight ?? watchedWeightAt(1);
+    const attendedWeight = attendedShares > 0 ? (shares.hand * clearanceWeight("hand") + shares.watched * watchedWeight) / attendedShares : clearanceWeight("hand");
     lines.forEach((line, index) => {
       const unattendedPaid = Math.max(0, parts[index] - (before[index] - line.merit));
       const attended = Math.max(0, line.merit - unattendedPaid);
@@ -707,8 +737,23 @@ export function createEconomy(packs, cards, stamps = null) {
   /** A career paid `totals`: the counted part moves the level, the rest is kept as Merit only (lifetime Merit, Petty Cash). */
   const credit = (state, totals) => ({ merit: state.merit + totals.counted, meritOnly: (Number(state.meritOnly) || 0) + totals.meritOnly });
 
-  /** The split a receipt keeps: turns, Auto turns, and the unwatched ones when there were any. */
-  const receiptControl = ({ turns, autoTurns, unwatchedTurns }) => ({ turns, autoTurns, ...(unwatchedTurns ? { unwatchedTurns } : {}) });
+  /** The split a receipt keeps: turns, Auto turns, and the unwatched and fast-watched ones when there were any. */
+  const receiptControl = ({ turns, autoTurns, unwatchedTurns, watchedSpeeds }) => ({ turns, autoTurns, ...(unwatchedTurns ? { unwatchedTurns } : {}), ...(watchedSpeeds ? { watchedSpeeds } : {}) });
+
+  /**
+   * A receipt's { [speed]: turns } for Auto turns watched faster than 1x (data: whole speeds above 1, whole counts), at
+   * most `watched` turns in all, fastest first. Null when there are none.
+   */
+  function readWatchedSpeeds(raw, watched) {
+    if (!raw || typeof raw !== "object") return null;
+    let room = Math.max(0, watched);
+    const kept = {};
+    for (const [speed, count] of Object.entries(raw).filter(([speed]) => Number(speed) > 1).sort((a, b) => Number(b[0]) - Number(a[0]))) {
+      const turns = Math.min(room, Math.max(0, Math.floor(Number(count) || 0)));
+      if (turns > 0) { kept[String(Number(speed))] = turns; room -= turns; }
+    }
+    return Object.keys(kept).length ? kept : null;
+  }
 
   // ---- Paid Time Off (engine/paid-time-off.mjs): banked while away, spent only by hand play -------------------------
   /** The bank and its rules, for Home and the "While you were out" slip (null without Paid Time Off rules). */

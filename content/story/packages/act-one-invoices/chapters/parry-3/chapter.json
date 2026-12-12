@@ -133,6 +133,15 @@
             "world-falling-class-audit"
           ],
           "flag": "world.falling-class-audit"
+        },
+        {
+          "kind": "banter.add",
+          "lines": [
+            "world-audit-gramma-1",
+            "world-audit-parry-1",
+            "world-audit-steve-1"
+          ],
+          "flag": "world.falling-class-audit"
         }
       ]
     }
