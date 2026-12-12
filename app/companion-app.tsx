@@ -16,7 +16,7 @@ import { MobileDojoHome } from "./mobile-dojo-home";
 import { ModeGate, packsLockedAt, useModeAccess } from "./mode-gate";
 import { awaitingReveal } from "./mode-reveal";
 import { ModeRevealMount, useRevealRecord } from "./mode-reveal-stage";
-import { ReprintedCardsMount } from "./reprinted-cards";
+import { reprintNoteMayBeOwed } from "./reprinted-cards-gate";
 import { DeferredCeremonyMount } from "./deferred-ceremony-mount";
 import type { ModeAccess } from "./mode-unlocks";
 import { facingProps } from "./fighter-art";
@@ -66,6 +66,8 @@ import { prefetchMatchTables } from "./match-tables";
 const PlaytestView = lazyWithRetry(() => import("./playtest"));
 // "While you were out" and "Before you go" (docs/offline-play.md): a background helper, loaded after the page paints.
 // A failed load shows nothing rather than the new-version notice: the reports simply wait for the next visit.
+// The reprinted-cards note and its renamed-card list load only on a device that may owe it (app/reprinted-cards-gate.ts).
+const ReprintedCardsMount = lazy(() => import("./reprinted-cards").then((module) => ({ default: module.ReprintedCardsMount })).catch(() => ({ default: (_props: { route: SiteRoute }) => null })));
 const AwayLane = lazy(() => import("./away-lane").catch(() => ({ default: (_props: { quiet?: boolean }) => null })));
 const DailyBoutPage = lazyWithRetry(() => import("./daily-bout-ui"));
 const ReplayPage = lazyWithRetry(() => import("./replay-page"));
@@ -660,7 +662,7 @@ export default function CompanionApp() {
     <DeferredCeremonyMount />
     <ModeRevealMount route={route} onNavigate={goRoute} onToast={pushToast} />
     {/* "Your cards were reprinted", once, on a quiet Home after the unlock reveal has nothing left to show. */}
-    <ReprintedCardsMount route={route} />
+    {reprintNoteMayBeOwed() && <Suspense fallback={null}><ReprintedCardsMount route={route} /></Suspense>}
     <SignInReminder progress={reminderProgress} badgeRef={userMenuButtonRef} onSignIn={openSignIn} onToast={pushToast} />
     {/* A bout handed to Auto plays on here, above whatever page you are on, and its result waits here
         (docs/auto-battle-reel-plan.md §3.1). Right after the top bar, so it comes early in the tab order. */}
