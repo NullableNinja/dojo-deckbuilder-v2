@@ -296,3 +296,33 @@ test("every new record is listed in the save manifest", () => {
   const listed = new Set(SAVE_RECORDS.map((spec) => `${spec.area}:${spec.name}`));
   for (const name of ["local:paper-fu-celebrated-series-v1", "visit:paper-fu-collection-filter", "visit:paper-fu-pack-counter-series"]) assert.ok(listed.has(name), name);
 });
+
+import { packReveal } from "../app/pack-reveal.ts";
+test("the pack that completes an already-claimed series shows no wallet reward it does not pay", () => {
+  const series = firstSeries(fresh()).id;
+  const last = seriesCards(series).at(-1);
+  const almost = fileSeries(fresh(), series, 1);
+  const paidNow = economy.claimCard(almost, last).state;
+  assert.ok(packReveal(paidNow, series, [last], [], almost.claimedSeries).completion.rewards.some((reward) => reward.kind === SHEET), "a first completion shows its Foil Sheets");
+
+  const preClaimed = { ...almost, claimedSeries: [...(almost.claimedSeries ?? []), series] };
+  const after = economy.claimCard(preClaimed, last).state;
+  assert.equal(after.wallet[SHEET] ?? 0, preClaimed.wallet[SHEET] ?? 0, "nothing is paid twice");
+  const { completion } = packReveal(after, series, [last], [], preClaimed.claimedSeries);
+  assert.ok(completion, "the series is still complete");
+  assert.ok(!completion.rewards.some((reward) => reward.kind === SHEET), "no Foil Sheet certificate for a reward that was not paid");
+});
+
+test("the ownership filter is one value for the visit: the Series tab and its open sheet never drift apart", async () => {
+  const filter = await import("../app/collection-filter.ts");
+  assert.equal(typeof filter.subscribeOwnershipFilter, "function", "every view of the filter can follow a change made in another");
+  const seen = [];
+  const stop = filter.subscribeOwnershipFilter(() => seen.push(filter.currentOwnershipFilter()));
+  filter.chooseOwnershipFilter("foil");
+  assert.deepEqual(seen, ["foil"], "the preview behind the sheet hears the sheet's choice");
+  assert.equal(filter.currentOwnershipFilter(), "foil");
+  stop();
+  filter.chooseOwnershipFilter("all");
+  assert.deepEqual(seen, ["foil"]);
+  assert.match(readFileSync(new URL("../app/collection-filter.ts", import.meta.url), "utf8"), /useSyncExternalStore\(subscribeOwnershipFilter, currentOwnershipFilter/);
+});
