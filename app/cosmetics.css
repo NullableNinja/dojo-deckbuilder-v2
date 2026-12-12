@@ -27,7 +27,9 @@
 .wardrobe-row ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
 .wardrobe-item { width: 100%; height: 100%; min-height: 44px; display: grid; justify-items: center; align-content: start; gap: 6px; padding: 10px; border: 2px solid var(--pf-line-strong); border-radius: 4px; color: var(--pf-ink); background: var(--pf-surface-raised); text-align: center; cursor: pointer; }
 .wardrobe-item.is-on { border-color: var(--pf-action); box-shadow: 4px 4px 0 var(--pf-action); }
-.wardrobe-item.is-locked { cursor: not-allowed; opacity: .55; }
+/* Locked: the swatch fades, the name and how to unlock stay full strength (2.4:1 at .55 opacity; mobile audit collection-9). */
+.wardrobe-item.is-locked { cursor: not-allowed; border-style: dashed; }
+.wardrobe-item.is-locked > :first-child { opacity: .45; filter: grayscale(1); }
 .wardrobe-item:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
 .wardrobe-item small { color: var(--pf-ink-soft); font-size: 12px; line-height: 1.3; }
 .wardrobe-item .cosmetic-back { width: 84px; aspect-ratio: 5 / 7; }

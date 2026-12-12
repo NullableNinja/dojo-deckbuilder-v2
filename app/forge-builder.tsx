@@ -168,7 +168,9 @@ export function ForgeBuilder(props: BuilderProps) {
   // builder (Start, + New card, a recipe, Continue) takes the button that was tapped away: the question gets the focus.
   useEffect(() => {
     if (first.current) { first.current = false; landFocus(heading.current); return; }
-    window.scrollTo({ top: 0, behavior: "auto" });
+    // "instant", not "auto": the page's smooth scroll-behavior would still be easing up when the how-to scrolls the
+    // step's lit control into view, and land it under the fixed Back/Next dock (mobile audit collection-1).
+    window.scrollTo({ top: 0, behavior: "instant" });
     heading.current?.focus({ preventScroll: true });
   }, [step, onePage]);
   const latest = useRef(props);

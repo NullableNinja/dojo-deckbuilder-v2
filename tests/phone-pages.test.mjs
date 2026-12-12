@@ -171,3 +171,19 @@ test("mobile audit batch 6: compact notes on phones, the Building Notice says it
   assert.doesNotMatch(slip, /lstop-notice__title/, "the line already names the notice");
   assert.match(slip, /aria-label=\{`Building Notice: \$\{title\}`\}/);
 });
+
+test("mobile audit batch 7: the phone mat, reference pages and Collection keep real text at 12px and nothing cut", () => {
+  const mat = read("app/phone-mat.css");
+  for (const rule of [".phone-mat .pm-status", ".phone-mat .pm-focus small", ".phone-mat .pm-belt", ".phone-mat .pm-round small", ".phone-mat .pm-dock-status span", ".phone-mat .pm-incoming span"]) {
+    const line = mat.split("\n").find((entry) => entry.startsWith(`${rule} {`));
+    assert.ok(line, rule);
+    assert.doesNotMatch(line, /\b(7|8|9|10|11)px/, `${rule} has no sub-12px type (mat-3)`);
+  }
+  assert.match(mat, /\.phone-mat \.pm-hud-row \{ display: flex; flex-wrap: wrap;/, "status chips wrap, never cut (mat-4)");
+  assert.match(read("app/fundamentals.css"), /\.exam-file \.page-tabs button small \{ display: block; color: currentColor; opacity: \.8; font-size: 12px;/);
+  assert.match(read("app/cosmetics.css"), /\.wardrobe-item\.is-locked > :first-child \{ opacity: \.45; filter: grayscale\(1\); \}/);
+  assert.doesNotMatch(read("app/cosmetics.css"), /\.wardrobe-item\.is-locked \{[^}]*opacity/, "locked text keeps full contrast (collection-9)");
+  assert.match(read("app/second-printing-page.tsx"), /<div className="sp-filter-row">/, "the Library's chips share one sideways row (collection-4)");
+  assert.match(read("app/forge-builder.tsx"), /window\.scrollTo\(\{ top: 0, behavior: "instant" \}\);/, "the step jump ends before the how-to scrolls (collection-1)");
+  assert.match(read("app/card-forge.css"), /html:has\(main\.forge-page \.forge-dock\.is-fixed\) \{ scroll-padding-bottom: 128px; \}/);
+});

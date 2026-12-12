@@ -142,11 +142,13 @@ export function SecondPrintingPage({ embedded = false, cardId, binder }: { embed
     </header>
     <div className="sp-filters">
       <label className="sp-search"><span>Search the proofs</span><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Name, rules or tag" /></label>
+      <div className="sp-filter-row">
       <div className="sp-families" role="group" aria-label="Card family">
         {FAMILIES.map(([id, label]) => <button key={id} type="button" className={family === id ? "is-active" : ""} aria-pressed={family === id} onClick={() => setFamily(id)}>{label}</button>)}
       </div>
       <button type="button" className={`sp-playable${playableOnly ? " is-active" : ""}`} aria-pressed={playableOnly} disabled={!running} onClick={() => setPlayableOnly((value) => !value)}>Playable in matches</button>
       <OwnershipFilterChips value={ownershipFilter} onChange={setOwnershipFilter} />
+      </div>
     </div>
     {cards && <p className="sp-count" aria-live="polite">{filtered.length} {filtered.length === 1 ? "card" : "cards"}</p>}
     <ul className="sp-grid">
