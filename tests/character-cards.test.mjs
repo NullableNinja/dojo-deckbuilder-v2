@@ -110,7 +110,8 @@ test("the face text keeps the 10 px floor in its stylesheet", () => {
 
 test("every place a fighter is shown as a card wears the character face, and the result never shows the old printed card", () => {
   const places = {
-    "app/quick-duel-table.tsx": "result certificate and the mat's fighter inspector",
+    "app/quick-duel-table.tsx": "the mat's fighter inspector",
+    "app/match-result.tsx": "the match result (the player's own fighter)",
     "app/playtest.tsx": "legacy result certificate and the Play dossier",
     "app/play-setup-parts.tsx": "the Play fighter picker",
     "app/personnel-page.tsx": "the Personnel file",
@@ -122,11 +123,15 @@ test("every place a fighter is shown as a card wears the character face, and the
     "app/card-face.tsx": "any Second Printing fighter dealt to CardFace",
   };
   for (const [file, place] of Object.entries(places)) assert.match(read(file), /<CharacterCard\b/, `${place} (${file}) uses the character card`);
-  for (const file of ["app/quick-duel-table.tsx", "app/playtest.tsx"]) {
+  for (const file of ["app/playtest.tsx"]) {
     const source = read(file);
     const frame = source.slice(source.indexOf('className="victory-art-frame"'), source.indexOf('className="victory-art-frame"') + 300);
     assert.doesNotMatch(frame, /artistUrl|<img/, `${file}: the winner is the character card, not the printed raster`);
     assert.match(frame, /Official winner/);
   }
+  // The match result shows the player's own fighter, win or lose (docs/design/result-page/plan.md), never a raster.
+  const result = read("app/match-result.tsx");
+  assert.match(result, /<CharacterCard fighter=\{me\.character/);
+  assert.doesNotMatch(result, /artistUrl/);
   assert.match(read("app/saga-arc.tsx"), /stamps=\{\["Story loan"\]\}/, "Story Mode's lead wears its Story loan stamp");
 });

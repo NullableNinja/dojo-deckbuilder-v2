@@ -1626,6 +1626,7 @@ test("Phase 4 wave 30: Lanyard Hook Kick gets +1 when the target spends Tempo on
     const me = toYell(game);
     const defender = game.players[1 - me.id];
     me.tempo = false; defender.tempo = tempo; defender.speed = me.speed + 5;
+    game.turnOrder = [defender.id, me.id]; game.turnOrderSpeeds = { [defender.id]: 1, [me.id]: 0 }; // goes first, Tempo +1
     const guard = give(game, defender.id, "DDB-STA-CORE-010");
     attack(game, give(game, me.id, "DDB-ATK-CORE-056"), { defense: guard.instanceId });
     return { attack: lastAttack(game).attack, spent: !defender.tempo };
@@ -1638,6 +1639,7 @@ test("Phase 4 wave 30: Lanyard Hook Kick gets +1 when the target spends Tempo on
     const me = toYell(game);
     const defender = game.players[1 - me.id];
     me.tempo = tempo; me.speed = defender.speed + 5; defender.tempo = false;
+    game.turnOrder = [me.id, defender.id]; game.turnOrderSpeeds = { [me.id]: 1, [defender.id]: 0 }; // goes first, Tempo +1
     for (let index = 0; index < 5; index += 1) me.deck.push(game.cardInstance(data.byId.get("DDB-STA-CORE-001")));
     attack(game, give(game, me.id, "DDB-ATK-CORE-068"));
     return { hand: me.hand.length, rush: game.statusStacks(me, "Rush Order") };

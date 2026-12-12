@@ -1291,7 +1291,8 @@
 .fight-log-groups h3 { margin: 0 0 6px; color: var(--mat-green); font-family: var(--display); font-size: 15px; }
 .fight-log-dialog .fight-log-groups ol { max-height: none; overflow: visible; }
 
-/* End-of-duel certificate. */
+/* End-of-duel certificate of the legacy live mat (app/playtest.tsx). The engine mat's result is app/match-result.tsx.
+   Mat tokens only, so the light and dark mats both follow, and the scrim is the dimmed canvas, never a green tint. */
 .playtest-shell--live .match-result {
   position: fixed;
   z-index: 105;
@@ -1301,36 +1302,39 @@
   overflow: auto;
   margin: 0;
   padding: 34px;
-  background: rgba(18, 25, 21, .82);
+  background: color-mix(in srgb, var(--pf-canvas) 70%, transparent);
   backdrop-filter: blur(7px);
 }
 .victory-certificate {
   position: relative;
   width: min(1120px, 100%);
-  border: 1px solid #8d7c59;
+  border: 1px solid var(--mat-line-strong);
   border-top: 10px solid var(--mat-gold);
   padding: clamp(24px, 4vw, 48px);
-  color: #24382e;
-  background:
-    repeating-linear-gradient(0deg, transparent 0 31px, rgba(54, 75, 64, .045) 31px 32px),
-    #fff3d7;
-  box-shadow: 0 35px 100px rgba(0, 0, 0, .5);
+  color: var(--mat-ink);
+  background: repeating-linear-gradient(0deg, transparent 0 31px, color-mix(in srgb, var(--mat-ink) 6%, transparent) 31px 32px), var(--mat-raised);
+  box-shadow: var(--pf-shadow-lifted);
 }
 .victory-stamp { position: absolute; top: 28px; right: 28px; width: 105px; height: 105px; display: grid; place-items: center; border: 5px double var(--mat-red); border-radius: 50%; color: var(--mat-red); text-align: center; transform: rotate(8deg); }
-.victory-stamp span { font-size: 9px; font-weight: 950; letter-spacing: .15em; }
+.victory-stamp span { font-size: 12px; font-weight: 950; letter-spacing: .15em; }
 .victory-stamp b { font-family: var(--display); font-size: 16px; }
 .victory-fighter { display: grid; grid-template-columns: minmax(190px, 270px) minmax(0, 1fr); gap: clamp(20px, 4vw, 52px); align-items: center; padding-right: 105px; }
 /* The winner's character card (app/character-card.tsx) sizes the frame; its stamp says Official winner or problem. */
-.victory-art-frame { position: relative; padding: 12px; border: 1px solid var(--pf-line-strong); background: radial-gradient(circle at 50% 45%, var(--pf-surface-raised) 0 34%, transparent 35%), var(--pf-surface-dim); }
+.victory-art-frame { position: relative; padding: 12px; border: 1px solid var(--mat-line-strong); background: radial-gradient(circle at 50% 48%, color-mix(in srgb, var(--mat-raised) 90%, transparent) 0 35%, transparent 36%), var(--mat-dim); }
 .victory-art-frame > .pf-face { width: min(100%, 260px); margin: 0 auto; }
-.victory-copy h2 { margin: 5px 0 11px; color: #20382d; font-family: var(--display); font-size: clamp(37px, 4.5vw, 65px); line-height: .96; }
-.victory-copy p { margin: 0 0 17px; color: #526157; font-size: 13px; line-height: 1.6; }
-.victory-copy > strong { display: inline-block; border-bottom: 3px solid var(--mat-red); padding-bottom: 4px; color: var(--mat-red); font-size: 9px; letter-spacing: .13em; }
-.victory-certificate-footer { display: flex; align-items: end; justify-content: space-between; gap: 20px; border-top: 1px dashed rgba(37, 62, 49, .35); padding-top: 15px; }
+.victory-copy h2 { margin: 5px 0 11px; color: var(--mat-ink); font-family: var(--display); font-size: clamp(37px, 4.5vw, 65px); line-height: .96; }
+.victory-copy p { margin: 0 0 17px; color: var(--mat-ink-soft); font-size: 13px; line-height: 1.6; }
+.victory-copy > strong { display: inline-block; border-bottom: 3px solid var(--mat-red); padding-bottom: 4px; color: var(--mat-red); font-size: 12px; letter-spacing: .13em; }
+.victory-certificate-footer { display: flex; align-items: end; justify-content: space-between; gap: 20px; border-top: 1px dashed var(--mat-line); padding-top: 15px; }
 .victory-signature { display: grid; gap: 2px; transform: rotate(-1deg); }
-.victory-signature span { color: #826f4e; font-size: 7px; font-weight: 900; letter-spacing: .13em; text-transform: uppercase; }
-.victory-signature b { font-family: cursive; font-size: 18px; }
-.victory-signature small { color: #7a725f; font-size: 7px; }
+.victory-signature span { color: var(--mat-ink-soft); font-size: 12px; font-weight: 900; letter-spacing: .13em; text-transform: uppercase; }
+.victory-signature b { color: var(--mat-ink); font-family: cursive; font-size: 18px; }
+.victory-signature small { color: var(--mat-ink-soft); font-size: 12px; }
+/* Phones: the certificate uses the width, and its actions stay under the thumb (mobile audit mat-9). */
+@media (max-width: 430px) {
+  .playtest-shell--live .match-result { padding: 8px; place-items: start center; }
+  .playtest-shell--live .victory-certificate-footer { position: sticky; bottom: 0; z-index: 2; margin: 0 -17px -22px; padding: 12px 17px; background: var(--mat-raised); }
+}
 /* Dark mode preserves the paper hierarchy without turning the mat neon. */
 :root[data-theme="dark"] .site-frame:has(.playtest-shell--live) {
   background:
@@ -4198,22 +4202,9 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 .playtest-shell--live .match-report > div:nth-child(3) { --metric-accent: var(--pf-blue); }
 .playtest-shell--live .match-report > div:nth-child(4) { --metric-accent: var(--pf-violet); }
 .playtest-shell--live .match-report dt { margin: 0; color: var(--mat-ink); font: 900 clamp(22px, 3vw, 32px)/.85 var(--pf-display); }
-.playtest-shell--live .match-report dd { margin: 0; color: var(--mat-ink-soft); font: 900 8px/1.2 var(--pf-mono); letter-spacing: .07em; text-transform: uppercase; }
+.playtest-shell--live .match-report dd { margin: 0; color: var(--mat-ink-soft); font: 900 12px/1.2 var(--pf-mono); letter-spacing: .07em; text-transform: uppercase; }
 .playtest-shell--live .match-result-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; }
 .playtest-shell--live .match-result-actions .button { min-width: 175px; }
-
-.playtest-shell--live .victory-certificate {
-  color: var(--mat-ink) !important;
-  border-color: var(--mat-line-strong) !important;
-  background: repeating-linear-gradient(0deg, transparent 0 31px, color-mix(in srgb, var(--mat-ink) 6%, transparent) 31px 32px), var(--mat-raised) !important;
-}
-.playtest-shell--live .victory-copy h2 { color: var(--mat-ink) !important; }
-.playtest-shell--live .victory-copy p { color: var(--mat-ink-soft) !important; }
-.playtest-shell--live .victory-certificate-footer { border-top-color: var(--mat-line) !important; }
-.playtest-shell--live .victory-signature span,
-.playtest-shell--live .victory-signature small { color: var(--mat-ink-soft) !important; }
-.playtest-shell--live .victory-signature b { color: var(--mat-ink) !important; }
-.playtest-shell--live .victory-art-frame { border-color: var(--mat-line-strong) !important; background: radial-gradient(circle at 50% 48%, color-mix(in srgb, var(--mat-raised) 90%, transparent) 0 35%, transparent 36%), var(--mat-dim) !important; }
 
 .playtest-shell--live .playtest-vfx-cue--promotion { --vfx-ink: var(--pf-brass); }
 .playtest-shell--live .playtest-belt-promotion {
@@ -6197,36 +6188,6 @@ button.clash-seat:hover { transform: translateY(-2px); }
 }
 .combat-scene-plaque:focus-visible { outline: 3px solid var(--pf-action); outline-offset: 2px; }
 
-/* The result certificate's optional Incident Report & Sensei's Review: a closed folder tab under the actions. */
-
-/* The match result as pages (app/quick-duel-table.tsx ResultCertificate): Result, Incident Report, Sensei's Review.
-   Tabs and the ‹ › counter above, swipe on the panel; Rematch and Back to setup on every page. Mat tokens, so the
-   light and dark mats both follow. */
-.result-pages-bar, .result-pages-panel { width: min(1120px, 100%); min-width: 0; }
-.result-pages-bar { display: grid; gap: 4px; }
-.result-pages-bar .page-tabs { margin-bottom: 0; }
-.result-pages-bar .page-tabs button { min-height: 48px; color: var(--mat-ink-soft, var(--pf-ink-soft)); background: var(--mat-raised, var(--pf-surface)); border-color: var(--mat-line-strong, var(--pf-line-strong)); }
-.result-pages-bar .page-tabs button.is-on { color: var(--mat-ink, var(--pf-ink)); border-top-color: var(--pf-action); }
-.result-pages-bar .page-tabs button b { font-size: clamp(14px, 3.6vw, 20px); }
-.result-pages-panel { display: grid; }
-/* A quick-return event (Story Mode) leads with its way back, full width, above the certificate. */
-.match-result-lead { width: min(1120px, 100%); min-width: 0; margin: 8px 0; }
-.match-result-lead .match-result-actions { display: flex; justify-content: stretch; }
-.match-result-lead .match-result-actions .button { flex: 1 1 100%; min-width: 0; min-height: 52px; }
-.result-pages-panel:focus { outline: none; }
-.result-pages-panel > .victory-certificate { width: 100%; }
-.result-pages-panel > [hidden] { display: none !important; }
-.result-page { display: grid; gap: 16px; border: 1px solid var(--mat-line-strong, var(--pf-line-strong)); border-top: 10px solid var(--mat-gold, var(--pf-brass)); padding: clamp(16px, 3vw, 32px); color: var(--mat-ink, var(--pf-ink)); background: var(--mat-raised, var(--pf-surface-raised)); box-shadow: 0 35px 100px rgba(0, 0, 0, .5); }
-.result-page > * { min-width: 0; }
-.result-page-actions { display: flex; justify-content: flex-end; border-top: 2px dashed var(--mat-line, var(--pf-line)); padding-top: 14px; }
-.result-pages-bar .page-tabs-step { color: var(--mat-ink, var(--pf-ink)); background: var(--mat-raised, var(--pf-surface)); border-color: var(--mat-line-strong, var(--pf-line-strong)); }
-.result-pages-bar .page-tabs-count { color: var(--mat-ink-soft, var(--pf-ink-soft)); }
-/* The result's rows pack together (tabs right above their page) instead of spreading over the full-screen grid.
-   "safe" centring: a result taller than the phone starts at the top of its scroller instead of overflowing above it,
-   where the tabs (and a quick return's way back) could not be scrolled to. */
-.match-result:has(> .result-pages-bar) { align-content: start; align-content: safe center; row-gap: 0; }
-/* A still K.O. header sits in that column: its tilted plaque keeps clear of the tabs below it. */
-.match-result:has(> .result-pages-bar) > .ko-slam { padding-bottom: 16px; }
 
 /* The live mat is the whole screen (outside UX review, point 1). The site footer never shows under a match, and on wide
    screens the mat fits the window below the 12px gameplay header strip, so a match never scrolls the page. A window

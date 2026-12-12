@@ -3,15 +3,15 @@
 // its effect program; the First Printing is the default): each seed once with the card guaranteed in the
 // opening Market row and once without it, so the same deal shows what the card changed. The report gives the buy rate,
 // how the buyer fared, what it did per play, and how printed cards of the same kind and cost fared in the Field Data
-// (app/data/field-data.json, scripts/field-data.mjs), with a verdict: under, on or over budget. Bots, not people.
-// The Field Data measures the First Printing; a Second Printing study has no printed peers yet, so it is judged
-// against an even match (50%) until Second Printing field data exists.
+// of its printing (app/data/field-data.json, field-data-second-printing.json; scripts/field-data.mjs), with a verdict:
+// under, on or over budget. Bots, not people.
 //
 // Framework-free and deterministic: the study plays the card under one fixed sparring ID and seeds from its rules hash
 // alone (no Math.random), so the same rules always get the same report, whoever made the card and whoever it was shared
 // with. The browser runs it in a worker (app/forge-sparring.worker.ts); Node tests it directly.
 import cardsJson from "./data/cards.json" with { type: "json" };
-import fieldDataJson from "./data/field-data.json" with { type: "json" };
+import secondPrintingPack from "../content/editions/second-printing/runtime.json" with { type: "json" };
+import { FIELD_DATA } from "./field-data-files.ts";
 import { Rng } from "../engine/rng.mjs";
 import { customCardCost } from "../engine/custom-cards.mjs";
 import { FORGE_MENU } from "./card-forge.ts";
@@ -44,7 +44,11 @@ export type SparringReport = {
 type PrintedCard = { catalogId: string; cardType: string; subtype: string; fpCost?: number | string | null };
 type FieldCard = { bought: number; buyRate: number; winRate: number; damagePerPlay: number; preventedPerPlay: number };
 const PRINTED = (cardsJson as unknown as { cards: PrintedCard[] }).cards;
-const FIELD = (fieldDataJson as unknown as { cards: Record<string, FieldCard> }).cards;
+/** Each printing's printed cards (a Second Printing card's family is its subtype too) and its field data. */
+const PRINTINGS: Record<SparringPrinting, { cards: PrintedCard[]; field: Record<string, FieldCard> }> = {
+  "first-printing": { cards: PRINTED, field: FIELD_DATA["first-printing"].cards },
+  "second-printing": { cards: (secondPrintingPack as unknown as { cards: PrintedCard[] }).cards, field: FIELD_DATA["second-printing"].cards },
+};
 const FIGHTERS = PRINTED.filter((card) => card.cardType === "Character").map((card) => card.catalogId);
 export type SparringPrinting = "first-printing" | "second-printing";
 const tableFor = (printing: SparringPrinting) => ({ ...withEdition({ tempo: true, locations: true, balancedMarket: true, houseRules: [] as string[] }, printing), cardPool: null });
@@ -74,10 +78,14 @@ function playOut(deal: { seed: number; fighters: string[] }, table: object) {
   return session.game.winner === null ? null : session.game as unknown as { winner: number; events: { type: string; player?: number; card?: string }[]; cardStats?: Map<string, { played?: number; damageDealt?: number; damagePrevented?: number }> };
 }
 
-/** Printed Market cards of the same kind at the same Focus cost (or within one, when fewer than three match). */
-export function printedPeers(spec: SparringSpec): PeerFigures | null {
+/**
+ * Printed Market cards of the same kind at the same Focus cost (or within one, when fewer than three match), with the
+ * Field Data of the printing the study plays.
+ */
+export function printedPeers(spec: SparringSpec, printing: SparringPrinting = "first-printing"): PeerFigures | null {
   const cost = customCardCost(FORGE_MENU, spec) as number;
-  const sameKind = PRINTED.filter((card) => card.subtype === spec.kind && FIELD[card.catalogId]);
+  const { cards, field: FIELD } = PRINTINGS[printing];
+  const sameKind = cards.filter((card) => card.subtype === spec.kind && FIELD[card.catalogId]);
   const near = (width: number) => sameKind.filter((card) => Math.abs(Number(card.fpCost) - cost) <= width);
   const peers = near(0).length >= 3 ? near(0) : near(1);
   if (!peers.length) return null;
@@ -127,7 +135,7 @@ export function runSparring(design: SparringSpec, pairs: number, onProgress: (do
     if (played.winner === buyer) buyerWins += 1;
     if (without?.winner === buyer) buyerWinsWithout += 1;
   }
-  const peers = printing === "first-printing" ? printedPeers(spec) : null;
+  const peers = printedPeers(spec, printing);
   const winWhenBought = ratio(buyerWins, bought);
   return {
     pairs, bought, buyRate: ratio(bought, pairs),

@@ -5,11 +5,11 @@
 // always play the same bout, so a run on orders replays exactly. The page hands in the table and the fighters' names,
 // so this module never reads the browser.
 import { coachedPolicy, difficultyPolicy } from "../engine/difficulty.mjs";
-import { AUTO_STYLES, autoStyleById } from "./auto-styles.ts";
+import { AUTO_STYLES, autoStyleById, ladderHabitsOf } from "./auto-styles.ts";
 import { matchReceipt } from "./career-match.ts";
 import type { MatchReceipt } from "./career.ts";
 import { EngineSession, type BotPolicy } from "./engine-session.ts";
-import { boutSetup, currentStop, FLOORS, runCardName, type FieldRun } from "./field-test.ts";
+import { boutSetup, currentStop, FLOORS, halfFloorFor, runCardName, type FieldRun } from "./field-test.ts";
 import { boutStory, type BoutStory, type StoryEvent } from "./field-test-story.ts";
 import { reelBeats, type HpSnapshot, type ReelBeat, type ReelEvent } from "./bout-reel.ts";
 
@@ -26,11 +26,10 @@ function seatPolicy(mine: BotPolicy, theirs: BotPolicy): BotPolicy {
   };
 }
 
-/** Your seat's judgement: an Auto style by id (Standing Orders' "Fight on Auto in my style"), or Master when none. */
+/** Your seat's judgement: an Auto style by id, on its Ladder habits (Standing Orders' "Fight on Auto in my style"), or Master when none. */
 function yourPolicy(styleId: string | null): BotPolicy {
   if (!styleId) return difficultyPolicy("master") as BotPolicy;
-  const style = autoStyleById(styleId);
-  return coachedPolicy(AUTO_STYLES.base, style.habits, { peeksAtHand: AUTO_STYLES.peeksAtHand }) as BotPolicy;
+  return coachedPolicy(AUTO_STYLES.base, ladderHabitsOf(autoStyleById(styleId)), { peeksAtHand: AUTO_STYLES.peeksAtHand }) as BotPolicy;
 }
 
 export type AutoBout = ReturnType<typeof autoBattle>;
@@ -53,7 +52,9 @@ export function autoBattle(run: FieldRun, { table, style = null, names }: { tabl
   // A forged card in the Market is named from the run's Forge Five; every other card from the catalog.
   const forgedName = new Map((run.forge?.specs ?? []).map((spec) => [spec.catalogId, spec.name]));
   const nameOf = (catalogId: string) => forgedName.get(catalogId) ?? runCardName(run)(catalogId);
-  const place = FLOORS[currentStop(run)!.floor].name;
+  // A half floor's bout (a grudge match) is placed on it: "The Toner Annex, Floor 2½".
+  const half = halfFloorFor(run);
+  const place = half ? `${half.name}, Floor ${half.number}` : FLOORS[currentStop(run)!.floor].name;
   const story: BoutStory = boutStory({ events: game.events, ids, names: [names(ids[0]), names(ids[1])], cardName: nameOf, place, winner: game.winner, reason: game.reason, seed: setup.seed });
   const reel: Reel = { beats: reelBeats({ events: game.events, snapshots, start, winner: game.winner, reason: game.reason }), start, maxHp: [game.players[0].maxHp, game.players[1].maxHp], ids, place };
   return { session, setup, won: game.winner === 0, hpAfter: game.players[0].hp, opponentHpAfter: Math.max(0, game.players[1].hp), rounds: game.round, story, reel, receipt: matchReceipt(session, { auto: true }) as Omit<MatchReceipt, "day" | "at"> | null };

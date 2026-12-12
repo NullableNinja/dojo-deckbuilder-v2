@@ -1,17 +1,33 @@
 // The Corporate Ladder's map: the building as a ladder of floors you climb (left; a strip on phones) and the floor
 // you are on as a winding paper path of stops, with your board token (app/board-token.tsx) where you stand and the
-// floor boss waiting at the end. Presentation only: it reads the run and the floor plan (app/field-test.ts).
+// floor boss waiting at the end. A half floor ("1½") sits between two floors as a half step on the ladder, and while you
+// stand on one the path turns into the half floor's vertical path with its fork (app/ladder-stops-ui.tsx).
+// Presentation only: it reads the run and the floor plan (app/field-test.ts).
 import { useEffect, useRef, type ReactNode } from "react";
 import { BoardToken, useTokenHop } from "./board-token";
 import { facingProps } from "./card-art";
-import { FLOORS, STOPS, opponentFor, type FieldRun, type StopKind } from "./field-test";
+import { bossTitle, FLOORS, forkFor, halfFloorFor, opponentFor, stopsFor, twistFor, type FieldRun, type Stop, type StopKind } from "./field-test";
+import { HALF_FLOOR_ICONS, HalfFloorPath, HalfStep, NoticeSlip, type MapState, type PathLane, type PathStop } from "./ladder-stops-ui";
 import "./ladder-map.css";
 
-export const STOP_LABEL: Record<StopKind, string> = { bout: "Bout", elite: "Elite", boss: "Floor boss", boon: "Lucky find", supply: "Supply Closet", vending: "Vending", event: "Incident", infirmary: "Infirmary" };
+export const STOP_LABEL: Record<StopKind, string> = { bout: "Bout", elite: "Elite", boss: "Floor boss", boon: "Lucky find", supply: "Supply Closet", vending: "Vending", event: "Incident", infirmary: "Infirmary", rival: "Grudge match", shop: "Merchant", fork: "Fork" };
+/** What an event stop is called by the deck it deals from (a half floor's landing, door, Coffee Break, ...). */
+export const DECK_LABEL: Record<string, string> = { office: "Incident", landing: "Landing", door: "The door", "coffee-break": "Coffee Break", wager: "Office Pool", errand: "Errand", payoff: "Errand" };
+/** A stop's name on the map and the stage: its deck's name for an event stop, else its kind's. */
+export const stopLabel = (stop: Pick<Stop, "kind" | "deck">) => (stop.deck ? DECK_LABEL[stop.deck] : undefined) ?? STOP_LABEL[stop.kind] ?? stop.kind;
+/** The icon a stop draws: its deck's, when there is one, else its kind's. */
+const iconKind = (stop: Pick<Stop, "kind" | "deck">) => (stop.deck && PATH_ICONS[stop.deck] ? stop.deck : stop.kind);
+/** "The Toner Annex, Floor 2½" on a half floor, "Floor 3, The Open Plan" on a floor: where a stop is, in one line. */
+export function placeLine(run: FieldRun, stopIndex = run.stop) {
+  const half = halfFloorFor(run, stopIndex);
+  if (half) return `${half.name}, Floor ${half.number}`;
+  const floor = FLOORS[stopsFor(run)[stopIndex]?.floor ?? 0];
+  return floor ? `${floor.name}, Floor ${FLOORS.indexOf(floor) + 1}` : "";
+}
 
 const stroke = { fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } as const;
 /** One small line icon per kind of stop. */
-const LADDER_ICONS: Record<StopKind, ReactNode> = {
+const LADDER_ICONS: Record<string, ReactNode> = {
   bout: <><path {...stroke} d="M5 19 15 9M15 9l2-5 3 3-5 2M7 14l3 3M4 20l2-2" /></>,
   elite: <><path {...stroke} d="M4 18h16M5 18 4 8l5 4 3-6 3 6 5-4-1 10" /><circle cx="12" cy="14" r="1.4" fill="currentColor" /></>,
   boss: <><path {...stroke} d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9L3.5 9.2l5.9-.8z" /></>,
@@ -44,16 +60,69 @@ export const PATH_ICONS: Record<string, ReactNode> = {
   tease: <><path {...stroke} d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14" /></>,
   bridge: <><path {...stroke} d="M3 17c3-6 15-6 18 0M3 17h18M8 13v4M16 13v4M12 12v5" /></>,
 };
+// The half floor's own kinds (rival, shop, landing, coffee-break, door, errand, wager) join the map's icons; the Ladder's
+// drawing wins where both have one.
+for (const [kind, icon] of Object.entries(HALF_FLOOR_ICONS)) PATH_ICONS[kind] ??= icon;
+PATH_ICONS.payoff = PATH_ICONS.errand;
 PATH_ICONS.opening = PATH_ICONS.tease;
 PATH_ICONS.ending = PATH_ICONS.tease;
 PATH_ICONS["post-credits"] = PATH_ICONS.special;
 
 export const StopIcon = ({ kind }: { kind: string }) => <svg className="ladder-icon" viewBox="0 0 24 24" aria-hidden="true">{PATH_ICONS[kind] ?? PATH_ICONS.event}</svg>;
 
+type Indexed = Stop & { at: number };
+
+/** The ladder's rungs, ground up: every floor, with each half floor's step after the floor it follows. */
+function Rungs({ run, stops, here }: { run: FieldRun; stops: readonly Indexed[]; here: Indexed | null }) {
+  const won = run.status === "won";
+  const halves = [...new Set(stops.filter((stop) => stop.segment === "half").map((stop) => stop.half!))];
+  const lastOf = (half: number) => Math.max(...stops.filter((stop) => stop.half === half).map((stop) => stop.at));
+  const atFloor = here?.floor ?? (won ? FLOORS.length : 0);
+  const floorState = (index: number): MapState => won || index < atFloor ? "done" : index === atFloor && here?.segment === "floor" ? "here" : "ahead";
+  const halfState = (half: number): MapState => won || run.stop > lastOf(half) ? "done" : here?.half === half && here.segment === "half" ? "here" : "ahead";
+  return <ol className={`ladder-rungs${halves.length ? " ladder-rungs--with-halves" : ""}`} aria-label="Floors, from the ground up">
+    {FLOORS.map((floor, index) => {
+      const state = floorState(index);
+      const half = halves.find((item) => stops.find((stop) => stop.half === item)?.floor === index + 1);
+      const info = half === undefined ? null : halfFloorFor(run, stops.find((stop) => stop.half === half)!.at);
+      return [
+        <li key={floor.id} className={`ladder-rung is-${state}`} aria-current={state === "here" ? "step" : undefined}>
+          <span className="ladder-rung-number">{index + 1}</span><span className="ladder-rung-name">{floor.name.replace(/^The /, "")}</span>
+          <span className="sr-only">{state === "done" ? ", cleared" : state === "here" ? ", you are on this floor" : ""}</span>
+        </li>,
+        info && half !== undefined ? <HalfStep key={`half-${half}`} number={info.number} name={info.name} state={halfState(half)} /> : null,
+      ];
+    })}
+  </ol>;
+}
+
+/** The half floor you stand on, as its vertical path: the landing and the fork, both routes, then the merchant to the door. */
+function HalfFloorMap({ run, stops, here }: { run: FieldRun; stops: readonly Indexed[]; here: Indexed }) {
+  const info = halfFloorFor(run, here.at)!;
+  const mine = stops.filter((stop) => stop.half === here.half && stop.segment === "half");
+  const forkAt = mine.find((stop) => stop.kind === "fork")?.at;
+  const fork = forkAt === undefined ? null : forkFor({ ...run, stop: forkAt });
+  const chosen = run.lanes?.[here.half!] ?? null;
+  const state = (stop: Indexed): MapState => stop.at === run.stop ? "here" : stop.at < run.stop && (!stop.lane || stop.lane === chosen) ? "done" : "ahead";
+  const node = (stop: Indexed, label = stopLabel(stop)): PathStop => ({ kind: iconKind(stop), label, state: state(stop) });
+  const lanes: PathLane[] = (fork?.lanes ?? []).map((lane) => ({
+    id: lane.id, name: lane.name, stamp: lane.stamp,
+    stops: mine.filter((stop) => stop.lane === lane.id).map((stop, index) => ({ ...node(stop, lane.stops[index]?.label), chip: lane.stops[index]?.chip })),
+  }));
+  return <div className="ladder-half">
+    <HalfFloorPath number={info.number} name={info.name} chosen={chosen} icon={(kind) => <StopIcon kind={kind} />}
+      head={mine.filter((stop) => stop.part === "head" || stop.part === "fork").map((stop) => node(stop))}
+      lanes={lanes}
+      tail={mine.filter((stop) => stop.part === "tail").map((stop) => node(stop))} />
+  </div>;
+}
+
 export function LadderMap({ run, portrait }: { run: FieldRun; portrait: (catalogId: string) => string | undefined }) {
-  const here = run.status === "active" ? STOPS[run.stop] : null;
-  const floorIndex = here?.floor ?? (run.status === "won" ? FLOORS.length - 1 : STOPS[Math.min(run.stop, STOPS.length - 1)]?.floor ?? 0);
-  const path = STOPS.map((stop, index) => ({ ...stop, index })).filter((stop) => stop.floor === floorIndex);
+  const stops: Indexed[] = stopsFor(run).map((stop, at) => ({ ...stop, at }));
+  const here = run.status === "active" ? stops[run.stop] ?? null : null;
+  const floorIndex = here?.floor ?? (run.status === "won" ? FLOORS.length - 1 : stops[Math.min(run.stop, stops.length - 1)]?.floor ?? 0);
+  const onHalf = here?.segment === "half";
+  const path = stops.filter((stop) => stop.floor === floorIndex && stop.segment === "floor");
   const done = (index: number) => index < run.stop || run.status === "won";
   // Keep the stop you are on in view along the path (phones scroll it sideways), without moving the page.
   const pathRef = useRef<HTMLOListElement>(null);
@@ -63,33 +132,34 @@ export function LadderMap({ run, portrait }: { run: FieldRun; portrait: (catalog
     if (path && current) path.scrollLeft = current.offsetLeft - path.clientWidth / 2 + current.offsetWidth / 2;
   }, [run.stop]);
   useTokenHop(pathRef, `floor-${floorIndex}`, `${run.status}:${run.stop}`);
+  const half = onHalf ? halfFloorFor(run) : null;
   return <section className="ladder-map" aria-label="The Corporate Ladder">
-    <ol className="ladder-rungs" aria-label="Floors, from the ground up">
-      {FLOORS.map((floor, index) => {
-        const state = index < floorIndex || run.status === "won" ? "done" : index === floorIndex ? "here" : "ahead";
-        return <li key={floor.id} className={`ladder-rung is-${state}`} aria-current={state === "here" ? "step" : undefined}>
-          <span className="ladder-rung-number">{index + 1}</span><span className="ladder-rung-name">{floor.name.replace(/^The /, "")}</span>
-          <span className="sr-only">{state === "done" ? ", cleared" : state === "here" ? ", you are on this floor" : ""}</span>
-        </li>;
-      })}
-    </ol>
+    <Rungs run={run} stops={stops} here={here} />
     <div className="ladder-floor">
-      <header><span className="eyebrow">Floor {floorIndex + 1} of {FLOORS.length}</span><b>{FLOORS[floorIndex].name}</b></header>
-      <ol ref={pathRef} className="ladder-path" tabIndex={0} aria-label={`${FLOORS[floorIndex].name}: stops`}>
+      <header>
+        {half ? <><span className="eyebrow">Half floor · between Floors {floorIndex} and {floorIndex + 1}</span><b>{half.name}, Floor {half.number}</b></>
+          : <><span className="eyebrow">Floor {floorIndex + 1} of {FLOORS.length}</span><b>{FLOORS[floorIndex].name}</b></>}
+        {/* At the run's very start the stage shows the full slip; from then on the floor header carries it. */}
+        {run.buildingNotice && run.status === "active" && (run.stop > 0 || run.bouts.length > 0) && <NoticeSlip compact title={run.buildingNotice.title} line={run.buildingNotice.line} />}
+      </header>
+      {onHalf && here ? <HalfFloorMap run={run} stops={stops} here={here} /> : <ol ref={pathRef} className="ladder-path" tabIndex={0} aria-label={`${FLOORS[floorIndex].name}: stops`}>
         {path.map((stop, step) => {
-          const state = done(stop.index) ? "done" : here && stop.index === run.stop ? "here" : "ahead";
-          const boss = stop.kind === "boss" ? opponentFor({ ...run, stop: stop.index }) : null;
-          return <li key={stop.index} className={`ladder-stop is-${state} is-${stop.kind}${step % 2 ? " is-low" : ""}`} aria-current={state === "here" ? "step" : undefined}>
+          const state = done(stop.at) ? "done" : here && stop.at === run.stop ? "here" : "ahead";
+          const boss = stop.kind === "boss" ? opponentFor({ ...run, stop: stop.at }) : null;
+          const twist = state !== "done" ? twistFor(run, stop.at) : null;
+          const label = stop.kind === "boss" ? bossTitle(stop.floor) ?? STOP_LABEL.boss : stopLabel(stop);
+          return <li key={stop.at} className={`ladder-stop is-${state} is-${stop.kind}${step % 2 ? " is-low" : ""}`} aria-current={state === "here" ? "step" : undefined}>
             {state === "here" && <BoardToken className="ladder-token" />}
             <span className="ladder-node">
-              {boss && state !== "done" ? <img className="ladder-boss" src={portrait(boss)} alt="" {...facingProps(portrait(boss))} /> : <StopIcon kind={stop.kind} />}
+              {boss && state !== "done" ? <img className="ladder-boss" src={portrait(boss)} alt="" {...facingProps(portrait(boss))} /> : <StopIcon kind={iconKind(stop)} />}
               {state === "done" && <span className="ladder-check" aria-hidden="true">✓</span>}
             </span>
-            <span className="ladder-label">{STOP_LABEL[stop.kind]}</span>
+            <span className="ladder-label">{label}</span>
+            {twist && <span className={`ladder-twist is-${twist.kind}`} title={twist.text}><span className="sr-only">{twist.kind === "case" ? "Case" : "Twist"}: </span>{twist.name}</span>}
             <span className="sr-only">{state === "done" ? ", cleared" : state === "here" ? ", you are here" : ""}</span>
           </li>;
         })}
-      </ol>
+      </ol>}
     </div>
   </section>;
 }

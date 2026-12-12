@@ -46,7 +46,7 @@ test("a drawer with nothing open is left out; Learn (reference) is always there;
 
 test("drawer hints count what is open, and never name a level", () => {
   assert.equal(drawerHint("play", drawerContent("play", sealsAt(1))), "3 open");
-  assert.equal(drawerHint("collect", drawerContent("collect", sealsAt(2))), "2 open");
+  assert.equal(drawerHint("collect", drawerContent("collect", sealsAt(2))), "3 open", "the Card Library, the Collection and the Wardrobe");
   assert.equal(drawerHint("learn", drawerContent("learn", sealsAt(15))), "Rules & exams");
 });
 
@@ -85,4 +85,14 @@ test("the Desk has no sealed tile, chip or envelope left", () => {
   for (const gone of ["SealedEnvelope", "sealedPlace", "Also sealed", "desk-chip", "desk-seal", "nextUnlock"]) assert.ok(!desk.includes(gone), gone);
   const shell = readFileSync(new URL("../app/shell.css", import.meta.url), "utf8");
   for (const gone of [".desk-envelope", ".desk-chip", ".desk-tile--sealed", ".desk-mini-seal", ".shell-tab-seal"]) assert.ok(!shell.includes(gone), gone);
+});
+
+test("the search page puts the box and the first results on a phone's first screen (mobile audit shell-2)", () => {
+  const page = readFileSync(new URL("../app/search-page.tsx", import.meta.url), "utf8");
+  const css = readFileSync(new URL("../app/search-page.css", import.meta.url), "utf8");
+  assert.match(page, /const PHONE_GROUP_CAP = 5;/);
+  assert.match(page, /useMediaQuery\("\(max-width: 600px\)"\)/);
+  assert.match(page, /Show all \{group\.results\.length\}/);
+  assert.match(css, /\.search-page-hero\.is-searching \.search-page-heading \{ display: none; \}/);
+  assert.match(css, /\.search-group-more \{[^}]*min-height: 44px/);
 });

@@ -38,7 +38,7 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
 .phone-mat .pm-hud--ai { grid-area: them; }
 .phone-mat .pm-arena { grid-area: arena; }
 .phone-mat .pm-hud--player { grid-area: me; }
-.phone-mat .pm-hand { grid-area: hand; }
+.phone-mat .pm-hand { grid-area: hand; min-width: 0; } /* a sideways hand (the rail) scrolls inside the screen, never widens the mat */
 .phone-mat .pm-dock { grid-area: dock; }
 
 /* ---------- Top bar ---------- */
@@ -56,29 +56,41 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
 .phone-mat .pm-brand { grid-area: brand; display: flex; align-items: center; gap: 8px; min-width: 0; }
 .phone-mat .pm-brand img { flex: 0 0 auto; }
 .phone-mat .pm-brand b { display: grid; gap: 2px; font: 400 16px/1 var(--pf-display); text-transform: uppercase; letter-spacing: .04em; }
-.phone-mat .pm-brand span { color: var(--pf-brass-on-ink); font: 800 10px/1 var(--pf-label); letter-spacing: .12em; }
+.phone-mat .pm-brand span { color: var(--pf-brass-on-ink); font: 800 12px/1 var(--pf-label); letter-spacing: .02em; }
 .phone-mat .pm-icon { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; background: none; border: 0; border-radius: var(--pf-radius-small); cursor: pointer; }
 .phone-mat .pm-icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .phone-mat .pm-menu-button { grid-area: menu; }
 .phone-mat .pm-log-button { grid-area: log; }
 .phone-mat .pm-turn { grid-area: turn; display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 32px; border-top: 1px solid color-mix(in srgb, var(--pm-dock-ink) 24%, transparent); }
 .phone-mat .pm-round { display: inline-flex; align-items: baseline; gap: 4px; padding: 2px 7px; color: var(--pf-ink-panel); background: var(--pf-brass-on-ink); border-radius: var(--pf-radius-small); font: 400 16px/1.1 var(--pf-display); }
-.phone-mat .pm-round small { font: 800 10px/1 var(--pf-mono); text-transform: uppercase; }
+.phone-mat .pm-round small { font: 800 12px/1 var(--pf-mono); text-transform: uppercase; }
 /* Durability on (a house rule): a small ember stamp beside the round, and a "This match" note in the menu. */
 .phone-mat .pm-wear { display: inline-flex; align-items: center; gap: 1px; padding: 2px 5px; color: var(--pf-action-text); background: var(--pf-surface-raised); border: 2px solid currentColor; border-radius: 2px; font: 800 9px/1 var(--pf-mono); letter-spacing: .08em; text-transform: uppercase; transform: rotate(-4deg); }
 .phone-mat .pm-wear .wear-glyph { width: 7px; height: 11px; }
 .phone-mat .pm-steps { display: flex; flex: 1 1 auto; justify-content: space-evenly; gap: 2px; margin: 0; padding: 0; list-style: none; }
-.phone-mat .pm-steps li { padding: 4px 5px; color: color-mix(in srgb, var(--pm-dock-ink) 70%, transparent); font: 800 11px/1 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; border-bottom: 2px solid transparent; }
+.phone-mat .pm-steps li { padding: 4px 5px; color: color-mix(in srgb, var(--pm-dock-ink) 70%, transparent); font: 800 12px/1 var(--pf-label); letter-spacing: .02em; text-transform: uppercase; border-bottom: 2px solid transparent; }
 .phone-mat .pm-steps li[aria-current="step"] { color: var(--pf-ink-panel); background: var(--pf-brass-on-ink); border-radius: var(--pf-radius-small); border-bottom-color: var(--pf-action); }
 .phone-mat .pm-turn-word { color: color-mix(in srgb, var(--pm-dock-ink) 78%, transparent); font: 800 12px/1 var(--pf-label); letter-spacing: .08em; text-transform: uppercase; }
 .phone-mat .pm-turn-word.is-window { padding: 4px 8px; color: var(--pf-ink-panel); background: var(--pf-brass-on-ink); border-radius: var(--pf-radius-small); }
 
 /* ---------- Free-for-All ring ---------- */
-.phone-mat .pm-ring { max-height: 92px; overflow-x: auto; padding: 0 var(--pm-gutter); background: var(--pf-surface); }
+/* Every seat is whole (mobile audit modes-1): the ring scrolls sideways only, never clips a seat's bottom (its HP bar);
+   each seat is two lines (name, then HP with its statuses cut short beside it) and its Target / Attacking tags sit on its top edge, off the
+   text; a fade at the right edge says more seats are off screen. */
+.phone-mat .pm-ring { overflow-x: auto; overflow-y: hidden; padding: 0 var(--pm-gutter); background: var(--pf-surface); scrollbar-width: none; mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent); }
+.phone-mat .pm-ring::-webkit-scrollbar { display: none; }
 .phone-mat .pm-ring .ffa-ring { margin: 4px 0; padding: 4px 6px; }
-.phone-mat .pm-ring .ffa-ring ul { display: flex; grid-template-columns: none; }
-.phone-mat .pm-ring .ffa-seat { min-width: 124px; min-height: 44px; padding-block: 4px 7px; }
-.phone-mat .pm-ring .ffa-ring-title { margin-bottom: 4px; overflow: hidden; font-size: 10px; white-space: nowrap; text-overflow: ellipsis; }
+.phone-mat .pm-ring .ffa-ring ul { display: flex; grid-template-columns: none; padding-top: 8px; }
+.phone-mat .pm-ring .ffa-ring li { flex: 0 0 auto; }
+.phone-mat .pm-ring .ffa-seat { position: relative; width: 132px; min-width: 132px; min-height: 48px; padding-block: 4px 7px; overflow: visible; }
+.phone-mat .pm-ring .ffa-seat-copy small { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 12px; }
+.phone-mat .pm-ring .ffa-seat-copy { grid-template-columns: auto minmax(0, 1fr); column-gap: 6px; }
+.phone-mat .pm-ring .ffa-seat-copy b { grid-column: 1 / -1; }
+.phone-mat .pm-ring .ffa-seat-tag, .phone-mat .pm-ring .ffa-seat-tag.is-attacking { top: -9px; bottom: auto; right: 6px; font-size: 11px; letter-spacing: .02em; line-height: 1.4; }
+.phone-mat .pm-ring .ffa-seat-tag.is-attacking { left: 6px; right: auto; }
+.phone-mat .pm-ring .ffa-ring-title { margin-bottom: 0; overflow: hidden; font-size: 12px; white-space: nowrap; text-overflow: ellipsis; }
+/* Short phones (modes-3): the title gives way to the stage; the seats still say which one is the target. */
+@media (max-height: 700px) { .phone-mat .pm-ring .ffa-ring-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 
 /* ---------- Fighter strips ---------- */
 .phone-mat .pm-hud { position: relative; z-index: 4; display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 5px 7px; margin-inline: 6px; background: var(--pf-surface-raised); border: 1.5px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); }
@@ -88,11 +100,11 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
 .phone-mat .pm-hud--ai .pm-hud-portrait { border-radius: 14px 4px 4px 4px; }
 .phone-mat .pm-hud-portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
 .phone-mat .pm-hud--ai .pm-hud-portrait img { transform: scaleX(-1); }
-.phone-mat .pm-belt { position: absolute; inset: auto 0 0; padding: 1px 0; color: var(--pm-dock-ink); background: color-mix(in srgb, var(--pf-ink-panel) 88%, transparent); font: 800 9px/1.1 var(--pf-mono); letter-spacing: .06em; text-align: center; text-transform: uppercase; }
+.phone-mat .pm-belt { position: absolute; inset: auto 0 0; padding: 1px 0; color: var(--pm-dock-ink); background: color-mix(in srgb, var(--pf-ink-panel) 88%, transparent); font: 800 12px/1.1 var(--pf-mono); letter-spacing: 0; text-align: center; text-transform: uppercase; }
 .phone-mat .pm-hud-main { display: grid; gap: 2px; min-width: 0; }
 .phone-mat .pm-hud-name { display: flex; align-items: baseline; gap: 6px; min-width: 0; margin: 0; white-space: nowrap; }
 .phone-mat .pm-hud-name b { flex: 0 1 auto; overflow: hidden; font: 400 17px/1.08 var(--pf-display); text-overflow: ellipsis; }
-.phone-mat .pm-hud-name small { flex: 0 8 auto; overflow: hidden; color: var(--pf-muted); font-size: 11px; font-weight: 700; text-overflow: ellipsis; }
+.phone-mat .pm-hud-name small { flex: 0 8 auto; overflow: hidden; color: var(--pf-muted); font-size: 12px; font-weight: 700; text-overflow: ellipsis; }
 .phone-mat .pm-hp { position: relative; height: 16px; overflow: hidden; background: var(--pf-surface-dim); border: 1.5px solid var(--pf-ink); border-radius: 3px; }
 .phone-mat .pm-hp i { position: absolute; inset: 0 auto 0 0; }
 .phone-mat .pm-hp-trail { background: var(--pf-floor-top); transition: width .6s ease-out; }
@@ -101,11 +113,12 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
 .phone-mat .hp-tier-critical .pm-hp-fill { background: var(--pf-health-critical); }
 .phone-mat .pm-hp-heal { inset: 0 !important; background: var(--pf-brass); animation: pm-heal .7s ease-out both; }
 .phone-mat .pm-hp strong { position: absolute; inset: 0 6px 0 auto; display: flex; align-items: center; color: var(--pf-ink); font: 900 12px/1 var(--pf-mono); text-shadow: 0 0 3px var(--pf-surface-raised), 0 0 3px var(--pf-surface-raised); }
-.phone-mat .pm-hp strong small { font-size: 10px; opacity: .75; }
-.phone-mat .pm-hud-row { display: flex; align-items: center; gap: 4px; min-width: 0; overflow: hidden; }
-.phone-mat .pm-stat { display: inline-flex; align-items: center; gap: 2px; padding: 1px 5px 1px 3px; color: var(--pf-ink-soft); background: var(--pf-surface); border: 1px solid var(--pf-line); border-radius: 999px; font: 800 11px/1.2 var(--pf-mono); }
+.phone-mat .pm-hp strong small { font-size: 12px; opacity: .75; }
+/* Chips wrap to a second line instead of being cut mid-word or hidden (mobile audit mat-4). */
+.phone-mat .pm-hud-row { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 4px; min-width: 0; }
+.phone-mat .pm-stat { display: inline-flex; align-items: center; gap: 2px; padding: 1px 5px 1px 3px; color: var(--pf-ink-soft); background: var(--pf-surface); border: 1px solid var(--pf-line); border-radius: 999px; font: 800 12px/1.2 var(--pf-mono); }
 .phone-mat .pm-stat .fighter-stat-glyph { width: 12px; height: 12px; fill: currentColor; }
-.phone-mat .pm-status { padding: 1px 6px; color: var(--pf-ink); background: var(--pf-brass-soft); border-radius: 999px; font-size: 10px; font-weight: 800; white-space: nowrap; }
+.phone-mat .pm-status { max-width: 100%; overflow: hidden; text-overflow: ellipsis; padding: 1px 6px; color: var(--pf-ink); background: var(--pf-brass-soft); border-radius: 999px; font-size: 12px; font-weight: 800; white-space: nowrap; }
 .phone-mat .pm-roster { display: flex; gap: 4px; margin: 1px 0 0; padding: 0; list-style: none; }
 .phone-mat .pm-roster li { width: 20px; height: 20px; overflow: hidden; border: 1.5px solid var(--pf-line-strong); border-radius: 50%; }
 .phone-mat .pm-roster li.is-active { border-color: var(--pf-action); }
@@ -115,7 +128,7 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
 .phone-mat .pm-focus { display: grid; justify-items: center; min-width: 44px; padding: 3px 4px; color: var(--pf-ink-panel); background: var(--pf-brass-on-ink); border: 1.5px solid var(--pf-ink); border-radius: var(--pf-radius-small); }
 .phone-mat .pm-focus .fighter-stat-glyph { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.5; }
 .phone-mat .pm-focus span { font: 400 20px/1 var(--pf-display); }
-.phone-mat .pm-focus small { font: 800 9px/1 var(--pf-mono); letter-spacing: .08em; }
+.phone-mat .pm-focus small { font: 800 12px/1 var(--pf-mono); letter-spacing: .02em; }
 .phone-mat .pm-their-hand { position: relative; display: grid; place-items: center; width: 44px; height: 50px; }
 .phone-mat .pm-their-hand > i { position: absolute; width: 26px; height: 36px; border-width: 1.5px; border-radius: 3px; box-shadow: 1px 1px 0 var(--pf-line-strong); }
 .phone-mat .pm-their-hand > i:nth-child(1) { transform: rotate(-16deg) translateX(-8px); }
@@ -148,9 +161,9 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
 .phone-mat .pm-arena-rail { position: absolute; z-index: 6; inset: 6px 8px auto; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 10px; align-items: start; pointer-events: none; }
 .phone-mat .pm-arena-rail :where(button) { min-width: 44px; min-height: 44px; border-radius: var(--pf-radius-small); box-shadow: 2px 3px 0 var(--pf-stage-edge); cursor: pointer; pointer-events: auto; }
 .phone-mat .pm-location { grid-column: 1; grid-row: 1; justify-self: start; display: grid; align-content: center; max-width: 100%; padding: 3px 10px 4px; text-align: left; color: var(--pf-ink); background: var(--pf-surface-raised); border: 1.5px solid var(--pf-ink); }
-.phone-mat .pm-location span { color: var(--pf-muted); font: 800 10px/1.2 var(--pf-mono); letter-spacing: .1em; text-transform: uppercase; }
+.phone-mat .pm-location span { color: var(--pf-muted); font: 800 12px/1.2 var(--pf-mono); letter-spacing: .02em; text-transform: uppercase; }
 .phone-mat .pm-incoming { grid-column: 2; grid-row: 1; justify-self: end; display: grid; align-content: center; gap: 3px; width: min(100%, 166px); min-height: var(--pm-rail-height); padding: 4px 7px; color: var(--pf-on-action); background: var(--pf-action); border: 2px solid var(--pf-action-deep); }
-.phone-mat .pm-incoming span { font: 800 10px/1.1 var(--pf-mono); text-transform: uppercase; letter-spacing: .05em; }
+.phone-mat .pm-incoming span { font: 800 12px/1.1 var(--pf-mono); text-transform: uppercase; letter-spacing: .05em; }
 .phone-mat .pm-incoming strong { overflow: hidden; padding: 4px; color: var(--pf-ink); background: var(--pf-surface-raised); border-radius: 3px; font: 400 16px/1 var(--pf-display); text-overflow: ellipsis; white-space: nowrap; }
 .phone-mat .pm-incoming small { font-size: .72em; }
 .phone-mat .pm-location b { overflow: hidden; font: 400 13px/1.15 var(--pf-display); white-space: nowrap; text-overflow: ellipsis; }
@@ -180,7 +193,7 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
 .phone-mat.has-stand .pm-clash { translate: -50% -14%; }
 .phone-mat .pm-clash-card { position: relative; width: min(100%, 116px); padding: 0; background: none; border: 0; cursor: pointer; }
 .phone-mat .pm-clash-card > img, .phone-mat .pm-clash-card > .native-card-art { display: block; width: 100%; aspect-ratio: 5 / 7; object-fit: cover; border: 2px solid var(--pf-surface-raised); border-radius: 6px; box-shadow: 3px 4px 0 var(--pf-stage-edge); }
-.phone-mat .pm-clash-ribbon { position: absolute; z-index: 1; top: -8px; left: 50%; translate: -50% 0; padding: 3px 8px; color: var(--pm-dock-ink); background: var(--pf-ink-panel); border: 1px solid var(--pf-brass-on-ink); font: 800 10px/1 var(--pf-mono); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.phone-mat .pm-clash-ribbon { position: absolute; z-index: 1; top: -8px; left: 50%; translate: -50% 0; padding: 3px 8px; color: var(--pm-dock-ink); background: var(--pf-ink-panel); border: 1px solid var(--pf-brass-on-ink); font: 800 12px/1 var(--pf-mono); letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; }
 .phone-mat .pm-clash.is-settled { grid-template-columns: 1fr 1fr; width: min(64%, 240px); }
 .phone-mat .pm-clash.is-settled .pm-clash-card:first-child { rotate: -7deg; translate: 8px 0; }
 .phone-mat .pm-clash.is-settled .pm-clash-card:nth-child(2) { rotate: 6deg; translate: -8px 6px; }
@@ -190,7 +203,7 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
 .phone-mat .pm-clash.is-hit .pm-result { border-color: var(--pf-action); }
 .phone-mat .pm-clash.is-hit .pm-result strong { color: var(--pf-action); }
 .phone-mat .pm-clash.is-block .pm-result { border-color: var(--pf-brass); border-style: double; border-width: 4px; }
-.phone-mat .pm-result small { color: var(--pf-ink-soft); font: 800 10px/1.2 var(--pf-mono); }
+.phone-mat .pm-result small { color: var(--pf-ink-soft); font: 800 12px/1.2 var(--pf-mono); }
 .phone-mat .pm-clash.is-quiet { top: 30%; width: min(62%, 240px); }
 .phone-mat .pm-latest { margin: 0; padding: 7px 10px; color: var(--pf-ink); background: var(--pf-surface-raised); border-left: 4px solid var(--pf-brass); box-shadow: 2px 3px 0 var(--pf-stage-edge); font-size: 12px; font-weight: 600; line-height: 1.35; text-align: left; }
 .phone-mat .pm-thinking { display: inline-flex; align-items: center; gap: 3px; padding: 5px 9px; color: var(--pm-dock-ink); background: color-mix(in srgb, var(--pf-ink-panel) 86%, transparent); border-radius: 999px; font: 800 10px/1.2 var(--pf-mono); letter-spacing: .05em; }
@@ -242,7 +255,8 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
 .phone-mat .pm-slot.is-answer .pm-card-hint { color: var(--pf-ink-panel); background: var(--pf-brass-on-ink); box-shadow: 1px 2px 0 var(--pf-brass-text); }
 
 /* The card you picked stands up over the fan. */
-.phone-mat .pm-stand { --pm-stand-w: min(60vw, 240px); position: absolute; z-index: 20; bottom: calc(100% - 64px); left: 50%; display: grid; justify-items: center; gap: 6px; width: max-content; max-width: calc(100vw - 2 * var(--pm-gutter)); transform: translate(calc(-50% + var(--dx, 0px)), var(--dy, 0px)) rotate(var(--tilt, 0deg)); transition: transform .2s cubic-bezier(.2, .9, .3, 1.2); animation: pm-stand-up .22s cubic-bezier(.2, .9, .3, 1.2) both; }
+/* Sized by the height too, so on a short phone the standing card leaves the incoming attack in view (mobile audit mat-5). */
+.phone-mat .pm-stand { --pm-stand-w: min(60vw, 240px, 28dvh); position: absolute; z-index: 20; bottom: calc(100% - 64px); left: 50%; display: grid; justify-items: center; gap: 6px; width: max-content; max-width: calc(100vw - 2 * var(--pm-gutter)); transform: translate(calc(-50% + var(--dx, 0px)), var(--dy, 0px)) rotate(var(--tilt, 0deg)); transition: transform .2s cubic-bezier(.2, .9, .3, 1.2); animation: pm-stand-up .22s cubic-bezier(.2, .9, .3, 1.2) both; }
 .phone-mat .pm-stand:active { transition: none; }
 .phone-mat .pm-stand-row { display: flex; align-items: flex-start; gap: 6px; }
 .phone-mat .pm-stand-card { position: relative; flex: none; width: var(--pm-stand-w); padding: 0; background: var(--pf-surface-raised); border: 3px solid var(--pf-surface-raised); border-radius: 10px; box-shadow: 0 0 0 1.5px var(--pf-ink), 6px 8px 0 rgba(0, 0, 0, .3), 0 18px 40px rgba(0, 0, 0, .35); touch-action: none; cursor: grab; }
@@ -267,13 +281,13 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
 /* ---------- Dock ---------- */
 .phone-mat .pm-dock { position: relative; z-index: 9; display: grid; gap: 6px; padding: 7px var(--pm-gutter) calc(8px + env(safe-area-inset-bottom)); color: var(--pm-dock-ink); background: var(--pf-ink-panel); border-top: 3px solid var(--pf-action); }
 .phone-mat .pm-dock-status { display: flex; align-items: baseline; gap: 8px; min-width: 0; margin: 0; overflow: hidden; font-size: 12px; font-weight: 700; white-space: nowrap; text-overflow: ellipsis; }
-.phone-mat .pm-dock-status span { color: var(--pf-brass-on-ink); font: 800 10px/1 var(--pf-mono); letter-spacing: .1em; }
+.phone-mat .pm-dock-status span { color: var(--pf-brass-on-ink); font: 800 12px/1 var(--pf-mono); letter-spacing: .02em; }
 .phone-mat .pm-dock-buttons { display: flex; gap: 8px; }
 .phone-mat .pm-dock-buttons > button { min-width: 0; min-height: 48px; padding: 6px 12px; border-radius: var(--pf-radius-small); font: 800 14px/1.15 var(--pf-label); letter-spacing: .03em; text-transform: uppercase; cursor: pointer; }
 .phone-mat .pm-dock-primary { flex: 1 1 60%; display: grid; place-content: center; color: var(--pf-on-action) !important; background: var(--pf-action); border: 2px solid var(--pf-action); box-shadow: 3px 4px 0 var(--pf-action-deep); }
 .phone-mat .pm-dock-primary.is-promote { color: var(--pf-ink-panel) !important; background: var(--pf-brass-on-ink); border-color: var(--pf-brass); box-shadow: 3px 4px 0 var(--pf-brass-text); }
 .phone-mat .pm-dock-secondary { flex: 1 1 0; color: var(--pm-dock-ink); background: transparent; border: 2px solid color-mix(in srgb, var(--pm-dock-ink) 55%, transparent); }
-.phone-mat .pm-dock-buttons > button small { display: block; margin-top: 2px; font: 800 10px/1.2 var(--pf-mono); letter-spacing: 0; text-transform: none; opacity: .92; }
+.phone-mat .pm-dock-buttons > button small { display: block; margin-top: 2px; font: 800 12px/1.2 var(--pf-mono); letter-spacing: 0; text-transform: none; opacity: .92; }
 .phone-mat .pm-dock-buttons > button small i { margin-right: 3px; font-style: normal; }
 .phone-mat .pm-dock-buttons.is-waiting { justify-content: center; min-height: 48px; align-items: center; }
 @media (min-height: 750px) and (orientation: portrait) {
@@ -281,7 +295,7 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
 }
 .phone-mat .pm-chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
 .phone-mat .pm-chips button { display: grid; flex: 0 0 auto; min-height: 44px; padding: 4px 10px; text-align: left; color: var(--pm-dock-ink); background: color-mix(in srgb, var(--pm-dock-ink) 10%, transparent); border: 1.5px dashed color-mix(in srgb, var(--pf-brass-on-ink) 70%, transparent); border-radius: var(--pf-radius-small); cursor: pointer; }
-.phone-mat .pm-chips button span { color: var(--pf-brass-on-ink); font: 800 10px/1.2 var(--pf-mono); letter-spacing: .08em; text-transform: uppercase; }
+.phone-mat .pm-chips button span { color: var(--pf-brass-on-ink); font: 800 12px/1.2 var(--pf-mono); letter-spacing: .02em; text-transform: uppercase; }
 .phone-mat .pm-chips button b { font-size: 13px; }
 .phone-mat .pm-chips button.is-tag { border-style: solid; border-color: var(--pf-action); }
 /* The current Location's action: a double brass rule (shape, not colour alone, tells it from Equipment). */
@@ -321,8 +335,12 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
   .phone-mat .pm-incoming strong { padding: 2px 4px; font-size: 13px; }
 }
 @media (orientation: landscape) and (max-height: 520px) {
-  .phone-mat { grid-template-columns: minmax(0, 1fr) minmax(300px, 46%); grid-template-rows: auto auto auto minmax(0, 1fr) auto auto; grid-template-areas: "top top" "briefing hand" "them hand" "arena hand" "me hand" "me dock"; }
-  .phone-mat .pm-ring { display: none; }
+  .phone-mat { grid-template-columns: minmax(0, 1fr) minmax(300px, 46%); grid-template-rows: auto auto auto minmax(0, 1fr) auto auto; grid-template-areas: "top top" "briefing ring" "them hand" "arena hand" "me hand" "me dock"; }
+  /* Sideways, the Free-for-All seats keep a slim row above the hand instead of disappearing (mobile audit modes-2). */
+  .phone-mat .pm-ring .ffa-ring { margin: 2px 0; padding: 2px 4px; border: 0; box-shadow: none; }
+  .phone-mat .pm-ring .ffa-ring-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .phone-mat .pm-ring .ffa-seat { width: 120px; min-width: 120px; min-height: 44px; }
+  .phone-mat .pm-ring .ffa-seat img { width: 28px; height: 28px; }
   .phone-mat .pm-top { padding-block: 0; }
   .phone-mat .pm-hand { align-self: end; }
   .phone-mat .pm-dock-status { display: none; }
@@ -361,14 +379,14 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
 .pm-desk-focus { display: grid; grid-template-columns: auto auto; align-items: center; column-gap: 6px; padding: 6px 12px; color: var(--pf-ink-panel); background: var(--pf-brass-on-ink); border: 2px solid var(--pf-brass); border-radius: 999px; }
 .pm-desk-focus .fighter-stat-glyph { grid-row: 1 / 3; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.5; }
 .pm-desk-focus span { font: 400 26px/1 var(--pf-display); }
-.pm-desk-focus small { font: 800 10px/1 var(--pf-mono); letter-spacing: .1em; }
+.pm-desk-focus small { font: 800 12px/1 var(--pf-mono); letter-spacing: .02em; }
 .pm-desk-close { color: #fffaf0; }
 .pm-desk .pm-icon { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; background: none; border: 0; cursor: pointer; }
 .pm-desk .pm-icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
 .pm-desk-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; padding: 8px 12px; background: var(--pf-surface-raised); border-bottom: 1px solid var(--pf-line-strong); }
 .pm-desk-tabs button { display: grid; min-height: 48px; padding: 4px 6px; color: var(--pf-ink); background: var(--pf-surface); border: 1.5px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); font: inherit; cursor: pointer; }
 .pm-desk-tabs button b { font: 400 16px/1.1 var(--pf-display); }
-.pm-desk-tabs button small { color: var(--pf-muted); font-size: 11px; font-weight: 700; }
+.pm-desk-tabs button small { color: var(--pf-muted); font-size: 12px; font-weight: 700; }
 .pm-desk-tabs button[aria-current="step"] { color: var(--pf-on-action); background: var(--pf-action); border-color: var(--pf-action); box-shadow: 2px 3px 0 var(--pf-action-deep); }
 .pm-desk-tabs button[aria-current="step"] small { color: inherit; opacity: .9; }
 .pm-desk-body { min-height: 0; overflow-y: auto; padding: 12px; overscroll-behavior: contain; }
@@ -389,9 +407,24 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
 .pm-desk-finish.is-quiet { color: #fffaf0; background: transparent; border-color: color-mix(in srgb, #fffaf0 55%, transparent); box-shadow: none; }
 .pm-desk :is(button):focus-visible { outline: 3px solid var(--pf-action); outline-offset: 2px; }
 @media (max-width: 360px) { .pm-desk-market { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Phone landscape (mobile audit mat-7, mat-13): the Market fills the left of the screen four cards a row, with the title,
+   Focus, tabs and Finish stacked in a column on the right, so a row of cards and their Buy buttons are in view at once;
+   the mat menu is wider and its actions sit four abreast, so Back to the fight and Leave the mat are on screen. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .pm-desk[open] { grid-template-columns: minmax(0, 1fr) minmax(220px, 30%); grid-template-rows: auto auto minmax(0, 1fr) auto; grid-template-areas: "body head" "body tabs" "body ." "body foot"; }
+  .pm-desk-head { grid-area: head; padding: 8px max(12px, env(safe-area-inset-right)) 8px 12px; }
+  .pm-desk-head h2 { font-size: 20px; }
+  .pm-desk-tabs { grid-area: tabs; grid-auto-flow: row; padding-right: max(12px, env(safe-area-inset-right)); }
+  .pm-desk-body { grid-area: body; padding: 8px 12px 12px max(12px, env(safe-area-inset-left)); }
+  .pm-desk-foot { grid-area: foot; padding-right: max(12px, env(safe-area-inset-right)); }
+  .pm-desk-market { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 8px; padding-top: 8px; }
+  .pm-menu { max-width: min(760px, calc(100vw - 24px)); }
+  .pm-menu-sheet { gap: 10px; padding-block: 12px calc(12px + env(safe-area-inset-bottom)); }
+  .pm-menu-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 /* The menu says so: an icon alone was easy to miss, and it is the only way off the mat. */
 .phone-mat .pm-menu-button { display: inline-flex; align-items: center; gap: 4px; width: auto; padding: 0 10px 0 8px; }
-.phone-mat .pm-menu-button span { font: 800 11px/1 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; }
+.phone-mat .pm-menu-button span { font: 800 12px/1 var(--pf-label); letter-spacing: .02em; text-transform: uppercase; }
 .phone-mat .pm-menu-button svg { flex: none; width: 22px; height: 22px; }
 .pm-menu[data-fallback], .pm-desk[data-fallback] { display: flex; flex-direction: column; justify-content: flex-end; }
 
@@ -436,6 +469,34 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
 .phone-mat .auto-speed button { font: 800 13px/1 var(--pf-mono); }
 .phone-mat .auto-skip { font: 800 13px/1.1 var(--pf-label); }
 
+/* ---------- Hand layouts (app/hand-layouts.ts; docs/design/phone-hand/) ----------
+   The spotlight is the phone hand; the wide fan, the rail and the classic fan are the player's choice in Settings › Play
+   (app/hand-layout-setting.tsx). */
+/* Wide fan: the cards turn about a pivot below the hand, so their tops (badge, name, art) spread apart. */
+.phone-mat .pm-hand[data-hand="wide"] .pm-fan { height: calc(var(--pm-card-w) * 1.4 + 44px); }
+.phone-mat .pm-hand[data-hand="wide"] .pm-slot { transform-origin: 50% 210%; }
+.phone-mat .pm-hand[data-hand="wide"] .pm-slot,
+.phone-mat .pm-hand[data-hand="wide"] .pm-slot.is-digital.is-unplayable { transform: translateX(calc(-50% + var(--x))) translateY(calc(var(--drop) + 18px)) rotate(var(--r)); }
+.phone-mat .pm-hand[data-hand="wide"] .pm-slot.is-playable { transform: translateX(calc(-50% + var(--x))) translateY(calc(var(--drop) + 4px)) rotate(var(--r)); }
+
+/* Spotlight: one card upright and full size in the hand; the rest small and fanned behind it, in hand order. */
+.phone-mat .pm-hand[data-hand="spotlight"] .pm-fan { height: calc(var(--pm-card-w) * 1.4 + 20px); }
+.phone-mat .pm-hand[data-hand="spotlight"] .pm-slot,
+.phone-mat .pm-hand[data-hand="spotlight"] .pm-slot.is-playable,
+.phone-mat .pm-hand[data-hand="spotlight"] .pm-slot.is-digital.is-unplayable { transform-origin: 50% 100%; transform: translateX(calc(-50% + var(--x))) translateY(calc(var(--drop) + 4px)) rotate(var(--r)) scale(var(--s)); }
+/* The cards behind wait their turn: their why-chips and hints show when they stand up. */
+.phone-mat .pm-hand[data-hand="spotlight"] .pm-slot.is-behind :is(.sf-why, .pm-card-hint) { visibility: hidden; }
+.phone-mat.has-stand .pm-hand[data-hand="spotlight"] .pm-slot { transform: translateX(calc(-50% + var(--x))) translateY(calc(var(--drop) + 18px)) rotate(var(--r)) scale(var(--s)); }
+
+/* Rail: no overlap; one row of full cards that scrolls sideways (snap), the whole face of each card in view. */
+.phone-mat .pm-hand[data-hand="rail"] .pm-fan { display: flex; gap: 8px; height: auto; margin: 0 calc(0px - var(--pm-gutter)); padding: 30px var(--pm-gutter) 8px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: var(--pm-gutter); touch-action: pan-x pan-y; scrollbar-width: thin; }
+.phone-mat .pm-hand[data-hand="rail"] .pm-slot,
+.phone-mat .pm-hand[data-hand="rail"] .pm-slot.is-playable,
+.phone-mat .pm-hand[data-hand="rail"] .pm-slot.is-digital.is-unplayable,
+.phone-mat.has-stand .pm-hand[data-hand="rail"] .pm-slot { position: relative; left: auto; bottom: auto; flex: 0 0 var(--pm-card-w); transform: none; scroll-snap-align: start; }
+.phone-mat .pm-hand[data-hand="rail"] .pm-slot.is-digital.is-unplayable { translate: 0 8px; }
+.phone-mat .pm-hand[data-hand="rail"] .pm-piles { top: 2px; }
+
 /* A status landing on a fighter plays on that fighter (app/status-cues.ts reads its polarity from the status data):
    one that helps lifts them with a brass ring and rising chevrons, one that hurts washes them in ink with falling
    drops. Visible as a still mark when motion is reduced (the moment clears when the mat's beat ends). */
@@ -461,3 +522,8 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
 @keyframes pm-status-fade { 0% { opacity: 0; } 15% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes pm-status-rise { from { opacity: 0; translate: 0 60%; } 30% { opacity: 1; } to { opacity: 0; translate: 0 -90%; } }
 @keyframes pm-status-drip { from { opacity: 0; translate: 0 -40%; } 30% { opacity: 1; } to { opacity: 0; translate: 0 120%; } }
+
+/* Spotlight: the cards behind show only their outer edge, so each one's name runs down that edge on a paper strip. */
+.phone-mat .pm-card-name { position: absolute; z-index: 3; top: 6px; bottom: 26%; display: block; max-height: calc(100% - 32px); padding: 4px 2px; overflow: hidden; color: var(--pf-ink); background: var(--pf-surface-raised); border: 1px solid var(--pf-line-strong); border-radius: 3px; font: 800 13px/1.05 var(--pf-label); letter-spacing: .03em; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; writing-mode: vertical-rl; pointer-events: none; }
+.phone-mat .pm-card-name.is-right { right: 2px; }
+.phone-mat .pm-card-name.is-left { left: 2px; transform: rotate(180deg); }

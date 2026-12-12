@@ -6,6 +6,7 @@ import { parseContractEvent, tierOf } from "./job-board";
 import { PUNCHES_PER_CARD } from "./job-progress";
 import { settleContract, unsettled, type Settled } from "./job-settle";
 import { navigate } from "./routing";
+import { FoldPay, LeadOn } from "./result-primary";
 
 type Card = { catalogId: string; name: string };
 const NAMES = new Map((cardsJson as unknown as { cards: Card[] }).cards.map((card) => [card.catalogId, card.name.split(",")[0]]));
@@ -34,8 +35,8 @@ export function JobVerdict({ eventId, won, resultId, fighterId, filed }: { event
       ? `${client} signs off on the job.${payroll?.eligible ? "" : payroll?.reason === "already-paid" ? " The fee for this contract was already paid today." : ""}`
       : `${client} is disappointed, but the contract stays on the board until midnight.`}</p>
     {won && <p className="job-punch-line">{filledCard ? `Punch card #${filledCard} is full!` : `Punch card: ${punches} of ${PUNCHES_PER_CARD}.`}{trustedNow ? ` ${client} trusts you now: a classified record in their Personnel File is open.` : ""}</p>}
-    {payroll?.eligible ? <PayrollReceipt payroll={payroll} startDelay={200} /> : null}
-    {punch?.eligible ? <PayrollReceipt payroll={punch} startDelay={400} /> : null}
-    <button type="button" className="button primary" onClick={() => navigate({ page: "jobs" })}>Back to the Job Board <span aria-hidden="true">→</span></button>
+    <FoldPay id="contract-fee" label="Job Board contract fee" payroll={payroll}>{payroll?.eligible ? <PayrollReceipt payroll={payroll} startDelay={200} /> : null}</FoldPay>
+    <FoldPay id="punch-card" label="Job Board punch card" payroll={punch}>{punch?.eligible ? <PayrollReceipt payroll={punch} startDelay={400} /> : null}</FoldPay>
+    <LeadOn label="Back to the Job Board" onPress={() => navigate({ page: "jobs" })} />
   </section>;
 }

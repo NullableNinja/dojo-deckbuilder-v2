@@ -1,5 +1,5 @@
 {
-  "$comment": "The Field Manual (docs/design/pages/pages-plan.md M4-M6; app/field-manual.ts). The Manual is presentation over data: glossary, house-rule and ruling text stay in app/data/rules.json, Auto styles in content/auto-styles.json, modes in content/modes.json. This file holds only what has no home elsewhere: the topic each glossary term is filed under, the Modes tab's grouping and pay lines, and the new entries. Every new entry is `draft: true` (shown with a draft stamp) until the owner approves it. Numbers are never typed here: a {{fact}} is filled from content/packs.json (app/field-manual.ts FACTS), so a retune of the pay moves the Manual with it. `related` and `seen` are entry ids and place ids (app/site-navigation.ts).",
+  "$comment": "The Field Manual (docs/design/pages/pages-plan.md M4-M6; app/field-manual.ts). The Manual is presentation over data: glossary, house-rule and ruling text stay in app/data/rules.json, Auto styles in content/auto-styles.json, modes in content/modes.json. This file holds only what has no home elsewhere: the topic each glossary term is filed under, the Modes tab's grouping and pay lines, and the new entries. Every new entry is `draft: true` (shown with a draft stamp) until the owner approves it. Numbers are never typed here: a {{fact}} is filled from content/packs.json or the rules data (app/field-manual.ts FACTS), so a retune of the pay moves the Manual with it. `related` and `seen` are entry ids and place ids (app/site-navigation.ts).",
   "version": 1,
   "tabs": [
     {
@@ -242,19 +242,21 @@
       "term": "Tempo",
       "tab": "terms",
       "topic": "Fighting",
-      "gist": "Three things share this word: see each",
-      "meaning": "Three things share this word. Tempo Advantage is the rule: once a round, the faster fighter's bonus. Tempo is also a Field setting that switches that rule on or off for a table: when the Bulletin says Tempo is suspended, nobody gets the speed bonus. And Tempo is one of the Auto styles, a way the bot plays. See each entry.",
+      "gist": "Whoever goes first holds it: {{tempoBase}}, or {{tempoMax}} at a Speed lead of {{tempoMaxLead}}",
+      "meaning": "Tempo is the bonus for going first. At Honor the fastest fighter goes first and holds Tempo for the round: once, {{tempoBase}} on one Attack or one Defense, or {{tempoMax}} when {{tempoMaxLead}} or more Speed ahead. On a Speed tie the first seat alternates round by round, so somebody holds Tempo every round. A Boss never holds it. Tempo is also a Field setting that switches the bonus on or off: when the Bulletin says Tempo is suspended, the faster fighter still goes first but nobody gets the bonus.",
       "alias": [
         "tempo field setting",
         "field setting",
-        "speed bonus"
+        "speed bonus",
+        "goes first",
+        "going first",
+        "first seat"
       ],
       "seen": [
         "home"
       ],
       "related": [
         "tempo-advantage",
-        "auto-style-tempo",
         "current-speed"
       ],
       "draft": true
@@ -265,7 +267,7 @@
       "tab": "rewards",
       "topic": "Earning",
       "gist": "Career points from every finished match",
-      "meaning": "Career experience. Every finished match pays it: a win {{winMerit}}, a loss {{lossMerit}}, and the first win of the day {{firstWinMerit}} more. Merit raises your Clearance Level. It is never the in-match XP.",
+      "meaning": "Career experience. Every finished match pays it: a win {{winMerit}}, a loss {{lossMerit}}, and the first win of the day {{firstWinMerit}} more. Merit raises your Clearance Level. It is never the in-match XP. Merit earned without you playing (what Auto played while you were not watching, sparring reports, the Paid Time Off bonus) counts for less toward your level; the rest is filed as Merit only. Merit only is still yours (it fills Petty Cash); it just does not move your Clearance Level.",
       "alias": [
         "XP",
         "career points",
@@ -305,6 +307,51 @@
       "related": [
         "merit",
         "diploma"
+      ],
+      "draft": true
+    },
+    {
+      "id": "merit-only",
+      "term": "Merit only",
+      "tab": "rewards",
+      "topic": "Earning",
+      "gist": "Merit that is yours to keep but does not raise your level",
+      "meaning": "Every Merit a match pays is yours. Playing yourself counts in full toward your Clearance Level; Auto turns you watched count {{watchedShare}}, and play without you counts {{withoutYouShare}}. The rest is filed as Merit only: it fills Petty Cash and is still yours to spend, it just does not move your level.",
+      "alias": [
+        "merit only",
+        "toward your level",
+        "counts toward level"
+      ],
+      "seen": [
+        "playtest",
+        "fieldtest"
+      ],
+      "related": [
+        "merit",
+        "clearance-level",
+        "auto-battle"
+      ],
+      "draft": true
+    },
+    {
+      "id": "timesheet",
+      "term": "Timesheet",
+      "tab": "rewards",
+      "topic": "Earning",
+      "gist": "How much unattended play pays each day",
+      "meaning": "Play that happens without you (the Ladder's auto battle, Auto left running, sparring reports) draws on one daily Timesheet of {{timesheetDaily}} Merit. Unused hours carry over for up to {{timesheetCarryDays}} days. Once it is full, that kind of play pays no more Merit until tomorrow; playing yourself is never charged.",
+      "alias": [
+        "timesheet",
+        "daily limit",
+        "unattended play"
+      ],
+      "seen": [
+        "playtest",
+        "fieldtest"
+      ],
+      "related": [
+        "merit",
+        "auto-battle"
       ],
       "draft": true
     },

@@ -4,10 +4,9 @@
 import { useSyncExternalStore } from "react";
 import { CAREER_KEY, careerStore } from "./career.ts";
 import { cloudConfig, withoutTokenFragment } from "./cloud-config.ts";
-import { syncOnce, travelsToCloud, type SyncDevice, type SyncResult } from "./cloud-sync.ts";
+import { SYNC_MESSAGES, syncMessage, syncOnce, travelsToCloud, type SyncDevice, type SyncResult } from "./cloud-sync.ts";
 import type { Provider, SupabaseCloud } from "./cloud-supabase.ts";
 import { recordName } from "./save-manifest.ts";
-import { saveBackup } from "./profile-bundle.ts";
 import { applyRecords, listRecords, noticeOutsideWrites, onSaveChange, readStamps, saveKey, saveStorage, visitStorage } from "./save-store.ts";
 import type { ToastInput } from "./paper-toast-context.ts";
 import { entitlements, KNOWN_ENTITLEMENTS, safePhotoUrl, type Entitlement } from "./account-identity.ts";
@@ -50,34 +49,16 @@ function cloud(): Promise<SupabaseCloud> {
   return service;
 }
 
-/** True when writing `records` would replace a different record this device holds (the career is merged, never replaced). */
-const replacesLocal = (records: Record<string, string>) => {
-  const local = listRecords(saveStorage);
-  return Object.entries(records).some(([name, value]) => name !== CAREER && local[name] !== undefined && local[name] !== value);
-};
-let backedUpThisVisit = false;
-
 const device: SyncDevice = {
   read() {
     noticeOutsideWrites(); // Story Mode and the Forge write around the adapter: give their changes a time first
     return { records: listRecords(saveStorage), stamps: readStamps() };
   },
   apply(records, stamps) {
-    // Newest copy wins, so a record from another device can replace this one's. Keep a backup of this device first
-    // (once a visit; the bundle is taken before the call returns), so a wrong guess is always one Restore away.
-    if (!backedUpThisVisit && replacesLocal(records)) { backedUpThisVisit = true; void saveBackup("before-sync"); }
+    // The career is merged (app/cloud-sync.ts), never replaced; any other record takes the newest copy by its stamp.
     applyRecords(records, stamps);
     if (CAREER in records) careerStore.reload();
   },
-};
-
-const MESSAGES: Record<Exclude<SyncResult["status"], "synced" | "up-to-date">, string> = {
-  offline: "No connection right now. Your progress is safe here and syncs when you are back online.",
-  conflict: "Another device was saving at the same time. Trying again shortly.",
-  "rate-limited": "Saving a little too often. Trying again shortly.",
-  "too-large": "Your save is larger than the cloud allows. Use a save file for now.",
-  "signed-out": "You were signed out. Sign in again to keep syncing.",
-  refused: "The save service refused this save. Your progress is safe on this device.",
 };
 
 let toast: (input: ToastInput) => void = () => undefined;
@@ -85,15 +66,19 @@ let running: Promise<SyncResult | null> | null = null;
 let lastRun = 0;
 
 /** Sync now (or join the sync already running). */
+let identityRead = false;
 export function syncNow(): Promise<SyncResult | null> {
   running ??= (async () => {
     setStatus({ state: "working", message: null });
     try {
       const api = await cloud();
-      const session = await api.session();
+      // The first sync of a visit reads the account fresh (photo, entitlements); later ones use the kept session.
+      const session = identityRead ? await api.session() : await api.identity();
+      identityRead = true;
       if (!session) { entitlements.set([]); setStatus({ state: "signed-out", email: null, provider: null, photo: null }); return null; }
-      entitlements.set(session.entitlements ?? []);
-      setStatus({ email: session.email, provider: session.provider, photo: session.photo ?? null });
+      // Checked again here, whatever the session says: only known entitlements, only a photo on the named hosts.
+      entitlements.set(KNOWN_ENTITLEMENTS.filter((name) => (session.entitlements ?? []).includes(name)));
+      setStatus({ email: session.email, provider: session.provider, photo: safePhotoUrl(session.photo) });
       const result = await syncOnce(api.backend, device);
       lastRun = Date.now();
       if (result.status === "synced" || result.status === "up-to-date") {
@@ -101,12 +86,12 @@ export function syncNow(): Promise<SyncResult | null> {
         try { saveStorage.setItem(SYNC_RECORD, JSON.stringify({ at, revision: result.revision })); } catch { /* storage full */ }
         setStatus({ state: "synced", lastSynced: at, message: null });
       } else {
-        setStatus({ state: result.status === "signed-out" ? "signed-out" : result.status === "offline" ? "offline" : "attention", message: MESSAGES[result.status] });
+        setStatus({ state: result.status === "signed-out" ? "signed-out" : result.status === "offline" ? "offline" : "attention", message: syncMessage(result) });
         if (result.status === "conflict" || result.status === "rate-limited") schedule(AFTER_CHANGE_MS);
       }
       return result;
     } catch (error) {
-      setStatus({ state: "offline", message: error instanceof Error ? error.message : MESSAGES.offline });
+      setStatus({ state: "offline", message: error instanceof Error ? error.message : SYNC_MESSAGES.offline });
       return null;
     } finally {
       running = null;

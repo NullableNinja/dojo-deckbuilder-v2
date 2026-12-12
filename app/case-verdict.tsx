@@ -5,6 +5,7 @@ import type { EngineGame } from "./engine-session.ts";
 import type { CaseFiling } from "./match-kind-filers.ts";
 import { navigate } from "./routing";
 import "./cases.css";
+import { LeadOn } from "./result-primary";
 
 const filed = new WeakSet<EngineGame>();
 
@@ -21,6 +22,6 @@ export function CaseVerdict({ game, caseId, won, filed: prefiled }: { game: Engi
     <span className="case-verdict-stamp" aria-hidden="true">{won ? "CASE CLOSED" : "STILL OPEN"}</span>
     <div><h3 id="case-verdict-title">Case {file.number}: {file.title}</h3>
       <p>{won ? (next ? `Filed and closed. Case ${next.number}, ${next.title}, is now open.` : "Filed and closed.") : `Your task force cleared ${stages} of 3 stages. The case stays open for another attempt.`}</p>
-      <button type="button" className="button ghost" onClick={() => navigate({ page: "cases" })}>Back to the Case Files</button></div>
+      <LeadOn label="Back to the Case Files" onPress={() => navigate({ page: "cases" })} /></div>
   </section>;
 }

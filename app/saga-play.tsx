@@ -139,12 +139,6 @@ export function SagaChapterPlay({ env, arcId, chapterId, seed, actions: savedAct
   const wingLabel = (id: string) => { const wing = spaceOf(id)?.wing; return wing ? chapter?.board?.wings?.[wing]?.label ?? wing : null; };
   const curseLabels = described.strip.curses.map((id: string) => env.pkg.curses?.[id]?.label ?? id);
 
-  if (decision.kind === "over" && !busy) {
-    return <main className={`saga-screen is-receipt${still ? " is-still" : ""}`}>
-      <SagaReceipt env={env} state={run.state} granted={granted} shardFiled={shardFiled} nextLabel={nextLabel ?? "Back to the chapters"} onNext={onNext ?? onExit} onBoard={onNext ? onExit : undefined} extra={receiptExtra} />
-    </main>;
-  }
-
   /**
    * Files a bout the computer played (Watch, Quick-file): the result joins the run, and its receipt pays Merit in the
    * career (Story Mode always pays; it is never charged to the Timesheet). The ticker says what was paid.
@@ -175,6 +169,13 @@ export function SagaChapterPlay({ env, arcId, chapterId, seed, actions: savedAct
     }, paced(AUTO_PAUSE_MS, prefs.fast));
     return () => window.clearTimeout(timer);
   }); // eslint-disable-line react-hooks/exhaustive-deps
+  // After every hook (the auto-play effect above): returning earlier changes the hook count when a watched or
+  // quick-filed bout ends the run, and React blanks the whole app (mobile audit story-1).
+  if (decision.kind === "over" && !busy) {
+    return <main className={`saga-screen is-receipt${still ? " is-still" : ""}`}>
+      <SagaReceipt env={env} state={run.state} granted={granted} shardFiled={shardFiled} nextLabel={nextLabel ?? "Back to the chapters"} onNext={onNext ?? onExit} onBoard={onNext ? onExit : undefined} extra={receiptExtra} />
+    </main>;
+  }
   return <main className={`saga-screen${still ? " is-still" : ""}${prefs.fast ? " is-fast" : ""}`}>
     <SagaStrip chapterLabel={`Ch ${chapterNumber} · ${chapter?.title ?? chapterId}`} strip={{ ...described.strip, curses: curseLabels }} objective={described.objective} gate={described.gate} loan={sagaNames.fighter(run.state.protagonistId)} onMenu={() => setMenu(true)} />
     <div className="saga-board-wrap">

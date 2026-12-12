@@ -2,7 +2,7 @@
 // through positions (engine/positions.mjs), and a run that ends on a loss or after the last boss.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { boutSetup, chooseIncident, currentStop, eliteReward, incidentFor, isFight, canAfford, endingFor, floorsCleared, FLOORS, newRun, nextBest, offersFor, rerollOffers, rerollsLeft, grantReroll, opponentFor, passStop, recordBout, references, runForgeFive, shreddable, STOPS, takeOffer } from "../app/field-test.ts";
+import { boutSetup, chooseIncident, chooseLane, currentStop, eliteReward, incidentFor, isFight, canAfford, endingFor, floorsCleared, FLOORS, flavorFor, newRun as dealRun, nextBest, offersFor, rerollOffers, rerollsLeft, grantReroll, opponentFor, passStop, recordBout, references, runForgeFive, shreddable, STOPS, takeOffer } from "../app/field-test.ts";
 import { boutStory } from "../app/field-test-story.ts";
 import { reelBeats } from "../app/bout-reel.ts";
 import { EngineSession } from "../app/engine-session.ts";
@@ -10,10 +10,14 @@ import { matchReceipt } from "../app/career-match.ts";
 import { withEdition } from "../app/editions.ts";
 
 const FIGHTER = "DDB-CHR-CORE-001";
+/** A run without the day's Building Notice, so a bout's numbers do not depend on the date the tests run. */
+const newRun = (...args) => { const { buildingNotice: _notice, ...run } = dealRun(...args); return run; };
 
 /** Clear one stop that is not a fight: take the first offer you can afford, make the last choice, or pass. */
 const clearStop = (run) => {
-  if (currentStop(run).kind === "event") return chooseIncident(run, incidentFor(run).choices.length - 1);
+  const kind = currentStop(run).kind;
+  if (kind === "fork") return chooseLane(run, "a");
+  if (kind === "event") { const incident = incidentFor(run); if (!incident) return passStop(run); const index = incident.choices.findLastIndex((choice) => !choice.disabled); return chooseIncident(run, index); }
   const offer = offersFor(run).find((entry) => canAfford(run, entry));
   return offer ? takeOffer(run, offer) : passStop(run);
 };
@@ -21,7 +25,7 @@ const clearStop = (run) => {
 test("the Corporate Ladder is seven floors of stops, each ending in a boss, and replays the same offers from its seed", () => {
   assert.equal(FLOORS.length, 7);
   assert.ok(FLOORS.every((floor) => floor.stops.at(-1) === "boss"));
-  assert.equal(STOPS.filter((stop) => isFight(stop.kind)).length, 27);
+  assert.equal(STOPS.filter((stop) => stop.segment === "floor" && isFight(stop.kind)).length, 27, "27 floor bouts; grudge matches on the half floors are optional");
   assert.ok(["event", "elite", "vending"].every((kind) => STOPS.some((stop) => stop.kind === kind)), "incidents, elites and vending machines are on the plan");
   const run = { ...newRun(FIGHTER, 42), stop: STOPS.findIndex((stop) => stop.kind === "boon") };
   assert.deepEqual(offersFor(run), offersFor({ ...run }));
@@ -215,7 +219,10 @@ test("Office Incidents: a choice applies its dealt effects, never knocks you out
   assert.deepEqual(incidentFor({ ...run }), incident, "seeded");
   assert.equal(passStop(run), run, "an incident needs a choice");
   for (let index = 0; index < incident.choices.length; index += 1) {
-    const after = chooseIncident({ ...run, hp: 2 }, index);
+    if (incident.choices[index].disabled) continue;
+    let after = chooseIncident({ ...run, hp: 2 }, index);
+    // A choice with a second beat stays on the stop until the beat is answered.
+    if (after.beat) { assert.equal(after.stop, at); assert.equal(incidentFor(after).beat, 2); after = chooseIncident(after, 0); }
     assert.equal(after.stop, at + 1);
     assert.ok(after.hp >= 1, "never knocked out by an incident");
     assert.ok(after.eventsSeen.includes(incident.id));
@@ -354,4 +361,16 @@ test("the Forge Five sits at a run's table in either printing (cut-over M7: Seco
   assert.equal(forgeFiveSitsOut("field-test", withEdition({}, "second-printing"), hand), null);
   assert.equal(forgeFiveSitsOut("field-test", withEdition({}, "first-printing"), hand), null);
   assert.equal(withForgeFive("field-test", withEdition({}, "second-printing"), hand).customCards.length, 1);
+});
+
+test("bout flavor: a floor's own lines replace the shared list; other stops keep the shared list", async () => {
+  const config = (await import("../content/field-test.json", { with: { type: "json" } })).default;
+  for (const [index, floor] of FLOORS.entries()) {
+    const stop = STOPS.findIndex((entry) => entry.kind === "bout" && entry.floor === index && entry.segment === "floor");
+    const own = config.floorFlavor.floors[floor.id].bout;
+    assert.equal(own.length, 6, floor.id);
+    for (const seed of [1, 2, 3]) assert.ok(own.includes(flavorFor({ ...newRun(FIGHTER, seed), stop })), floor.id);
+  }
+  const boon = STOPS.findIndex((stop) => stop.kind === "boon");
+  assert.ok(config.flavor.boon.includes(flavorFor({ ...newRun(FIGHTER, 4), stop: boon })));
 });

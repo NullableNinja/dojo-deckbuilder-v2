@@ -16,8 +16,8 @@
 
 /* The floor: a winding path of stops. */
 .ladder-floor { min-width: 0; padding: 12px 14px 8px; background: var(--pf-surface-raised); border: 1px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); }
-.ladder-floor header { display: flex; align-items: baseline; gap: 10px; }
-.ladder-floor header b { font: 400 20px/1.1 var(--pf-display); }
+.ladder-floor > header { display: flex; align-items: baseline; gap: 10px; }
+.ladder-floor > header b { font: 400 20px/1.1 var(--pf-display); }
 /* The path scrolls sideways, so it clips above its padding: the top leaves the board token room to hop (app/board-token.tsx). */
 .ladder-path { position: relative; display: flex; gap: 6px; margin: 0; padding: 56px 6px 6px; overflow-x: auto; list-style: none; scroll-snap-type: x proximity; }
 .ladder-stop { position: relative; display: grid; flex: 1 0 64px; justify-items: center; gap: 4px; padding-bottom: 14px; scroll-snap-align: center; }
@@ -29,7 +29,7 @@
 .ladder-stop.is-done:not(:last-child)::after { border-top-style: solid; border-color: var(--pf-ink-panel); }
 .ladder-node { position: relative; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; color: var(--pf-ink); background: var(--pf-surface); border: 2px solid var(--pf-line-strong); border-radius: 50%; box-shadow: 2px 3px 0 var(--pf-line); }
 .ladder-icon { width: 24px; height: 24px; }
-.ladder-label { color: var(--pf-muted); font: 800 10px/1.2 var(--pf-label); letter-spacing: .05em; text-align: center; text-transform: uppercase; }
+.ladder-label { color: var(--pf-muted); font: 800 12px/1.2 var(--pf-label); letter-spacing: .03em; text-align: center; overflow-wrap: anywhere; text-transform: uppercase; }
 .ladder-stop.is-done .ladder-node { color: var(--pf-muted); background: var(--pf-surface-dim); border-color: var(--pf-line); box-shadow: none; }
 .ladder-stop.is-done .ladder-node > :not(.ladder-check) { opacity: .45; }
 .ladder-check { position: absolute; right: -4px; bottom: -4px; display: grid; place-items: center; width: 18px; height: 18px; color: #fffaf0; background: var(--pf-ink-panel); border-radius: 50%; font-size: 11px; font-weight: 800; }
@@ -45,9 +45,9 @@
 @media (max-width: 860px) {
   .ladder-map { min-width: 0; grid-template-columns: minmax(0, 1fr); grid-template-areas: "floor" "rungs" "stops"; gap: 8px; }
   .ladder-floor { display: contents; }
-  .ladder-floor header { grid-area: floor; display: grid; gap: 3px; padding: 4px 0; text-align: center; }
-  .ladder-floor header .eyebrow { margin: 0; }
-  .ladder-floor header b { font-size: clamp(25px, 7vw, 35px); text-transform: uppercase; text-wrap: balance; }
+  .ladder-floor > header { grid-area: floor; display: grid; gap: 3px; padding: 4px 0; text-align: center; }
+  .ladder-floor > header .eyebrow { margin: 0; }
+  .ladder-floor > header b { font-size: clamp(25px, 7vw, 35px); text-transform: uppercase; text-wrap: balance; }
   .ladder-rungs { grid-area: rungs; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; padding: 6px; }
   .ladder-rungs::before { display: none; }
   .ladder-rungs::after { display: none; }
@@ -66,3 +66,24 @@
   .ladder-stop:not(.is-here) .ladder-label { padding: 3px 5px; border-radius: var(--pf-radius-small); background: var(--pf-surface-raised); }
 }
 .ladder-path:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
+
+/* Ladder v2: the day's Building Notice under the floor's name, twist and Case chips on elite and boss stops, and the
+   half floor's vertical path in place of the sideways one. */
+.ladder-floor > header { flex-wrap: wrap; }
+.ladder-floor > header .lstop-notice { flex: 1 1 100%; margin: 6px 0 2px; }
+.ladder-twist { max-width: 96px; padding: 2px 5px; overflow-wrap: anywhere; color: var(--pf-ink); background: var(--pf-surface); border: 1px dashed var(--pf-brass); border-radius: var(--pf-radius-small); font: 800 9.5px/1.15 var(--pf-label); letter-spacing: .03em; text-align: center; text-transform: uppercase; }
+.ladder-twist.is-case { border-style: solid; border-color: var(--pf-danger); }
+.ladder-stop.is-boss .ladder-label { max-width: 104px; text-wrap: balance; }
+.ladder-half { min-width: 0; margin-top: 8px; }
+.ladder-floor .ladder-half .lstop-path { padding: 0; background: none; border: 0; }
+/* The floor header above already names the half floor ("The Toner Annex, Floor 2½"). */
+.ladder-half .lstop-path__head { display: none; }
+@media (max-width: 860px) {
+  .ladder-floor > header .lstop-notice { margin: 4px 0 0; text-align: start; }
+  .ladder-half { grid-area: stops; margin: 0; }
+  .ladder-floor .ladder-half .lstop-path { padding: 10px; background: var(--pf-surface-raised); border: 1px solid var(--pf-line-strong); border-radius: var(--pf-radius); }
+}
+@media (max-width: 860px) {
+  /* The route cards below carry every chip; the map's narrow lanes keep just the stops. */
+  .ladder-half .lstop-path__lane .lstop-chip { display: none; }
+}

@@ -13,7 +13,7 @@ export type SagaProgress = { won: string[]; current: string | null };
 /** An arc as the spine shows it (engine sagaSpine). */
 export type SpineArc = { id: string; open: boolean; complete: boolean; won: number; chapters: { id: string; won: boolean; playable: boolean; open: boolean }[] };
 /** What the arc screen reads from the Saga: the spine, each arc's Keepsake and kept card, and hand-off stamps by chapter. */
-export type SagaShelf = { spine: SpineArc[]; keepsake: (arcId: string) => { deskItem: string | null; card: string | null }; stamp: (chapterId: string) => string | null; world?: Bulletin[] };
+export type SagaShelf = { spine: SpineArc[]; keepsake: (arcId: string) => { deskItem: string | null; card: string | null }; stamp: (chapterId: string) => string | null; world?: Bulletin[]; replay?: (chapterId: string) => string | null };
 
 type ChapterState = "won" | "now" | "open" | "locked" | "planned";
 const STATE_WORDS: Record<ChapterState, string> = { won: "Won", now: "Now", open: "Open", locked: "Locked", planned: "Planned" };
@@ -78,7 +78,7 @@ export function SagaArcPicker({ env, progress, shelf, onPlay, initialArc }: { en
             <span className="saga-chapter-text">
               <small>Chapter {chapter.number}{stamp ? <> · <em className="saga-stamp-word">{stamp}</em></> : null}</small>
               <b>{chapter.title}</b>
-              <span>{chapter.bossId ? `Boss: ${sagaNames.fighter(chapter.bossId)}` : "Boss to come"}{chapter.goldStars ? ` · ${chapter.goldStars} Gold Star${chapter.goldStars === 1 ? "" : "s"}` : ""}</span>
+              <span>{chapter.bossId ? `Boss: ${sagaNames.fighter(chapter.bossId)}` : "Boss to come"}{chapter.goldStars ? ` · ${chapter.goldStars} Gold Star${chapter.goldStars === 1 ? "" : "s"}` : ""}{chapter.won && shelf.replay?.(chapter.id) ? ` · ${shelf.replay(chapter.id)}` : ""}</span>
             </span>
             <em className={`saga-chapter-state is-${state}`}>{STATE_WORDS[state]}</em>
           </button>

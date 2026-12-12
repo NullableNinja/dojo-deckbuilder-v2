@@ -11,7 +11,8 @@ import { cloneGame } from "../engine/game-clone.mjs";
 import type { EngineAction, EngineEvent, EngineGame, EnginePending } from "./engine-session.ts";
 import type { FightLogEntry } from "./mat-view.ts";
 import { payrollSplitWords, type TurnSplit } from "./merit-split.ts";
-import { saveStorage } from "./save-store.ts";
+import { saveKey, saveStorage } from "./save-store.ts";
+import { autoStyleRecord, legacyAutoStyleRecord } from "./save-manifest.ts";
 
 /** The calls these records need; app/save-store.ts provides them in the browser, a test hands in its own. */
 type Store = Pick<Storage, "getItem" | "setItem" | "removeItem">;
@@ -132,7 +133,6 @@ export const beatAtSpeed = (ms: number, speed: AutoSpeed) => Math.round(ms / spe
 // ---------- Per-viewer and per-player memory (the device save store, never required) ----------
 
 const SPEED_KEY = "dojo-deckbuilder-v2:auto-speed";
-const STYLE_KEY = "dojo-deckbuilder-v2:auto-style";
 
 /** The device's save store (app/save-store.ts): every record goes through the adapter and is listed in app/save-manifest.ts. */
 const browserStorage = (): Store | null => saveStorage;
@@ -148,13 +148,24 @@ export function writeAutoSpeed(speed: AutoSpeed, storage: Store | null = browser
   try { storage?.setItem(SPEED_KEY, String(speed)); } catch { /* storage blocked: the speed lasts this visit */ }
 }
 
-/** The style this player used last (per career profile), or the styles file's default. */
+/** The style this player used last (per career profile), or the styles file's default. A copy under the old name
+    (`auto-style:<profile>`, which the cloud refuses) is moved to the new one the first time it is read. */
 export function readAutoStyle(player: string, storage: Store | null = browserStorage()): AutoStyle {
-  try { return autoStyleById(storage?.getItem(`${STYLE_KEY}:${player || "guest"}`) ?? undefined); } catch { return autoStyleById(undefined); }
+  try {
+    const kept = storage?.getItem(saveKey(autoStyleRecord(player)));
+    if (kept != null) return autoStyleById(kept);
+    const legacy = storage?.getItem(saveKey(legacyAutoStyleRecord(player)));
+    if (legacy == null) return autoStyleById(undefined);
+    try {
+      storage!.setItem(saveKey(autoStyleRecord(player)), legacy);
+      if (storage!.getItem(saveKey(autoStyleRecord(player))) === legacy) storage!.removeItem(saveKey(legacyAutoStyleRecord(player)));
+    } catch { /* storage full or blocked: the old copy stays and is read again next time */ }
+    return autoStyleById(legacy);
+  } catch { return autoStyleById(undefined); }
 }
 
 export function writeAutoStyle(player: string, styleId: string, storage: Store | null = browserStorage()) {
-  try { storage?.setItem(`${STYLE_KEY}:${player || "guest"}`, autoStyleById(styleId).id); } catch { /* storage blocked */ }
+  try { storage?.setItem(saveKey(autoStyleRecord(player)), autoStyleById(styleId).id); } catch { /* storage blocked */ }
 }
 
 export { autoStyles, autoStyleById, type AutoStyle };

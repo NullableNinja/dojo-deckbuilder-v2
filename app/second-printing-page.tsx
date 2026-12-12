@@ -133,15 +133,18 @@ export function SecondPrintingPage({ embedded = false, cardId, binder }: { embed
       <span className="eyebrow">Card Library</span>
       <Title id="sp-title">The catalog</Title>
       <p>{cards ? `${cards.length} cards${collected !== null ? `, ${collected} collected` : ""}${running ? `; ${cards.filter((card) => running.has(card.catalogId)).length} run on the engine, the rest are marked Not in play yet` : ""}; ${finished} with finished illustrations, the rest wait under a cast sketch.` : "Loading the cards…"} {WHERE_IT_PLAYS}</p>
-      <p className="sp-two-prices"><WearGlyph />Weapons and Armor print two prices: the coin is the normal price, for an item that lasts the whole match; the small <b>Wear</b> tag is the cheaper price it costs with the <Term id="durability">Durability</Term> house rule, when it can break. Open a card to see both explained.</p>
+      {/* Folded on every width: on a phone the paragraph pushed the search and the first cards below the fold (mobile audit collection-3). */}
+      <details className="sp-two-prices"><summary>Why Weapons and Armor show two prices</summary><p><WearGlyph />Weapons and Armor print two prices: the coin is the normal price, for an item that lasts the whole match; the small <b>Wear</b> tag is the cheaper price it costs with the <Term id="durability">Durability</Term> house rule, when it can break. Open a card to see both explained.</p></details>
     </header>
     <div className="sp-filters">
       <label className="sp-search"><span>Search the cards</span><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Name, rules or tag" /></label>
+      <div className="sp-filter-row">
       <div className="sp-families" role="group" aria-label="Card family">
         {FAMILIES.map(([id, label]) => <button key={id} type="button" className={family === id ? "is-active" : ""} aria-pressed={family === id} onClick={() => setFamily(id)}>{label}</button>)}
       </div>
       <button type="button" className={`sp-playable${playableOnly ? " is-active" : ""}`} aria-pressed={playableOnly} disabled={!running} onClick={() => setPlayableOnly((value) => !value)}>Playable in matches</button>
       <OwnershipFilterChips value={ownershipFilter} onChange={setOwnershipFilter} />
+      </div>
     </div>
     {cards && <p className="sp-count" aria-live="polite">{filtered.length} {filtered.length === 1 ? "card" : "cards"}</p>}
     <ul className="sp-grid">
@@ -179,7 +182,6 @@ function Dossier({ card, cards, runs, series, starter, owned, foil, binder, onOp
     effectEntry={{ name: card.name, effects: (program ?? []) as never }}
     effectRevision={programs ? "Current rules" : "loading…"}
     effectSource="editions/second-printing/effects.json"
-    fieldData={false}
     edition="second-printing"
     saved={Boolean(binder?.savedIds.has(key))}
     onToggleSaved={() => binder?.toggle(key)}

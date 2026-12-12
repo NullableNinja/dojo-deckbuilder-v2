@@ -36,8 +36,13 @@ export const REEL_SPEEDS = [0, 1, 2, 4] as const;
 export type ReelSpeed = (typeof REEL_SPEEDS)[number];
 const SPEED_WORDS: Record<ReelSpeed, string> = { 0: "Step", 1: "1×", 2: "2×", 4: "4×" };
 
-export function BoutReelDialog({ beats, fighters, start, place, cardName, onClose, between, stamp, eyebrow, opening, closing, calls, finishLabel = "See the report", fastStart = false, closeAfterMs, ticker, startStatus, speed: initialSpeed, onSpeed }: {
+export function BoutReelDialog({ beats, fighters, start, place, cardName, onClose, between, stamp, eyebrow, opening, closing, calls, finishLabel = "See the report", fastStart = false, closeAfterMs, ticker, startStatus, speed: initialSpeed, onSpeed, onSkip, onDismiss }: {
   beats: ReelBeat[]; fighters: [Fighter, Fighter]; start: [number, number]; place: string; cardName: (id: string) => string; onClose: () => void;
+  /**
+   * A watch-it-back reel (nothing waits on its result) can be left at any moment: a close button in the header and a
+   * tap on the backdrop (mobile audit mat-2). Reels whose result is filed (Story, Ladder, the Review) leave it unset.
+   */
+  onDismiss?: () => void;
   /** Shown while the reel waits on a break (a coached bout's call). */
   between?: ReactNode;
   /** The finish stamp's word, instead of Won / Lost. */
@@ -63,6 +68,8 @@ export function BoutReelDialog({ beats, fighters, start, place, cardName, onClos
   speed?: ReelSpeed;
   /** The rate the player picked, for the host to remember. */
   onSpeed?: (speed: ReelSpeed) => void;
+  /** Skip to the end was pressed: the share of the beats not shown (a host files them as unwatched). */
+  onSkip?: (skippedShare: number) => void;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [still] = useState(() => cardMotionDisabled());
@@ -109,7 +116,7 @@ export function BoutReelDialog({ beats, fighters, start, place, cardName, onClos
     else if (beat.kind === "finish") playFoley(beat.reason === "knockout" ? "knockout" : "bell");
   }, [index, impact]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const skip = () => { setImpact(false); setIndex(last); };
+  const skip = () => { if (index < last) onSkip?.((last - Math.max(index, 0)) / Math.max(1, beats.length)); setImpact(false); setIndex(last); };
   const stepOn = () => { setImpact(false); setIndex((now) => Math.min(last, now + 1)); };
   // At 2× and 4× a screen reader hears one line a round, not every beat (SM2-193).
   const perRound = speeds && rate >= 2;
@@ -127,11 +134,13 @@ export function BoutReelDialog({ beats, fighters, start, place, cardName, onClos
   const called = index >= 0 ? calls?.[index] : undefined;
   const side = (which: 0 | 1) => <ReelSide which={which} fighter={fighters[which]} pose={poses[which]} beat={beat} impact={impact} hp={hp[which]} beatKey={index} line={talk?.[which]} />;
 
-  return <dialog ref={dialogRef} className={`bout-reel${still ? " is-still" : ""}${fast ? " is-fast" : ""}`} aria-labelledby="bout-reel-title" onCancel={(event) => { event.preventDefault(); if (onBreak) return; if (finished) onClose(); else skip(); }}>
+  return <dialog ref={dialogRef} className={`bout-reel${still ? " is-still" : ""}${fast ? " is-fast" : ""}`} aria-labelledby="bout-reel-title" onCancel={(event) => { event.preventDefault(); if (onBreak) return; if (finished) onClose(); else skip(); }}
+    onClick={onDismiss ? (event) => { if (event.target === event.currentTarget) onDismiss(); } : undefined}>
     <header className="bout-reel__head">
       <span className="eyebrow">{eyebrow ?? `Auto-battle · ${place}`}</span>
       <h2 id="bout-reel-title">{fighters[0].name} <em>vs</em> {fighters[1].name}</h2>
       <span className="bout-reel__round">{beat ? `Round ${beat.round}` : "Round 1"}</span>
+      {onDismiss && <button type="button" className="bout-reel__close" aria-label="Close the replay" onClick={onDismiss}><span aria-hidden="true">✕</span></button>}
     </header>
     <div className="bout-reel__stage">
       {side(0)}

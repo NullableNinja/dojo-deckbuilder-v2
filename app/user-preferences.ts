@@ -3,10 +3,11 @@ import { identityFromRecord, type AgentIdentity } from "./agent-identity.ts";
 import { newAgentSeed } from "./agent-name.ts";
 import { recordName } from "./save-manifest.ts";
 import { applyRecords, saveStorage } from "./save-store.ts";
-import { BUILT_IN, parsePicture, type AvatarPicture } from "./avatar-picture.ts";
+import { readWatched, watchRecord, writeWatched } from "./watched-record.ts";
 
 export type AccentKey = "ember" | "crimson" | "hot-pink" | "cobalt" | "brass" | "plum" | "guard";
 import type { Theme } from "./theme-choice.ts";
+import { HAND_LAYOUTS, type HandLayout } from "./hand-layouts.ts";
 export type { Theme } from "./theme-choice.ts";
 export type AvatarKey = "baron-von-backflip" | "blurry-monk" | "boo-fu" | "century-bob" | "coach-karen" | "crash-test-dummy" | "disco-dojo-dan" | "doodle-bopper" | "dopplebopper" | "flaming-monk-dude-broski" | "glitterpunch" | "honorable-trash-panda" | "ink-fist" | "janitor-joe" | "karatesaurus" | "master-mimefu" | "miss-direction" | "paper-crain" | "punchline-pete" | "sleepy-chad" | "the-belt-collector" | "the-nerfhammer" | "the-rebooter" | "el-pollo-rojo" | "mr-bobby" | "sensei-ducktape" | "wavey-davey";
 export type PreferenceDensity = "roomy" | "tight";
@@ -23,18 +24,22 @@ export type LabProfile = {
 /** The screen name, where it came from and its seed (app/agent-identity.ts), then the player's choices. */
 export type UserPreferences = AgentIdentity & {
   avatar: AvatarKey;
-  /** The player's own picture over the built-in avatar (app/avatar-picture.ts); the built-in avatar stays underneath. */
-  picture: AvatarPicture;
   accent: AccentKey;
   density: PreferenceDensity;
   reducedMotion: boolean;
   toastDuration: ToastDuration;
   effectIntensity: EffectIntensity;
   displayFace: DisplayFace;
+  /** How the phone mat lays out the hand (app/hand-layouts.ts): the spotlight unless the player picked another. */
+  handLayout: HandLayout;
   lab: LabProfile;
 };
 
 export type PresentationPreferences = Pick<UserPreferences, "density" | "reducedMotion" | "toastDuration" | "effectIntensity" | "displayFace">;
+
+/** Only the presentation choices. A whole profile cast to this type would still carry the name, avatar and accent. */
+export const presentationOf = ({ density, reducedMotion, toastDuration, effectIntensity, displayFace }: UserPreferences): PresentationPreferences =>
+  ({ density, reducedMotion, toastDuration, effectIntensity, displayFace });
 
 export const USER_PREFERENCES_STORAGE_KEY = "dojo-deckbuilder-v2:paper-fu-user-profile-v1";
 export const LEGACY_LAB_STORAGE_KEY = "dojo-deckbuilder-v2:paper-fu-design-lab-v2";
@@ -47,7 +52,7 @@ export const THEME_COLORS: Record<Theme, string> = {
   dark: "#181a1e",
 };
 
-export { LEGACY_THEME_STORAGE_KEY, migrateThemeChoice, readInitialTheme, readThemeChoice, resolveTheme, saveThemeChoice, systemTheme, type ThemeChoice } from "./theme-choice.ts";
+export { LEGACY_THEME_STORAGE_KEY, migrateThemeChoice, readInitialTheme, readThemeChoice, resolveTheme, saveThemeChoice, storedThemeChoice, systemTheme, watchThemeChoice, type ThemeChoice } from "./theme-choice.ts";
 
 export const applyThemeToDocument = (theme: Theme) => {
   if (typeof document === "undefined") return;
@@ -72,13 +77,13 @@ export { AVATAR_OPTIONS } from "./avatar-catalog";
 /** Every choice's default. A profile's name is dealt from its own seed instead (app/agent-name.ts). */
 export const DEFAULT_USER_PREFERENCES: Omit<UserPreferences, keyof AgentIdentity> = {
   avatar: "honorable-trash-panda",
-  picture: BUILT_IN,
   accent: "ember",
   density: "roomy",
   reducedMotion: false,
   toastDuration: "4200",
   effectIntensity: "standard",
   displayFace: "classic",
+  handLayout: "spotlight",
   lab: { selections: {}, shortlists: {}, notes: {} },
 };
 
@@ -88,6 +93,7 @@ const isDensity = (value: unknown): value is PreferenceDensity => value === "roo
 const isToastDuration = (value: unknown): value is ToastDuration => value === "1800" || value === "4200" || value === "9000";
 const isEffectIntensity = (value: unknown): value is EffectIntensity => value === "quiet" || value === "standard" || value === "high";
 const isDisplayFace = (value: unknown): value is DisplayFace => value === "classic" || value === "condensed";
+const isHandLayout = (value: unknown): value is HandLayout => HAND_LAYOUTS.includes(value as HandLayout);
 const recordNumbers = (value: unknown) => typeof value === "object" && value !== null ? Object.fromEntries(Object.entries(value).filter(([, entry]) => typeof entry === "number")) as Record<string, number> : {};
 const recordNumberLists = (value: unknown) => typeof value === "object" && value !== null ? Object.fromEntries(Object.entries(value).filter(([, entry]) => Array.isArray(entry)).map(([key, entry]) => [key, (entry as unknown[]).filter((item): item is number => typeof item === "number")])) as Record<string, number[]> : {};
 const recordStrings = (value: unknown) => typeof value === "object" && value !== null ? Object.fromEntries(Object.entries(value).filter(([, entry]) => typeof entry === "string")) as Record<string, string> : {};
@@ -95,7 +101,7 @@ const recordStrings = (value: unknown) => typeof value === "object" && value !==
 const readJson = (key: string): Record<string, unknown> => {
   if (typeof window === "undefined") return {};
   try {
-    const parsed: unknown = JSON.parse(saveStorage.getItem(key) ?? "{}");
+    const parsed: unknown = JSON.parse(readWatched(key) ?? "{}");
     return typeof parsed === "object" && parsed !== null ? parsed as Record<string, unknown> : {};
   } catch {
     return {};
@@ -119,24 +125,30 @@ export const readUserPreferences = (): UserPreferences => {
   return {
     ...identityFromRecord(saved, seedForNewProfile()),
     avatar: isAvatar(saved.avatar) ? saved.avatar : DEFAULT_USER_PREFERENCES.avatar,
-    picture: parsePicture(saved.picture),
     accent: isAccent(saved.accent) ? saved.accent : DEFAULT_USER_PREFERENCES.accent,
     density: isDensity(saved.density) ? saved.density : isDensity(legacySettings.density) ? legacySettings.density : DEFAULT_USER_PREFERENCES.density,
     reducedMotion: typeof saved.reducedMotion === "boolean" ? saved.reducedMotion : typeof legacySettings.reducedMotion === "boolean" ? legacySettings.reducedMotion : DEFAULT_USER_PREFERENCES.reducedMotion,
     toastDuration: isToastDuration(saved.toastDuration) ? saved.toastDuration : isToastDuration(legacySettings.toastDuration) ? legacySettings.toastDuration : DEFAULT_USER_PREFERENCES.toastDuration,
     effectIntensity: isEffectIntensity(saved.effectIntensity) ? saved.effectIntensity : isEffectIntensity(legacySettings.effectIntensity) ? legacySettings.effectIntensity : DEFAULT_USER_PREFERENCES.effectIntensity,
     displayFace: isDisplayFace(saved.displayFace) ? saved.displayFace : DEFAULT_USER_PREFERENCES.displayFace,
+    handLayout: isHandLayout(saved.handLayout) ? saved.handLayout : DEFAULT_USER_PREFERENCES.handLayout,
     lab,
   };
 };
 
-/** Save the profile. An unchanged profile is not written again, so it keeps the change time of the player's last choice. */
+/** The stored profile's text, for a page that shows it live (it changes whenever the profile does). */
+export const readUserProfileText = () => readWatched(USER_PREFERENCES_STORAGE_KEY);
+/** Hear every change to the profile: this tab's choices, a cloud merge, another tab. Returns the unsubscribe function. */
+export const watchUserProfile = (listener: () => void) => watchRecord(USER_PREFERENCES_STORAGE_KEY, listener);
+
+/**
+ * Save the profile. An unchanged profile is not written again, so it keeps the change time of the player's last choice.
+ * Storage blocked or full: the profile is held for this visit.
+ */
 export const writeUserPreferences = (preferences: UserPreferences) => {
   if (typeof window === "undefined") return;
   const text = JSON.stringify(preferences);
-  try {
-    if (saveStorage.getItem(USER_PREFERENCES_STORAGE_KEY) !== text) saveStorage.setItem(USER_PREFERENCES_STORAGE_KEY, text);
-  } catch { /* storage blocked or full: preferences last this visit */ }
+  if (readWatched(USER_PREFERENCES_STORAGE_KEY) !== text) writeWatched(USER_PREFERENCES_STORAGE_KEY, text);
 };
 
 /**
@@ -151,6 +163,10 @@ export function settleUserProfile() {
   applyRecords({ [recordName(USER_PREFERENCES_STORAGE_KEY)!]: text });
 }
 
+/**
+ * File the player's choice: only the fields given change, over the profile as stored now. Pass only what the player
+ * just chose, never a copy of the profile read earlier: its other fields would undo whatever was filed since.
+ */
 export const updateUserPreferences = (update: Partial<Omit<UserPreferences, "lab">> & { lab?: Partial<LabProfile> }) => {
   const current = readUserPreferences();
   const next: UserPreferences = {

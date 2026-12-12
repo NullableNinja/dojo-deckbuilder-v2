@@ -220,6 +220,11 @@
   /* A dialog opened without showModal (app/modal-dialog.ts, older mobile browsers): laid over the page with a scrim,
      since there is no ::backdrop or top layer. */
   dialog[data-fallback] { position: fixed; inset: 0; z-index: 1000; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; overflow: auto; background: var(--pf-scrim); }
+  /* The top layer that holds a full-screen overlay (app/top-layer.tsx): no box, no backdrop, the whole viewport; the
+     overlay inside draws its own scrim and keeps its own layout. The old-phone fallback gets no scrim of its own. */
+  dialog.top-layer { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; overflow: visible; color: inherit; background: none; border: 0; }
+  dialog.top-layer::backdrop { background: none; }
+  dialog.top-layer[data-fallback] { z-index: 2147483000; background: none; }
   body { color: var(--pf-ink); background: var(--pf-canvas); font-family: var(--pf-sans); }
   body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .34; background-image: repeating-linear-gradient(92deg, rgba(28, 42, 57, .025) 0 1px, transparent 1px 7px); }
   .site-frame { min-height: 100vh; overflow: clip; padding-bottom: var(--pf-dock-space); background: var(--pf-canvas); }
@@ -230,7 +235,7 @@
   .view-stage { animation: pf-route-in .32s cubic-bezier(.2, .82, .25, 1) backwards; }
   h1, h2, h3, h4, p { text-wrap: balance; }
   p { text-wrap: pretty; }
-  .eyebrow{ display: block; margin: 0 0 9px; color: var(--pf-action-text); font-size: 10px; font-weight: 900; letter-spacing: .16em; line-height: 1.35; text-transform: uppercase; }
+  .eyebrow{ display: block; margin: 0 0 9px; color: var(--pf-action-text); font-size: 12px; font-weight: 900; letter-spacing: .12em; line-height: 1.35; text-transform: uppercase; }
   .eyebrow::before { content: "// "; color: var(--pf-brass); }
   .button { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 12px; border: 1px solid var(--pf-ink); border-radius: var(--pf-radius-small); padding: 0 18px; color: var(--pf-ink); background: transparent; font-size: 12px; font-weight: 850; letter-spacing: .02em; cursor: pointer; transition: transform .16s ease, box-shadow .16s ease, background .16s ease, color .16s ease; }
   .button:hover { transform: translate(-2px, -2px); box-shadow: 4px 5px 0 rgba(23, 38, 58, .2); }
@@ -304,18 +309,18 @@
   .pf-mode-card.is-active { border-color: var(--mode-accent); border-top-color: var(--mode-accent); box-shadow: inset 0 0 0 2px var(--mode-accent), var(--pf-stack-sheets-lifted), var(--pf-shadow-lifted); transform: translate(-3px, -5px) rotate(-.3deg); }
   .pf-mode-card-top { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .pf-mode-index { color: var(--mode-accent); font-family: var(--pf-display); font-size: 30px; line-height: .8; }
-  .pf-mode-status { border: 1px solid var(--mode-accent); padding: 6px 7px; color: var(--mode-accent); font-family: var(--pf-mono); font-size: 7px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+  .pf-mode-status { border: 1px solid var(--mode-accent); padding: 6px 7px; color: var(--mode-accent); font-family: var(--pf-mono); font-size: 12px; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; }
   .pf-mode-card.is-live .pf-mode-status { color: var(--pf-brass-on-ink); border-color: var(--pf-brass); }
   /* On the ink panel the blue and violet tones need their light, on-ink versions to stay readable (numbers, rules). */
   .pf-mode-card.is-live.tone-blue { --mode-accent: #8fb6dc; }
   /* On paper, brass is too light for numbers and labels; its text shade carries them. */
   .pf-mode-card.tone-brass:not(.is-live) { --mode-accent: var(--pf-brass-text); }
   .pf-mode-card.is-live.tone-violet { --mode-accent: #c9adde; }
-  .pf-mode-rules-name { display: block; margin: -4px 0 8px; color: inherit; font: 700 10px/1.3 var(--pf-mono); letter-spacing: .06em; text-transform: uppercase; opacity: .7; }
+  .pf-mode-rules-name { display: block; margin: -4px 0 8px; color: inherit; font: 700 12px/1.3 var(--pf-mono); letter-spacing: .04em; text-transform: uppercase; opacity: .85; }
   .pf-mode-title { display: block; margin: auto 0 10px; color: inherit; font-family: var(--pf-display); font-size: clamp(25px, 2.45vw, 35px); line-height: .92; text-transform: uppercase; }
-  .pf-mode-hook { display: block; min-height: 78px; color: var(--pf-muted); font-size: 11px; line-height: 1.5; }
+  .pf-mode-hook { display: block; min-height: 78px; color: var(--pf-muted); font-size: 13px; line-height: 1.5; }
   .pf-mode-card.is-live .pf-mode-hook { color: #cbd7e0; }
-  .pf-mode-spec { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; color: var(--pf-ink-soft); font-family: var(--pf-mono); font-size: 8px; line-height: 1.35; text-transform: uppercase; }
+  .pf-mode-spec { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; color: var(--pf-ink-soft); font-family: var(--pf-mono); font-size: 12px; line-height: 1.35; text-transform: uppercase; }
   .pf-mode-spec span { border-left: 2px solid var(--mode-accent); padding-left: 6px; }
   .pf-mode-card.is-live .pf-mode-spec { color: #d7e0e7; }
   .pf-mode-footer { width: 100%; display: grid; gap: 10px; margin-top: auto; border-top: 1px solid var(--pf-line); padding-top: 14px; }
@@ -362,7 +367,7 @@
   .starter-tabs button { min-height: 72px; display: flex; align-items: center; gap: 10px; border: 1px solid rgba(247,240,223,.2); padding: 11px; color: #c6d0dc; background: rgba(255,255,255,.035); text-align: left; cursor: pointer; }
   .starter-tabs button:hover, .starter-tabs button.active { border-color: var(--pf-brass); color: #fffaf0; background: rgba(199,150,46,.16); }
   .starter-tabs button > span { width: 35px; height: 35px; display: grid; flex: 0 0 auto; place-items: center; color: var(--pf-blue-deep); background: var(--pf-brass); font-family: var(--pf-display); font-size: 17px; }
-  .starter-tabs small { display: block; color: var(--pf-faint); font-size: 8px; text-transform: uppercase; }
+  .starter-tabs small { display: block; color: inherit; opacity: .8; font-size: 12px; text-transform: uppercase; }
   .starter-tabs b { display: block; margin-top: 2px; font-family: var(--pf-display); font-size: 17px; }
   .starter-group-detail { min-height: 120px; display: grid; grid-template-columns: .72fr 1.28fr; align-items: center; gap: 28px; margin-top: 10px; border-left: 5px solid var(--pf-brass); padding: 19px 22px; background: rgba(255,255,255,.06); }
   .starter-group-detail h4 { margin: 0; color: #fffaf0; font-family: var(--pf-display); font-size: 23px; text-transform: uppercase; }
@@ -423,7 +428,7 @@
   .chapter-nav button span { font-size: 10px; line-height: 1.25; }
   .rule-article { max-width: 900px; padding: clamp(25px, 5vw, 56px); }
   .rule-article > header { margin-bottom: 25px; border-bottom: 5px solid var(--pf-action); padding-bottom: 22px; }
-  .rule-article > header span { color: var(--pf-action); font-family: var(--pf-mono); font-size: 9px; text-transform: uppercase; }
+  .rule-article > header span { color: var(--pf-action-text); font-family: var(--pf-mono); font-size: 12px; text-transform: uppercase; }
   .rule-article .rule-article-title { margin: 7px 0 0; color: var(--pf-ink); font-family: var(--pf-display); font-size: clamp(39px, 5vw, 64px); line-height: .9; text-transform: uppercase; }
 
   .rule-article section { margin-top: 42px; }
@@ -527,9 +532,9 @@
   .paper-toast--stamp .paper-toast-mark { border-color: var(--pf-brass); color: var(--pf-brass); }
   .paper-toast--critical .paper-toast-mark { border-color: var(--pf-action-deep); color: var(--pf-action-deep); }
   .paper-toast-copy { display: grid; gap: 3px; }
-  .paper-toast-copy > span { color: var(--pf-muted); font-family: var(--pf-mono); font-size: 8px; letter-spacing: .1em; text-transform: uppercase; }
+  .paper-toast-copy > span { color: var(--pf-muted); font-family: var(--pf-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
   .paper-toast-copy strong { color: var(--pf-ink); font-family: var(--pf-display); font-size: 16px; text-transform: uppercase; }
-  .paper-toast-copy p { margin: 0; color: var(--pf-muted); font-size: 10px; line-height: 1.35; }
+  .paper-toast-copy p { margin: 0; color: var(--pf-ink-soft); font-size: 14px; line-height: 1.4; }
   .paper-toast-action { justify-self: start; min-height: 44px; margin-top: 4px; padding: 0 14px; border: 1.5px solid var(--pf-line-strong); color: var(--pf-ink); background: var(--pf-surface); font: 800 13px/1 var(--pf-sans); letter-spacing: .04em; text-transform: uppercase; cursor: pointer; }
   .paper-toast-action:hover { border-color: var(--pf-action); }
   .paper-toast-action:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
@@ -569,7 +574,7 @@
   .settings-hero-copy h1 { margin: 0; color: var(--pf-ink); font-family: var(--pf-display); font-size: clamp(54px, 8vw, 96px); line-height: .78; letter-spacing: 0; text-transform: uppercase; }
   .settings-hero-copy h1 em { color: var(--pf-action); font-style: normal; }
   .settings-hero-copy p { max-width: 650px; margin: 22px 0 0; color: var(--pf-muted); font-size: 14px; line-height: 1.65; }
-  .settings-saved { display: inline-flex; align-items: center; gap: 8px; margin-top: 21px; color: var(--pf-muted); font-family: var(--pf-mono); font-size: 9px; text-transform: uppercase; }
+  .settings-saved { display: inline-flex; align-items: center; gap: 8px; margin-top: 21px; color: var(--pf-muted); font-family: var(--pf-mono); font-size: 12px; text-transform: uppercase; }
   .settings-saved i { width: 8px; height: 8px; border-radius: 50%; background: var(--pf-action); box-shadow: 0 0 0 4px color-mix(in srgb, var(--pf-action) 18%, transparent); }
   .settings-hero-art { position: relative; min-height: 220px; display: grid; place-items: center; border: 1px solid var(--pf-line-strong); color: #fffaf0; background: var(--pf-blue-deep); box-shadow: 10px 12px 0 var(--pf-canvas-deep); transform: rotate(2deg); }
   .settings-hero-art::before, .settings-hero-art::after { content: ""; position: absolute; border: 1px solid rgba(247,240,223,.23); }
@@ -590,7 +595,7 @@
   .settings-profile-badge { display: flex; align-items: center; gap: 11px; flex: 0 0 auto; border: 1px solid var(--pf-line); padding: 8px 11px; background: var(--pf-surface); }
   .settings-profile-badge img { width: 52px; height: 52px; border: 1px solid var(--pf-line-strong); object-fit: contain; object-position: center bottom; background: var(--pf-surface-raised); }
   .settings-profile-badge span { display: grid; gap: 5px; max-width: 180px; }
-  .settings-profile-badge small { color: var(--pf-action-text); font-family: var(--pf-mono); font-size: 8px; letter-spacing: .12em; text-transform: uppercase; }
+  .settings-profile-badge small { color: var(--pf-action-text); font-family: var(--pf-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
   .settings-profile-badge strong { overflow: hidden; color: var(--pf-ink); font-family: var(--pf-display); font-size: 19px; line-height: .9; text-overflow: ellipsis; text-transform: uppercase; }
   .settings-avatar-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 9px; margin-top: 20px; max-height: 405px; overflow: auto; padding: 3px 4px 8px 2px; }
   .settings-avatar-choice { position: relative; min-height: 141px; display: grid; align-content: end; overflow: hidden; border: 1px solid var(--pf-line); padding: 0; color: var(--pf-ink); background: var(--pf-surface); text-align: left; cursor: pointer; transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease; }
@@ -837,7 +842,10 @@
     .golden-stamp { justify-self: start; }
     .setup-list { grid-template-columns: 1fr; }
     .starter-lesson-heading { align-items: start; flex-direction: column; }
-    .starter-tabs { grid-template-columns: repeat(2, 1fr); }
+    /* The tiles shrink to their panel instead of spilling onto the paper beside it (mobile audit reference-1). */
+    .starter-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .starter-tabs button { min-width: 0; flex-direction: column; align-items: flex-start; gap: 6px; padding: 10px 8px; }
+    .starter-tabs button > span { width: 28px; height: 28px; font-size: 15px; }
     .starter-group-detail { grid-template-columns: 1fr; }
     .starter-card-pair { grid-template-columns: 1fr; }
     .quick-phases { grid-template-columns: 1fr; }
@@ -1049,7 +1057,7 @@
   }
   .quickstart-v2 .quickstart-hero-copy,
   .quickstart-v2 .quickstart-hero-visual { position: relative; z-index: 1; }
-  .quickstart-v2 .quickstart-kicker { display: flex; align-items: center; gap: 9px; margin-bottom: 24px; color: var(--qs-gold); font-family: var(--pf-mono); font-size: 9px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+  .quickstart-v2 .quickstart-kicker { display: flex; align-items: center; gap: 9px; margin-bottom: 24px; color: var(--qs-gold); font-family: var(--pf-mono); font-size: 12px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
   .quickstart-v2 .quickstart-live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--qs-coral); box-shadow: 0 0 0 5px rgba(239, 109, 89, .18); }
   .quickstart-v2 .quickstart-hero h1 { max-width: 600px; margin: 0; color: #fffaf0; font-family: var(--pf-display); font-size: clamp(58px, 7.4vw, 104px); line-height: .82; letter-spacing: 0; text-transform: uppercase; }
   .quickstart-v2 .quickstart-hero h1 em { color: var(--qs-coral); font-style: normal; }
@@ -1915,7 +1923,7 @@
   .bulletin-notice:nth-child(3) { transform: rotate(-.6deg); }
   .bulletin-notice:nth-child(4) { transform: rotate(1.6deg); background: #f3e3d3; }
   .bulletin-pin { position: absolute; top: -6px; left: 50%; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ff8a6e, #b8321c); box-shadow: 1px 2px 0 rgba(0, 0, 0, .35); }
-  .bulletin-kicker { color: #a0391f; font: 700 11px/1.2 var(--pf-mono); letter-spacing: .08em; text-transform: uppercase; }
+  .bulletin-kicker { color: #a0391f; font: 700 12px/1.2 var(--pf-mono); letter-spacing: .08em; text-transform: uppercase; }
   .bulletin-notice h3 { margin: 0; font: 400 22px/1.02 var(--pf-display); text-transform: uppercase; }
   .bulletin-notice p { margin: 0; font-size: 14px; line-height: 1.45; color: #2d3a4a; }
   .bulletin-notice img { width: 100%; max-height: 130px; object-fit: contain; }

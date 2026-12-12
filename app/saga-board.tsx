@@ -3,7 +3,7 @@
 // the dice in the thumb zone with each die's result beside it. Spaces are real buttons (44 px, keyboard-reachable) that
 // name what they are and how they stand (ahead, passed, landed). Every fact comes from the engine's describe(); the
 // board draws, it never decides.
-import { useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { boardEdges, boardSpaces, type RunEnv } from "./saga-view.ts";
 import { sagaPortrait } from "./saga-assets";
 
@@ -82,7 +82,18 @@ export function SagaBoard({ env, described, pegAt, hopMs, lights, protagonistId,
     moveFocus(to);
   };
   const portrait = sagaPortrait(protagonistId);
-  return <div className="saga-board" role="group" aria-label={`The board: ${spaces.length} spaces`}>
+  // Where the board is taller than its window (a phone held sideways), the window follows the peg, so where you are and
+  // the spaces the dice light stay in view without scrolling for them (mobile audit story-3).
+  const boardRef = useRef<HTMLDivElement>(null);
+  const pegY = peg?.y;
+  useEffect(() => {
+    const element = boardRef.current;
+    const frame = element?.parentElement;
+    if (!element || !frame || pegY === undefined || frame.scrollHeight <= frame.clientHeight + 1) return;
+    const top = (pegY / 100) * element.offsetHeight - frame.clientHeight / 2;
+    frame.scrollTo({ top: Math.max(0, top), behavior: hopMs ? "smooth" : "auto" });
+  }, [pegY, hopMs]);
+  return <div ref={boardRef} className="saga-board" role="group" aria-label={`The board: ${spaces.length} spaces`}>
     <svg className="saga-board-ink" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
       {edges.map(([from, to]) => {
         const a = byId.get(from), b = byId.get(to);

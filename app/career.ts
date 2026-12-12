@@ -11,8 +11,7 @@
 //   - A corrupt primary is restored from the backup. A record from a newer schema is never overwritten:
 //     the career opens read-only so it can still be exported.
 import packsJson from "../content/packs.json" with { type: "json" };
-import cardsJson from "./data/cards.json" with { type: "json" };
-import secondPrintingCollectible from "../content/editions/second-printing/collectible.json" with { type: "json" };
+import { FIRST_PRINTING_CARDS, SECOND_PRINTING_COLLECTIBLE } from "./card-index.ts";
 import cardStamps from "../content/card-stamps.json" with { type: "json" };
 import { CAREER_SCHEMA, createEconomy } from "../engine/collection.mjs";
 import { readTimesheet } from "../engine/timesheet.mjs";
@@ -20,6 +19,7 @@ import { readPaidTimeOff } from "../engine/paid-time-off.mjs";
 import { saveStorage } from "./save-store.ts";
 import { SAVE_PREFIX } from "./save-manifest.ts";
 import { modesEvidenced } from "./mode-unlocks.ts";
+import { eventOffClock } from "./match-events.ts";
 import secondPrintingSeries from "../content/editions/second-printing/series.json" with { type: "json" };
 
 export const CAREER_KEY = "dojo-deckbuilder-v2:paper-fu-career-v1";
@@ -110,7 +110,7 @@ export type Payroll = {
   /** Card stamps reached in this match (content/card-stamps.json). */
   stamps?: StampEarned[];
   eligible: boolean;
-  reason: "unlock-everything" | "open-dojo" | "too-short" | "already-paid" | "no-career" | "forge" | null;
+  reason: "unlock-everything" | "open-dojo" | "too-short" | "already-paid" | "no-career" | "forge" | "off-the-clock" | null;
   lines: PayrollLine[];
   merit: number; tickets: number; stubs: number;
   /** Of `merit`, what counted toward the Clearance Level and what was filed as Merit only (absent: all of it counted). */
@@ -126,7 +126,7 @@ export type Payroll = {
  * without its player (auto-continue, a sparring report): all its Merit is charged to `source`, and `unpaid` ("Keep
  * going unpaid") files it for no Merit at all. A table with its own source (the Ladder's auto-battle) needs neither.
  */
-export type MatchReceipt = { matchId: string; mode: string; table: string; result: "win" | "loss"; rounds: number; difficulty?: string; promotions: number; opponents: number; bossStage?: string; day: string; at: string; played?: Record<string, number>; event?: string; assist?: string; control?: TurnControl; timesheet?: { source: TimesheetSource; unpaid?: boolean } };
+export type MatchReceipt = { matchId: string; mode: string; table: string; result: "win" | "loss"; rounds: number; difficulty?: string; promotions: number; opponents: number; bossStage?: string; day: string; at: string; played?: Record<string, number>; event?: string; chapter?: string; finishes?: boolean; finishedBefore?: number; assist?: string; control?: TurnControl; timesheet?: { source: TimesheetSource; unpaid?: boolean } };
 export type SeriesStatus = { id: string; name: string; edition: string; unlockLevel: number | null; unlocked: boolean; owned: number; total: number; complete: boolean; rewards: Reward[]; completionReward: Reward | null; foils: number; gilded: boolean; cardsPerPack: number; look: SeriesLook | null };
 /** A series' bag colours (content/editions/second-printing/series.json `look`): a printed object, the same in both themes. */
 export type SeriesLook = { tape: string; ink: string; stamp: string };
@@ -226,14 +226,16 @@ export type Economy = {
   poolIsPlayable(catalogIds: string[]): boolean;
   resolveMatchPool(manifests: Manifest[]): string[] | null;
   mergeCareers(local: CareerState, imported: CareerState): CareerState;
+  /** The Merit share a story chapter's bouts pay now (earnRules.storyReplay): 1, then 0.5 for the first replay, then 0. */
+  chapterReplayShare(state: CareerState, event: string, chapter: string, finishedBefore?: number): number;
 };
 
 /** A finished Corporate Ladder run's commendation. `timesheetSource`: who played its auto bouts (default the one-tap auto-battle); `unpaid`: Keep going unpaid. */
 export type FieldRunFiling = { runId: string; floorsCleared: number; passed: boolean; firstPassWithFighter?: boolean; foughtShare?: number; timesheetSource?: TimesheetSource; unpaid?: boolean };
 
-type CatalogCard = { catalogId: string; deck: string; subtype?: string; zone?: string; name: string };
+type CatalogCard = { catalogId: string; deck: string; subtype?: string; zone?: string; name?: string };
 // The Second Printing is collected too: its cards (keys "SP:" + catalog ID) fill the mirror booster series.
-export const economy = createEconomy(packsJson, [...(cardsJson as unknown as { cards: CatalogCard[] }).cards, ...(secondPrintingCollectible as unknown as { cards: CatalogCard[] }).cards], cardStamps, { secondPrintingSeries }) as Economy;
+export const economy = createEconomy(packsJson, [...FIRST_PRINTING_CARDS, ...SECOND_PRINTING_COLLECTIBLE] as CatalogCard[], cardStamps, { secondPrintingSeries }) as Economy;
 export const TICKET = "booster-ticket";
 export const STUB = "ticket-stub";
 
@@ -605,6 +607,8 @@ export function createCareerStore({ storage, now = () => new Date(), random = Ma
       const date = now();
       const current = get();
       if (current.status !== "career" || !current.state) return emptyPayroll(current.status === "everything" ? "unlock-everything" : "no-career");
+      // Off the clock (a Ladder grudge match): no Merit, never charged to the Timesheet, nothing filed.
+      if (eventOffClock(receipt.event)) return emptyPayroll("off-the-clock");
       let payroll = emptyPayroll("no-career");
       update((state) => {
         const paid = economy.applyMatchResult(state, { ...receipt, day: localDay(date), at: date.toISOString() });

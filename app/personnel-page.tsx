@@ -8,7 +8,6 @@ import { PagerSteps, PageTabs, usePager, usePageTab, type PageTab } from "./page
 import { RosterStrip } from "./roster-strip";
 import { jobsByFighter, jobsForClient, readJobProgress, trusts, TRUST_JOBS, type JobProgress } from "./job-progress";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
-import { createPortal } from "react-dom";
 import { playFoley } from "./paper-foley";
 import cardsJson from "./data/cards.json";
 import secondPrintingPack from "../content/editions/second-printing/runtime.json";
@@ -28,6 +27,7 @@ import { CommendationLine } from "./workshop-commendation-line";
 import "./personnel.css";
 import { HeroIntro } from "./hero-intro";
 import { useShellHold } from "./shell-busy-hooks";
+import { LAYER, TopLayer } from "./top-layer";
 
 type Fighter = { catalogId: string; name: string; cardType: string; flavorText?: string | null; rulesText?: string | null; image?: string | null; stats?: Record<string, string | number> };
 const FIGHTERS = (cardsJson as unknown as { cards: Fighter[] }).cards.filter((card) => card.cardType === "Character").sort((a, b) => a.name.localeCompare(b.name));
@@ -206,8 +206,16 @@ function FileDetail({ fighter, record, save, facts, onClose, onOpen, onOpenCase,
   // Left/right between the file's sections: swipe the panel or the ‹ › counter (app/page-tabs.tsx usePager).
   const tabIndex = Math.max(0, TABS.findIndex((entry) => entry.id === tab));
   const pager = usePager({ labels: TAB_LABELS, at: tabIndex, onTurn: (index) => setTab(TABS[index].id) });
-  // The chosen tab stays in sight in the scrolling tab strip, however it was chosen.
-  useEffect(() => { document.getElementById(`personnel-tab-${tab}`)?.scrollIntoView({ inline: "nearest", block: "nearest" }); }, [tab]);
+  // The chosen tab stays in sight in the scrolling tab strip, however it was chosen. Only the strip scrolls, sideways:
+  // scrollIntoView also scrolled the whole file sheet down to its tab row as it opened (mobile audit reference-4).
+  useEffect(() => {
+    const chosen = document.getElementById(`personnel-tab-${tab}`);
+    const strip = chosen?.parentElement;
+    if (!chosen || !strip) return;
+    const box = chosen.getBoundingClientRect(), frame = strip.getBoundingClientRect();
+    if (box.left < frame.left) strip.scrollLeft -= frame.left - box.left;
+    else if (box.right > frame.right) strip.scrollLeft += box.right - frame.right;
+  }, [tab]);
   const seals = sealsFor(record);
   const title = sealTitle(fighter.name, seals);
   const entry = livingEntry(fighter.catalogId);
@@ -334,7 +342,7 @@ function FileModal({ fighter, origin, onClose, children }: { fighter: Fighter; o
     if (event.shiftKey && (document.activeElement === first || document.activeElement === dialog.current)) { event.preventDefault(); last.focus(); }
     else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
   };
-  return createPortal(<div className={`file-modal is-${phase}`} onMouseDown={(event) => { if (event.target === event.currentTarget) close(); }}>
+  return <TopLayer rank={LAYER.page}><div className={`file-modal is-${phase}`} onMouseDown={(event) => { if (event.target === event.currentTarget) close(); }}>
     <div ref={dialog} className="file-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="personnel-file-title" tabIndex={-1} onKeyDown={onKey}>
       <div ref={frame} className="file-modal-frame">
         <div className="file-modal-sheet">{children(close)}</div>
@@ -345,7 +353,7 @@ function FileModal({ fighter, origin, onClose, children }: { fighter: Fighter; o
         </div>}
       </div>
     </div>
-  </div>, document.body);
+  </div></TopLayer>;
 }
 
 // ---------- The Investigation Archive ----------

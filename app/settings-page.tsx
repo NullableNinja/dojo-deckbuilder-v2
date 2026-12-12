@@ -3,6 +3,8 @@
 import { useFaceChoice } from "./card-style";
 import { CareerStamp } from "./career-stamp";
 import { SettingRow, SettingsRows } from "./setting-rows";
+import { HandLayoutSettings, useHandLayout } from "./hand-layout-setting";
+import { HAND_LAYOUT_WORDS } from "./hand-layouts";
 import { CardStyleSettings } from "./card-style-settings";
 import { ProfileSave } from "./profile-save";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
@@ -13,8 +15,8 @@ type SettingsTab = "you" | "look" | "play" | "save";
 const SETTINGS_TABS: PageTab<SettingsTab>[] = [
   { id: "you", label: "You", hint: "Name, avatar, record" },
   { id: "look", label: "Look", hint: "Cards, colour, light" },
-  { id: "play", label: "Play", hint: "Motion, sound, tours" },
-  { id: "save", label: "Your saves", hint: "Protect, back up, move" },
+  { id: "play", label: "Play", hint: "Hand, motion, sound, tours" },
+  { id: "save", label: "Your saves", hint: "Back up, move" },
 ];
 /** A Settings tab named in the address, or nothing when the address names none (or one that is not a tab). */
 export const settingsTabOf = (named: string | undefined): SettingsTab | undefined => SETTINGS_TABS.find((entry) => entry.id === named)?.id;
@@ -103,6 +105,7 @@ function SettingChoice({ label, detail, selected, onClick }: { label: string; de
 
 export default function SettingsPage({ theme, themeChoice, onThemeChoice, accent, agent, avatar, picture, pictureSrc, signInPhoto, onPictureChange, presentationPreferences, onAccentChange, onRename, onRollName, onAvatarChange, onPresentationPreferencesChange, onToast, saveCode, openSaves, routeTab }: SettingsPageProps) {
   const [savedNotice, setSavedNotice] = useState("Profile loaded from this browser.");
+  const handLayout = useHandLayout();
   // One tab at a time instead of eight sections in a row. Every tab has an address (#settings/look); #save (and a
   // #save/<code> link) is "Your saves". The address wins; with none, the tab is remembered for the visit.
   const [tab, chooseTab] = usePageTab(SETTINGS_TABS, "dojo-deckbuilder-v2:paper-fu-settings-tab", saveCode || openSaves ? "save" : settingsTabOf(routeTab));
@@ -196,6 +199,7 @@ export default function SettingsPage({ theme, themeChoice, onThemeChoice, accent
         <div className="settings-choice-grid"><SettingChoice label="Full HIYAH!" detail="Shake, burst, and cannon" selected={!presentationPreferences.reducedMotion} onClick={() => onPresentationPreferencesChange({ reducedMotion: false })} /><SettingChoice label="Quiet technique" detail="No motion theatrics" selected={presentationPreferences.reducedMotion} onClick={() => onPresentationPreferencesChange({ reducedMotion: true })} /></div>
       </section>
       </SettingRow>
+      <SettingRow label="Hand layout" value={HAND_LAYOUT_WORDS[handLayout].label} eyebrow="On the mat"><HandLayoutSettings onChosen={(id) => onToast({ kind: "stamp", eyebrow: "On the mat", title: `${HAND_LAYOUT_WORDS[id].label} filed`, message: "Your hand takes this layout on a phone.", duration: 2400 })} /></SettingRow>
       <SettingRow label="Breakthrough offers" value={comboAtOnce ? "Open at once" : "Quiet chip"} eyebrow="Learned Combos"><ComboOfferSettings /></SettingRow>
       {career.status === "career" && career.state && <SettingRow label="My Collection or Open Dojo" value={career.state.openDojo ? "Open Dojo" : "My Collection"} eyebrow="Collection"><OpenDojoSetting onToast={onToast} /></SettingRow>}
       <SettingRow label="Sound" value={sound.enabled ? `On · ${Math.round(sound.volume * 100)}%` : "Silent filing"} eyebrow="Sound department"><SoundSettings /></SettingRow>

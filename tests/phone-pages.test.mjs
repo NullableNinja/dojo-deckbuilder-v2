@@ -144,3 +144,98 @@ test("Collection's Series and Wardrobe show eight or fewer inline and open the r
   assert.match(page, /state=\{state\} preview \/>/);
   assert.match(page, /<DiplomaWall level=\{summary\.level\} inSheet \/>/);
 });
+
+test("mobile audit batch 5: Duel and Replay fit a phone, a watched replay can be left, two tags readable", () => {
+  // mat-1: single-column grids that cannot grow to their widest child (the paste row widened #duel and #replay to 406px).
+  assert.match(read("app/friends.css"), /\.friends-page \{ display: grid; grid-template-columns: minmax\(0, 1fr\);/);
+  assert.match(read("app/incident-report.css"), /\.replay-page \{ display: grid; grid-template-columns: minmax\(0, 1fr\);/);
+  assert.match(read("app/paste-field.css"), /\.replay-paste \{ display: grid; grid-template-columns: minmax\(0, 1fr\);/);
+  // mat-2: a watch-it-back reel has a 44px close button and closes on a backdrop tap; filed reels do not.
+  const reel = read("app/bout-reel-dialog.tsx");
+  assert.match(reel, /\{onDismiss && <button type="button" className="bout-reel__close" aria-label="Close the replay"/);
+  assert.match(reel, /onClick=\{onDismiss \? \(event\) => \{ if \(event\.target === event\.currentTarget\) onDismiss\(\); \} : undefined\}/);
+  assert.match(read("app/bout-reel-dialog.css"), /\.bout-reel__close \{[^}]*width: 44px; height: 44px;/);
+  assert.match(read("app/replay-page.tsx"), /onDismiss=\{\(\) => setWatching\(false\)\}/);
+  assert.doesNotMatch(read("app/saga-watch.tsx"), /onDismiss/, "a Story watch files its result: no early close");
+  // modes-4 and ladder-1: two classes beat the inheriting rule, so the text keeps its on-action colour.
+  assert.match(read("app/auto-battle.css"), /\.phone-mat \.auto-takeover \{ color: var\(--pf-on-action\); \}/);
+  assert.match(read("app/run-kit.css"), /\.field-offer \.field-offer-cost \{[^}]*color: var\(--pf-on-action\)/);
+});
+
+test("mobile audit batch 6: compact notes on phones, the Building Notice says its name once", () => {
+  const shell = read("app/shell.css");
+  assert.match(shell, /\.paper-toast-stack > \.paper-toast:nth-last-child\(n \+ 3\) \{ display: none; \}/, "a phone shows the newest two notes");
+  assert.match(shell, /\.paper-toast :is\(\.paper-toast-mark, \.paper-toast-tape\), \.paper-toast-copy > span \{ display: none; \}/);
+  const slip = read("app/ladder-stops-ui.tsx");
+  assert.doesNotMatch(slip, /lstop-notice__title/, "the line already names the notice");
+  assert.match(slip, /aria-label=\{`Building Notice: \$\{title\}`\}/);
+});
+
+test("mobile audit batch 7: the phone mat, reference pages and Collection keep real text at 12px and nothing cut", () => {
+  const mat = read("app/phone-mat.css");
+  for (const rule of [".phone-mat .pm-status", ".phone-mat .pm-focus small", ".phone-mat .pm-belt", ".phone-mat .pm-round small", ".phone-mat .pm-dock-status span", ".phone-mat .pm-incoming span"]) {
+    const line = mat.split("\n").find((entry) => entry.startsWith(`${rule} {`));
+    assert.ok(line, rule);
+    assert.doesNotMatch(line, /\b(7|8|9|10|11)px/, `${rule} has no sub-12px type (mat-3)`);
+  }
+  assert.match(mat, /\.phone-mat \.pm-hud-row \{ display: flex; flex-wrap: wrap;/, "status chips wrap, never cut (mat-4)");
+  assert.match(read("app/fundamentals.css"), /\.exam-file \.page-tabs button small \{ display: block; color: currentColor; opacity: \.8; font-size: 12px;/);
+  assert.match(read("app/cosmetics.css"), /\.wardrobe-item\.is-locked > :first-child \{ opacity: \.45; filter: grayscale\(1\); \}/);
+  assert.doesNotMatch(read("app/cosmetics.css"), /\.wardrobe-item\.is-locked \{[^}]*opacity/, "locked text keeps full contrast (collection-9)");
+  assert.match(read("app/second-printing-page.tsx"), /<div className="sp-filter-row">/, "the Library's chips share one sideways row (collection-4)");
+  assert.match(read("app/forge-builder.tsx"), /window\.scrollTo\(\{ top: 0, behavior: "instant" \}\);/, "the step jump ends before the how-to scrolls (collection-1)");
+  assert.match(read("app/card-forge.css"), /html:has\(main\.forge-page \.forge-dock\.is-fixed\) \{ scroll-padding-bottom: 128px; \}/);
+});
+
+test("mobile audit batch 8: phone landscape keeps actions in reach without stacking bars", () => {
+  const LAND = /@media \(max-width: 1099px\) and \(max-height: 500px\) and \(orientation: landscape\)/;
+  const ladder = read("app/field-test.css");
+  assert.match(ladder, LAND);
+  assert.match(ladder, /\.field-page \.field-bout-controls \{ grid-template-columns: repeat\(3, minmax\(0, 1fr\)\); \}/, "one row of bout buttons (ladder-3)");
+  assert.match(read("app/saga.css"), /\.saga-sheet-actions\.is-docked \{ padding-block: 6px calc\(6px \+ env\(safe-area-inset-bottom\)\);/, "a slim Play chapter bar (story-5)");
+  const mat = read("app/phone-mat.css");
+  assert.match(mat, /grid-template-areas: "body head" "body tabs" "body \." "body foot";/, "the Market beside its controls (mat-7)");
+  assert.match(mat, /\.pm-menu-grid \{ grid-template-columns: repeat\(4, minmax\(0, 1fr\)\); \}/, "menu actions four abreast (mat-13)");
+  assert.match(read("app/card-inspector.css"), /\.card-inspector-card-wrap \{ width: min\(100%, calc\(\(100dvh - 130px\) \* \.66\)\); \}/, "the card sized by the height (collection-5)");
+  assert.match(read("app/card-inspector.css"), /top: calc\(9px \+ env\(safe-area-inset-top, 0px\)\)/, "the close button clears the notch (collection-7)");
+  assert.match(read("app/pack-ceremony.css"), /--bag-w: min\(168px, calc\(\(100dvh - 210px\) \* 5 \/ 7\)\)/, "the bag sized by the height (collection-6)");
+  assert.match(read("app/shell.css"), /padding: 12px max\(var\(--pf-shell-gutter\), env\(safe-area-inset-right, 0px\)\) 24px max\(var\(--pf-shell-gutter\), env\(safe-area-inset-left, 0px\)\)/, "the Desk clears the notch (shell-12)");
+  assert.match(read("app/saga-board.tsx"), /frame\.scrollTo\(\{ top: Math\.max\(0, top\), behavior: hopMs \? "smooth" : "auto" \}\);/, "the board window follows the peg (story-3)");
+});
+
+test("mobile audit batch 9: focus comes back, files open at the top, tiles fit, Ladder labels at 12px", () => {
+  const file = read("app/personnel-page.tsx");
+  assert.doesNotMatch(file, /personnel-tab-\$\{tab\}`\)\?\.scrollIntoView/, "the file's tab is scrolled into its strip only (reference-4)");
+  assert.match(file, /strip\.scrollLeft [-+]= /);
+  const foil = read("app/foil-draw.tsx");
+  assert.match(foil, /onClose=\{closeReveal\}/, "closing the foil reveal hands focus back (collection-8)");
+  assert.match(foil, /actions\.current\?\.querySelector<HTMLButtonElement>\("button:not\(:disabled\)"\)\?\.focus/);
+  const ladder = read("app/field-test-page.tsx");
+  assert.match(ladder, /if \(report\) \{ hadReport\.current = true; return; \}/, "Continue on a report moves focus on (ladder-4)");
+  assert.match(read("app/globals.css"), /\.starter-tabs \{ grid-template-columns: repeat\(2, minmax\(0, 1fr\)\); \}/, "the starter tiles fit their panel (reference-1)");
+  assert.match(read("app/ladder-map.css"), /\.ladder-label \{[^}]*font: 800 12px/, "map stop names at 12px (ladder-6)");
+  assert.match(read("app/job-board.css"), /\.job-client small, \.job-target small \{[^}]*font: 800 12px/);
+  assert.match(read("app/phone-mat.css"), /--pm-stand-w: min\(60vw, 240px, 28dvh\);/, "the standing card is sized by the height too (mat-5)");
+});
+
+test("mobile audit batch 10: pinned tools are one slim strip and the Library reaches its cards sooner", () => {
+  const pages = read("app/mobile-pages.css");
+  assert.match(pages, /\.rules-tools:has\(\.mobile-chapter-picker\) \{ display: grid; grid-template-columns: minmax\(0, 1fr\) minmax\(0, 1fr\);/, "search and chapter on one row (reference-2)");
+  const exhibit = read("app/fundamentals-page.tsx");
+  assert.ok(exhibit.indexOf('className="exhibit-facts"') < exhibit.indexOf('className="exhibit-action pf-pinned-cta"'), "the facts sit above the pinned box (reference-3)");
+  assert.match(read("app/second-printing-page.tsx"), /<details className="sp-two-prices"><summary>Why Weapons and Armor show two prices<\/summary>/, "the two-prices note folds (collection-3)");
+});
+
+test("mobile audit batch 11: the tour holds the page between steps, the FFA ring fits, new players start at Orientation", () => {
+  const overlay = read("app/tour/spotlight-overlay.tsx");
+  assert.match(overlay, /if \(host && view\.status === "running" && hold && props\.shield\) return createPortal\(<TourShield \/>, host\);/, "a hit between steps cannot be skipped past (mat-8)");
+  assert.match(overlay, /useEffect\(\(\) => \(ref\.current \? inertAround\(\[ref\.current\]\) : undefined\), \[\]\);/, "taps and keys both wait");
+  assert.match(read("app/quick-duel-table.tsx"), /shield=\{Boolean\(vfx\) && !facingOff && !packOpen && !sceneReveal && !over\}/, "only a hit playing out is shielded, never a moment the player answers");
+  const mat = read("app/phone-mat.css");
+  assert.match(mat, /\.phone-mat \.pm-ring \{ overflow-x: auto; overflow-y: hidden;/, "the ring never clips a seat (modes-1)");
+  assert.match(mat, /"top top" "briefing ring" "them hand"/, "sideways the ring keeps a row (modes-2)");
+  assert.doesNotMatch(mat, /\.phone-mat \.pm-ring \{ display: none; \}/);
+  const home = read("app/companion-app.tsx");
+  assert.match(home, /return <main className="home-v3">\n    \{orientationBand\}/, "Orientation Day first for a new player (shell-5)");
+  assert.match(read("app/saga.css"), /> \.saga-board \{ position: relative; inset: auto; height: max\(100%, 560px\); \}/, "the board keeps its size and scrolls (story-2)");
+});

@@ -3,6 +3,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { defineConfig, loadEnv, type Plugin } from "vite";
 import { fillServiceWorker, shellAssets, supabaseHost, withContentSecurityPolicy } from "./scripts/app-shell.mjs";
+import { routePreloads, withRoutePreload } from "./scripts/route-preload.mjs";
 
 /**
  * The installable app's build steps (scripts/app-shell.mjs): a Content-Security-Policy in every page, and the service
@@ -23,6 +24,24 @@ function appShell(connectHost: string | null): Plugin {
   };
 }
 
+/**
+ * Route preloading (scripts/route-preload.mjs): a cold visit to #cards, #ladder, … asks for that page's files at once,
+ * in parallel with the shell, instead of after it. Runs before the app shell's policy so its inline script is hashed.
+ */
+function routePreload(): Plugin {
+  let root = process.cwd();
+  let base = "/";
+  return {
+    name: "paper-fu-route-preload",
+    apply: "build",
+    configResolved(config) { root = config.root; base = config.base; },
+    transformIndexHtml: {
+      order: "post",
+      handler: (html, context) => (context.bundle && context.filename.endsWith("index.html") && !context.filename.includes("playground") ? withRoutePreload(html, routePreloads(context.bundle, root), base) : html),
+    },
+  };
+}
+
 export default defineConfig(({ mode }) => {
   const repositoryName = process.env.GITHUB_REPOSITORY?.split("/").at(-1);
   const pagesBase = repositoryName ? `/${repositoryName}/` : "/dojo-deckbuilder-v2/";
@@ -31,7 +50,7 @@ export default defineConfig(({ mode }) => {
 
   return {
     base: mode === "offline" ? "./" : pagesBase,
-    plugins: [react(), ...(mode === "offline" ? [] : [appShell(supabaseHost(env.VITE_SUPABASE_URL))])],
+    plugins: [react(), ...(mode === "offline" ? [] : [routePreload(), appShell(supabaseHost(env.VITE_SUPABASE_URL))])],
     build: {
       outDir: "dist",
       emptyOutDir: true,
@@ -47,6 +66,19 @@ export default defineConfig(({ mode }) => {
                 name: "structured-effects",
                 test: /app[\\/]data[\\/]card-effects\.json$/,
                 priority: 20,
+              },
+              // The save store (and its manifest) is tiny and read by every page: its own chunk, so a small lazy
+              // chunk that reads a save (Story's docket on Home) never pulls in the match runtime it would otherwise share.
+              {
+                name: "save-store",
+                test: /app[\\/]save-(store|manifest)\.ts$/,
+                priority: 30,
+              },
+              // The engine's seeded RNG: shared by the match runtime and the story engine, so it stands alone too.
+              {
+                name: "rng",
+                test: /engine[\\/]rng\.mjs$/,
+                priority: 30,
               },
             ],
           },

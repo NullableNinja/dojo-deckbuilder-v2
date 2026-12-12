@@ -1,8 +1,7 @@
 // "Department payroll": the stamped slip on an engine table's result screen. It records the finished
 // match in the career once (app/career-match.ts) and shows what it paid: Merit, tickets and stubs,
 // any Clearance Level reached with its rewards, and the wallet afterwards.
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { createPortal } from "react-dom";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { LevelUpCeremony } from "./level-up-ceremony";
 import { quarterWhere } from "./level-meter";
 import { modeIsOpen, packsLockedAt } from "./mode-gate";
@@ -76,6 +75,12 @@ const REFUSALS: Record<string, { stamp: string; text: () => string }> = {
   "forge": { stamp: "Test bench", text: () => "Forged cards were on the table, so this match is a test: no Merit, tickets or card stamps." },
 };
 
+/** Why a match paid nothing, as its stamp word and one sentence (the result's receipt says the same). */
+export function refusalWords(reason: Payroll["reason"]) {
+  const refusal = REFUSALS[reason ?? "no-career"] ?? REFUSALS["no-career"];
+  return { stamp: refusal.stamp, text: refusal.text() };
+}
+
 /** A number that counts toward its target (rAF); jumps straight there when motion is off. */
 function useTally(target: number, still: boolean, ms = 600) {
   const [shown, setShown] = useState(target);
@@ -119,14 +124,16 @@ function stampCardName(key: string) {
  * The payroll of a finished engine match. `filed`: what the mat filed when the match ended (app/match-filing.ts), shown
  * as filed; a host that does not file at match end (the Clash table) leaves it out and the slip records the match once.
  */
-export function PayrollSlip({ session, filed, motion, startDelay = 450 }: { session: EngineSession; filed?: Pick<FiledMatch, "payroll" | "forge"> | null; motion?: string; startDelay?: number }) {
+/** `ceremony` false: a level-up stays a line on the slip and its ceremony waits until the player leaves the result
+ * (app/deferred-ceremony.ts), and its links to other pages are left out, so nothing on it leaves the match. */
+export function PayrollSlip({ session, filed, motion, startDelay = 450, ceremony = true }: { session: EngineSession; filed?: Pick<FiledMatch, "payroll" | "forge"> | null; motion?: string; startDelay?: number; ceremony?: boolean }) {
   const [payroll] = useState<Payroll | null>(() => filed ? filed.payroll : recordSessionResult(session));
   // The Card Forge's test bench (forged cards dealt into a deck): say so, rather than the Open Dojo note.
   const testBench = isTestBench(session.setup.table);
   // The Forge Five in the Market: what each one did and who bought it, paid or not (recorded in the Forge's ledger once).
   const [forge] = useState<ForgeMatchRecord>(() => filed ? (filed.forge as ForgeMatchRecord | undefined) ?? { lines: [], awarded: [] } : recordForgeMatch(session));
   return <>
-    <PayrollReceipt payroll={payroll && testBench && !payroll.eligible ? { ...payroll, reason: "forge" } : payroll} motion={motion} startDelay={startDelay} />
+    <PayrollReceipt payroll={payroll && testBench && !payroll.eligible ? { ...payroll, reason: "forge" } : payroll} motion={motion} startDelay={startDelay} ceremony={ceremony} />
     <ForgeFiveReceipt record={forge} />
   </>;
 }
@@ -141,7 +148,7 @@ export function ForgeFiveReceipt({ record }: { record: ForgeMatchRecord }) {
 }
 
 /** The slip for a payroll already filed elsewhere (a Corporate Ladder auto-battle or run commendation). */
-export function PayrollReceipt({ payroll, motion, startDelay = 450 }: { payroll: Payroll | null; motion?: string; startDelay?: number }) {
+export function PayrollReceipt({ payroll, motion, startDelay = 450, ceremony = true }: { payroll: Payroll | null; motion?: string; startDelay?: number; ceremony?: boolean }) {
   if (!payroll || payroll.reason === "unlock-everything") return null;
   if (!payroll.eligible) {
     const refusal = REFUSALS[payroll.reason ?? "no-career"] ?? REFUSALS["no-career"];
@@ -152,10 +159,10 @@ export function PayrollReceipt({ payroll, motion, startDelay = 450 }: { payroll:
       <p>{refusal.text()}</p>
     </section>;
   }
-  return <FiledSlip payroll={payroll} motion={motion} startDelay={startDelay} />;
+  return <FiledSlip payroll={payroll} motion={motion} startDelay={startDelay} ceremony={ceremony} />;
 }
 
-function FiledSlip({ payroll, motion, startDelay }: { payroll: Payroll; motion?: string; startDelay: number }) {
+function FiledSlip({ payroll, motion, startDelay, ceremony }: { payroll: Payroll; motion?: string; startDelay: number; ceremony: boolean }) {
   const state = careerStore.get().state;
   const wallet = walletOf(state);
   const meritAfter = state?.merit ?? 0;
@@ -245,40 +252,12 @@ function FiledSlip({ payroll, motion, startDelay }: { payroll: Payroll; motion?:
       <span className="payroll-meter" aria-hidden="true"><i className={shown.meter.reset ? "is-reset" : ""} style={{ width: `${shown.meter.pct}%` }} />{marks.map((mark) => <span key={mark.quarter} className={`payroll-meter-mark${mark.claimed ? " is-paid" : ""}`} style={{ left: `${mark.quarter}%` }} />)}</span>
     </div>
     {!finished && <button type="button" className="button ghost payroll-skip" onClick={(event) => { event.stopPropagation(); skipNow(); }}>Skip</button>}
-    {finished && levelled && !ceremonyDone && <LevelUpCeremony level={payroll.levelAfter} rewards={levelRewards} motion={motion} onDone={() => { setCeremonyDone(true); if (!unlocks.length) headingRef.current?.focus(); }} />}
-    {finished && (ceremonyDone || !levelled) && unlocks.length > 0 && !revealDone && <UnlockReveal unlocks={unlocks} level={payroll.levelAfter} motion={motion} onDone={() => { setRevealDone(true); headingRef.current?.focus(); }} />}
-    {finished && <div className="payroll-links">
+    {ceremony && finished && levelled && !ceremonyDone && <LevelUpCeremony level={payroll.levelAfter} rewards={levelRewards} motion={motion} onDone={() => { setCeremonyDone(true); if (!unlocks.length) headingRef.current?.focus(); }} />}
+    {ceremony && finished && (ceremonyDone || !levelled) && unlocks.length > 0 && !revealDone && <UnlockReveal unlocks={unlocks} level={payroll.levelAfter} motion={motion} onDone={() => { setRevealDone(true); headingRef.current?.focus(); }} />}
+    {/* Inside a match result nothing here leaves the match: the links wait for the slip shown elsewhere. */}
+    {finished && ceremony && <div className="payroll-links">
       {wallet.tickets > 0 && packsLockedAt() === null && <button type="button" className="button ghost payroll-open" onClick={() => navigate({ page: "collection" })}>{ticketActionLabel(state, wallet.tickets)} at the Pack Counter <span aria-hidden="true">→</span></button>}
       {modeIsOpen("collection") && <button type="button" className="button ghost payroll-open" onClick={() => navigate({ page: "collection" })}>See your Collection <span aria-hidden="true">→</span></button>}
     </div>}
   </section>;
-}
-
-/**
- * The payroll as its own pop-up above the match result: it opens once the K.O. has landed, files the slip, and
- * closes to reveal the result certificate (which keeps a button to reopen it). Rendered on the page body so no
- * animated mat layer can re-anchor it. Closes itself when there is no slip to show.
- */
-export function PayrollDialog({ open, onClose, delay, children }: { open: boolean; onClose: () => void; delay: number; children: ReactNode }) {
-  const [ready, setReady] = useState(delay <= 0);
-  const bodyRef = useRef<HTMLDivElement>(null);
-  const closeRef = useRef<HTMLButtonElement>(null);
-  useEffect(() => { if (ready) return; const timer = window.setTimeout(() => setReady(true), delay); return () => window.clearTimeout(timer); }, [ready, delay]);
-  useLayoutEffect(() => { if (ready && open && bodyRef.current && !bodyRef.current.querySelector(".payroll-slip")) onClose(); });
-  useEffect(() => {
-    if (!ready || !open) return;
-    // A celebration already on screen (a level-up, a fighter unmasked) keeps the focus it took.
-    if (!document.querySelector(".unlock-reveal, .level-up")) closeRef.current?.focus();
-    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape" && !document.querySelector(".unlock-reveal, .level-up")) { event.preventDefault(); onClose(); } };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [ready, open]); // eslint-disable-line react-hooks/exhaustive-deps
-  if (!ready) return null;
-  return createPortal(<div className="payroll-dialog" role="dialog" aria-modal="true" aria-label="Payroll for this match" hidden={!open}>
-    <div className="payroll-dialog__sheet">
-      <button type="button" ref={closeRef} className="payroll-dialog__close" onClick={onClose} aria-label="Close the payroll and see the result">×</button>
-      <div ref={bodyRef}>{children}</div>
-      <footer><button type="button" className="button primary" onClick={onClose}>See the result <span aria-hidden="true">→</span></button></footer>
-    </div>
-  </div>, document.body);
 }

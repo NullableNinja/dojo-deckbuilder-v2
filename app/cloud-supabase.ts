@@ -8,13 +8,14 @@
 //     verifier is waiting and less than 15 minutes old.
 //   - The return address is fixed by the build (or this page's own address) and must also be on the project's
 //     allow-list, which pins it to the Pages site.
-//   - Tokens live in the storage adapter under a private record: never in a save file, the mirror or the cloud.
+//   - Tokens live in the storage adapter under a private record: never in a save file or the cloud.
 //     Signing out revokes the session with the service and removes them.
 //   - Only the anon key is used; row-level security limits every request to the signed-in player's own row.
 import type { CloudConfig } from "./cloud-config.ts";
-import { CLOUD_SAVE_LIMIT, isCloudSave, type CloudBackend, type CloudRow, type CloudSave, type StoreResult } from "./cloud-sync.ts";
+import { isCloudSave, type CloudBackend, type CloudRow, type CloudSave, type StoreResult } from "./cloud-sync.ts";
+import { cloudSaveProblem } from "./cloud-save-rules.ts";
 import { saveKey, saveStorage, type StorageBackend } from "./save-store.ts";
-import { entitlementsFromUser, photoFromUser, type Entitlement } from "./account-identity.ts";
+import { KNOWN_ENTITLEMENTS, entitlementsFromUser, photoFromUser, safePhotoUrl, type Entitlement } from "./account-identity.ts";
 
 export type Provider = "google" | "discord";
 /** `photo`: the sign-in photo (https, a known host); `entitlements`: from app_metadata, which only SQL can write. */
@@ -49,7 +50,11 @@ function readJson<T>(storage: Deps["storage"], key: string, valid: (value: unkno
 }
 const isSession = (value: unknown): value is CloudSession => {
   const session = value as CloudSession;
-  return Boolean(session) && typeof session.accessToken === "string" && typeof session.refreshToken === "string" && typeof session.expiresAt === "number" && typeof session.userId === "string" && ID_PATTERN.test(session.userId);
+  if (!(Boolean(session) && typeof session.accessToken === "string" && typeof session.refreshToken === "string" && typeof session.expiresAt === "number" && typeof session.userId === "string" && ID_PATTERN.test(session.userId))) return false;
+  // The photo and the entitlements are checked again on every read: a kept record edited by hand is not trusted.
+  if (session.photo != null && safePhotoUrl(session.photo) === null) return false;
+  if (session.entitlements !== undefined && !(Array.isArray(session.entitlements) && session.entitlements.every((name) => (KNOWN_ENTITLEMENTS as readonly string[]).includes(name)))) return false;
+  return true;
 };
 const isPkce = (value: unknown): value is Pkce => {
   const pkce = value as Pkce;
@@ -70,13 +75,24 @@ function sessionFrom(answer: unknown, now: number): CloudSession {
   };
 }
 
-/** What the database's save checks say, in the sync's words (docs/supabase-setup.md, `check_player_save`). */
-function failureOf(status: number, text: string): StoreResult {
-  if (status === 401 || status === 403) return { ok: false, reason: "signed-out" };
-  if (status === 409 || /duplicate key/.test(text)) return { ok: false, reason: "conflict" };
-  if (/paper_fu_save_rate_limited/.test(text)) return { ok: false, reason: "rate-limited" };
-  if (/paper_fu_save_too_large/.test(text) || status === 413) return { ok: false, reason: "too-large" };
-  return { ok: false, reason: "refused" };
+/**
+ * What the database's save checks say, in the sync's words (docs/supabase-setup.md, `check_player_save`). Every
+ * refusal the database names has its own reason; a shape refusal says which rule the save broke, found by checking it
+ * again here (app/cloud-save-rules.ts). Only an answer nobody expected reads as a plain "refused".
+ */
+export function failureOf(status: number, text: string, save?: CloudSave): StoreResult {
+  if (status === 401 || status === 403 || /paper_fu_save_not_yours/.test(text)) return { ok: false, reason: "signed-out" };
+  if (status === 409 || /duplicate key|paper_fu_save_conflict/.test(text)) return { ok: false, reason: "conflict" };
+  if (status === 429 || /paper_fu_save_rate_limited/.test(text)) return { ok: false, reason: "rate-limited" };
+  if (/paper_fu_save_too_large/.test(text) || status === 413) {
+    const problem = save && cloudSaveProblem(save)?.words;
+    return problem ? { ok: false, reason: "too-large", problem } : { ok: false, reason: "too-large" };
+  }
+  if (/paper_fu_save_invalid|player_saves_save_shape/.test(text)) {
+    return { ok: false, reason: "refused", problem: (save && cloudSaveProblem(save)?.words) || "The save service said the save is not in the shape it keeps." };
+  }
+  if (status >= 500) return { ok: false, reason: "offline" };
+  return { ok: false, reason: "refused", problem: `The save service turned the save down (answer ${status}).` };
 }
 
 export function createSupabaseCloud(config: CloudConfig, deps: Deps = browserDeps()) {
@@ -136,12 +152,14 @@ export function createSupabaseCloud(config: CloudConfig, deps: Deps = browserDep
       return { save: row.save, revision: row.revision, updatedAt: String(row.updated_at ?? "") };
     },
     async store(save: CloudSave, expectedRevision: number): Promise<StoreResult> {
-      if (JSON.stringify(save).length > CLOUD_SAVE_LIMIT) return { ok: false, reason: "too-large" };
+      // Never send a save the database would refuse (the sync checks too; this is the last door out).
+      const problem = cloudSaveProblem(save);
+      if (problem) return { ok: false, reason: problem.rule === "size" ? "too-large" : "refused", problem: problem.words };
       const { accessToken, userId } = await signedIn();
       const response = expectedRevision === 0
         ? await call("/rest/v1/player_saves?select=save,revision,updated_at", { method: "POST", token: accessToken, prefer: "return=representation", body: { user_id: userId, save, revision: 1 } })
         : await call(`/rest/v1/player_saves?select=save,revision,updated_at&user_id=eq.${userId}&revision=eq.${expectedRevision}`, { method: "PATCH", token: accessToken, prefer: "return=representation", body: { save, revision: expectedRevision + 1 } });
-      if (!response.ok) return failureOf(response.status, await response.text());
+      if (!response.ok) return failureOf(response.status, await response.text(), save);
       const rows = await response.json() as { save: CloudSave; revision: number; updated_at: string }[];
       // An update that matched no row means another device wrote first.
       if (!Array.isArray(rows) || !rows.length) return { ok: false, reason: "conflict" };
@@ -150,9 +168,28 @@ export function createSupabaseCloud(config: CloudConfig, deps: Deps = browserDep
     },
   };
 
+  /**
+   * The session with the account's photo and entitlements read fresh from the service (GET /auth/v1/user), once a
+   * visit: an entitlement set in SQL (docs/supabase-setup.md, Founder) shows on the next load, without waiting for
+   * the token to refresh. On any failure the kept session is used as it is.
+   */
+  async function identity(): Promise<CloudSession | null> {
+    const current = await session();
+    if (!current) return null;
+    let response: Response;
+    try { response = await call("/auth/v1/user", { token: current.accessToken }); } catch { return current; }
+    if (!response.ok) return current;
+    const user = await response.json().catch(() => null) as { id?: unknown; app_metadata?: Record<string, unknown>; user_metadata?: Record<string, unknown> } | null;
+    if (!user || user.id !== current.userId) return current;
+    const next: CloudSession = { ...current, photo: photoFromUser(user), entitlements: entitlementsFromUser(user) };
+    writeSession(next);
+    return next;
+  }
+
   return {
     backend,
     session,
+    identity,
     /** Leave for Google's or Discord's sign-in page; it returns here with a code. */
     async signInWith(provider: Provider, returnHash = window.location.hash) {
       const challenge = await pkceChallenge(returnHash);

@@ -57,9 +57,14 @@ export function validateAutoStyles(data) {
     ids.add(style?.id);
     if (typeof style?.name !== "string" || !style.name) errors.push(`${label}: missing name`);
     if (typeof style?.line !== "string" || !style.line) errors.push(`${label}: missing line`);
+    if (style?.formerly !== undefined && !(Array.isArray(style.formerly) && style.formerly.every((name) => typeof name === "string" && name && name !== style.name))) errors.push(`${label}: formerly must list earlier names (search only)`);
     const gauges = style?.gauges ?? {};
     if (!["attack", "guard", "focus"].every((key) => Number.isInteger(gauges[key]) && gauges[key] >= 1 && gauges[key] <= 3)) errors.push(`${label}: gauges attack, guard and focus must be 1–3`);
     try { coachedPolicy(data.base, style?.habits ?? {}); } catch (error) { errors.push(`${label}: ${error.message}`); }
+    if (style?.ladderHabits !== undefined) {
+      // Habits laid over the style's own on the Corporate Ladder (app/auto-styles.ts ladderHabitsOf).
+      try { coachedPolicy(data.base, { ...style.habits, ...style.ladderHabits }); } catch (error) { errors.push(`${label} ladderHabits: ${error.message}`); }
+    }
   }
   if (!ids.has(data.default)) errors.push(`auto styles: default "${data.default}" is not a style`);
   return errors;

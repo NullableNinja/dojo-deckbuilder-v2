@@ -1,14 +1,14 @@
 // The Department Bulletin on Home: a cork board with this week's notices pinned to it. The Incident launches
 // a match with that week's table; the other notices lead to a puzzle, a fighter's file and a rivalry.
-import cardsJson from "./data/cards.json";
-import { fighterIllustrationUrl } from "./card-art";
+import { FIRST_PRINTING_CHARACTERS } from "./card-index.ts";
+import { fighterIllustrationUrl } from "./fighter-art";
 import { bulletinFor } from "./bulletin.ts";
 import { dayLabel, utcDay } from "./daily-bout.ts";
 import { KATA_POOL } from "./kata-catalog.ts";
 import { allRivalries } from "./fighter-voices.ts";
 import { launchKata } from "./kata-launch.ts";
 import { OFFERS_AUTO, queueLaunch } from "./launch-queue.ts";
-import { matchTable } from "./match-edition";
+import { withMatchTable } from "./match-tables";
 import { navigate } from "./routing";
 import { useModeAccess } from "./mode-gate";
 import { useState } from "react";
@@ -16,7 +16,7 @@ import { markBulletinRead, pinnedBulletins } from "./world-state.ts";
 import { Term } from "./term";
 
 type Fighter = { catalogId: string; name: string; cardType: string; flavorText?: string | null };
-const FIGHTERS = (cardsJson as unknown as { cards: Fighter[] }).cards.filter((card) => card.cardType === "Character" && fighterIllustrationUrl(card));
+const FIGHTERS: Fighter[] = FIRST_PRINTING_CHARACTERS.filter((card) => fighterIllustrationUrl(card));
 const byId = new Map(FIGHTERS.map((card) => [card.catalogId, card]));
 // The featured Kata Problem comes from every printing's set (the catalog, not the solver: Home does not load the
 // engine). Each problem carries its printing, so it is dealt on its own cards.
@@ -50,10 +50,10 @@ export function BulletinBoard({ inFolder = false }: { inFolder?: boolean }) {
   // A Story Mode World Change pins its Bulletin here until it is read (framework §1.3, home.pin).
   const [pinned, setPinned] = useState(() => pinnedBulletins() as { id: string; headline: string; body: string }[]);
   const read = (id: string) => { markBulletinRead(id); setPinned((now) => now.filter((entry) => entry.id !== id)); };
-  const answer = () => {
+  const answer = () => withMatchTable((matchTable) => {
     queueLaunch({ mode: "quick-duel", fighterId: you.catalogId, opponentId: them.catalogId, seed: board.seed, table: matchTable("incident", board.incident.table), difficulty: "certified", event: { kind: "incident", id: `${board.incident.id}-${board.week}` }, auto: OFFERS_AUTO });
     navigate({ page: "playtest" });
-  };
+  });
   const head = <header className="bulletin-head"><span className="home-block-tab" aria-hidden="true" /><div><h2 id="bulletin-title">Department Bulletin</h2><p>Week of {dayLabel(board.startDay)}. New notices every Monday, the same for every agent.</p></div></header>;
   return <section className={inFolder ? "bulletin is-in-folder" : "shell bulletin"} aria-labelledby={inFolder ? undefined : "bulletin-title"} aria-label={inFolder ? `Department Bulletin, week of ${dayLabel(board.startDay)}` : undefined}>
     {!inFolder && head}
@@ -105,11 +105,10 @@ export function BulletinBoard({ inFolder = false }: { inFolder?: boolean }) {
 
 /**
  * The Field settings an incident changes, said plainly under its notice. "Tempo has been suspended" means the Tempo
- * Advantage rule is off at that table: a Field setting, not the Auto style that shares the word (the Field Manual
- * files the three apart).
+ * rule (whoever goes first holds a once-a-round bonus) is off at that table. Speed still decides who goes first.
  */
 function FieldSettings({ table }: { table: { tempo: boolean; locations: boolean } }) {
-  const off = [!table.tempo && <span key="tempo"><Term id="tempo-advantage">Tempo Advantage</Term> off (a Field setting, not the <Term id="auto-style-tempo">Tempo</Term> Auto style)</span>, !table.locations && <span key="locations">No <Term id="location">Locations</Term></span>].filter(Boolean);
+  const off = [!table.tempo && <span key="tempo">No <Term id="tempo-advantage">Tempo</Term> (going first still happens; the bonus for it is off)</span>, !table.locations && <span key="locations">No <Term id="location">Locations</Term></span>].filter(Boolean);
   if (!off.length) return null;
   return <p className="bulletin-field"><b>Field settings:</b> {off.flatMap((item, index) => (index ? [<span key={`sep-${index}`}> · </span>, item] : [item]))}</p>;
 }

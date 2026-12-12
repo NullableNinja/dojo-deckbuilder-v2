@@ -11,7 +11,7 @@
 .field-hp small { color: var(--pf-muted); }
 .field-hp i { position: absolute; left: 0; bottom: 0; height: 5px; background: var(--pf-health-high); transition: width .4s ease; }
 .field-perks { display: grid; gap: 10px; margin: 0; font-size: 13px; }
-.field-perks dt { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--pf-muted); }
+.field-perks dt { font-size: 12px; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; color: var(--pf-muted); }
 .field-perks dd { margin: 2px 0 0; line-height: 1.4; }
 .field-flavor { margin: 6px 0 14px; font: italic 16px/1.5 Georgia, serif; color: var(--pf-ink-soft); }
 .field-versus { display: flex; align-items: center; gap: 14px; }
@@ -33,19 +33,20 @@
 .field-talk p { position: relative; margin: 0; padding: 8px 12px; background: var(--pf-surface); border: 1px solid var(--pf-line); border-radius: 12px; line-height: 1.45; }
 .field-talk li.is-you p { border-top-left-radius: 3px; }
 .field-talk li.is-them p { border-top-right-radius: 3px; background: var(--pf-surface-dim); }
-.field-talk b { display: block; color: var(--pf-muted); font: 800 11px/1.3 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; }
+.field-talk b { display: block; color: var(--pf-muted); font: 800 12px/1.3 var(--pf-label); letter-spacing: .03em; text-transform: uppercase; }
 .field-reroll[disabled] { opacity: .55; cursor: not-allowed; }
 .field-versus img:last-of-type, .field-talk li.is-them img { transform: scaleX(-1); }
 .field-notice { margin: 10px 0 0; padding: 10px 12px; background: var(--pf-surface); border-left: 4px solid var(--pf-action); border-radius: 0 var(--pf-radius-small) var(--pf-radius-small) 0; line-height: 1.45; }
 .field-incident { position: relative; margin-top: 10px; padding: 16px 18px; background: var(--pf-surface); border: 1px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); box-shadow: var(--pf-shadow-paper); }
-.field-incident-stamp { position: absolute; top: 12px; right: 14px; padding: 3px 8px; color: var(--pf-danger); border: 2px solid currentColor; border-radius: 3px; font: 800 10px/1.2 var(--pf-mono); letter-spacing: .08em; text-transform: uppercase; transform: rotate(4deg); }
+.field-incident-stamp { position: absolute; top: 12px; right: 14px; padding: 3px 8px; color: var(--pf-danger); border: 2px solid currentColor; border-radius: 3px; font: 800 12px/1.2 var(--pf-mono); letter-spacing: .03em; text-transform: uppercase; transform: rotate(4deg); }
 .field-incident h2 { padding-right: 120px; }
 .field-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 12px 0 0; padding: 0; list-style: none; }
 .field-choice { display: grid; gap: 4px; width: 100%; height: 100%; min-height: 44px; padding: 12px 14px; color: var(--pf-ink); background: var(--pf-surface-raised); border: 1.5px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); text-align: left; cursor: pointer; transition: transform .15s ease, border-color .15s ease; }
 .field-choice:hover { border-color: var(--pf-action); transform: translateY(-2px); }
 .field-choice b { font: 400 17px/1.15 var(--pf-display); }
 .field-choice span { color: var(--pf-ink-soft); font-size: 13.5px; line-height: 1.4; }
-.field-offer-cost { justify-self: start; padding: 2px 8px; color: var(--pf-on-action); background: var(--pf-action); border-radius: 3px; font: 800 11px/1.3 var(--pf-mono); text-transform: uppercase; }
+/* Two classes, so `.field-offer span` above does not paint it ink-soft on ember (mobile audit ladder-1, 1.6:1). */
+.field-offer .field-offer-cost { display: inline-block; justify-self: start; padding: 2px 8px; color: var(--pf-on-action); background: var(--pf-action); border-radius: 3px; font: 800 12px/1.3 var(--pf-mono); text-transform: uppercase; }
 .field-offer[disabled] { opacity: .55; cursor: not-allowed; transform: none; }
 .field-offer[disabled] .field-offer-cost { color: var(--pf-ink); background: var(--pf-surface-dim); }
 

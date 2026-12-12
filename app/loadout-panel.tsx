@@ -1,7 +1,6 @@
 // A fighter's loadout, made transparent: every attached Equipment card, the Combos they know and where each number
 // comes from. Opened from the fighter panel's Loadout button, so Equipment never piles up over the stats. Presentation only.
 import { useEffect, useRef } from "react";
-import { createPortal } from "react-dom";
 import { artistUrl } from "./card-art";
 import cardPlaceholderUrl from "./assets/art/card-placeholder-v2.webp";
 import type { EngineCard } from "./clash-engine.ts";
@@ -11,6 +10,7 @@ import { commendationLoadout } from "./workshop-table.ts";
 import { MomentumMeter } from "./mat-parts";
 import "./loadout-panel.css";
 import { useShellHold } from "./shell-busy-hooks";
+import { LAYER, TopLayer } from "./top-layer";
 
 const signed = (value: number) => (value > 0 ? `+${value}` : `${value}`);
 
@@ -62,7 +62,7 @@ export function LoadoutPanel({ game, seat, title, onInspect, onClose }: { game: 
     window.addEventListener("keydown", onKey);
     return () => { window.removeEventListener("keydown", onKey); opener?.focus?.(); };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
-  return createPortal(<div className="loadout" role="presentation" onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}>
+  return <TopLayer rank={LAYER.payroll}><div className="loadout" role="presentation" onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}>
     <section ref={sheetRef} className="loadout__sheet" role="dialog" aria-modal="true" aria-labelledby="loadout-title">
       <header className="loadout__head">
         <div><span className="loadout__eyebrow">{title} · loadout and stats</span><h2 id="loadout-title">{fighter.name}</h2></div>
@@ -70,7 +70,7 @@ export function LoadoutPanel({ game, seat, title, onInspect, onClose }: { game: 
       </header>
       <div className="loadout__stats">
         <Ledger title="Attack (ATK)" line={ledger.atk} hint="Added to the Attack card's own Power on each Attack." />
-        <Ledger title="Speed (SPD)" line={ledger.speed} hint="Higher Speed acts first and can spend Tempo." />
+        <Ledger title="Speed (SPD)" line={ledger.speed} hint="Read at Honor: the faster fighter goes first and holds Tempo for the round. A tie alternates the first seat." />
         {commendation?.hp && <Ledger title="Max HP" line={commendation.hp} hint="A Field Commendation, bought with a Gold Star. It counts only in your own matches against the computer." />}
         <section className="loadout-ledger loadout-ledger--def" aria-label="Defense by zone">
           <header><b>Defense (DEF) by zone</b></header>
@@ -97,5 +97,5 @@ export function LoadoutPanel({ game, seat, title, onInspect, onClose }: { game: 
         {ledger.effects.length || commendation ? <ul>{commendation && <li>Field Commendation · {commendation.option.label}: {commendation.option.line}</li>}{ledger.effects.map((effect) => <li key={effect}>{effect}</li>)}</ul> : <p className="loadout__empty">No active effects.</p>}
       </section>
     </section>
-  </div>, document.body);
+  </div></TopLayer>;
 }

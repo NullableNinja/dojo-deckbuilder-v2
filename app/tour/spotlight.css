@@ -66,6 +66,8 @@
 .tour-note.is-folded:has(.tour-brief) .tour-actions { flex-wrap: nowrap; gap: 0 4px; }
 
 /* The chip while the tour waits for the match, or while it is paused. The page stays live around it. */
+/* Between two steps while a hit plays out: clear, but it takes every tap (app/tour/spotlight-overlay.tsx TourShield). */
+.tour-shield { position: fixed; inset: 0; z-index: 2147483646; background: transparent; }
 .tour-chip {
   position: absolute; top: calc(env(safe-area-inset-top, 0px) + 72px); right: 12px; display: flex; align-items: center; gap: 10px; max-width: calc(100% - 24px);
   padding: 4px 4px 4px 14px; pointer-events: auto; border: 2px solid var(--pf-stage-edge); border-radius: 999px 10px 10px 999px;

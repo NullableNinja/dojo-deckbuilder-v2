@@ -1,9 +1,16 @@
 import cardsJson from "./data/cards.json";
+import { SUPPORT_URL } from "./support";
 import { searchSecondPrinting, searchSecondPrintingSeries, secondPrintingSeriesOf, seriesShortName } from "./search-second-printing.ts";
-import { CANONICAL_RULES } from "./canonical-presentation";
+// The rulebook itself, not app/canonical-presentation.ts (which also reads the card database for its starter examples).
+import CANONICAL_RULES from "./data/rules.json";
 import type { SiteRoute } from "./routing";
 import { PLACES as SITE_PLACES, placeRoute } from "./site-navigation";
 import { MANUAL_TABS, searchManual } from "./field-manual";
+import { normalizeSearchQuery, SEARCH_GROUP_ORDER, type SearchResult } from "./search-text";
+
+// The light half (normalising a query, result groups) lives in app/search-text.ts, so the shell can use it without
+// this module's card and rule data.
+export { groupSearchResults, normalizeSearchQuery, SEARCH_GROUP_LABELS, SEARCH_GROUP_NOTES, SEARCH_GROUP_ORDER, type SearchResult, type SearchResultType } from "./search-text";
 
 export type CardEntry = {
   id: string;
@@ -52,31 +59,6 @@ type SearchRulesData = {
   houseRules: HouseRule[];
 };
 
-export type SearchResultType = "place" | "card" | "rule" | "manual";
-
-export type SearchResult = {
-  type: SearchResultType;
-  title: string;
-  detail: string;
-  body: string;
-  identifier?: string;
-  route: SiteRoute;
-};
-
-export const SEARCH_GROUP_ORDER: SearchResultType[] = ["place", "card", "manual", "rule"];
-export const SEARCH_GROUP_LABELS: Record<SearchResultType, string> = {
-  place: "Places",
-  card: "Cards",
-  rule: "Rules",
-  manual: "Field Manual",
-};
-export const SEARCH_GROUP_NOTES: Record<SearchResultType, string> = {
-  place: "Rooms of the dojo you can open",
-  card: "Fighters, techniques, gear, locations & more",
-  rule: "Canonical chapters and sections from the rulebook",
-  manual: "Terms, rewards, the mat, modes, house rules and rulings",
-};
-
 const cardData = cardsJson as unknown as { cards: CardEntry[] };
 const rulesData = CANONICAL_RULES as unknown as SearchRulesData;
 const ruleChapters = rulesData.chapters.filter((chapter) => chapter.number >= 1 && chapter.number <= 16);
@@ -86,9 +68,6 @@ export const ALL_GLOSSARY_ENTRIES = Array.from(
   new Map(rulesData.glossary.map((entry) => [normalizeSearchQuery(entry.term), entry])).values(),
 ).sort((a, b) => a.term.localeCompare(b.term));
 
-export function normalizeSearchQuery(value: string) {
-  return value.normalize("NFKC").trim().replace(/\s+/g, " ").toLocaleLowerCase();
-}
 
 const valueLabel = (value: string | number | null | undefined) => value === null || value === undefined || value === "" ? "—" : String(value);
 
@@ -180,6 +159,9 @@ const PLACES: Place[] = [
   })),
   { title: "The Night Book", detail: "Story Mode · every scene you have seen, to replay", keywords: ["night book", "scenes", "replay a scene"], route: { page: "campaigns", story: { view: "night-book" } } },
   { title: "The Renewal Hearing", detail: "Story Mode · the finale", keywords: ["renewal hearing", "hearing", "finale"], route: { page: "campaigns", story: { view: "hearing" } } },
+  // Supporting the game (app/support.ts): found by the words players use, it opens the Field Manual's About note, which
+  // carries the link. Only while a support page is set.
+  ...(SUPPORT_URL ? [{ title: "Buy the dojo a coffee", detail: "Paper-Fu is free: support it on Buy Me a Coffee", keywords: ["coffee", "buy me a coffee", "support", "donate", "donation", "tip", "tip jar"], route: { page: "manual" } as SiteRoute }] : []),
 ];
 const placeResults = (term: string): SearchResult[] => PLACES
   .filter((place) => normalizeSearchQuery(`${place.title} ${place.keywords.join(" ")}`).includes(term))
@@ -241,7 +223,4 @@ export function searchDojo(query: string): SearchResult[] {
       || a.title.localeCompare(b.title));
 }
 
-export const groupSearchResults = (results: SearchResult[]) => SEARCH_GROUP_ORDER
-  .map((type) => ({ type, results: results.filter((result) => result.type === type) }))
-  .filter((group) => group.results.length > 0);
 
