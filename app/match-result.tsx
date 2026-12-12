@@ -9,7 +9,7 @@
 // the payroll receipt with Merit stated once; two tiles; the dock. A level-up is one "Promoted" line on the receipt:
 // its ceremony waits until the player has left the result (app/deferred-ceremony.ts).
 // Presentation only: every number comes from the engine's finished game, the filed payroll and the match replay.
-import { useEffect, useMemo, useReducer, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState, type ReactNode } from "react";
 import { careerStore, economy, type Payroll } from "./career";
 import { plural } from "./career-labels";
 import { CharacterCard, characterArt, type CharacterCardData } from "./character-card";
@@ -26,7 +26,11 @@ import { eventLabel, eventReturn, eventReturnHash } from "./match-events";
 import type { EngineGame, EngineSession, SavedSession } from "./engine-session";
 import type { FiledMatch } from "./match-filing";
 import { initialFlow, resultFlow, skipsBeat, type ResultSheet } from "./result-flow.ts";
-import { ResultPrimaryScope, type ClaimedPrimary } from "./result-primary";
+import { keepResultFor } from "./result-return.ts";
+import { ResultPrimaryScope, type ClaimedPrimary, type FoldedPay } from "./result-primary";
+import { combinePayrolls } from "./payroll-combine.ts";
+import { CardPicture } from "./mat-parts";
+import { sessionCard, type CardNameSource } from "./session-card-name.ts";
 import { caseNumber, resultView, withClaimedPrimary, type ResultStamp, type ResultTile } from "./result-view-model.ts";
 import { navigate } from "./routing";
 import { senseiReview } from "./sensei-review.ts";
@@ -121,6 +125,17 @@ function ResultSheetPage({ game, session, human, saved, filed, friendly = false,
     comic: Boolean(story), sensei: hasReview, replay: Boolean(onWatch || code), round: game.round, opponent: them.character.name, caseNo: caseNumber(matchId),
   });
   const [claimed, setClaimed] = useState<ClaimedPrimary | null>(null);
+  // A verdict's own pay (a Job Board fee, a Quarterly Review milestone), folded into the one receipt.
+  const [folded, setFolded] = useState<Record<string, FoldedPay>>({});
+  const fold = useCallback((id: string, pay: FoldedPay | null) => setFolded((now) => {
+    if (pay ? now[id]?.payroll === pay.payroll : !now[id]) return now;
+    const next = { ...now };
+    if (pay) next[id] = pay; else delete next[id];
+    return next;
+  }), []);
+  const extras = Object.values(folded);
+  const total = useMemo(() => combinePayrolls([payroll(filed, kind), ...extras.map((extra) => extra.payroll)]), [filed, kind, folded]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { for (const extra of extras) oweCeremony(extra.payroll); }, [folded]); // eslint-disable-line react-hooks/exhaustive-deps
   const actions = withClaimedPrimary(view, claimed);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const openers = useRef(new Map<ResultSheet, HTMLElement | null>());
@@ -144,14 +159,17 @@ function ResultSheetPage({ game, session, human, saved, filed, friendly = false,
     if (which === "comic") open("comic", from);
     else if (which === "sensei") open("sensei", from);
     else if (onWatch) onWatch();
-    else if (code) navigate({ page: "replay", code });
+    else if (code && saved) watchOnReplayPage(code, saved);
   };
 
   // What the player hears once: the headline, how it ended, HP and the pay.
   const decided = report ? decidedItWords(report, human, them.character.name) : null;
+  // The best card as the mat shows it (CardPicture, in this match's printing); decorative, since the words beside it say the same.
+  const bestCard = report?.mvp ? sessionCard(game as unknown as CardNameSource, report.mvp.card) : null;
+  const bestFace = bestCard ? <span aria-hidden="true"><CardPicture card={bestCard as never} lazy={false} /></span> : null;
   const winnerLine = banter?.winner ? spoken(banter.winner) : null;
   const tip = !won && review?.notes[0] ? review.notes[0].text : null;
-  const pay = payrollSpoken(payroll(filed, kind), view.receipt);
+  const pay = payrollSpoken(total, view.receipt);
   const live = `${view.h1} ${view.sentence} ${me.hp > 0 ? `${me.hp} of ${me.maxHp} HP left.` : ""} ${pay}`.replace(/\s+/g, " ").trim();
   const [announce, setAnnounce] = useState("");
   useEffect(() => { const timer = window.setTimeout(() => setAnnounce(live), 250); return () => window.clearTimeout(timer); }, []); // eslint-disable-line react-hooks/exhaustive-deps
@@ -202,8 +220,8 @@ function ResultSheetPage({ game, session, human, saved, filed, friendly = false,
                 <span className="mr-folder-body" aria-hidden="true"><span className="mr-folder-label">What decided it</span><span className="mr-folder-text">{decided}</span></span>
                 <span className="mr-folder-open" aria-hidden="true">Open <span>›</span></span>
               </button>}
-              <Receipt kind={view.receipt} payroll={payroll(filed, kind)} onOpen={(from) => open("pay", from)} />
-              {(verdict || notes) && <ResultPrimaryScope onClaim={setClaimed}><div className="mr-verdict">{verdict}{notes}</div></ResultPrimaryScope>}
+              <Receipt kind={view.receipt} payroll={total} includes={extras.map((extra) => extra.label)} onOpen={(from) => open("pay", from)} />
+              {(verdict || notes) && <ResultPrimaryScope onClaim={setClaimed} onFold={fold}><div className="mr-verdict">{verdict}{notes}</div></ResultPrimaryScope>}
               {view.tiles.length > 0 && <nav className="mr-tiles" aria-label="More from this match">
                 {view.tiles.map((which) => <button key={which} type="button" className="mr-tile" onClick={(event) => tile(which, event.currentTarget)}>
                   <TileIcon tile={which} /><span>{TILE_WORDS[which].label}<small>{TILE_WORDS[which].sub}</small></span>
@@ -224,18 +242,25 @@ function ResultSheetPage({ game, session, human, saved, filed, friendly = false,
         <p className="mr-sheet-lede">Orientation Day pays a one-time welcome bonus. From your first real match on, every match pays <Term id="merit">Merit</Term> and tickets.</p>
         <PayrollReceipt payroll={payroll(filed, kind)} motion={motion} startDelay={still ? 0 : 200} ceremony={false} />
       </> : <PayrollSlip session={session} filed={filed} motion={motion} startDelay={still ? 0 : 200} ceremony={false} />}
+      {extras.map((extra) => <section key={extra.id} className="mr-sheet-extra" aria-label={extra.label}><h3>{extra.label}</h3><PayrollReceipt payroll={extra.payroll} motion={motion} startDelay={0} ceremony={false} /></section>)}
     </ResultSheet>}
     {sheet === "ir" && report && <ResultSheet kind="ir" eyebrow={`Form IR-7 · Case ${caseNumber(matchId)} · ${game.round} rounds`} title="Incident Report" onClose={close}
-      foot={(onWatch || code) && <ReplayFoot code={code} onWatch={onWatch} />}>
+      foot={(onWatch || code) && <ReplayFoot code={code} saved={saved} onWatch={onWatch} />}>
       <IncidentCaseFile report={report} labels={game.players.map((seat) => seat.character.name)} human={human} decided={decided}
         review={allAuto ? <p className="mr-sheet-note">Auto played every turn, so Sensei has nothing to say about your play this time.</p> : hasReview && saved ? <SenseiReviewPanel saved={saved} /> : null}
-        onRecord={winnerLine ? { text: winnerLine, by: game.players[game.winner ?? 0].character.name } : null} />
+        onRecord={winnerLine ? { text: winnerLine, by: game.players[game.winner ?? 0].character.name } : null} bestFace={bestFace} />
     </ResultSheet>}
     {sheet === "sensei" && saved && <ResultSheet kind="sensei" eyebrow="Sensei's Review" title="Notes on your play" onClose={close}>
       <SenseiReviewPanel saved={saved} />
     </ResultSheet>}
     {sheet === "comic" && story && <TopLayer rank={LAYER.sheet}><KoComic game={game} story={story} still={still} onDone={close} /></TopLayer>}
   </TopLayer>;
+}
+
+/** The Instant Replay page, with a way back to this result (app/result-return.ts). */
+function watchOnReplayPage(code: string, saved: SavedSession) {
+  keepResultFor(code, saved);
+  navigate({ page: "replay", code });
 }
 
 const spoken = (said: { text: string; delivery: string }) => deliveryNote(said.delivery) === "writes" ? `(writes) ${said.text}` : deliveryNote(said.delivery) === "captioned" ? `[${said.text}]` : said.text;
@@ -252,7 +277,7 @@ function payrollSpoken(pay: Payroll | null, kind: string) {
 }
 
 /** The payroll as a stapled receipt: Merit once, the tickets and stubs as chips, the level meter or a Promoted line. */
-function Receipt({ kind, payroll: pay, onOpen }: { kind: string; payroll: Payroll | null; onOpen: (from: HTMLElement) => void }) {
+function Receipt({ kind, payroll: pay, includes = [], onOpen }: { kind: string; payroll: Payroll | null; includes?: string[]; onOpen: (from: HTMLElement) => void }) {
   const more = (label: string) => <button type="button" className="mr-receipt-more" onClick={(event) => onOpen(event.currentTarget)}>{label} <span aria-hidden="true">›</span></button>;
   if (kind === "orientation") return <section className="mr-receipt" aria-label="Filed">
     <p className="mr-receipt-row"><span className="mr-receipt-label">Filed</span><span className="mr-receipt-paid" aria-hidden="true">Filed</span></p>
@@ -286,6 +311,7 @@ function Receipt({ kind, payroll: pay, onOpen }: { kind: string; payroll: Payrol
     {chips.length > 0 && <p className="mr-receipt-chips">{chips.map((chip) => <span key={chip}>{chip}</span>)}</p>}
     <LevelLine pay={pay} />
     {(pay.meritOnly ?? 0) > 0 && <p className="mr-receipt-note">{pay.meritOnly} of it is <Term id="merit-only">Merit only</Term>.</p>}
+    {includes.length > 0 && <p className="mr-receipt-note">Includes the {includes.join(" and the ")}.</p>}
     {timesheet && <p className="mr-receipt-note"><Term id="timesheet">Timesheet</Term>: {timesheet.used ?? 0} / {timesheet.allowance ?? 0} today.</p>}
     {more("How it adds up")}
   </section>;
@@ -314,7 +340,7 @@ function LevelLine({ pay }: { pay: Payroll }) {
 
 /** A sheet over the result: a bottom sheet on a phone, a right-hand drawer on a wide screen. Escape and "‹ Result" close it. */
 /** The Incident Report's pinned foot: watch the bout back (the one primary in the sheet) and copy its replay link. */
-function ReplayFoot({ code, onWatch }: { code: string | null; onWatch?: () => void }) {
+function ReplayFoot({ code, saved, onWatch }: { code: string | null; saved: SavedSession | null; onWatch?: () => void }) {
   const [copied, setCopied] = useState("");
   const copy = async () => {
     if (!code) return;
@@ -322,7 +348,7 @@ function ReplayFoot({ code, onWatch }: { code: string | null; onWatch?: () => vo
   };
   return <>
     {code && <button type="button" className="mr-btn mr-btn-secondary" onClick={copy}>Copy link</button>}
-    <button type="button" className="mr-btn mr-btn-primary" onClick={() => (onWatch ? onWatch() : code && navigate({ page: "replay", code }))}>Watch the replay <span aria-hidden="true">▶</span></button>
+    <button type="button" className="mr-btn mr-btn-primary" onClick={() => (onWatch ? onWatch() : code && saved && watchOnReplayPage(code, saved))}>Watch the replay <span aria-hidden="true">▶</span></button>
     <span className="sr-only" role="status">{copied}</span>
   </>;
 }

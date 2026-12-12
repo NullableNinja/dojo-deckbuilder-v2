@@ -156,7 +156,8 @@ export function IncidentReportPanel({ saved, labels, report: given, code: givenC
  * numbers folded away, then Sensei's Review and what was said on the record. One "Numbers as tables" switch turns every
  * chart into its table. The match is filed in Your replays by the result (useReplayArchive), not here.
  */
-export function IncidentCaseFile({ report, labels, human, decided, review, onRecord }: { report: IncidentReport; labels: string[]; human: number; decided: string | null; review?: ReactNode; onRecord?: { text: string; by: string } | null }) {
+/** `bestFace`: the best card on its real face (the result passes CardFace, which knows the match's printing). */
+export function IncidentCaseFile({ report, labels, human, decided, review, onRecord, bestFace }: { report: IncidentReport; labels: string[]; human: number; decided: string | null; review?: ReactNode; onRecord?: { text: string; by: string } | null; bestFace?: ReactNode }) {
   const [tables, setTables] = useState(false);
   const other = 1 - human;
   const them = labels[other] ?? "Opponent";
@@ -175,7 +176,7 @@ export function IncidentCaseFile({ report, labels, human, decided, review, onRec
     </section>}
     <label className="ic-switch"><input type="checkbox" checked={tables} onChange={(event) => setTables(event.target.checked)} /> Numbers as tables</label>
     <HpChart report={report} labels={labels} compact />
-    {best && <section><h3 className="ic-h">Best card</h3><p className="ic-best"><b>{nameOf(report, best.card)}</b><span>{best.damage} damage{share ? `, ${share}% of yours` : ""}.</span></p></section>}
+    {best && <section><h3 className="ic-h">Best card</h3><div className={`ic-best${bestFace ? " has-face" : ""}`}>{bestFace && <span className="ic-best-face">{bestFace}</span>}<p><b>{nameOf(report, best.card)}</b><span>{best.damage} damage{share ? `, ${share}% of yours` : ""}.</span></p></div></section>}
     <TaleOfTheTape report={report} series={series} />
     <section className="ic-more"><h3 className="ic-h">More numbers</h3>
       <details><summary>Where the hits landed</summary><DamageByZone report={report} series={series} /></details>

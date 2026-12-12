@@ -191,3 +191,29 @@ test("turning points: the loser's hardest round, the turning point (marked) and 
   assert.deepEqual(turningPointRows({ winner: null, seats: [{ id: 0 }, { id: 1 }], timeline: [], turningPoint: null, damageByRound: [], rounds: 0 }, 0, "X"), [], "an empty log has no rows");
   for (const row of rows) assert.doesNotMatch(row.text, /DDB-|\bundefined\b/);
 });
+
+test("one receipt: a verdict's own pay folds into the result's total, Merit stated once", async () => {
+  const { combinePayrolls } = await import("../app/payroll-combine.ts");
+  const slip = (merit, extra = {}) => ({ eligible: true, reason: null, lines: [{ id: `line-${merit}`, merit }], merit, tickets: 0, stubs: 0, levelBefore: 2, levelAfter: 2, levels: [], stubsExchanged: 0, ticketsConverted: 0, meritFromTickets: 0, unlocked: { characters: [], bosses: [] }, ...extra });
+  const total = combinePayrolls([slip(120, { stubs: 1 }), slip(60, { tickets: 1, levelAfter: 3, levels: [{ level: 3, rewards: [] }] }), null]);
+  assert.equal(total.merit, 180);
+  assert.equal(total.tickets, 1);
+  assert.equal(total.stubs, 1);
+  assert.equal(total.levelBefore, 2);
+  assert.equal(total.levelAfter, 3, "a level reached by the fee is still a Promoted line");
+  assert.equal(total.lines.length, 2);
+  assert.equal(combinePayrolls([slip(50)]).merit, 50);
+  const refused = { ...slip(0), eligible: false, reason: "too-short" };
+  assert.equal(combinePayrolls([refused]).reason, "too-short", "nothing paid: the refusal is kept");
+  assert.equal(combinePayrolls([refused, slip(40)]).merit, 40);
+  for (const file of ["app/job-verdict.tsx", "app/quarterly-review-panel.tsx"]) assert.match(read(file), /<FoldPay /, `${file} folds its pay into the result`);
+});
+
+test("the Instant Replay opened from a result leads back to it", () => {
+  const result = read("app/match-result.tsx");
+  assert.match(result, /keepResultFor\(code, saved\)/);
+  const replay = read("app/replay-page.tsx");
+  assert.match(replay, /Back to the result/);
+  assert.match(replay, /openFinishedResult\(backTo\)/, "the way back reopens the finished save, as the Auto card does: no beat, nothing paid twice");
+  assert.match(read("app/match-result.tsx"), /<CardPicture card=\{bestCard/, "the best card wears the face the mat gives it");
+});

@@ -223,3 +223,9 @@
   .mr-sheet-note { margin: 0; color: var(--pf-ink-soft); font-size: 14px; line-height: 1.35; }
   .mr-sheet-body > .incident-case .sensei-review, .mr-sheet-body > .incident-case .incident-chart { margin: 0; }
 }
+
+@layer components {
+  /* A verdict's own pay (a Job Board fee, a Quarterly Review milestone), listed under the match's slip. */
+  .mr-sheet-extra { display: grid; gap: 8px; }
+  .mr-sheet-extra h3 { margin: 0; font: 700 13px/1 var(--pf-label); letter-spacing: .1em; text-transform: uppercase; color: var(--pf-ink); }
+}

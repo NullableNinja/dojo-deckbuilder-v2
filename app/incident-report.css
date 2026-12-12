@@ -203,9 +203,13 @@
   .ic-switch { display: flex; align-items: center; gap: 8px; min-height: 44px; font: 700 13px/1 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; color: var(--pf-ink); cursor: pointer; }
   .ic-switch input { width: 20px; height: 20px; accent-color: var(--pf-blue); }
   .incident-case[data-tables] .chart-box, .incident-case[data-tables] .chart-legend { display: none; }
-  .ic-best { display: grid; gap: 2px; margin: 0; }
+  .ic-best { display: grid; gap: 14px; align-items: center; }
+  .ic-best.has-face { grid-template-columns: 112px minmax(0, 1fr); }
+  .ic-best-face { display: block; width: 112px; }
+  .ic-best-face > * { width: 100%; }
+  .ic-best p { display: grid; gap: 2px; margin: 0; }
   .ic-best b { font: 400 20px/1.1 var(--pf-display); }
-  .ic-best span { color: var(--pf-ink-soft); font-size: 14px; }
+  .ic-best p span { color: var(--pf-ink-soft); font-size: 14px; }
   .ic-more details { border: 1.5px solid var(--pf-line-strong); background: var(--pf-surface-raised); }
   .ic-more summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 14px; cursor: pointer; list-style: none; font: 700 15px/1.1 var(--pf-label); letter-spacing: .07em; text-transform: uppercase; }
   .ic-more summary::-webkit-details-marker { display: none; }
@@ -217,4 +221,9 @@
   /* The HP chart drawn at phone width: its labels print at their real size. */
   .hp-chart.is-compact .hp-chart-grid text, .hp-chart.is-compact .hp-chart-x, .hp-chart.is-compact .hp-chart-turn text { font-size: 12px; }
   .hp-chart.is-compact .hp-chart-label { display: inline; font-size: 13px; }
+}
+
+@layer components {
+  /* The Instant Replay's header actions: the way back to the result it was opened from, and All replays. */
+  .replay-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 }
