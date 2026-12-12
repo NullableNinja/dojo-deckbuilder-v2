@@ -1,5 +1,6 @@
 import { readdir, readFile } from "node:fs/promises";
 import { expectedCardEffectAggregate } from "./card-effect-registry.mjs";
+import { loadSecondPrintingGameData } from "../engine/rules-loader.mjs";
 
 const root = new URL("../", import.meta.url);
 const readText = (path) => readFile(new URL(path, root), "utf8");
@@ -17,7 +18,9 @@ try {
   fail(error instanceof Error ? error.message : String(error));
 }
 
-const [source, generated, canonicalRules, generatedRules, canonicalCards, generatedCards, canonicalVocabulary, generatedVocabulary, canonicalCardEffects, generatedCardEffects] = await Promise.all([
+// The Second Printing's printed cards (content/editions/second-printing/runtime.json): the definition's Boss Mode and
+// card pool name its cards, since the base catalog (content/cards.json) holds only the fighters and the canonical starters.
+const [source, generated, canonicalRules, generatedRules, canonicalCards, generatedCards, canonicalVocabulary, canonicalCardEffects, generatedCardEffects, secondPrinting, secondPrintingCollectible] = await Promise.all([
   readJson("content/dojo-game.json"),
   readJson("app/data/game-definition.json"),
   readJson("content/rules.json"),
@@ -25,9 +28,10 @@ const [source, generated, canonicalRules, generatedRules, canonicalCards, genera
   readJson("content/cards.json"),
   readJson("app/data/cards.json"),
   readJson("content/effects.json"),
-  readJson("app/data/effects.json"),
   readJson("content/card-effects.json"),
   readJson("app/data/card-effects.json"),
+  readJson("content/editions/second-printing/runtime.json"),
+  readJson("content/editions/second-printing/collectible.json"),
 ]);
 
 // Canonical/generated boundaries. These are architecture checks, not game-rule assertions.
@@ -38,7 +42,6 @@ if (source.definition?.source !== "content/rules.json") fail("definition.source 
 if (!sameJson(generated, source.definition)) fail("app/data/game-definition.json has drifted from content/dojo-game.json; run npm run game:generate");
 if (!sameJson(generatedRules, canonicalRules)) fail("app/data/rules.json has drifted from content/rules.json; run npm run game:generate");
 if (!sameJson(generatedCards, canonicalCards)) fail("app/data/cards.json has drifted from content/cards.json; run npm run game:generate");
-if (!sameJson(generatedVocabulary, canonicalVocabulary)) fail("app/data/effects.json has drifted from content/effects.json; run npm run game:generate");
 if (effectArchitecture && !sameJson(canonicalCardEffects, effectArchitecture.aggregate)) fail("content/card-effects.json has drifted from the card-effect family sources; run npm run game:generate");
 if (!sameJson(generatedCardEffects, canonicalCardEffects)) fail("app/data/card-effects.json has drifted from content/card-effects.json; run npm run game:generate");
 
@@ -86,11 +89,13 @@ const expectedGenerated = [
   "app/data/game-definition.json",
   "app/data/rules.json",
   "app/data/cards.json",
-  "app/data/effects.json",
   "app/data/card-effects.json",
 ];
 for (const path of expectedGenerated) {
   if (!source.sourcePolicy?.generatedFiles?.includes(path)) fail(`${path} is generated but missing from sourcePolicy.generatedFiles`);
+}
+for (const path of source.sourcePolicy?.generatedFiles ?? []) {
+  if (!expectedGenerated.includes(path)) fail(`sourcePolicy.generatedFiles names ${path}, which npm run game:generate does not write`);
 }
 
 // Catalog identity/integrity. Inventory size and individual mechanics belong to JSON, not this validator.
@@ -116,9 +121,20 @@ for (const [effectId, definition] of Object.entries(vocabularyEffects)) {
 }
 
 // Starter composition is canonical data. Validate references and values without hard-coding deck size or card identities.
+const starterIds = new Set();
 for (const entry of source.definition?.starterDeck ?? []) {
+  starterIds.add(entry.catalogId);
   if (!catalogIds.has(entry.catalogId)) fail(`Starter card ${entry.catalogId} is missing from content/cards.json`);
   if (!Number.isInteger(Number(entry.copies)) || Number(entry.copies) <= 0) fail(`Starter card ${entry.catalogId} has invalid copies '${entry.copies}'`);
+}
+// The base catalog holds what the Second Printing engine keeps from it (engine/second-printing-game.mjs
+// createSecondPrintingData): the fighters and the canonical starter deck, nothing else.
+for (const card of canonicalCards.cards ?? []) {
+  if (card.cardType !== "Character" && !starterIds.has(card.catalogId)) fail(`content/cards.json holds ${card.catalogId}, which is neither a fighter nor a canonical starter`);
+}
+// Every base card carries a structured-effect record, and every record names a base card (card-effect-registry.mjs).
+for (const card of canonicalCards.cards ?? []) {
+  if (!canonicalCardEffects.cards?.[card.catalogId]) fail(`${card.catalogId} (${card.name}) has no structured-effect record in content/card-effects/`);
 }
 
 // Rules document structural integrity. Rule content itself is authoritative and is intentionally not duplicated here.
@@ -151,7 +167,9 @@ for (const ruling of canonicalRules.officialRulings ?? []) {
 }
 
 // Canonical mode definitions: every mode is declared once, cites real rulings and
-// chapters, and any Boss ladder points at real Boss Stage cards.
+// chapters, and any Boss ladder points at real Boss Stage cards (the Second Printing's, which print "HP Solo / Co-op").
+const printed = secondPrinting.cards ?? [];
+const printedNumbers = (value) => String(value ?? "").match(/\d+/g)?.map(Number) ?? [];
 const modeIds = new Set();
 const modes = source.definition?.modes ?? [];
 if (!modes.some((mode) => mode.id === source.definition?.mode?.id)) fail("definition.modes must include the legacy definition.mode entry");
@@ -165,12 +183,13 @@ for (const mode of modes) {
   if (!(mode.startingHp > 0 && mode.maxRounds > 0)) fail(`Mode ${mode.id} needs startingHp and maxRounds`);
   for (const id of mode.rulings ?? []) if (!rulingIds.has(id)) fail(`Mode ${mode.id} cites unknown ruling ${id}`);
   for (const stage of mode.boss?.stages ?? []) {
-    const stageCard = canonicalCards.cards.find((card) => card.catalogId === stage.stageCard);
+    const stageCard = printed.find((card) => card.catalogId === stage.stageCard);
+    const [soloHp, coopHp] = printedNumbers(stageCard?.stats?.["HP Solo / Co-op"]);
     if (stageCard?.subtype !== "Boss Stage") fail(`Mode ${mode.id} stage ${stage.id} does not point at a Boss Stage card`);
-    else if (Number(stageCard.stats?.HP) !== stage.hp) fail(`Mode ${mode.id} stage ${stage.id} HP ${stage.hp} differs from printed ${stageCard.stats?.HP}`);
+    else if (soloHp !== stage.hp || coopHp !== stage.coopHp) fail(`Mode ${mode.id} stage ${stage.id} HP ${stage.hp} / ${stage.coopHp} differs from printed ${stageCard.stats?.["HP Solo / Co-op"]}`);
   }
   if (mode.boss) {
-    const arsenal = canonicalCards.cards.filter((card) => mode.boss.arsenal.subtypes.includes(card.subtype)).length;
+    const arsenal = printed.filter((card) => mode.boss.arsenal.subtypes.includes(card.subtype)).length;
     if (arsenal !== mode.boss.arsenal.size) fail(`Mode ${mode.id} Boss Arsenal has ${arsenal} cards, expected ${mode.boss.arsenal.size}`);
   }
 }
@@ -195,8 +214,14 @@ for (const option of tableOptions) {
   tableOptionIds.add(option.id);
 }
 for (const id of ["tempo", "locations", "balancedMarket", "houseRules", "cardPool"]) if (!tableOptionIds.has(id)) fail(`definition.tableOptions does not declare ${id}`);
-const cardIds = new Set(canonicalCards.cards.map((card) => card.catalogId));
-const catalogDecks = new Set(canonicalCards.cards.map((card) => card.deck));
+// The decks a card pool filters are the Second Printing's collectible decks or decks its engine deals, as it builds its
+// data from the generated copies above (engine/rules-loader.mjs loadSecondPrintingGameData).
+const catalogDecks = new Set((secondPrintingCollectible.cards ?? []).map((card) => card.deck));
+try {
+  for (const card of (await loadSecondPrintingGameData()).cards) catalogDecks.add(card.deck);
+} catch (error) {
+  fail(`The Second Printing engine data does not build from the generated copies: ${error instanceof Error ? error.message : String(error)}`);
+}
 for (const deck of tableOptions.find((option) => option.id === "cardPool")?.pooledDecks ?? []) if (!catalogDecks.has(deck)) fail(`Table option cardPool pools unknown deck ${deck}`);
 const houseRuleIds = new Set((canonicalRules.houseRules ?? []).map((rule) => rule.id));
 const variantIds = new Set((tableOptions.find((option) => option.id === "houseRules")?.variants ?? []).map((variant) => variant.id));

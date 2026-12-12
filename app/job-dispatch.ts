@@ -9,13 +9,13 @@
 // the crew's deck, for this job only. Kit cards never enter the Collection.
 // Synergy: allies and mentors in the crew help (+1 Focus at the start for each pair, up to +3); rivals bicker (−2
 // starting HP for each pair). Relationships are narrative ties from the Personnel Files, never factions.
-import { FIRST_PRINTING_CHARACTERS } from "./card-index.ts";
+import { FIGHTER_CARDS } from "./card-index.ts";
 import { KIT_SERIES } from "./job-cards.ts";
 import { Rng } from "../engine/rng.mjs";
 import { BOARD, contractSetup, tierOf, type Contract } from "./job-board.ts";
 import { readJobProgress, writeJobProgress, type JobProgress } from "./job-progress.ts";
 
-const FIGHTERS = FIRST_PRINTING_CHARACTERS.map((card) => card.catalogId);
+const FIGHTERS = FIGHTER_CARDS.map((card) => card.catalogId);
 // Field kits are torn from the Second Printing series (cut-over M12): Market cards that run, by catalog ID.
 const BOOSTERS = KIT_SERIES;
 

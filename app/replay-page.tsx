@@ -64,8 +64,9 @@ function buildFrames(saved: SavedSession): { frames: Frame[]; card: (catalogId: 
 const SPEEDS = [1, 2, 4] as const;
 
 function ReplaySeat({ seat, side, active }: { seat: Seat; side: "left" | "right"; active: boolean }) {
-  const card = clashCardByCatalogId(seat.catalogId);
-  const art = card ? fighterIllustrationUrl(card) ?? artistUrl(card) : undefined;
+  // A fighter's card, or a Boss seat's Profile (the Second Printing's), pictured by its name.
+  const card = clashCardByCatalogId(seat.catalogId) ?? { name: seat.name, catalogId: seat.catalogId };
+  const art = fighterIllustrationUrl(card) ?? artistUrl(card);
   const percent = Math.round((seat.hp / Math.max(1, seat.maxHp)) * 100);
   return <section className={`replay-seat replay-seat--${side}${active ? " is-active" : ""}`} aria-label={`${seat.name}: ${seat.hp} of ${seat.maxHp} HP, ${seat.belt} Belt`}>
     <span className="replay-portrait" aria-hidden="true">{art && <img src={art} alt="" {...facingProps(art)} />}</span>

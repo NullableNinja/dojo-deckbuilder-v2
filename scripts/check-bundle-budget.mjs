@@ -40,7 +40,7 @@ export const STORY_ROUTES = [
  * holds a handful of these words at most; the full data repeats them once per card.
  */
 export const FORBIDDEN = [
-  { name: "the First Printing card database (app/data/cards.json)", marker: "sourceRulesVersion", limit: 50 },
+  { name: "the base card catalog (app/data/cards.json)", marker: "sourceRulesVersion", limit: 20 },
   { name: "the Second Printing rules runtime (content/editions/second-printing/runtime.json)", marker: "triggerLabel", limit: 50 },
   { name: "the structured card effects (app/data/card-effects.json)", marker: "resolver", limit: 200 },
   { name: "the rulebook (app/data/rules.json)", marker: "meaning", limit: 40 },
