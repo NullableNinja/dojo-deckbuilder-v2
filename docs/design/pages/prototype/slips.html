@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Term slips (prototype)</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="pf.css">
+<style>
+  /* Two places a term slip opens: on the live mat (no site chrome, the game keeps running) and in a page's text. */
+  body[data-view="mat"] { background: var(--pf-board-canvas); }
+  .mat { position: fixed; inset: 0; display: grid; grid-template-rows: auto 1fr auto auto; color: var(--pf-board-ink); background: linear-gradient(var(--pf-board-canvas), var(--pf-board-recess)); }
+  .hud { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 10px 12px; background: var(--pf-board-surface); border-bottom: 1.5px solid var(--pf-board-line-strong); }
+  .hud.you { border-top: 1.5px solid var(--pf-board-line-strong); border-bottom: 0; grid-template-columns: minmax(0, 1fr) auto; }
+  .hud img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; object-position: 50% 8%; border: 2px solid var(--pf-board-line-strong); background: var(--pf-board-raised); }
+  .hud b { font: 700 15px/1 var(--pf-label); letter-spacing: .05em; text-transform: uppercase; }
+  .hp { height: 10px; margin-top: 5px; border-radius: 5px; border: 1.5px solid var(--pf-board-ink); background: var(--pf-board-recess); overflow: hidden; }
+  .hp i { display: block; height: 100%; background: linear-gradient(180deg, #ffe58a 0%, #ffbe2e 50%, #e8920f 100%); }
+  .belt { padding: 4px 8px; border-radius: 3px; color: #1b1310; background: var(--belt, var(--pf-brass)); border: 1.5px solid rgba(0,0,0,.35); font: 800 10px/1 var(--pf-sans); letter-spacing: .1em; text-transform: uppercase; }
+  .stage { position: relative; overflow: hidden; background: radial-gradient(ellipse at 50% 100%, var(--pf-floor-top), transparent 60%), linear-gradient(var(--pf-stage) 0 62%, var(--pf-floor-bottom) 62%); }
+  .stage img { position: absolute; bottom: 14%; height: 58%; }
+  .stage .me { left: 4%; }
+  .stage .foe { right: 4%; transform: scaleX(-1); }
+  .meters { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font: 700 14px/1.2 var(--pf-label); letter-spacing: .04em; text-transform: uppercase; }
+  .mom { display: inline-flex; gap: 3px; margin-left: 6px; vertical-align: middle; }
+  .mom i { width: 11px; height: 11px; transform: rotate(45deg); border: 1.5px solid var(--pf-board-ink); }
+  .mom i.on { background: var(--pf-violet); border-color: var(--pf-violet); }
+  .controls { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 8px 12px 12px; background: var(--pf-board-surface); }
+  .controls .btn { min-height: 48px; font-size: 15px; }
+  .auto-line { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; color: var(--pf-board-ink-soft); font: 700 13px/1.2 var(--pf-label); letter-spacing: .05em; text-transform: uppercase; }
+  .hand { display: flex; justify-content: center; padding: 0 10px 14px; background: var(--pf-board-surface); }
+  .hand span { width: 62px; height: 88px; margin: 0 -9px; border: 1.5px solid var(--pf-board-ink); border-radius: 5px; background: linear-gradient(var(--c, var(--pf-action)) 0 16%, var(--pf-board-raised) 16%); box-shadow: 2px 3px 0 var(--pf-shadow-ink-color); transform: rotate(var(--r)) translateY(var(--y, 0)); }
+  .lp { position: absolute; left: 12px; right: 12px; bottom: calc(100% + 6px); display: none; }
+  /* The cards view: a Card Library row with a house-rule word in its text. */
+  .lib-card { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; }
+  .lib-card .face { aspect-ratio: 5/7; border: 1.5px solid var(--pf-ink); border-radius: 5px; background: linear-gradient(var(--pf-blue) 0 16%, var(--pf-surface) 16%); box-shadow: 3px 3px 0 var(--pf-shadow-ink-color); }
+  .price { display: flex; flex-wrap: wrap; gap: 6px; }
+  .price span { padding: 5px 8px; border: 1.5px solid var(--pf-line-strong); border-radius: 3px; font: 700 13px/1 var(--pf-label); letter-spacing: .05em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<script>
+  const view = new URLSearchParams(location.search).get("view") || "mat";
+  document.body.dataset.view = view;
+  if (view === "mat") { document.body.dataset.chrome = "none"; }
+  else { document.body.dataset.nav = "cards"; document.body.dataset.level = "14"; }
+</script>
+
+<section class="mat" id="mat-demo" aria-label="The mat (fragment)">
+  <div class="hud"><img src="img/some-guy-named-steve.webp" alt=""><div><b>Some Guy Named Steve</b><div class="hp" role="img" aria-label="HP 14 of 30"><i style="width:47%"></i></div></div><span class="belt">Gold belt</span></div>
+  <div class="stage" aria-hidden="true"><img class="me" src="img/auntie-parry.webp" alt=""><img class="foe" src="img/some-guy-named-steve.webp" alt=""></div>
+  <div class="hud you">
+    <div style="display:grid;gap:6px"><b>Auntie Parry · 22 HP</b>
+      <div class="meters">
+        <span><button class="term" data-term="momentum" type="button">Momentum</button> 3/5<span class="mom" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></span>
+        <span><button class="term" data-term="focus" type="button">Focus</button> 4</span>
+      </div>
+    </div>
+    <span class="belt" style="--belt:#9fc29a">Green belt</span>
+  </div>
+  <div class="controls">
+    <button class="btn primary" type="button" aria-describedby="combo-hint">Use Combo · 3 Momentum</button>
+    <button class="btn" type="button">End turn</button>
+    <div class="auto-line"><span>Auto: <button class="term" data-term="tempo-(style)" type="button">Tempo style</button></span><span><button class="btn" type="button" style="min-height:44px;font-size:14px">Take over</button></span></div>
+    <span class="sr-only" id="combo-hint">Spend 3 Momentum to use a Learned Combo.</span>
+  </div>
+  <div class="hand" aria-hidden="true"><span style="--r:-10deg;--y:6px"></span><span style="--r:-4deg;--c:var(--pf-guard)"></span><span style="--r:0deg;--y:-16px;--c:var(--pf-violet)"></span><span style="--r:5deg"></span><span style="--r:10deg;--y:6px;--c:var(--pf-brass)"></span></div>
+</section>
+
+<main class="ph-page" id="cards-page">
+  <header class="page-head"><div><span class="eyebrow">Card Library</span><h1>Cards</h1></div></header>
+  <label class="search" style="margin-bottom:12px"><span class="sr-only">Search cards</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input type="search" placeholder="Search cards"></label>
+  <p style="font-size:13px;color:var(--pf-muted);margin-bottom:12px">Matches deal the <button class="term" data-term="first-printing-/-second-printing" type="button">Second Printing</button>. One line here, the rest in the Field Manual.</p>
+  <article class="sheet-paper lib-card" id="cards-demo">
+    <span class="face" aria-hidden="true"></span>
+    <div style="display:grid;gap:6px;align-content:start">
+      <span class="eyebrow">Weapon · Common · Office Grade</span>
+      <h3>Telescoping Presentation Pointer</h3>
+      <p>+1 Attack Bonus · two hands.</p>
+      <div class="price"><span>Buy 6 Focus</span><span>Wear price</span></div>
+      <p style="font-size:13px">The Wear price applies at tables using the <button class="term" data-term="durability" type="button">Durability</button> house rule.</p>
+    </div>
+  </article>
+  <footer class="ph-footer"><a href="manual.html">Field Manual</a><a href="#">Credits</a><span>Paper-Fu · v2</span></footer>
+</main>
+<script>
+  document.getElementById(view === "mat" ? "cards-page" : "mat-demo").remove();
+</script>
+<script src="manual-data.js"></script>
+<script src="pf.js"></script>
+</body>
+</html>

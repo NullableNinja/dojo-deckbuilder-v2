@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Collection (prototype)</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="pf.css">
+<style>
+  .series { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 104px; gap: 10px; padding: 14px; color: #f3f1ec; background: radial-gradient(circle at 80% 20%, var(--pf-stage-glow), var(--pf-stage) 70%); border: 1.5px solid var(--pf-line-strong); border-radius: 5px; box-shadow: 4px 5px 0 var(--pf-shadow-ink-color); --pf-focus: var(--pf-focus-on-stage); }
+  .series h2 { font: 400 32px/.9 var(--pf-display); text-transform: uppercase; color: #fffaf0; }
+  .series .count { font: 400 15px/1 var(--pf-display); letter-spacing: .04em; color: #fffaf0; }
+  .series .next { color: #c9ccd0; font: 900 10px/1.3 var(--pf-sans); letter-spacing: .12em; text-transform: uppercase; }
+  .series .next b { color: #fffaf0; }
+  .series .meter { border-color: #fffaf0; background: rgba(255,255,255,.08); }
+  .series .btn.primary { grid-column: 1 / -1; display: grid; justify-items: start; gap: 4px; padding: 8px 16px; min-height: 58px; color: #1b1310; background: #f3866c; border-color: #b84535; box-shadow: 4px 5px 0 #8e2f24; }
+  .bag { align-self: center; height: 128px; border-radius: 4px 4px 2px 2px; background: linear-gradient(170deg, #d8b27a, #b98c50); clip-path: polygon(0 6%, 100% 0, 100% 94%, 92% 100%, 84% 94%, 76% 100%, 68% 94%, 60% 100%, 52% 94%, 44% 100%, 36% 94%, 28% 100%, 20% 94%, 12% 100%, 4% 94%, 0 100%); display: grid; place-items: center; transform: rotate(6deg); }
+  .bag span { padding: 4px 6px; color: #1e180c; background: #fffaf0; font: 400 12px/1 var(--pf-display); text-transform: uppercase; transform: rotate(-4deg); }
+  .series-rail { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px 2px 6px; }
+  .series-rail::-webkit-scrollbar { display: none; }
+  .series-rail button { flex: 0 0 auto; min-height: 56px; display: grid; gap: 3px; padding: 6px 12px; text-align: left; color: var(--pf-ink); background: var(--pf-surface-raised); border: 1.5px solid var(--pf-line-strong); border-radius: 4px; cursor: pointer; }
+  .series-rail button b { font: 700 15px/1 var(--pf-label); letter-spacing: .04em; text-transform: uppercase; }
+  .series-rail button small { color: var(--pf-muted); font: 700 10px/1 var(--pf-mono); }
+  .series-rail button[aria-pressed="true"] { border-color: var(--pf-action); box-shadow: inset 0 3px 0 var(--pf-action); }
+  .filed { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .filed figure { margin: 0; display: grid; gap: 4px; }
+  .filed .card { aspect-ratio: 5/7; border: 1.5px solid var(--pf-ink); border-radius: 4px; padding: 4px; background: linear-gradient(var(--c) 0 15%, var(--pf-surface) 15%); box-shadow: 3px 3px 0 var(--pf-shadow-ink-color); }
+  .filed .card i { display: block; height: 50%; margin-top: 16%; border-radius: 2px; background: radial-gradient(circle at 50% 70%, var(--pf-brass-soft), var(--pf-surface-dim)); }
+  .filed figcaption { font: 700 13px/1.1 var(--pf-label); letter-spacing: .02em; color: var(--pf-manila-ink); }
+  .record { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: center; }
+  .record .seal { width: 76px; height: 76px; display: grid; place-items: center; align-content: center; border: 4px double var(--pf-violet); border-radius: 50%; color: var(--pf-violet); transform: rotate(-8deg); }
+  .record .seal b { font: 400 28px/1 var(--pf-impact); }
+  .record .seal small { font: 900 8px/1 var(--pf-sans); letter-spacing: .1em; text-transform: uppercase; }
+  .ledger { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .ledger div { display: grid; gap: 2px; padding: 8px; border: 1px solid var(--pf-line); border-radius: 3px; background: var(--pf-surface); text-align: center; }
+  .ledger b { font: 400 22px/1 var(--pf-display); }
+  .ledger span { color: var(--pf-muted); font: 700 9.5px/1.2 var(--pf-mono); letter-spacing: .04em; text-transform: uppercase; }
+  .portraits { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .portraits figure { position: relative; margin: 0; display: grid; gap: 3px; text-align: center; }
+  .portraits img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: top; border-radius: 4px; border: 1.5px solid var(--pf-line-strong); background: var(--pf-surface-dim); }
+  .portraits .locked img { filter: grayscale(1) brightness(.5); opacity: .7; }
+  .portraits figcaption { font: 700 11px/1.1 var(--pf-label); color: var(--pf-ink); }
+  .portraits .lvl { position: absolute; top: 4px; left: 4px; padding: 2px 4px; color: #fffaf0; background: #17263a; border-radius: 2px; font: 800 9px/1 var(--pf-sans); }
+  .swatch { width: 34px; height: 46px; border-radius: 3px; border: 1.5px solid var(--pf-ink); }
+  .track li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 10px; align-items: start; padding: 8px 0; border-top: 1px solid var(--pf-line); }
+  .track li .n { display: grid; place-items: center; height: 36px; border-radius: 50%; border: 2px solid var(--pf-line-strong); font: 400 16px/1 var(--pf-display); }
+  .track li.done .n { color: var(--pf-on-blue); background: var(--pf-blue); border-color: var(--pf-blue); }
+  .track li.here .n { color: var(--pf-on-action); background: var(--pf-action); border-color: var(--pf-action); }
+  .track li b { font: 700 14px/1.2 var(--pf-label); letter-spacing: .04em; text-transform: uppercase; }
+  .track li span { display: block; color: var(--pf-muted); font-size: 13px; }
+</style>
+</head>
+<body data-nav="cards" data-level="14">
+<main class="ph-page">
+  <header class="page-head">
+    <div><span class="eyebrow">After hours</span><h1>Collection</h1></div>
+    <div class="head-aside"><div class="seg" role="group" aria-label="Printing"><button type="button" aria-pressed="true">2nd</button><button type="button" aria-pressed="false">1st</button></div></div>
+  </header>
+
+  <section class="folder" data-folder="collection" data-label="Collection">
+    <div class="folder-strip">
+      <button class="folder-step" type="button" data-step="prev" aria-label="Previous">‹</button>
+      <div class="folder-tabs" role="tablist" aria-label="Collection">
+        <button role="tab" data-tab="packs" id="t-packs" aria-controls="p-packs" data-default><b>Packs</b><small>3 tickets</small></button>
+        <button role="tab" data-tab="level" id="t-level" aria-controls="p-level"><b>Dojo Record</b><small>Level 14</small></button>
+        <button role="tab" data-tab="unlocks" id="t-unlocks" aria-controls="p-unlocks"><b>Unlocks</b><small>15 of 41</small></button>
+        <button role="tab" data-tab="wardrobe" id="t-wardrobe" aria-controls="p-wardrobe"><b>Wardrobe</b><small>9 items</small></button>
+      </div>
+      <button class="folder-step" type="button" data-step="next" aria-label="Next">›</button>
+    </div>
+
+    <div class="folder-panel" role="tabpanel" id="p-packs" aria-labelledby="t-packs" tabindex="-1">
+      <article class="series">
+        <div style="display:grid;gap:8px;align-content:start">
+          <h2>Pressure Point</h2>
+          <span class="count">18 / 43 collected</span>
+          <div class="meter" role="img" aria-label="18 of 43"><i style="width:42%"></i></div>
+          <span class="next">Next unlock · <b>The Nerfhammer</b></span>
+        </div>
+        <div class="bag" aria-hidden="true"><span>Booster</span></div>
+        <a class="btn primary" href="#" data-primary>Open pack → <small>1 of 3 <span style="text-transform:none">Booster Tickets</span></small></a>
+      </article>
+      <div class="series-rail" data-pager-ignore role="group" aria-label="Series">
+        <button type="button" aria-pressed="true"><b>Pressure Point</b><small>18/43</small></button>
+        <button type="button" aria-pressed="false"><b>Iron Wall</b><small>22/40</small></button>
+        <button type="button" aria-pressed="false"><b>Flow State</b><small>9/41</small></button>
+        <button type="button" aria-pressed="false"><b>Back-Room Armory</b><small>14/38</small></button>
+        <button type="button" aria-pressed="false"><b>Counter Culture</b><small>3/40</small></button>
+      </div>
+      <span class="section-label">Recently filed</span>
+      <div class="filed">
+        <figure><span class="card" style="--c:var(--pf-action)"><i style="background:url(img/janitor-joe.webp) center 10%/cover, radial-gradient(circle at 50% 70%, var(--pf-brass-soft), var(--pf-surface-dim))"></i></span><figcaption>Lanyard Hook Kick</figcaption></figure>
+        <figure><span class="card" style="--c:var(--pf-guard)"><i style="background:url(img/coach-karen.webp) center 10%/cover, radial-gradient(circle at 50% 70%, var(--pf-brass-soft), var(--pf-surface-dim))"></i></span><figcaption>Calculated Flinch</figcaption></figure>
+        <figure><span class="card" style="--c:var(--pf-blue)"><i style="background:url(img/librarian-lin.webp) center 10%/cover, radial-gradient(circle at 50% 70%, var(--pf-brass-soft), var(--pf-surface-dim))"></i></span><figcaption>Personnel File Fortress</figcaption></figure>
+      </div>
+      <a class="open-file on-manila" href="#">Browse all cards</a>
+    </div>
+
+    <div class="folder-panel" role="tabpanel" id="p-level" aria-labelledby="t-level" tabindex="-1" hidden>
+      <article class="sheet-paper is-brass dog-ear">
+        <span class="eyebrow">Your Dojo Record · the only copy</span>
+        <div class="record">
+          <span class="seal" aria-hidden="true"><b>14</b><small>Purple</small></span>
+          <div style="display:grid;gap:6px">
+            <h2><button class="term" data-term="clearance-level" type="button">Clearance Level</button> 14</h2>
+            <div class="meter" role="img" aria-label="4,200 of 4,375 Merit"><i style="width:63%"></i></div>
+            <p style="font-size:13px">4,200 <button class="term" data-term="merit" type="button">Merit</button> · 175 to level 15</p>
+          </div>
+        </div>
+        <div class="ledger">
+          <div><b>3</b><span>Booster Tickets</span></div>
+          <div><b>2/3</b><span>Ticket Stubs</span></div>
+          <div><b>1</b><span>Gold Star</span></div>
+        </div>
+      </article>
+      <span class="section-label">Next on the track</span>
+      <ul class="rows" id="next-levels"></ul>
+      <button class="open-file on-manila" type="button" data-sheet="track-sheet">All 30 levels</button>
+      <a class="open-file on-manila" href="manual.html#manual/rewards">How Merit is earned</a>
+    </div>
+
+    <div class="folder-panel" role="tabpanel" id="p-unlocks" aria-labelledby="t-unlocks" tabindex="-1" hidden>
+      <article class="sheet-paper is-lead">
+        <span class="eyebrow">Fighters · 15 of 41 cleared for duty</span>
+        <h2>Next: Sensei Ducktape</h2>
+        <p>Clearance Level 15 · 175 Merit away.</p>
+      </article>
+      <span class="section-label">Coming up</span>
+      <div class="portraits">
+        <figure class="locked"><span class="lvl">15</span><img src="img/sensei-ducktape.webp" alt=""><figcaption>Sensei Ducktape</figcaption></figure>
+        <figure class="locked"><span class="lvl">16</span><img src="img/paper-crane.webp" alt=""><figcaption>Paper Crane</figcaption></figure>
+        <figure class="locked"><span class="lvl">17</span><img src="img/mr-clip.webp" alt=""><figcaption>Mr. Clip</figcaption></figure>
+        <figure class="locked"><span class="lvl">18</span><img src="img/margo-two-forms.webp" alt=""><figcaption>Margo Two-Forms</figcaption></figure>
+      </div>
+      <ul class="rows">
+        <li><button class="row" type="button" data-sheet="roster-sheet"><span class="ico">41</span><span><b>Fighters</b><span class="sub">15 cleared · 26 to go</span></span></button></li>
+        <li><button class="row" type="button"><span class="ico is-ember">9</span><span><b>Bosses</b><span class="sub">4 met · next at level 17</span></span></button></li>
+        <li><a class="row" href="#"><span class="ico is-brass">5</span><span><b>Forged cards</b><span class="sub">3 in your Forge Five</span></span></a></li>
+      </ul>
+    </div>
+
+    <div class="folder-panel" role="tabpanel" id="p-wardrobe" aria-labelledby="t-wardrobe" tabindex="-1" hidden>
+      <article class="sheet-paper is-blue"><span class="eyebrow">Wearing now</span>
+        <ul class="rows" style="border:0">
+          <li><button class="row" type="button"><span class="swatch" style="background:repeating-linear-gradient(45deg,var(--pf-blue) 0 6px,var(--pf-surface) 6px 9px)" aria-hidden="true"></span><span><b>Card back</b><span class="sub">Interoffice Envelope</span></span></button></li>
+          <li><button class="row" type="button"><span class="swatch" style="border:4px double var(--pf-brass)" aria-hidden="true"></span><span><b>Mat frame</b><span class="sub">Brass Clipboard</span></span></button></li>
+          <li><button class="row" type="button"><span class="swatch" style="background:var(--pf-surface-dim)" aria-hidden="true"></span><span><b>Title</b><span class="sub">“Black Belt in Fine Print”</span></span></button></li>
+          <li><button class="row" type="button"><span class="swatch" style="background:var(--pf-violet)" aria-hidden="true"></span><span><b>Diploma</b><span class="sub">Purple · from level 12</span></span></button></li>
+        </ul>
+      </article>
+      <button class="open-file on-manila" type="button">Open the wardrobe (9 earned, 14 to go)</button>
+      <a class="open-file on-manila" href="kata.html#kata/rewards">Earn more in Kata Problems</a>
+    </div>
+  </section>
+  <footer class="ph-footer"><a href="manual.html">Field Manual</a><a href="#">Credits</a><span>Paper-Fu · v2</span></footer>
+</main>
+
+<dialog class="sheet" id="track-sheet" aria-labelledby="track-title">
+  <div class="sheet-head"><div><span class="eyebrow">Dojo Record</span><h2 id="track-title">The level track</h2></div><button class="sheet-close" type="button" aria-label="Close">✕</button></div>
+  <div class="sheet-body"><ol class="track" id="track" style="margin:0;padding:0;list-style:none"></ol></div>
+</dialog>
+<dialog class="sheet" id="roster-sheet" aria-labelledby="roster-title">
+  <div class="sheet-head"><div><span class="eyebrow">Unlocks</span><h2 id="roster-title">All 41 fighters</h2></div><button class="sheet-close" type="button" aria-label="Close">✕</button></div>
+  <div class="sheet-body"><p>The full roster index, with search: the same sheet Personnel Files uses.</p></div>
+</dialog>
+
+<script src="manual-data.js"></script>
+<script src="track-data.js"></script>
+<script src="pf.js"></script>
+<script>
+  const here = 14;
+  document.getElementById("track").innerHTML = TRACK.map((l) => `<li class="${l.level < here ? "done" : l.level === here ? "here" : ""}" ${l.level === here ? 'aria-current="step"' : ""}><span class="n">${l.level}</span><span><b>${l.merit.toLocaleString()} Merit${l.level === here ? " · you are here" : ""}</b><span>${l.rewards.join(", ")}</span></span></li>`).join("");
+  document.getElementById("next-levels").innerHTML = TRACK.filter((l) => l.level > here).slice(0, 3).map((l) => `<li><button class="row" type="button" data-sheet="track-sheet"><span class="ico">${l.level}</span><span><b>${l.merit.toLocaleString()} Merit</b><span class="sub">${l.rewards.join(", ")}</span></span></button></li>`).join("");
+  document.getElementById("track-sheet").addEventListener("toggle", (e) => { if (e.newState === "open") document.querySelector(".track .here")?.scrollIntoView({ block: "center" }); });
+</script>
+</body>
+</html>

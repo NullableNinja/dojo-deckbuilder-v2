@@ -1,6 +1,9 @@
 "use client";
 
-import { EDITIONS } from "./editions";
+import { EDITIONS, useEditionPick } from "./editions";
+import { useFaceChoice } from "./card-style";
+import { CareerStamp } from "./career-stamp";
+import { SettingRow, SettingsRows } from "./setting-rows";
 import { PrintingChoices, sharedTablesNote } from "./printing-choice";
 import { CardStyleSettings } from "./card-style-settings";
 import { ProfileSave } from "./profile-save";
@@ -15,12 +18,16 @@ const SETTINGS_TABS: PageTab<SettingsTab>[] = [
   { id: "play", label: "Play", hint: "Printing, motion, sound, tours" },
   { id: "save", label: "Your saves", hint: "Protect, back up, move" },
 ];
+/** A Settings tab named in the address, or nothing when the address names none (or one that is not a tab). */
+export const settingsTabOf = (named: string | undefined): SettingsTab | undefined => SETTINGS_TABS.find((entry) => entry.id === named)?.id;
+/** Each tab's address. "Your saves" keeps its own, #save, which the Field Agent menu and transfer links use. */
+export const settingsRoute = (tab: SettingsTab): SiteRoute => (tab === "save" ? { page: "save" } : { page: "settings", tab });
 import { AVATAR_IMAGES } from "./avatar-catalog";
 import { careerStore, economy, walletOf } from "./career";
 import { CareerRecord } from "./career-record";
 import { readPersonalRecord } from "./personal-record";
 import { RULE_CHAPTERS } from "./rule-chapters";
-import { navigate } from "./routing";
+import { navigate, type SiteRoute } from "./routing";
 import { useCareer } from "./use-career";
 import { useCareerSummary } from "./career-ui";
 import { WardrobeRow } from "./wardrobe";
@@ -35,7 +42,7 @@ import { cloudEnabled } from "./cloud-config";
 
 type Theme = "light" | "dark";
 
-type SettingsPageProps = { /** A transfer code from a #save/<code> link, ready to load. */ saveCode?: string; /** Opened as #save ("Your saves" in the Field Agent menu): start on that tab. */ openSaves?: boolean;
+type SettingsPageProps = { /** A transfer code from a #save/<code> link, ready to load. */ saveCode?: string; /** Opened as #save ("Your saves" in the Field Agent menu): start on that tab. */ openSaves?: boolean; /** The tab the address names (#settings/look). */ routeTab?: string;
   theme: Theme;
   /** What the player picked: a fixed theme, or "system" to follow the device (the default). */
   themeChoice: ThemeChoice;
@@ -79,15 +86,18 @@ function OpenDojoSetting({ onToast }: { onToast: SettingsPageProps["onToast"] })
   </section>;
 }
 
+const THEME_CHOICE_LABEL: Record<ThemeChoice, string> = { system: "Match this device", light: "Daylight dojo", dark: "After-hours dojo" };
+const titleCase = (text: string) => text.replace(/[-_]+/g, " ").replace(/\b\w/g, (letter) => letter.toLocaleUpperCase());
+
 function SettingChoice({ label, detail, selected, onClick }: { label: string; detail: string; selected: boolean; onClick: () => void }) {
   return <button type="button" className={`settings-choice${selected ? " is-selected" : ""}`} aria-pressed={selected} onClick={onClick}><strong>{label}</strong><span>{detail}</span>{selected && <b aria-hidden="true">✓</b>}</button>;
 }
 
-export default function SettingsPage({ theme, themeChoice, onThemeChoice, accent, agent, avatar, presentationPreferences, onAccentChange, onRename, onRollName, onAvatarChange, onPresentationPreferencesChange, onToast, saveCode, openSaves }: SettingsPageProps) {
+export default function SettingsPage({ theme, themeChoice, onThemeChoice, accent, agent, avatar, presentationPreferences, onAccentChange, onRename, onRollName, onAvatarChange, onPresentationPreferencesChange, onToast, saveCode, openSaves, routeTab }: SettingsPageProps) {
   const [savedNotice, setSavedNotice] = useState("Profile loaded from this browser.");
-  // One tab at a time instead of eight sections in a row; #save (and a #save/<code> link) opens on "Your saves".
-  // Remembered for the visit.
-  const [tab, chooseTab] = usePageTab(SETTINGS_TABS, "dojo-deckbuilder-v2:paper-fu-settings-tab", saveCode || openSaves ? "save" : undefined);
+  // One tab at a time instead of eight sections in a row. Every tab has an address (#settings/look); #save (and a
+  // #save/<code> link) is "Your saves". The address wins; with none, the tab is remembered for the visit.
+  const [tab, chooseTab] = usePageTab(SETTINGS_TABS, "dojo-deckbuilder-v2:paper-fu-settings-tab", saveCode || openSaves ? "save" : settingsTabOf(routeTab));
   const selectedAccent = useMemo(() => ACCENT_OPTIONS.find((option) => option.id === accent) ?? ACCENT_OPTIONS[0], [accent]);
 
   useEffect(() => setSavedNotice("Saved locally · this dojo remembers"), [presentationPreferences]);
@@ -111,6 +121,10 @@ export default function SettingsPage({ theme, themeChoice, onThemeChoice, accent
   };
 
   const record = useMemo(readPersonalRecord, []);
+  const face = useFaceChoice();
+  const editionPick = useEditionPick();
+  const comboAtOnce = comboOffersOpenAtOnce.use();
+  const sound = useFoleySettings();
   const career = useCareer();
   const position = useCareerSummary()?.position ?? 1;
   return <main className="page-shell shell settings-page" aria-labelledby="settings-title">
@@ -119,25 +133,36 @@ export default function SettingsPage({ theme, themeChoice, onThemeChoice, accent
       <div className="settings-hero-art" aria-hidden="true"><span className="settings-form-number">FORM 00·YOU</span><strong>STYLE<br />AUTHORITY</strong><b>APPROVED</b><i /></div>
     </header>
 
-    <PageTabs id="settings" label="Settings" tabs={SETTINGS_TABS} value={tab} onChange={chooseTab} className="settings-sections">
+    <PageTabs id="settings" label="Settings" tabs={SETTINGS_TABS} value={tab} onChange={chooseTab} route={settingsRoute} sticky className="settings-sections">
+    {/* Summary first (docs/design/pages/design.md §3): each section is one row saying where it stands; its controls
+        open in a sheet. The name is the one thing on "You", so it stays on the page. */}
     {tab === "you" && <>
       <section className="settings-section paper-stack" aria-labelledby="profile-settings-title">
-        <div className="settings-section-heading"><div><span className="eyebrow">Agent identity</span><h2 id="profile-settings-title">File your field agent</h2><p>The Department dealt you a Paper-Fu name. Keep it, roll another, or file your own; the number after it tells you apart from any namesake. Pick a face and a board token while you are here.</p></div><div className="settings-profile-badge"><img src={AVATAR_IMAGES[avatar]} alt="" /><span><small>Current agent</small><strong><AgentHandle agent={agent} /></strong></span></div></div>
+        <div className="settings-section-heading"><div><span className="eyebrow">Agent identity</span><h2 id="profile-settings-title">File your field agent</h2><p>Keep the name the Department dealt you, roll another, or file your own.</p></div><div className="settings-profile-badge"><img src={AVATAR_IMAGES[avatar]} alt="" /><span><small>Current agent</small><strong><AgentHandle agent={agent} /></strong></span></div></div>
         <AgentNameForm agent={agent} onRename={onRename} onRoll={onRollName} />
-        <details className="reference-disclosure settings-avatar-picker"><summary>Choose an avatar</summary>
-          <div className="settings-avatar-grid" role="radiogroup" aria-label="Choose your Paper-Fu avatar">{AVATAR_OPTIONS.map((option) => <button key={option.id} type="button" className={`settings-avatar-choice${avatar === option.id ? " is-selected" : ""}`} role="radio" aria-checked={avatar === option.id} onClick={() => onAvatarChange(option.id)}><img src={AVATAR_IMAGES[option.id]} alt="" loading="lazy" /><span><strong>{option.label}</strong><small>{option.quip}</small></span>{avatar === option.id && <b aria-hidden="true">✓</b>}</button>)}</div>
-        </details>
-        <div className="settings-token-row"><WardrobeRow slot="boardToken" level={position} /><p>Your board token is the piece that hops along Story Mode's board and the Corporate Ladder. More are paid on the Clearance Level track.</p></div>
       </section>
-      <section className="settings-profile paper-stack" aria-labelledby="profile-title"><div><span className="eyebrow">Personal record</span><h2 id="profile-title">Your Paper-Fu profile</h2><p>{cloudEnabled ? "Saved in this browser. Sign in to keep it on every device." : "Your record stays in this browser. No account. No backend. No committee minutes."}</p></div><div className="settings-profile-stats settings-record">
+      <SettingsRows label="Your agent">
+        <SettingRow label="Avatar" value={AVATAR_OPTIONS.find((option) => option.id === avatar)?.label ?? ""} eyebrow="Agent identity">
+          <p>The face on your ID card and beside your name.</p>
+          <div className="settings-avatar-grid" role="radiogroup" aria-label="Choose your Paper-Fu avatar">{AVATAR_OPTIONS.map((option) => <button key={option.id} type="button" className={`settings-avatar-choice${avatar === option.id ? " is-selected" : ""}`} role="radio" aria-checked={avatar === option.id} onClick={() => onAvatarChange(option.id)}><img src={AVATAR_IMAGES[option.id]} alt="" loading="lazy" /><span><strong>{option.label}</strong><small>{option.quip}</small></span>{avatar === option.id && <b aria-hidden="true">✓</b>}</button>)}</div>
+        </SettingRow>
+        <SettingRow label="Board token" value="Story Mode and the Ladder" eyebrow="Agent identity">
+          <div className="settings-token-row"><WardrobeRow slot="boardToken" level={position} /><p>Your board token is the piece that hops along Story Mode's board and the Corporate Ladder. More are paid on the Clearance Level track.</p></div>
+        </SettingRow>
+        <SettingRow label="Personal record" value={`${record.certifiedChapters} of ${RULE_CHAPTERS.length} rule chapters`} eyebrow="Personal record">
+          <p>{cloudEnabled ? "Saved in this browser. Sign in to keep it on every device." : "Your record stays in this browser. No account. No backend. No committee minutes."}</p>
+          <div className="settings-profile-stats settings-record">
         <button type="button" onClick={() => navigate({ page: "rules" })}><strong>{record.certifiedChapters}<small> / {RULE_CHAPTERS.length}</small></strong><span>rule chapters certified</span><i aria-hidden="true">→</i></button>
         <button type="button" onClick={() => navigate({ page: "cards", edition: "first-printing" })}><strong>{record.binderCards}</strong><span>cards in the Dojo Binder</span><i aria-hidden="true">→</i></button>
         <button type="button" onClick={() => navigate({ page: "search" })}><strong>{record.recentSearches}</strong><span>searches on file</span><i aria-hidden="true">→</i></button>
         {career.state && career.status !== "unavailable" ? <button type="button" onClick={() => navigate({ page: "cards" })}><strong>{economy.levelOf(career.state)}<small> CL · {walletOf(career.state).tickets} tickets</small></strong><span>Clearance Level · {career.state.merit.toLocaleString()} Merit</span><i aria-hidden="true">→</i></button> : <div><strong>OPEN</strong><span>Dojo: the full catalog is on loan</span></div>}
-      </div></section>
+      </div>
+        </SettingRow>
+      </SettingsRows>
     </>}
-    {tab === "look" && <>
-      <CardStyleSettings onToast={onToast} />
+    {tab === "look" && <SettingsRows label="Look">
+      <SettingRow label="Card style" value={titleCase(face.worn)} eyebrow="Look"><CardStyleSettings onToast={onToast} /></SettingRow>
+      <SettingRow label="Accent" value={selectedAccent.label} eyebrow="House colors">
       <section className="settings-section paper-stack" aria-labelledby="accent-title">
         <div className="settings-section-heading"><div><span className="eyebrow">House colors</span><h2 id="accent-title">Pick your accent</h2><p>The accent travels through buttons, stamps, route transitions, progress marks, and the little moments that say “this is yours.” Severity colors still keep their meaning where the interface needs them to.</p></div><div className="settings-current-swatch" style={{ "--settings-swatch": ACCENT_HEX[accent] } as CSSProperties}><i aria-hidden="true" /><span>Current filing<strong>{selectedAccent.label}</strong></span></div></div>
         <div className="accent-grid" role="radiogroup" aria-label="Website accent color">
@@ -145,25 +170,33 @@ export default function SettingsPage({ theme, themeChoice, onThemeChoice, accent
         </div>
         <div className="settings-accent-preview"><div><span className="settings-preview-label">Live preview</span><strong>Stamp your own filing</strong><p>The selected accent shows up here immediately, in both lighting conditions.</p></div><div className="settings-preview-actions"><button type="button" className="button primary" onClick={() => onToast({ kind: "stamp", eyebrow: "Accent preview", title: `${selectedAccent.label} is on the case`, message: "The color has been authorized across the website.", duration: 3200 })}>Test accent</button><span className="settings-preview-stamp">{selectedAccent.shortLabel}</span></div></div>
       </section>
+      </SettingRow>
+      <SettingRow label="Lighting" value={THEME_CHOICE_LABEL[themeChoice]} eyebrow="Lighting department">
         <section className="settings-section paper-stack" aria-labelledby="lighting-title">
         <div className="settings-section-heading"><div><span className="eyebrow">Lighting department</span><h2 id="lighting-title">Choose the dojo hour</h2><p>Light and dark are both first-class Paper-Fu tables. Pick the one that makes your paperwork look most dangerous.</p></div></div>
         <div className="settings-choice-grid settings-choice-grid--theme"><SettingChoice label="Match this device" detail={`Follows your device · ${theme === "dark" ? "after hours" : "daylight"} now`} selected={themeChoice === "system"} onClick={() => themeChoice !== "system" && onThemeChoice("system")} /><SettingChoice label="Daylight dojo" detail="Paper, pigment, open play" selected={themeChoice === "light"} onClick={() => themeChoice !== "light" && onThemeChoice("light")} /><SettingChoice label="After-hours dojo" detail="Ink, brass, quiet focus" selected={themeChoice === "dark"} onClick={() => themeChoice !== "dark" && onThemeChoice("dark")} /></div>
       </section>
+      </SettingRow>
       <div className="settings-profile-actions"><button type="button" className="button ghost" onClick={resetPreferences}>Restore style defaults</button></div>
-    </>}
-    {tab === "play" && <>
+    </SettingsRows>}
+    {tab === "play" && <SettingsRows label="Play">
+      <SettingRow label="Printing" value={editionPick ? EDITIONS[editionPick].name : "Not chosen yet"} eyebrow="Edition">
       <section className="settings-section paper-stack" aria-labelledby="edition-title">
         <div className="settings-section-heading"><div><span className="eyebrow">Edition</span><h2 id="edition-title">Choose your printing</h2><p>{sharedTablesNote()}</p></div></div>
         <PrintingChoices onPicked={(id) => onToast({ kind: "stamp", eyebrow: "Game edition", title: `${EDITIONS[id].name} filed`, message: "Your new matches use this printing.", duration: 2800 })} />
       </section>
+      </SettingRow>
+      <SettingRow label="Motion" value={presentationPreferences.reducedMotion ? "Quiet technique" : "Full HIYAH!"} eyebrow="Motion protocol">
         <section className="settings-section paper-stack" aria-labelledby="motion-title">
         <div className="settings-section-heading"><div><span className="eyebrow">Motion protocol</span><h2 id="motion-title">Control the theatrics</h2><p>Keep the meaning, turn down the spectacle. This setting affects the shared interaction language.</p></div></div>
         <div className="settings-choice-grid"><SettingChoice label="Full HIYAH!" detail="Shake, burst, and cannon" selected={!presentationPreferences.reducedMotion} onClick={() => onPresentationPreferencesChange({ reducedMotion: false })} /><SettingChoice label="Quiet technique" detail="No motion theatrics" selected={presentationPreferences.reducedMotion} onClick={() => onPresentationPreferencesChange({ reducedMotion: true })} /></div>
       </section>
-      <ComboOfferSettings />
-      <OpenDojoSetting onToast={onToast} />
-      <SoundSettings />
-      <GuidedToursSettings />
+      </SettingRow>
+      <SettingRow label="Breakthrough offers" value={comboAtOnce ? "Open at once" : "Quiet chip"} eyebrow="Learned Combos"><ComboOfferSettings /></SettingRow>
+      {career.status === "career" && career.state && <SettingRow label="My Collection or Open Dojo" value={career.state.openDojo ? "Open Dojo" : "My Collection"} eyebrow="Collection"><OpenDojoSetting onToast={onToast} /></SettingRow>}
+      <SettingRow label="Sound" value={sound.enabled ? `On · ${Math.round(sound.volume * 100)}%` : "Silent filing"} eyebrow="Sound department"><SoundSettings /></SettingRow>
+      <SettingRow label="Guided tours" value="Replay a tour" eyebrow="Tours"><GuidedToursSettings /></SettingRow>
+      <SettingRow label="Interface rhythm" value={presentationPreferences.density === "tight" ? "Tight filing" : "Roomy paper"} eyebrow="Interface rhythm">
       <section className="settings-section paper-stack" aria-labelledby="rhythm-title">
         <div className="settings-section-heading"><div><span className="eyebrow">Interface rhythm</span><h2 id="rhythm-title">Tune the tempo</h2><p>These preferences travel with your profile so the website keeps the same rhythm wherever you go.</p></div></div>
         <div className="settings-control-grid">
@@ -173,10 +206,14 @@ export default function SettingsPage({ theme, themeChoice, onThemeChoice, accent
           <label className="settings-control"><span>Display typeface</span><select value={presentationPreferences.displayFace} onChange={(event) => onPresentationPreferencesChange({ displayFace: event.target.value as PresentationPreferences["displayFace"] })}><option value="classic">Paper-Fu · Lilita One</option><option value="condensed">Condensed · Barlow</option></select><small>Compare the two heading styles across the public website.</small></label>
         </div>
       </section>
-    </>}
+      </SettingRow>
+    </SettingsRows>}
     {tab === "save" && <>
       <ProfileSave onToast={onToast} initialCode={saveCode} />
-      <CareerRecord onToast={onToast} />
+      <SettingsRows label="Career on file">
+        <CareerStamp />
+        <SettingRow label="Dojo Record code" value="Export or import your career" eyebrow="Career on file"><CareerRecord onToast={onToast} /></SettingRow>
+      </SettingsRows>
     </>}
     </PageTabs>
   </main>;
