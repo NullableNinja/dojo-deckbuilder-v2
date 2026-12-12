@@ -58,6 +58,9 @@ export const SAVE_RECORDS: readonly SaveRecordSpec[] = [
   // The unlock reveal (app/mode-reveal.ts): the modes whose reveal has played (once per mode, on any device), and the
   // revealed modes whose first visit still owes a welcome.
   ...local("progress", ["paper-fu-mode-reveals-v1"]),
+  // "Your cards were reprinted" (app/reprinted-cards-data.ts): the one-time note about renamed cards has been read, or
+  // was never owed (a career that held no renamed card).
+  ...local("progress", ["paper-fu-reprints-seen-v1"]),
   ...local("progress", ["paper-fu-postcards-v1", "paper-fu-replays-v1"], { heavy: true }),
   // The Highlight Binder (app/saga-binder.ts): up to ten kept Story bouts as replay codes, at most 64 KB.
   ...local("progress", ["paper-fu-highlight-binder-v1"], { heavy: true }),

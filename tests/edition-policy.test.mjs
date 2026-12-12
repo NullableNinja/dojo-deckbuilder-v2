@@ -42,7 +42,7 @@ test("switch on: each activity follows its written rule", () => {
   const expected = {
     play: "second-printing", friend: "second-printing", personnel: "second-printing", story: "second-printing", "story-mode": "second-printing", case: "second-printing",
     daily: "second-printing", incident: "second-printing", orientation: "second-printing", exam: "second-printing",
-    weekly: "second-printing", kata: "second-printing", "field-test": "second-printing", contract: "first-printing", dispatch: "first-printing", forge: "second-printing", saga: "second-printing",
+    weekly: "second-printing", kata: "second-printing", "field-test": "second-printing", contract: "second-printing", dispatch: "second-printing", forge: "second-printing", saga: "second-printing",
   };
   assert.deepEqual([...ACTIVITIES].sort(), Object.keys(expected).sort(), "every activity has an expected printing");
   for (const [activity, edition] of Object.entries(expected)) assert.equal(editionFor(activity, newcomer, ON), edition, activity);

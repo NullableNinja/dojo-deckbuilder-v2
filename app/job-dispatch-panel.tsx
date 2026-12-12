@@ -3,7 +3,7 @@
 // app/job-dispatch.ts; this file only plays the bout and shows it.
 import { useEffect, useState } from "react";
 import { difficultyPolicy } from "../engine/difficulty.mjs";
-import cardsJson from "./data/cards.json";
+import { jobCardName } from "./job-cards";
 import { PayrollReceipt } from "./career-payroll";
 import { matchTable } from "./match-edition";
 import { EngineSession, type BotPolicy } from "./engine-session";
@@ -13,10 +13,8 @@ import { PUNCHES_PER_CARD } from "./job-progress";
 import { settleContract, type Settled } from "./job-settle";
 import { loadDossier } from "./living-dojo-load";
 
-type Card = { catalogId: string; name: string };
-const NAMES = new Map((cardsJson as unknown as { cards: Card[] }).cards.map((card) => [card.catalogId, card.name]));
-const nameOf = (id: string) => (NAMES.get(id) ?? id).split(",")[0];
-const cardName = (id: string) => NAMES.get(id) ?? id;
+const nameOf = (id: string) => jobCardName(id).split(",")[0];
+const cardName = jobCardName;
 const listNames = (ids: string[]) => ids.map(nameOf).join(", ");
 // Dispatches are dealt in the printing the edition policy names for them (content/edition-policy.json).
 const TABLE = () => matchTable("dispatch", { tempo: true, locations: false, balancedMarket: true, houseRules: [] as string[] });

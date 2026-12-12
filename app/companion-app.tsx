@@ -130,6 +130,9 @@ const SeriesCelebrationHost = () => <Suspense fallback={null}><LazySeriesCelebra
 // notices: its own chunk, below the fold, like the card panels beside it.
 const LazyBulletinBoard = lazyWithRetry(() => import("./bulletin-board").then((module) => ({ default: module.BulletinBoard })));
 const BulletinBoard = () => <Suspense fallback={null}><LazyBulletinBoard /></Suspense>;
+// "Your cards were reprinted" waits for a quiet Home and is owed only once: its own chunk, mounted right after first paint.
+const LazyReprintedCardsMount = lazyWithRetry(() => import("./reprinted-cards").then((module) => ({ default: module.ReprintedCardsMount })));
+const ReprintedCardsMount = (props: ComponentProps<typeof LazyReprintedCardsMount>) => <Suspense fallback={null}><LazyReprintedCardsMount {...props} /></Suspense>;
 const MatLoading = () => <div className="mat-loading" role="status"><b>Unfolding the mat…</b><span>Filing your fighter paperwork.</span></div>;
 /** The Card Forge's own words while its page loads (the mat's would promise a match). */
 /** A reference page's words while its file loads. */
@@ -659,6 +662,8 @@ export default function CompanionApp() {
     {/* A level-up a match result owed plays here once the player has left the result (app/deferred-ceremony.ts). */}
     <DeferredCeremonyMount />
     <ModeRevealMount route={route} onNavigate={goRoute} onToast={pushToast} />
+    {/* "Your cards were reprinted", once, on a quiet Home after the unlock reveal has nothing left to show. */}
+    <ReprintedCardsMount route={route} />
     <SignInReminder progress={reminderProgress} badgeRef={userMenuButtonRef} onSignIn={openSignIn} onToast={pushToast} />
     {/* A bout handed to Auto plays on here, above whatever page you are on, and its result waits here
         (docs/auto-battle-reel-plan.md §3.1). Right after the top bar, so it comes early in the tab order. */}
