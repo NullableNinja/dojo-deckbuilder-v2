@@ -74,13 +74,16 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
   // cards the catalog holds are dealt, so the mirrors follow content/editions/second-printing/collectible.json.
   const mirrorRules = packs.secondPrinting ?? null;
   // Cut-over M10: the Second Printing series are their own card lists (content/editions/second-printing/series.json),
-  // passed in as `secondPrintingSeries`; a booster with no list of its own still gets the computed mirror.
+  // passed in as `secondPrintingSeries`; a booster with no list of its own still gets the computed mirror. A series with
+  // no First Printing original (no `from`, such as the Paperwork series) names its own `unlockLevel`. Any series may carry
+  // its own `boosterRules` (cardsPerPack, foil.chance) over packs.json's, and a `look` (its bag's colours) for the app.
   const explicit = !mirrorRules ? [] : (secondPrintingSeries?.series ?? []).map((entry) => ({
-    id: entry.id, kind: "booster", edition: "second-printing", mirrorOf: entry.from, name: entry.name, tagline: entry.tagline, description: entry.description,
+    id: entry.id, kind: "booster", edition: "second-printing", mirrorOf: entry.from ?? null, name: entry.name, tagline: entry.tagline, description: entry.description,
     themeBuildPaths: entry.themeBuildPaths ?? [], completionRewards: entry.completionRewards ?? mirrorRules.mirrorCompletionRewards ?? [],
+    ...(entry.unlockLevel !== undefined ? { unlockLevel: entry.unlockLevel } : {}), ...(entry.boosterRules ? { boosterRules: entry.boosterRules } : {}), ...(entry.look ? { look: entry.look } : {}),
     cards: (entry.cards ?? []).filter((card) => cardsById.has(card.catalogId)),
   })).filter((pack) => pack.cards.length);
-  const listed = new Set(explicit.map((pack) => pack.mirrorOf));
+  const listed = new Set(explicit.map((pack) => pack.mirrorOf).filter(Boolean));
   const mirrors = !mirrorRules ? [] : [...explicit, ...packs.packs.filter((pack) => pack.kind === "booster" && !listed.has(pack.id)).map((pack) => ({
     id: `${pack.id}${mirrorRules.idSuffix}`, kind: "booster", edition: "second-printing", mirrorOf: pack.id,
     name: `${pack.name}${mirrorRules.nameSuffix}`, tagline: pack.tagline, description: pack.description, themeBuildPaths: pack.themeBuildPaths,
@@ -133,7 +136,8 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
   for (const pack of boosters) for (const reward of seriesRewards(pack)) if (reward.kind === "unlock-character" && reward.catalogId) rosterSource.set(reward.catalogId, { kind: "series", series: pack.id });
   const seriesLevel = new Map();
   for (const { level, rewards } of levels) for (const reward of rewards) if (reward.kind === "unlock-booster" && !seriesLevel.has(reward.pack)) seriesLevel.set(reward.pack, level);
-  for (const mirror of mirrors) if (seriesLevel.has(mirror.mirrorOf)) seriesLevel.set(mirror.id, Math.min(finalLevel.level, seriesLevel.get(mirror.mirrorOf) + mirrorRules.unlockLevelOffset));
+  for (const mirror of mirrors) if (mirror.unlockLevel !== undefined) seriesLevel.set(mirror.id, Math.min(finalLevel.level, Math.max(levels[0].level, mirror.unlockLevel)));
+    else if (seriesLevel.has(mirror.mirrorOf)) seriesLevel.set(mirror.id, Math.min(finalLevel.level, seriesLevel.get(mirror.mirrorOf) + mirrorRules.unlockLevelOffset));
   const packOfCard = new Map(allPacks.flatMap((pack) => packIds(pack).map((catalogId) => [catalogId, pack])));
   // Printings cleared for play on the level track (an "unlock-edition" reward); a printing with no such reward needs none.
   const editionLevel = new Map();
@@ -260,7 +264,7 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
       const have = ids.filter((id) => owned.has(id)).length;
       const foiled = ids.filter((id) => (state.foils ?? []).includes(id)).length;
       const rewards = seriesRewards(pack);
-      return { id: pack.id, name: pack.name, edition: pack.edition ?? "first-printing", foils: foiled, gilded: Boolean(foilRules) && ids.length > 0 && foiled === ids.length, unlockLevel: seriesLevel.get(pack.id) ?? null, unlocked: unlockEverything || (seriesLevel.has(pack.id) && level >= seriesLevel.get(pack.id)), owned: have, total: ids.length, complete: have === ids.length, rewards, completionReward: rewards.find((reward) => reward.kind === "unlock-character") ?? null };
+      return { id: pack.id, name: pack.name, edition: pack.edition ?? "first-printing", foils: foiled, gilded: Boolean(foilRules) && ids.length > 0 && foiled === ids.length, unlockLevel: seriesLevel.get(pack.id) ?? null, unlocked: unlockEverything || (seriesLevel.has(pack.id) && level >= seriesLevel.get(pack.id)), owned: have, total: ids.length, complete: have === ids.length, rewards, completionReward: rewards.find((reward) => reward.kind === "unlock-character") ?? null, cardsPerPack: pack.boosterRules?.cardsPerPack ?? cardsPerPack, look: pack.look ?? null };
     });
   }
 
@@ -494,10 +498,13 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
     const series = packIds(packById.get(seriesId));
     const sealed = series.filter((id) => !owned.has(id));
     const rng = packRng(state.rngSeed, state.packSerial);
-    const drawn = new Set(rng.shuffle([...sealed]).slice(0, cardsPerPack));
+    // A series' own boosterRules (content/editions/second-printing/series.json) override packs.json's for its packs.
+    const own = packById.get(seriesId).boosterRules ?? {};
+    const drawn = new Set(rng.shuffle([...sealed]).slice(0, own.cardsPerPack ?? cardsPerPack));
     const pack = series.filter((id) => drawn.has(id));
     // Foil rolls come after the shuffle from the same pack seed, so a pack's cards never depend on foils.
-    const foils = foilRules ? pack.filter(() => rng.next() < foilRules.chance) : [];
+    const foilChance = own.foil?.chance ?? foilRules?.chance;
+    const foils = foilRules ? pack.filter(() => rng.next() < foilChance) : [];
     const serial = state.packSerial + 1;
     const opened = { ...state, packSerial: serial, opened: [...state.opened, ...pack], ...(foils.length ? { foils: [...(state.foils ?? []), ...foils] } : {}), wallet: addWallet(state.wallet, TICKET, -1), packHistory: [...state.packHistory, { serial, series: seriesId, cards: pack, ...(foils.length ? { foils } : {}), at }] };
     const settled = settle(opened);
