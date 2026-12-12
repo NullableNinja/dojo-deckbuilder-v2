@@ -4,8 +4,10 @@
 // Packs · Saves one tap away, and Lighting (Device / Light / Dark).
 //
 // Three designs exist (A, B, C). The content is one model (app/agent-card-model.ts) and the design is one renderer
-// per variant in FRONTS, so the owner's pick is a one-line change of CARD_VARIANT. Variant C (the recommendation) is
-// built; the Badge Office on the back of the card is M6.
+// per variant in FRONTS, so a pick is a one-line change of CARD_VARIANT. The owner picked C (Dec 12). The card flips:
+// its back is the Badge Office (sign-in and the account, app/badge-office-view.tsx), under a mini photo whose stamp
+// changes as the player goes. Only the face in view is drawn, so the hidden one is never in the tab order; under
+// reduced motion the faces swap without the turn.
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import { formatDiscriminator, discriminatorFor } from "./agent-name";
 import type { AgentIdentity } from "./agent-identity";
@@ -13,6 +15,7 @@ import { accountStrip, LIGHTING_CHOICES, nextUnlockLine, packsButton, photoStamp
 import type { BadgeAccount } from "./agent-badge";
 import type { CareerSummary } from "./career-summary";
 import type { CloudState } from "./cloud-runtime";
+import { trapTab } from "./focus-trap";
 import { useModalDialog } from "./modal-dialog";
 import { ShellIcon } from "./shell-icons";
 import type { ThemeChoice } from "./user-preferences";
@@ -42,6 +45,11 @@ export type AgentCardProps = {
   nameForm?: ReactNode;
   /** More of the Field Agent's own things: the Timesheet, Before you go, While you were out (decision 263). */
   extras?: ReactNode;
+  /** Which face is up, and the back's content (the Badge Office) with the word stamped on its mini photo. */
+  face: "front" | "back";
+  back: ReactNode;
+  backStamp: string;
+  onFront: () => void;
 };
 
 export function AgentCard(props: AgentCardProps) {
@@ -49,14 +57,23 @@ export function AgentCard(props: AgentCardProps) {
   const titleRef = useRef<HTMLHeadingElement>(null);
   useModalDialog(ref, props.open);
   // The card opens on its title, so a screen reader hears whose card it is and Tab moves through it from the top.
-  useEffect(() => { if (props.open) window.requestAnimationFrame(() => titleRef.current?.focus({ preventScroll: true })); }, [props.open]);
+  useEffect(() => { if (props.open && props.face === "front") window.requestAnimationFrame(() => titleRef.current?.focus({ preventScroll: true })); }, [props.open, props.face]);
   const Front = FRONTS[props.variant] ?? FRONTS.c;
-  return <dialog ref={ref} id="agent-card" className={`agent-card agent-card--${props.variant}`} aria-labelledby="agent-card-title"
-    onClose={props.onClose} onCancel={(event) => { event.preventDefault(); props.onClose(); }} onClick={(event) => { if (event.target === event.currentTarget) props.onClose(); }}>
+  return <dialog ref={ref} id="agent-card" className={`agent-card agent-card--${props.variant}`} aria-labelledby={props.face === "front" ? "agent-card-title" : "office-title"}
+    onClose={props.onClose} onCancel={(event) => { event.preventDefault(); props.onClose(); }} onClick={(event) => { if (event.target === event.currentTarget) props.onClose(); }} onKeyDown={(event) => trapTab(event, ref.current)}>
     {props.open && <>
       <span className="agent-card-clip" aria-hidden="true" />
       <button type="button" className="agent-card-close" onClick={props.onClose} aria-label="Close your ID card"><ShellIcon name="close" size={18} /></button>
-      <section className="agent-card-face"><Front {...props} titleRef={titleRef} /></section>
+      {props.face === "front"
+        ? <section key="front" className="agent-card-face is-front"><Front {...props} titleRef={titleRef} /></section>
+        : <section key="back" className="agent-card-face is-back" aria-labelledby="office-title">
+          <div className="agent-card-band" aria-hidden="true"><span>Back of badge · Badge Office</span></div>
+          <div className="agent-card-backhead">
+            <button type="button" className="office-quiet" onClick={props.onFront}><span aria-hidden="true">↺</span> Front of card</button>
+            <span className="agent-card-mini" aria-hidden="true"><img src={props.avatarSrc} alt="" /><span className="agent-card-stamp">{props.backStamp}</span></span>
+          </div>
+          <div className="badge-office">{props.back}</div>
+        </section>}
     </>}
   </dialog>;
 }

@@ -8,7 +8,8 @@ const FOCUSABLE = [
 ].join(", ");
 
 export function focusableIn(container: HTMLElement): HTMLElement[] {
-  return [...container.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((element) => element.getClientRects().length > 0);
+  // tabindex="-1" (a roving radio group's unchecked radios, a listbox's options) is never a Tab stop.
+  return [...container.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((element) => element.tabIndex >= 0 && element.getClientRects().length > 0);
 }
 
 /** Call from a dialog's keydown handler; does nothing for keys other than Tab. */

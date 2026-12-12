@@ -48,3 +48,34 @@ test("social buttons follow VITE_AUTH_PROVIDERS only; addresses are masked", () 
   assert.equal(maskedEmail("falcon.6611@example.com"), "f•••••@example.com");
   assert.equal(maskedEmail(null), "");
 });
+
+import { readFileSync } from "node:fs";
+const source = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
+
+test("the Badge Office keeps the cloud security rules on screen", () => {
+  const view = source("app/badge-office-view.tsx");
+  const framed = view.match(/case "framed": return (.*);/)[1];
+  assert.doesNotMatch(framed, /<button/, "a framed page shows no sign-in, Sign out or Delete button");
+  const local = view.match(/case "local": return (.*);/)[1];
+  assert.doesNotMatch(local, /signIn|emailSignInLink|signOut|deleteCloudAccount/, "no cloud action without cloud settings");
+  assert.match(view, /socialButtons\(cloudConfig\?\.providers \?\? \[\]\)/, "social buttons only for the listed providers");
+  assert.doesNotMatch(view, /anonKey|VITE_SUPABASE/, "nothing on screen reads a key");
+  const panel = source("app/cloud-account.tsx");
+  assert.match(panel, /if \(!cloudEnabled\) return null;/, "Your saves shows no account card without cloud settings");
+  assert.match(panel, /account !== "framed" && account !== "local" && <div className="save-actions">/, "and no account button inside a frame");
+  assert.match(panel, /openIdCard\(\{ face: "back" \}\)/, "one sign-in experience: the back of the ID card");
+});
+
+test("Your saves keeps the save file and transfer code behind one small link when sign-in is on offer", () => {
+  const saves = source("app/profile-save.tsx");
+  assert.match(saves, /<summary hidden=\{!accountOnOffer\}>Back up without an account<\/summary>/);
+  assert.match(saves, /open=\{!accountOnOffer \|\| Boolean\(initialCode\) \|\| undefined\}/, "always open without sign-in, or with a save link to load");
+});
+
+test("a merged sign-in opens the card on Welcome back after the reload, once", () => {
+  const runtime = source("app/cloud-runtime.ts");
+  assert.match(runtime, /visitStorage\.setItem\(ARRIVAL_KEY, "merged"\);\s*\} catch[^\n]*\n\s*window\.location\.reload\(\);/);
+  assert.match(runtime, /if \(saved === "merged"\) \{ carried = "merged"; visitStorage\.removeItem\(ARRIVAL_KEY\); \}/, "a one-shot flag");
+  assert.match(source("app/companion-app.tsx"), /onCloudArrival\(\(arrival\) => openCard\("back", arrival\)\)/);
+  assert.match(source("app/save-manifest.ts"), /"cloud-arrival"/);
+});

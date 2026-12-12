@@ -32,8 +32,14 @@ test("the next unlock, Packs and Lighting read honestly", () => {
 });
 
 test("the card is one renderer swap away from the owner's pick, and Settings is on its front", () => {
-  assert.equal(CARD_VARIANT, "c", "the recommendation until the owner picks");
+  assert.equal(CARD_VARIANT, "c", "the owner's pick (Dec 12)");
   const card = readFileSync(new URL("../app/agent-card.tsx", import.meta.url), "utf8");
+  assert.match(card, /onKeyDown=\{\(event\) => trapTab\(event, ref\.current\)\}/, "Tab stays inside the card");
+  assert.match(card, /props\.face === "front"\s*\? <section key="front"/, "only the face in view is drawn: the hidden face is never in the tab order");
+  const shell = readFileSync(new URL("../app/companion-app.tsx", import.meta.url), "utf8");
+  assert.match(shell, /<AgentCard open=\{userMenuOpen\} variant=\{CARD_VARIANT\}/, "the ID card is the user menu");
+  assert.doesNotMatch(shell, /user-menu-panel/, "the old menu panel is gone");
+  for (const kept of ["<AgentNameForm", "<TimesheetMeter", "openBeforeYouGo()", 'goTo("settings")']) assert.ok(shell.includes(kept), `the card keeps ${kept}`);
   assert.match(card, /const FRONTS: Record<CardVariant,/);
   assert.match(card, /useModalDialog\(ref, props\.open\)/, "a modal dialog: focus kept inside, Escape closes, focus back on the badge");
   assert.match(card, /<b>Settings<\/b>/);

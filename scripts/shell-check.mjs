@@ -7,7 +7,9 @@
 //   - no page scrolls sideways;
 //   - a note (toast) drops in under the top bar, never in the bottom lane over the bar;
 //   - the Desk opens from its tab with focus on the open drawer's tab (phones) or its title (desktop), shows one
-//     sealed tile per drawer for a new player, keeps its controls at 44px, and Escape closes it back to the Desk tab.
+//     sealed tile per drawer for a new player, keeps its controls at 44px, and Escape closes it back to the Desk tab;
+//   - the Field Agent ID card opens from the badge with focus on its title, keeps 30 Tabs inside, shows Settings
+//     without scrolling, and Escape closes it back to the badge.
 //
 //   npm run build && npm run shell:check
 //   npm run shell:check -- --base http://localhost:4700/dojo-deckbuilder-v2/   (an already running server)
@@ -98,6 +100,19 @@ try {
     await page.waitForTimeout(200);
     const closed = await page.evaluate(() => ({ open: Boolean(document.querySelector(".desk")), focus: document.activeElement?.className ?? "" }));
     if (closed.open || !closed.focus.includes("shell-tab--desk")) failures.push(`${where}: Escape left ${JSON.stringify(closed)}`);
+    await page.locator(".agent-badge").click();
+    await page.waitForSelector("dialog.agent-card[open]");
+    await page.waitForTimeout(150);
+    const card = await page.evaluate(() => ({ focus: document.activeElement?.id ?? "", settings: Math.round(document.querySelector(".agent-card-quick button")?.getBoundingClientRect().bottom ?? 9999) }));
+    if (card.focus !== "agent-card-title") failures.push(`${width} ${theme} ID card: focus on "${card.focus}"`);
+    if (card.settings > height) failures.push(`${width} ${theme} ID card: Settings below the fold (${card.settings}px)`);
+    let leaks = 0;
+    for (let press = 0; press < 30; press += 1) { await page.keyboard.press("Tab"); if (!(await page.evaluate(() => Boolean(document.activeElement?.closest("dialog.agent-card"))))) leaks += 1; }
+    if (leaks) failures.push(`${width} ${theme} ID card: ${leaks} of 30 Tabs left the card`);
+    await page.keyboard.press("Escape");
+    await page.waitForTimeout(200);
+    const shut = await page.evaluate(() => ({ open: Boolean(document.querySelector("dialog.agent-card[open]")), badge: document.activeElement?.classList.contains("agent-badge") }));
+    if (shut.open || !shut.badge) failures.push(`${width} ${theme} ID card: Escape left ${JSON.stringify(shut)}`);
     await context.close();
   }
 } finally {
@@ -105,4 +120,4 @@ try {
   server.stop();
 }
 if (failures.length) { console.error(failures.join("\n")); process.exit(1); }
-console.log(`shell check: ${SIZES.length * THEMES.length * PAGES.length} page views and ${SIZES.length * THEMES.length} Desk openings, all clear`);
+console.log(`shell check: ${SIZES.length * THEMES.length * PAGES.length} page views, ${SIZES.length * THEMES.length} Desk and ID card openings, all clear`);

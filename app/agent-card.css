@@ -50,6 +50,12 @@
   .agent-card-quick small { color: var(--pf-muted); font-size: 12px; }
   .agent-card-quick .is-sealed { border-style: dashed; background: var(--pf-surface); box-shadow: none; }
   .agent-card-extras { display: grid; gap: 6px; }
+  .agent-card-link { min-height: 48px; display: flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1.5px solid var(--pf-line-strong); color: var(--pf-ink); background: var(--pf-surface); font: 700 14px/1.1 var(--pf-label); letter-spacing: .05em; text-transform: uppercase; text-align: left; cursor: pointer; }
+  .agent-card-link small { flex: 1; color: var(--pf-muted); font: 500 12px/1.2 var(--pf-sans); letter-spacing: 0; text-transform: none; }
+  .agent-card-note { margin: 0; color: var(--pf-ink-soft); font-size: 13px; }
+  .agent-card-rename > summary::-webkit-details-marker { display: none; }
+  .agent-card-rename > summary::after { content: "+"; margin-left: auto; color: var(--pf-action-text); font-family: var(--pf-mono); }
+  .agent-card-rename[open] > summary::after { content: "−"; }
   .agent-card-lighting { display: grid; gap: 6px; }
   .agent-card-lighting > span { font: 700 12px/1 var(--pf-label); letter-spacing: .12em; text-transform: uppercase; color: var(--pf-muted); }
   .agent-card-lighting [role="radiogroup"] { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 2px; border: 1.5px solid var(--pf-line-strong); border-radius: 6px; background: var(--pf-surface); }
@@ -57,5 +63,51 @@
   .agent-card-lighting [role="radio"][aria-checked="true"] { color: var(--pf-on-blue); background: var(--pf-blue); }
   .agent-card-barcode { height: 22px; margin: 2px 0 0; background: repeating-linear-gradient(90deg, var(--pf-ink) 0 2px, transparent 2px 4px, var(--pf-ink) 4px 5px, transparent 5px 9px); opacity: .55; }
   .agent-card :is(button, [tabindex]):focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
+  /* The turn: the face in view arrives with a quarter flip (no motion when reduced motion is asked for). */
+  @media (prefers-reduced-motion: no-preference) { :root:not([data-motion="reduced"]) .agent-card-face { animation: pf-card-turn .32s ease-out; } }
+  @keyframes pf-card-turn { from { transform: perspective(900px) rotateY(-70deg); opacity: .4; } }
+  .agent-card-backhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-right: 40px; }
+  .agent-card-mini { position: relative; width: 58px; height: 64px; flex: none; border: 1.5px solid var(--pf-ink); background: var(--pf-manila); transform: rotate(2deg); }
+  .agent-card-mini img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .agent-card-mini .agent-card-stamp { right: -12px; left: -12px; bottom: 8px; padding: 2px 0; border-width: 2px; font-size: 8px; }
+  /* The Badge Office */
+  .badge-office { display: grid; gap: 12px; }
+  .office-title { margin: 0; font: 400 24px/1 var(--pf-display); text-transform: uppercase; }
+  .office-title:focus { outline: none; }
+  .office-title:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 3px; }
+  .office-why, .office-fine { margin: 0; color: var(--pf-ink-soft); font-size: 15px; line-height: 1.45; }
+  .office-fine { font-size: 13px; color: var(--pf-muted); }
+  .office-why b { color: var(--pf-ink); }
+  .office-onfile { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .office-onfile li { padding: 4px 8px; border: 1.5px dashed var(--pf-line-strong); color: var(--pf-ink-soft); font: 700 12px/1.2 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; }
+  .office-providers { display: grid; gap: 8px; }
+  .office-or { margin: 0; color: var(--pf-muted); font: 700 12px/1 var(--pf-label); letter-spacing: .14em; text-align: center; text-transform: uppercase; }
+  .office-field { display: grid; gap: 6px; }
+  .office-field label { font: 700 13px/1.2 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; }
+  .office-field input { min-height: 48px; padding: 0 12px; border: 1.5px solid var(--pf-ink); color: var(--pf-ink); background: var(--pf-surface); font: 16px/1.2 var(--pf-sans); }
+  .office-field input[aria-invalid="true"] { border-color: var(--pf-action-text); }
+  .office-field input:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
+  .office-error { color: var(--pf-action-text); font-weight: 700; font-size: 14px; margin: 0; }
+  .office-block { width: 100%; min-height: 48px; justify-content: center; }
+  .office-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .office-row .button { min-height: 44px; }
+  .office-quiet { min-height: 44px; padding: 0 6px; border: 0; color: var(--pf-ink-soft); background: transparent; font: 600 14px/1 var(--pf-sans); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .office-quiet:disabled { opacity: .5; cursor: default; }
+  .office-danger { color: var(--pf-danger, var(--pf-action-text)); }
+  .office-callout { display: grid; gap: 4px; padding: 10px 12px; border: 1.5px solid var(--pf-line-strong); border-left-width: 6px; background: var(--pf-surface); }
+  .office-callout b { font-weight: 800; }
+  .office-callout span, .office-callout li { color: var(--pf-ink-soft); font-size: 14px; }
+  .office-callout ul { margin: 0; padding-left: 18px; }
+  .office-callout.is-ember { border-left-color: var(--pf-action); }
+  .office-callout.is-brass { border-left-color: var(--pf-brass); }
+  .office-callout.is-danger { border-left-color: var(--pf-danger, var(--pf-action)); }
+  .office-chip { justify-self: start; padding: 2px 8px; border: 2px solid var(--pf-brass-text); color: var(--pf-brass-text) !important; font: 400 12px/1.2 var(--pf-impact) !important; letter-spacing: .1em; text-transform: uppercase; }
+  .office-kv { display: grid; gap: 6px; margin: 0; }
+  .office-kv div { display: grid; gap: 2px; padding: 8px 0; border-top: 1px solid var(--pf-line); }
+  .office-kv dt { font: 700 12px/1.2 var(--pf-label); letter-spacing: .08em; text-transform: uppercase; color: var(--pf-muted); }
+  .office-kv dd { margin: 0; }
+  .office-lists { display: grid; gap: 8px; }
+  .office-check { min-height: 44px; display: flex; align-items: center; gap: 10px; font-weight: 600; }
+  .office-check input { width: 22px; height: 22px; }
   @media (min-width: 700px) { .agent-card { right: 16px; } }
 }
