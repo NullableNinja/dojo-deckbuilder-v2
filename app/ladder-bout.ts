@@ -9,7 +9,7 @@ import { AUTO_STYLES, autoStyleById, ladderHabitsOf } from "./auto-styles.ts";
 import { matchReceipt } from "./career-match.ts";
 import type { MatchReceipt } from "./career.ts";
 import { EngineSession, type BotPolicy } from "./engine-session.ts";
-import { boutSetup, currentStop, FLOORS, halfFloorFor, runCardName, type FieldRun } from "./field-test.ts";
+import { boutSetup, cardName, currentStop, FLOORS, halfFloorFor, type FieldRun } from "./field-test.ts";
 import { boutStory, type BoutStory, type StoryEvent } from "./field-test-story.ts";
 import { reelBeats, type HpSnapshot, type ReelBeat, type ReelEvent } from "./bout-reel.ts";
 
@@ -51,7 +51,7 @@ export function autoBattle(run: FieldRun, { table, style = null, names }: { tabl
   const ids: [string, string] = [setup.fighterId, setup.opponentId];
   // A forged card in the Market is named from the run's Forge Five; every other card from the catalog.
   const forgedName = new Map((run.forge?.specs ?? []).map((spec) => [spec.catalogId, spec.name]));
-  const nameOf = (catalogId: string) => forgedName.get(catalogId) ?? runCardName(run)(catalogId);
+  const nameOf = (catalogId: string) => forgedName.get(catalogId) ?? cardName(catalogId);
   // A half floor's bout (a grudge match) is placed on it: "The Toner Annex, Floor 2½".
   const half = halfFloorFor(run);
   const place = half ? `${half.name}, Floor ${half.number}` : FLOORS[currentStop(run)!.floor].name;

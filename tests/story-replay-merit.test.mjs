@@ -91,7 +91,7 @@ test("a watched bout's receipt records how it was watched: its fastest speed, an
   assert.deepEqual(controlFor(10, "watched", { speed: 4 }), { turns: 10, autoTurns: 10, watchedSpeeds: { 4: 10 } });
   assert.deepEqual(controlFor(10, "watched", { speed: 2, skippedShare: 0.3 }), { turns: 10, autoTurns: 10, unwatchedTurns: 3, watchedSpeeds: { 2: 7 } });
   assert.deepEqual(controlFor(10, "quick", { speed: 4 }), { turns: 10, autoTurns: 10, unwatchedTurns: 10 });
-  const TABLE = withEdition({ tempo: true, locations: false, balancedMarket: true, houseRules: [] }, "first-printing");
+  const TABLE = withEdition({ tempo: true, locations: false, balancedMarket: true, houseRules: [] }, "second-printing");
   const BOUT = { protagonistId: "DDB-CHR-CORE-001", opponentId: "DDB-CHR-CORE-006", difficulty: "student", seed: 9, seats: [{ hp: 25, maxHp: 25 }, { hp: 14, maxHp: 14 }], kind: "boss", chapterId: "parry-1" };
   const { session, game } = sagaBoutSession(BOUT, TABLE, { kind: "saga", id: "watch", ...boutChapter(BOUT) });
   playToEnd(session, game);

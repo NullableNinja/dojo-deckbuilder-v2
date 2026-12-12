@@ -39,12 +39,11 @@ const SECOND_PRINTING = new Map((secondPrintingPack as unknown as { cards: Playe
 function openLoreCard(catalogId: string, _name: string) {
   navigate({ page: "cards", cardId: catalogId });
 }
-/** A favourite as the printing it was played in ("SP:<id>" is a Second Printing card), and where its Library page is. */
+/** A favourite card by its collection key ("SP:<id>") and where its Library page is. A key of the retired cards (no
+ * prefix) is not shown: its catalog ID may name another card now. */
 function playedCard(key: string): { card: PlayedCard; open: () => void } | null {
-  const secondPrinting = key.startsWith("SP:") ? SECOND_PRINTING.get(key.slice(3)) : undefined;
-  if (secondPrinting) return { card: secondPrinting, open: () => navigate({ page: "cards", edition: "second-printing", cardId: secondPrinting.catalogId }) };
-  const card = clashCardByCatalogId(key);
-  return card ? { card, open: () => navigate({ page: "cards", cardId: key }) } : null;
+  const card = key.startsWith("SP:") ? SECOND_PRINTING.get(key.slice(3)) : undefined;
+  return card ? { card, open: () => navigate({ page: "cards", cardId: card.catalogId }) } : null;
 }
 const nameOf = (id: string) => byId.get(id)?.name ?? id;
 const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.motion === "reduced";
@@ -128,7 +127,7 @@ function ProfilePanel({ fighter, dossier, onOpen }: { fighter: Fighter; dossier:
 function RecordPanel({ fighter, record }: { fighter: Fighter; record: FighterRecord | undefined }) {
   const seals = sealsFor(record);
   const powers = fighterPowers((clashCardByCatalogId(fighter.catalogId) as { rulesText?: string } | undefined)?.rulesText);
-  const favourites = favouriteCards(record);
+  const favourites = favouriteCards(record, Infinity).filter(([key]) => playedCard(key)).slice(0, 3);
   const jobs = readJobProgress();
   return <div className="personnel-record">
     <dl className="pf-sheet-fields">

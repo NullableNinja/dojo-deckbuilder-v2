@@ -58,7 +58,7 @@ export async function measureRun({ style, index, base = 1 }) {
   const deps = {
     timesheetFull: () => false,
     fight(current, { style: boutStyle }) {
-      const played = bout.autoBattle(current, { table: withEdition({ tempo: true, locations: false, balancedMarket: true, houseRules: [] }, ft.runEdition(current)), style: boutStyle, names: String });
+      const played = bout.autoBattle(current, { table: withEdition({ tempo: true, locations: false, balancedMarket: true, houseRules: [] }, "second-printing"), style: boutStyle, names: String });
       fought = played;
       return { won: played.won, hpAfter: played.hpAfter, opponentHpAfter: played.opponentHpAfter, opponentId: played.setup.opponentId, merit: null, unpaid: false, text: played.won ? "won" : "lost" };
     },

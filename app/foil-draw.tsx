@@ -1,4 +1,4 @@
-// Foils (owner, Dec 11): one pool, one currency. A Foil Sheet draws one foil from every card of both printings the
+// Foils (owner, Dec 11): one pool, one currency. A Foil Sheet draws one foil from every collectible card the
 // player does not hold in foil yet: seeded, never a repeat, more likely a card they own or have played
 // (content/packs.json boosterRules.foil.draw; engine/collection.mjs drawFoil). Sheets come from Clearance Level
 // milestones, level-ups, finished series, events and the Supply Cabinet (content/shop.json); Booster Tickets never buy foils. A card's Gold Seal still files its foil, and a
@@ -9,7 +9,7 @@
 import { useEffect, useRef, useState } from "react";
 import { careerStore, currencyName, economy, walletOf } from "./career";
 import { CardFace } from "./card-face";
-import { cardName, cardPrinting, cardId, imageFor, useCollectionFaces } from "./collection-shelf";
+import { cardName, cardId, imageFor, useCollectionFaces } from "./collection-shelf";
 import { useModalDialog } from "./modal-dialog";
 import { playFoley } from "./paper-foley";
 import { usePaperToast } from "./paper-toast-context";
@@ -73,8 +73,8 @@ export function FoilDrawDesk() {
 /** The reveal: the drawn card flips from its back and shines (a fade under reduced motion), then names itself. */
 function FoilReveal({ cardKey, sheetsLeft, onAgain, onClose }: { cardKey: string; sheetsLeft: number; onAgain: () => void; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
-  const faces = useCollectionFaces(cardPrinting(cardKey));
-  const face = cardPrinting(cardKey) === "second-printing" ? faces?.get(cardId(cardKey)) : undefined;
+  const faces = useCollectionFaces();
+  const face = faces?.get(cardId(cardKey));
   const [turned, setTurned] = useState(false);
   useModalDialog(ref, true);
   useEffect(() => {

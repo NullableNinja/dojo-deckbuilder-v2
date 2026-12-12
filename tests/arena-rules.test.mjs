@@ -35,7 +35,8 @@ test("only the arena variant builds an ArenaGame; a normal session is untouched"
   assert.ok(arena().game instanceof ArenaGame);
   assert.ok(arena().game.statusEffectsEnabled);
   assert.ok(!(arena(11, null).game instanceof ArenaGame));
-  assert.ok(!arena(11, null).game.statusEffectsEnabled);
+  // Without the variant the table names no printing, so it is a new Second Printing match (cut-over M12).
+  assert.equal(arena(11, null).setup.table.printing, "combat-v3");
 });
 
 test("Laminated: no Attacks, no Defense cards, Speed -2, and the first Hit tears it for +2", () => {

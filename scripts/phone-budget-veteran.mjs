@@ -1,6 +1,6 @@
 // The "veteran" profile the phone budget (scripts/phone-budget.mjs) measures beside a brand-new one: the records a
 // long-time player's browser holds, built through the real career economy (app/career.ts), never typed in by hand.
-// Clearance Level 14, every Starter Kit, a few dozen packs opened across the open series, three Booster Tickets
+// Clearance Level 14, a few dozen packs opened across the open series, three Booster Tickets
 // waiting, Orientation Day done. Every number is read from content/packs.json through the economy, so a retune
 // moves the veteran with it.
 import { CAREER_KEY, createCareerStore, economy } from "../app/career.ts";
@@ -21,10 +21,9 @@ export function veteranRecords() {
   const start = store.get().state;
   const meritTotal = economy.levels.find((entry) => entry.level === LEVEL)?.meritTotal ?? 0;
   let state = economy.settle({ ...start, merit: meritTotal }).state;
-  for (const kit of economy.kits) state = economy.chooseStarterKit(state, kit.id);
   const ticket = "booster-ticket";
   for (let opened = 0; opened < PACKS_TO_OPEN; opened += 1) {
-    const open = economy.seriesStatus(state).filter((series) => series.unlocked);
+    const open = economy.seriesStatus(state).filter((series) => series.unlocked && series.edition === "second-printing");
     if (!open.length) break;
     const series = open[opened % open.length];
     const next = economy.openBooster({ ...state, wallet: { ...state.wallet, [ticket]: 1 } }, series.id);

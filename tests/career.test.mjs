@@ -19,7 +19,7 @@ const level = (n) => packs.levelTrack.levels.find((entry) => entry.level === n);
 const ticketsAt = (n) => level(n).rewards.filter((reward) => reward.kind === TICKET).reduce((sum, reward) => sum + (reward.count ?? 1), 0);
 const firstBooster = packs.packs.find((pack) => pack.kind === "booster" && economy.seriesStatus(fresh()).find((series) => series.id === pack.id).unlocked);
 const lockedBooster = packs.packs.find((pack) => pack.kind === "booster" && !economy.seriesStatus(fresh()).find((series) => series.id === pack.id).unlocked);
-const kit = packs.packs.find((pack) => pack.grant === "choose-one");
+const kit = packs.packs.find((pack) => pack.grant === "retired");
 /** The fighter a series pays on completion (its completionRewards list). */
 const seriesFighter = (pack) => pack.completionRewards.find((reward) => reward.kind === "unlock-character");
 const withTickets = (state, count) => ({ ...state, wallet: { ...state.wallet, [TICKET]: count } });
@@ -37,23 +37,17 @@ test("a brand-new profile holds the every-profile packs, the starting roster and
   assert.deepEqual([...roster.bosses].sort(), packs.unlockables.bosses.starting.map((entry) => entry.catalogId).sort());
   assert.equal(state.wallet[TICKET], ticketsAt(1));
   assert.deepEqual(state.claimedLevels, [1]);
-  assert.equal(economy.pendingKitChoices(state), 1, "the level-1 Starter Kit choice is offered");
   assert.equal(economy.levelFor(state.merit), 1);
 });
 
-test("choosing a Starter Kit adds its cards once; a second choice waits for the next kit level", () => {
-  const state = economy.chooseStarterKit(fresh(), kit.id);
-  assert.deepEqual(state.starterKits, [kit.id]);
-  for (const card of kit.cards) assert.ok(economy.ownedCards(state).has(card.catalogId));
-  assert.equal(economy.pendingKitChoices(state), 0);
-  const other = packs.packs.find((pack) => pack.grant === "choose-one" && pack.id !== kit.id);
-  assert.equal(economy.chooseStarterKit(state, other.id), state, "no choice is pending");
-  const untouched = fresh();
-  assert.equal(economy.chooseStarterKit(untouched, "not-a-kit"), untouched);
-  const kitLevel = packs.levelTrack.levels.find((entry) => entry.level > 1 && entry.rewards.some((reward) => reward.kind === "starter-kit-choice"));
-  const promoted = economy.settle({ ...state, merit: kitLevel.meritTotal }).state;
-  assert.equal(economy.pendingKitChoices(promoted), 1);
-  assert.deepEqual(economy.chooseStarterKit(promoted, other.id).starterKits, [kit.id, other.id]);
+test("Starter Kits are retired: none is offered, and a kit an older career chose owns nothing by itself", () => {
+  assert.ok(packs.levelTrack.levels.every((entry) => entry.rewards.every((reward) => reward.kind !== "starter-kit-choice")), "no level offers a kit");
+  assert.equal("chooseStarterKit" in economy, false);
+  assert.equal("pendingKitChoices" in economy, false);
+  const chose = { ...fresh(), starterKits: [kit.id] };
+  assert.deepEqual(economy.ownedCards(chose), economy.ownedCards(fresh()), "the kit's list is read by the migration only");
+  assert.equal(economy.unlockSource(kit.cards[0].catalogId).kind, "standard", "a retired kit is nobody's source");
+  for (const series of economy.seriesStatus(chose)) assert.ok(!series.id.startsWith("kit-"), series.id);
 });
 
 test("unlockEverything owns every card, Character and Boss and pays nothing", () => {
@@ -214,8 +208,8 @@ test("after the last level every meritPerReward pays a bonus reward", () => {
 // ---- Tables -------------------------------------------------------------------------------
 
 test("the table pool is the sorted union of the seated manifests and always playable", () => {
-  const a = economy.chooseStarterKit(fresh(1), packs.packs.filter((pack) => pack.grant === "choose-one")[0].id);
-  const b = economy.chooseStarterKit(fresh(2), packs.packs.filter((pack) => pack.grant === "choose-one")[1].id);
+  const a = economy.openBooster(withTickets(fresh(1), 1), firstBooster.id).state;
+  const b = economy.openBooster(withTickets(fresh(2), 1), firstBooster.id).state;
   const ab = economy.resolveMatchPool([economy.manifest(a), economy.manifest(b)]);
   assert.deepEqual(ab, economy.resolveMatchPool([economy.manifest(b), economy.manifest(a)]));
   assert.deepEqual(ab, [...ab].sort());
@@ -231,14 +225,13 @@ test("unlock sources explain every locked card, Character and Boss", () => {
   const levelUnlock = level(2).rewards.find((reward) => reward.kind === "unlock-character");
   assert.deepEqual(economy.unlockSource(levelUnlock.catalogId), { kind: "level", level: 2 });
   assert.equal(economy.unlockSource(seriesFighter(firstBooster).catalogId).kind, "series");
-  assert.equal(economy.unlockSource(kit.cards[0].catalogId).kind, "starter-kit");
 });
 
 // ---- Import / merge -----------------------------------------------------------------------
 
 test("importing merges and never loses progress", () => {
   const local = economy.openBooster(withTickets(fresh(5), 2), firstBooster.id).state;
-  const other = economy.applyMatchResult(economy.chooseStarterKit(fresh(6), kit.id), receipt()).state;
+  const other = economy.applyMatchResult(economy.openBooster(withTickets(fresh(6), 1), firstBooster.id).state, receipt()).state;
   const merged = economy.mergeCareers(local, other);
   for (const id of [...economy.ownedCards(local), ...economy.ownedCards(other)]) assert.ok(economy.ownedCards(merged).has(id));
   assert.equal(merged.merit, Math.max(local.merit, other.merit));
@@ -263,17 +256,17 @@ test("the store creates a profile on first use, saves with a checksum and keeps 
   assert.equal(first.status, "career");
   const record = JSON.parse(storage.getItem(CAREER_KEY));
   assert.equal(record.checksum, crc32(JSON.stringify(record.data)));
-  store.chooseStarterKit(kit.id);
+  store.setOpenDojo(true);
   assert.ok(storage.getItem(CAREER_BACKUP_KEY), "the previous good state is backed up");
-  assert.deepEqual(JSON.parse(storage.getItem(CAREER_BACKUP_KEY)).data.starterKits, []);
-  assert.deepEqual(storeOn(storage).get().state.starterKits, [kit.id], "a new page load reads the saved career");
+  assert.equal(JSON.parse(storage.getItem(CAREER_BACKUP_KEY)).data.openDojo, false);
+  assert.equal(storeOn(storage).get().state.openDojo, true, "a new page load reads the saved career");
 });
 
 test("a corrupt primary is restored from the backup", () => {
   const storage = memoryStorage();
   const store = storeOn(storage);
   store.get();
-  store.chooseStarterKit(kit.id);
+  store.setOpenDojo(true);
   storage.setItem(CAREER_KEY, "{not json");
   const reloaded = storeOn(storage).get();
   assert.equal(reloaded.restoredFromBackup, true);
@@ -326,9 +319,9 @@ test("card sets and Dojo Record codes round-trip, and damaged codes are refused"
 test("importing a code into the store merges into the current career", async () => {
   const store = storeOn(memoryStorage());
   store.get();
-  const other = economy.applyMatchResult(economy.chooseStarterKit(fresh(9), kit.id), receipt()).state;
+  const other = { ...economy.applyMatchResult(fresh(9), receipt()).state, starterKits: [kit.id] };
   const { after } = await store.importCode(await exportCode(other));
-  assert.ok(after.starterKits.includes(kit.id));
+  assert.ok(after.starterKits.includes(kit.id), "an older career's kit is kept on the record");
   assert.ok(after.merit >= other.merit);
 });
 
@@ -403,7 +396,8 @@ test("a Care Package match with the Forge Five in its Market pays, notes the ass
   // A loaned card, a forged card and a printed one played: only the printed one earns a card stamp.
   const play = (cardId) => ({ kind: "action", action: { type: "play-card", playerId: 0, cardId } });
   const played = cardsPlayed({ setup: session.setup, game: session.game, decisions: [play(loaned[0]), play(`${spec.catalogId}#1`), play(printed.instanceId)] }, 0);
-  assert.deepEqual(played, { [printed.catalogId]: 1 }, "only the printed card counts");
+  // The table names no printing, so it is a new Second Printing match (cut-over M12): the stamp is filed under its SP: key.
+  assert.deepEqual(played, { [`SP:${printed.catalogId}`]: 1 }, "only the printed card counts");
   for (let step = 0; step < 20000 && !session.over; step += 1) {
     if (!session.humanToAct()) { session.stepBots(200); continue; }
     if (session.game.pendingChoice) session.choose(session.game.defaultChoice().optionId);

@@ -4,7 +4,7 @@
 import type { FinishedSeat } from "./finished-bouts.ts";
 import type { Edition } from "./editions.ts";
 import { knockoutHp, opponentSeat } from "./spare-uniform.ts";
-import { FIGHTERS, afterBout, cardName, equipmentFor, keyedRng, seatPosition, stepUp } from "./run-kit.ts";
+import { FIGHTERS, afterBout, cardName, RUN_EQUIPMENT, keyedRng, seatPosition, stepUp } from "./run-kit.ts";
 import { addUnique, findSpace, unique, witnessesAvailable } from "./story-board-gen.ts";
 import { STORY, actById, campaignById, deskItem, pathCampaigns, type ActElite } from "./story-mode-data.ts";
 import { RULES, addFlag, cardAt, dealtKey, deskItemsAvailable, grantDeskItem, pin } from "./story-run-state.ts";
@@ -144,7 +144,7 @@ function eliteDrop(run: StoryRun, story: StoryProgress, spaceId: string, facts: 
     const given = grantDeskItem(run, story, item.id);
     return { run: { ...given.run, notice: { title: "Desk Item filed", text: `${item.name}. ${item.flavor}` } }, story: given.story };
   }
-  const key = rng.pick(equipmentFor(run.edition))!.catalogId;
+  const key = rng.pick(RUN_EQUIPMENT)!.catalogId;
   const notice = { title: "Elite reward", text: `Locker Key: ${cardName(key)}. You start every bout with it equipped.` };
   return { run: { ...run, equipment: [...run.equipment, key], notice }, story };
 }

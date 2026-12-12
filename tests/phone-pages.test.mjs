@@ -86,7 +86,8 @@ test("the Collection is one folder with the Pack Counter first, and how Merit is
   assert.match(page, /const COLLECTION_TAB_IDS: CollectionTab\[\] = \["packs", "supply", "record", "unlocks", "cards", "wardrobe"\]/);
   // The Pack Counter is the first thing in the first tab (decision 255); the Supply Cabinet keeps its foil desk under it (257).
   const packs = page.slice(page.indexOf('{tab === "packs" && <>'), page.indexOf('{tab === "supply" && <>'));
-  assert.ok(packs.indexOf("<PackCounter") < packs.indexOf("<StarterKitBanner"));
+  assert.ok(packs.indexOf("<PackCounter") > 0 && packs.indexOf("<PackCounter") < packs.indexOf("<RecentCards"), "the Pack Counter leads the tab");
+  assert.doesNotMatch(page, /StarterKit|TodaysFiling/, "no Starter Kit requisition and no second Card of the Day (Home has it)");
   assert.match(page, /\{tab === "supply" && <>\s*\{!summary\.readOnly && <SupplyCabinet state=\{state\} \/>\}\s*<FoilDrawDesk \/>/);
   // One tap from the page head: turn to the Dojo Record and unfold the table there.
   assert.match(page, /className="text-link collection-earn-link" onClick=\{showEarning\}>How Merit is earned/);

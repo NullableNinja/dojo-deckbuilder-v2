@@ -5,8 +5,10 @@ import { matchEdition } from "./match-edition";
 import { useEffect, useMemo, useState } from "react";
 import cardsJson from "./data/cards.json";
 import { artistUrl, fighterIllustrationUrl } from "./card-art";
-import { cleanName, decodeInvite, decodePostcard, encodeInvite, friendSetup, newDuelId, INVITE_PREFIX, POSTCARD_PREFIX, type FriendMeta, type Invite, type Orders } from "./friend-duel.ts";
-import { fileDuel, useDuelEntries } from "./friend-store.ts";
+import { cleanName, decodeInvite, decodePostcardOutcome, encodeInvite, inviteRetired, friendSetup, newDuelId, INVITE_PREFIX, POSTCARD_PREFIX, type FriendMeta, type Invite, type Orders } from "./friend-duel.ts";
+import { fileDuel, removeDuel, useDuelEntries } from "./friend-store.ts";
+import { RetiredMatchNotice } from "./retired-match-notice";
+import { useRetiredCodes } from "./use-retired-codes.ts";
 import { queueLaunch } from "./launch-queue.ts";
 import { newSeed, type SavedSession } from "./engine-session.ts";
 import { navigate, serializeRoute } from "./routing";
@@ -75,6 +77,7 @@ function Desk() {
   const [status, setStatus] = useState("");
   const [paste, setPaste] = useState("");
   const duels = useDuelEntries();
+  const retired = useRetiredCodes(duels.map((duel) => duel.code));
   const startHotseat = () => {
     const id = newDuelId();
     const setup = friendSetup({ seed: newSeed(), fighters: [p1, p2], rulesVersion: RULES_VERSION, id, kind: "hotseat", edition: matchEdition("friend") });
@@ -126,6 +129,7 @@ function Desk() {
     {duels.length > 0 && <section className="friend-duels" aria-labelledby="duels-title">
       <h2 id="duels-title">Your postcard duels</h2>
       <ol>{duels.map((duel) => {
+        if (retired.has(duel.code)) return <li key={duel.id}><RetiredMatchNotice action={{ label: "Remove", onClick: () => removeDuel(duel.id), ariaLabel: `Remove the duel ${duel.names[0]} vs ${duel.names[1]}` }} /></li>;
         const label = duel.status === "your-move" ? "Your move" : duel.status === "their-move" ? `Waiting on ${duel.names[1 - duel.mySeat]}` : duel.status === "invited" ? "Invite sent" : duel.winner === duel.mySeat ? "You won" : "Finished";
         return <li key={duel.id}><button type="button" onClick={() => navigate({ page: "duel", code: duel.code })}>
           <span className={`friend-duel-status is-${duel.status}`}>{label}</span>
@@ -160,8 +164,16 @@ function Challenge({ invite, code }: { invite: Invite; code: string }) {
   </section>;
 }
 
+/** A retired First Printing invite or postcard (app/retired-match.ts): the one message, and Remove when this device
+ * lists the duel, which takes it off the list and goes back to the desk. */
+function RetiredPostcard({ code }: { code: string }) {
+  const listed = useDuelEntries().filter((duel) => duel.code === code);
+  const remove = () => { for (const duel of listed) removeDuel(duel.id); navigate({ page: "duel" }); };
+  return <RetiredMatchNotice action={listed.length ? { label: "Remove", onClick: remove, ariaLabel: "Remove this duel from this device" } : undefined} />;
+}
+
 export default function FriendsPage({ code }: { code?: string }) {
-  const [state, setState] = useState<{ kind: "invite"; invite: Invite } | { kind: "bad" } | { kind: "loading" } | null>(code ? { kind: "loading" } : null);
+  const [state, setState] = useState<{ kind: "invite"; invite: Invite } | { kind: "bad" } | { kind: "retired" } | { kind: "loading" } | null>(code ? { kind: "loading" } : null);
   const duels = useDuelEntries();
   useEffect(() => {
     if (!code) { setState(null); return; }
@@ -173,11 +185,12 @@ export default function FriendsPage({ code }: { code?: string }) {
         if (!live) return;
         // Your own invite: nothing to accept, go back to the desk.
         if (invite && duels.some((duel) => duel.id === invite.id && duel.status === "invited" && duel.mySeat === 0)) { navigate({ page: "duel" }); return; }
-        setState(invite ? { kind: "invite", invite } : { kind: "bad" });
+        setState(!invite ? { kind: "bad" } : inviteRetired(invite) ? { kind: "retired" } : { kind: "invite", invite });
         return;
       }
-      const card = await decodePostcard(code);
+      const card = await decodePostcardOutcome(code);
       if (!live) return;
+      if (card === "retired") { setState({ kind: "retired" }); return; }
       if (!card) { setState({ kind: "bad" }); return; }
       // The device that sent this card keeps its own seat; anyone else takes the seat it is addressed to.
       const known = duels.find((duel) => duel.id === card.meta.id);
@@ -192,6 +205,7 @@ export default function FriendsPage({ code }: { code?: string }) {
     <header className="page-hero"><div><span className="eyebrow">Friendly bouts · no payroll, all glory</span><h1 id="friends-title">Fight a friend</h1><HeroIntro>{intro}</HeroIntro></div>{code && <button type="button" className="button ghost" onClick={() => navigate({ page: "duel" })}>Friends desk</button>}</header>
     {state?.kind === "loading" && <p className="replay-quiet">Opening the envelope…</p>}
     {state?.kind === "bad" && <p className="replay-error">That link could not be opened. It may be cut short, or from a different version of the rules.</p>}
+    {state?.kind === "retired" && <RetiredPostcard code={code!} />}
     {state?.kind === "invite" && <Challenge invite={state.invite} code={code!} />}
     {!code && <Desk />}
   </main>;

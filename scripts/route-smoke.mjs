@@ -13,7 +13,7 @@ const EXPECT = {
   home: { text: /Department Bulletin/ },
   story: { selector: ".saga-arcs, .saga-screen, .story-mode" },
   play: { text: /Quick Duel|Play/ },
-  cards: { selector: ".sp-tile, .library-card", count: 6 },
+  cards: { selector: ".sp-tile", count: 6 },
   collection: { text: /Collection|collection/ },
   forge: { text: /Forge/ },
   ladder: { text: /Ladder/ },

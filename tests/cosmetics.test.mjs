@@ -79,3 +79,13 @@ test("every board token ink has its paint in the token stylesheet", () => {
   const css = readFileSync(new URL("../app/board-token.css", import.meta.url), "utf8");
   for (const tone of TONES) assert.match(css, new RegExp(`\\.bt-${tone}\\s*\\{`), `.bt-${tone} is painted`);
 });
+
+test("a retired title (the Classic Curator: its booster series are no longer offered) is listed only for a player who holds it", async () => {
+  const { listedFor } = await import("../app/cosmetics.ts");
+  const retired = ALL.filter((item) => item.retired);
+  assert.ok(retired.some((item) => item.printing === "first-printing"), "the Classic Curator is retired, by data");
+  for (const item of retired) assert.equal(listedFor(item, 30), false, `${item.id} is not offered as a locked item`);
+  const held = { complete: new Set(), printings: new Set(["first-printing"]) };
+  for (const item of retired.filter((entry) => entry.printing)) assert.equal(isUnlocked(item, 1, NO_KATA, NO_JOBS, held), true, `${item.id} stays with a career that earned it`);
+  assert.ok(ALL.filter((item) => !item.retired && !item.entitlement).every((item) => listedFor(item, 1)), "everything else is listed, locked or not");
+});

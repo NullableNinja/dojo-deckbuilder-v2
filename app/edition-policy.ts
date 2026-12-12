@@ -1,30 +1,23 @@
-// The edition policy: which printing each activity deals, decided in one place from content/edition-policy.json.
-// One switch moves the game: `secondPrintingPlayable`. While it is false every match deals the First Printing (the
-// Card Library already opens on the Second Printing). When it is true, each activity follows its rule:
-// - "player": the player's printing, which is the main printing (the First Printing is retired: no pick, no
-//   Clearance Level unlock; cut-over M11);
-// - "main": the main printing for everyone (shared tables such as the Daily Bout);
-// - "first-printing": always the First Printing (Kata Problems, and activities whose content still names First
-//   Printing cards; `waitsFor` names their item in docs/second-printing-backlog.md).
-// Whatever the rule, a mode the policy does not list for the Second Printing (`secondPrintingModes`), that its engine
-// cannot play (engine/second-printing-modes.mjs), or that still waits for cards to run (`secondPrintingWaits`, generated
-// into content/editions/second-printing/modes.json: a Boss fight waits for its whole ladder) deals the First Printing:
-// there is no "First Printing cards with v1.7 modules" preview any more.
+// The edition policy: which printing new matches deal, decided in one place from content/edition-policy.json. One
+// printing is dealt (cut-over M12): every activity deals the main printing (`mainEdition`), there is no pick and no
+// Clearance Level unlock, and an activity's `rule` ("player" or "main") only records whether it once followed the
+// player's pick. The switch `secondPrintingPlayable` stays for tests and previews: off, every match would deal the
+// First Printing. A mode the policy does not list for the main printing (`secondPrintingModes`), that its engine cannot
+// play (engine/second-printing-modes.mjs), or that still waits for cards to run (`secondPrintingWaits`, generated into
+// content/editions/second-printing/modes.json) falls back to the First Printing; every mode a new match deals is listed.
 // Saves, replays and postcards never ask: a session replays in the printing stamped on its setup (editionOf).
-// Pure and framework-free, so Node tests can decide every activity with the switch off and on.
+// Pure and framework-free, so Node tests can decide every activity.
 import policyJson from "../content/edition-policy.json" with { type: "json" };
 import modesJson from "../content/editions/second-printing/modes.json" with { type: "json" };
 import { secondPrintingEngineRuns } from "../engine/second-printing-modes.mjs";
 import type { Edition } from "./editions.ts";
 
-export type EditionRule = "player" | "main" | "first-printing";
+export type EditionRule = "player" | "main";
 export type ActivityPolicy = { label: string; rule: EditionRule; note?: string; waitsFor?: string };
 export type EditionPolicy = {
   secondPrintingPlayable: boolean;
   /** The printing matches deal once the Second Printing is playable. */
   mainEdition: Edition;
-  /** The printing the Card Library opens on. */
-  libraryEdition: Edition;
   /** Session modes new matches may deal in the Second Printing; any other mode deals the First Printing. */
   secondPrintingModes: string[];
   /**
@@ -36,30 +29,15 @@ export type EditionPolicy = {
   activities: Record<string, ActivityPolicy>;
 };
 export type Activity = keyof typeof policyJson.activities;
-/** What the policy needs to know about the player: their printing pick and whether the First Printing is cleared. */
-export type PlayerPrinting = { pick?: Edition | null; firstPrintingCleared: boolean };
+/** The player, as older callers still pass them: no longer read, since the printing pick is retired (cut-over M12). */
+export type PlayerPrinting = { pick?: Edition | null; firstPrintingCleared?: boolean };
 
 export const EDITION_POLICY: EditionPolicy = { ...(policyJson as EditionPolicy), secondPrintingWaits: modesJson.waitsFor };
 export const ACTIVITIES = Object.keys(policyJson.activities) as Activity[];
 const FIRST: Edition = "first-printing";
-const ANYONE: PlayerPrinting = { pick: null, firstPrintingCleared: true };
 
 /** The printing a new match deals when nobody has picked one: the main printing once playable, else the First Printing. */
 export const defaultMatchEdition = (policy: EditionPolicy = EDITION_POLICY): Edition => policy.secondPrintingPlayable ? policy.mainEdition : FIRST;
-
-/** Whether the player's own matches may deal this printing: only the one printing matches deal (the pick is retired). */
-export function printingOpen(edition: Edition, _player: PlayerPrinting, policy: EditionPolicy = EDITION_POLICY) {
-  return edition === defaultMatchEdition(policy);
-}
-
-/** Why a printing cannot be dealt in the player's own matches: it is retired or not playable yet, or null. */
-export function printingLock(edition: Edition, player: PlayerPrinting, policy: EditionPolicy = EDITION_POLICY): "not-playable" | "retired" | null {
-  if (printingOpen(edition, player, policy)) return null;
-  return edition === FIRST ? "retired" : "not-playable";
-}
-
-/** The printing the player's own matches deal: the one printing matches deal. An older stored pick is ignored. */
-export const playerEdition = (_player: PlayerPrinting, policy: EditionPolicy = EDITION_POLICY): Edition => defaultMatchEdition(policy);
 
 /** What a Second Printing mode still waits for before new matches can deal it (empty: nothing). */
 export const secondPrintingWaitsFor = (mode: string, policy: EditionPolicy = EDITION_POLICY): string[] => policy.secondPrintingWaits?.[mode] ?? [];
@@ -74,16 +52,10 @@ export const secondPrintingRuns = (mode: string, policy: EditionPolicy = EDITION
 /** The printing a match in this mode deals, given the printing its activity asked for. */
 export const editionForMode = (edition: Edition, mode: string, policy: EditionPolicy = EDITION_POLICY): Edition => edition === "second-printing" && !secondPrintingRuns(mode, policy) ? FIRST : edition;
 
-/** The printing an activity deals, in a session mode (Quick Duel unless said). Unknown activities follow the player. */
-export function editionFor(activity: Activity, player: PlayerPrinting = ANYONE, policy: EditionPolicy = EDITION_POLICY, mode = "quick-duel"): Edition {
-  const rule = policy.activities[activity]?.rule ?? "player";
-  if (rule === "first-printing") return FIRST;
-  if (rule === "main") return policy.secondPrintingPlayable ? editionForMode(policy.mainEdition, mode, policy) : FIRST;
-  return editionForMode(playerEdition(player, policy), mode, policy);
+/** The printing an activity deals, in a session mode (Quick Duel unless said): the main printing for every activity. */
+export function editionFor(_activity: Activity, _player?: PlayerPrinting, policy: EditionPolicy = EDITION_POLICY, mode = "quick-duel"): Edition {
+  return editionForMode(defaultMatchEdition(policy), mode, policy);
 }
-
-/** The Card Library a #cards address opens: the Library's printing, a bare #cards/<id> included (cut-over M11). */
-export const libraryEditionFor = (_route: { cardId?: string; edition?: Edition }, policy: EditionPolicy = EDITION_POLICY): Edition => policy.libraryEdition;
 
 /** The policy with the switch set (tests, and a preview of what flipping it would do). */
 export const withSwitch = (secondPrintingPlayable: boolean, policy: EditionPolicy = EDITION_POLICY): EditionPolicy => ({ ...policy, secondPrintingPlayable });

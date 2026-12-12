@@ -10,7 +10,8 @@ import secondPrintingStatuses from "../content/editions/second-printing/statuses
 import { applyPosition } from "../engine/positions.mjs";
 import { collectionActive, tableCardPool } from "./career.ts";
 import arenaEffects from "../content/experimental/status-effects.json" with { type: "json" };
-import { editionOf, playsSecondPrintingPack, type Edition } from "./editions.ts";
+import { editionOf, playsSecondPrintingPack, SECOND_PRINTING_PACK, type Edition } from "./editions.ts";
+import { isRetiredSave } from "./retired-match.ts";
 import { DURABILITY } from "./durability.ts";
 import { openingPackSeats, withAllowedAssists } from "./care-package.ts";
 import { assistHouseRules } from "../engine/table-options.mjs";
@@ -250,7 +251,13 @@ const bossConfig = (setup: SessionSetup) => ({
   ...(setup.encounters ? { encounters: setup.encounters } : {}),
 });
 
-/** The First Printing game for a setup (any mode, the Test Arena's variant included). */
+/**
+ * The First Printing game for a setup (any mode, the Test Arena's variant included). The printing is retired (cut-over
+ * M12): a saved First Printing setup never gets here (`restore` refuses it), and a new table that names no printing
+ * deals the Second Printing (`withDefaultPrinting`). Only a NEW setup that asks for it outright reaches this: a First
+ * Printing stamp, the Test Arena variant, or v1.7 modules (the Card Forge's status layer). It goes with the First
+ * Printing engine at M13.
+ */
 function firstPrintingGame(setup: SessionSetup) {
   return createModeGame(clashData(), {
     ...seatsConfig(setup),
@@ -265,6 +272,18 @@ function firstPrintingGame(setup: SessionSetup) {
 function secondPrintingGame(setup: SessionSetup) {
   const { experiments: _modules, printing: _printing, starters, ...table } = setup.table ?? {};
   return createSecondPrintingModeGame(EngineSession.secondPrintingData(starters ?? "second-printing"), { ...seatsConfig(setup), table, ...bossConfig(setup) });
+}
+
+/**
+ * A NEW table that names no printing deals the Second Printing (the First Printing is retired, cut-over M12). Only a
+ * setup that says nothing about its printing is filled in: no edition stamp, no card pack, no Test Arena variant, no
+ * v1.7 modules. Saved setups never come through here unchecked: `EngineSession.restore` and the replay-code decoder
+ * refuse a retired (First Printing) setup first, because an unstamped OLD save means the First Printing.
+ */
+function withDefaultPrinting(setup: SessionSetup): SessionSetup {
+  const table = setup.table;
+  if (setup.edition || setup.variant || table?.printing || table?.experiments?.modules?.length) return setup;
+  return { ...setup, table: { ...table, printing: SECOND_PRINTING_PACK } };
 }
 
 /**
@@ -302,7 +321,8 @@ export class EngineSession {
   /** The Second Printing game data (the runtime pack). Node tests may hand in other Second Printing data. */
   static secondPrintingData: (starters?: StarterRule) => unknown = secondPrintingData;
 
-  constructor(setup: SessionSetup, policy?: BotPolicy) {
+  constructor(requested: SessionSetup, policy?: BotPolicy) {
+    const setup = withDefaultPrinting(requested);
     // A setup without a revision is a new table; one stamped with an older revision plays the game it was set up for.
     const { tableRevision, ...revised } = currentSetup({ ...setup, tableRevision: setup.tableRevision ?? TABLE_REVISION });
     // An assist (the Care Package) never joins a shared or friend match, whatever table asked for it, nor one where a
@@ -318,9 +338,12 @@ export class EngineSession {
     this.game.advanceAutomaticEvents();
   }
 
-  /** Rebuild a saved game by replaying its decisions; null if the save no longer replays. */
+  /**
+   * Rebuild a saved game by replaying its decisions; null if the save no longer replays. A First Printing save is
+   * retired (app/retired-match.ts) and never rebuilds: callers tell it apart from a broken one with `isRetiredSave`.
+   */
   static restore(saved: SavedSession, policy?: BotPolicy): EngineSession | null {
-    if (saved?.format !== 1 || !saved.setup) return null;
+    if (saved?.format !== 1 || !saved.setup || isRetiredSave(saved)) return null;
     try {
       // A save records its pool; an older save without one was played with the full catalog.
       const setup = currentSetup(saved.setup);

@@ -42,6 +42,9 @@ import { SpotlightTour } from "./tour/spotlight-overlay";
 import { FIRST_MATCH_TOUR } from "./tour/tours.ts";
 import { skipOrientation } from "./orientation-launch.ts";
 import { EventVerdict } from "./match-verdicts";
+import { isRetiredSave } from "./retired-match.ts";
+import { PROGRAM_REVISION, PROGRAM_SOURCE, sessionProgramEntry, type ProgramSource } from "./program-entry.ts";
+import { RetiredMatchNotice } from "./retired-match-notice";
 import { DUEL_SAVE_KEY, finishSavedDuel, markUnattended } from "./auto-runner";
 import { liveBout, type LiveOrigin, type ReleaseMode } from "./live-bout.ts";
 import { OneBoutGate } from "./live-bout-gate";
@@ -149,7 +152,9 @@ function clearSaved() {
   try { saveStorage.removeItem(ENGINE_DUEL_STORAGE_KEY); } catch { /* storage blocked: nothing was saved */ }
 }
 
-type Opening = { session: EngineSession | null; finishedAway: boolean; returned?: ReleaseMode; arrivedFinished?: boolean };
+/** `retired`: the match asked for is a retired First Printing match (app/retired-match.ts), so the mat shows the one
+ * message instead of a table; `kept` when it is the mat's own save, which the message's Remove clears. */
+type Opening = { session: EngineSession | null; finishedAway: boolean; returned?: ReleaseMode; arrivedFinished?: boolean; retired?: { kept: boolean } };
 
 /**
  * The session a mat opens with: a launch's new match, a finished save to show its result ("See the result" on the
@@ -160,12 +165,14 @@ type Opening = { session: EngineSession | null; finishedAway: boolean; returned?
  */
 function openingSession(start: QuickDuelStart, options: { rulesVersion: string; table: TableOptions; difficulty: string }): Opening {
   if (start !== "resume") {
+    if (start.restore && isRetiredSave(start.restore)) return { session: null, finishedAway: false, retired: { kept: false } };
     const session = start.restore ? EngineSession.restore(start.restore) : newMatSession(start, { ...options, player: careerStore.get().state?.profileId ?? "" });
     // A finished save opened by "See the result" (the Auto pop-up's card): the player saw the ending already.
     return { session, finishedAway: false, arrivedFinished: Boolean(start.restore && session?.over) };
   }
   const saved = readSaved();
   if (!saved?.setup || saved.setup.rulesVersion !== options.rulesVersion) return { session: null, finishedAway: false };
+  if (isRetiredSave(saved)) return { session: null, finishedAway: false, retired: { kept: true } };
   const released = liveBout().peekReleased(saved);
   if (released) return { session: released.session, finishedAway: false, returned: released.mode };
   const session = EngineSession.restore(saved);
@@ -224,11 +231,18 @@ function QuickDuelMatBody({ start, startKey, rulesVersion, table, difficulty, on
     } catch { /* storage full or blocked: the duel continues unsaved */ }
   };
   useEffect(() => {
+    if (!session && opening.retired) return;
     if (!session) { clearSaved(); onExit(); return; }
     // A new duel is saved before its first move, so a reload during the face-off resumes it (a launched special
     // match, such as a Story Mode bout, would otherwise be lost: its launch request is taken on arrival).
     if (start !== "resume") save(session);
   }, [session]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!session && opening.retired) {
+    const { kept } = opening.retired;
+    return <main className="page-shell shell retired-match-page">
+      <RetiredMatchNotice action={kept ? { label: "Remove", onClick: () => { clearSaved(); onExit(); }, ariaLabel: "Remove this saved match" } : { label: "Back", onClick: onExit }} />
+    </main>;
+  }
   if (!session) return null;
   /**
    * Auto holds every seat its person owns: the bout moves to the pop-up and plays on. If the pop-up cannot take it (it
@@ -305,6 +319,9 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [deskView, setDeskView] = useState<DeskView | null>(null);
   const [inspected, setInspected] = useState<MatCard | null>(null);
+  // The inspected card's Technique Breakdown: the program this session's engine runs for it, the one the Card Library shows.
+  const inspectedEntry = inspected ? sessionProgramEntry(game as unknown as ProgramSource, inspected) : undefined;
+  const inspectedProgram = inspectedEntry ? { effectEntry: inspectedEntry, effectRevision: PROGRAM_REVISION, effectSource: PROGRAM_SOURCE } : {};
   const [logOpen, setLogOpen] = useState(false);
   const moreMenu = useRef<HTMLDetailsElement>(null);
   /** Picking from "More" folds the menu away (left open, it covers Market and Leave the mat) and leaves focus on "More",
@@ -765,7 +782,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
       : <ChoiceDialog game={game} pending={dialogChoice} zones={zonePreview.current} onChoose={choose} />)}
     {offerSheetOpen && <ComboOfferSheet key={offerSheet.offers[0]?.instanceId} sheet={offerSheet} eyebrow="Breakthrough · offered once this match" title="Breakthrough!" prompt={`You performed the pattern of ${offerSheet.offers[0]?.name ?? "a Combo"}. Learn it free now, or close this and open the chip again before it lapses. Once it passes, it is not offered again this match.`} onAnswer={(action) => { setOfferOpen(false); act(action); }} onLater={() => setOfferOpen(false)} />}
     {logOpen && <FightLogDialog transcript={<CommentaryTranscript lines={commentary} />} onClose={() => setLogOpen(false)}>{autoLog ? <AutoLogLines lines={autoLog} /> : log.map((line, index) => <li key={`${index}-${line}`}>{line}</li>)}</FightLogDialog>}
-    {inspected && <Suspense fallback={null}><CardInspector card={inspected as never} imageUrl={artistUrl(inspected) ?? cardPlaceholderUrl} face={isDigitalCard(inspected) ? <CardPicture card={inspected} lazy={false} price /> : inspected.cardType === "Character" ? <CharacterCard fighter={inspected as unknown as CharacterCardData} lazy={false} /> : undefined} edition={isDigitalCard(inspected) ? "second-printing" : undefined} saved={false} positionLabel="Quick Duel card" onToggleSaved={() => undefined} onClose={() => setInspected(null)} /></Suspense>}
+    {inspected && <Suspense fallback={null}><CardInspector card={inspected as never} imageUrl={artistUrl(inspected) ?? cardPlaceholderUrl} face={isDigitalCard(inspected) ? <CardPicture card={inspected} lazy={false} price /> : inspected.cardType === "Character" ? <CharacterCard fighter={inspected as unknown as CharacterCardData} lazy={false} /> : undefined} edition={isDigitalCard(inspected) ? "second-printing" : undefined} {...inspectedProgram} saved={false} positionLabel="Quick Duel card" onToggleSaved={() => undefined} onClose={() => setInspected(null)} /></Suspense>}
   </main></WearTableContext.Provider></SeatContext.Provider>;
 }
 

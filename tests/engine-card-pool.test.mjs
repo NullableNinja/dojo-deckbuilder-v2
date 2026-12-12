@@ -81,21 +81,21 @@ test("results carry the pool and replays reproduce the pooled game", () => {
   assert.ok(replayMatches(clash, replayGame(data, clash)));
 });
 
-test("an EngineSession records the collection pool in its setup, and save/restore replays it", () => {
+test("a new EngineSession deals the Second Printing, whose Market is every card that runs: the collection pool is recorded as none, and save/restore replays it", () => {
   const original = EngineSession.cardPoolSource;
   EngineSession.cardPoolSource = () => recruitPool;
   try {
+    // A table naming no printing is a new Second Printing match (cut-over M12); the First Printing's collection pool retired with it.
     const session = new EngineSession({ mode: "quick-duel", seed: 31, fighters: [fighters[0].catalogId, fighters[1].catalogId], humanSeats: [], rulesVersion: "test" });
-    assert.deepEqual(session.setup.table.cardPool, recruitPool);
+    assert.equal(session.setup.table.cardPool, null);
     for (let beat = 0; beat < 40 && !session.over; beat += 1) session.stepBots();
     const saved = JSON.parse(JSON.stringify(session.save()));
     EngineSession.cardPoolSource = () => null; // the collection changed (or Open Dojo) after the save
     const restored = EngineSession.restore(saved);
     assert.ok(restored);
-    assert.deepEqual(restored.setup.table.cardPool, recruitPool);
+    assert.equal(restored.setup.table.cardPool, null);
     assert.deepEqual(allIds(restored.game.market), allIds(session.game.market));
     assert.equal(restored.game.round, session.game.round);
-    for (const card of tableCards(restored.game)) assert.ok(!pooled.has(card.deck) || poolSet.has(card.catalogId));
   } finally {
     EngineSession.cardPoolSource = original;
   }
@@ -106,7 +106,7 @@ test("Open Dojo (no pool from the source) plays the full catalog, and old saves 
   EngineSession.cardPoolSource = () => null;
   try {
     const session = new EngineSession({ mode: "quick-duel", seed: 5, fighters: [fighters[2].catalogId, fighters[3].catalogId], humanSeats: [], rulesVersion: "test" });
-    assert.equal(session.setup.table, undefined);
+    assert.equal(session.setup.table.cardPool, null);
     EngineSession.cardPoolSource = () => recruitPool;
     const restored = EngineSession.restore(JSON.parse(JSON.stringify(session.save())));
     assert.deepEqual(allIds(restored.game.marketDeck), allIds(session.game.marketDeck));

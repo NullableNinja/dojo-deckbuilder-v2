@@ -1,5 +1,6 @@
 // The Field Data files, one per printing (scripts/field-data.mjs): framework-free, so the Forge's sparring report and
-// Node tests read the same numbers as the Dossier.
+// Node tests read the same numbers as the Dossier. The Dossier reads only the cards matches deal; the older file stays
+// while the Forge's sparring can still measure a design made on the retired cards (app/forge-sparring.ts).
 import firstPrinting from "./data/field-data.json" with { type: "json" };
 import secondPrinting from "./data/field-data-second-printing.json" with { type: "json" };
 import type { Edition } from "./editions.ts";

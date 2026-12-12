@@ -252,7 +252,7 @@ test("fighters are the chase: all 41 reachable, spread over the track, the four 
 });
 
 test("no dead stretch: every level from 2 to 30 pays something that matters at its level-up", () => {
-  const matters = new Set(["unlock-mode", "unlock-character", "unlock-boss", "forge-slot", "gold-star", "unlock-edition", "unlock-booster", "starter-kit-choice"]);
+  const matters = new Set(["unlock-mode", "unlock-character", "unlock-boss", "forge-slot", "gold-star", "unlock-edition", "unlock-booster"]);
   for (const entry of economy.levels.slice(1)) {
     const big = entry.rewards.filter((reward) => matters.has(reward.kind) || (reward.kind === "cosmetic" && reward.id?.startsWith("card-back:level")));
     assert.ok(big.length > 0, `Level ${entry.level} has a big moment`);

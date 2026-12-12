@@ -6,7 +6,6 @@ import { useState, type KeyboardEvent } from "react";
 import { careerStore, economy, TICKET, type CareerState, type SeriesStatus } from "./career";
 import { plural } from "./career-labels";
 import { collectionSeriesName, entryFor, imageFor, useCollectionFaces, CollectionCardArt } from "./collection-shelf";
-import type { Edition } from "./editions";
 import { PackCeremony } from "./pack-ceremony";
 import { packReveal, type PackReveal } from "./pack-reveal";
 import { PaperBag } from "./paper-bag";
@@ -74,10 +73,10 @@ function SeriesPicker({ series, chosen, onChoose }: { series: SeriesStatus[]; ch
   </div>;
 }
 
-export function PackCounter({ edition, series, state, readOnly }: { edition: Edition; series: SeriesStatus[]; state: CareerState; readOnly: boolean }) {
+export function PackCounter({ series, state, readOnly }: { series: SeriesStatus[]; state: CareerState; readOnly: boolean }) {
   const [chosenId, setChosenId] = useState(readSeries);
   const [opened, setOpened] = useState<Opened | null>(null);
-  const faces = useCollectionFaces(edition);
+  const faces = useCollectionFaces();
   const toast = usePaperToast();
   const fallback = series.find((entry) => entry.unlocked && !entry.complete) ?? series.find((entry) => !entry.complete) ?? series[0];
   const chosen = series.find((entry) => entry.id === chosenId) ?? fallback;
