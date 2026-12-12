@@ -4,7 +4,7 @@
 import { useEffect, useRef } from "react";
 import { encodeDesign, type ForgeDesign } from "./card-forge";
 import { shortCode } from "./forge-code";
-import { serialLabel, type BinderEntry } from "./forge-binder";
+import { pictureUrlOf, postcardKey, serialLabel, type BinderEntry } from "./forge-binder";
 import { drawPostcard } from "./forge-postcard";
 import type { ShareActions } from "./forge-card-screen";
 import type { ToastInput } from "./paper-toast-context";
@@ -28,8 +28,7 @@ export function useForgeSharing(entry: BinderEntry | null, pictures: Record<stri
   /** The postcard PNG for a saved card, or null when this browser cannot draw it. */
   const postcardFile = async (card: BinderEntry, url: string) => {
     try {
-      const picture = card.design.picture?.startsWith("idb:") ? pictures[card.design.picture.slice(4)] ?? null : card.design.picture ?? null;
-      const blob = await drawPostcard(card.design, { pictureUrl: picture, serial: serialLabel(card.serial), link: url });
+      const blob = await drawPostcard(card.design, { pictureUrl: pictureUrlOf(card.design.picture, pictures), serial: serialLabel(card.serial), link: url });
       return new File([blob], fileName(card.design.name), { type: "image/png" });
     } catch { return null; }
   };
@@ -37,7 +36,7 @@ export function useForgeSharing(entry: BinderEntry | null, pictures: Record<stri
   // ahead while the card's screen is open and kept for the card it shows.
   const postcard = useRef<Drawn | null>(null);
   const postcardFor = (card: BinderEntry, url: string) => {
-    const key = `${url}|${card.serial}|${card.design.picture ?? ""}`;
+    const key = postcardKey(card, url, pictures);
     if (postcard.current?.key !== key) {
       const drawn: Drawn = { key, drawing: postcardFile(card, url) };
       drawn.drawing.then((file) => { drawn.file = file; });

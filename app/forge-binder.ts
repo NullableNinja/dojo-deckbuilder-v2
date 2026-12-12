@@ -51,6 +51,10 @@ export const emptyBinder = (): Binder => ({ v: 3, nextSerial: 1, designs: [], fi
 export const serialLabel = (serial: number) => `No. ${String(serial).padStart(4, "0")}`;
 export const pictureRef = (uid: string) => `idb:${uid}`;
 export const isPictureRef = (picture: string | null | undefined): picture is string => typeof picture === "string" && picture.startsWith("idb:");
+/** The picture a design shows: its stored picture once loaded (`pictures`, by uid), an inline one, or null. */
+export const pictureUrlOf = (picture: string | null | undefined, pictures: Record<string, string>) => isPictureRef(picture) ? pictures[picture.slice(4)] ?? null : picture ?? null;
+/** What a saved card's postcard is drawn from: its link, its serial and its picture. */
+export const postcardKey = (entry: Pick<BinderEntry, "serial" | "design">, url: string, pictures: Record<string, string>) => `${url}|${entry.serial}|${pictureUrlOf(entry.design.picture, pictures) ?? ""}`;
 
 /** A new uid that is not in `taken`. `random` returns [0, 1): the browser passes a crypto-backed one, tests a seeded one. */
 export function newUid(random: () => number, taken: Iterable<string> = []): string {
@@ -239,8 +243,9 @@ export function restoreDesign(binder: Binder, { entry, index, fiveIndex }: Remov
   const designs = [...binder.designs];
   designs.splice(Math.min(index, designs.length), 0, entry);
   const five = activeFive(binder, slots);
+  const waiting = binder.five.slice(five.length);
   if (fiveIndex >= 0 && five.length < Math.min(slots, FIVE_MAX)) five.splice(Math.min(fiveIndex, five.length), 0, entry.uid);
-  return { ...binder, designs, five };
+  return { ...binder, designs, five: [...five, ...waiting] };
 }
 
 // ---------- The Forge Five ----------
@@ -252,16 +257,20 @@ export type FiveToggle = "added" | "removed" | "full";
  * offers the swap sheet. `slots` is how many Forge Five slots the player has opened (app/forge-five.ts).
  */
 export function toggleFive(binder: Binder, uid: string, slots: number): { binder: Binder; result: FiveToggle } {
-  if (binder.five.includes(uid)) return { binder: { ...binder, five: binder.five.filter((other) => other !== uid) }, result: "removed" };
+  if (activeFive(binder, slots).includes(uid)) return { binder: { ...binder, five: binder.five.filter((other) => other !== uid) }, result: "removed" };
   if (!binder.designs.some((entry) => entry.uid === uid)) return { binder, result: "full" };
   if (activeFive(binder, slots).length >= Math.min(slots, FIVE_MAX)) return { binder, result: "full" };
   return { binder: { ...binder, five: [...activeFive(binder, slots), uid] }, result: "added" };
 }
 
-/** Put `inUid` in the slot `outUid` holds. */
+/**
+ * Put `inUid` in the slot `outUid` holds. A card waiting beyond the open slots (starred when more slots were open)
+ * trades places with it, so the card it replaces waits instead.
+ */
 export function swapFive(binder: Binder, outUid: string, inUid: string): Binder {
-  if (!binder.five.includes(outUid) || binder.five.includes(inUid) || !binder.designs.some((entry) => entry.uid === inUid)) return binder;
-  return { ...binder, five: binder.five.map((uid) => uid === outUid ? inUid : uid) };
+  const from = binder.five.indexOf(outUid), to = binder.five.indexOf(inUid);
+  if (from < 0 || (to >= 0 && to < from) || !binder.designs.some((entry) => entry.uid === inUid)) return binder;
+  return { ...binder, five: binder.five.map((uid) => uid === outUid ? inUid : uid === inUid ? outUid : uid) };
 }
 
 /** Move a Forge Five card one slot earlier (-1) or later (+1). */
