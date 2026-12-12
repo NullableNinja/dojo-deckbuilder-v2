@@ -6,7 +6,7 @@ import { createHash } from "node:crypto";
 import test from "node:test";
 import { EngineSession } from "../app/engine-session.ts";
 import { clashData } from "../app/clash-engine.ts";
-import { AUTO_STYLES, autoStyleById } from "../app/auto-styles.ts";
+import { AUTO_STYLES, autoStyleById, ladderHabitsOf } from "../app/auto-styles.ts";
 import { coachedPolicy, difficultyPolicy, validateGamePlan } from "../engine/difficulty.mjs";
 import { validateAutoStyles } from "../engine/seat-control.mjs";
 import { measureStyles, signatureChecks } from "../scripts/auto-styles-report.mjs";
@@ -24,6 +24,19 @@ test("the styles file validates: five styles, a default, gauges and habits a gam
   const text = JSON.stringify(AUTO_STYLES.styles.map((style) => style.habits));
   assert.doesNotMatch(text, /DDB-|catalogId|instanceId/, "styles never name a card or fighter");
   assert.ok(validateAutoStyles({ ...AUTO_STYLES, default: "nope" }).length > 0);
+});
+
+test("Ladder habits are laid over a style's own on the Corporate Ladder only, and validate like habits", () => {
+  for (const style of AUTO_STYLES.styles) {
+    assert.deepEqual(ladderHabitsOf(style), { ...style.habits, ...style.ladderHabits }, style.id);
+    assert.deepEqual(validateGamePlan(ladderHabitsOf(style)), [], style.id);
+  }
+  // Defensive keeps its own Market off the Ladder (npm run auto:styles); on the Ladder it buys armour first, guard light.
+  const defensive = autoStyleById("defensive");
+  assert.ok(defensive.habits.marketWeights.guard > ladderHabitsOf(defensive).marketWeights.guard);
+  assert.ok(ladderHabitsOf(defensive).marketWeights.equipment >= 1);
+  const bad = { ...AUTO_STYLES, styles: AUTO_STYLES.styles.map((style) => (style.id === "defensive" ? { ...style, ladderHabits: { defendFrom: 9 } } : style)) };
+  assert.ok(validateAutoStyles(bad).some((error) => /ladderHabits/.test(error)));
 });
 
 test("the new habits refuse values outside their ranges", () => {
