@@ -234,7 +234,7 @@ export function chooseIncident(run: FieldRun, index: number): FieldRun {
   if (run.status !== "active" || !incident || !choice) return run;
   let effects: Dealt = choice.effects;
   let outcome = choice.summary;
-  if (effects.gamble) ({ effects, outcome } = settleGamble(effects, rngFor(run, run.stop, 7).next() < effects.gamble.chance));
+  if (effects.gamble) ({ effects, outcome } = settleGamble(effects, rngFor(run, run.stop, 7).next() < effects.gamble.chance, runEdition(run)));
   const next = applyEffects({ ...run, eventsSeen: [...(run.eventsSeen ?? []), incident.id] }, effects);
   return advance({ ...next, notice: { at: run.stop + 1, title: `${incident.title}: ${choice.label}`, text: outcome.endsWith(".") ? outcome : `${outcome}.` } });
 }
