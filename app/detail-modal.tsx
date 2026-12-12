@@ -1,8 +1,8 @@
 // The shared paper modal: focus trap, Escape, scroll lock and focus restoration. The "sheet" variant rises from the
 // bottom edge on phones (a bottom sheet) and stays a centred modal on wider screens.
 import { useEffect, useRef, type ReactNode } from "react";
-import { createPortal } from "react-dom";
 import { useShellHold } from "./shell-busy-hooks";
+import { LAYER, TopLayer } from "./top-layer";
 
 export function DetailModal({ eyebrow, title, children, onClose, accent = "red", variant, closeLabel = "Close details" }: { eyebrow: string; title: string; children: ReactNode; onClose: () => void; accent?: "red" | "green" | "gold"; variant?: "sheet"; closeLabel?: string }) {
   useShellHold("modal");
@@ -30,5 +30,5 @@ export function DetailModal({ eyebrow, title, children, onClose, accent = "red",
     window.addEventListener("keydown", close);
     return () => { document.body.style.overflow = previous; window.removeEventListener("keydown", close); previouslyFocused?.focus({ preventScroll: true }); };
   }, []);
-  return createPortal(<div className={`modal-backdrop${variant ? ` modal-backdrop--${variant}` : ""}`} role="presentation" onMouseDown={(event) => event.target === event.currentTarget && onClose()}><article ref={modalRef} className={`detail-modal paper-stack accent-${accent}${variant ? ` detail-modal--${variant}` : ""}`} role="dialog" aria-modal="true" aria-labelledby="detail-modal-title"><i className="modal-burst" aria-hidden="true" /><button autoFocus className="modal-close" onClick={onClose} aria-label={closeLabel}>×</button><span className="eyebrow">{eyebrow}</span><h2 id="detail-modal-title">{title}</h2>{children}</article></div>, document.body);
+  return <TopLayer rank={LAYER.page}><div className={`modal-backdrop${variant ? ` modal-backdrop--${variant}` : ""}`} role="presentation" onMouseDown={(event) => event.target === event.currentTarget && onClose()}><article ref={modalRef} className={`detail-modal paper-stack accent-${accent}${variant ? ` detail-modal--${variant}` : ""}`} role="dialog" aria-modal="true" aria-labelledby="detail-modal-title"><i className="modal-burst" aria-hidden="true" /><button autoFocus className="modal-close" onClick={onClose} aria-label={closeLabel}>×</button><span className="eyebrow">{eyebrow}</span><h2 id="detail-modal-title">{title}</h2>{children}</article></div></TopLayer>;
 }

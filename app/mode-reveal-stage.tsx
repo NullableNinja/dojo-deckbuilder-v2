@@ -9,7 +9,6 @@
 //   Reduced motion: no drop, shake, tear or flight; a calm card "New: <mode>" with Go and Later.
 //   Screen readers: one polite announcement per reveal; the card is a labelled modal dialog with focus kept inside.
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { createPortal } from "react-dom";
 import { useCareer } from "./use-career";
 import { fighterPortraitUrl } from "./card-art";
 import { cardMotionDisabled } from "./card-motion";
@@ -25,6 +24,7 @@ import { useShellHold } from "./shell-busy-hooks";
 import { PLACES, SHELL_TABS, placeRoute } from "./site-navigation";
 import type { SiteRoute } from "./routing";
 import "./mode-reveal.css";
+import { LAYER, TopLayer } from "./top-layer";
 
 const readRecord = () => { try { return parseRevealRecord(saveStorage.getItem(REVEAL_KEY)); } catch { return null; } };
 const writeRecord = (record: RevealRecord) => {
@@ -172,7 +172,7 @@ function RevealStage({ queue, onFile, onGo, onDone }: StageProps) {
   };
 
   const torn = stage === "tear" || stage === "ready" || stage === "fly";
-  return createPortal(<div className={`mode-reveal is-${stage}${still ? " is-still" : ""}`} role="dialog" aria-modal="true" aria-labelledby="mode-reveal-title" aria-describedby="mode-reveal-pitch" onKeyDown={onKeyDown}>
+  return <TopLayer rank={LAYER.unlock}><div className={`mode-reveal is-${stage}${still ? " is-still" : ""}`} role="dialog" aria-modal="true" aria-labelledby="mode-reveal-title" aria-describedby="mode-reveal-pitch" onKeyDown={onKeyDown}>
     <p className="sr-only" role="status" aria-live="polite">{said}</p>
     <section ref={paperRef} className="mode-reveal-paper" key={entry.mode.id} tabIndex={-1}>
       <span className="eyebrow mode-reveal-eyebrow">{still ? `New: ${entry.mode.name}` : "Cleared for duty"}{queue.length > 1 ? ` · ${index + 1} of ${queue.length}` : ""}</span>
@@ -191,7 +191,7 @@ function RevealStage({ queue, onFile, onGo, onDone }: StageProps) {
         {left > 0 && <button type="button" className="text-link mode-reveal-skip" disabled={stage === "fly"} onClick={() => void later(true)}>Skip all ({left + 1})</button>}
       </div>
     </section>
-  </div>, document.body);
+  </div></TopLayer>;
 }
 
 /** The bar tab (or the Desk tab) the mode lands on, as drawn now. */

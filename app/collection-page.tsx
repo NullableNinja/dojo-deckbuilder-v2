@@ -21,7 +21,6 @@ import "./collection-page.css";
 import { DiplomaWall, Wardrobe } from "./wardrobe";
 import { PageTabs, usePageTab, type PageTab } from "./page-tabs";
 import { CollectionForgeTile } from "./forge-showcase";
-import { PrintingBanner } from "./printing-choice";
 import { FoilDrawDesk } from "./foil-draw";
 import { LevelMeter } from "./level-meter";
 import { cashLabel, shop } from "./shop";
@@ -159,7 +158,6 @@ export default function CollectionPage({ art, routeTab }: { art: CardArt; routeT
     <div className="collection-printings" role="group" aria-label="Collection printing">
       {COLLECTION_PRINTINGS.map((printing) => <button key={printing} type="button" aria-pressed={printing === edition} onClick={() => chooseEdition(printing)}>{collectionPrintingLabel(printing)}</button>)}
     </div>
-    <PrintingBanner compact />
     <PageTabs id="collection" label="Collection" tabs={tabs} value={tab} onChange={setTab} route={tabRoute} sticky className="collection-folder">
       {tab === "packs" && <>
         {state.openDojo && <aside className="collection-note" role="note"><p><b>Open Dojo is on.</b> The full catalog is on loan and matches pay nothing. Your record is safe.</p><button type="button" className="button ghost" onClick={() => careerStore.setOpenDojo(false)}>Back to My Collection</button></aside>}

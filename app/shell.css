@@ -3,7 +3,7 @@
    scale, light and dark designed together. Pages size themselves from the --pf-* space variables set here.
 
    z-index: page 0 < top bar 50 (56 while its ID card is open, over the auto-battle pop-up) < bar / rail 60
-   < toasts 62 < reminder 64 < Desk 90 < modals (top layer). */
+   < toasts 62 < reminder 64 < Desk 90 (the bar 91 while the Desk is open, for raised PLAY) < modals (top layer). */
 @layer shell {
   :root {
     --pf-shell-top: 56px;
@@ -97,6 +97,9 @@
     color: var(--pf-ink); background: var(--pf-surface-raised); border-top: 2px solid var(--pf-blue);
   }
   :root[data-theme="dark"] .shell-bar { background: var(--pf-surface); border-top-color: var(--pf-line-strong); }
+  /* The Desk sheet ends at the bar's top edge, but PLAY is raised 12px above it: while the Desk is open the bar
+     stacks over the sheet, so PLAY is never clipped or covered by the sheet's edge. */
+  :root:has(.desk) .shell-bar { z-index: calc(var(--pf-z-desk) + 1); }
   .shell-rail-brand, .shell-rail-search, .shell-rail-foot { display: none; }
   .shell-tabs { height: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end; }
   .shell-tab {

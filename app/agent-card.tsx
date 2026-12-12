@@ -8,6 +8,7 @@
 // its back is the Badge Office (sign-in and the account, app/badge-office-view.tsx), under a mini photo whose stamp
 // changes as the player goes. Only the face in view is drawn, so the hidden one is never in the tab order; under
 // reduced motion the faces swap without the turn.
+import { AgentAvatar } from "./agent-avatar";
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import { formatDiscriminator, discriminatorFor } from "./agent-name";
 import type { AgentIdentity } from "./agent-identity";
@@ -28,10 +29,17 @@ export type AgentCardProps = {
   variant: CardVariant;
   agent: AgentIdentity;
   avatarSrc: string;
+  /** The player's own picture (app/avatar-picture.ts), or null for the built-in avatar. */
+  pictureSrc?: string | null;
   quip?: string;
   summary: CareerSummary | null;
   /** The career itself, for the shared Clearance meter (app/level-meter.tsx): Merit toward the level, the rest Merit only. */
   career: CareerState | null;
+  /** The worn title (Wardrobe), or null for the plain "Field Agent". */
+  title?: string | null;
+  /** The Founder's title and frame (an entitlement on the account, app/account-identity.ts) dress the card itself. */
+  founderTitle?: boolean;
+  founderFrame?: boolean;
   /** Packs live in the Collection: while it is closed the card shows no Packs button at all. */
   packsOpen: boolean;
   account: BadgeAccount;
@@ -62,7 +70,7 @@ export function AgentCard(props: AgentCardProps) {
   // The card opens on its title, so a screen reader hears whose card it is and Tab moves through it from the top.
   useEffect(() => { if (props.open && props.face === "front") window.requestAnimationFrame(() => titleRef.current?.focus({ preventScroll: true })); }, [props.open, props.face]);
   const Front = FRONTS[props.variant] ?? FRONTS.c;
-  return <dialog ref={ref} id="agent-card" className={`agent-card agent-card--${props.variant}`} aria-labelledby={props.face === "front" ? "agent-card-title" : "office-title"}
+  return <dialog ref={ref} id="agent-card" className={`agent-card agent-card--${props.variant}${props.founderFrame ? " is-founder" : ""}`} aria-labelledby={props.face === "front" ? "agent-card-title" : "office-title"}
     onClose={props.onClose} onCancel={(event) => { event.preventDefault(); props.onClose(); }} onClick={(event) => { if (event.target === event.currentTarget) props.onClose(); }} onKeyDown={(event) => trapTab(event, ref.current)}>
     {props.open && <>
       <span className="agent-card-clip" aria-hidden="true" />
@@ -73,7 +81,7 @@ export function AgentCard(props: AgentCardProps) {
           <div className="agent-card-band" aria-hidden="true"><span>Back of badge · Badge Office</span></div>
           <div className="agent-card-backhead">
             <button type="button" className="office-quiet" onClick={props.onFront}><span aria-hidden="true">↺</span> Front of card</button>
-            <span className="agent-card-mini" aria-hidden="true"><img src={props.avatarSrc} alt="" /><span className="agent-card-stamp">{props.backStamp}</span></span>
+            <span className="agent-card-mini" aria-hidden="true"><AgentAvatar fallback={props.avatarSrc} picture={props.pictureSrc} /><span className="agent-card-stamp">{props.backStamp}</span></span>
           </div>
           <div className="badge-office">{props.back}</div>
         </section>}
@@ -91,10 +99,11 @@ function FrontC(props: FrontProps) {
     <i className="agent-card-tape" aria-hidden="true" />
     <div className="agent-card-band" aria-hidden="true"><span>Dept. of Competitive Safety · Field Agent</span></div>
     <div className="agent-card-id">
-      <div className="agent-card-photo"><img src={props.avatarSrc} alt="" /><span className={`agent-card-stamp agent-card-stamp--${stamp.kind}`}>{stamp.word}</span></div>
+      <div className="agent-card-photo"><AgentAvatar fallback={props.avatarSrc} picture={props.pictureSrc} /><span className={`agent-card-stamp agent-card-stamp--${stamp.kind}`}>{stamp.word}</span></div>
       <div className="agent-card-copy">
         <h2 id="agent-card-title" ref={props.titleRef} tabIndex={-1}>{agent.displayName}</h2>
         <span className="agent-card-no">Agent #{formatDiscriminator(discriminatorFor(agent.agentSeed))}</span>
+        {props.title && <span className={`agent-card-title-plate${props.founderTitle ? " is-founder" : ""}`}>{props.founderTitle && <i aria-hidden="true">★</i>}{props.title}</span>}
         {summary && <>
           <p>Clearance Level <b>{summary.level}</b> · {summary.diploma}</p>
           {/* The same meter as the Desk, Home and the Collection: Merit toward the level, with what counted as Merit only. */}

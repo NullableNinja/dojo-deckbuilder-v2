@@ -27,13 +27,17 @@ export function inlineScriptHashes(html) {
   return hashes;
 }
 
+/** Hosts a player's own picture may come from, for images only: the sign-in photo (Google, Discord; the same list as
+ *  app/account-identity.ts PHOTO_HOSTS) and Gravatar, once the player has chosen it (app/avatar-picture.ts). */
+export const PICTURE_HOSTS = ["lh3.googleusercontent.com", "lh4.googleusercontent.com", "lh5.googleusercontent.com", "lh6.googleusercontent.com", "cdn.discordapp.com", "www.gravatar.com"];
+
 /** The policy. Inline styles stay allowed because React sets style attributes (custom properties) everywhere. */
 export function contentSecurityPolicy({ scriptHashes = [], connectHost = null } = {}) {
   return [
     "default-src 'self'",
     `script-src 'self'${scriptHashes.map((hash) => ` ${hash}`).join("")}`,
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob:",
+    `img-src 'self' data: blob:${PICTURE_HOSTS.map((host) => ` https://${host}`).join("")}`,
     "font-src 'self' data:",
     "media-src 'self' data: blob:",
     `connect-src 'self'${connectHost ? ` https://${connectHost}` : ""}`,
