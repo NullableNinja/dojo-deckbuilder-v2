@@ -33,6 +33,7 @@
     "field-data": "node scripts/field-data.mjs 3000",
     "balance": "node scripts/balance-report.mjs 2 certified",
     "editions:build": "node scripts/build-second-printing.mjs",
+    "perf:audit": "node scripts/perf-audit.mjs",
     "cards:trial": "node scripts/card-trials.mjs",
     "story:check": "node scripts/check-story-mode.mjs",
     "story:import": "node scripts/story-import.mjs",
