@@ -557,5 +557,139 @@
         }
       ]
     }
-  ]
+  ],
+  "autoContinue": {
+    "summary": "Auto-continue on Standing Orders (docs/proposals/progression-plan.md section 3.3; app/ladder-orders.ts). Every automatic choice is a pure function of the run and its orders, read from this data: never a card or fighter ID. A fighter auto-continues only through floors they have reached in a run they fought at least handShare of by hand (handFloor; records from before auto-continue are grandfathered at their best floor). Bouts pay at the auto-battle table's rate and are charged to the Timesheet's auto-continue source.",
+    "handShare": 0.5,
+    "hpLine": 0.4,
+    "vendingAbove": 0.6,
+    "rareWeight": 1,
+    "findValue": {
+      "heal": 1,
+      "maxHp": 3,
+      "focus": 6,
+      "shred": 6,
+      "card": 1,
+      "equipment": 1.5
+    },
+    "orders": [
+      {
+        "id": "find",
+        "label": "Lucky find",
+        "default": "heal-below-line",
+        "options": [
+          {
+            "id": "heal-below-line",
+            "label": "Heal first below my line, else what my style likes"
+          },
+          {
+            "id": "max-hp",
+            "label": "Max HP first"
+          },
+          {
+            "id": "cards",
+            "label": "Cards first"
+          }
+        ]
+      },
+      {
+        "id": "supply",
+        "label": "Supply Closet",
+        "default": "style",
+        "options": [
+          {
+            "id": "style",
+            "label": "Buy what my style would buy"
+          },
+          {
+            "id": "skip",
+            "label": "Skip"
+          }
+        ]
+      },
+      {
+        "id": "vending",
+        "label": "Vending (costs HP)",
+        "default": "above",
+        "options": [
+          {
+            "id": "above",
+            "label": "Only while I stay above 60% HP"
+          },
+          {
+            "id": "never",
+            "label": "Never"
+          }
+        ]
+      },
+      {
+        "id": "incident",
+        "label": "Office Incident",
+        "default": "safe",
+        "options": [
+          {
+            "id": "safe",
+            "label": "Play it safe (best worst-case HP)"
+          },
+          {
+            "id": "gamble",
+            "label": "Gamble above my line"
+          },
+          {
+            "id": "ask",
+            "label": "Stop and ask me"
+          }
+        ]
+      },
+      {
+        "id": "reroll",
+        "label": "Reroll",
+        "default": "keep",
+        "options": [
+          {
+            "id": "keep",
+            "label": "Keep it for me"
+          },
+          {
+            "id": "nothing-scores",
+            "label": "Use it when nothing scores above 0"
+          }
+        ]
+      }
+    ],
+    "stops": [
+      {
+        "id": "hp-line",
+        "label": "HP below my line, before a bout",
+        "default": true
+      },
+      {
+        "id": "spare-used",
+        "label": "A Spare Uniform is used",
+        "default": true
+      },
+      {
+        "id": "before-boss",
+        "label": "Before a floor boss",
+        "default": false
+      },
+      {
+        "id": "before-elite",
+        "label": "Before an elite",
+        "default": false
+      },
+      {
+        "id": "rare-find",
+        "label": "A rare find is on offer",
+        "default": false
+      }
+    ],
+    "fixedStops": [
+      "The run is over",
+      "New ground: a floor this fighter has not reached in a run fought mostly by hand",
+      "The Timesheet is full (keep going unpaid, or keep it for later)",
+      "A choice the orders cannot answer"
+    ],
+    "infirmary": "Always rest"
+  }
 }
