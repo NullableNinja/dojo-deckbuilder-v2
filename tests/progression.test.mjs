@@ -352,7 +352,8 @@ test("a player below a mode's level is never offered a plain link into it after 
   // Replays and Personnel Files moved from the Field Agent menu to the Desk (docs/design/nav-shell/plan.md, M4): the
   // menu no longer links to them, and the Desk leaves a closed mode out altogether.
   for (const page of ["replay", "personnel"]) assert.doesNotMatch(shell, new RegExp(`goTo\\("${page}"\\)`), `the Field Agent menu has no plain link to ${page}`);
-  assert.match(shell, /const sealOf = useCallback\(\(place: Place\) => \{ const lock = place\.mode \? modeAccessNow\.forMode\(place\.mode\) : null; return lock && !lock\.open/, "the Desk reads each place's seal");
+  assert.match(shell, /const sealOf = useCallback\(\(place: Place\) => \{ const lock = place\.mode \? modeAccessNow\.forMode\(place\.mode\) : null; return lock && hidden\(lock\)/, "the Desk reads each place's seal (closed, or waiting for its reveal)");
+  assert.match(shell, /Boolean\(lock && \(!lock\.open \|\| awaitingReveal\(revealRecord, lock\)\)\)/);
   assert.match(source("../app/desk.tsx"), /content\.open\.map\(\(place\) => tile\(/, "the Desk links only to open places");
   assert.match(shell, /\{access\.forPage\("duel"\)\?\.open !== false && <button type="button" className="button ghost" onClick=\{\(\) => navigate\(\{ page: "duel" \}\)\}>Fight a friend<\/button>\}/, "Home's Fight a friend appears only once it is open");
   assert.match(source("../app/home-card-of-the-day.tsx"), /\{libraryOpen && <button type="button" className="button ghost" onClick=\{onBrowse\}>Browse the Card Library<\/button>\}/, "the Card of the Day's Library link appears only once it is open");

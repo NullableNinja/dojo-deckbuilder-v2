@@ -241,6 +241,16 @@
   .desk-all-results:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
 
 
+  /* A mode's reveal has just landed on this tab (app/mode-reveal-stage.tsx): a brass ring pulses out once. */
+  .shell-tab.is-revealed { animation: shell-tab-revealed 1.6s ease-out; }
+  .shell-tab.is-revealed-still { outline: 3px solid var(--pf-brass); outline-offset: 2px; }
+  @keyframes shell-tab-revealed {
+    0% { transform: scale(1.14); box-shadow: 0 0 0 0 var(--pf-brass); }
+    35% { transform: scale(1); }
+    100% { box-shadow: 0 0 0 14px transparent; }
+  }
+  @media (prefers-reduced-motion: reduce) { .shell-tab.is-revealed { animation: none; outline: 3px solid var(--pf-brass); outline-offset: 2px; } }
+
   /* While the Desk is open it is "where you are": the Desk tab fills and the page's own tab steps back to an outline. */
   :root:has(.desk) .shell-tab[aria-current="page"]:not(.shell-tab--play) { color: var(--pf-ink); background: transparent; border-color: var(--pf-blue); }
   :root:has(.desk) .shell-tab[aria-current="page"]::before { display: none; }

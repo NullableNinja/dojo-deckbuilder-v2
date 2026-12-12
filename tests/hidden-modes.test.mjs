@@ -38,7 +38,7 @@ test("exactly one bar tab is current: the stand-in on its own page, never Play b
 test("the bar draws no seal, no level and no 'sealed' label", () => {
   const bar = read("app/shell-bar.tsx");
   for (const gone of ["shell-tab-seal", "sealed until", "sealedAt", "LV {"]) assert.ok(!bar.includes(gone), gone);
-  assert.match(read("app/companion-app.tsx"), /sealed=\{\(page\) => modeAccessNow\.forPage\(page\)\?\.open === false\}/);
+  assert.match(read("app/companion-app.tsx"), /sealed=\{\(page\) => hidden\(modeAccessNow\.forPage\(page\)\)\}/);
 });
 
 test("the ID card names no next unlock and has no sealed Packs button", () => {

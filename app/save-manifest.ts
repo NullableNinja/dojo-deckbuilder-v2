@@ -51,6 +51,9 @@ export const SAVE_RECORDS: readonly SaveRecordSpec[] = [
   // Guided tours (docs/spotlight-tutorial-plan.md §3.4): where each spotlight tour stands (in progress at a step,
   // declined, skipped or completed).
   ...local("progress", ["paper-fu-tours-v1"]),
+  // The unlock reveal (app/mode-reveal.ts): the modes whose reveal has played (once per mode, on any device), and the
+  // revealed modes whose first visit still owes a welcome.
+  ...local("progress", ["paper-fu-mode-reveals-v1"]),
   ...local("progress", ["paper-fu-postcards-v1", "paper-fu-replays-v1"], { heavy: true }),
   // Time away (app/away.ts): the away clock, the drilled fighter, sparring reports waiting and the last sheet's slip.
   ...local("progress", ["paper-fu-away-v1"]),
