@@ -218,3 +218,11 @@ test("mobile audit batch 9: focus comes back, files open at the top, tiles fit, 
   assert.match(read("app/job-board.css"), /\.job-client small, \.job-target small \{[^}]*font: 800 12px/);
   assert.match(read("app/phone-mat.css"), /--pm-stand-w: min\(60vw, 240px, 28dvh\);/, "the standing card is sized by the height too (mat-5)");
 });
+
+test("mobile audit batch 10: pinned tools are one slim strip and the Library reaches its cards sooner", () => {
+  const pages = read("app/mobile-pages.css");
+  assert.match(pages, /\.rules-tools:has\(\.mobile-chapter-picker\) \{ display: grid; grid-template-columns: minmax\(0, 1fr\) minmax\(0, 1fr\);/, "search and chapter on one row (reference-2)");
+  const exhibit = read("app/fundamentals-page.tsx");
+  assert.ok(exhibit.indexOf('className="exhibit-facts"') < exhibit.indexOf('className="exhibit-action pf-pinned-cta"'), "the facts sit above the pinned box (reference-3)");
+  assert.match(read("app/second-printing-page.tsx"), /<details className="sp-two-prices"><summary>Why Weapons and Armor show two prices<\/summary>/, "the two-prices note folds (collection-3)");
+});
