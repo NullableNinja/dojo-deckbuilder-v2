@@ -74,7 +74,8 @@ import { SetupPayroll } from "./career-ui";
 import { VictoryTape } from "./victory-tape";
 import { FirstMatchOffer } from "./tour/guided-tours";
 import { CharacterCard, type CharacterCardData } from "./character-card";
-import { PlayPhoneProto } from "./play-phone-proto";
+import { PlayPhone } from "./play-phone";
+import { useMediaQuery } from "./use-media-query";
 import { ChoiceCards, FighterTile, MysteryTile, RandomButton, SavedTeams, Segmented, SettingsTabs, SignatureAbility, Switch, fighterArt } from "./play-setup-parts";
 import { loadExperimentSettings, saveExperimentSettings, visualOn } from "./experiment-settings";
 import { fieldTestPitch } from "./field-test-pitch";
@@ -3010,6 +3011,12 @@ function SetupView({ selectedId, setSelectedId, settings, setSettings, begin, mo
     setTeam((current) => current.some((id) => !allowed.has(id)) ? current.filter((id) => allowed.has(id)) : current);
   }, [career, [...away.keys()].join()]); // eslint-disable-line react-hooks/exhaustive-deps
   const makeStarter = (id: string) => setTeam((current) => [id, ...current.filter((entry) => entry !== id)]);
+  // Switching to a team format keeps the fighter you had as the team's first pick, rather than starting from nobody.
+  const chooseMode = (id: string) => {
+    setMode(id as GameModeId);
+    if ((id === "tag-team" || id === "boss-blitz") && !tagMode) setTeam((current) => current.length ? current : [selectedId]);
+  };
+  const phone = useMediaQuery("(max-width: 760px)");
   const isPicked = (id: string) => tagMode ? team.includes(id) : selectedId === id;
   const toggleHouseRule = (id: string) => setSettings({ ...settings, houseRuleIds: settings.houseRuleIds.includes(id) ? settings.houseRuleIds.filter((entry) => entry !== id) : [...settings.houseRuleIds, id] });
   const selectedMode = CANONICAL_GAME_MODES.find((entry) => entry.id === mode) ?? CANONICAL_GAME_MODES[0];
@@ -3101,11 +3108,14 @@ function SetupView({ selectedId, setSelectedId, settings, setSettings, begin, mo
       </aside>
       </section>
   </>;
-  const settingsBody = <>
+  const settingsIntro = <>
       <p className="play-step-settings__lede">Optional. Everything is set to the standard rules; change only what you want.</p>
       <div className="play-edition">
         <PrintingField mode={sessionMode} modeName={plainModeName(mode, selectedMode.title)} />
       </div>
+  </>;
+  // The settings themselves: the tabs (opponent, table, house rules, about) and the fight card beside them.
+  const settingsPanel = <>
       <div className="play-step-settings">
         <div className="play-step-settings__tabs">
           <SettingsTabs key={mode} tabs={[
@@ -3152,19 +3162,22 @@ function SetupView({ selectedId, setSelectedId, settings, setSettings, begin, mo
         </aside>
       </div>
   </>;
-  // Phone prototypes for the Play do-over (dev only, ?playphone=a|b|c): the same choices, a different phone layout.
-  const phoneProto = import.meta.env.DEV ? new URLSearchParams(window.location.search).get("playphone") : null;
-  if (phoneProto === "a" || phoneProto === "b" || phoneProto === "c") return <PlayPhoneProto variant={phoneProto} formats={formats} mode={mode} onMode={(id) => setMode(id as GameModeId)} specials={specials}
-    fighters={filteredCharacters as never} mysteryCount={mystery.length} selected={selected as never} tagMode={tagMode} team={team} isPicked={isPicked} onPick={chooseCharacter} onRoll={roll} fighterById={(id) => cardFor(id) as never}
-    rulesSummary={changed.length ? `Custom: ${changed.join(" · ")}` : "Standard rules · Coach on"} rulesChanged={changed.length} difficulty={bossMode ? null : DIFFICULTIES[settings.difficulty].label}
-    fighterBody={fighterBody} settingsBody={settingsBody} launchLabel={launchLabel} disabled={tagMode && team.length !== 3} onLaunch={launch} onReplays={() => navigate({ page: "replay" })} motion={settings.motion} />;
+  const settingsBody = <>{settingsIntro}{settingsPanel}</>;
+  // Phones get one screen: the match as a ticket, each choice a sheet away (app/play-phone.tsx). Wider screens keep the desk.
+  if (phone) return <PlayPhone formats={formats} mode={mode} onMode={chooseMode} specials={specials}
+    fighters={filteredCharacters as never} roster={roster as never} mysteryCount={mystery.length} selected={selected as never} tagMode={tagMode} team={team} isPicked={isPicked} onPick={chooseCharacter} onRoll={roll} onStarter={makeStarter}
+    fighterById={(id) => cardFor(id) as never} query={query} onQuery={setQuery}
+    savedTeams={tagMode ? <SavedTeams team={team} fighterById={(id) => cardFor(id) as never} available={(id) => allowed.has(id)} onLoad={(fighters) => { setTeam(fighters); setSelectedId(fighters[0]); }} /> : null}
+    notes={<>{awayNames.length > 0 && <p className="play-roster__mystery-note" role="note"><b>On a job:</b> {awayNames.join(", ")}. <button type="button" className="text-link" onClick={() => navigate({ page: "jobs" })}>Open the Job Board →</button></p>}</>}
+    rulesChanged={changed} difficulty={bossMode ? null : DIFFICULTIES[settings.difficulty].label}
+    settingsPanel={settingsPanel} launchLabel={launchLabel} disabled={tagMode && team.length !== 3} onLaunch={launch} onReplays={() => navigate({ page: "replay" })} motion={settings.motion} />;
   return <main className="playtest-shell playtest-shell--setup shell play-desk play-desk--steps">
     <FirstMatchOffer />
     <header className="play-desk__bar">
       <div className="play-desk__title"><span className="play-label">Play · {characters.length} fighters on file</span><h1>Choose your fight</h1><p className="play-desk__lede">Pick a game, pick a fighter, and go. The rules are already set.</p></div>
     </header>
     <SetupStep id="play-step-mode" number={1} title="Pick a game" summary={modeName} open={step === 1} onOpen={() => setStep(1)}>
-      <ModeBoard formats={formats} value={mode} onChoose={(id) => { setMode(id as GameModeId); setStep(2); }} specials={specials} />
+      <ModeBoard formats={formats} value={mode} onChoose={(id) => { chooseMode(id); setStep(2); }} specials={specials} />
     </SetupStep>
     <SetupStep id="play-step-fighter" number={2} title={tagMode ? "Pick your team" : "Pick your fighter"} summary={fighterSummary} open={step === 2} onOpen={() => setStep(2)}>
       {fighterBody}
