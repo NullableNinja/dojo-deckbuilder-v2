@@ -1,11 +1,11 @@
 // Damage previews: they agree with what really happens, and they never touch the real game.
 import assert from "node:assert/strict";
 import test from "node:test";
-import { loadGameData } from "../engine/rules-loader.mjs";
-import { Game } from "../engine/core.mjs";
+import { loadSecondPrintingGameData } from "../engine/rules-loader.mjs";
+import { SecondPrintingGame } from "../engine/second-printing-game.mjs";
 import { previewAttack, previewDefense } from "../engine/preview.mjs";
 
-const data = await loadGameData();
+const data = await loadSecondPrintingGameData();
 const starter = (type, zone) => data.cards.find((card) => card.cardType === "Starter" && card.details?.Type === type && card.zone === zone);
 const jab = starter("Attack", "High");
 const wildSwing = starter("Attack", "Any");
@@ -14,7 +14,7 @@ const lowGuard = starter("Defense", "Low");
 
 /** A two-player game paused at player 0's Yell with chosen hands. */
 function yellWith(attackerHand, defenderHand, seed = 5) {
-  const game = new Game(data, { seed, mode: "standard-clash", players: 2 });
+  const game = new SecondPrintingGame(data, { seed, mode: "standard-clash", players: 2 });
   while (!(game.phase === "Yell" && game.activePlayer === 0)) {
     game.advanceAutomaticEvents();
     if (game.pendingChoice) { game.resolveChoice(game.defaultChoice()); continue; }

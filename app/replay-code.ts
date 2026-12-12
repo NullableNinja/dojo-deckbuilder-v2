@@ -3,6 +3,7 @@
 // "PFR1.<z|j>.<base64url>" holds { s: setup, i: indices } (deflate-raw when the browser can).
 import { currentSetup, EngineSession, type Decision, type EngineAction, type SavedSession, type SessionSetup } from "./engine-session.ts";
 import { canCompress, decodeCardSet, encodeCardSet, fromBase64Url, pipeBytes, toBase64Url } from "./career.ts";
+import { isRetiredSetup } from "./retired-match.ts";
 
 export const REPLAY_PREFIX = "PFR1";
 const DIGITS = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -18,6 +19,7 @@ function candidates(session: EngineSession): { choice: boolean; ids: string[]; a
 
 /** Each decision as its index among the moves legal at that moment, or null if the match no longer replays. */
 export function decisionIndices(saved: SavedSession): number[] | null {
+  if (isRetiredSetup(saved.setup)) return null;
   const setup = currentSetup(saved.setup);
   const session = new EngineSession({ ...setup, table: { cardPool: null, ...setup.table } });
   const indices: number[] = [];
@@ -32,6 +34,8 @@ export function decisionIndices(saved: SavedSession): number[] | null {
 
 /** The decisions back from their indices, replaying as it goes. Null if an index does not fit the table. */
 export function decisionsFromIndices(recorded: SessionSetup, indices: number[]): Decision[] | null {
+  // A retired (First Printing) setup is never rebuilt: unstamped, a new session would deal it the Second Printing.
+  if (isRetiredSetup(recorded)) return null;
   const setup = currentSetup(recorded);
   const session = new EngineSession({ ...setup, table: { cardPool: null, ...setup.table } });
   for (const index of indices) {
@@ -87,11 +91,16 @@ export async function encodeMatch<Extra extends object>(prefix: string, saved: S
   return indices ? encodeBlob(prefix, { s: packSetup(saved.setup), i: packIndices(indices), ...(extra ? { x: extra } : {}) }) : null;
 }
 
-export async function decodeMatch<Extra extends object>(prefix: string, code: string): Promise<{ saved: SavedSession; extra: Extra | null } | null> {
+/** What a match code opens to: the match, "retired" for a First Printing match (app/retired-match.ts), or null when
+ * the code cannot be read or no longer replays. */
+export type MatchOutcome<Extra> = { saved: SavedSession; extra: Extra | null } | "retired" | null;
+
+export async function decodeMatchOutcome<Extra extends object>(prefix: string, code: string): Promise<MatchOutcome<Extra>> {
   const parsed = await decodeBlob<{ s: SessionSetup; i: string; x?: Extra }>(prefix, code);
-  if (!parsed?.s) return null;
+  if (!parsed?.s || typeof parsed.s !== "object") return null;
   try {
     const setup = unpackSetup(parsed.s);
+    if (isRetiredSetup(setup)) return "retired";
     const decisions = decisionsFromIndices(setup, unpackIndices(parsed.i ?? ""));
     return decisions ? { saved: { format: 1, setup, decisions }, extra: parsed.x ?? null } : null;
   } catch {
@@ -99,7 +108,27 @@ export async function decodeMatch<Extra extends object>(prefix: string, code: st
   }
 }
 
+/** The match a code holds, or null (a retired match included: use decodeMatchOutcome to tell them apart). */
+export async function decodeMatch<Extra extends object>(prefix: string, code: string): Promise<{ saved: SavedSession; extra: Extra | null } | null> {
+  const outcome = await decodeMatchOutcome<Extra>(prefix, code);
+  return outcome === "retired" ? null : outcome;
+}
+
+/** Whether a match code (a replay, a postcard; its prefix is its own) holds a retired First Printing match. Only the
+ * setup is read, so a long match is not replayed to find out. */
+export async function matchCodeRetired(code: string): Promise<boolean> {
+  const prefix = code.trim().split(".")[0] ?? "";
+  const parsed = await decodeBlob<{ s?: SessionSetup }>(prefix, code);
+  if (!parsed?.s || typeof parsed.s !== "object") return false;
+  try { return isRetiredSetup(unpackSetup(parsed.s)); } catch { return false; }
+}
+
 export const encodeReplay = (saved: SavedSession) => encodeMatch(REPLAY_PREFIX, saved);
 export async function decodeReplay(code: string): Promise<SavedSession | null> {
   return (await decodeMatch(REPLAY_PREFIX, code))?.saved ?? null;
+}
+/** A replay code's match, "retired" for a First Printing match, or null for a code that cannot be read. */
+export async function decodeReplayOutcome(code: string): Promise<SavedSession | "retired" | null> {
+  const outcome = await decodeMatchOutcome(REPLAY_PREFIX, code);
+  return outcome === "retired" ? outcome : outcome?.saved ?? null;
 }

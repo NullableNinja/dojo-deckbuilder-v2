@@ -517,10 +517,6 @@
             "mode": "fundamentals"
           },
           {
-            "kind": "starter-kit-choice",
-            "choiceGroup": "starter-kit"
-          },
-          {
             "kind": "unlock-booster",
             "pack": "iron-wall"
           },
@@ -712,10 +708,6 @@
             "mode": "replays"
           },
           {
-            "kind": "starter-kit-choice",
-            "choiceGroup": "starter-kit"
-          },
-          {
             "kind": "booster-ticket",
             "count": 1
           },
@@ -902,10 +894,6 @@
         "level": 9,
         "meritTotal": 4850,
         "rewards": [
-          {
-            "kind": "starter-kit-choice",
-            "choiceGroup": "starter-kit"
-          },
           {
             "kind": "booster-ticket",
             "count": 1
@@ -2392,8 +2380,7 @@
     {
       "id": "kit-striker",
       "kind": "starter",
-      "grant": "choose-one",
-      "choiceGroup": "starter-kit",
+      "grant": "retired",
       "name": "Striker Kit",
       "tagline": "Hit first. File the paperwork later.",
       "description": "Armor-cracking strikes, blades and Attack Setup Katas.",
@@ -2489,8 +2476,7 @@
     {
       "id": "kit-guardian",
       "kind": "starter",
-      "grant": "choose-one",
-      "choiceGroup": "starter-kit",
+      "grant": "retired",
       "name": "Guardian Kit",
       "tagline": "Nobody gets past the front desk.",
       "description": "Classical blocks, kendo armor, counters and healing.",
@@ -2585,8 +2571,7 @@
     {
       "id": "kit-strategist",
       "kind": "starter",
-      "grant": "choose-one",
-      "choiceGroup": "starter-kit",
+      "grant": "retired",
       "name": "Strategist Kit",
       "tagline": "Breathe. Budget. Bonk.",
       "description": "Flow Katas, Focus engines and deck control.",

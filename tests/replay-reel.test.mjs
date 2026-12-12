@@ -7,7 +7,7 @@ import { withEdition } from "../app/editions.ts";
 import { buildReel } from "../app/replay-reel.ts";
 
 function finishedMatch(seed) {
-  const table = withEdition({ tempo: true, locations: false, balancedMarket: true, houseRules: [] }, "first-printing");
+  const table = withEdition({ tempo: true, locations: false, balancedMarket: true, houseRules: [] }, "second-printing");
   const session = new EngineSession({ mode: "quick-duel", seed, fighters: ["DDB-CHR-CORE-001", "DDB-CHR-CORE-011"], humanSeats: [], rulesVersion: "test", table, difficulty: "certified" });
   for (let guard = 0; guard < 3000 && session.game.winner === null; guard += 1) session.stepBots(200);
   return session;

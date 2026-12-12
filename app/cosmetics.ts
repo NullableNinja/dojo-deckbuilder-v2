@@ -8,13 +8,14 @@ import { jobTally, type JobTally } from "./job-progress.ts";
 import { examsPassed } from "./fundamentals-progress.ts";
 import { saveStorage } from "./save-store.ts";
 import { seriesName, seriesTally, type SeriesTally } from "./series-progress.ts";
-import { hasEntitlement } from "./account-identity.ts";
+import { entitlements, hasEntitlement } from "./account-identity.ts";
 
 /**
  * An item is paid by one of: a Clearance Level, Kata Problems solved, clean solves, different Job Board contracts
- * completed, a completed booster series (`series`), or every series of a printing (`printing`).
+ * completed, a completed booster series (`series`), or every series of a printing (`printing`). A `retired` item can no
+ * longer be earned (its series are no longer offered): careers that hold it keep it, nobody else sees it.
  */
-export type Cosmetic = { id: string; name: string; level?: number; kata?: number; clean?: number; contracts?: number; exams?: number; series?: string; printing?: string; entitlement?: string; blurb?: string };
+export type Cosmetic = { id: string; name: string; level?: number; kata?: number; clean?: number; contracts?: number; exams?: number; series?: string; printing?: string; entitlement?: string; blurb?: string; retired?: boolean };
 export type Slot = "cardBack" | "matFrame" | "boardToken" | "title";
 export type Equipped = Record<Slot, string>;
 /** Every cosmetic by slot, in the Wardrobe's order. A board token is the piece that hops along the roguelike boards. */
@@ -36,8 +37,9 @@ export function isUnlocked(item: Cosmetic, level: number, tally: KataTally = kat
   return (item.level ?? Infinity) <= level;
 }
 
-/** Whether a player sees an item listed at all: an entitlement item (the Founder's) only by the account that holds it. */
-export const listedFor = (item: Cosmetic, level: number) => item.entitlement === undefined || isUnlocked(item, level);
+/** Whether a player sees an item listed at all: an entitlement item (the Founder's) or a retired one only by a player
+ * who holds it. */
+export const listedFor = (item: Cosmetic, level: number) => (item.entitlement === undefined && !item.retired) || isUnlocked(item, level);
 
 /** What still pays for a locked item, in the words the Wardrobe and the Kata ladder use. */
 export function requirementLabel(item: Cosmetic) {
@@ -46,7 +48,7 @@ export function requirementLabel(item: Cosmetic) {
   if (item.kata !== undefined) return `Solve ${item.kata} Kata Problems`;
   if (item.clean !== undefined) return `${item.clean} clean Kata solves`;
   if (item.series !== undefined) return `Complete the ${seriesName(item.series)} series`;
-  if (item.printing !== undefined) return item.printing === "second-printing" ? "Complete every booster series" : "Complete every classic booster series";
+  if (item.printing !== undefined) return "Complete every booster series";
   return levelPositionLabel(item.level ?? 1);
 }
 
@@ -81,25 +83,64 @@ export function cosmeticLabel(id: string) {
 }
 
 const KEY = "dojo-deckbuilder-v2:paper-fu-cosmetics-v1";
+/** The record's list of entitlements whose items were put on once already (see wearNewEntitlements). */
+const WORN_GRANTS = "wornGrants";
 const listeners = new Set<() => void>();
 let cached: Equipped | null = null;
 
+function readRecord(): Record<string, unknown> {
+  try {
+    const record = JSON.parse(saveStorage.getItem(KEY) ?? "{}");
+    return record && typeof record === "object" && !Array.isArray(record) ? record : {};
+  } catch { return {}; }
+}
+
+function wornGrants(): string[] {
+  const listed = readRecord()[WORN_GRANTS];
+  return Array.isArray(listed) ? listed.filter((name): name is string => typeof name === "string") : [];
+}
+
 export function equipped(): Equipped {
   if (cached) return cached;
-  try { cached = { ...DEFAULTS, ...JSON.parse(saveStorage.getItem(KEY) ?? "{}") }; } catch { cached = { ...DEFAULTS }; }
+  const record = readRecord();
+  cached = { ...DEFAULTS, ...Object.fromEntries(SLOTS.filter((slot) => typeof record[slot] === "string").map((slot) => [slot, record[slot]])) };
   return cached!;
+}
+
+function store(next: Equipped, grants = wornGrants()) {
+  cached = next;
+  try { saveStorage.setItem(KEY, JSON.stringify(grants.length ? { ...next, [WORN_GRANTS]: grants } : next)); } catch { /* storage blocked */ }
+  for (const listener of listeners) listener();
 }
 
 /** Equip a cosmetic the player has reached the level for. Returns false if it is still locked. */
 export function equip(slot: Slot, id: string, level: number) {
   const item = COSMETICS[slot].find((entry) => entry.id === id);
   if (!item || !isUnlocked(item, level)) return false;
-  cached = { ...equipped(), [slot]: id };
-  try { saveStorage.setItem(KEY, JSON.stringify(cached)); } catch { /* storage blocked */ }
-  applyCosmetics(cached, level);
-  for (const listener of listeners) listener();
+  store({ ...equipped(), [slot]: id });
+  applyCosmetics(cached!, level);
   return true;
 }
+
+/**
+ * Put on the items of an entitlement the moment it first arrives (the Founder's frame and title), once per
+ * entitlement: a gift shows on the next load with no trip to the Wardrobe, and taking it off there sticks, because
+ * the record remembers which entitlements were already worn. Returns whether anything changed.
+ */
+export function wearNewEntitlements(held: readonly string[] = entitlements.get()) {
+  const already = wornGrants();
+  const fresh = held.filter((name) => !already.includes(name));
+  if (!fresh.length) return false;
+  const next = { ...equipped() };
+  for (const slot of SLOTS) {
+    const gift = COSMETICS[slot].find((item) => item.entitlement !== undefined && fresh.includes(item.entitlement));
+    if (gift) next[slot] = gift.id;
+  }
+  store(next, [...already, ...fresh]);
+  return true;
+}
+// The entitlements arrive with the sign-in session (app/cloud-runtime.ts), after the page has started.
+entitlements.subscribe(() => { wearNewEntitlements(); });
 
 export function useEquipped() {
   return useSyncExternalStore((listener) => { listeners.add(listener); return () => { listeners.delete(listener); }; }, equipped, () => DEFAULTS);

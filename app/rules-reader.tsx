@@ -9,6 +9,7 @@ import { PERSONAL_STORAGE_KEYS, readStoredList, writeStoredList } from "./person
 import { navigate, serializeRoute, type SiteRoute } from "./routing";
 import { ALL_GLOSSARY_ENTRIES, normalizeSearchQuery } from "./search";
 import { SectionHeader } from "./section-header";
+import { useMediaQuery } from "./use-media-query";
 import { slugOf } from "./slug.ts";
 import "./rules-reader.css";
 
@@ -228,6 +229,21 @@ function PocketReference({ onOpen }: { onOpen: (chapterNumber: number, sectionId
 
 type Highlight = { term: string; scope: string; blockIndex: number };
 
+const PAGED_MEDIA = "(max-width: 760px), (max-height: 500px) and (orientation: landscape)";
+
+/** On a phone: where you are in the chapter, the section before, and Next to the section after. */
+function SectionPager({ sections, at, onSection }: { sections: RuleSection[]; at: number; onSection: (id: string) => void }) {
+  const before = sections[at - 1];
+  const after = sections[at + 1];
+  return <nav className="rule-section-pager" aria-label="Sections in this chapter">
+    <span className="rule-section-count">Section {at + 1} of {sections.length}</span>
+    <div>
+      {before && <button type="button" className="button ghost" onClick={() => onSection(before.id)}><span aria-hidden="true">←</span> Back</button>}
+      {after && <button type="button" className="button primary is-next" onClick={() => onSection(after.id)}>Next: {after.title} <span aria-hidden="true">→</span></button>}
+    </div>
+  </nav>;
+}
+
 export function RulesReader({ initialChapterId = "", initialSectionId = "", headerArt }: { initialChapterId?: string; initialSectionId?: string; headerArt: string }) {
   const validChapter = (id: string) => RULE_CHAPTERS.some((chapter) => chapter.id === id) ? id : RULE_CHAPTERS[0]?.id ?? "";
   const [selectedId, setSelectedId] = useState(() => validChapter(initialChapterId));
@@ -239,6 +255,10 @@ export function RulesReader({ initialChapterId = "", initialSectionId = "", head
   const { certified, certify, reset } = useCertifiedChapters();
   const pushToast = usePaperToast();
   const footerRef = useRef<HTMLElement>(null);
+  // Phones read a chapter one section at a time, with Next, so no view runs past a few screens (owner call LP-5,
+  // mobile audit reference-5). Wider screens keep the whole chapter on one scroll with its section index.
+  const paged = useMediaQuery(PAGED_MEDIA);
+  const chapterOpenedAt = useRef({ id: "", at: 0 });
   useEffect(() => { setSelectedId(validChapter(initialChapterId)); }, [initialChapterId]);
   const selected = RULE_CHAPTERS.find((chapter) => chapter.id === selectedId) ?? RULE_CHAPTERS[0];
   const selectedIndex = RULE_CHAPTERS.findIndex((chapter) => chapter.id === selected.id);
@@ -246,6 +266,11 @@ export function RulesReader({ initialChapterId = "", initialSectionId = "", head
   const next = RULE_CHAPTERS[selectedIndex + 1];
   const hits = useMemo(() => searchRules(query), [query]);
   const hovercards = useMemo(() => ({ openKey, setOpenKey }), [openKey]);
+  const sectionAt = Math.max(0, selected.sections.findIndex((section) => section.id === activeSectionId));
+  const pageSection = paged ? selected.sections[sectionAt] : undefined;
+  const onLastPage = !pageSection || sectionAt === selected.sections.length - 1;
+  const shownSections = pageSection ? [pageSection] : selected.sections;
+  const showIntro = !pageSection || sectionAt === 0 || mark?.scope === INTRO_KEY;
 
   // Section tracking for the index.
   useEffect(() => {
@@ -253,14 +278,14 @@ export function RulesReader({ initialChapterId = "", initialSectionId = "", head
     if (!sectionIds.length) { setActiveSectionId(""); return; }
     setActiveSectionId((current) => initialSectionId && sectionIds.includes(initialSectionId) ? initialSectionId : sectionIds.includes(current) ? current : sectionIds[0]);
     const sections = sectionIds.map((id) => document.getElementById(id)).filter((node): node is HTMLElement => node instanceof HTMLElement);
-    if (!sections.length || !("IntersectionObserver" in window)) return;
+    if (paged || !sections.length || !("IntersectionObserver" in window)) return;
     const observer = new IntersectionObserver((entries) => {
       const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
       if (visible[0]) setActiveSectionId(visible[0].target.id);
     }, { rootMargin: "-18% 0px -68% 0px", threshold: 0 });
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
-  }, [initialSectionId, selected.id]);
+  }, [initialSectionId, selected.id, paged]);
 
   // Deep links land on their section; a search hit lands on its paragraph and flashes it.
   useEffect(() => {
@@ -281,9 +306,11 @@ export function RulesReader({ initialChapterId = "", initialSectionId = "", head
   // Reaching the end of a chapter after spending a fair share of its reading time certifies it,
   // so jumping straight to a footer from search does not count as reading.
   useEffect(() => {
+    // The reading time counts from opening the chapter, not from reaching its last section page on a phone.
+    if (chapterOpenedAt.current.id !== selected.id) chapterOpenedAt.current = { id: selected.id, at: Date.now() };
     const footer = footerRef.current;
     if (!footer || !("IntersectionObserver" in window) || certified.has(selected.id)) return;
-    const openedAt = Date.now();
+    const openedAt = chapterOpenedAt.current.at;
     const minimumMs = Math.min(45_000, Math.max(8_000, readingMinutes(selected) * 15_000));
     let footerVisible = false;
     let timer: number | undefined;
@@ -305,7 +332,7 @@ export function RulesReader({ initialChapterId = "", initialSectionId = "", head
     }, { threshold: .6 });
     observer.observe(footer);
     return () => { observer.disconnect(); window.clearTimeout(timer); };
-  }, [selected.id, certified]);
+  }, [selected.id, certified, onLastPage]);
 
   const scrollToReader = () => window.requestAnimationFrame(() => document.getElementById("rule-reader")?.scrollIntoView({ behavior: paperScrollBehavior(), block: "start" }));
   const chooseChapter = (id: string) => {
@@ -320,7 +347,12 @@ export function RulesReader({ initialChapterId = "", initialSectionId = "", head
     setActiveSectionId(id);
     setMark(null);
     navigate({ page: "rules", chapterId: selected.id, sectionId: id });
-    window.requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: paperScrollBehavior(), block: "start" }));
+    window.requestAnimationFrame(() => {
+      const section = document.getElementById(id);
+      section?.scrollIntoView({ behavior: paperScrollBehavior(), block: "start" });
+      // Paged on a phone, the old section is gone: reading carries on from the new section's heading.
+      if (paged) section?.querySelector<HTMLElement>(".rule-section-head h2")?.focus({ preventScroll: true });
+    });
   };
   const chooseHit = (hit: SearchHit) => {
     setMark({ term: query.trim(), scope: hit.section?.id ?? INTRO_KEY, blockIndex: hit.blockIndex });
@@ -384,16 +416,17 @@ export function RulesReader({ initialChapterId = "", initialSectionId = "", head
             {isCertified && <span className="chapter-certified-tab">Certified reader</span>}
           </header>
           {selected.sections.length > 0 && <details className="rule-section-picker"><summary>Sections in this chapter</summary><nav className="rule-section-nav" aria-label={`${selected.title} sections`}>{selected.sections.map((section) => <button type="button" aria-current={activeSectionId === section.id ? "location" : undefined} className={activeSectionId === section.id ? "active" : ""} onClick={() => chooseSection(section.id)} key={section.id}>{section.title}</button>)}</nav></details>}
-          <RichRuleBlocks blocks={selected.intro} scope={INTRO_KEY} mark={markFor(INTRO_KEY)} />
-          {selected.sections.map((section) => {
+          {showIntro && <RichRuleBlocks blocks={selected.intro} scope={INTRO_KEY} mark={markFor(INTRO_KEY)} />}
+          {shownSections.map((section) => {
             const exhibit = /example/i.test(section.title);
             return <section id={section.id} key={section.id} className={exhibit ? "rule-exhibit" : undefined}>
               {exhibit && <span className="rule-exhibit-label" aria-hidden="true">Official example · Exhibit {chapterNumber(selected)}-A</span>}
-              <div className="rule-section-head"><h2>{section.title}</h2><button type="button" className="section-permalink" onClick={() => void copySectionLink(section)} aria-label={`Copy link to ${section.title}`} title="Copy link to this section">¶</button></div>
+              <div className="rule-section-head"><h2 tabIndex={-1}>{section.title}</h2><button type="button" className="section-permalink" onClick={() => void copySectionLink(section)} aria-label={`Copy link to ${section.title}`} title="Copy link to this section">¶</button></div>
               <RichRuleBlocks blocks={section.content} scope={section.id} mark={markFor(section.id)} />
             </section>;
           })}
-          <footer className="chapter-footer" ref={footerRef}>
+          {pageSection && <SectionPager sections={selected.sections} at={sectionAt} onSection={chooseSection} />}
+          {onLastPage && <footer className="chapter-footer" ref={footerRef}>
             <div className={`chapter-stamp${isCertified ? " is-certified" : ""}${freshStamp === selected.id && !prefersReducedMotion() ? " is-fresh" : ""}`} aria-live="polite">
               {isCertified ? <><b>Certified reader</b><small>Chapter {chapterNumber(selected)} · on file</small></> : <><b>End of chapter {chapterNumber(selected)}</b><small>Read to here to certify it</small></>}
             </div>
@@ -401,7 +434,7 @@ export function RulesReader({ initialChapterId = "", initialSectionId = "", head
               {previous && <button type="button" onClick={() => chooseChapter(previous.id)}><span aria-hidden="true">←</span> {previous.title}</button>}
               {next && <button type="button" className="is-next" onClick={() => chooseChapter(next.id)}>Next: {next.title} <span aria-hidden="true">→</span></button>}
             </div>
-          </footer>
+          </footer>}
         </article>
       </div>}
   </main></HovercardContext.Provider>;

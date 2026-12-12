@@ -21,10 +21,21 @@ const notify = () => { for (const listener of listeners) listener(); };
 // A cloud merge, a loaded save or another tab may replace the record: drop the cached copy and read it again.
 watchRecord(WORKSHOP_KEY, () => { cached = null; notify(); });
 
+/**
+ * The stored record, made safe. A First Printing record is moved onto the Second Printing on the way in
+ * (app/workshop.ts reprintRefinements) and written back once, so the move runs a single time per device.
+ */
 function read(): Workshop {
   try {
-    const raw = storage()?.getItem(WORKSHOP_KEY);
-    return raw ? cleanWorkshop(JSON.parse(raw)) : emptyWorkshop();
+    const store = storage();
+    const raw = store?.getItem(WORKSHOP_KEY);
+    if (!raw) return emptyWorkshop();
+    const stored = JSON.parse(raw);
+    const workshop = cleanWorkshop(stored);
+    if (stored?.v !== workshop.v) {
+      try { store?.setItem(WORKSHOP_KEY, JSON.stringify(forStorage(workshop))); } catch { /* Kept in memory; the move runs again next visit. */ }
+    }
+    return workshop;
   } catch { return emptyWorkshop(); }
 }
 

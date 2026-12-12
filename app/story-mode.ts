@@ -21,7 +21,7 @@ import type { Edition } from "./editions.ts";
 import fieldTest from "../content/field-test.json" with { type: "json" };
 import {
   applyEffects, canAfford, cardName, dealCardOffers, dealEffects, dealFinds, dealShredOffers, describeEffects, keyedRng,
-  marketFor, offerRng, pickWeighted, rerollsAt, rerollsLeft, settleGamble, spendReroll, takeOfferInto,
+  RUN_MARKET, offerRng, pickWeighted, rerollsAt, rerollsLeft, settleGamble, spendReroll, takeOfferInto,
   type Boon, type Dealt, type Effects, type Offer, type RunKit, type SeededRng,
 } from "./run-kit.ts";
 import {
@@ -370,14 +370,14 @@ export function storyOffers(run: StoryRun): Offer[] {
   const times = rerollsAt(run, key);
   const rng = offerRng(run.seed, key, times);
   switch (reason) {
-    case "card-pick": return dealCardOffers(rng, RULES.offers, { edition: run.edition });
-    case "vending": return dealCardOffers(rng, RULES.offers, { edition: run.edition, vendingCost: RULES.vendingHpCost });
-    case "lost-found": return dealCardOffers(rng, RULES.offers, { edition: run.edition }).map(asLoaner);
+    case "card-pick": return dealCardOffers(rng, RULES.offers);
+    case "vending": return dealCardOffers(rng, RULES.offers, { vendingCost: RULES.vendingHpCost });
+    case "lost-found": return dealCardOffers(rng, RULES.offers).map(asLoaner);
     case "supply": return dealShredOffers(run, rng, RULES.offers);
     case "find": {
       const before = times ? storyOffers({ ...run, rerolled: { ...run.rerolled, [key]: times - 1 } }) : [];
       const shown = before.filter((offer) => !offer.catalogId).map((offer) => offer.boon);
-      return dealFinds(run, rng, BOONS, RULES.offers, new Set(shown), run.edition);
+      return dealFinds(run, rng, BOONS, RULES.offers, new Set(shown));
     }
     default: return [];
   }
@@ -410,7 +410,7 @@ const CARRY_ON = "Carry on";
 
 function dealStoryEffects(run: StoryRun, effects: StoryEffects, rng: SeededRng, facts: Facts): DealtStoryEffects {
   const { move: steps, bout, corkboard, flag, witnessGratitude, deskItem: desk, loaner, skip, gamble, ...ladder } = effects;
-  const dealt: DealtStoryEffects = { ...dealEffects(run, ladder as Effects, rng, run.edition) };
+  const dealt: DealtStoryEffects = { ...dealEffects(run, ladder as Effects, rng) };
   if (gamble) dealt.gamble = { chance: gamble.chance, win: dealStoryEffects(run, gamble.win, rng, facts), lose: dealStoryEffects(run, gamble.lose, rng, facts) };
   if (steps) dealt.move = steps;
   if (bout) dealt.bout = bout;
@@ -418,7 +418,7 @@ function dealStoryEffects(run: StoryRun, effects: StoryEffects, rng: SeededRng, 
   if (flag) dealt.flag = flag;
   if (witnessGratitude) dealt.witnessGratitude = witnessGratitude;
   if (skip) dealt.skip = skip;
-  if (loaner) dealt.loaner = rng.pick(marketFor(run.edition))!.catalogId;
+  if (loaner) dealt.loaner = rng.pick(RUN_MARKET)!.catalogId;
   if (desk) {
     const item = desk === "random" ? rng.pick(deskItemsAvailable(run, facts)) : deskItem(desk);
     if (item) dealt.deskItem = item.id;
@@ -629,7 +629,7 @@ export const canCallWitness = (run: StoryRun, facts: Pick<Facts, "complete">) =>
 export function callWitness(run: StoryRun, story: StoryProgress, facts: Facts, id: string, assist: "focus" | "loaner"): { run: StoryRun; story: StoryProgress } {
   if (!canCallWitness(run, facts) || !STORY.witnesses.assists.includes(assist)) return { run, story };
   if (!witnessesAvailable(facts, [run.fighterId]).includes(id)) return { run, story };
-  const card = assist === "loaner" ? keyedRng(run.seed, `${run.page}:witness`, run.witnessCalls.length).pick(marketFor(run.edition))?.catalogId : undefined;
+  const card = assist === "loaner" ? keyedRng(run.seed, `${run.page}:witness`, run.witnessCalls.length).pick(RUN_MARKET)?.catalogId : undefined;
   const next = { ...run, witness: { page: run.page, id, assist, ...(card ? { card } : {}), used: false }, witnessCalls: [...run.witnessCalls, run.page] };
   const nextStory = { ...story, witnessesHelped: addUnique(story.witnessesHelped, id) };
   return { run: run.pending?.kind === "witness" ? resolveHere(next) : next, story: nextStory };

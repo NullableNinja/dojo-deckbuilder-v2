@@ -2,7 +2,6 @@
 
 import { Component, useEffect, useRef, useState, type ErrorInfo, type ReactNode } from "react";
 import type { Edition } from "./editions";
-import cardEffectsJson from "./data/card-effects.json";
 import { FieldDataPanel } from "./field-data";
 import { fieldEntry } from "./field-data-files.ts";
 import { PageTabs, type PageTab } from "./page-tabs";
@@ -57,13 +56,7 @@ type StructuredEffect = {
   [key: string]: unknown;
 };
 
-type CardEffectEntry = { name?: string; effects?: StructuredEffect[] };
-type CardEffectRegistry = {
-  schemaVersion?: number;
-  rulesVersion?: string;
-  rulesRevision?: string;
-  cards?: Record<string, CardEffectEntry>;
-};
+export type CardEffectEntry = { name?: string; effects?: StructuredEffect[] };
 
 export type CardInspectorProps = {
   card: CardEntry;
@@ -88,15 +81,14 @@ export type CardInspectorProps = {
   stageOverlay?: ReactNode;
   /** Drawn instead of the card image: a Second Printing card's digital face. */
   face?: ReactNode;
-  /** Where the Technique Breakdown's programs come from (shown under it); the First Printing registry by default. */
+  /** Where the Technique Breakdown's programs come from (shown under it). The host passes the card's own programs
+   * (`effectEntry`): there is no lookup by catalog ID, because an ID can name another card in an older catalog. */
   effectSource?: string;
-  /** Show the bots' field data for this card, in its printing (`edition`), when the simulations filed it. */
+  /** Show the bots' field data for this card when the simulations filed it. */
   fieldData?: boolean;
   /** The card's printing, written on the Dossier (data-edition) so a host can link it: catalog IDs repeat across printings. */
   edition?: Edition;
 };
-
-const effectRegistry = cardEffectsJson as unknown as CardEffectRegistry;
 
 type InspectorPaging = { onPrevious?: () => void; onNext?: () => void; previousDisabled?: boolean; nextDisabled?: boolean };
 
@@ -290,7 +282,7 @@ const valueLabel = (value: string | number | null | undefined) => value === null
 /** A choice's options, by label, when the effect offers one ("choose one"). */
 const choiceLabels = (effect: StructuredEffect) => Array.isArray((effect as { options?: unknown }).options) ? ((effect as { options: { label?: string }[] }).options).map((option) => option.label).filter((label): label is string => Boolean(label)) : [];
 
-function StructuredEffectBreakdown({ entry, revision, source = "card-effects.json" }: { entry?: CardEffectEntry; revision?: string; source?: string }) {
+function StructuredEffectBreakdown({ entry, revision, source }: { entry?: CardEffectEntry; revision?: string; source?: string }) {
   const effects = entry?.effects ?? [];
   return <section className="card-inspector-effects" aria-labelledby="card-inspector-effects-title">
     <div className="card-inspector-section-heading">
@@ -306,7 +298,7 @@ function StructuredEffectBreakdown({ entry, revision, source = "card-effects.jso
         {effect.conditions?.length ? <div className="effect-conditions"><dt>Only if</dt><dd>{effect.conditions.map((condition, conditionIndex) => <span key={`${condition.kind}-${conditionIndex}`}>{conditionLabel(condition)}</span>)}</dd></div> : null}
       </dl>
     </article>)}</div> : <p className="structured-empty">This card has no executable effect entry in the current generated registry. Printed rules text remains authoritative.</p>}
-    <p className="structured-source">Generated from <code>{source}</code>{revision ? ` · ${revision}` : ""}. Printed card text remains the player-facing authority.</p>
+    {source && <p className="structured-source">Generated from <code>{source}</code>{revision ? ` · ${revision}` : ""}. Printed card text remains the player-facing authority.</p>}
   </section>;
 }
 
@@ -387,6 +379,18 @@ function useInspectorSection(fieldData: boolean) {
   return { sections, shown, choose: setChosen };
 }
 
+/**
+ * A Gold Star refinement on the copy being read (a refined copy at the table: engine/seat-upgrades.mjs refineInstance):
+ * "Improved with a Gold Star: Attack Power 2 → 3 on this copy." Nothing for any other card.
+ */
+function RefinedNote({ card }: { card: CardEntry }) {
+  const refined = (card as { refined?: { stat: string; amount: number } }).refined;
+  if (!refined) return null;
+  const now = Number(card.stats?.[refined.stat]);
+  const change = Number.isFinite(now) ? ` ${refined.stat} ${now - refined.amount} → ${now}` : ` +${refined.amount} ${refined.stat}`;
+  return <p className="card-inspector-refined" role="note"><span aria-hidden="true">★ </span><b>Improved with a Gold Star:</b>{change} on this copy. Only the player who improved it gets the bonus.</p>;
+}
+
 /** A FILED stamp sits on saved cards; it slams down only when the card is saved while you watch. */
 function useFiledStamp(cardId: string, saved: boolean) {
   const previous = useRef({ cardId, saved });
@@ -425,9 +429,7 @@ function CardInspectorContent({
 }: CardInspectorProps) {
   const dialogRef = useInspectorDialog(onClose, { onPrevious, onNext, previousDisabled, nextDisabled });
   const freshlyFiled = useFiledStamp(card.catalogId, saved);
-  const section = useInspectorSection(fieldData && Boolean(fieldEntry(card.catalogId, edition ?? "first-printing")));
-  const resolvedEffectEntry = effectEntry ?? effectRegistry.cards?.[card.catalogId];
-  const resolvedEffectRevision = effectRevision ?? effectRegistry.rulesRevision ?? effectRegistry.rulesVersion;
+  const section = useInspectorSection(fieldData && Boolean(fieldEntry(card.catalogId)));
   const statPairs = Object.entries(card.stats ?? {});
   const tags = Array.isArray(card.tags) ? card.tags : [];
   const buildPaths = Array.isArray(card.buildPaths) ? card.buildPaths : [];
@@ -473,6 +475,7 @@ function CardInspectorContent({
 
           <div className="card-inspector-badges"><span>{card.deck}</span>{card.lineage && <span>{card.lineage}</span>}{card.category && <span>{card.category}</span>}</div>
           {provenance}
+          <RefinedNote card={card} />
 
           <PageTabs id="card-inspector-section" label={`${card.name}: sections`} className="card-inspector-pages" tabs={section.sections} value={section.shown} onChange={section.choose}>
             {section.shown === "rules" && <>
@@ -486,11 +489,11 @@ function CardInspectorContent({
                 {buildPaths.length > 0 && <div><span>Build paths</span><p>{buildPaths.map((path) => <b key={path}>{path}</b>)}</p></div>}
               </section>}
             </>}
-            {section.shown === "breakdown" && <StructuredEffectBreakdown entry={resolvedEffectEntry} revision={resolvedEffectRevision} source={effectSource} />}
-            {section.shown === "field-data" && <FieldDataPanel catalogId={card.catalogId} edition={edition ?? "first-printing"} />}
+            {section.shown === "breakdown" && <StructuredEffectBreakdown entry={effectEntry} revision={effectRevision} source={effectSource} />}
+            {section.shown === "field-data" && <FieldDataPanel catalogId={card.catalogId} />}
             {section.shown === "more" && <>
               {related}
-              <DesignNotes card={card} entry={resolvedEffectEntry} />
+              <DesignNotes card={card} entry={effectEntry} />
             </>}
           </PageTabs>
         </section>

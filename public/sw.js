@@ -60,7 +60,7 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin || !url.pathname.startsWith(scopeUrl.pathname)) return;
-  if (/\/(build\.json|rules-manifest\.json|sw\.js)$/.test(url.pathname)) return;
+  if (/\/(build\.json|sw\.js)$/.test(url.pathname)) return;
   if (request.mode === "navigate") { event.respondWith(navigation(request)); return; }
   if (url.pathname.startsWith(`${scopeUrl.pathname}assets/`)) {
     // Stylesheets carry ?build=<sha> from the deploy stamp; the file name alone identifies the content. A host that

@@ -23,8 +23,7 @@ import { levelMeritOf, revealBeats, revealState, type RevealInput } from "./payr
 import { clearanceSplitWords } from "./clearance-words";
 import { playFoley } from "./paper-foley";
 import "./career-payroll.css";
-import cardsJson from "./data/cards.json";
-import secondPrintingPack from "../content/editions/second-printing/runtime.json";
+import { FIRST_PRINTING_CHARACTERS, SECOND_PRINTING_RUNTIME_CARDS } from "./card-index.ts";
 
 // Labels for the earn rules' `when` vocabulary (content/packs.json earnRules.bonuses).
 const BONUS_LABELS: Record<string, (times: number) => string> = {
@@ -113,12 +112,9 @@ function useReveal(beatMs: number[], still: boolean, startDelay: number) {
 }
 
 /** `startDelay`: milliseconds to wait before the slip starts filing, e.g. for a K.O. slam to finish first. */
-/** A card's name for a stamp key ("SP:" keys are Second Printing cards, named by the edition's runtime pack). */
-function stampCardName(key: string) {
-  const id = key.replace(/^SP:/, "");
-  const card = key.startsWith("SP:") ? (secondPrintingPack as unknown as { cards: { catalogId: string; name: string }[] }).cards.find((entry) => entry.catalogId === id) : (cardsJson as unknown as { cards: { catalogId: string; name: string }[] }).cards.find((entry) => entry.catalogId === id);
-  return card?.name ?? id;
-}
+/** A card's name for a stamp key: a card by its collection key ("SP:" + catalog ID), a fighter by its catalog ID. */
+const STAMP_NAMES = new Map([...FIRST_PRINTING_CHARACTERS.map((fighter) => [fighter.catalogId, fighter.name] as const), ...SECOND_PRINTING_RUNTIME_CARDS.map((card) => [`SP:${card.catalogId}`, card.name] as const)]);
+const stampCardName = (key: string) => STAMP_NAMES.get(key) ?? key.replace(/^SP:/, "");
 
 /**
  * The payroll of a finished engine match. `filed`: what the mat filed when the match ended (app/match-filing.ts), shown

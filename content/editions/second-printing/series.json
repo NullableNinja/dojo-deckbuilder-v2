@@ -205,6 +205,86 @@
         {
           "catalogId": "SP:DDB-DEQ-CORE-003",
           "name": "Bubble Wrap Gi"
+        },
+        {
+          "catalogId": "SP:DDB-ATK-CORE-006",
+          "name": "Blind-Copy Backfist"
+        },
+        {
+          "catalogId": "SP:DDB-ATK-CORE-014",
+          "name": "Reply-All Side Kick"
+        },
+        {
+          "catalogId": "SP:DDB-ATK-CORE-046",
+          "name": "Return-Address Thrust"
+        },
+        {
+          "catalogId": "SP:DDB-CMB-CORE-041",
+          "name": "Shell Company"
+        },
+        {
+          "catalogId": "SP:DDB-CMB-CORE-055",
+          "name": "You Missed, Congratulations"
+        },
+        {
+          "catalogId": "SP:DDB-CON-CORE-014",
+          "name": "Emergency Burrito"
+        },
+        {
+          "catalogId": "SP:DDB-CON-CORE-027",
+          "name": "Ice Pack"
+        },
+        {
+          "catalogId": "SP:DDB-DEF-CORE-010",
+          "name": "Crossed-Out X-Block"
+        },
+        {
+          "catalogId": "SP:DDB-DEF-CORE-012",
+          "name": "Two-Forearm Filing"
+        },
+        {
+          "catalogId": "SP:DDB-DEF-CORE-013",
+          "name": "Desk-Sweep Down Block"
+        },
+        {
+          "catalogId": "SP:DDB-DEF-CORE-035",
+          "name": "Top-Shelf Rising Block"
+        },
+        {
+          "catalogId": "SP:DDB-DEQ-CORE-021",
+          "name": "Kendo Do"
+        },
+        {
+          "catalogId": "SP:DDB-DEQ-CORE-022",
+          "name": "Kendo Men"
+        },
+        {
+          "catalogId": "SP:DDB-DEQ-CORE-024",
+          "name": "Kote"
+        },
+        {
+          "catalogId": "SP:DDB-DEQ-CORE-043",
+          "name": "Traffic Cone Helmet"
+        },
+        {
+          "catalogId": "SP:DDB-GEA-CORE-022",
+          "name": "Three-Hole Punch Holster"
+        },
+        {
+          "catalogId": "SP:DDB-KAT-CORE-047",
+          "name": "Recovery Stance: Desk Duty"
+        },
+        {
+          "catalogId": "SP:DDB-LOC-CORE-043",
+          "name": "First-Aid Certification Classroom"
+        },
+        {
+          "catalogId": "SP:DDB-RIT-CORE-012",
+          "name": "X-Ray Paper"
+        },
+        {
+          "catalogId": "SP:DDB-WPN-CORE-062",
+          "name": "Stapler-Handle Tonfa"
         }
       ]
     },
@@ -415,6 +495,86 @@
         {
           "catalogId": "SP:DDB-WPN-CORE-030",
           "name": "Coat-Hook Swords"
+        },
+        {
+          "catalogId": "SP:DDB-ATK-CORE-003",
+          "name": "Follow-up Memo"
+        },
+        {
+          "catalogId": "SP:DDB-ATK-CORE-027",
+          "name": "Stapler Hammerfist"
+        },
+        {
+          "catalogId": "SP:DDB-ATK-CORE-028",
+          "name": "Helmet Check"
+        },
+        {
+          "catalogId": "SP:DDB-ATK-CORE-033",
+          "name": "Under-Desk Knee"
+        },
+        {
+          "catalogId": "SP:DDB-ATK-CORE-037",
+          "name": "Mall Ninja Flying Side Kick"
+        },
+        {
+          "catalogId": "SP:DDB-ATK-CORE-059",
+          "name": "Change-Order Axe Kick"
+        },
+        {
+          "catalogId": "SP:DDB-CMB-CORE-035",
+          "name": "Pointy End Forward"
+        },
+        {
+          "catalogId": "SP:DDB-CMB-CORE-051",
+          "name": "Two Sticks, No Plan"
+        },
+        {
+          "catalogId": "SP:DDB-CON-CORE-042",
+          "name": "Flambé Plum Wine"
+        },
+        {
+          "catalogId": "SP:DDB-CON-CORE-051",
+          "name": "Sparring Dummy"
+        },
+        {
+          "catalogId": "SP:DDB-DEF-CORE-021",
+          "name": "Internal-Mail Block"
+        },
+        {
+          "catalogId": "SP:DDB-DEQ-CORE-018",
+          "name": "Helmet Made of Smaller Helmets"
+        },
+        {
+          "catalogId": "SP:DDB-GEA-CORE-010",
+          "name": "Laminated Floor Plan"
+        },
+        {
+          "catalogId": "SP:DDB-KAT-CORE-032",
+          "name": "Look Up, File Down"
+        },
+        {
+          "catalogId": "SP:DDB-KAT-CORE-054",
+          "name": "Seisan: Count the Bruises"
+        },
+        {
+          "catalogId": "SP:DDB-LOC-CORE-047",
+          "name": "Armor Inspection Turntable"
+        },
+        {
+          "catalogId": "SP:DDB-WPN-CORE-008",
+          "name": "Folding Desk Scissors"
+        },
+        {
+          "catalogId": "SP:DDB-WPN-CORE-015",
+          "name": "Boardroom Dragon Gavel"
+        },
+        {
+          "catalogId": "SP:DDB-WPN-CORE-029",
+          "name": "Fire-Door Hatchet"
+        },
+        {
+          "catalogId": "SP:DDB-WPN-CORE-054",
+          "name": "Paper-Ream Scythe"
         }
       ]
     },
@@ -621,6 +781,86 @@
         {
           "catalogId": "SP:DDB-WPN-CORE-042",
           "name": "Parking-Lot Patience Stick"
+        },
+        {
+          "catalogId": "SP:DDB-ATK-CORE-049",
+          "name": "Reverse-Charge Punch"
+        },
+        {
+          "catalogId": "SP:DDB-ATK-CORE-056",
+          "name": "Lanyard Hook Kick"
+        },
+        {
+          "catalogId": "SP:DDB-ATK-CORE-065",
+          "name": "Paper-Storm Round Kick"
+        },
+        {
+          "catalogId": "SP:DDB-CMB-CORE-008",
+          "name": "Breathe In, Violence Out"
+        },
+        {
+          "catalogId": "SP:DDB-CMB-CORE-049",
+          "name": "Three-Piece & Hydration"
+        },
+        {
+          "catalogId": "SP:DDB-CON-CORE-006",
+          "name": "Caffeinated Mochi"
+        },
+        {
+          "catalogId": "SP:DDB-CON-CORE-048",
+          "name": "Sensei's Advice"
+        },
+        {
+          "catalogId": "SP:DDB-CON-CORE-054",
+          "name": "Sweat Towel"
+        },
+        {
+          "catalogId": "SP:DDB-DEF-CORE-025",
+          "name": "Letter-Opener Block"
+        },
+        {
+          "catalogId": "SP:DDB-DEF-CORE-046",
+          "name": "Palm-Up Paperwork"
+        },
+        {
+          "catalogId": "SP:DDB-DEQ-CORE-011",
+          "name": "Emergency Clipboard"
+        },
+        {
+          "catalogId": "SP:DDB-GEA-CORE-002",
+          "name": "Belt-Exam Punch Card"
+        },
+        {
+          "catalogId": "SP:DDB-GEA-CORE-007",
+          "name": "Dojo Suggestion Slot"
+        },
+        {
+          "catalogId": "SP:DDB-KAT-CORE-008",
+          "name": "Syncopated Paper Jam"
+        },
+        {
+          "catalogId": "SP:DDB-KAT-CORE-021",
+          "name": "Fast Lane, Slow Paperwork"
+        },
+        {
+          "catalogId": "SP:DDB-KAT-CORE-051",
+          "name": "Second Wind, First Form"
+        },
+        {
+          "catalogId": "SP:DDB-KAT-CORE-058",
+          "name": "Tensho: Rotate the In-Trays"
+        },
+        {
+          "catalogId": "SP:DDB-KAT-CORE-061",
+          "name": "Weapon Familiarization: Appendix B"
+        },
+        {
+          "catalogId": "SP:DDB-LOC-CORE-020",
+          "name": "Night-Shift Reception Kiosk"
+        },
+        {
+          "catalogId": "SP:DDB-WPN-CORE-032",
+          "name": "Whiteboard Marker Staff"
         }
       ]
     },

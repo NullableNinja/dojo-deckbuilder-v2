@@ -42,9 +42,9 @@ type BuilderProps = {
  * The price, always on screen: the coin, "Costs 4 to buy", the fair-price tag and a meter up to the Forge's top price.
  * One shows at a time (the dock's on a phone, the live card's from 861 px), so it carries the how-to's price hook.
  */
-export function CostMeter({ design, compact = false }: { design: ForgeDesign; compact?: boolean }) {
+export function CostMeter({ design }: { design: ForgeDesign }) {
   const cost = costOf(design);
-  return <div className={`forge-meter${compact ? " is-compact" : ""}`} data-tour="forge-price" aria-label={`Costs ${cost} Focus to buy: a fair price. The Forge's top price is ${FORGE_MENU.maxCost}.`} role="group">
+  return <div className="forge-meter" data-tour="forge-price" aria-label={`Costs ${cost} Focus to buy: a fair price. The Forge's top price is ${FORGE_MENU.maxCost}.`} role="group">
     <span className="forge-coin" aria-hidden="true">{cost}</span>
     <span className="forge-meter-words" aria-hidden="true"><b>Costs {cost} to buy</b><span className="forge-fair">Fair price</span></span>
     <span className="forge-meter-pips" aria-hidden="true">{Array.from({ length: FORGE_MENU.maxCost }, (_, index) => <i key={index} data-on={index < cost || undefined} />)}</span>
@@ -84,10 +84,10 @@ function WhySheet({ design, onClose }: { design: ForgeDesign; onClose: () => voi
 }
 
 /** The card and its price: the bench above the question on a phone, the right-hand column on wider screens. */
-function LiveCard({ design, pictures, narrow, pulse, fresh, onCard, onWhy }: { design: ForgeDesign; pictures: Record<string, string>; narrow: boolean; pulse: string | undefined; fresh: boolean; onCard: () => void; onWhy: () => void }) {
+function LiveCard({ design, pictures, narrow, mini = false, pulse, fresh, onCard, onWhy }: { design: ForgeDesign; pictures: Record<string, string>; narrow: boolean; mini?: boolean; pulse: string | undefined; fresh: boolean; onCard: () => void; onWhy: () => void }) {
   const face = <CardFace card={faceFor(design, pictures)} finish={design.foil ? "foil" : "plain"} size={narrow ? "sm" : "md"} />;
   const cardButton = <button type="button" className="forge-live-card" data-tour="forge-card" aria-haspopup="dialog" onClick={onCard} aria-label={`${design.name}: show the card big and change any part`}>{face}</button>;
-  if (narrow) return <section className="forge-bench" aria-label="Your card" data-pulse={pulse} data-fresh={fresh || undefined}>
+  if (narrow) return <section className={`forge-bench${mini ? " is-mini" : ""}`} aria-label="Your card" data-pulse={pulse} data-fresh={fresh || undefined}>
     {cardButton}
     <div className="forge-bench-copy">
       <span className="eyebrow">Your card</span>
@@ -135,6 +135,14 @@ function Progress({ step, reached, onStep }: Pick<BuilderProps, "step" | "reache
   </nav>;
 }
 
+/** On a phone the price rides in the Back/Next row as one coin, so the fixed dock is one 64px row (owner call LP-3). */
+function DockPrice({ design }: { design: ForgeDesign }) {
+  const cost = costOf(design);
+  return <span className="forge-dock-price" data-tour="forge-price" role="img" aria-label={`Costs ${cost} Focus to buy: a fair price. The Forge's top price is ${FORGE_MENU.maxCost}.`}>
+    <span className="forge-coin" aria-hidden="true">{cost}</span><small aria-hidden="true">Cost</small>
+  </span>;
+}
+
 /** Back and Next, then Save on the last step. In One page mode: back to Steps, and Save. */
 function Dock({ step, onePage, narrow, design, save, onStep, onOnePage, say }: Pick<BuilderProps, "step" | "onePage" | "narrow" | "design" | "save" | "onStep" | "onOnePage" | "say">) {
   const back = stepBeside(step, -1);
@@ -142,10 +150,10 @@ function Dock({ step, onePage, narrow, design, save, onStep, onOnePage, say }: P
   const saveButton = <button type="button" className="button primary forge-dock-main" data-tour="forge-save" aria-disabled={save.blocked ? true : undefined} aria-describedby={save.blocked ? "forge-save-blocked" : undefined}
     onClick={() => (save.blocked ? say(save.blocked) : save.onSave())}>{save.label}</button>;
   return <div className={`forge-dock${narrow ? " is-fixed" : ""}`} role="region" aria-label={onePage ? "Save" : "Back and next"}>
-    {narrow && <CostMeter design={design} compact />}
     <div className="forge-dock-buttons">
       {onePage ? <button type="button" className="button ghost" onClick={() => onOnePage(false)}>Steps</button>
         : <button type="button" className="button ghost" disabled={!back} onClick={() => back && onStep(back)}>Back</button>}
+      {narrow && <DockPrice design={design} />}
       {onePage || !next ? saveButton
         : <button type="button" className="button primary forge-dock-main" data-tour="forge-next" onClick={() => onStep(next)}>Next <small>{STEP_TITLES[next]}</small></button>}
     </div>
@@ -212,7 +220,7 @@ export function ForgeBuilder(props: BuilderProps) {
     <div className="forge-builder-grid">
       {!narrow && !onePage && <StepList design={design} step={step} reached={reached} onStep={onStep} />}
       <div className="forge-builder-main">
-        {narrow && <LiveCard design={design} pictures={pictures} narrow pulse={pulse} fresh={fresh} onCard={() => setSheet("card")} onWhy={() => setSheet("why")} />}
+        {narrow && <LiveCard design={design} pictures={pictures} narrow mini={!onePage && FORGE_STEPS.indexOf(step) < 3} pulse={pulse} fresh={fresh} onCard={() => setSheet("card")} onWhy={() => setSheet("why")} />}
         {body}
         {!narrow && <Dock {...props} />}
         {!narrow && <p className="forge-keys">{onePage ? "Esc: close a sheet" : "Enter in the name: Next · 1–5: jump to a step you have reached · Esc: close a sheet"}</p>}
