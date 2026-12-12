@@ -4,7 +4,7 @@
 
 ## Where it stands
 
-- Dec 11, story-v2-next: cards are shown whole in every offer (one per page, a tap inspects, Buy/Take is its own button), the bout card names an elite's prize and lists both decks, and the arc screen shows who fights (card, ability, stats, starter deck): SM2-127, SM2-163 to SM2-166 delivered. Earlier today: main merged in; tapping a space opens its info sheet (SM2-046, SM2-124). Next: the Ringside status strip, the boss foil, pose checks, the uncommon floor and the no-art pass, then M2b and M3.
+- Dec 12, story-v2-next: M3 started. World Changes fire once from data (a chapter's first win or a canon event's reveal), print a Bulletin listing what changed, and reach outside Story Mode through engine/world-flags.mjs: a taped-note backdrop variant on the mat, a Job Board contract, a Corporate Ladder event stop and a Bulletin pinned on Home. Scenes show Crossed Paths margin notes and 'Lead in a later arc' tabs. npm run audit:story checks every screen at six viewports in both themes, and with all story art removed. M2a: every partial or open row is now delivered except SM2-197 and SM2-210 (owner's printing decision). Next: Bento chapters 2-4 as data with marked placeholder copy, banter, landscape layout, and the app-wide bundle split for the M2b budgets (needs the lead).
 
 Owner (Tommy), Dec 7: "For story mode v2, I want to see at least a hundred measurable changes. This is not a
 fix or an update; this is a true v2. It needs to have dramatically improved performance. It needs to be significantly
@@ -89,7 +89,7 @@ v1 baselines: 61 measured, 97 counted from code, 98 absent in v1.
 | M1.5 | 0 | 0 | 0 | 28 |
 | M2a | 63 | 1 | 1 | 0 |
 | M2b | 4 | 0 | 0 | 30 |
-| M3 | 0 | 0 | 0 | 47 |
+| M3 | 6 | 2 | 0 | 39 |
 | M4 | 0 | 0 | 0 | 44 |
 
 | Scorecard measure | Rows that move it |
@@ -252,8 +252,8 @@ v1 baselines: 61 measured, 97 counted from code, 98 absent in v1.
 | SM2-091 | You battle as the story's protagonist. | Story bouts where seat 0 is the arc's protagonist | 0% (the run's picked fighter; decision P-1) (counted from code; app/story-bouts.ts) | 100% | M1 | tests/saga-launch.test.mjs | 12, 1 | - |
 | SM2-092 | Each character gets an arc of 4 to 6 chapters, enforced by story:check. | Chapters per protagonist | 3 (a campaign) (counted from code; content/story/story-mode.json campaigns) | 4-6 | M2a | npm run story:check (arc chapter count 4-6 is an error otherwise); tests/story-package.test.mjs (validator: arcs need 4-6 chapters) | 12 | delivered |
 | SM2-093 | The demo plays three connected Act I arcs from today's script with no new writing. | Playable arcs in the demo package | 0 (absent; content/story/story-mode.json) | 3 (Parry, Bento, Coupon Carl), 4 chapters each | M3 | tests/saga-package.test.mjs | 12, 1 | - |
-| SM2-094 | Crossed Paths: the same event from another protagonist's side. | Chapters marked as retelling an event from another arc | 0 (absent; content/story/story-mode.json) | ≥ 2 in the demo | M3 | npm run story:check | 12 | - |
-| SM2-095 | A minor character in one arc becomes the lead of a later one, marked when they appear. | Arcs with an introducedIn link | 0 (absent; content/story/story-mode.json) | ≥ 1 in the demo | M3 | npm run story:check | 12 | - |
+| SM2-094 | Crossed Paths: the same event from another protagonist's side. | Chapters marked as retelling an event from another arc | 0 (absent; content/story/story-mode.json) | ≥ 2 in the demo | M3 | tests/story-world.test.mjs (the other side of a retold event) | 12 | partial: The margin note works from data (retells on two chapters of different arcs); the demo has one pair (Parry ch 2, Bento ch 1). A second pair comes with Bento's chapters 2-4 from the writers. |
+| SM2-095 | A minor character in one arc becomes the lead of a later one, marked when they appear. | Arcs with an introducedIn link | 0 (absent; content/story/story-mode.json) | ≥ 1 in the demo | M3 | tests/story-world.test.mjs (perspective links come from data: a character who leads a later arc is tabbed in the scene arc.introducedIn names) | 12 | delivered |
 | SM2-096 | The Saga spine shows every arc, the current one lit and the next teased. | Arcs visible on the Story tab | 6 acts as a list (counted from code; app/story-act-map.tsx) | every arc as a cover | M2a | tests/story-m2a.test.mjs (sagaSpine: arcs open and complete); M2a browser audit (390 x 844, light and dark; scripted as audit:story in M2b): the spine with a locked arc's silhouette and tease | 1, 3 | delivered |
 | SM2-097 | Arc complete hands you to the next lead with their tease. | Arc ends that name the next lead | 0 (absent; app/story-mode-page.tsx) | 100% | M2a | tests/story-m2a.test.mjs (the hand-off, from the arc complete screen or the spine); M2a browser audit (390 x 844, light and dark; scripted as audit:story in M2b): arc complete to Meet | 1, 12 | delivered |
 | SM2-098 | Differing accounts of one event appear side by side in The Case So Far. | Canon events with two or more accounts shown | 0 (absent; docs/story/events.json) | ≥ 2 in the demo | M3 | npm run audit:story | 12 | - |
@@ -267,14 +267,14 @@ v1 baselines: 61 measured, 97 counted from code, 98 absent in v1.
 
 | ID | Change | Metric | v1 | v2 target | M | Checked by | SC | Status |
 |---|---|---|---|---|---|---|---|---|
-| SM2-100 | Revealing a canon event can change the game, through data. | World Changes defined in the demo package | 0 (absent; content/story/story-mode.json) | ≥ 4 | M3 | npm run story:check | 12, 1 | - |
-| SM2-101 | Every World Change posts a Bulletin that lists exactly what changed. | World Changes with a Bulletin receipt | n/a (absent; app/bulletin) | 100% | M3 | tests/saga-world.test.mjs | 3, 12 | - |
+| SM2-100 | Revealing a canon event can change the game, through data. | World Changes defined in the demo package | 0 (absent; content/story/story-mode.json) | ≥ 4 | M3 | tests/story-world.test.mjs; npm run story:check (every World Change's outside content exists and is gated on its own flag) | 12, 1 | partial: World Changes fire through data on a win or a canon event's reveal; the demo has two (Parry ch 2 and ch 3). Two more come with the writers' Bento chapters. |
+| SM2-101 | Every World Change posts a Bulletin that lists exactly what changed. | World Changes with a Bulletin receipt | n/a (absent; app/bulletin) | 100% | M3 | tests/story-world.test.mjs (a chapter's first win fires its World Changes once, with a Bulletin); app/saga-world.tsx lists each effect's change on the receipt | 3, 12 | delivered |
 | SM2-102 | World Changes add spaces and events to later boards. | World Change effect kinds supported | 0 (absent; content/story/story-mode.json) | 12 (flag, event pool, tile kind, backdrop, dialogue, career reward, bulletin, location variant, job board, ladder event, banter, home pin) | M3 | tests/saga-world.test.mjs | 7 | - |
-| SM2-103 | World Changes apply once, even across reloads and replays. | World Changes applied twice (test) | n/a (absent; app/story-mode-store.ts) | 0 | M3 | tests/saga-world.test.mjs | - | - |
+| SM2-103 | World Changes apply once, even across reloads and replays. | World Changes applied twice (test) | n/a (absent; app/story-mode-store.ts) | 0 | M3 | tests/story-world.test.mjs (a reload or a replay never fires them again) | - | delivered |
 | SM2-104 | Random events never write canon. | Canon or world flags written by random events (validator) | n/a (absent; content/story/story-mode.json) | 0 | M1 | npm run story:check | 12 | - |
-| SM2-105 | The Story tab keeps a list of every World Change so far. | World Changes listed on the Saga screen | 0 (absent; app/story-mode-page.tsx) | 100% | M3 | npm run audit:story | 1 | - |
-| SM2-220 | Story events change the game outside Story Mode through presentation-safe kinds: a location variant on the Quick Duel mat, a Job Board contract, a Ladder event, fighter banter and a Home pin. | Visible changes outside Story Mode in the Arc 1-3 demo | 0 (absent; docs/story-mode-v2-framework.md rev 3 §1.3 (Story-internal kinds only)) | ≥ 4 | M3 | npm run audit:story (each change seen in its mode after the reveal) | 1, 7 | - |
-| SM2-221 | Other modes read world flags through one engine-side reader, gated in their data, never by ID in code. | World-flag readers outside engine/story | 0 (absent; code: engine/ (none)) | 1 (engine/world-flags.mjs); 0 ad-hoc reads | M3 | tests/world-flags.test.mjs (reader and a grep for direct save reads) | 7 | - |
+| SM2-105 | The Story tab keeps a list of every World Change so far. | World Changes listed on the Saga screen | 0 (absent; app/story-mode-page.tsx) | 100% | M3 | M3 browser audit: the Saga screen's World changes so far (app/saga-world.tsx WorldSoFar, from the Saga's world bulletins) | 1 | delivered |
+| SM2-220 | Story events change the game outside Story Mode through presentation-safe kinds: a location variant on the Quick Duel mat, a Job Board contract, a Ladder event, fighter banter and a Home pin. | Visible changes outside Story Mode in the Arc 1-3 demo | 0 (absent; docs/story-mode-v2-framework.md rev 3 §1.3 (Story-internal kinds only)) | ≥ 4 | M3 | tests/story-world.test.mjs (the Job Board posts a World Change's contract only once its flag is set; the Ladder deals its event stop only in a run begun after it) | 1, 7 | delivered: Four kinds show outside Story Mode: the mat's location variant (backdrop and taped note), a Job Board contract, a Corporate Ladder event stop and a Bulletin pinned on Home. Banter lines are not gated yet. |
+| SM2-221 | Other modes read world flags through one engine-side reader, gated in their data, never by ID in code. | World-flag readers outside engine/story | 0 (absent; code: engine/ (none)) | 1 (engine/world-flags.mjs); 0 ad-hoc reads | M3 | tests/story-world.test.mjs (the one reader: flags, variants and gates); engine/world-flags.mjs, read through app/world-state.ts by the Job Board, the Ladder, the mat and Home | 7 | delivered |
 
 ## Story Package
 

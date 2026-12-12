@@ -4,7 +4,7 @@
   "plan": "docs/story-mode-v2-framework.md",
   "supersedes": "version 1 (Dec 7, docs/story-mode-v2-plan.md, milestones M1a-M4)",
   "status": [
-    "Dec 11, story-v2-next: cards are shown whole in every offer (one per page, a tap inspects, Buy/Take is its own button), the bout card names an elite's prize and lists both decks, and the arc screen shows who fights (card, ability, stats, starter deck): SM2-127, SM2-163 to SM2-166 delivered. Earlier today: main merged in; tapping a space opens its info sheet (SM2-046, SM2-124). Next: the Ringside status strip, the boss foil, pose checks, the uncommon floor and the no-art pass, then M2b and M3."
+    "Dec 12, story-v2-next: M3 started. World Changes fire once from data (a chapter's first win or a canon event's reveal), print a Bulletin listing what changed, and reach outside Story Mode through engine/world-flags.mjs: a taped-note backdrop variant on the mat, a Job Board contract, a Corporate Ladder event stop and a Bulletin pinned on Home. Scenes show Crossed Paths margin notes and 'Lead in a later arc' tabs. npm run audit:story checks every screen at six viewports in both themes, and with all story art removed. M2a: every partial or open row is now delivered except SM2-197 and SM2-210 (owner's printing decision). Next: Bento chapters 2-4 as data with marked placeholder copy, banter, landscape layout, and the app-wide bundle split for the M2b budgets (needs the lead)."
   ],
   "areas": [
     "Performance",
@@ -1492,10 +1492,12 @@
       "baselineSource": "content/story/story-mode.json",
       "target": "≥ 2 in the demo",
       "milestone": "M3",
-      "verify": "npm run story:check",
+      "verify": "tests/story-world.test.mjs (the other side of a retold event)",
       "scorecard": [
         12
-      ]
+      ],
+      "status": "partial",
+      "statusNote": "The margin note works from data (retells on two chapters of different arcs); the demo has one pair (Parry ch 2, Bento ch 1). A second pair comes with Bento's chapters 2-4 from the writers."
     },
     {
       "id": "SM2-095",
@@ -1507,10 +1509,11 @@
       "baselineSource": "content/story/story-mode.json",
       "target": "≥ 1 in the demo",
       "milestone": "M3",
-      "verify": "npm run story:check",
+      "verify": "tests/story-world.test.mjs (perspective links come from data: a character who leads a later arc is tabbed in the scene arc.introducedIn names)",
       "scorecard": [
         12
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-096",
@@ -1587,11 +1590,13 @@
       "baselineSource": "content/story/story-mode.json",
       "target": "≥ 4",
       "milestone": "M3",
-      "verify": "npm run story:check",
+      "verify": "tests/story-world.test.mjs; npm run story:check (every World Change's outside content exists and is gated on its own flag)",
       "scorecard": [
         12,
         1
-      ]
+      ],
+      "status": "partial",
+      "statusNote": "World Changes fire through data on a win or a canon event's reveal; the demo has two (Parry ch 2 and ch 3). Two more come with the writers' Bento chapters."
     },
     {
       "id": "SM2-101",
@@ -1603,11 +1608,12 @@
       "baselineSource": "app/bulletin",
       "target": "100%",
       "milestone": "M3",
-      "verify": "tests/saga-world.test.mjs",
+      "verify": "tests/story-world.test.mjs (a chapter's first win fires its World Changes once, with a Bulletin); app/saga-world.tsx lists each effect's change on the receipt",
       "scorecard": [
         3,
         12
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-102",
@@ -1634,8 +1640,9 @@
       "baselineSource": "app/story-mode-store.ts",
       "target": "0",
       "milestone": "M3",
-      "verify": "tests/saga-world.test.mjs",
-      "scorecard": []
+      "verify": "tests/story-world.test.mjs (a reload or a replay never fires them again)",
+      "scorecard": [],
+      "status": "delivered"
     },
     {
       "id": "SM2-104",
@@ -1662,10 +1669,11 @@
       "baselineSource": "app/story-mode-page.tsx",
       "target": "100%",
       "milestone": "M3",
-      "verify": "npm run audit:story",
+      "verify": "M3 browser audit: the Saga screen's World changes so far (app/saga-world.tsx WorldSoFar, from the Saga's world bulletins)",
       "scorecard": [
         1
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-106",
@@ -3453,11 +3461,13 @@
       "baselineSource": "docs/story-mode-v2-framework.md rev 3 §1.3 (Story-internal kinds only)",
       "target": "≥ 4",
       "milestone": "M3",
-      "verify": "npm run audit:story (each change seen in its mode after the reveal)",
+      "verify": "tests/story-world.test.mjs (the Job Board posts a World Change's contract only once its flag is set; the Ladder deals its event stop only in a run begun after it)",
       "scorecard": [
         1,
         7
-      ]
+      ],
+      "status": "delivered",
+      "statusNote": "Four kinds show outside Story Mode: the mat's location variant (backdrop and taped note), a Job Board contract, a Corporate Ladder event stop and a Bulletin pinned on Home. Banter lines are not gated yet."
     },
     {
       "id": "SM2-221",
@@ -3469,10 +3479,11 @@
       "baselineSource": "code: engine/ (none)",
       "target": "1 (engine/world-flags.mjs); 0 ad-hoc reads",
       "milestone": "M3",
-      "verify": "tests/world-flags.test.mjs (reader and a grep for direct save reads)",
+      "verify": "tests/story-world.test.mjs (the one reader: flags, variants and gates); engine/world-flags.mjs, read through app/world-state.ts by the Job Board, the Ladder, the mat and Home",
       "scorecard": [
         7
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-222",

@@ -5,6 +5,7 @@
 // around these functions.
 import { retryFrom } from "./consolation.mjs";
 import { conditionMet } from "./conditions.mjs";
+import { emptyWorld, fireWorldChanges, revealedBy, worldOf } from "./world.mjs";
 
 export const SAGA_KEY = "dojo-deckbuilder-v2:paper-fu-story-saga-v1";
 export const ARCHIVE_KEY = "dojo-deckbuilder-v2:paper-fu-story-archive-v1";
@@ -21,7 +22,7 @@ export const emptyArchive = () => ({
 
 export const emptySaga = (pkg = null) => ({
   version: SAGA_VERSION, revision: 0, packageId: pkg?.id ?? null, packageVersion: pkg?.version ?? null,
-  arcs: {}, world: { revealed: [], applied: [] }, run: null, arcRun: {}, grants: {}, seen: { events: {}, scenes: [] },
+  arcs: {}, world: emptyWorld(), run: null, arcRun: {}, grants: {}, seen: { events: {}, scenes: [] },
   receipts: [], archiveShelf: [], keepsakeOffer: [], migratedFromV1: false, shards: {}, tornPages: [], credits: [], stamps: [],
 });
 
@@ -43,7 +44,7 @@ export function parseSaga(raw) {
   const blank = emptySaga();
   return {
     ...blank, revision: Number.isInteger(parsed.revision) ? parsed.revision : 0, packageId: parsed.packageId ?? null, packageVersion: parsed.packageVersion ?? null,
-    arcs: record(parsed.arcs), world: { revealed: list(parsed.world?.revealed), applied: list(parsed.world?.applied) }, run: parsed.run ?? null,
+    arcs: record(parsed.arcs), world: worldOf(parsed), run: parsed.run ?? null,
     arcRun: record(parsed.arcRun), grants: record(parsed.grants), seen: { events: record(parsed.seen?.events), scenes: list(parsed.seen?.scenes) },
     receipts: Array.isArray(parsed.receipts) ? parsed.receipts.slice(-RECEIPTS_KEPT) : [], archiveShelf: Array.isArray(parsed.archiveShelf) ? parsed.archiveShelf : [],
     keepsakeOffer: list(parsed.keepsakeOffer), migratedFromV1: Boolean(parsed.migratedFromV1),
@@ -190,17 +191,21 @@ export function recordChapterResult(pkg, saga, { arcId, chapterId, won, receipt 
   if (arcSave.complete) grant(arcGrantKey(pkg, arcId), arc.rewards?.onComplete);
   next.arcs[arcId] = arcSave;
   if (receipt) next.receipts = [...next.receipts, receipt].slice(-RECEIPTS_KEPT);
+  // World Changes (framework §1.3): a first win, or a canon event a beat of this run revealed, fires them once.
+  const world = fireWorldChanges(pkg, next, { chapterId, won, revealed: revealedBy(pkg, chapterId, carry.scenes ?? []) });
+  next.world = world.saga.world;
+  for (const reward of world.rewards) grant(reward.key, reward.rewards);
   next.credits = [...(next.credits ?? []), ...grants];
   next.run = null;
   next.revision += 1;
-  return { saga: next, grants };
+  return { saga: next, grants, worldChanges: world.fired };
 }
 
 /**
  * What a chapter run brings in from the Saga: arc flags, the arc's drawn events, the Keepsake and kept card, wins, and
  * (given the chapter) what a lost try of it left for this one.
  */
-export function carryFor(pkg, saga, arcId, worldFlags = [], chapterId = null) {
+export function carryFor(pkg, saga, arcId, worldFlags = worldOf(saga).flags, chapterId = null) {
   const arcSave = saga.arcs[arcId];
   const retry = (chapterId && arcSave?.chapters[chapterId]?.retry) || null;
   // A retry after a loss keeps the story already seen (SM2-155): its story stops do not halt the peg again. A stop whose
@@ -237,7 +242,7 @@ export function forgeMaterialTotals(saga) {
 // ---------- The spine, the hand-off and the Keepsake (framework S1, S2, S14; SM2-096, SM2-097, SM2-154) ----------
 
 /** The facts a Saga-level condition reads (an arc's `opensAfter`, a hand-off's `when`): chapters won and arcs complete. */
-export function sagaFacts(saga, worldFlags = []) {
+export function sagaFacts(saga, worldFlags = worldOf(saga).flags) {
   const arcs = Object.entries(saga.arcs ?? {});
   return {
     flags: new Set(arcs.flatMap(([, entry]) => entry.flags ?? [])), worldFlags: new Set(worldFlags), protagonistTags: new Set(),

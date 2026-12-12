@@ -10,6 +10,7 @@ import { REWARD_KINDS } from "./saga.mjs";
 import { BOUT_KINDS } from "./bouts.mjs";
 import { QUIET_LANDINGS, packageEvents } from "./package.mjs";
 import { splitLine } from "./lines.mjs";
+import { OUTSIDE_KINDS, WORLD_EFFECT_KINDS } from "./world.mjs";
 
 export const LIMITS = Object.freeze({ passingShare: 0.15, shortcuts: 1, topologies: 4, line: 140, arcChapters: [4, 6], boardTiles: [24, 40], chapterEvents: 12, replayOnly: 6, deliveryShare: 0.4, nonNumericShare: 0.5, gambleHp: -6, gambleReceipts: -5, junctionLook: 12, perks: 40 });
 export const BEAT_KINDS = Object.freeze(["caption", "line", "action", "choice", "cut", "illustration"]);
@@ -36,6 +37,40 @@ function checkPose(report, file, path, pose, context) {
   const poses = context.refs.poses;
   if (pose === undefined || !poses?.size || poses.has(pose)) return;
   report.error(file, path, `"${pose}" is not a sprite pose. Did you mean "${closest(pose, poses)}"? (The poses are listed in app/fighter-sprites.ts.)`);
+}
+
+/** Where each outside-Story kind's content lives, and the list on the effect that names it (framework §1.3). */
+const OUTSIDE_CONTENT = { "jobBoard.add": ["jobContracts", "contracts", "content/job-board.json"], "ladder.eventAdd": ["ladderEvents", "events", "content/field-test.json"] };
+
+/**
+ * A chapter's World Changes: unique ids, `when` a win or a canon event reveal, known effect kinds, world. flags, and
+ * outside content that exists and is gated (`requires.worldFlag`) on a flag this same change sets.
+ */
+function checkWorldChanges(report, context, file, changes) {
+  for (const [index, change] of changes.entries()) {
+    const at = `worldChanges[${index}]`;
+    if (!change.id) report.error(file, `${at}.id`, "a World Change needs an id.");
+    else if (context.worldIds.has(change.id)) report.error(file, `${at}.id`, `the World Change id "${change.id}" is used twice.`);
+    else context.worldIds.add(change.id);
+    const when = change.when ?? "win";
+    if (when !== "win" && !(when?.revealed && context.refs.canonEvents.has(when.revealed))) report.error(file, `${at}.when`, "`when` is \"win\" or { \"revealed\": \"<canon event in docs/story/events.json>\" }.");
+    if (!change.bulletin?.headline) report.error(file, `${at}.bulletin.headline`, "every World Change prints a Bulletin: give it a headline.");
+    const sets = new Set((change.effects ?? []).map((effect) => effect.flag).filter(Boolean));
+    for (const [step, effect] of (change.effects ?? []).entries()) {
+      const path = `${at}.effects[${step}]`;
+      if (!WORLD_EFFECT_KINDS.includes(effect.kind)) { report.error(file, `${path}.kind`, suggest(effect.kind, WORLD_EFFECT_KINDS, "a World Change effect")); continue; }
+      if (effect.flag && !String(effect.flag).startsWith("world.")) report.error(file, `${path}.flag`, `"${effect.flag}": a World Change sets world. flags only.`);
+      if (OUTSIDE_KINDS.includes(effect.kind) && effect.kind !== "home.pin" && effect.kind !== "location.variant" && !effect.flag) report.error(file, `${path}.flag`, `${effect.kind} names the world. flag its content is gated on.`);
+      if (effect.kind === "location.variant" && context.refs.locations && !context.refs.locations.has(effect.location)) report.error(file, `${path}.location`, `"${effect.location}" is not a location backdrop (app/assets/locations/backdrops).`);
+      const outside = OUTSIDE_CONTENT[effect.kind];
+      if (!outside || !context.refs[outside[0]]) continue;
+      for (const id of effect[outside[1]] ?? []) {
+        const requires = context.refs[outside[0]].get(id);
+        if (requires === undefined) report.error(file, `${path}.${outside[1]}`, `"${id}" is not in ${outside[2]}.`);
+        else if (![].concat(requires?.worldFlag ?? []).some((flag) => sets.has(flag))) report.error(file, `${path}.${outside[1]}`, `"${id}" in ${outside[2]} must be gated on a flag this World Change sets: add "requires": { "worldFlag": "${[...sets][0] ?? "world.<name>"}" }.`);
+      }
+    }
+  }
 }
 
 /** A problem collector: `error(file, path, message)` and `warn(...)`, each printed as one sentence. */
@@ -340,6 +375,7 @@ function checkChapter(report, context, entry) {
   const page = chapter.consolation?.tornPage;
   if (page && (!page.id || !page.text)) report.error(file, "consolation.tornPage", "a Torn Page needs an id and its text.");
   if (page?.text && page.text.length > LIMITS.line) report.error(file, "consolation.tornPage.text", `the page is ${page.text.length} characters; the limit is ${LIMITS.line}.`);
+  checkWorldChanges(report, context, file, chapter.worldChanges ?? []);
   for (const [index, id] of (chapter.retells ?? []).entries()) {
     const knownBy = context.refs.canonEvents.get(id);
     if (!knownBy) report.error(file, `retells[${index}]`, `"${id}" is not a canon event in docs/story/events.json.`);
@@ -414,7 +450,7 @@ export function checkPackage(raw, refs) {
     deskItems: new Set((raw.deskItems ?? []).map((item) => item.id)), dice: new Set((raw.dice ?? []).map((die) => die.id)), curses: new Set(Object.keys(meta.curses ?? {})),
     // A script may name a speaker by Catalog ID, by speakers.json id, or by one of the package's aliases (e.g. "LEAD").
     speakerIds: new Set([...refs.fighters, ...refs.speakers, ...Object.keys(meta.aliases ?? {})]),
-    handoffScenes: handoffScenes(arcs),
+    handoffScenes: handoffScenes(arcs), worldIds: new Set(),
   };
   for (const id of meta.saga?.arcs ?? []) if (!arcs.has(id)) report.error("package.json", "saga.arcs", `"${id}" has no arcs/${id}.json.`);
   for (const [alias, id] of Object.entries(meta.aliases ?? {})) if (!refs.fighters.has(id) && !refs.speakers.has(id)) report.error("package.json", `aliases.${alias}`, `"${id}" is not a fighter or a speaker.`);

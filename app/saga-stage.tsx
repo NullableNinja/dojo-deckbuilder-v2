@@ -6,7 +6,7 @@
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { useModalDialog } from "./modal-dialog";
 import { sagaBackdrop, sagaNames, sagaPlaceName, sagaSprite } from "./saga-assets";
-import { stageScene, type RunEnv, type RunState, type StageBeat } from "./saga-view.ts";
+import { crossedPaths, laterLeads, stageScene, type RunEnv, type RunState, type StageBeat } from "./saga-view.ts";
 import type { PoseId } from "./fighter-sprites";
 
 export type ScenePick = { scene: string; beat: string; option: number };
@@ -56,6 +56,10 @@ export function SagaStage({ env, state, sceneId, still, title, onDone }: { env: 
   };
 
   const cast = scene?.cast ?? [];
+  // Perspective links (framework §1.2): this chapter's other side, and a character who leads a later arc.
+  // The note shows on the first beat of the run's first scene only.
+  const crossed = beatAt === 0 && sceneAt === script.first && !(state.seenScenes ?? []).length ? crossedPaths(env, state.chapterId) : [];
+  const leadsLater = laterLeads(env, state.chapterId, sceneAt);
   const speakerSide = beat?.speaker ? cast.find((entry: { id: string }) => entry.id === beat.speaker)?.side ?? "left" : null;
   const backdrop = sagaBackdrop(scene?.backdrop);
   const voice = beat && !beat.speaker && beat.beat.kind === "caption" ? VOICE[beat.beat.delivery] ?? "Narrator" : null;
@@ -74,9 +78,11 @@ export function SagaStage({ env, state, sceneId, still, title, onDone }: { env: 
           return <figure key={member.id} className={`saga-actor is-${member.side ?? "left"}${speaking ? " is-speaking" : beat?.speaker ? " is-listening" : ""}`}>
             {sprite.url ? <img src={sprite.url} alt="" decoding="async" className={sprite.source === "portrait" ? "is-portrait" : undefined} /> : <span className="saga-silhouette" />}
             <figcaption>{sprite.name}</figcaption>
+            {leadsLater.has(member.id) && <span className="saga-later-lead">Lead in a later arc</span>}
           </figure>;
         })}
       </div>
+      {crossed.length > 0 && <aside className="saga-margin-note" aria-label="Crossed Paths">{crossed.map((path) => <p key={`${path.event}-${path.arcNumber}`}>You saw this from {sagaNames.fighter(path.lead)}'s side in Arc {path.arcNumber}, ch {path.chapterNumber}: “{path.chapterTitle}”.</p>)}</aside>}
       {beat && <div className="saga-beat" key={`${sceneAt}-${beatAt}`} aria-live="polite">
         {beat.choice ? <div className="saga-stage-choice" role="group" aria-label={beat.choice.prompt || "Choose"}>
           {beat.choice.prompt && <p className="saga-stage-prompt">{beat.choice.prompt}</p>}

@@ -223,7 +223,7 @@ function chapterFile(spec, arc) {
     events: { file: "events.json", act: arc.act, mix: { chapter: 0.5, act: 0.2, global: 0.3 } },
     rewards: { firstClear: [{ kind: "forgeMaterial", id: "gold-star", amount: spec.retells?.length ? 3 : 2, for: "protagonist" }] },
     consolation: spec.tornPage ? { tornPage: spec.tornPage } : {},
-    worldChanges: [], retells: spec.retells ?? [],
+    worldChanges: spec.worldChanges ?? [], retells: spec.retells ?? [],
   };
 }
 

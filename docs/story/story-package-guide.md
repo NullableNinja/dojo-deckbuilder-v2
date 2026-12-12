@@ -81,6 +81,49 @@ Missing art is a warning, never an error: every screen has a paper placeholder. 
 events met, no repeated events, no perk offered twice, every level-up with two fight perks, every lost run paying a
 consolation, no soft-locks.
 
+## World Changes: the story changes the game
+
+A chapter can change the game outside Story Mode. Write them in `chapter.json` as `worldChanges`; each fires **once
+ever**, when the chapter is first won (`"when": "win"`, the default) or when a beat with `"reveals": "<canon event>"` is
+shown (`"when": { "revealed": "EVT-17" }`), and prints a Bulletin on the receipt listing exactly what changed. The
+Saga screen keeps "World changes so far".
+
+```json
+"worldChanges": [{
+  "id": "wc-invoices-everywhere",
+  "when": "win",
+  "bulletin": { "headline": "WX-19 invoices are now issued Department-wide.", "body": "Every desk has a stack." },
+  "effects": [
+    { "kind": "flag.set", "flag": "world.wx19-everywhere" },
+    { "kind": "location.variant", "location": "office-cubicle-maze", "variant": "invoices-taped" },
+    { "kind": "jobBoard.add", "contracts": ["job-world-wx19-refund"], "flag": "world.wx19-everywhere" },
+    { "kind": "ladder.eventAdd", "events": ["world-falling-class-audit"], "flag": "world.falling-class-audit" },
+    { "kind": "home.pin" }
+  ]
+}]
+```
+
+| Effect | What the player sees | What else you deliver |
+|---|---|---|
+| `flag.set` | Nothing by itself: story conditions (`worldFlag`) and other modes' content read it | a `world.` flag |
+| `location.variant` | Quick Duel and the mat: that place shows its variant backdrop and a taped note | optional art `app/assets/locations/backdrops/<location>--<variant>.webp`; `location` is a backdrop's file name |
+| `jobBoard.add` | Job Board: the contract is posted every day, for this player only | the contract in `content/job-board.json` with `"requires": { "worldFlag": "<the flag>" }` |
+| `ladder.eventAdd` | Corporate Ladder: a new event stop in runs begun after it | the event in `content/field-test.json` with the same `requires` |
+| `home.pin` | Home: the Bulletin is pinned on the Department Bulletin until read | nothing |
+| `eventPool.add` | Story boards: new events | events in the package with `"requires": { "worldFlag": "<the flag>" }` |
+| `careerReward` | A career reward, once | `{ "reward": { "kind": ..., ... } }` |
+
+`npm run story:check` checks that every contract or event a World Change names exists and is gated on a flag that same
+World Change sets, that locations exist, and that ids are unique. Random events never set `world.` flags.
+
+## Perspective links between arcs
+
+- **Same event, other side:** list the canon event in `retells` on both chapters (in different arcs). The later one's
+  first scene shows a margin note: "You saw this from Parry's side in Arc 1, ch 2". The Bible must list both leads.
+- **Minor character becomes the lead:** `arc.introducedIn: { "chapterId", "scene" }` puts a brass "Lead in a later arc"
+  tab on that character in that scene.
+- **Hand-off:** `arc.next` (above) plays the next lead's switch scene and files the stamp.
+
 ## Perks
 
 `perks.json` lists perks: `id`, `name`, `text`, `rarity` (`common`, `uncommon`, `rare`), `tags`, `board: true` for a

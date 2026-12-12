@@ -80,6 +80,10 @@ export function loadRefs(root = ".") {
     art: artIds(root),
     cardPools: new Set(Object.keys(loadCatalog(root).pools)),
     poses: poseIds(root),
+    // What a World Change may point at outside Story Mode (id -> its requires), and the location backdrops.
+    jobContracts: new Map(readJson(join(root, "content/job-board.json")).contracts.map((entry) => [entry.id, entry.requires ?? null])),
+    ladderEvents: new Map(readJson(join(root, "content/field-test.json")).events.map((entry) => [entry.id, entry.requires ?? null])),
+    locations: new Set(readdirSync(join(root, "app/assets/locations/backdrops")).filter((name) => name.endsWith(".webp")).map((name) => basename(name, ".webp"))),
   };
 }
 

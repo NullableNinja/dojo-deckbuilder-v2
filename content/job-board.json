@@ -503,6 +503,17 @@
           "DDB-DEQ-CORE-011"
         ]
       }
+    },
+    {
+      "id": "job-world-wx19-refund",
+      "title": "Refund the Line",
+      "tier": "routine",
+      "client": "DDB-CHR-CORE-023",
+      "opponent": "DDB-CHR-CORE-029",
+      "brief": "Draft: the canteen queue is holding WX-19s instead of trays. Refund the line, one invoice at a time.",
+      "requires": {
+        "worldFlag": "world.wx19-everywhere"
+      }
     }
   ]
 }

@@ -13,6 +13,7 @@ import { navigate, type StoryActId, type StoryRoute } from "./routing";
 import { storyModeStatus } from "./story-mode-status";
 import { LockSeal, useModeAccess } from "./mode-gate";
 import "./today-checklist.css";
+import { currentWorldFlags } from "./world-state.ts";
 
 /** `extra`: on offer, never counted as open (Story Mode, the Daily Bout, a Corporate Ladder run you have not started). */
 type Row = { id: string; label: string; detail: string; done: boolean; extra?: boolean; go: () => void };
@@ -39,7 +40,7 @@ function dailyRow(now: number): Row {
 }
 
 function rows(now = Date.now()): Row[] {
-  const board = boardFor();
+  const board = boardFor(undefined, currentWorldFlags());
   const done = completedOn();
   const open = board.filter((contract) => !done.has(contract.id)).length;
   const crews = dispatchesOf().filter((dispatch) => !dispatch.collected);

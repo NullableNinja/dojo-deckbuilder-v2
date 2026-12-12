@@ -33,6 +33,7 @@ import "./field-test.css";
 import { HeroIntro } from "./hero-intro";
 import { useMediaQuery } from "./use-media-query";
 import { saveStorage } from "./save-store.ts";
+import { currentWorldFlags } from "./world-state.ts";
 
 type Card = { catalogId: string; name: string; cardType: string; stats?: Record<string, string> };
 const CARDS = (cardsJson as unknown as { cards: Card[] }).cards;
@@ -259,7 +260,7 @@ export function FieldTestPage() {
 
   const start = (fighterId: string) => {
     setCommendation(null);
-    save(newRun(fighterId, newRunSeed(), undefined, references(saved.best).bonusHp, currentForgeFive()));
+    save(newRun(fighterId, newRunSeed(), undefined, references(saved.best).bonusHp, currentForgeFive(), [...currentWorldFlags()]));
     if (compact) requestAnimationFrame(() => {
       title.current?.scrollIntoView({ block: "start", behavior: "instant" });
       title.current?.focus({ preventScroll: true });

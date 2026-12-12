@@ -60,7 +60,7 @@ const snapshotOf = (state: RunState): RunSnapshot => ({ lap: state.lapsDone + 1,
  * perspective switch a hand-off opens the chapter with (it plays before the first roll).
  */
 export function startRun(env: RunEnv, saga: Saga, arcId: string, chapterId: string, seed: number, introScene: string | null = null): Saga {
-  const carry = { ...carryFor(env.pkg, saga, arcId, [], chapterId), ...(introScene ? { introScene } : {}) };
+  const carry = { ...carryFor(env.pkg, saga, arcId, undefined, chapterId), ...(introScene ? { introScene } : {}) };
   const state = createChapterRun(env, { arcId, chapterId, seed, carry });
   return { ...saga, run: { arcId, chapterId, seed, actions: [], carry, snapshot: snapshotOf(state), bout: null } };
 }
@@ -129,14 +129,15 @@ export function fileBoutResult(
  * Closes a finished run into the Saga: the chapter's result, its receipt, what it offers to carry into the arc's next
  * chapter, and the grants it pays (each key once, ever). `arcCompleted` is true when this result completed the arc.
  */
-export function finishRun(env: RunEnv, saga: Saga, state: RunState): { saga: Saga; grants: Grant[]; arcCompleted: boolean } {
-  if (!saga.run || state.status === "active") return { saga, grants: [], arcCompleted: false };
+export type WorldBulletin = { id: string; chapterId: string; headline: string; body: string; effects: { kind: string; [key: string]: unknown }[] };
+export function finishRun(env: RunEnv, saga: Saga, state: RunState): { saga: Saga; grants: Grant[]; arcCompleted: boolean; worldChanges: WorldBulletin[] } {
+  if (!saga.run || state.status === "active") return { saga, grants: [], arcCompleted: false, worldChanges: [] };
   const { arcId, chapterId } = saga.run;
   const receipt = runReceipt(env, state);
   const carry = { flags: state.flags, eventsDrawn: state.eventsSeen, arcDrawn: state.arcDrawn, deskItems: state.deskItems, cardsAdded: state.deck.added, scenes: state.seenScenes };
   const result = recordChapterResult(env.pkg, saga, { arcId, chapterId, won: state.status === "won", receipt, carry });
   const arcCompleted = Boolean((result.saga as Saga).arcs[arcId]?.complete) && !saga.arcs[arcId]?.complete;
-  return { saga: { ...(result.saga as Saga), run: null }, grants: result.grants as Grant[], arcCompleted };
+  return { saga: { ...(result.saga as Saga), run: null }, grants: result.grants as Grant[], arcCompleted, worldChanges: (result.worldChanges ?? []) as WorldBulletin[] };
 }
 
 /**
