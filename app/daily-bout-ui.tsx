@@ -13,6 +13,7 @@ import { playFoley } from "./paper-foley";
 import type { EngineGame, SessionSetup } from "./engine-session.ts";
 import "./daily-bout.css";
 import { storedDuelToResume } from "./saved-match.ts";
+import { LeadOn } from "./result-primary";
 
 export { dailyResultOf };
 
@@ -46,10 +47,10 @@ function AssistedStamp({ result }: { result: Pick<DailyResult, "assisted"> | und
   return result?.assisted ? <span className="daily-assisted" title="Auto played some of the turns">Assisted</span> : null;
 }
 
-function ShareButton({ result }: { result: DailyResult }) {
+function ShareButton({ result, quiet = false }: { result: DailyResult; quiet?: boolean }) {
   const [state, setState] = useState<"idle" | "shared" | "copied" | "failed">("idle");
   return <span className="daily-share">
-    <button type="button" className="button primary" onClick={async () => { const outcome = await shareResult(result); setState(outcome); if (outcome !== "failed") playFoley("stamp", 0.8); }}>Share the receipt</button>
+    <button type="button" className={`button ${quiet ? "ghost" : "primary"}`} onClick={async () => { const outcome = await shareResult(result); setState(outcome); if (outcome !== "failed") playFoley("stamp", 0.8); }}>Share the receipt</button>
     <span role="status" aria-live="polite">{state === "copied" ? "Copied to your clipboard." : state === "shared" ? "Sent." : state === "failed" ? "Sharing was cancelled." : ""}</span>
   </span>;
 }
@@ -79,7 +80,7 @@ export function DailyReceipt({ game, setup, assisted = false, official: filedOff
       <p>{official ? "The first finished bout of the day is the one that counts. Everyone played this exact shuffle." : `Today's official result was already filed: ${filed.won ? `a win in ${filed.rounds} rounds` : `a loss in round ${filed.rounds}`}. Replays are practice.`}</p></header>
     <Strip marks={filed.strip} />
     <dl className="daily-receipt-facts"><div><dt>Streak</dt><dd>{streak.played} {streak.played === 1 ? "day" : "days"}</dd></div><div><dt>Win streak</dt><dd>{streak.wins}</dd></div><div><dt>Biggest hit</dt><dd>{filed.biggestHit}</dd></div></dl>
-    <div className="daily-receipt-actions"><ShareButton result={filed} /><button type="button" className="button ghost" onClick={() => navigate({ page: "daily" })}>Daily Bout desk</button></div>
+    <div className="daily-receipt-actions"><ShareButton result={filed} quiet /><LeadOn label="Daily Bout desk" onPress={() => navigate({ page: "daily" })} /></div>
   </section>;
 }
 

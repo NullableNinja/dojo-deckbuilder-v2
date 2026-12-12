@@ -2,8 +2,9 @@
 // result. Four panels in reading order, laid out like a page (a wide establishing shot, a close-up, the impact, the
 // aftermath), on the fight's own Location when there is one. The fighters strike and fall in their drawn poses (a
 // portrait gets the comic treatment instead) and speak in balloons from their own voice lines (app/fighter-voices.ts).
-// Presentation only: read from the engine's log (app/ko-story.ts). Escape or the button moves on; it also moves on
-// by itself once the page has been read. Reduced motion shows the whole page at once and waits a little longer.
+// Presentation only: read from the engine's log (app/ko-story.ts). It opens only when the player asks (a tile on the
+// result) and never moves on by itself: Escape or the button closes it. Reduced motion shows the whole page at once.
+// (A separate study is replacing this comic; the result keeps a clean slot for whatever takes its place.)
 import { useEffect, useRef, type CSSProperties } from "react";
 import { facingProps, hasLocationBackdrop, locationBackdropUrl, type ArtCard } from "./card-art";
 import { resolveSprite, type PoseId } from "./fighter-sprites";
@@ -18,9 +19,6 @@ import { useShellHold } from "./shell-busy-hooks";
 
 /** Sound words by damage: bigger hits get bigger words. */
 const WORDS = [{ min: 7, words: ["KA-BLAM!", "OVERTIME!", "HIYAH!!"] }, { min: 4, words: ["WHAM!", "KRAK!", "STAMPED!"] }, { min: 0, words: ["POW!", "BONK!", "FILED!"] }];
-/** How long the page stays before moving on by itself (the panels land over the first ~4 s). */
-const READ_MS = 8500;
-const STILL_READ_MS = 11000;
 
 type Side = "left" | "right";
 const shortName = (name: string) => name.split(",")[0];
@@ -66,10 +64,9 @@ export function KoComic({ game, story, still, onDone }: { game: EngineGame; stor
   useEffect(() => {
     buttonRef.current?.focus({ preventScroll: true });
     if (!still) { playFoley("whoosh", 1, 900); playFoley("tear-heavy", 1.3, 2000); playFoley("knockout", 1, 3200); }
-    const timer = window.setTimeout(() => done.current(), still ? STILL_READ_MS : READ_MS);
     const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") done.current(); };
     window.addEventListener("keydown", onKey);
-    return () => { window.clearTimeout(timer); window.removeEventListener("keydown", onKey); };
+    return () => window.removeEventListener("keydown", onKey);
   }, [still]);
 
   const summary = `Round ${story.round} at ${place}: ${attacker.name} lands ${move} for ${story.damage}. ${defender.name} is knocked out.`;
@@ -110,6 +107,6 @@ export function KoComic({ game, story, still, onDone }: { game: EngineGame; stor
         <span className="ko-caption ko-caption--bottom">{shortName(defender.name)} is filed under defeated.</span>
       </section>
     </div>
-    <button type="button" ref={buttonRef} className="bout-fight ko-continue" onClick={onDone}>See the result <span aria-hidden="true">→</span></button>
+    <button type="button" ref={buttonRef} className="bout-fight ko-continue" onClick={onDone}><span aria-hidden="true">‹</span> Back to the result</button>
   </div>;
 }

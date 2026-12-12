@@ -27,6 +27,7 @@ import { HomeLowerFolder, HomeRecord } from "./home-folder";
 import { ModeGate, packsLockedAt, useModeAccess } from "./mode-gate";
 import { awaitingReveal } from "./mode-reveal";
 import { ModeRevealMount, useRevealRecord } from "./mode-reveal-stage";
+import { DeferredCeremonyMount } from "./deferred-ceremony-mount";
 import type { ModeAccess } from "./mode-unlocks";
 import { facingProps } from "./card-art";
 import { RulesReader } from "./rules-reader";
@@ -881,6 +882,8 @@ export default function CompanionApp() {
           back={<BadgeOffice configured={cloudEnabled} framed={cloudEnabled && framedPage()} status={cloud} signedIn={cloudSignedIn} action={officeAction} onAction={setOfficeAction} onStep={setOfficeStep}
             progress={reminderProgress && reminderProgress.finishedMatches > 0 ? { level: reminderProgress.level, cards: reminderProgress.cards } : null} onSaves={() => goTo("save")} onDone={closeCard} />} />
       </div>} />
+    {/* A level-up a match result owed plays here once the player has left the result (app/deferred-ceremony.ts). */}
+    <DeferredCeremonyMount />
     <ModeRevealMount route={route} onNavigate={goRoute} onToast={pushToast} />
     <SignInReminder progress={reminderProgress} badgeRef={userMenuButtonRef} onSignIn={openSignIn} onToast={pushToast} />
     {/* A bout handed to Auto plays on here, above whatever page you are on, and its result waits here

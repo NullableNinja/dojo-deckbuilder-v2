@@ -21,6 +21,7 @@ import { chapterLaunchTerms, storyModeStatus } from "./story-mode-status";
 import { CarePackageAsk } from "./care-package-parts";
 import "./story-runner.css";
 import { useShellHold } from "./shell-busy-hooks";
+import { LeadOn } from "./result-primary";
 
 type Card = { catalogId: string; name: string; cardType: string };
 const CHARACTERS = new Map((cardsJson as unknown as { cards: Card[] }).cards.filter((card) => card.cardType === "Character").map((card) => [card.catalogId, card]));
@@ -227,9 +228,9 @@ export function StoryVerdict({ game, eventId, won, held = false }: { game: objec
       {!won && <CarePackageAsk accepted={carePackage} onAccept={() => setCarePackage(true)} onDecline={() => setCarePackage(false)} note={CHAPTER_CARE_NOTE} />}
       <div className="story-verdict-actions">
         <button type="button" className="button ghost" onClick={() => setScene("result")}>{won ? "Play the victory scene" : "Play the scene"}</button>
-        {!won && <button type="button" className="button primary" onClick={() => setScene("retry")}>Retry the chapter</button>}
-        {won && complete && <button type="button" className="button primary" onClick={() => setScene("outro")}>Ending & post-credits</button>}
-        <button type="button" className="button primary" onClick={() => navigate({ page: "campaigns", story: boardAct ? { act: boardAct } : {} })}>{boardAct ? "Back to the Story Mode board" : "Back to Story Mode"} <span aria-hidden="true">→</span></button>
+        {!won && <button type="button" className="button ghost" onClick={() => setScene("retry")}>Retry the chapter</button>}
+        {won && complete && <button type="button" className="button ghost" onClick={() => setScene("outro")}>Ending & post-credits</button>}
+        <LeadOn label={boardAct ? "Back to the Story Mode board" : "Back to Story Mode"} onPress={() => navigate({ page: "campaigns", story: boardAct ? { act: boardAct } : {} })} />
       </div>
     </div>
     {scene === "result" && <StoryScene label={`${campaign.title}: ${won ? "victory" : "defeat"}`} template={campaign.template} scripts={[chapterResultScript(node, won)]} onDone={() => setScene(null)} />}

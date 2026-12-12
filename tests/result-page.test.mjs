@@ -1,0 +1,161 @@
+// The match result (docs/design/result-page/plan.md §4): one primary per mode, the order after a knockout, the
+// deferred level-up ceremony, and the Incident Report's one-line answer. Pure modules only; the page itself is checked
+// in the browser (scripts/measure-result.mjs).
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { resultView, withClaimedPrimary, caseNumber } from "../app/result-view-model.ts";
+import { initialFlow, resultFlow, skipsBeat, KO_BEAT_MS } from "../app/result-flow.ts";
+import { ceremonyOf, mergeCeremonies, oweCeremony, owedCeremony, settleCeremony, resetCeremonyMemory } from "../app/deferred-ceremony.ts";
+import { decidedItWords, turningPoint } from "../app/incident-report.ts";
+
+const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
+const base = { won: true, round: 7, opponent: "Blurred Monk", caseNo: "0413", comic: true, sensei: true, replay: true };
+const KINDS = [undefined, "daily", "orientation", "case", "story", "story-mode", "saga", "field-test", "weekly", "exam", "contract"];
+
+test("every mode has exactly one primary, and at most one secondary", () => {
+  for (const kind of KINDS) for (const won of [true, false]) for (const allAuto of [false, true]) {
+    const view = resultView({ ...base, kind, won, allAuto });
+    assert.ok(view.primary.label, `${kind} has a primary`);
+    assert.notEqual(view.secondary?.id, view.primary.id, `${kind}: the secondary is not a second primary`);
+  }
+});
+
+test("Story Mode leads back to the board and the Ladder back to the run, never to a Rematch", () => {
+  const story = resultView({ ...base, kind: "story-mode", returnTo: { label: "Back to the board", hash: "#campaigns/story/classic" } });
+  assert.equal(story.primary.label, "Back to the board");
+  assert.equal(story.secondary, null);
+  assert.equal(story.rematch, false);
+  const ladder = resultView({ ...base, kind: "field-test" });
+  assert.equal(ladder.primary.label, "Back to the run");
+  assert.equal(ladder.secondary, null);
+  assert.equal(withClaimedPrimary(ladder, { label: "See the run report" }).secondary, null, "a claimed way back adds no Rematch inside a run");
+});
+
+test("Orientation Day leads to The Fundamentals, never the Daily Bout, and shows no Merit", () => {
+  for (const won of [true, false]) {
+    const view = resultView({ ...base, kind: "orientation", won });
+    assert.equal(view.primary.id, "fundamentals");
+    assert.equal(view.primary.label, "The Fundamentals");
+    assert.doesNotMatch(`${view.primary.label} ${view.secondary?.label}`, /Daily/);
+    assert.equal(view.receipt, "orientation");
+    assert.equal(view.h1, "You're oriented.");
+  }
+});
+
+test("a Quick Duel offers a Rematch, and a claimed way on keeps the Rematch as the quiet secondary", () => {
+  const view = resultView(base);
+  assert.equal(view.primary.id, "rematch");
+  assert.equal(view.secondary.id, "setup");
+  const claimed = withClaimedPrimary(resultView({ ...base, kind: "exam" }), { label: "Back to The Fundamentals" });
+  assert.equal(claimed.primary.label, "Back to The Fundamentals");
+  assert.equal(claimed.secondary.id, "rematch");
+});
+
+test("a match Auto played has no Sensei tile, and never more than two tiles", () => {
+  const auto = resultView({ ...base, allAuto: true });
+  assert.ok(!auto.tiles.includes("sensei"));
+  assert.equal(auto.h1, "Auto won it.");
+  for (const kind of KINDS) assert.ok(resultView({ ...base, kind }).tiles.length <= 2);
+  assert.equal(resultView({ ...base, won: false }).tiles[0], "sensei", "a loss leads with Sensei's Review");
+  assert.deepEqual(resultView({ ...base, comic: false, sensei: false, replay: false }).tiles, []);
+});
+
+test("a loss says so plainly and stamps the case still open", () => {
+  const view = resultView({ ...base, won: false });
+  assert.equal(view.h1, "You lost.");
+  assert.equal(view.stamp.mid, "Open");
+  assert.equal(view.stamp.tone, "ink");
+  assert.equal(resultView(base).stamp.tone, "ember");
+  assert.match(caseNumber("match-1"), /^\d{4}$/);
+  assert.equal(caseNumber("match-1"), caseNumber("match-1"));
+});
+
+test("after a knockout: one beat, then the result; nothing opens over it by itself", () => {
+  assert.equal(KO_BEAT_MS, 1400);
+  let flow = resultFlow(initialFlow(), { type: "settled", skipBeat: false });
+  assert.deepEqual(flow, { phase: "beat", sheet: null });
+  assert.equal(resultFlow(flow, { type: "open", sheet: "pay" }).sheet, null, "no sheet during the beat");
+  flow = resultFlow(flow, { type: "beat-done" });
+  assert.deepEqual(flow, { phase: "result", sheet: null }, "the payroll never opens by itself");
+  assert.deepEqual(resultFlow(flow, { type: "settled", skipBeat: false }), flow, "settling twice changes nothing");
+  flow = resultFlow(flow, { type: "open", sheet: "ir" });
+  assert.equal(flow.sheet, "ir");
+  assert.equal(resultFlow(flow, { type: "open", sheet: "pay" }).sheet, "pay", "one sheet at a time");
+  assert.deepEqual(resultFlow(flow, { type: "close" }), { phase: "result", sheet: null }, "closing a sheet returns to the result");
+});
+
+test("reduced motion and arriving from the Auto pop-up skip the K.O. beat", () => {
+  assert.equal(skipsBeat({ reducedMotion: true, arrivedFinished: false }), true);
+  assert.equal(skipsBeat({ reducedMotion: false, arrivedFinished: true }), true);
+  assert.equal(skipsBeat({ reducedMotion: false, arrivedFinished: false }), false);
+  assert.deepEqual(resultFlow(initialFlow(), { type: "settled", skipBeat: true }), { phase: "result", sheet: null });
+});
+
+const payroll = (before, after, extra = {}) => ({ levelBefore: before, levelAfter: after, levels: [{ level: after, rewards: [{ kind: "booster-ticket", count: 1 }] }, { level: before, quarter: 50, rewards: [{ kind: "foil-sheet" }] }], unlocked: { characters: ["C-1"], bosses: [] }, ...extra });
+const memoryStorage = () => { const map = new Map(); return { getItem: (key) => map.get(key) ?? null, setItem: (key, value) => map.set(key, String(value)), removeItem: (key) => map.delete(key) }; };
+
+test("a level-up on the result is owed its ceremony, played later and only once", () => {
+  assert.equal(ceremonyOf(payroll(2, 2)), null);
+  const owed = ceremonyOf(payroll(1, 2));
+  assert.equal(owed.level, 2);
+  assert.deepEqual(owed.rewards, [{ kind: "booster-ticket", count: 1 }], "quarter milestones stay on the slip");
+  assert.deepEqual(owed.unlocks, [{ catalogId: "C-1", kind: "fighter" }]);
+  const merged = mergeCeremonies(owed, ceremonyOf(payroll(2, 3, { unlocked: { characters: ["C-1", "C-2"], bosses: [] } })));
+  assert.equal(merged.level, 3);
+  assert.deepEqual(merged.unlocks.map((unlock) => unlock.catalogId), ["C-1", "C-2"]);
+
+  resetCeremonyMemory();
+  const storage = memoryStorage();
+  oweCeremony(payroll(1, 2), storage);
+  assert.equal(owedCeremony(storage).level, 2);
+  oweCeremony(payroll(1, 2), storage);
+  assert.equal(owedCeremony(storage).rewards.length, 1, "a result shown twice owes the ceremony once");
+  settleCeremony(storage);
+  assert.equal(owedCeremony(storage), null);
+  oweCeremony(payroll(1, 2), storage);
+  assert.equal(owedCeremony(storage), null, "a ceremony already played is not owed again");
+  resetCeremonyMemory();
+});
+
+test("the level-up ceremony never plays over the result", () => {
+  const result = read("app/match-result.tsx");
+  assert.match(result, /ceremony=\{false\}/, "the payroll sheet keeps the ceremony back");
+  assert.doesNotMatch(result, /LevelUpCeremony|UnlockReveal/);
+  const table = read("app/quick-duel-table.tsx");
+  assert.doesNotMatch(table, /PayrollDialog|ResultCertificate/, "no payroll pop-up and no old certificate on the mat");
+});
+
+test("the K.O. Comic waits for the player: no timer moves it on", () => {
+  const comic = read("app/ko-comic.tsx");
+  assert.doesNotMatch(comic, /setTimeout/);
+  assert.doesNotMatch(comic, /READ_MS/);
+});
+
+const report = (timeline, winner, extra = {}) => ({ winner, seats: [{ id: 0 }, { id: 1 }], timeline, turningPoint: turningPoint(timeline, 0, winner), biggestHit: null, cardNames: {}, ...extra });
+const hp = (rows) => rows.map(([a, b], round) => ({ round, hp: [a, b] }));
+
+test("what decided it: the round the winner led for good, and the biggest hit, by name", () => {
+  const timeline = hp([[30, 30], [26, 28], [24, 20], [20, 12], [18, 0]]);
+  const words = decidedItWords(report(timeline, 0, { biggestHit: { seat: 0, card: "ATK-9", damage: 8, round: 3 }, cardNames: { "ATK-9": "Escalator Dropkick" } }), 0, "Blurred Monk");
+  assert.match(words, /You took the lead for good in round 2\./);
+  assert.match(words, /Biggest hit: Escalator Dropkick for 8\./);
+  assert.doesNotMatch(words, /ATK-9/, "never a catalog ID");
+  const lost = decidedItWords(report(hp([[30, 30], [20, 28], [0, 27]]), 1), 0, "Blurred Monk");
+  assert.match(lost, /^Blurred Monk led from start to finish/);
+});
+
+test("what decided it never throws on ties, one-round matches or an empty log", () => {
+  assert.equal(decidedItWords(report(hp([[30, 30]]), null), 0, "X"), null);
+  assert.doesNotThrow(() => decidedItWords(report(hp([[30, 30], [0, 30]]), 1), 0, "X"));
+  assert.doesNotThrow(() => decidedItWords(report(hp([[30, 30], [30, 0]]), 0, { biggestHit: { seat: 0, card: "unknown", damage: 30, round: 1 } }), 0, "X"));
+  assert.equal(decidedItWords({ ...report(hp([[30, 30], [30, 0]]), 0), seats: [{ id: 0 }, { id: 1 }, { id: 2 }] }, 0, "X"), null);
+});
+
+test("the result's stylesheet reads only defined tokens and no guard green", () => {
+  for (const file of ["app/match-result.css", "app/ko-beat.css"]) {
+    const css = read(file).replace(/\/\*[\s\S]*?\*\//g, "");
+    assert.doesNotMatch(css, /--pf-guard|green|#[0-9a-f]{3,6}\b/i, `${file}: tokens only, no green`);
+    assert.doesNotMatch(css, /!important/, `${file}: no !important`);
+  }
+});
