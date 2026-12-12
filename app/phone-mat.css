@@ -74,11 +74,23 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
 .phone-mat .pm-turn-word.is-window { padding: 4px 8px; color: var(--pf-ink-panel); background: var(--pf-brass-on-ink); border-radius: var(--pf-radius-small); }
 
 /* ---------- Free-for-All ring ---------- */
-.phone-mat .pm-ring { max-height: 92px; overflow-x: auto; padding: 0 var(--pm-gutter); background: var(--pf-surface); }
+/* Every seat is whole (mobile audit modes-1): the ring scrolls sideways only, never clips a seat's bottom (its HP bar);
+   each seat is two lines (name, then HP with its statuses cut short beside it) and its Target / Attacking tags sit on its top edge, off the
+   text; a fade at the right edge says more seats are off screen. */
+.phone-mat .pm-ring { overflow-x: auto; overflow-y: hidden; padding: 0 var(--pm-gutter); background: var(--pf-surface); scrollbar-width: none; mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent); }
+.phone-mat .pm-ring::-webkit-scrollbar { display: none; }
 .phone-mat .pm-ring .ffa-ring { margin: 4px 0; padding: 4px 6px; }
-.phone-mat .pm-ring .ffa-ring ul { display: flex; grid-template-columns: none; }
-.phone-mat .pm-ring .ffa-seat { min-width: 124px; min-height: 44px; padding-block: 4px 7px; }
-.phone-mat .pm-ring .ffa-ring-title { margin-bottom: 4px; overflow: hidden; font-size: 12px; white-space: nowrap; text-overflow: ellipsis; }
+.phone-mat .pm-ring .ffa-ring ul { display: flex; grid-template-columns: none; padding-top: 8px; }
+.phone-mat .pm-ring .ffa-ring li { flex: 0 0 auto; }
+.phone-mat .pm-ring .ffa-seat { position: relative; width: 132px; min-width: 132px; min-height: 48px; padding-block: 4px 7px; overflow: visible; }
+.phone-mat .pm-ring .ffa-seat-copy small { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 12px; }
+.phone-mat .pm-ring .ffa-seat-copy { grid-template-columns: auto minmax(0, 1fr); column-gap: 6px; }
+.phone-mat .pm-ring .ffa-seat-copy b { grid-column: 1 / -1; }
+.phone-mat .pm-ring .ffa-seat-tag, .phone-mat .pm-ring .ffa-seat-tag.is-attacking { top: -9px; bottom: auto; right: 6px; font-size: 11px; letter-spacing: .02em; line-height: 1.4; }
+.phone-mat .pm-ring .ffa-seat-tag.is-attacking { left: 6px; right: auto; }
+.phone-mat .pm-ring .ffa-ring-title { margin-bottom: 0; overflow: hidden; font-size: 12px; white-space: nowrap; text-overflow: ellipsis; }
+/* Short phones (modes-3): the title gives way to the stage; the seats still say which one is the target. */
+@media (max-height: 700px) { .phone-mat .pm-ring .ffa-ring-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 
 /* ---------- Fighter strips ---------- */
 .phone-mat .pm-hud { position: relative; z-index: 4; display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 5px 7px; margin-inline: 6px; background: var(--pf-surface-raised); border: 1.5px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); }
@@ -323,8 +335,12 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
   .phone-mat .pm-incoming strong { padding: 2px 4px; font-size: 13px; }
 }
 @media (orientation: landscape) and (max-height: 520px) {
-  .phone-mat { grid-template-columns: minmax(0, 1fr) minmax(300px, 46%); grid-template-rows: auto auto auto minmax(0, 1fr) auto auto; grid-template-areas: "top top" "briefing hand" "them hand" "arena hand" "me hand" "me dock"; }
-  .phone-mat .pm-ring { display: none; }
+  .phone-mat { grid-template-columns: minmax(0, 1fr) minmax(300px, 46%); grid-template-rows: auto auto auto minmax(0, 1fr) auto auto; grid-template-areas: "top top" "briefing ring" "them hand" "arena hand" "me hand" "me dock"; }
+  /* Sideways, the Free-for-All seats keep a slim row above the hand instead of disappearing (mobile audit modes-2). */
+  .phone-mat .pm-ring .ffa-ring { margin: 2px 0; padding: 2px 4px; border: 0; box-shadow: none; }
+  .phone-mat .pm-ring .ffa-ring-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .phone-mat .pm-ring .ffa-seat { width: 120px; min-width: 120px; min-height: 44px; }
+  .phone-mat .pm-ring .ffa-seat img { width: 28px; height: 28px; }
   .phone-mat .pm-top { padding-block: 0; }
   .phone-mat .pm-hand { align-self: end; }
   .phone-mat .pm-dock-status { display: none; }

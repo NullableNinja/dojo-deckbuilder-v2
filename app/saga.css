@@ -348,6 +348,13 @@
   .saga-keep-main { min-height: 56px; }
   .saga-dock { --saga-dock-room: 142px; }
 }
+/* Phones held upright (mobile audit story-2): the board keeps at least the 560px it is drawn at sideways, and scrolls
+   inside its window (which follows the peg, app/saga-board.tsx) instead of squeezing its 44px spaces onto each other
+   when the run strip, dock and Thumb Tabs leave it less. The Thumb Tabs stay. */
+@media (max-width: 600px) and (orientation: portrait) {
+  .saga-page.is-board .saga-screen:not(.is-receipt) > .saga-board-wrap { overflow-y: auto; overscroll-behavior: contain; }
+  .saga-page.is-board .saga-screen:not(.is-receipt) > .saga-board-wrap > .saga-board { position: relative; inset: auto; height: max(100%, 560px); }
+}
 
 /* ---------- Motion, and its still twin ---------- */
 @keyframes saga-tumble { 0% { rotate: 0deg; translate: 0 0; } 35% { rotate: 120deg; translate: 0 -8px; } 70% { rotate: 250deg; translate: 0 -3px; } 100% { rotate: 360deg; translate: 0 0; } }

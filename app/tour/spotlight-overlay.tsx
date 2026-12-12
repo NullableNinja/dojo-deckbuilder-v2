@@ -18,6 +18,11 @@ export type SpotlightProps = {
   guide: { name: string; art?: string };
   /** The surface is busy with a moment of its own (a face-off, a hit): the overlay waits until it has played out. */
   hold: boolean;
+  /**
+   * The moment held for is the match playing out between two steps (a hit landing), not something the player answers:
+   * while it plays, taps and keys on the page wait, so nothing (Proceed to Ascend) skips the next step (mobile audit mat-8).
+   */
+  shield?: boolean;
   /** Reduced motion: no glide, no breathing ring, no fade. */
   still: boolean;
   onNext: () => void;
@@ -70,6 +75,7 @@ export function SpotlightTour(props: SpotlightProps) {
   const showing = view.status !== "ended" && !hold;
   // Focus goes back only when the tour lets go (pause, skip, the end), not while it waits out a moment of the match.
   useFocusReturn(view.status === "running" || view.status === "outro", props.returnFocus);
+  if (host && view.status === "running" && hold && props.shield) return createPortal(<TourShield />, host);
   if (!host || !showing) return null;
   const place = props.chipPlace ?? "top";
   if (view.status === "paused") return createPortal(<TourChip label="Tour paused" action="Resume tour" onAction={props.onResume} place={place} />, host);
@@ -77,6 +83,13 @@ export function SpotlightTour(props: SpotlightProps) {
   if (view.status !== "running") return null;
   if (view.step.waiting) return createPortal(<TourChip label={view.step.waiting} action="Skip tour" onAction={props.onSkip} live place={place} />, host);
   return createPortal(<SpotlightStep key={view.step.id} {...props} step={view.step} outro={null} />, host);
+}
+
+/** A clear layer over the page while the match plays out between steps: nothing under it takes a tap or a key. */
+function TourShield() {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => (ref.current ? inertAround([ref.current]) : undefined), []);
+  return <div ref={ref} className="tour-shield" aria-hidden="true" />;
 }
 
 /** The small chip while the tour waits for the match, or while it is paused. 44px tall; the page stays live. */
