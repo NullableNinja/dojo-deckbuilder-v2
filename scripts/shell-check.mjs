@@ -175,7 +175,10 @@ try {
       const play = document.querySelector(".shell-tab--play");
       const box = play.getBoundingClientRect();
       const points = [[box.left + box.width / 2, box.top + 2], [box.left + 4, box.top + 4], [box.right - 8, box.top + 8], [box.right - 4, box.top + box.height / 2]];
-      return points.filter(([x, y]) => !play.contains(document.elementFromPoint(x, y))).map(([x, y]) => `${Math.round(x)},${Math.round(y)} ${document.elementFromPoint(x, y)?.className ?? "nothing"}`);
+      // A modal sheet (the first-match offer on #play) covers the whole page by design, the bar included; only the
+      // shell's own layers count. With route preloading it can open within the check's wait.
+      const coveredAt = ([x, y]) => { const hit = document.elementFromPoint(x, y); return !play.contains(hit) && !hit?.closest("dialog")?.matches(":modal"); };
+      return points.filter(coveredAt).map(([x, y]) => `${Math.round(x)},${Math.round(y)} ${document.elementFromPoint(x, y)?.className ?? "nothing"}`);
     });
     for (const hash of PLAY_ROUTES) {
       await page.goto(server.base + hash);
