@@ -25,3 +25,11 @@ export function pinRoster(list) {
   list.splice(0, list.length, ...pinned);
   return list;
 }
+
+/** Pins a card list (the generated app/data/cards.json `cards` or app/data/card-index.json `fighters`) to the base
+ * roster, in place, for this test file's process only: every non-base fighter is spliced out, every other card kept. */
+export function pinCards(cards) {
+  const pinned = onBaseRoster(cards);
+  cards.splice(0, cards.length, ...pinned);
+  return cards;
+}
