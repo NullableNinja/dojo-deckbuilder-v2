@@ -1145,8 +1145,10 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
 
   function mergeCareers(localState, importedState) {
     // Both copies move to this track first, so Merit is compared on one curve.
-    const local = migrateCurve(localState);
-    const imported = migrateCurve(importedState);
+    // Once either copy holds one collection, both do, so an older import never arrives half-moved.
+    const oneCollection = [localState, importedState].some((state) => state.collectionMigration?.version >= COLLECTION_MIGRATION);
+    const local = migrateCurve(oneCollection ? migrateToOneCollection(localState).state : localState);
+    const imported = migrateCurve(oneCollection ? migrateToOneCollection(importedState).state : importedState);
     const sameProfile = local.profileId === imported.profileId;
     const currencies = new Set([...Object.keys(local.wallet), ...Object.keys(imported.wallet)]);
     const wallet = Object.fromEntries([...currencies].map((currency) => {
@@ -1175,6 +1177,7 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
       levelFloor: Math.max(Number(local.levelFloor) || 1, Number(imported.levelFloor) || 1),
       keptRoster: [...new Set([...(local.keptRoster ?? []), ...(imported.keptRoster ?? [])])].sort(),
       modesUsed: [...new Set([...(local.modesUsed ?? []), ...(imported.modesUsed ?? [])])].sort(),
+      ...(oneCollection ? { collectionMigration: [local.collectionMigration, imported.collectionMigration].filter(Boolean).sort((left, right) => right.version - left.version)[0] } : {}),
       bonusRewards: Math.max(local.bonusRewards, imported.bonusRewards),
       streak: { current: Math.max(local.streak.current, imported.streak.current), best: Math.max(local.streak.best, imported.streak.best), lastWinDay: [local.streak.lastWinDay, imported.streak.lastWinDay].filter(Boolean).sort().pop() ?? null },
       stats: { wins: Math.max(local.stats.wins, imported.stats.wins), losses: Math.max(local.stats.losses, imported.stats.losses), byMode: Object.fromEntries([...modes].map((mode) => [mode, maxStats(local.stats.byMode[mode], imported.stats.byMode[mode])])) },
@@ -1195,12 +1198,15 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
    * Moves a career to one collection: every First Printing card it owns also becomes its Second Printing card of the
    * same catalog ID ("SP:" key), a First Printing foil becomes that card's Second Printing foil, and First Printing card
    * stamps (plays and wins) are added into the Second Printing key so no card loses a rung. Nothing is removed: the
-   * career owns the union. Versioned and idempotent (`collectionMigration`), so a second run changes nothing. Returns
-   * the new state and a summary: the cards added, the foils carried, the stamps merged and the cards whose name changed.
+   * career owns the union. A Second Printing series whose First Printing series was already claimed counts as claimed
+   * (its Foil Sheets are not paid twice), and every fighter and Boss unlocked now is kept. Versioned and idempotent
+   * (`collectionMigration`, which the career store keeps through every reload), so a second run changes nothing; merging
+   * an older career into a migrated one migrates it first. Returns the new state and a summary: the cards added, the
+   * foils carried, the stamps merged, the series counted as claimed and the cards whose name changed.
    */
   function migrateToOneCollection(state) {
     const prefix = mirrorRules?.keyPrefix ?? "SP:";
-    if (state.collectionMigration?.version >= COLLECTION_MIGRATION) return { state, summary: { already: true, added: [], foils: [], stamps: [], renamed: [] } };
+    if (state.collectionMigration?.version >= COLLECTION_MIGRATION) return { state, summary: { already: true, added: [], foils: [], stamps: [], series: [], renamed: [] } };
     const twin = (id) => (id.startsWith(prefix) ? null : cardsById.has(`${prefix}${id}`) ? `${prefix}${id}` : null);
     const owned = ownedCards(state);
     const added = [...owned].map(twin).filter((key) => key && !owned.has(key));
@@ -1217,11 +1223,19 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
     }
     const renamed = added.map((key) => ({ catalogId: key.slice(prefix.length), from: cardsById.get(key.slice(prefix.length))?.name, to: cardsById.get(key)?.name }))
       .filter((entry) => entry.from && entry.to && entry.from !== entry.to);
+    // A Second Printing series whose First Printing series was already claimed is recorded as claimed, so the cards
+    // this adds never pay its Foil Sheets a second time; every fighter and Boss unlocked now is kept, whatever happens
+    // to the First Printing series that unlocked it.
+    const claimed = new Set(state.claimedSeries ?? []);
+    const series = mirrors.filter((pack) => claimed.has(pack.mirrorOf) && !claimed.has(pack.id)).map((pack) => pack.id);
+    const roster = unlockedRoster(state);
     const next = {
       ...state, opened: [...state.opened, ...added], ...(foils.length || state.foils ? { foils: [...(state.foils ?? []), ...foils] } : {}),
-      ...(stamps.length || state.usage ? { usage } : {}), collectionMigration: { version: COLLECTION_MIGRATION, added: added.length, foils: foils.length, renamed: renamed.length },
+      ...(stamps.length || state.usage ? { usage } : {}),
+      claimedSeries: sortedUnique([...claimed, ...series]), keptRoster: sortedUnique([...(state.keptRoster ?? []), ...roster.characters, ...roster.bosses]),
+      collectionMigration: { version: COLLECTION_MIGRATION, added: added.length, foils: foils.length, renamed: renamed.length },
     };
-    return { state: next, summary: { already: false, added, foils, stamps, renamed } };
+    return { state: next, summary: { already: false, added, foils, stamps, series, renamed } };
   }
 
   return {

@@ -9,6 +9,7 @@ import { useCareer } from "./use-career";
 import { cardRefinement, carryFirst, fighterCards, fighterCommendation, refinableCards, refineCard, returnable, returnSpend, stampLevels, stampWallet, UPGRADE_RULES, type RefinableCard, type Workshop, type WorkshopResult } from "./workshop";
 import { commitWorkshop, useWorkshop, WORKSHOP_VISIT } from "./workshop-store";
 import { FighterUpgrades } from "./fighter-upgrades-panel";
+import { CharacterCard } from "./character-card";
 import { BrassStamp } from "./workshop-stamp";
 import { readCollection } from "./collection";
 import { useLandFocus } from "./focus-landing";
@@ -182,7 +183,10 @@ export function ForgeFighterScreen({ fighterId, report, header }: { fighterId?: 
         {commended.map((entry) => <button type="button" key={entry.catalogId} aria-pressed={entry.catalogId === fighter.catalogId} onClick={() => setChosen(entry.catalogId)}>{entry.name} <small>{fighterCommendation(workshop, entry.catalogId)?.label}</small></button>)}
       </div>}
     </section>
-    <FighterUpgrades key={fighter.catalogId} fighter={fighter} workshop={workshop} wallet={wallet} onChange={keep} />
+    <div className="forge-fighter-pair">
+      <CharacterCard fighter={fighter} className="forge-fighter-card" lazy={false} />
+      <FighterUpgrades key={fighter.catalogId} fighter={fighter} workshop={workshop} wallet={wallet} onChange={keep} />
+    </div>
     <p className="workshop-note">Upgrades never count in the Daily Bout, the Weekly Incident, the Quarterly Review, Case Files, Kata Problems, Orientation Day, Story Mode's board bouts, The Fundamentals, the Forge's practice mat, or friend and online duels, and the computer never carries one.</p>
   </div>;
 }

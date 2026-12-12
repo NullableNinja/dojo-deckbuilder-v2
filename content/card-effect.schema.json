@@ -48,6 +48,7 @@
         "exhaust",
         "preventDamage",
         "chooseZone",
+        "shuffleDeck",
         "custom"
       ],
       "description": "Runtime action. May be omitted in family authoring sources when effect references content/effects.json; the generator will hydrate it."
