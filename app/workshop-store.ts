@@ -36,7 +36,7 @@ function read(): Workshop {
       try { store?.setItem(WORKSHOP_KEY, JSON.stringify(forStorage(workshop))); } catch { /* Kept in memory; the move runs again next visit. */ }
     }
     return workshop;
-  } catch { return emptyWorkshop(); }
+  } catch { /* storage blocked or the record unreadable: use the fallback */ return emptyWorkshop(); }
 }
 
 /** The workshop as it stands. */

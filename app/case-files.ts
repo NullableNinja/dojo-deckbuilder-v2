@@ -11,7 +11,7 @@ export type CaseProgress = Record<string, { closed: boolean; bestStage: number; 
 const KEY = "dojo-deckbuilder-v2:paper-fu-cases-v1";
 
 export function readCaseProgress(): CaseProgress {
-  try { const parsed = JSON.parse(saveStorage.getItem(KEY) ?? "{}"); return parsed && typeof parsed === "object" ? parsed : {}; } catch { return {}; }
+  try { const parsed = JSON.parse(saveStorage.getItem(KEY) ?? "{}"); return parsed && typeof parsed === "object" ? parsed : {}; } catch { /* storage blocked or the record unreadable: use the fallback */ return {}; }
 }
 
 /** Cases open in order; the finale (the last one) opens when every other case is closed. */

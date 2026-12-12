@@ -183,7 +183,7 @@ export function readBinderFrom(storage: StorageLike | null): Binder {
 /** Write the binder; `ok: false` when the browser would not keep it (storage full or blocked). */
 export function writeBinderTo(storage: StorageLike | null, binder: Binder): { ok: boolean } {
   try { if (!storage) return { ok: false }; storage.setItem(STORAGE_PREFIX + BINDER_KEY, JSON.stringify(binder)); return { ok: true }; }
-  catch { return { ok: false }; }
+  catch { /* storage blocked or the record unreadable: use the fallback */ return { ok: false }; }
 }
 
 /**

@@ -1,8 +1,7 @@
 // Field Data: plays seeded bot games of Quick Duel and files, for every Market card, how often it was bought, how its
 // buyers fared, when it was bought, what it did per play, which fighter won most with it and what it was bought
 // alongside. The file (generated; commit it): app/data/field-data-second-printing.json, on the Second Printing engine at
-// the table a new Quick Duel deals (app/engine-session.ts, current table revision). The First Printing's file went with
-// that printing (cut-over M12).
+// the table a new Quick Duel deals (app/engine-session.ts, current table revision).
 // Run: node --experimental-strip-types scripts/field-data.mjs [games=1500] [--printing second-printing]
 // Deterministic: seat fighters and game seeds come from the seed alone, so the same rules give the same file.
 import { writeFile } from "node:fs/promises";

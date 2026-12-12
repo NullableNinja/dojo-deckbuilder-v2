@@ -12,7 +12,7 @@ function readTicks(count: number) {
   try {
     const parsed = JSON.parse(visitStorage.getItem(SETUP_STORAGE_KEY) ?? "[]");
     return new Set<number>(Array.isArray(parsed) ? parsed.filter((value): value is number => Number.isInteger(value) && value >= 0 && value < count) : []);
-  } catch {
+  } catch { /* storage blocked or the record unreadable: use the fallback */
     return new Set<number>();
   }
 }

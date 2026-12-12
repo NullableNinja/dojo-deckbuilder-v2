@@ -20,6 +20,7 @@ import { SEARCH_GROUP_LABELS, groupSearchResults, type SearchResult } from "./se
 import { COLOPHON, DESK_DRAWERS, SHELL_RAIL_QUERY, placeIsHere, placeRoute, type DeskDrawer, type Place } from "./site-navigation";
 import { serializeRoute, type SiteRoute } from "./routing";
 import { visitStorage } from "./save-store.ts";
+import { softFailure } from "./soft-failure.ts";
 
 /** The strip under the search: the player's own game to go back to, if there is one. */
 export type DeskLive = { eyebrow: string; title: string; artUrl?: string; route: SiteRoute } | null;
@@ -92,7 +93,7 @@ export function Desk({ route, focusSearch, live, summary, sealOf, onNavigate, on
   useEffect(() => {
     if (searchIndex || !query.trim()) return;
     let current = true;
-    import("./search").then((loaded) => { if (current) setSearchIndex(loaded); }).catch(() => undefined);
+    import("./search").then((loaded) => { if (current) setSearchIndex(loaded); }).catch((error) => softFailure("search-index-load", error));
     return () => { current = false; };
   }, [query, searchIndex]);
   const results = useMemo(() => (searchIndex && query.trim().length >= 2 ? searchIndex.searchDojo(query).filter((result) => !sealedResult(result, sealOf)).slice(0, 14) : []), [query, searchIndex, sealOf]);

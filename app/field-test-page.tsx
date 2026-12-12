@@ -65,7 +65,7 @@ const shortName = fighterShortName;
 
 const reelFighter = (reel: Reel, side: 0 | 1) => ({ card: BY_ID.get(reel.ids[side]) as unknown as ArtCard, name: shortName(reel.ids[side]), maxHp: reel.maxHp[side] });
 const WATCH_KEY = "dojo-deckbuilder-v2:paper-fu-field-test-watch";
-const readWatch = () => { try { return saveStorage.getItem(WATCH_KEY) !== "off"; } catch { return true; } };
+const readWatch = () => { try { return saveStorage.getItem(WATCH_KEY) !== "off"; } catch { /* storage blocked or the record unreadable: use the fallback */ return true; } };
 const writeWatch = (on: boolean) => { try { saveStorage.setItem(WATCH_KEY, on ? "on" : "off"); } catch { /* a per-browser convenience only */ } };
 
 /** An auto-battled bout, already filed: what happened, the story, and what it paid. */

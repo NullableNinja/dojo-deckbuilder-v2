@@ -14,6 +14,7 @@ import {
 } from "./auto-battle-controls.ts";
 import { AWAY_GRACE_MS, AwayClock } from "./auto-runner";
 import "./auto-battle.css";
+import { softFailure } from "./soft-failure.ts";
 
 type AutoVariant = "phone" | "desk";
 
@@ -122,7 +123,7 @@ export function useAutoSeat(options: AutoSeatOptions): AutoSeat {
   const [switches, setSwitches] = useState<SeatSwitch[]>(() => {
     const control = session.control ?? [];
     if (!control.length || !options.replay) return [];
-    try { return switchesFromControl(control, eventCounts({ decisions: session.decisions as never }, options.replay())); } catch { return []; }
+    try { return switchesFromControl(control, eventCounts({ decisions: session.decisions as never }, options.replay())); } catch (error) { softFailure("auto-switch-marks", error); return []; }
   });
 
   // Auto's pace: its own decisions one at a time (the chosen card stands up first), the opponent's at its usual

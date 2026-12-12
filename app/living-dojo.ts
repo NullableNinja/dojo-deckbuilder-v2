@@ -123,7 +123,7 @@ export function parseLivingSave(raw: string | null): LivingSave {
 
 export function readLivingSave(): LivingSave {
   if (cached) return cached;
-  try { cached = parseLivingSave(saveStorage.getItem(KEY)); } catch { cached = emptyLivingSave(); }
+  try { cached = parseLivingSave(saveStorage.getItem(KEY)); } catch { /* storage blocked or the record unreadable: use the fallback */ cached = emptyLivingSave(); }
   return cached;
 }
 

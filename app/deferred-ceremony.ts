@@ -31,7 +31,7 @@ const KEY = "dojo-deckbuilder-v2:paper-fu-ceremony-owed-v1";
 /** The highest level whose ceremony was already owed, so a result shown twice (a remount) never queues it twice. */
 const LEVEL_KEY = "dojo-deckbuilder-v2:paper-fu-ceremony-level-v1";
 
-const session = (): Storage | null => { try { return globalThis.sessionStorage ?? null; } catch { return null; } };
+const session = (): Storage | null => { try { return globalThis.sessionStorage ?? null; } catch { /* storage blocked or the record unreadable: use the fallback */ return null; } };
 let memory: PendingCeremony | null = null;
 let memoryLevel = 0;
 const listeners = new Set<() => void>();

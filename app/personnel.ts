@@ -67,7 +67,7 @@ let cached: Personnel | null = null;
 
 export function readPersonnel(): Personnel {
   if (cached) return cached;
-  try { const parsed = JSON.parse(saveStorage.getItem(KEY) ?? "null"); cached = parsed?.version === 1 ? parsed : emptyPersonnel(); } catch { cached = emptyPersonnel(); }
+  try { const parsed = JSON.parse(saveStorage.getItem(KEY) ?? "null"); cached = parsed?.version === 1 ? parsed : emptyPersonnel(); } catch { /* storage blocked or the record unreadable: use the fallback */ cached = emptyPersonnel(); }
   return cached!;
 }
 

@@ -58,7 +58,7 @@ export const ENGINE_DUEL_STORAGE_KEY = "dojo-deckbuilder-v2:ddb-engine-duel";
 
 /** The event of the engine duel the mat has saved mid-bout, if any (a mode offers "Back to the bout" for its own). */
 export function savedDuelEvent(): { kind?: string; id?: string } | null {
-  try { return (JSON.parse(saveStorage.getItem(ENGINE_DUEL_STORAGE_KEY) ?? "null") as SavedSession | null)?.setup?.event ?? null; } catch { return null; }
+  try { return (JSON.parse(saveStorage.getItem(ENGINE_DUEL_STORAGE_KEY) ?? "null") as SavedSession | null)?.setup?.event ?? null; } catch { /* storage blocked or the record unreadable: use the fallback */ return null; }
 }
 /** Fired after a launch is queued, so a #play page that is already open can take it at once. */
 export const LAUNCH_EVENT = "paper-fu-launch";

@@ -1,8 +1,7 @@
 // The Quarterly Review (content/quarterly-review.json): the weekly boss. Pure bookkeeping plus a small local store.
 // The week (ISO, Monday to Sunday, local time) seeds the Regional Manager, its Equipment and the bout's shuffle, so
 // every attempt that week starts from the same table. Your score is the damage dealt before you go down. The
-// Equipment is drawn from the cards the Second Printing deals (content `bossEquipment`), the only printing a table
-// deals since the First Printing was retired.
+// Equipment is drawn from the cards the Second Printing deals (content `bossEquipment`).
 import config from "../content/quarterly-review.json" with { type: "json" };
 import { seedFromText } from "./run-seeds.ts";
 import { FIGHTER_CARDS, SECOND_PRINTING_RUNTIME_CARDS } from "./card-index.ts";

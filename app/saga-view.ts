@@ -9,6 +9,7 @@ import { sceneTree } from "../engine/story/scenes.mjs";
 import { conditionMet } from "../engine/story/conditions.mjs";
 import { runFacts } from "../engine/story/run-state.mjs";
 import { resolveSpeaker } from "../engine/story/package.mjs";
+import { softFailure } from "./soft-failure.ts";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export type RunEnv = { pkg: any; catalog: unknown };
@@ -232,7 +233,7 @@ export function landingOf(env: RunEnv, state: RunState, action: RunAction): Land
   try {
     const { log } = step(env, state, action) as { log: LogEntry[] };
     return travelOf(log);
-  } catch {
+  } catch (error) { softFailure("saga-travel-preview", error);
     return { path: [], at: null, stop: "none" };
   }
 }
@@ -387,7 +388,7 @@ export function logNotes(log: LogEntry[]): string[] {
 export function levelUpPreviews(env: RunEnv, state: RunState, options: { option: Option; index: number; legal: boolean }[]) {
   const after = options.map(({ option, index, legal }) => {
     if (!legal || option.internal) return null;
-    try { return bossPreview(env, (step(env, state, { type: "choose", option: index }) as { state: RunState }).state); } catch { return null; }
+    try { return bossPreview(env, (step(env, state, { type: "choose", option: index }) as { state: RunState }).state); } catch (error) { softFailure("saga-boss-preview", error); return null; }
   });
   return { before: bossPreview(env, state), after };
 }

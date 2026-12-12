@@ -10,7 +10,7 @@ function toggleStore(key: string, fallback: boolean): ToggleStore {
   const listeners = new Set<() => void>();
   const get = () => {
     if (value !== null) return value;
-    try { const saved = saveStorage.getItem(key); value = saved === null ? fallback : saved === "1"; } catch { value = fallback; }
+    try { const saved = saveStorage.getItem(key); value = saved === null ? fallback : saved === "1"; } catch { /* storage blocked or the record unreadable: use the fallback */ value = fallback; }
     return value;
   };
   const set = (next: boolean) => {

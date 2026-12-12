@@ -12,6 +12,7 @@ import type { RunAction, RunEnv, RunState } from "./saga-view.ts";
 import { saveStorage } from "./save-store.ts";
 import { activeEventSets } from "../engine/story/event-sets.mjs";
 import { fileNight, nightShiftFor } from "../engine/story/night-shift.mjs";
+import { softFailure } from "./soft-failure.ts";
 
 /** A local date as "YYYY-MM-DD". */
 const localDay = (date: Date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
@@ -106,7 +107,7 @@ export function startNight(env: RunEnv, saga: Saga, day: string): Saga {
 export function runState(env: RunEnv, run: SagaRun): RunState | null {
   try {
     return replay(env, createChapterRun(env, { arcId: run.arcId, chapterId: run.chapterId, seed: run.seed, carry: run.carry }), run.actions);
-  } catch {
+  } catch (error) { softFailure("saga-run-replay", error);
     return null;
   }
 }

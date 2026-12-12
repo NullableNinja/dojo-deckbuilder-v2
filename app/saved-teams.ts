@@ -31,7 +31,7 @@ export function removeSavedTeam(list: SavedTeam[], id: string): SavedTeam[] {
 }
 
 export function loadSavedTeams(): SavedTeam[] {
-  try { return sanitizeSavedTeams(JSON.parse(saveStorage.getItem(SAVED_TEAMS_KEY) ?? "[]")); } catch { return []; }
+  try { return sanitizeSavedTeams(JSON.parse(saveStorage.getItem(SAVED_TEAMS_KEY) ?? "[]")); } catch { /* storage blocked or the record unreadable: use the fallback */ return []; }
 }
 
 export function storeSavedTeams(list: SavedTeam[]) {

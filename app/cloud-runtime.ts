@@ -22,7 +22,7 @@ const ON_RETURN_MS = 60_000;
 
 // ---------- Status, as a tiny external store for the account panel ----------
 
-const lastSyncedOnDevice = () => { try { return (JSON.parse(saveStorage.getItem(SYNC_RECORD) ?? "null") as { at?: string } | null)?.at ?? null; } catch { return null; } };
+const lastSyncedOnDevice = () => { try { return (JSON.parse(saveStorage.getItem(SYNC_RECORD) ?? "null") as { at?: string } | null)?.at ?? null; } catch { /* storage blocked or the record unreadable: use the fallback */ return null; } };
 /** The kept session's photo and entitlements, read once at start so the Founder frame and the photo show at once. */
 function storedIdentity(): { photo: string | null; entitlements: Entitlement[] } {
   if (!cloudConfig) return { photo: null, entitlements: [] };

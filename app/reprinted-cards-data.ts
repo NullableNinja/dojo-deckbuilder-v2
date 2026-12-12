@@ -58,7 +58,7 @@ export const noteOwed = (record: ReprintRecord | null, owned: number, migratedHe
 
 /** Whether this device moved a stored career to one collection (the career store keeps the career as it was before). */
 export function migratedHere(storage: Pick<Storage, "getItem"> | null): boolean {
-  try { return Boolean(storage?.getItem(CAREER_BEFORE_ONE_COLLECTION_KEY)); } catch { return false; }
+  try { return Boolean(storage?.getItem(CAREER_BEFORE_ONE_COLLECTION_KEY)); } catch { /* storage blocked or the record unreadable: use the fallback */ return false; }
 }
 
 /** Whether the Collection offers "Reprinted cards (N)": to a player the note was for, whichever device showed it. */

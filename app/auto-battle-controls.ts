@@ -13,6 +13,7 @@ import type { FightLogEntry } from "./mat-view.ts";
 import type { TurnSplit } from "./merit-split.ts";
 import { saveKey, saveStorage } from "./save-store.ts";
 import { autoStyleRecord, legacyAutoStyleRecord } from "./save-manifest.ts";
+import { softFailure } from "./soft-failure.ts";
 
 /** The calls these records need; app/save-store.ts provides them in the browser, a test hands in its own. */
 type Store = Pick<Storage, "getItem" | "setItem" | "removeItem">;
@@ -102,7 +103,7 @@ export function autoNextCard(session: AutoCapableSession, seat: number): string 
     const pending = copy.pendingChoice;
     const picked = pending ? policy.chooseChoice(copy, pending).optionId : policy.chooseAction(copy, copy.getLegalActions(seat) as EngineAction[])?.cardId;
     return picked && hand.has(picked) ? picked : null;
-  } catch {
+  } catch (error) { softFailure("auto-next-card-preview", error);
     return null; // A preview is a courtesy: Auto still plays on its step.
   }
 }

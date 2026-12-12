@@ -38,7 +38,7 @@ export function keepHighlight(match: ArchivedMatch, label: string, now = new Dat
   const binder = readBinder();
   if (keepBlocker(binder, match)) return binder;
   const next = [toHighlight(match, label, now), ...binder];
-  try { saveStorage.setItem(BINDER_KEY, JSON.stringify(next)); } catch { return binder; }
+  try { saveStorage.setItem(BINDER_KEY, JSON.stringify(next)); } catch { /* storage blocked or the record unreadable: use the fallback */ return binder; }
   return next;
 }
 

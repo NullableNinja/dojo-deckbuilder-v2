@@ -12,6 +12,7 @@ import { serializeRoute, type SiteRoute } from "./routing";
 import type { CardEntry } from "./search";
 import secondPrintingCollectible from "../content/editions/second-printing/collectible.json";
 import placeholderArt from "./assets/art/card-placeholder-v2.webp";
+import { softFailure } from "./soft-failure.ts";
 
 export const collectionSeriesName = (name: string) => name.replace(economy.packs.secondPrinting.nameSuffix, "");
 
@@ -43,7 +44,7 @@ export function useCollectionFaces() {
     let live = true;
     void import("../content/editions/second-printing/cards.json").then(({ default: catalog }) => {
       if (live) setFaces(new Map((catalog.cards as FaceCard[]).map((card) => [card.catalogId, card])));
-    }).catch(() => { /* The card's available illustration still identifies it. */ });
+    }).catch((error) => { softFailure("collection-shelf-faces-load", error); /* The card's available illustration still identifies it. */ });
     return () => { live = false; };
   }, [faces]);
   return faces;

@@ -109,7 +109,7 @@ const forgeTestTable = (specs: ReturnType<typeof specOf>[]) => matchTable("forge
 /** The adapter's device or visit store (app/save-store.ts), or null where browser storage is blocked. */
 const storageOf = (kind: "local" | "session") => { const store = kind === "local" ? saveStorage : visitStorage; return store.available ? store : null; };
 const blankDesk = (): Desk => { const design = blankDesign(); return { design, original: design, openUid: null, fromShare: false }; };
-const readOnePage = () => { try { return saveStorage.getItem(LAYOUT_KEY) === "page"; } catch { return false; } };
+const readOnePage = () => { try { return saveStorage.getItem(LAYOUT_KEY) === "page"; } catch { /* storage blocked or the record unreadable: use the fallback */ return false; } };
 const writeOnePage = (on: boolean) => { try { saveStorage.setItem(LAYOUT_KEY, on ? "page" : "steps"); } catch { /* storage blocked: the choice lasts this visit */ } };
 const stepAt = (step: ForgeStep | undefined) => Math.max(0, FORGE_STEPS.indexOf(step ?? "type"));
 const LAST_STEP = FORGE_STEPS.length - 1;

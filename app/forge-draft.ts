@@ -63,7 +63,7 @@ export function parseDraft(text: string | null): DraftRecord | null {
 
 /** The draft on this device, or null. Never throws. */
 export function readDraftFrom(storage: StorageLike | null, key = DRAFT_KEY): DraftRecord | null {
-  try { return parseDraft(storage?.getItem(STORAGE_PREFIX + key) ?? null); } catch { return null; }
+  try { return parseDraft(storage?.getItem(STORAGE_PREFIX + key) ?? null); } catch { /* storage blocked or the record unreadable: use the fallback */ return null; }
 }
 
 /** The earlier releases' visit draft (picture inline), as a record. Never throws. */
@@ -71,13 +71,13 @@ export function readLegacyVisitFrom(storage: StorageLike | null): DraftRecord | 
   try {
     const desk = cleanDesk(JSON.parse(storage?.getItem(STORAGE_PREFIX + LEGACY_VISIT_KEY) ?? "null"));
     return desk ? { v: 2, savedAt: "", desk, picture: false } : null;
-  } catch { return null; }
+  } catch { /* storage blocked or the record unreadable: use the fallback */ return null; }
 }
 
 /** Write a record; `ok: false` when the browser would not keep it (storage full or blocked, a private window). */
 export function writeDraftTo(storage: StorageLike | null, record: DraftRecord, key = DRAFT_KEY): { ok: boolean } {
   try { if (!storage) return { ok: false }; storage.setItem(STORAGE_PREFIX + key, JSON.stringify(record)); return { ok: true }; }
-  catch { return { ok: false }; }
+  catch { /* storage blocked or the record unreadable: use the fallback */ return { ok: false }; }
 }
 
 export function clearDraftFrom(storage: StorageLike | null, key = DRAFT_KEY): void {

@@ -359,7 +359,7 @@ export function readOrdersPreference(storage: Store | null): { orders: StandingO
   try {
     const saved = JSON.parse(storage?.getItem(ORDERS_KEY) ?? "null");
     return { orders: readOrders(saved?.orders), view: saved?.view === "brief" ? "brief" : "watch" };
-  } catch { return { orders: defaultOrders(), view: "watch" }; }
+  } catch { /* storage blocked or the record unreadable: use the fallback */ return { orders: defaultOrders(), view: "watch" }; }
 }
 
 export function writeOrdersPreference(storage: Store | null, value: { orders: StandingOrders; view: OrdersView }) {

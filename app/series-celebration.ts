@@ -24,7 +24,7 @@ function writeCelebrated(ids: Iterable<string>, storage: Store) {
   try {
     storage.setItem(CELEBRATED_KEY, JSON.stringify([...new Set(ids)].sort()));
     return true;
-  } catch {
+  } catch { /* storage blocked or the record unreadable: use the fallback */
     return false;
   }
 }

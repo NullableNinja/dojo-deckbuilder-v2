@@ -16,6 +16,7 @@
 // Framework-free and synchronous, like the browser storage it wraps. Blocked storage behaves like the browser:
 // reads give null, writes throw, and every caller already catches.
 import { autoStyleRecord, isExported, isHeavy, isSynced, legacyAutoStyleRecord, recordName, SAVE_PREFIX, SAVE_RECORDS, type SaveArea } from "./save-manifest.ts";
+import { softFailure } from "./soft-failure.ts";
 
 export { SAVE_PREFIX };
 export type StorageBackend = Pick<Storage, "getItem" | "setItem" | "removeItem" | "key" | "length">;
@@ -112,7 +113,7 @@ function remember(backend: StorageBackend, at: Record<string, string | null>) {
 
 const tell = (change: SaveChange) => {
   for (const listener of listeners) {
-    try { listener(change); } catch { /* a listener never breaks a save */ }
+    try { listener(change); } catch (error) { softFailure("save-listener", error); /* a listener never breaks a save */ }
   }
 };
 

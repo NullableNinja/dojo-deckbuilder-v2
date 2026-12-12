@@ -92,7 +92,7 @@ function readRecord(): Record<string, unknown> {
   try {
     const record = JSON.parse(saveStorage.getItem(KEY) ?? "{}");
     return record && typeof record === "object" && !Array.isArray(record) ? record : {};
-  } catch { return {}; }
+  } catch { /* storage blocked or the record unreadable: use the fallback */ return {}; }
 }
 
 function wornGrants(): string[] {

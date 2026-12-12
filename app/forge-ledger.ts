@@ -254,5 +254,5 @@ export function readLedgerFrom(storage: StorageLike | null): ForgeLedger {
 /** Write the ledger; `ok: false` when the browser would not keep it. */
 export function writeLedgerTo(storage: StorageLike | null, ledger: ForgeLedger): { ok: boolean } {
   try { if (!storage) return { ok: false }; storage.setItem(STORAGE_PREFIX + LEDGER_KEY, JSON.stringify(ledger)); return { ok: true }; }
-  catch { return { ok: false }; }
+  catch { /* storage blocked or the record unreadable: use the fallback */ return { ok: false }; }
 }

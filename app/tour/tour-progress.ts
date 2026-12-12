@@ -33,7 +33,7 @@ export function parseTours(text: string | null): ToursRecord {
 type Store = Pick<StorageBackend, "getItem" | "setItem">;
 
 export function readTours(store: Store = saveStorage): ToursRecord {
-  try { return parseTours(store.getItem(KEY)); } catch { return {}; }
+  try { return parseTours(store.getItem(KEY)); } catch { /* storage blocked or the record unreadable: use the fallback */ return {}; }
 }
 
 /** One tour's entry, or null while it is unseen. */
@@ -53,7 +53,7 @@ export function fileTour(id: string, entry: TourEntry, store: Store = saveStorag
   try {
     store.setItem(KEY, JSON.stringify({ ...record, [id]: next }));
     return true;
-  } catch {
+  } catch { /* storage blocked or the record unreadable: use the fallback */
     return false; // storage blocked: the tour still runs, it just starts over next time
   }
 }

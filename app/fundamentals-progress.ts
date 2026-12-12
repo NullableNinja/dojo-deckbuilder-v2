@@ -10,7 +10,7 @@ function parseFundamentals(raw: unknown): FundamentalsProgress {
   return { version: 1, passed: { ...value.passed }, attempts: typeof value.attempts === "object" && value.attempts ? { ...value.attempts } : {} };
 }
 export function readFundamentals(): FundamentalsProgress {
-  try { return parseFundamentals(JSON.parse(saveStorage.getItem(KEY) ?? "null")); } catch { return emptyFundamentals(); }
+  try { return parseFundamentals(JSON.parse(saveStorage.getItem(KEY) ?? "null")); } catch { /* storage blocked or the record unreadable: use the fallback */ return emptyFundamentals(); }
 }
 /** Files an exam attempt; a win passes it (once). Returns the progress before and after. */
 export function fileExam(examinerId: string, won: boolean, now = new Date().toISOString()) {
