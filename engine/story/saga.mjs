@@ -12,6 +12,8 @@ import { emptyWorld, fireWorldChanges, revealedBy, worldOf } from "./world.mjs";
 export const SAGA_KEY = "dojo-deckbuilder-v2:paper-fu-story-saga-v1";
 export const ARCHIVE_KEY = "dojo-deckbuilder-v2:paper-fu-story-archive-v1";
 export const V1_KEY = "dojo-deckbuilder-v2:paper-fu-story-mode-v1";
+/** A copy of the v1 record, taken once before it is first carried in (the record itself is kept, and still read). */
+export const V1_BACKUP_KEY = "dojo-deckbuilder-v2:paper-fu-story-mode-v1-backup";
 export const SAGA_VERSION = 2;
 /** Career reward kinds a chapter or arc may grant, through the career reward pipeline (app/career.ts Reward). */
 export const REWARD_KINDS = Object.freeze(["forgeMaterial", "booster-ticket", "unlock-character", "unlock-boss", "unlock-edition"]);
@@ -210,7 +212,9 @@ export function recordChapterResult(pkg, saga, { arcId, chapterId, won, receipt 
   next.seen.scenes = union(next.seen.scenes, carry.scenes);
   const grants = [];
   const grant = (key, rewards) => { if (next.grants[key] || !rewards?.length) return; next.grants[key] = true; grants.push({ key, rewards: rewards.map((reward) => ({ ...reward, for: reward.for === "protagonist" ? arc.protagonistId : reward.for })) }); };
-  if (won) grant(chapterGrantKey(pkg, chapterId), chapter.rewards?.firstClear);
+  // A chapter won on the Classic boards already had its first finish there (decision 301): winning it here is a replay,
+  // which pays no first-clear Gold Stars.
+  if (won && !previous.fromV1) grant(chapterGrantKey(pkg, chapterId), chapter.rewards?.firstClear);
   else if (consolation) fileConsolation(pkg, next, arc, arcSave.chapters[chapterId], consolation, grant);
   const playable = arc.chapters.filter((id) => pkg.chapters.get(id)?.status !== "planned");
   const wasComplete = arcSave.complete;

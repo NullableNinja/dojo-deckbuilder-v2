@@ -47,7 +47,7 @@ function ChapterRow({ chapter, open }: { chapter: LedgerChapter; open: boolean }
     <span className="saga-ledger-text">
       <b>{chapter.title}</b>
       <small>
-        {chapter.won ? (chapter.fromV1 ? "Won in the Classic boards" : "Won") : chapter.playable ? "Not won yet" : "Being written"}
+        {chapter.won ? (chapter.fromV1 ? "Filed before the Saga" : "Won") : chapter.playable ? "Not won yet" : "Being written"}
         {chapter.stars.possible > 0 && ` · ${chapter.stars.paid ? `${chapter.stars.paid} Gold Star${chapter.stars.paid === 1 ? "" : "s"} paid` : `${chapter.stars.possible} Gold Star${chapter.stars.possible === 1 ? "" : "s"} on a first clear`}`}
         {!chapter.won && chapter.shards > 0 && ` · ${plural(chapter.shards, "shard")} toward a star`}
       </small>

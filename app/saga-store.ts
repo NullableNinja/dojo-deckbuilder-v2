@@ -4,7 +4,7 @@
 // sent to the mat is remembered by its key until its result is filed, so a reload mid-bout loses nothing.
 // Framework-free (Storage is passed in), so Node tests run it. No rules here: replay, results and grants are the engine's.
 import {
-  ARCHIVE_KEY, SAGA_KEY, V1_KEY, applyRenames, carryChapterWins, carryFor, chooseKeepsake, emptyArchive, emptySaga, mergeArchive, migrateV1, parseSaga, pendingHandoff,
+  ARCHIVE_KEY, SAGA_KEY, V1_BACKUP_KEY, V1_KEY, applyRenames, carryChapterWins, carryFor, chooseKeepsake, emptyArchive, emptySaga, mergeArchive, migrateV1, parseSaga, pendingHandoff,
   reassignRun, recordChapterResult, takeHandoff,
 } from "../engine/story/saga.mjs";
 import { createChapterRun, replay, runReceipt } from "../engine/story/chapter-run.mjs";
@@ -226,6 +226,8 @@ export function absorbV1(env: RunEnv, saga: Saga, store: SagaStore | null = save
   const living = readJson(store, LIVING_DOJO_KEY);
   const wonNodes = Object.values((living?.campaigns ?? {}) as Record<string, { nodes?: string[] }>).flatMap((campaign) => campaign.nodes ?? []);
   if (!v1) return carryChapterWins(env.pkg, saga, wonNodes) as Saga;
+  // The first time, the v1 record is copied aside untouched before anything reads it into the Saga.
+  try { if (!store?.getItem(V1_BACKUP_KEY)) store?.setItem(V1_BACKUP_KEY, store?.getItem(V1_KEY) ?? ""); } catch { /* storage blocked: copied next load */ }
   const archive = mergeArchive(readJson(store, ARCHIVE_KEY) ?? emptyArchive(), v1);
   try { store?.setItem(ARCHIVE_KEY, JSON.stringify(archive)); } catch { /* storage blocked: merged again next load */ }
   if (saga.migratedFromV1 || saga.revision > 0) return carryChapterWins(env.pkg, saga, wonNodes) as Saga;

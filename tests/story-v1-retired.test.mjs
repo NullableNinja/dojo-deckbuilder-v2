@@ -6,7 +6,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { demoEnv } from "./story-fixtures.mjs";
-import { ARCHIVE_KEY, SAGA_KEY, V1_KEY, emptySaga } from "../engine/story/saga.mjs";
+import { ARCHIVE_KEY, SAGA_KEY, V1_BACKUP_KEY, V1_KEY, carryFor, emptySaga, recordChapterResult } from "../engine/story/saga.mjs";
+import { boutChapter } from "../app/saga-chapter.ts";
 import { absorbV1, readSaga } from "../app/saga-store.ts";
 import { parseRoute, serializeRoute } from "../app/routing.ts";
 import { CAMPAIGNS } from "../app/story-mode-data.ts";
@@ -60,6 +61,7 @@ test("a veteran's Classic wins reach Story Mode's arcs, keeping what the Saga al
   const { store } = veteranDevice({ sagaWritten: true });
   const before = { v1: store.getItem(V1_KEY), career: store.getItem(CAREER_KEY), living: store.getItem(LIVING_KEY) };
   const saga = absorbV1(ENV, readSaga(store), store);
+  assert.equal(store.getItem(V1_BACKUP_KEY), before.v1, "the v1 record is copied aside before the first carry");
   const parry = saga.arcs["arc-parry"];
   assert.deepEqual(["parry-1", "parry-2", "parry-3"].map((id) => parry.chapters[id].won), [true, true, true], "every Living Dojo chapter won is won");
   assert.deepEqual(parry.chapters["parry-1"].bestReceipt, { score: 9 }, "the Saga's own best run is kept");
@@ -69,6 +71,11 @@ test("a veteran's Classic wins reach Story Mode's arcs, keeping what the Saga al
   assert.deepEqual(parry.flags, ["met-bento"]);
   assert.equal(saga.arcs["arc-bento"].chapters["bento-1"].won, true);
   assert.equal(saga.arcs["arc-bento"].chapters["bento-2"], undefined, "an unwon chapter stays open");
+  // A Classic win counts as a chapter finish (decision 301): a run of it carries it won, so its boss bout is a replay
+  // (the replay share of Merit), and it pays no Gold Stars now or when it is won again.
+  assert.ok(carryFor(ENV.pkg, saga, "arc-parry").chaptersWon.includes("parry-3"));
+  assert.deepEqual(boutChapter({ kind: "boss", chapterId: "parry-3", chapterWon: true }), { chapter: "parry-3", finishes: true, finishedBefore: 1 });
+  assert.deepEqual(recordChapterResult(ENV.pkg, saga, { arcId: "arc-parry", chapterId: "parry-3", won: true }).grants, []);
   // Idempotent: a second load changes nothing.
   assert.equal(absorbV1(ENV, saga, store), saga);
   // v1's finds are on the Classic shelf; the v1 save, the Living Dojo and the career (Merit) are untouched.
