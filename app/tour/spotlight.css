@@ -21,8 +21,10 @@
 }
 .tour-note.is-above, .tour-note.is-below, .tour-note.is-between, .tour-note.is-centre { width: min(440px, calc(100% - 32px)); }
 .tour-note-tape { position: absolute; top: -10px; left: 50%; width: 82px; height: 18px; margin-left: -41px; background: color-mix(in srgb, var(--pf-brass) 50%, transparent); transform: rotate(-3deg); }
-.tour-guide-wrap { display: grid; justify-items: center; gap: 4px; min-width: 0; }
-/* Who is talking: the guide's name under the portrait (the Forge's guides take turns, one per run). */
+/* The name may use half the gap on each side of the portrait column, so a one-word name ("Formless") never breaks
+   inside the word on a phone, where the column is 44px. */
+.tour-guide-wrap { display: grid; justify-items: center; gap: 4px; min-width: 0; margin-inline: -5px; }
+/* Who is talking: the guide's name under the portrait (the Forge's and Orientation Day's guides take turns, one per run). */
 .tour-guide-name { max-width: 100%; color: var(--pf-ink-soft); font: 700 9px/1.1 var(--pf-mono); letter-spacing: .02em; text-align: center; text-transform: uppercase; overflow-wrap: anywhere; }
 .tour-guide { display: grid; place-items: center; width: 56px; height: 56px; overflow: hidden; border: 2px solid var(--pf-stage-edge); border-radius: 50%; color: var(--pf-on-blue); background: var(--pf-stage); font: 400 24px/1 var(--pf-display); }
 .tour-guide img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%; }

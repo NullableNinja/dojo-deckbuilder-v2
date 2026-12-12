@@ -13,6 +13,8 @@ import { playReport, reportFacts, sparringSetup } from "../app/away-sim.ts";
 import { summariseSheet, bestMoment } from "../app/away-summary.ts";
 import { accrueNow, AWAY_RULES, collectAwaySlip, fileSheetReports, markHere, readAwayRecord, setDrill, sheetToPlay } from "../app/away.ts";
 import { createCareerStore } from "../app/career.ts";
+/** Every Merit paid: counted toward the level plus Merit only (sparring reports count at the offline weight). */
+const lifetime = (state) => state.merit + (state.meritOnly ?? 0);
 
 EngineSession.cardPoolSource = () => null;
 EngineSession.careerSource = () => false;
@@ -161,22 +163,22 @@ test("the sheet files itself when played, read or not, exactly once; Collect onl
   accrueNow(world.deps);
   const { sheet, specs } = sheetToPlay(world.deps);
   const facts = specs.map((spec) => playReport(spec).facts);
-  const meritBefore = world.career.get().state.merit;
+  const meritBefore = lifetime(world.career.get().state);
   const slip = fileSheetReports(sheet, facts, world.deps);
-  const paid = world.career.get().state.merit - meritBefore;
+  const paid = lifetime(world.career.get().state) - meritBefore;
   assert.ok(paid > 0 && paid <= OFFLINE_SHARE);
   assert.equal(slip.merit, paid);
   assert.equal(Object.values(slip.paid).reduce((sum, merit) => sum + merit, 0), paid);
   // Another tab, or a reload mid-way, files the same sheet again: nothing more is paid.
   assert.deepEqual(fileSheetReports(sheet, facts, world.deps), slip);
-  assert.equal(world.career.get().state.merit - meritBefore, paid);
+  assert.equal(lifetime(world.career.get().state) - meritBefore, paid);
   // Ignored: the player never opens it and leaves again. The pay stays; the slip still waits.
   world.advance(1);
   accrueNow(world.deps);
   assert.equal(readAwayRecord(world.storage).slip.id, sheet.id);
   collectAwaySlip(world.deps);
   assert.equal(readAwayRecord(world.storage).slip, null);
-  assert.equal(world.career.get().state.merit - meritBefore, paid, "collecting pays nothing more");
+  assert.equal(lifetime(world.career.get().state) - meritBefore, paid, "collecting pays nothing more");
   assert.equal(sheetToPlay(world.deps).sheet.count, 1, "the next hour starts the next sheet");
 });
 

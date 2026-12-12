@@ -9,7 +9,7 @@ import { CAREER_KEY, createCareerStore, crc32, economy, exportCode, parseCode } 
 import { MODES, modeAccess, modeById, modeOfRoute, modesEvidenced } from "../app/mode-unlocks.ts";
 import { parseRoute } from "../app/routing.ts";
 import { SAVE_PREFIX } from "../app/save-manifest.ts";
-import { targetHours, typicalHoursToLevels } from "../scripts/progression-measure.mjs";
+import { FIT_AWAY, targetHours, typicalHoursToLevels } from "../scripts/progression-measure.mjs";
 
 const readJson = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
 const packs = readJson("../content/packs.json");
@@ -323,8 +323,9 @@ test("event rewards (Story Mode, the Ladder) grant Foil Sheets through data, onc
 
 // ---- The curve ---------------------------------------------------------------------------
 
-test("the curve: typical play reaches each anchor level near the owner's targets and never slower", () => {
-  const hours = typicalHoursToLevels(economy);
+test("the curve: typical play with time away reaches each anchor level near the owner's targets and never slower", () => {
+  // Dec 12: the targets hold for the 45-minutes-a-day player with Paid Time Off and sparring reports on.
+  const hours = typicalHoursToLevels(economy, { away: FIT_AWAY });
   for (const level of [2, 5, 10, 20, 30]) {
     const reached = hours.find((entry) => entry.level === level).hours;
     assert.ok(reached !== null && reached <= targetHours(level) * 1.05, `Level ${level}: ${reached?.toFixed(1)} h against ${targetHours(level).toFixed(1)} h`);

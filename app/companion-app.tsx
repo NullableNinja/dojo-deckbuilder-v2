@@ -87,6 +87,8 @@ const PersonnelPage = lazyWithRetry(() => import("./personnel-page"));
 const StoryModePage = lazyWithRetry(() => import("./story-mode-page"));
 // Story Mode's home is the Saga (v2, app/saga-home.tsx), in its own chunk so the board never loads the mat.
 const SagaHome = lazyWithRetry(() => import("./saga-home"));
+/** The Saga's save record (engine/story/saga.mjs SAGA_KEY), read only to see whether a run is waiting. */
+const SAGA_SAVE_KEY = "dojo-deckbuilder-v2:paper-fu-story-saga-v1";
 const CasesPage = lazyWithRetry(() => import("./cases-page"));
 const JobBoardPage = lazyWithRetry(() => import("./job-board-page"));
 const FundamentalsPage = lazyWithRetry(() => import("./fundamentals-page"));
@@ -484,7 +486,7 @@ function HomeView({ goTo, displayName, avatar }: { goTo: (view: ViewId) => void;
 
     {!oriented && <section className="shell orientation-band" aria-labelledby="orientation-band-title">
       <span className="orientation-band-stamp" aria-hidden="true">NEW<br />AGENT</span>
-      <div><span className="eyebrow">First day at the Department?</span><h2 id="orientation-band-title">Orientation Day: learn by fighting.</h2><p>A guided first match against the Crash Test Dummy. Coach Karen lights up what to press and explains each part of the round as you do it. About two minutes, and it pays Merit.</p></div>
+      <div><span className="eyebrow">First day at the Department?</span><h2 id="orientation-band-title">Orientation Day: learn by fighting.</h2><p>A guided first match against the Crash Test Dummy. A trainer from The Fundamentals (Alice, Bob, the Dummy or Formless) lights up what to press and explains each part of the round as you do it. About two minutes, and it pays Merit.</p></div>
       <div className="orientation-band-actions"><button type="button" className="button primary" onClick={launchOrientation}>Start Orientation Day</button><button type="button" className="button ghost" onClick={() => { setOriented(true); skipOrientation(); }}>I know the drill</button></div>
     </section>}
 
@@ -526,7 +528,7 @@ function QuickStartView({ goTo }: { goTo: (view: ViewId) => void }) {
       <div className="quickstart-hero-copy">
         <div className="quickstart-kicker"><span className="quickstart-live-dot" /> Field briefing · 10-minute onboarding</div>
         <h1 id="quickstart-title">Learn the mat.<br /><em>Make it loud.</em></h1>
-        <p className="quickstart-hero-lede">The fastest way to learn is to play. Orientation Day is a guided first match: a real Quick Duel against the Crash Test Dummy, with Coach Karen lighting up each step as it comes up. Prefer to read first? The briefing below walks one round.</p>
+        <p className="quickstart-hero-lede">The fastest way to learn is to play. Orientation Day is a guided first match: a real Quick Duel against the Crash Test Dummy, with a trainer from The Fundamentals (Alice, Bob, the Dummy or Formless) lighting up each step as it comes up. Prefer to read first? The briefing below walks one round.</p>
         <div className="quickstart-hero-actions"><button className="button primary" onClick={launchOrientation}>Play Orientation Day →</button><button className="button ghost" onClick={readBriefing}>Read the briefing</button><button className="button ghost" onClick={() => goTo("rules")}>Keep the full rules nearby</button></div>
       </div>
       <div className="quickstart-hero-visual"><div className="quickstart-hero-frame"><img src={headerQuickstartUrl} alt="A fighter chases a coupon-carrying ferret while an inspector tries to restore order" fetchPriority="high" decoding="async" /></div></div>
@@ -648,7 +650,11 @@ export default function CompanionApp() {
   const [route, setRoute] = useState<SiteRoute>(() => publicRoute(readRoute()));
   // A quiet daily backup of everything this browser keeps (app/profile-bundle.ts), once the site is idle.
   useEffect(() => {
-    const run = () => { import("./profile-bundle").then((module) => module.dailyBackup()).catch(() => undefined); };
+    const run = () => {
+      import("./profile-bundle").then((module) => module.dailyBackup()).catch(() => undefined);
+      // A Story Mode run is waiting (Home's Continue): fetch its screens now, so the board opens at once (SM2-009).
+      if (/"run":\{/.test(saveStorage.getItem(SAGA_SAVE_KEY) ?? "")) import("./saga-home").catch(() => undefined);
+    };
     const idle = (window as Window & { requestIdleCallback?: (callback: () => void) => number }).requestIdleCallback;
     const handle = idle ? idle(run) : window.setTimeout(run, 3000);
     return () => { if (!idle) window.clearTimeout(handle); };
@@ -904,7 +910,7 @@ export default function CompanionApp() {
     <div key={routeKey} className="view-stage"><ModeGate route={route}>{route.page === "home" && <HomeView goTo={goTo} displayName={agent.displayName} avatar={avatar} />}{route.page === "playtest" && <Suspense fallback={<MatLoading />}><PlaytestView goTo={goTo} /></Suspense>}{route.page === "quickstart" && <QuickStartView goTo={goTo} />}{route.page === "story" && <StoryPage art={headerBackstoryUrl} goldenRule={GOLDEN_RULE} onPlay={() => goTo("quickstart")} />}{route.page === "rules" && <RulesReader initialChapterId={route.chapterId ?? ""} initialSectionId={route.sectionId ?? ""} headerArt={headerRulesUrl} />}{route.page === "cards" && <CardLibrary cardId={route.cardId} edition={libraryEditionFor(route)} headerArt={headerCardsUrl} imageUrlFor={cardImageUrl} hasArt={hasCardArt} />}{route.page === "collection" && <CollectionPage art={COLLECTION_ART} />}{route.page === "daily" && <Suspense fallback={<MatLoading />}><DailyBoutPage /></Suspense>}{route.page === "replay" && <Suspense fallback={<MatLoading />}><ReplayPage code={route.code} /></Suspense>}{route.page === "duel" && <Suspense fallback={<MatLoading />}><FriendsPage code={route.code} /></Suspense>}{route.page === "kata" && <Suspense fallback={<MatLoading />}><KataPage edition={route.edition} /></Suspense>}{route.page === "fieldtest" && <Suspense fallback={<MatLoading />}><FieldTestPage /></Suspense>}{route.page === "forge" && <Suspense fallback={<ForgeLoading />}><CardForgePage route={route} /></Suspense>}{route.page === "personnel" && <Suspense fallback={<MatLoading />}><PersonnelPage fighterId={route.fighterId} /></Suspense>}{route.page === "campaigns" && <Suspense fallback={<MatLoading />}>{isClassicStory(route.story) ? <StoryModePage act={route.story.act} view={classicPage(route.story.view)} fighter={route.story.fighter} /> : <SagaHome board={route.story.view === "board"} />}</Suspense>}{route.page === "cases" && <Suspense fallback={<MatLoading />}><CasesPage /></Suspense>}{route.page === "jobs" && <Suspense fallback={<MatLoading />}><JobBoardPage /></Suspense>}{route.page === "fundamentals" && <Suspense fallback={<MatLoading />}><FundamentalsPage /></Suspense>}{route.page === "review" && <Suspense fallback={<MatLoading />}><ReviewPage /></Suspense>}{route.page === "rulings" && <RulingsView initialTab={route.tab ?? "official"} initialQuery={route.query ?? ""} />}{route.page === "glossary" && <GlossaryPage initialQuery={route.term ?? ""} headerArt={headerGlossaryUrl} />}{route.page === "lab" && DesignLab && <Suspense fallback={null}><DesignLab theme={theme} onToggleTheme={toggleTheme} onToast={pushToast} /></Suspense>}{(route.page === "settings" || route.page === "save") && <SettingsPage saveCode={route.page === "save" ? route.code : undefined} openSaves={route.page === "save"} theme={theme} themeChoice={themeChoice} onThemeChoice={chooseTheme} accent={accent} agent={agent} onRename={renameAgent} onRollName={rollAgentName} avatar={avatar} presentationPreferences={presentationPreferences} onPresentationPreferencesChange={changePresentationPreferences} onAccentChange={(next) => { setAccent(next); pushToast({ kind: "stamp", eyebrow: "Personal settings", title: `${next.toLocaleUpperCase()} accent filed`, message: "The whole website has received the memo.", duration: 2800 }); }} onAvatarChange={(next) => { setAvatar(next); pushToast({ kind: "stamp", eyebrow: "Personal settings", title: "Avatar filed", message: "The new field agent has been cleared for the dojo.", duration: 2800 }); }} onToast={pushToast} />}{route.page === "search" && <SearchPage query={route.query ?? ""} />}</ModeGate></div>
     {!shellMatch && <ShellBar route={route} deskOpen={deskOpen} brand={<BrandMark />} summary={careerSummary} onNavigate={goRoute} onDesk={toggleDesk} onSearch={openDeskSearch} sealedAt={(page) => { const lock = modeAccessNow.forPage(page); return lock && !lock.open ? lock.level : null; }} />}
     <footer className="site-footer"><div className="shell footer-inner"><div className="brand footer-brand"><BrandMark /><span><b>DOJO</b><em>PAPER-FU // DECKBUILDER</em></span></div><p>Build your deck. Earn your belt. File the incident.</p><span>Filed with the Department. Probably correctly.</span></div></footer>
-    {scrollProgress > .2 && <button className="back-to-top" onClick={() => window.scrollTo({ top: 0, behavior: paperScrollBehavior() })} aria-label="Back to top"><span aria-hidden="true">↑</span><b>Top</b></button>}
+    {scrollProgress > .2 && !(route.page === "campaigns" && !isClassicStory(route.story)) && <button className="back-to-top" onClick={() => window.scrollTo({ top: 0, behavior: paperScrollBehavior() })} aria-label="Back to top"><span aria-hidden="true">↑</span><b>Top</b></button>}
     <PaperToastStack toasts={toasts} onDismiss={dismissToast} />
     <SeriesCelebrationHost />
   </div></ToastContext.Provider>;

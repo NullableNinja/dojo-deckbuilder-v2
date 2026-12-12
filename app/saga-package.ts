@@ -51,7 +51,7 @@ export function loadSagaRaw(id: string) {
       board: file(id, `chapters/${chapterId}/board.json`) ?? null,
       events: file(id, `chapters/${chapterId}/events.json`) ?? [],
     })),
-    events: { acts, global: file(id, "events/global.json") ?? [] },
+    events: { acts, global: file(id, "events/global.json") ?? [], sets: Object.fromEntries(folder(id, "events/sets").map(({ name, json }) => [name, json])) },
     perks: file(id, "perks.json") ?? [], deskItems: file(id, "deskItems.json") ?? [], dice: file(id, "dice.json") ?? [],
   };
 }

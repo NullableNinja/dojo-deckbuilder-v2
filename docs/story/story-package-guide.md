@@ -13,7 +13,8 @@ content/story/packages/<packageId>/
   chapters/<chapterId>/
     chapter.json             title, livingDojoNode, objective, laps, storyStops, bouts, rewards.firstClear, retells,
                              consolation.tornPage ({ id, title, text }: what a lost run still files on the Corkboard)
-    script.json              scenes of beats (third person; lines and captions at most 140 characters)
+    script.json              scenes of beats (third person; a line or caption over 140 characters plays as continuation beats)
+    script.md                optional: the same script written screenplay style (see "Scripts in Markdown" below)
     board.json               spaces (x, y as % of a portrait board), edges, start, bossGate, wings
     events.json              the chapter's own events: at least 12 a first run can meet, plus 6 marked replayOnly
   events/act-<n>.json        the act's pool
@@ -29,6 +30,47 @@ the arc's 4-6 chapters and shows as "coming soon".
 
 The JSON Schema for every file is `content/story/schema/story-package.schema.json`.
 
+## Scripts in Markdown
+
+A chapter's script may be written as `script.md` instead of by hand in JSON. Convert it with
+`npm run story:script -- <package id or chapter folder>`, which writes `script.json` (what the game reads); `npm run
+story:check` fails if the two ever disagree. To start from an existing chapter, `npm run story:script -- <chapter
+folder> --to-md` writes its `script.md`.
+
+```
+# parry-3.open @ first-aid-certification-classroom
+CAST: Gramma Uppercut (left), Auntie Parry (right)
+LEGACY: 001-chapter-3:preMatch
+
+NIGHT BOOK: Entry. Seven p.m. Mrs. Parry went into Mrs. Gramma's falling class with the dish under one arm.
+GRAMMA [taunt, flat]: Is this about the lid or the boy?
+PARRY [thinking] {reveals EVT-17}: Both.
+ACTION: Gramma holds up the lid.
+? What does Parry say?
+  - Admit she has been catching him {flag arc.parry-admitted; xp +3}
+  - Blame the invoice printer {flag arc.parry-blamed-printer; goto parry-3.printer}
+GRAMMA {when arc.parry-admitted}: Then fall properly once.
+MEMO: To all staff. The invoice printer is not to be blamed. Signed, C.
+
+# parry-3.printer
+VARIANT {when world.invoices}: parry-3.printer-taped
+VARIANT: parry-3.printer-plain
+```
+
+- `# <scene id> @ <backdrop>` starts a scene. `CAST:` lists who is on stage (`(left)` or `(right)`); `LEGACY:` lists the
+  v1 scene keys it replaces.
+- `NAME: text` is a spoken line. `[pose, expression]` after the name sets the stage. Names are the package's aliases
+  (`PARRY`), a speaker's aliases or name in `content/story/speakers.json`, or a fighter's full name (`Auntie Parry`); an
+  unknown name is an error that suggests the closest one.
+- Captions are `NIGHT BOOK:`, `MINUTES:`, `NARRATOR:`, `MEMO:`, `STICKY NOTE:` and `OVERHEARD:`; stage directions are
+  `ACTION:`, and `CUT:` and `ILLUSTRATION:` take their fields in braces (`CUT {backdrop break-room-sink}:`).
+- `? prompt` asks a choice; each option is a line starting `- `. In braces: `flag <name>` sets a flag, `xp +3` (also
+  `receipts`, `hp`, `maxHp`, `focus`) changes a number, `goto <scene>` jumps, and `effect { ...json }` is any other
+  effect from the one effect schema.
+- Any beat may carry `{when <flag>}` (or `{when { ...condition json }}`), `{reveals <canon event>}`, `{cue {"sfx": "..."}}`
+  or `{account ...}`; separate several with `;`. Lines over 140 characters are a warning: they play as continuation beats.
+- Beats are numbered `b1`, `b2`, ... in order; a beat that needs a fixed id writes `{id c1}`.
+
 ## The rules a package must follow (checked by `npm run story:check`)
 
 - Every arc has 4 to 6 chapters; every playable chapter has a boss (`bouts.boss.opponentId`), a board and a script.
@@ -37,6 +79,11 @@ The JSON Schema for every file is `content/story/schema/story-package.schema.jso
 - A board has 24 to 40 spaces, every space has a way forward, and the start can be reached again from every space.
   Story stops and the boss gate sit on every way round the board. Where the path splits, the branches must differ by
   wing theme or by what is on them, never only by length or cost.
+- A speech line, caption or stage direction over 140 characters still works: it plays as continuation beats, split at
+  sentence breaks (story:check warns, so you can split it yourself where you want the pause). An event's text has a hard
+  140-character limit per paragraph.
+- A chapter lost and tried again keeps the story already seen: its story stops do not halt the peg again, except a stop
+  whose scene asks a choice, which plays again so the choice is made on this try too.
 - Voices: an event's `delivery` is `night_book`, `memo`, `sticky_note`, `overheard`, `cast` (a character speaks),
   `minutes`, `bulletin`, `narrator_caption` or `receipt` (the slip itself). No voice may be more than 40% of a chapter's
   own events; mix them.
@@ -67,12 +114,92 @@ The JSON Schema for every file is `content/story/schema/story-package.schema.jso
   `rules.quickFile.minOdds` (default 75%) for `rules.quickFile.xpShare` of its XP (default half). Elites and the boss
   are always fought on the mat or watched.
 
-Missing art is a warning, never an error: every screen has a paper placeholder.
+Missing art is a warning, never an error: every screen has a paper placeholder. A sprite pose is different: a beat's
+`pose` and a cast member's `pose` must be one of the poses in `app/fighter-sprites.ts` (`ready-stance`, `strike-high`,
+`taunt`, `victory`, `thinking`, …); a misspelt pose is an error, with the closest real pose suggested.
 
 `npm run story:check -- --sim 200` also plays every chapter 200 times from seeds and checks the bands: 14-20 rolls,
 2 laps, 3-4 bouts, 5-7 level-ups, 8-12 events met, at least 85% of runs reaching the boss gate, no voice over 40% of the
 events met, no repeated events, no perk offered twice, every level-up with two fight perks, every lost run paying a
 consolation, no soft-locks.
+
+## World Changes: the story changes the game
+
+A chapter can change the game outside Story Mode. Write them in `chapter.json` as `worldChanges`; each fires **once
+ever**, when the chapter is first won (`"when": "win"`, the default) or when a beat with `"reveals": "<canon event>"` is
+shown (`"when": { "revealed": "EVT-17" }`), and prints a Bulletin on the receipt listing exactly what changed. The
+Saga screen keeps "World changes so far".
+
+```json
+"worldChanges": [{
+  "id": "wc-invoices-everywhere",
+  "when": "win",
+  "bulletin": { "headline": "WX-19 invoices are now issued Department-wide.", "body": "Every desk has a stack." },
+  "effects": [
+    { "kind": "flag.set", "flag": "world.wx19-everywhere" },
+    { "kind": "location.variant", "location": "office-cubicle-maze", "variant": "invoices-taped" },
+    { "kind": "jobBoard.add", "contracts": ["job-world-wx19-refund"], "flag": "world.wx19-everywhere" },
+    { "kind": "ladder.eventAdd", "events": ["world-falling-class-audit"], "flag": "world.falling-class-audit" },
+    { "kind": "banter.add", "lines": ["world-wx19-parry-1", "world-wx19-bento-1"], "flag": "world.wx19-everywhere" },
+    { "kind": "home.pin" }
+  ]
+}]
+```
+
+| Effect | What the player sees | What else you deliver |
+|---|---|---|
+| `flag.set` | Nothing by itself: story conditions (`worldFlag`) and other modes' content read it | a `world.` flag |
+| `location.variant` | Quick Duel and the mat: that place shows its variant backdrop and a taped note | optional art `app/assets/locations/backdrops/<location>--<variant>.webp`; `location` is a backdrop's file name |
+| `jobBoard.add` | Job Board: the contract is posted every day, for this player only | the contract in `content/job-board.json` with `"requires": { "worldFlag": "<the flag>" }` |
+| `ladder.eventAdd` | Corporate Ladder: a new event stop in runs begun after it | the event in `content/field-test.json` with the same `requires` |
+| `banter.add` | Any non-story bout: the speaker may open with the line before the bell (after a line aimed at this opponent, before first-meeting and general lines), until it has been said recently | the line in `content/world-banter.json` (`id`, `speakerId`, `text` of 140 characters or fewer, `audience`) with the same `requires`; the speaker needs a voice file |
+| `home.pin` | Home: the Bulletin is pinned on the Department Bulletin until read | nothing |
+| `eventPool.add` | Story boards: new events | events in the package with `"requires": { "worldFlag": "<the flag>" }` |
+| `careerReward` | A career reward, once | `{ "reward": { "kind": ..., ... } }` |
+
+`npm run story:check` checks that every contract, event or banter line a World Change names exists and is gated on a flag that same
+World Change sets, that locations exist, and that ids are unique. Random events never set `world.` flags.
+
+## Perspective links between arcs
+
+- **Same event, other side:** list the canon event in `retells` on both chapters (in different arcs). The later one's
+  first scene shows a margin note: "You saw this from Parry's side in Arc 1, ch 2". The Bible must list both leads.
+- **Minor character becomes the lead:** `arc.introducedIn: { "chapterId", "scene" }` puts a brass "Lead in a later arc"
+  tab on that character in that scene.
+- **Hand-off:** `arc.next` (above) plays the next lead's switch scene and files the stamp.
+
+## Seasonal and special event sets
+
+Extra events can ship as a **set** that is switched on in data, by a date window, or both, without code changes. Put
+each set in `events/sets/<set id>.json` inside the package:
+
+```json
+{
+  "id": "winter-party",
+  "label": "The office holiday party",
+  "tease": "Someone has hung tinsel on the fire extinguisher.",
+  "enabled": true,
+  "window": { "from": "12-01", "to": "01-06" },
+  "weight": 0.3,
+  "mode": "add",
+  "events": [ ... events in the usual shape ... ],
+  "perks": [ ... optional perks in the usual shape ... ]
+}
+```
+
+- `id` matches the file name. `enabled` (default `true`) is the switch: set it to `false` to ship a set dark.
+- `window` ("MM-DD" to "MM-DD", may run across New Year) limits it to a season; leave it out for a set that is on
+  whenever it is enabled.
+- `weight` is the set's share of the draws (default 0.3, more than 0 and at most 1); `mode` is `add` (on top of the
+  chapter, act and general pools) or `replace-global` (the general pool rests while the set runs).
+- A set's `perks` are offered only while the set is on.
+- Which sets are on is decided when a chapter starts (from the player's date) and kept with the run, so a replay or a
+  reload deals the same events. The same event rules apply as everywhere (free Walk away, costs first, no voice over
+  40% of the set, no world. flags).
+- `npm run story:check` validates each set; `npm run story:check -- --sim 200` also plays every chapter with all sets
+  on and fails a chapter that leaves its bands.
+
+To ship a season: add one file, check it, done. To retire it: set `"enabled": false` or delete the file.
 
 ## Perks
 
@@ -82,6 +209,13 @@ stronger version names what opens it with `unlock`: `{ "perks": ["<id>"] }` (an 
 (a synergy) or `{ "tag": "guard", "picks": 2 }` (a Mastery); it is offered as an extra fourth option once open.
 
 ## Lots of events
+
+Events come in four rarities: `common`, `uncommon`, `rare`, `legendary`. No lap goes by without something uncommon or
+better: once a lap has dealt `rules.pityAfter` events with nothing uncommon, the next one is drawn from the uncommon and
+rarer events (the demo sets `pityAfter: 0`, so each lap's first dealt event is the special one). A chain's follow-up
+(`next`) counts as special too. Give every chapter pool a few uncommon events so the floor has something to draw;
+`npm run story:check -- --sim 200` prints "laps with nothing uncommon" and fails above 0.
+
 
 Quiet landings deal an event (`rules.eventLandings`, by default `storySeen`, `storyLocked`, `gateClosed`, `witness`,
 `door`), and a space with `"passing": [{ "kind": "event.draw" }]` (a noticeboard; give it a `label`) deals one as the

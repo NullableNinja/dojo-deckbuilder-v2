@@ -6,10 +6,12 @@ import { isScriptedBanter, matchBanterMode } from "./match-events.ts";
 import { useEffect, useState } from "react";
 import index from "./data/living-dojo/index.json";
 import { faceOff as legacyFaceOff, rivalryFor, voiceLine } from "./fighter-voices.ts";
-import { fileResult, parseBanterMemory, priorPairMatches, rememberPick, rivalryExchange, seededPick, selectInMatch, selectPostMatch, selectPreMatch, statement, pairKey, type BanterContext, type BanterMemory, type Facts, type PreMatch, type Said, type Trigger, type Voice } from "./banter.ts";
+import { fileResult, parseBanterMemory, priorPairMatches, rememberPick, rivalryExchange, seededPick, selectInMatch, selectPostMatch, selectPreMatch, statement, pairKey, withWorldLines, type BanterContext, type BanterMemory, type Facts, type PreMatch, type Said, type Trigger, type Voice, type WorldLine } from "./banter.ts";
 import { campaignDone, readLivingSave } from "./living-dojo";
 import { readPersonnel, sealsFor } from "./personnel.ts";
 import { saveStorage } from "./save-store.ts";
+import { allowedByWorld, currentWorldFlags } from "./world-state.ts";
+import worldBanter from "../content/world-banter.json";
 
 const voiceFiles = import.meta.glob<{ default: Voice }>("./data/living-dojo/voices/*.json");
 const TRIGGERS = (index as unknown as { triggers: Trigger[] }).triggers ?? [];
@@ -40,8 +42,12 @@ function writeBanterMemory(next: BanterMemory) {
 
 const mastered = (id: string): boolean | undefined => { const record = readPersonnel().fighters[id]; return record ? Boolean(sealsFor(record).find((seal) => seal.id === "gold")?.earned) : undefined; };
 
+const WORLD_LINES = (worldBanter as { lines: WorldLine[] }).lines;
+
+/** The selection context; the voices carry the lines World Changes have added so far on this device. */
 function context(matchId: string, mode: string, voices: Record<string, Voice | undefined>, a: string, b: string, memory: BanterMemory): BanterContext {
-  return { matchId, mode, voices, triggers: TRIGGERS, juniorIds: JUNIOR, recent: memory.recent, legacyRivalry: rivalryFor(a, b) };
+  const flags = currentWorldFlags();
+  return { matchId, mode, voices: withWorldLines(voices, WORLD_LINES, (requires) => allowedByWorld(requires, flags)), triggers: TRIGGERS, juniorIds: JUNIOR, recent: memory.recent, legacyRivalry: rivalryFor(a, b) };
 }
 
 /** A match's banter mode from its event: "campaign" for story chapters (scripts take precedence), "carbon" for a Story Mode Carbon. */

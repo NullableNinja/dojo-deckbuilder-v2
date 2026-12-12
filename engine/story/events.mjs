@@ -4,6 +4,7 @@
 import { conditionMet } from "./conditions.mjs";
 import { nextRng, pickWeighted } from "./streams.mjs";
 import { enqueue, runFacts } from "./run-state.mjs";
+import { layerSets } from "./event-sets.mjs";
 
 export const RARITIES = Object.freeze(["common", "uncommon", "rare", "legendary"]);
 /** The voices an event's setup is delivered in (§4.1); a receipt is the till slip or invoice itself, read off the paper. */
@@ -20,7 +21,8 @@ function poolsFor(env, state) {
   const chapter = chapterOf(env, state);
   const mix = { ...env.pkg.rules.mix, ...chapter.events?.mix };
   const act = chapter.events?.act ?? env.pkg.arcs.get(state.arcId)?.act;
-  return [{ pool: `chapter:${chapter.id}`, weight: mix.chapter }, { pool: `act:${act}`, weight: mix.act }, { pool: "global", weight: mix.global }];
+  // The run's active event sets (seasonal or switched on in data) layer on top, at their own weights.
+  return layerSets(env.pkg, [{ pool: `chapter:${chapter.id}`, weight: mix.chapter }, { pool: `act:${act}`, weight: mix.act }, { pool: "global", weight: mix.global }], state.eventSets ?? []);
 }
 
 /** Whether an event may be dealt now. */
@@ -51,14 +53,17 @@ function rarityWeight(env, state, event) {
 export function pickEvent(env, state) {
   const facts = runFacts(env, state);
   const chained = dueChain(env, state, facts);
-  if (chained) return chained;
+  if (chained) return { ...chained, chained: true };
   const rng = nextRng(state, "events");
   const pools = poolsFor(env, state).map((entry) => ({ ...entry, events: (env.pkg.pools.get(entry.pool) ?? []).map((id) => env.pkg.events.get(id)).filter((event) => drawable(env, state, event, facts)) })).filter((entry) => entry.events.length && entry.weight > 0);
   if (!pools.length) return QUIET_EVENT;
-  const { events } = pickWeighted(rng, pools, (entry) => entry.weight);
+  // Pity (SM2-070): once a lap has dealt `rules.pityAfter` events with nothing uncommon, the next comes from the pools'
+  // uncommon-or-better events (any pool that still has one, by the mix).
   const pityDue = state.lapEvents.drawn >= env.pkg.rules.pityAfter && !state.lapEvents.rareSeen;
-  const rarer = events.filter((event) => (event.rarity ?? "common") !== "common");
-  return pickWeighted(rng, pityDue && rarer.length ? rarer : events, (event) => rarityWeight(env, state, event));
+  const rarer = (events) => events.filter((event) => (event.rarity ?? "common") !== "common");
+  const rarePools = pityDue ? pools.map((entry) => ({ ...entry, events: rarer(entry.events) })).filter((entry) => entry.events.length) : [];
+  const { events } = pickWeighted(rng, rarePools.length ? rarePools : pools, (entry) => entry.weight);
+  return pickWeighted(rng, events, (event) => rarityWeight(env, state, event));
 }
 
 /** The decision an event deals: its visible options (an option whose `requires` fails is not shown). */
@@ -77,7 +82,7 @@ export function drawEvent(env, state, log) {
     state.lapEvents.drawn += 1;
     if ((event.rarity ?? "common") !== "common") state.lapEvents.rareSeen = true;
   }
-  log.push({ kind: "event", event: event.id, rarity: event.rarity ?? "common" });
+  log.push({ kind: "event", event: event.id, rarity: event.rarity ?? "common", ...(event.chained ? { chained: true } : {}) });
   return eventChoice(env, state, event);
 }
 

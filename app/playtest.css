@@ -5118,6 +5118,9 @@ body:has(> .scene-reveal) .playtest-shell--live > .playtest-vfx-layer { display:
 .mat-stage { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
 .mat-stage > img { position: absolute; inset: -12%; width: 124%; height: 124%; object-fit: cover; object-position: center 38%; filter: blur(14px) saturate(1.25) brightness(.55); opacity: .9; }
 .mat-stage-burst { position: absolute; left: 50%; top: 55%; width: 1600px; height: 1600px; translate: -50% -50%; border-radius: 50%; background: repeating-conic-gradient(from 0deg, rgba(240, 220, 169, .06) 0deg 7deg, transparent 7deg 18deg); }
+/* A Story Mode World Change on this place (framework §1.3): a note taped up in the corner of the stage. */
+.mat-stage-world-note { position: absolute; top: 14px; left: 18px; z-index: 1; max-width: 220px; padding: 6px 10px; color: var(--pf-manila-ink); background: var(--pf-manila); border: 1px solid var(--pf-line-strong); box-shadow: 2px 3px 0 rgba(0, 0, 0, .25); font: 700 12px/1.3 var(--pf-sans); transform: rotate(-2deg); }
+.mat-stage-world-note::before { content: ""; position: absolute; top: -7px; left: 50%; width: 46px; height: 14px; translate: -50% 0; background: color-mix(in srgb, var(--pf-manila-deep) 70%, transparent); }
 .mat-stage-curtain { position: absolute; top: 0; bottom: 20%; width: 22px; background: repeating-linear-gradient(90deg, var(--pf-curtain-a) 0 8px, var(--pf-curtain-b) 8px 15px); box-shadow: 6px 0 0 rgba(0, 0, 0, .25); }
 .mat-stage-curtain--left { left: 0; }
 .mat-stage-curtain--right { right: 0; transform: scaleX(-1); }

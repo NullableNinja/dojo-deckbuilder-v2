@@ -114,6 +114,37 @@
       "text": "One corner of the Falling Class register: twelve names, eleven ticks. Beside Parry's, in pencil: 'caught everyone.'"
     }
   },
-  "worldChanges": [],
+  "worldChanges": [
+    {
+      "id": "wc-falling-class-audit",
+      "when": "win",
+      "bulletin": {
+        "headline": "Falling Class is now audited.",
+        "body": "Draft: someone has asked who signed the Falling Class register. The Corporate Ladder has a new stop about it."
+      },
+      "effects": [
+        {
+          "kind": "flag.set",
+          "flag": "world.falling-class-audit"
+        },
+        {
+          "kind": "ladder.eventAdd",
+          "events": [
+            "world-falling-class-audit"
+          ],
+          "flag": "world.falling-class-audit"
+        },
+        {
+          "kind": "banter.add",
+          "lines": [
+            "world-audit-gramma-1",
+            "world-audit-parry-1",
+            "world-audit-steve-1"
+          ],
+          "flag": "world.falling-class-audit"
+        }
+      ]
+    }
+  ],
   "retells": []
 }

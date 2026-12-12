@@ -73,7 +73,7 @@ export function FirstMatchOffer() {
   useEffect(() => () => releaseOffer(FIRST_MATCH_TOUR.id), []);
   if (!open) return null;
   const words: OfferWords = {
-    eyebrow: "First match?", title: "Take the 2-minute guided match", text: `${FIRST_MATCH_TOUR.summary} Coach Karen lights up what to press, one step at a time.`,
+    eyebrow: "First match?", title: "Take the 2-minute guided match", text: `${FIRST_MATCH_TOUR.summary} A trainer from The Fundamentals lights up what to press, one step at a time.`,
     accept: "Take the guided match", decline: "Play normally",
   };
   const decline = () => { fileTour(FIRST_MATCH_TOUR.id, { status: "offered-declined", version: FIRST_MATCH_TOUR.version }); setOpen(false); };

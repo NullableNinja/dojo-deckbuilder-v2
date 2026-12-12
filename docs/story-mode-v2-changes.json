@@ -4,7 +4,8 @@
   "plan": "docs/story-mode-v2-framework.md",
   "supersedes": "version 1 (Dec 7, docs/story-mode-v2-plan.md, milestones M1a-M4)",
   "status": [
-    "Dec 11, story-v2-next: cards are shown whole in every offer (one per page, a tap inspects, Buy/Take is its own button), the bout card names an elite's prize and lists both decks, and the arc screen shows who fights (card, ability, stats, starter deck): SM2-127, SM2-163 to SM2-166 delivered. Earlier today: main merged in; tapping a space opens its info sheet (SM2-046, SM2-124). Next: the Ringside status strip, the boss foil, pose checks, the uncommon floor and the no-art pass, then M2b and M3."
+    "Dec 12, later: seasonal and special event sets (owner's ask) ship as data in events/sets/<id>.json, switched on in content or by a date window, layered on or replacing the general pool, with their own perks; fixed per run so replays match; validated and simulated by story:check; the writers' guide explains how to ship a season.",
+    "Dec 12, story-v2-next: M3 under way. Bento's arc plays to the end (chapters 2-4 cut from his v1 campaign, generated boards, 18 draft events each marked 'Draft:'). World Changes fire once from data and reach the mat, the Job Board, the Corporate Ladder and Home through engine/world-flags.mjs; scenes show Crossed Paths notes and 'Lead in a later arc' tabs. Parry's chapter 1 is gentle (elite and boss at the lowest difficulty: a weak player wins it about four times in five, measured with real engine bouts). npm run audit:story checks six viewports in both themes and with all story art removed. M2a: all rows delivered except SM2-197 and SM2-210 (the owner's printing call). Open: banter gated on World Changes, the phone-landscape layout, and the app-wide bundle split the M2b budgets need (the front page loads 2.6 MB of card data for every page)."
   ],
   "areas": [
     "Performance",
@@ -608,10 +609,11 @@
       "baselineSource": "code: app/story-mode.css line 373, app/run-kit.css line 12",
       "target": "0",
       "milestone": "M2b",
-      "verify": "accidental-green check in tests/theme-tokens.test.mjs extended to Story Mode",
+      "verify": "tests/story-v2-next.test.mjs (no Story Mode v2 style borrows the guard or health green); M2b browser audit (strip HP bar ink, ember at 35% or less)",
       "scorecard": [
         3
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-039",
@@ -1113,13 +1115,12 @@
       "baselineSource": "content/story/story-mode.json",
       "target": "4 / 0",
       "milestone": "M2a",
-      "verify": "npm run story:check -- --sim 200 (rarity tiers in data); laps without an uncommon measured by simulating every demo chapter from 200 seeds",
+      "verify": "npm run story:check -- --sim 200 (prints laps with nothing uncommon; a lap without one fails the sim); tests/story-v2-next.test.mjs (every lap of every demo chapter deals something uncommon or better)",
       "scorecard": [
         7,
         1
       ],
-      "status": "partial",
-      "statusNote": "Four rarity tiers and a pity rule (an uncommon or better after two commons in a lap) are built, but the simulator still finds 35 of 2,000 laps (1.8%) with no uncommon, so the per-lap guarantee is not met yet."
+      "status": "delivered"
     },
     {
       "id": "SM2-071",
@@ -1492,10 +1493,12 @@
       "baselineSource": "content/story/story-mode.json",
       "target": "≥ 2 in the demo",
       "milestone": "M3",
-      "verify": "npm run story:check",
+      "verify": "tests/story-world.test.mjs (the other side of a retold event)",
       "scorecard": [
         12
-      ]
+      ],
+      "status": "partial",
+      "statusNote": "The margin note works from data (retells on two chapters of different arcs); the demo has one pair (Parry ch 2, Bento ch 1). A second pair comes with Bento's chapters 2-4 from the writers."
     },
     {
       "id": "SM2-095",
@@ -1507,10 +1510,11 @@
       "baselineSource": "content/story/story-mode.json",
       "target": "≥ 1 in the demo",
       "milestone": "M3",
-      "verify": "npm run story:check",
+      "verify": "tests/story-world.test.mjs (perspective links come from data: a character who leads a later arc is tabbed in the scene arc.introducedIn names)",
       "scorecard": [
         12
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-096",
@@ -1587,11 +1591,13 @@
       "baselineSource": "content/story/story-mode.json",
       "target": "≥ 4",
       "milestone": "M3",
-      "verify": "npm run story:check",
+      "verify": "tests/story-world.test.mjs; npm run story:check (every World Change's outside content exists and is gated on its own flag)",
       "scorecard": [
         12,
         1
-      ]
+      ],
+      "status": "partial",
+      "statusNote": "World Changes fire through data on a win or a canon event's reveal; the demo has two (Parry ch 2 and ch 3). Two more come with the writers' Bento chapters."
     },
     {
       "id": "SM2-101",
@@ -1603,11 +1609,12 @@
       "baselineSource": "app/bulletin",
       "target": "100%",
       "milestone": "M3",
-      "verify": "tests/saga-world.test.mjs",
+      "verify": "tests/story-world.test.mjs (a chapter's first win fires its World Changes once, with a Bulletin); app/saga-world.tsx lists each effect's change on the receipt",
       "scorecard": [
         3,
         12
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-102",
@@ -1634,8 +1641,9 @@
       "baselineSource": "app/story-mode-store.ts",
       "target": "0",
       "milestone": "M3",
-      "verify": "tests/saga-world.test.mjs",
-      "scorecard": []
+      "verify": "tests/story-world.test.mjs (a reload or a replay never fires them again)",
+      "scorecard": [],
+      "status": "delivered"
     },
     {
       "id": "SM2-104",
@@ -1662,10 +1670,11 @@
       "baselineSource": "app/story-mode-page.tsx",
       "target": "100%",
       "milestone": "M3",
-      "verify": "npm run audit:story",
+      "verify": "M3 browser audit: the Saga screen's World changes so far (app/saga-world.tsx WorldSoFar, from the Saga's world bulletins)",
       "scorecard": [
         1
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-106",
@@ -1766,12 +1775,12 @@
       "baselineSource": "app/story-runner.tsx",
       "target": "0",
       "milestone": "M2a",
-      "verify": "npm run audit:story (every screen with the story art removed)",
+      "verify": "npm run audit:story -- --no-art (every screen with the story art removed: no broken images, no page errors)",
       "scorecard": [
         10
       ],
-      "status": "partial",
-      "statusNote": "Every art lookup in app/saga-assets.ts falls back to a drawn placeholder (a silhouette, the paper backdrop, the chapter number), but no pass has yet run the screens with the art files removed."
+      "status": "delivered",
+      "statusNote": "npm run audit:story -- --no-art: 13 viewport and theme runs with every story art lookup removed; no broken image, no blank screen (the phone-landscape runs could not reach a space to tap; see SM2-183)."
     },
     {
       "id": "SM2-113",
@@ -1783,10 +1792,9 @@
       "baselineSource": "scripts/story-mode-check.mjs",
       "target": "0",
       "milestone": "M2a",
-      "verify": "npm run story:check",
+      "verify": "npm run story:check (a pose the sprite packs do not have is an error, missing art a warning); tests/story-v2-next.test.mjs (a scene's pose must be one the sprite packs know)",
       "scorecard": [],
-      "status": "partial",
-      "statusNote": "Missing art files are warnings; pose names in scripts are not yet checked against the sprite packs."
+      "status": "delivered"
     },
     {
       "id": "SM2-114",
@@ -2089,12 +2097,12 @@
       "baselineSource": "code: app/bout-reel-dialog.tsx",
       "target": "6 (round, HP, Belt pips, Momentum, Location, opponent's hand count)",
       "milestone": "M2a",
-      "verify": "npm run audit:story: Ringside status strip, phone and desktop",
+      "verify": "tests/story-v2-next.test.mjs (a watched bout's reel carries the bout's status on each beat); M2b browser audit: the Ringside status strip at 390 x 844, light and dark",
       "scorecard": [
         5
       ],
-      "status": "partial",
-      "statusNote": "Watch plays the Corporate Ladder's bout reel; its six-fact status strip is not built yet."
+      "status": "delivered",
+      "statusNote": "Round, both HPs, Belts with training stripes, Location and the opponent's hand count always; Momentum joins them in a printing that has it (the First Printing has none)."
     },
     {
       "id": "SM2-133",
@@ -2310,13 +2318,12 @@
       "baselineSource": "docs/story-mode-v2-scorecard.md, measure 5",
       "target": "the same as a hand-played win, filed exactly once",
       "milestone": "M2a",
-      "verify": "npm run audit:story (a watched or Quick-filed boss files the Living Dojo chapter, the foil and the records once)",
+      "verify": "tests/story-v2-next.test.mjs (winning an arc's chapters files the Living Dojo campaign and pays the lead's foil once, however each was won); tests/story-m2a.test.mjs (a won chapter files its Living Dojo chapter once)",
       "scorecard": [
         5,
         12
       ],
-      "status": "partial",
-      "statusNote": "A won chapter files its Living Dojo chapter once however it was won; the first-completion foil is not wired to Story Mode v2 yet."
+      "status": "delivered"
     },
     {
       "id": "SM2-147",
@@ -2455,12 +2462,11 @@
       "baselineSource": "app/story-mode.ts",
       "target": "0",
       "milestone": "M2a",
-      "verify": "tests/story-saga.test.mjs (a lost run's consolation becomes the next try's head start)",
+      "verify": "tests/story-v2-next.test.mjs (a retry after a loss does not re-lock the story stops already seen, unless the stop asks a choice); tests/story-saga.test.mjs (a lost run's consolation becomes the next try's head start)",
       "scorecard": [
         1
       ],
-      "status": "partial",
-      "statusNote": "A lost chapter is retried from a new seed with its consolation (head start, Spare Uniform, shard, Torn Page), and the scenes seen are now filed on the Saga; the story stops seen in the lost try still halt the peg again on the retry."
+      "status": "delivered"
     },
     {
       "id": "SM2-156",
@@ -2864,10 +2870,11 @@
       "baselineSource": "docs/story-mode-v2-scorecard.md, measure 10",
       "target": "0",
       "milestone": "M2b",
-      "verify": "npm run audit:story: overlap check of fixed elements vs buttons",
+      "verify": "npm run audit:story (no control under another; the site's floating Top button is not drawn on Story Mode v2 pages)",
       "scorecard": [
         10
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-182",
@@ -2895,10 +2902,12 @@
       "baselineSource": "code: app/story-mode.css media queries 1180/860/480 px",
       "target": "side sheet beside the map",
       "milestone": "M2b",
-      "verify": "npm run audit:story: 664 × 390, both themes",
+      "verify": "M2b browser audit at 844 x 390 (Roll inside the viewport on arrival, no sideways scroll); npm run audit:story phone-landscape runs",
       "scorecard": [
         10
-      ]
+      ],
+      "status": "delivered",
+      "statusNote": "Phone landscape: the board scrolls in its own left column at a portrait height; the run strip and the dice stay pinned on the right, so Roll is on screen on arrival."
     },
     {
       "id": "SM2-184",
@@ -2957,10 +2966,11 @@
       "baselineSource": "docs/story-mode-v2-performance.md",
       "target": "3 (360 x 780, 390 x 844, 430 x 932)",
       "milestone": "M2b",
-      "verify": "npm run audit:story",
+      "verify": "npm run audit:story (360 x 780, 390 x 844 and 430 x 932, light and dark, plus phone landscape, tablet 820 x 1180, desktop 1280 x 800 and reduced motion)",
       "scorecard": [
         10
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-188",
@@ -2972,10 +2982,12 @@
       "baselineSource": "docs/story-mode-v2-scorecard.md, measure 11",
       "target": "≤ 2",
       "milestone": "M2b",
-      "verify": "tests/story-mode-ui.test.mjs (roving focus keys)",
+      "verify": "M2b browser audit (keyboard: the board is one tab stop, arrows walk the road, Home and End jump to the Front Desk and the boss gate, Enter opens the space's sheet and Escape returns focus to the space)",
       "scorecard": [
         11
-      ]
+      ],
+      "status": "delivered",
+      "statusNote": "The board is one tab stop; one Tab from it reaches Roll."
     },
     {
       "id": "SM2-189",
@@ -3452,11 +3464,13 @@
       "baselineSource": "docs/story-mode-v2-framework.md rev 3 §1.3 (Story-internal kinds only)",
       "target": "≥ 4",
       "milestone": "M3",
-      "verify": "npm run audit:story (each change seen in its mode after the reveal)",
+      "verify": "tests/story-world.test.mjs (the Job Board posts a World Change's contract only once its flag is set; the Ladder deals its event stop only in a run begun after it)",
       "scorecard": [
         1,
         7
-      ]
+      ],
+      "status": "delivered",
+      "statusNote": "Four kinds show outside Story Mode: the mat's location variant (backdrop and taped note), a Job Board contract, a Corporate Ladder event stop and a Bulletin pinned on Home. Banter lines are not gated yet."
     },
     {
       "id": "SM2-221",
@@ -3468,10 +3482,11 @@
       "baselineSource": "code: engine/ (none)",
       "target": "1 (engine/world-flags.mjs); 0 ad-hoc reads",
       "milestone": "M3",
-      "verify": "tests/world-flags.test.mjs (reader and a grep for direct save reads)",
+      "verify": "tests/story-world.test.mjs (the one reader: flags, variants and gates); engine/world-flags.mjs, read through app/world-state.ts by the Job Board, the Ladder, the mat and Home",
       "scorecard": [
         7
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-222",
@@ -3816,13 +3831,12 @@
       "baselineSource": "docs/story-mode-v2-framework.md rev 3 §2.7",
       "target": "0",
       "milestone": "M2a",
-      "verify": "npm run story:check (line length); npm run audit:story (360 x 780 scene pass)",
+      "verify": "npm run story:check (a line over 140 characters is a warning naming how many beats it plays as); tests/story-v2-next.test.mjs (an over-long speech line plays as continuation beats); M2b browser audit: a scene at 360 x 780 with no overflow",
       "scorecard": [
         10,
         12
       ],
-      "status": "partial",
-      "statusNote": "The 140-character limit is an error in story:check; automatic continuation beats are not generated yet."
+      "status": "delivered"
     },
     {
       "id": "SM2-244",

@@ -43,7 +43,10 @@ export type CareerState = {
   usage?: Record<string, { plays: number; wins: number }>;
   packHistory: PackRecord[];
   wallet: Wallet;
+  /** Merit that counted toward the Clearance Level (packs.json earnRules.clearance): the level is read from this. */
   merit: number;
+  /** Merit paid that did not count toward the level (time away, Auto finished unwatched): still the player's, in Petty Cash. */
+  meritOnly?: number;
   claimedLevels: number[];
   /** Series whose one-time completion rewards (wallet kinds such as Foil Sheets) were paid. */
   claimedSeries?: string[];
@@ -95,7 +98,7 @@ export type QuarterMark = { quarter: number; merit: number; claimed: boolean; re
  * "timesheet" line, what was charged to the Timesheet, what did not fit, and the meter after it. `bank`: the
  * "paid-time-off" line, what Paid Time Off is left after this match drew its bonus.
  */
-export type PayrollLine = { id: string; merit: number; tickets: number; stubs: number; times?: number; cap?: number; tier?: string; dispatched?: boolean; multiplier?: { kind: "difficulty" | "stage" | "effort"; key: string; value: number } | null; turns?: number; autoTurns?: number; unwatchedTurns?: number; rate?: number; source?: TimesheetSource; charged?: number; asked?: number; short?: number; unpaid?: boolean; used?: number; allowance?: number; carried?: number; bank?: number; wins?: number };
+export type PayrollLine = { id: string; merit: number; counted?: number; tickets: number; stubs: number; times?: number; cap?: number; tier?: string; dispatched?: boolean; multiplier?: { kind: "difficulty" | "stage" | "effort"; key: string; value: number } | null; turns?: number; autoTurns?: number; unwatchedTurns?: number; rate?: number; source?: TimesheetSource; charged?: number; asked?: number; short?: number; unpaid?: boolean; used?: number; allowance?: number; carried?: number; bank?: number; wins?: number };
 export type StampEarned = { key: string; stamp: string; unlocks: string };
 export type StampRung = { id: string; name: string; plays: number; wins: number; unlocks: string };
 export type Payroll = {
@@ -105,6 +108,8 @@ export type Payroll = {
   reason: "unlock-everything" | "open-dojo" | "too-short" | "already-paid" | "no-career" | "forge" | null;
   lines: PayrollLine[];
   merit: number; tickets: number; stubs: number;
+  /** Of `merit`, what counted toward the Clearance Level and what was filed as Merit only (absent: all of it counted). */
+  counted?: number; meritOnly?: number;
   levelBefore: number; levelAfter: number;
   levels: { level: number; bonus?: number; quarter?: number; rewards: Reward[] }[];
   stubsExchanged: number; ticketsConverted: number; meritFromTickets: number;
@@ -197,6 +202,10 @@ export type Economy = {
   applyFieldTestRun(state: CareerState, run: FieldRunFiling & { day?: string | null; at?: string | null }): { state: CareerState; payroll: Payroll };
   /** The Timesheet on `day` ("YYYY-MM-DD"), or null without Timesheet rules. */
   timesheet(state: CareerState, day: string | null): TimesheetStatus | null;
+  /** Every Merit a career has been paid: counted toward the level plus Merit only. */
+  lifetimeMerit(state: CareerState | null): number;
+  /** The share of a source's Merit that counts toward the Clearance Level. */
+  clearanceWeight(source: string): number;
   timesheetRules: { dailyMerit: number; carryDays: number; sources: Record<string, { label: string; dayShare?: number }> } | null;
   /** The Paid Time Off bank and its rules, or null without them. */
   paidTimeOff(state: CareerState): PaidTimeOffStatus | null;
@@ -274,7 +283,7 @@ export function decodeCardSet(encoded: { bits?: Record<string, string>; loose?: 
 export async function exportCode(state: CareerState) {
   const payload = JSON.stringify({
     v: state.schema, id: state.profileId, c: state.createdAt, r: state.packsRevision, s: state.rngSeed, n: state.packSerial,
-    k: state.starterKits, o: encodeCardSet(state.opened), w: state.wallet, m: state.merit, l: state.claimedLevels,
+    k: state.starterKits, o: encodeCardSet(state.opened), w: state.wallet, m: state.merit, ...(state.meritOnly ? { mo: state.meritOnly } : {}), l: state.claimedLevels,
     b: state.bonusRewards, st: state.streak, x: state.stats,
     ...(state.foils?.length ? { f: state.foils } : {}), ...(state.usage && Object.keys(state.usage).length ? { u: state.usage } : {}),
     ...(state.claimedSeries?.length ? { cs: state.claimedSeries } : {}), ...(state.purchases?.length ? { pu: state.purchases } : {}),
@@ -324,7 +333,7 @@ export async function parseCode(code: string): Promise<CareerState> {
   return normalizeState({
     schema: CAREER_SCHEMA, profileId: data.id, createdAt: data.c, packsRevision: data.r, rngSeed: data.s, packSerial: data.n,
     starterKits: data.k, opened: decodeCardSet((data.o ?? {}) as { bits?: Record<string, string>; loose?: string[] }), wallet: data.w,
-    merit: data.m, claimedLevels: data.l, bonusRewards: data.b, streak: data.st, stats: data.x, foils: data.f, usage: data.u,
+    merit: data.m, meritOnly: data.mo, claimedLevels: data.l, bonusRewards: data.b, streak: data.st, stats: data.x, foils: data.f, usage: data.u,
     claimedSeries: data.cs, purchases: data.pu,
     claimedQuarters: data.q, curveRevision: data.cv, levelFloor: data.lf, keptRoster: data.kr, modesUsed: data.mu,
   });
@@ -348,6 +357,8 @@ export function normalizeState(raw: Record<string, unknown>): CareerState {
     packHistory: Array.isArray(raw.packHistory) ? (raw.packHistory as PackRecord[]) : [],
     wallet: Object.fromEntries(Object.entries(wallet).map(([currency, amount]) => [currency, Math.max(0, Math.floor(asNumber(amount)))])),
     merit: Math.max(0, Math.floor(asNumber(raw.merit))),
+    // A career from before the Clearance weights had every Merit counted toward its level: none is Merit only.
+    meritOnly: Math.max(0, Math.floor(asNumber(raw.meritOnly))),
     claimedLevels: Array.isArray(raw.claimedLevels) ? raw.claimedLevels.filter((level): level is number => Number.isInteger(level)) : [],
     claimedSeries: [...new Set(asStrings(raw.claimedSeries))].sort(),
     purchases: asPurchases(raw.purchases),

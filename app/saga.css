@@ -35,7 +35,9 @@
 .saga-strip-facts { display: grid; grid-template-columns: 1.15fr 1.6fr repeat(3, 1fr); gap: 4px; margin: 0; }
 .saga-strip-facts > div { position: relative; display: grid; gap: 1px; padding: 3px 6px 4px; overflow: hidden; background: color-mix(in srgb, var(--saga-on-ink) 9%, transparent); border-radius: var(--pf-radius-small); }
 .saga-strip-facts > div::after { content: ""; position: absolute; inset: auto 0 0; height: 3px; width: calc(var(--share, 0) * 100%); }
-.saga-strip-facts .is-hp::after { background: var(--pf-health-high); }
+/* HP in ink-on-paper white, ember when low (SM2-038): green stays the guard colour. */
+.saga-strip-facts .is-hp::after { background: var(--saga-on-ink); }
+.saga-strip-facts .is-hp.is-low::after { background: var(--pf-action); }
 .saga-strip-facts .is-level::after { background: var(--pf-brass-on-ink); }
 .saga-strip-facts dt { color: color-mix(in srgb, var(--saga-on-ink) 70%, transparent); font: 800 9px/1 var(--pf-label); letter-spacing: .1em; text-transform: uppercase; }
 .saga-strip-facts dd { margin: 0; overflow: hidden; font: 900 15px/1.1 var(--pf-mono); white-space: nowrap; text-overflow: ellipsis; }
@@ -364,11 +366,17 @@
 
 .saga-watch-loading { position: fixed; inset: auto 12px calc(var(--pf-thumb-bar-space, 0px) + 12px); z-index: 70; padding: 12px; color: var(--pf-ink); background: var(--pf-surface-raised); border: 1.5px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); text-align: center; }
 .saga-note.is-on-ink { margin: 0; color: var(--saga-on-ink); text-align: center; }
-/* A phone on its side: too short for strip, board and dock in one screen, so the page scrolls and the board keeps a
-   playable height. */
+/* A phone on its side (SM2-183): the board on the left, scrolling inside its own column at a playable portrait height,
+   and the run strip and the dice pinned on the right, so the next action is always on screen. */
 @media (max-height: 560px) and (orientation: landscape) {
-  .saga-page.is-board .saga-screen { height: auto; min-height: 0; overflow: visible; }
-  .saga-page.is-board .saga-board-wrap { height: max(420px, 70vw); max-height: 640px; }
+  .saga-page.is-board .saga-screen:not(.is-receipt) {
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 42%); grid-template-rows: auto minmax(0, 1fr);
+    height: calc(100dvh - var(--saga-chrome-top) - var(--saga-chrome-bottom)); min-height: 240px;
+  }
+  .saga-page.is-board .saga-screen:not(.is-receipt) > .saga-strip { grid-column: 2; grid-row: 1; }
+  .saga-page.is-board .saga-screen:not(.is-receipt) > .saga-board-wrap { grid-column: 1; grid-row: 1 / span 2; overflow-y: auto; overscroll-behavior: contain; }
+  .saga-page.is-board .saga-screen:not(.is-receipt) > .saga-board-wrap > .saga-board { position: relative; inset: auto; height: 560px; }
+  .saga-page.is-board .saga-screen:not(.is-receipt) > .saga-dock { grid-column: 2; grid-row: 2; --saga-dock-room: 0px; align-content: end; border-top: 0; border-left: 3px solid var(--pf-action); }
 }
 
 /* ---------- M2a: the bout card's who-fights line, odds in brass and three ways in, each with its pay ---------- */
@@ -497,3 +505,19 @@
 .saga-lead-file > summary b { font: 800 12px/1 var(--pf-label); letter-spacing: .1em; text-transform: uppercase; }
 .saga-lead-file > summary span { color: var(--pf-ink-soft); font-size: 13px; }
 .saga-lead-file-body { display: grid; grid-template-columns: minmax(96px, 36%) minmax(0, 1fr); gap: 12px; padding: 4px 12px 10px; }
+/* World Changes: a Bulletin is a memo pinned to the receipt, its list of what changed in ink. */
+.saga-bulletins { display: grid; gap: 10px; }
+.saga-bulletin { display: grid; gap: 6px; padding: 12px 14px; color: var(--pf-manila-ink); background: var(--pf-manila); border: 1.5px solid var(--pf-line-strong); border-radius: 2px; box-shadow: 3px 4px 0 var(--pf-line); }
+.saga-bulletin .saga-eyebrow { color: var(--pf-manila-ink); opacity: .8; }
+.saga-bulletin h3 { margin: 0; font: 400 20px/1.15 var(--pf-display); }
+.saga-bulletin p { margin: 0; font-size: 14px; line-height: 1.45; }
+.saga-bulletin ul { display: grid; gap: 4px; margin: 2px 0 0; padding-left: 18px; font-size: 14px; line-height: 1.35; }
+.saga-world-so-far { border: 1.5px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); background: var(--pf-surface); }
+.saga-world-so-far > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 44px; padding: 6px 12px; cursor: pointer; }
+.saga-world-so-far > summary b { font: 800 12px/1 var(--pf-label); letter-spacing: .1em; text-transform: uppercase; }
+.saga-world-so-far > summary span { color: var(--pf-ink-soft); font-size: 13px; }
+.saga-world-so-far > .saga-bulletin { margin: 0 10px 10px; }
+/* Perspective links (framework §1.2): a margin note pencilled on the scene, and a brass tab on a future lead. */
+.saga-margin-note { position: absolute; top: 56px; right: 12px; z-index: 2; max-width: min(260px, 70%); padding: 6px 10px; color: var(--pf-manila-ink); background: var(--pf-manila); border-left: 4px solid var(--pf-brass); box-shadow: 2px 3px 0 rgba(0, 0, 0, .2); font: 700 12px/1.35 var(--pf-sans); transform: rotate(1deg); }
+.saga-margin-note p { margin: 0; }
+.saga-later-lead { position: absolute; top: 6px; left: 50%; translate: -50% 0; padding: 2px 6px; color: var(--pf-ink-panel); background: var(--pf-brass-on-ink); border-radius: 2px; font: 800 9px/1.3 var(--pf-mono); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }

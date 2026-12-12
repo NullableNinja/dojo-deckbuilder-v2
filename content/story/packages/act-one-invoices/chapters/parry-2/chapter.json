@@ -117,7 +117,46 @@
       "text": "Half a terminal printout: 'MEAL RECEIVED. PURCHASE NOT FOUND. PLEASE SEE STAFF.' Someone has underlined 'staff' twice."
     }
   },
-  "worldChanges": [],
+  "worldChanges": [
+    {
+      "id": "wc-invoices-everywhere",
+      "when": "win",
+      "bulletin": {
+        "headline": "WX-19 invoices are now issued Department-wide.",
+        "body": "Draft: after the terminal business, every desk has a stack of WX-19s. The cubicle maze is papered with them."
+      },
+      "effects": [
+        {
+          "kind": "flag.set",
+          "flag": "world.wx19-everywhere"
+        },
+        {
+          "kind": "location.variant",
+          "location": "office-cubicle-maze",
+          "variant": "invoices-taped"
+        },
+        {
+          "kind": "jobBoard.add",
+          "contracts": [
+            "job-world-wx19-refund"
+          ],
+          "flag": "world.wx19-everywhere"
+        },
+        {
+          "kind": "home.pin"
+        },
+        {
+          "kind": "banter.add",
+          "lines": [
+            "world-wx19-parry-1",
+            "world-wx19-bento-1",
+            "world-wx19-steve-1"
+          ],
+          "flag": "world.wx19-everywhere"
+        }
+      ]
+    }
+  ],
   "retells": [
     "EVT-17"
   ]

@@ -14,14 +14,16 @@ import { sagaEnv } from "./saga-package";
 import { SagaArcPicker, type SagaShelf, type SpineArc } from "./saga-arc";
 import { SagaArcComplete, type ArcCompleteView } from "./saga-arc-complete";
 import { KeepsakePicker } from "./saga-keepsake";
-import { recordChapterWin } from "./living-dojo";
+import { fileCampaignWin } from "./campaign-rewards";
+import { WorldBulletins, type Bulletin } from "./saga-world";
+import { sagaNames } from "./saga-assets";
 import { SAGA_KEY, arcGrantKey, arcHandoff, chapterStamp, sagaSpine } from "../engine/story/saga.mjs";
 import { usePaperToast } from "./paper-toast-context";
 import { SagaChapterPlay, type BoutResult } from "./saga-play";
 import { boutContext, boutOnMat, launchSagaBout, resumeSagaBout, sagaBoutResult, type SagaBout } from "./saga-launch";
 import {
-  absorbV1, boutKey, commitSaga, fileBoutResult, finishRun, forgeMaterialIn, holdsLog, pickKeepsake, readSaga, reconcileSaga, runState, sagaProgress,
-  startChapter, startHandoff, withActions, withBoutOut, type Saga, type SagaRun,
+  absorbV1, boutKey, fileChapterWin, commitSaga, fileBoutResult, finishRun, forgeMaterialIn, holdsLog, pickKeepsake, readSaga, reconcileSaga, runState, sagaProgress,
+  startChapter, startHandoff, withActions, withBoutOut, type Saga, type SagaRun, type WorldBulletin as WorldBulletinRecord,
 } from "./saga-store";
 import type { RunAction, RunEnv, RunState } from "./saga-view.ts";
 import "./saga.css";
@@ -29,7 +31,7 @@ import "./saga.css";
 const SagaWatch = lazyWithRetry(() => import("./saga-watch"));
 
 /** A run that has just ended, kept on screen for its receipt after the Saga has filed it; `arcComplete` when it won the arc. */
-type Finished = { run: SagaRun; granted: number; won: boolean; arcComplete: ArcCompleteView | null; shardFiled: boolean };
+type Finished = { run: SagaRun; granted: number; won: boolean; arcComplete: ArcCompleteView | null; shardFiled: boolean; foil: string | null; worldChanges: WorldBulletinRecord[] };
 type Watching = { bout: SagaBout; key: string; file: (result: BoutResult) => void };
 
 /** Files whatever is waiting: a bout result the mat noted, then a run that has ended. Idempotent. */
@@ -46,16 +48,16 @@ function settle(env: RunEnv): { saga: Saga; finished: Finished | null } {
 function finishIfOver(env: RunEnv, saga: Saga, state: RunState | null = saga.run ? runState(env, saga.run) : null): { saga: Saga; finished: Finished | null } {
   const run = saga.run;
   if (!run || !state || state.status === "active") return { saga, finished: null };
-  let result: ReturnType<typeof finishRun> = { saga, grants: [], arcCompleted: false };
+  let result: ReturnType<typeof finishRun> = { saga, grants: [], arcCompleted: false, worldChanges: [] };
   const next = commitSaga((stored) => { result = finishRun(env, stored, state); return result.saga; });
   if (!next) result = finishRun(env, saga, state);
   const won = state.status === "won";
-  if (won) fileLivingDojo(env, run);
+  const foil = won ? fileLivingDojo(env, run) : null;
   const arcKey = arcGrantKey(env.pkg, run.arcId);
   const arcGrants = result.grants.filter((grant) => grant.key === arcKey);
   const arcComplete = result.arcCompleted ? arcCompleteView(env, next ?? result.saga, run.arcId, forgeMaterialIn(arcGrants)) : null;
   const filed = next ?? result.saga;
-  return { saga: filed, finished: { run, granted: forgeMaterialIn(result.grants.filter((grant) => grant.key !== arcKey)), won, arcComplete, shardFiled: shardsOf(filed, run) > shardsOf(saga, run) } };
+  return { saga: filed, finished: { run, granted: forgeMaterialIn(result.grants.filter((grant) => grant.key !== arcKey)), won, arcComplete, shardFiled: shardsOf(filed, run) > shardsOf(saga, run), foil, worldChanges: result.worldChanges } };
 }
 
 /** The Gold Star shards a chapter has filed so far (a lost run may add one; the receipt says so only when it did). */
@@ -65,12 +67,9 @@ const shardsOf = (saga: Saga, run: SagaRun) => Number((saga.arcs as Record<strin
  * A won chapter files its Living Dojo chapter (SM2-146), however the boss was beaten (by hand, watched or quick-filed):
  * the arc's chapters with a Living Dojo node, in order, each needing the one before. Filing twice changes nothing.
  */
-function fileLivingDojo(env: RunEnv, run: SagaRun) {
-  const arc = env.pkg.arcs.get(run.arcId);
-  const node = env.pkg.chapters.get(run.chapterId)?.livingDojoNode;
-  if (!arc || !node) return;
-  const nodes: string[] = arc.chapters.map((id: string) => env.pkg.chapters.get(id)?.livingDojoNode).filter(Boolean);
-  recordChapterWin(arc.protagonistId, node, nodes.map((id, index) => ({ id, requiresNode: index ? nodes[index - 1] : null })));
+function fileLivingDojo(env: RunEnv, run: SagaRun): string | null {
+  const foil = fileChapterWin(env, run, fileCampaignWin);
+  return foil ? sagaNames.fighter(foil) : null;
 }
 
 /** What the arc complete screen shows: the arc's Gold Stars granted now, the Keepsake retired, and the hand-off. */
@@ -93,6 +92,7 @@ function shelfOf(env: RunEnv, saga: Saga): SagaShelf {
     spine: sagaSpine(env.pkg, saga) as SpineArc[],
     keepsake: (arcId) => ({ deskItem: arcs[arcId]?.keepsake ?? null, card: arcs[arcId]?.card ?? null }),
     stamp: (chapterId) => chapterStamp(saga, chapterId),
+    world: ((saga as { world?: { bulletins?: Bulletin[] } }).world?.bulletins ?? []),
   };
 }
 
@@ -175,9 +175,11 @@ export default function SagaHome({ board }: { board: boolean }) {
   };
 
   if (celebrating) {
+    const foilNote = finished?.foil ? <p className="saga-note saga-foil-note"><b>First completion</b> A foil {finished.foil} card is in your collection.</p> : null;
     return <div className="saga-page is-board">
       <main className={`saga-screen is-receipt${still ? " is-still" : ""}`}>
         <SagaArcComplete view={celebrating} onMeet={() => meetNext(celebrating.arcId)} onForge={() => navigate({ page: "forge" })} onChapters={toChapters} />
+        {foilNote}
       </main>
     </div>;
   }
@@ -190,10 +192,11 @@ export default function SagaHome({ board }: { board: boolean }) {
     const offer = finished?.won && after ? (saga.arcs as Record<string, { offer?: { deskItems: string[]; cards: string[] }; keepsake?: string | null; card?: string | null }>)[run.arcId] : null;
     const keepsake = offer?.offer && after ? <KeepsakePicker env={env} offer={offer.offer} chosen={{ keepsake: offer.keepsake ?? null, card: offer.card ?? null }} nextChapter={after.label.replace(/^Play /, "")}
       onChoose={(pick) => { const next = commitSaga((stored) => pickKeepsake(stored, run.arcId, pick)); if (next) setState((now) => ({ ...now, saga: next })); }} /> : null;
+    const foilNote = finished?.foil ? <p className="saga-note saga-foil-note"><b>First completion</b> A foil {finished.foil} card is in your collection.</p> : null;
     return <div className="saga-page is-board">
       <SagaChapterPlay key={`${run.chapterId}:${run.seed}:${synced}`} env={env} arcId={run.arcId} chapterId={run.chapterId} seed={run.seed} actions={run.actions} carry={run.carry}
         still={still} granted={finished ? finished.granted : null} shardFiled={finished ? finished.shardFiled : null} onChange={onChange} onBout={onBout} onExit={toChapters}
-        stamp={run.carry?.introScene ? chapterStamp(saga, run.chapterId) : null} receiptExtra={keepsake}
+        stamp={run.carry?.introScene ? chapterStamp(saga, run.chapterId) : null} receiptExtra={<>{foilNote}<WorldBulletins bulletins={finished?.worldChanges ?? []} />{keepsake}</>}
         nextLabel={arcComplete ? "Arc complete" : after?.label} onNext={arcComplete ? () => setCelebrating(arcComplete) : after ? () => play(after.arcId, after.chapterId) : undefined}
         boutOnMat={Boolean(saga.run?.bout && boutOnMat(key))} onResumeBout={resumeSagaBout}
         />

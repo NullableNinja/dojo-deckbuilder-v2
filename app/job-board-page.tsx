@@ -17,6 +17,7 @@ import { DispatchPanel } from "./job-dispatch-panel";
 import { navigate } from "./routing";
 import "./job-board.css";
 import { HeroIntro } from "./hero-intro";
+import { currentWorldFlags } from "./world-state.ts";
 
 type Card = { catalogId: string; name: string; cardType: string };
 const CARDS = (cardsJson as unknown as { cards: Card[] }).cards;
@@ -95,7 +96,7 @@ function JobRecords() {
 
 export default function JobBoardPage() {
   const day = boardDay();
-  const board = boardFor(day);
+  const board = boardFor(day, currentWorldFlags());
   const done = completedOn(day);
   const owns = useMemo(() => readCollection("career", careerStore.get()).owns, []);
   const [, refresh] = useState(0);

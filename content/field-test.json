@@ -556,6 +556,27 @@
           }
         }
       ]
+    },
+    {
+      "id": "world-falling-class-audit",
+      "title": "The Register Audit",
+      "text": "Draft: an auditor wants to know who signed the Falling Class register. She has a clipboard and time.",
+      "choices": [
+        {
+          "label": "Sign it again",
+          "effects": {
+            "hp": -2,
+            "focus": 1
+          }
+        },
+        {
+          "label": "Walk away",
+          "effects": {}
+        }
+      ],
+      "requires": {
+        "worldFlag": "world.falling-class-audit"
+      }
     }
   ],
   "autoContinue": {

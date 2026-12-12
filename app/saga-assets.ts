@@ -10,6 +10,13 @@ const CARDS = new Map((cardsJson as unknown as { cards: CatalogCard[] }).cards.m
 const BACKDROPS = import.meta.glob<string>("./assets/locations/backdrops/*.webp", { eager: true, query: "?url&no-inline", import: "default" });
 const CHAPTER_ART = import.meta.glob<string>("./assets/story/campaigns/*/*.webp", { eager: true, query: "?url&no-inline", import: "default" });
 
+/**
+ * `VITE_STORY_NO_ART=1` (the no-art audit, npm run audit:story -- --no-art) draws every screen as if no story art
+ * existed: no sprites, portraits, backdrops, chapter art or card pictures, only the placeholders (SM2-112). A production
+ * build never sets it, so the check is compiled away.
+ */
+const NO_ART = import.meta.env.VITE_STORY_NO_ART === "1";
+
 /** A catalog card by id (a fighter, or a card an option offers). */
 export const sagaCard = (id: string | null | undefined): CatalogCard | null => (id ? CARDS.get(id) ?? null : null);
 
@@ -25,28 +32,28 @@ function tidy(id: string) {
 /** A fighter's sprite in a pose: the drawn pose, its stand-in, the portrait, or nothing (the screen draws a silhouette). */
 export function sagaSprite(id: string | null | undefined, pose: PoseId = "ready-stance"): ResolvedSprite & { name: string } {
   const card = sagaCard(id);
-  if (!card) return { url: undefined, source: "portrait", pose: null, name: id ? sagaNames.fighter(id) : "" };
+  if (!card || NO_ART) return { url: undefined, source: "portrait", pose: null, name: id ? sagaNames.fighter(id) : "" };
   return { ...resolveSprite(card, pose), name: card.name };
 }
 
 /** A fighter's portrait for small places (the board's peg, the VS card). */
 export const sagaPortrait = (id: string | null | undefined) => {
-  const card = sagaCard(id);
+  const card = NO_ART ? null : sagaCard(id);
   return card ? fighterIllustrationUrl(card) ?? resolveSprite(card, "ready-stance").url : undefined;
 };
 
 /** A scene backdrop by its location id (app/assets/locations/backdrops), or undefined for the paper placeholder. */
-export const sagaBackdrop = (id: string | null | undefined) => (id ? BACKDROPS[`./assets/locations/backdrops/${id}.webp`] : undefined);
+export const sagaBackdrop = (id: string | null | undefined) => (id && !NO_ART ? BACKDROPS[`./assets/locations/backdrops/${id}.webp`] : undefined);
 
 /** A chapter's title art ("campaigns/001/001-chapter-1"), or undefined for the placeholder. */
-export const sagaChapterArt = (id: string | null | undefined) => (id ? CHAPTER_ART[`./assets/story/${id}.webp`] : undefined);
+export const sagaChapterArt = (id: string | null | undefined) => (id && !NO_ART ? CHAPTER_ART[`./assets/story/${id}.webp`] : undefined);
 
 /** A location id as words, for a placeholder or a caption ("first-aid-classroom" → "First aid classroom"). */
 export const sagaPlaceName = (id: string) => id.replace(/-/g, " ").replace(/^./, (letter) => letter.toUpperCase());
 
 /** A card's printed picture (the First Printing card image), or undefined for the paper stand-in. */
 export const sagaCardArt = (id: string): string | undefined => {
-  const card = sagaCard(id);
+  const card = NO_ART ? null : sagaCard(id);
   return card ? artistUrl(card) : undefined;
 };
 

@@ -7,7 +7,7 @@ import { Suspense, useEffect, useMemo, useRef, useState, type CSSProperties, typ
 import { lazyWithRetry } from "./lazy-with-retry";
 import { eventLabel, eventQuickReturn, eventReturn, eventReturnHash, type EventReturn } from "./match-events";
 import { storyModeStatus } from "./story-mode-status";
-import { artistUrl, facingProps, fighterIllustrationUrl, hasLocationBackdrop, locationBackdropUrl, locationTheme, presentationSlug } from "./card-art";
+import { artistUrl, locationVariant, facingProps, fighterIllustrationUrl, hasLocationBackdrop, locationBackdropUrl, locationTheme, presentationSlug } from "./card-art";
 import { cardMotionDisabled } from "./card-motion";
 import { SceneReveal } from "./scene-reveal";
 import { useCardMotion } from "./use-card-motion";
@@ -79,6 +79,7 @@ import "./tablet-mat.css";
 import { saveStorage } from "./save-store.ts";
 import { FightLogDialog } from "./fight-log-dialog";
 import { ShellHold } from "./shell-busy-hooks";
+import { currentWorldVariant } from "./world-state.ts";
 
 const CardInspector = lazyWithRetry(() => import("./card-inspector").then((module) => ({ default: module.CardInspector })));
 
@@ -558,7 +559,9 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     else setSelectedId(null);
   };
   const currentLocation = game.currentLocation as MatCard | null;
-  const stageBackdropUrl = phone ? undefined : locationBackdropUrl(currentLocation);
+  // A Story Mode World Change may have changed this place (framework §1.3): its variant backdrop, and a taped note.
+  const worldVariant = locationVariant(currentLocation, currentWorldVariant);
+  const stageBackdropUrl = phone ? undefined : locationBackdropUrl(currentLocation, currentWorldVariant);
   const illustratedStage = !phone && hasLocationBackdrop(currentLocation);
   const coach = coachLine(game, phase, legal, selected, handChoice);
   // Live damage previews: what each playable Attack would do to the opponent, or each answer to you.
@@ -694,6 +697,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
       <div className={`mat-stage${illustratedStage ? " has-backdrop" : ""}`} aria-hidden="true">
         {stageBackdropUrl && <img key={stageBackdropUrl} src={stageBackdropUrl} alt="" decoding="async" />}
         <span className="mat-stage-burst" />
+        {worldVariant && <span className="mat-stage-world-note">{worldVariant.replace(/-/g, " ").replace(/^./, (letter) => letter.toUpperCase())}</span>}
         {!illustratedStage && <>
           <span className="mat-stage-curtain mat-stage-curtain--left" />
           <span className="mat-stage-curtain mat-stage-curtain--right" />
