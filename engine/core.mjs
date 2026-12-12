@@ -44,6 +44,9 @@ const needsAnAttackThisTurn = (effect) => (effect.conditions ?? []).some((condit
 // Context keys an effect resolution writes for the combat totals.
 const COMBAT_MODIFIER_KEYS = ["attackPowerModifier", "opponentAttackPowerModifier", "guardModifier", "defenseModifier", "damagePrevention", "piercing"];
 const isZoneCall = (choiceKind) => choiceKind === "incoming-zone" || choiceKind === "next-attack-zone";
+/** A queued choice built when its turn comes (see offerChoice); plain data, never a closure, so games stay copyable. */
+const isDeferred = (choice) => typeof choice?.deferred === "string";
+const deferredDiscard = (player, effectId, amount) => ({ deferred: "discard", playerId: player.id, effectId, amount });
 // Where the cards named by a choice's options live, by choice kind (when the choice does not say).
 const CHOICE_CARD_ZONES = Object.freeze({ "cycle-discard-draw": ["hand"], "deck-look": ["deck"], "equipment-toggle": ["equipment"], reversal: ["hand"], reaction: ["hand"], defense: ["hand"] });
 const printedZones = (card) => { const printed = String(card?.zone ?? ""); return /any/i.test(printed) ? [...zones] : zones.filter((zone) => printed.split(",").map((entry) => entry.trim().toLowerCase()).includes(zone.toLowerCase())); };
@@ -1032,7 +1035,7 @@ export class Game {
   }
 
   offerCharacterChoice(player, resolver, options, extra = {}) {
-    return this.offerChoice(() => { this.pendingChoice = { kind: "structured", playerId: player.id, characterAbility: resolver, effectId: resolver, ...extra, options }; return true; });
+    return this.offerChoice({ deferred: "present", choice: { kind: "structured", playerId: player.id, characterAbility: resolver, effectId: resolver, ...extra, options } });
   }
 
   resolveCharacterChoice(pending, selected) {
@@ -1044,7 +1047,7 @@ export class Game {
 
   drawThenDiscard(player, draws = 1, discards = 1) {
     this.draw(player, draws);
-    if (discards > 0) this.offerChoice(() => this.queueCardChoice(player, player, { id: "character-cycle" }, "discard", discards));
+    if (discards > 0) this.offerChoice(deferredDiscard(player, "character-cycle", discards));
     return true;
   }
 
@@ -1548,7 +1551,7 @@ export class Game {
     if (reward.destroy && card && player.discard.includes(card)) this.destroyCard(player, card);
     if (reward.focus) this.gainFocusFor(player, num(reward.focus));
     if (reward.draw) this.draw(player, num(reward.draw));
-    if (reward.discard) this.offerChoice(() => this.queueCardChoice(player, player, { id: "move-reward" }, "discard", num(reward.discard)));
+    if (reward.discard) this.offerChoice(deferredDiscard(player, "move-reward", num(reward.discard)));
     return true;
   }
 
@@ -2736,22 +2739,29 @@ export class Game {
   // ---- Pending choices ----------------------------------------------------------------------
   /**
    * Present a choice, or queue it behind the one already pending: choices never overwrite each
-   * other. A choice is a pending-choice object, or a function that offers it when its turn comes
-   * (returning false when there is nothing to offer by then).
+   * other. A choice is a pending-choice object, or a deferred entry (plain data, so a queued game
+   * can still be copied) that builds the choice when its turn comes: `present` shows its choice
+   * as it stands; `discard` asks its player then to discard that many cards from hand.
    */
   offerChoice(choice) {
     if (!choice) return false;
     if (this.pendingChoice) { this.choiceQueue.push(choice); return true; }
-    if (typeof choice === "function") return choice() !== false;
+    if (isDeferred(choice)) return this.presentDeferred(choice);
     this.pendingChoice = choice;
     return true;
+  }
+
+  presentDeferred(entry) {
+    if (entry.deferred === "present") { this.pendingChoice = entry.choice; return true; }
+    const player = this.players[entry.playerId];
+    return this.queueCardChoice(player, player, { id: entry.effectId }, "discard", entry.amount) !== false;
   }
 
   /** Once nothing is pending, present the next queued choice that can still be answered. */
   presentQueuedChoice() {
     while (!this.pendingChoice && this.choiceQueue.length && this.winner === null) {
       const next = this.choiceQueue.shift();
-      if (typeof next === "function") next(); else this.pendingChoice = this.refreshChoice(next);
+      if (isDeferred(next)) this.presentDeferred(next); else this.pendingChoice = this.refreshChoice(next);
     }
   }
 
@@ -2761,7 +2771,7 @@ export class Game {
   voidChoicesFor(playerId) {
     const involves = (choice) => [choice.playerId, choice.targetPlayerId].includes(playerId);
     if (this.pendingChoice && involves(this.pendingChoice)) this.pendingChoice = null;
-    this.choiceQueue = this.choiceQueue.filter((choice) => typeof choice === "function" || !involves(choice));
+    this.choiceQueue = this.choiceQueue.filter((choice) => isDeferred(choice) || !involves(choice));
   }
 
   /** A queued choice re-checked against the table: attack windows are rebuilt; card options whose card moved drop out. */
@@ -2783,7 +2793,7 @@ export class Game {
 
   /** Remove the windows of an Attack that is no longer aimed where it was (for example after a retarget). */
   withdrawAttackWindows(cardId) {
-    this.choiceQueue = this.choiceQueue.filter((choice) => typeof choice === "function" || !(["reaction", "defense"].includes(choice.kind) && choice.cardId === cardId));
+    this.choiceQueue = this.choiceQueue.filter((choice) => isDeferred(choice) || !(["reaction", "defense"].includes(choice.kind) && choice.cardId === cardId));
   }
 
   // ---- Structured choices (equipment.structured `choiceKind`) -------------------------------
