@@ -348,8 +348,8 @@ function asPurchases(value: unknown): Purchase[] {
   return [...new Map(valid.map((entry) => [entry.id, { id: entry.id, item: entry.item, kind: entry.kind, price: entry.price, count: entry.count, at: typeof entry.at === "string" ? entry.at : null }])).values()];
 }
 
-/** A career as stored on a device: { checksum, data }. */
-export const careerRecordText = (state: CareerState) => JSON.stringify({ checksum: crc32(JSON.stringify(state)), data: state });
+/** A career as stored on a device: { checksum, data }, never with this device's `ledgerSource` (kept in memory only). */
+export const careerRecordText = ({ ledgerSource: _device, ...state }: CareerState) => JSON.stringify({ checksum: crc32(JSON.stringify(state)), data: state });
 
 /** A career as stored on a device ({ checksum, data }); null when missing or damaged. */
 export function parseStoredRecord(text: string | null | undefined): CareerState | null {
@@ -477,7 +477,7 @@ export function createCareerStore({ storage, now = () => new Date(), random = Ma
     }
   };
 
-  const writeRecord = ({ ledgerSource: _device, ...state }: CareerState) => {
+  const writeRecord = (state: CareerState) => {
     try {
       const target = storage();
       if (!target) return false;
