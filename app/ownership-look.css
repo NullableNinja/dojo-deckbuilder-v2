@@ -36,3 +36,7 @@
   .ownership-filters button[aria-pressed="true"] { border-color: var(--pf-blue); color: var(--pf-on-blue); background: var(--pf-blue); box-shadow: 3px 3px 0 var(--pf-line-strong); }
   .ownership-filters button:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
 }
+
+/* Outside the layers on purpose, like the selected Play settings tab (app/play-setup.css): the pressed chip's
+   on-blue text holds even where production ranks components below reset's "button { color: inherit }". */
+.ownership-filters button[aria-pressed="true"] { color: var(--pf-on-blue); }
