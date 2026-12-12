@@ -38,6 +38,7 @@ import { COLOPHON, SHELL_RAIL_QUERY, pageLabel, type Place } from "./site-naviga
 import type { DeskLive } from "./desk";
 import { applyThemeToDocument, readThemeChoice, readUserPreferences, resolveTheme, saveThemeChoice, updateUserPreferences, type AccentKey, type AvatarKey, type PresentationPreferences, type ThemeChoice } from "./user-preferences";
 import { useMediaQuery } from "./use-media-query";
+import { skipStaleOverlayEntries, useBackCloses } from "./use-back-closes";
 import { saveStorage } from "./save-store.ts";
 import { readSavedMatch } from "./saved-match.ts";
 import { AUTO_FINISHED_EVENT, LIVE_BOUT_EVENT } from "./auto-finished.ts";
@@ -480,6 +481,8 @@ export default function CompanionApp() {
     setUserMenuOpen(false);
     setDesk({ search });
   }, []);
+  useBackCloses("desk", deskOpen, closeDesk);
+  useEffect(() => skipStaleOverlayEntries(), []);
   const toggleDesk = (event: ReactMouseEvent<HTMLButtonElement>) => { if (deskOpen) closeDesk(); else openDesk(event.currentTarget, false); };
   const openDeskSearch = (event: ReactMouseEvent<HTMLElement>) => openDesk(event.currentTarget, true);
 
@@ -625,6 +628,7 @@ export default function CompanionApp() {
     cardFromReminder.current = false;
     window.requestAnimationFrame(() => userMenuButtonRef.current?.focus({ preventScroll: true }));
   };
+  useBackCloses("agent-card", userMenuOpen, closeCard);
   useEffect(() => {
     const open = (event: Event) => openCard((event as CustomEvent<OpenIdCardDetail>).detail?.face ?? "front");
     window.addEventListener(OPEN_ID_CARD_EVENT, open);

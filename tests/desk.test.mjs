@@ -86,3 +86,13 @@ test("the Desk has no sealed tile, chip or envelope left", () => {
   const shell = readFileSync(new URL("../app/shell.css", import.meta.url), "utf8");
   for (const gone of [".desk-envelope", ".desk-chip", ".desk-tile--sealed", ".desk-mini-seal", ".shell-tab-seal"]) assert.ok(!shell.includes(gone), gone);
 });
+
+test("the search page puts the box and the first results on a phone's first screen (mobile audit shell-2)", () => {
+  const page = readFileSync(new URL("../app/search-page.tsx", import.meta.url), "utf8");
+  const css = readFileSync(new URL("../app/search-page.css", import.meta.url), "utf8");
+  assert.match(page, /const PHONE_GROUP_CAP = 5;/);
+  assert.match(page, /useMediaQuery\("\(max-width: 600px\)"\)/);
+  assert.match(page, /Show all \{group\.results\.length\}/);
+  assert.match(css, /\.search-page-hero\.is-searching \.search-page-heading \{ display: none; \}/);
+  assert.match(css, /\.search-group-more \{[^}]*min-height: 44px/);
+});

@@ -367,10 +367,13 @@ export function subscribeToRoute(listener: (route: SiteRoute) => void) {
   };
 }
 
-const routeState = (transient = false) => ({
-  ...(typeof window !== "undefined" ? window.history.state ?? {} : {}),
-  ...(transient ? { ddbTransientRoute: true } : { ddbRoute: true }),
-});
+/** The history-state key an open sheet marks its own entry with (app/use-back-closes.ts); a new page never inherits it. */
+export const OVERLAY_STATE_KEY = "paperFuOverlay";
+
+const routeState = (transient = false) => {
+  const { [OVERLAY_STATE_KEY]: _overlay, ...kept } = (typeof window !== "undefined" ? window.history.state ?? {} : {}) as Record<string, unknown>;
+  return { ...kept, ...(transient ? { ddbTransientRoute: true } : { ddbRoute: true }) };
+};
 
 /**
  * Change only the browser address for a routed overlay without notifying the
