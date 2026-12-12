@@ -6,7 +6,7 @@
 // Corporate Ladder bout. Each is shot and measured at 360, 390 and 430 phones, a tablet and a desktop, light and dark;
 // the K.O. beat is shot on a match whose last blow lands after the mat opens; the sheets are shot at 390.
 //
-//   node scripts/measure-result.mjs [--out DIR] [--only win,loss] [--sizes 390,1440]
+//   node scripts/measure-result.mjs [--out DIR] [--only win,loss] [--sizes 390,1440] [--tall 1]
 //
 // Checks per shot: exactly one primary (ember) button, the primary inside the viewport, no horizontal scroll, no
 // target under 44 px, no text under 12 px outside the card face, and the stamp clear of the result's text.
@@ -23,7 +23,9 @@ const { chromium } = require("playwright");
 const arg = (name, fallback) => { const at = process.argv.indexOf(`--${name}`); return at > 0 ? process.argv[at + 1] : fallback; };
 const OUT = arg("out", join(ROOT, "result-shots"));
 const ONLY = arg("only", "")?.split(",").filter(Boolean);
-const SIZES = [[360, 780], [390, 844], [430, 932], [820, 1180], [1440, 900]].filter(([width]) => !arg("sizes") || arg("sizes").split(",").includes(String(width)));
+const SIZES = [[360, 780], [390, 844], [430, 932], [820, 1180], [1440, 900]].filter(([width]) => !arg("sizes") || arg("sizes").split(",").includes(String(width)))
+  // --tall: a 2600 px tall window, to read a whole sheet in one shot (the fit checks then mean nothing).
+  .map(([width, height]) => [width, arg("tall") ? 2600 : height]);
 const THEMES = ["light", "dark"];
 const PORT = 5190 + Math.floor(Math.random() * 40);
 const BASE = `http://localhost:${PORT}/dojo-deckbuilder-v2/`;

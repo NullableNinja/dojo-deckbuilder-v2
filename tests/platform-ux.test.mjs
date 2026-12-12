@@ -62,14 +62,15 @@ test("a choice already under the prefix wins over the bare record, which is stil
   assert.equal(store.getItem(LEGACY_THEME_STORAGE_KEY), null);
 });
 
-test("no record (or a broken one) follows the device, and choosing the device removes the record", () => {
+test("no record (or a broken one) follows the device, and choosing the device is stored as a choice (decision 307)", () => {
   assert.equal(migrateThemeChoice(memory()), "system");
   assert.equal(migrateThemeChoice(memory({ [LEGACY_THEME_STORAGE_KEY]: "sepia" })), "system");
   const store = memory();
   saveThemeChoice("dark", store);
   assert.equal(store.getItem(THEME_STORAGE_KEY), "dark");
   saveThemeChoice("system", store);
-  assert.equal(store.getItem(THEME_STORAGE_KEY), null);
+  assert.equal(store.getItem(THEME_STORAGE_KEY), "system", "stored, so it syncs: a sync never removes a record");
+  assert.equal(migrateThemeChoice(store), "system");
   const blocked = { getItem() { throw new Error("blocked"); }, setItem() { throw new Error("blocked"); }, removeItem() { throw new Error("blocked"); } };
   assert.equal(migrateThemeChoice(blocked), "system");
   assert.doesNotThrow(() => saveThemeChoice("light", blocked));

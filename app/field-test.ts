@@ -234,7 +234,9 @@ export const floorsCleared = (run: FieldRun) => { const stops = stopsFor(run); r
 export const floorReached = (run: FieldRun) => run.status === "won" ? FLOORS.length : (stopsFor(run)[run.stop]?.floor ?? FLOORS.length - 1) + 1;
 /** The closing line of a finished run, stable for that run. */
 export const endingFor = (run: FieldRun) => stepRng(run.seed, FLOOR_STOP_COUNT, 98).pick(config.endings[run.status === "won" ? "won" : "lost"]) ?? "";
-export const flavorFor = (run: FieldRun) => { const stop = currentStop(run); if (!stop) return ""; const lines = (config.flavor as Record<string, string[]>)[stop.kind] ?? [""]; return rngFor(run, 99).pick(lines) ?? ""; };
+const FLOOR_FLAVOR = ((config as { floorFlavor?: { floors?: Record<string, Record<string, string[]>> } }).floorFlavor?.floors) ?? {};
+/** A line for this stop: the floor's own lines for its kind when the data has them, else the shared list. */
+export const flavorFor = (run: FieldRun) => { const stop = currentStop(run); if (!stop) return ""; const own = stop.segment === "half" ? undefined : FLOOR_FLAVOR[FLOORS[stop.floor]?.id ?? ""]?.[stop.kind]; const lines = own ?? (config.flavor as Record<string, string[]>)[stop.kind] ?? [""]; return rngFor(run, 99).pick(lines) ?? ""; };
 /** The floor boss's title (content/field-test.json floors[].boss.title). */
 export const bossTitle = (floorIndex: number): string | undefined => FLOORS[floorIndex]?.boss?.title;
 /** Petty Cash on hand. */
@@ -584,17 +586,17 @@ export function chooseIncident(run: FieldRun, index: number): FieldRun {
 export type RouteCardData = { id: "a" | "b"; name: string; stamp: "fight" | "quiet" | "risk"; tags: string[]; prize: string; stops: { kind: string; label: string; chip?: string; text?: string }[] };
 const DECK_WORDS: Record<string, { label: string; text: string; chip?: string }> = {
   office: { label: "Office Incident", text: "A short story with a choice." },
-  landing: { label: "Landing", text: "Something is happening on the stairs." },
-  wager: { label: "Office Pool", text: "Bet Petty Cash or HP on a coin flip.", chip: "A bet" },
+  landing: { label: "Landing", text: "A story on the stairs, with a choice." },
+  wager: { label: "Office Pool", text: "Stake Petty Cash or HP on the odds.", chip: "A bet" },
   errand: { label: "Errand", text: "Take on a job that pays off at the door or on the next landing.", chip: "Pays off later" },
-  "coffee-break": { label: "Coffee Break", text: "Three choices from the break-room menu." },
-  door: { label: "The door", text: "Stairs or elevator, or an errand's payoff." },
+  "coffee-break": { label: "Coffee Break", text: "Three things to do with fifteen minutes." },
+  door: { label: "The door", text: "Stairs or elevator, and any errand comes due." },
 };
 const KIND_WORDS: Record<string, { label: string; text: string; chip?: string }> = {
   rival: { label: STOP_KINDS.rival?.label ?? "Grudge match", text: "An optional grudge match: no Merit, and a loss costs HP, not the run.", chip: "Off the clock" },
   shop: { label: STOP_KINDS.shop?.label ?? "Merchant", text: "Spend Petty Cash on what the merchant has.", chip: "Petty Cash" },
-  boon: { label: "Lucky find", text: "Pick one of three finds." },
-  infirmary: { label: STOP_KINDS.infirmary?.label ?? "Infirmary", text: "Rest, stretch or tidy your desk." },
+  boon: { label: "Lucky find", text: "Something left lying around. Pick one of three." },
+  infirmary: { label: STOP_KINDS.infirmary?.label ?? "Infirmary", text: "The nurse allows one: heal, Max HP or a shred." },
 };
 function routeStop(stop: { kind: string; deck?: string; twist?: string }) {
   const words = (stop.kind === "event" ? DECK_WORDS[stop.deck ?? FLOOR_EVENT_DECK] : KIND_WORDS[stop.kind]) ?? { label: stop.kind, text: "" };
@@ -660,7 +662,7 @@ const infirmaryChoices = (run: FieldRun) => { const rng = rngFor(run, 16); retur
 export function infirmaryFor(run: FieldRun): { title: string; text: string; choices: { label: string; summary: string; effects: RunEffect[] }[] } | null {
   const stop = currentStop(run);
   if (run.status !== "active" || stop?.kind !== "infirmary") return null;
-  return { title: STOP_KINDS.infirmary?.label ?? "Infirmary", text: "Take one before you go back out.", choices: infirmaryChoices(run).map((choice) => ({ ...choice, summary: effectWords(run, choice.effects) })) };
+  return { title: STOP_KINDS.infirmary?.label ?? "Infirmary", text: "The nurse allows one thing before you go back out.", choices: infirmaryChoices(run).map((choice) => ({ ...choice, summary: effectWords(run, choice.effects) })) };
 }
 /** Make the Infirmary's choice and move on. */
 export function chooseInfirmary(run: FieldRun, index: number): FieldRun {

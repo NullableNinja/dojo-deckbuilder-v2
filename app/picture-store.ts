@@ -28,10 +28,9 @@ export const pictureStore = {
   /** Keep a new choice. Switching away from Gravatar or an upload drops the hash or the picture with it. */
   set(next: AvatarPicture) {
     current = cleanPicture(parsePicture(next));
-    try {
-      if (current.source === "built-in") saveStorage.removeItem(KEY);
-      else saveStorage.setItem(KEY, JSON.stringify(current));
-    } catch { /* storage blocked: kept for this visit */ }
+    // Back to the built-in avatar is stored like any other choice, never by removing the record: a sync never removes
+    // a record, so a removal lost to the cloud's older picture on the next sync (decision 307).
+    try { saveStorage.setItem(KEY, JSON.stringify(current)); } catch { /* storage blocked: kept for this visit */ }
     announce();
   },
   subscribe(listener: () => void) { listeners.add(listener); return () => { listeners.delete(listener); }; },
