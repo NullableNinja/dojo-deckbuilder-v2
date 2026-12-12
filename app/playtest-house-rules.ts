@@ -40,7 +40,7 @@ export const houseRuleFitsEdition = (rule: Pick<QuickDuelHouseRule, "editions">,
 
 /**
  * The chosen house rules a table in this printing records: rules of another printing stay chosen on this device (the
- * player's preference) but never reach that table, so a First Printing match never asks the engine for Durability.
+ * player's preference) but never reach that table.
  */
 export function houseRulesForEdition(enabledIds: readonly string[], edition: string) {
   return enabledIds.filter((id) => {

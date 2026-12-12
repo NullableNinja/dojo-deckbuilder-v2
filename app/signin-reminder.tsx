@@ -14,11 +14,11 @@ import {
   reminderAllowed, reminderBlocker, reminderCopy, snoozeNotNow, snoozeSignedOut, snoozeToast, type ReminderProgress, type ReminderRecord,
 } from "./signin-reminder";
 
-const readRecord = (): ReminderRecord | null => { try { return parseReminderRecord(saveStorage.getItem(REMINDER_KEY)); } catch { return null; } };
+const readRecord = (): ReminderRecord | null => { try { return parseReminderRecord(saveStorage.getItem(REMINDER_KEY)); } catch { /* storage blocked or the record unreadable: use the fallback */ return null; } };
 const writeRecord = (record: ReminderRecord) => { try { saveStorage.setItem(REMINDER_KEY, JSON.stringify(record)); } catch { /* storage blocked: once per visit still holds */ } };
 const clearRecord = () => { try { saveStorage.removeItem(REMINDER_KEY); } catch { /* storage blocked */ } };
 let shownInMemory = false;
-const shownThisVisit = () => { if (shownInMemory) return true; try { return visitStorage.getItem(REMINDER_VISIT_KEY) === "1"; } catch { return false; } };
+const shownThisVisit = () => { if (shownInMemory) return true; try { return visitStorage.getItem(REMINDER_VISIT_KEY) === "1"; } catch { /* storage blocked or the record unreadable: use the fallback */ return false; } };
 const markShown = () => { shownInMemory = true; try { visitStorage.setItem(REMINDER_VISIT_KEY, "1"); } catch { /* storage blocked: kept in memory */ } };
 
 /** Sign in from the memo, then the ID card closed unfinished: that counts as Not now, with no extra toast. */

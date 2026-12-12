@@ -24,7 +24,7 @@ export function useAutoContinue({ run, best, save, table, names }: {
   table: (run: FieldRun) => SessionTable; names: (catalogId: string) => string;
 }) {
   const [preference, setPreference] = useState(() => readOrdersPreference(saveStorage));
-  const [hasOrders, setHasOrders] = useState(() => { try { return saveStorage.getItem(ORDERS_KEY) !== null; } catch { return false; } });
+  const [hasOrders, setHasOrders] = useState(() => { try { return saveStorage.getItem(ORDERS_KEY) !== null; } catch { /* storage blocked or the record unreadable: use the fallback */ return false; } });
   const [sheetOpen, setSheetOpen] = useState(false);
   const [stop, setStop] = useState<StopReason | null>(null);
   const [reel, setReel] = useState<Reel | null>(null);

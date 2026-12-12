@@ -9,7 +9,7 @@ import { watchRecord } from "./watched-record.ts";
 const listeners = new Set<() => void>();
 let cached: Binder | null = null;
 
-const storage = () => { try { return window.localStorage; } catch { return null; } };
+const storage = () => { try { return window.localStorage; } catch { /* storage blocked or the record unreadable: use the fallback */ return null; } };
 const notify = () => { for (const listener of listeners) listener(); };
 const forget = () => { cached = null; notify(); };
 for (const name of [BINDER_KEY, BINDER_V1_KEY]) watchRecord(saveKey(name), forget);

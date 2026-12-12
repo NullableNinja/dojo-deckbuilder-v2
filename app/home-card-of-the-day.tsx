@@ -11,6 +11,7 @@ import { dayNumber, pickBySeed } from "./daily-card";
 import { navigate } from "./routing";
 import { saveKey, saveStorage } from "./save-store.ts";
 import type { CardEntry } from "./search";
+import { softFailure } from "./soft-failure.ts";
 
 type DailyCard = FaceCard & { designType: string };
 /** Fighters and Boss pieces are not filings; they are never the Card of the Day. */
@@ -44,7 +45,7 @@ function useSecondPrintingCards(near: boolean): Load {
     setFailed(false);
     import("../content/editions/second-printing/cards.json")
       .then((module) => { if (live) setCards((module.default as unknown as { cards: DailyCard[] }).cards.filter(featurable)); })
-      .catch(() => { if (live) setFailed(true); });
+      .catch((error) => { softFailure("card-of-the-day-load", error); if (live) setFailed(true); });
     return () => { live = false; };
   }, [near, cards, attempt]);
   const retry = useCallback(() => setAttempt((count) => count + 1), []);

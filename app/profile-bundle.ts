@@ -135,7 +135,7 @@ const NO_CAREER_HERE = {
 /** Whether the storage a save is loaded into takes writes at all. */
 function storageTakesWrites(storage: Pick<Storage, "setItem" | "removeItem">): boolean {
   const probe = "paper-fu-load-probe"; // outside the save prefix: never stamped, synced or announced
-  try { storage.setItem(probe, "1"); storage.removeItem(probe); return true; } catch { return false; }
+  try { storage.setItem(probe, "1"); storage.removeItem(probe); return true; } catch { /* storage blocked or the record unreadable: use the fallback */ return false; }
 }
 
 /** Why this save cannot be loaded into this page at all, or null when it can. */

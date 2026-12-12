@@ -13,7 +13,7 @@ export function readStoredList(key: string): string[] {
   try {
     const parsed = JSON.parse(saveStorage.getItem(key) ?? "[]");
     return Array.isArray(parsed) ? parsed.filter((value): value is string => typeof value === "string") : [];
-  } catch {
+  } catch { /* storage blocked or the record unreadable: use the fallback */
     return [];
   }
 }

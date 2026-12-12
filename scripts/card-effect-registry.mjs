@@ -6,7 +6,7 @@ const root = new URL("../", import.meta.url);
 const readJson = async (path) => JSON.parse(await readFile(new URL(path, root), "utf8"));
 
 // A family file authors the records of one card type of the base catalog (content/cards.json): "Character" (the
-// fighters) or "Starter" (the canonical starter deck). The retired First Printing families went with their cards.
+// fighters) or "Starter" (the canonical starter deck).
 const cardFamily = (card) => String(card?.cardType ?? "").trim() || null;
 
 function assert(condition, message) {

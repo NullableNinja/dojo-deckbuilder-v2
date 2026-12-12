@@ -21,7 +21,7 @@ const STORED: Record<CardPrint, string> = { plain: "proof", index: "index", comi
 const listeners = new Set<() => void>();
 const notify = () => { for (const listener of listeners) listener(); };
 const subscribe = (listener: () => void) => { listeners.add(listener); const off = careerStore.subscribe(listener); return () => { listeners.delete(listener); off(); }; };
-const read = (key: string) => { try { return saveStorage.getItem(key); } catch { return null; } };
+const read = (key: string) => { try { return saveStorage.getItem(key); } catch { /* storage blocked or the record unreadable: use the fallback */ return null; } };
 const write = (key: string, value: string) => { try { saveStorage.setItem(key, value); } catch { /* storage blocked: lasts this visit */ } };
 
 // ---------- The face (account-wide) ----------

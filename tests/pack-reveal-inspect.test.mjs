@@ -78,7 +78,7 @@ test("the ceremony routes every card tap through the reveal model and opens the 
 });
 
 test("while a card is read the ceremony stands aside, and closing restores focus to that card", () => {
-  assert.match(ceremony, /if \(readingRef\.current !== null\) return; \/\/ the Dossier is open/, "Escape and Tab belong to the Dossier while it is open");
+  assert.match(ceremony, /if \(owner === "dossier" \|\| owner === "none"\) return;/, "Escape and Tab belong to the Dossier while it is open");
   assert.match(ceremony, /if \(readingRef\.current === null\) dialogRef\.current\?\.querySelector/, "a late flip never pulls focus out of the Dossier");
   assert.match(ceremony, /if \(focus !== null\) focusSoon\(`\.pack-card-button\[data-index="\$\{focus\}"\]`\);/);
   assert.match(ceremony, /onClose=\{stopReading\}/);
@@ -103,4 +103,44 @@ test("reading a card never plays the series celebration a second time", () => {
 
 test("the reveal model never branches on a card", () => {
   for (const file of ["pack-reading.ts", "pack-card-dossier.tsx"]) assert.doesNotMatch(read(file), /DDB-[A-Z]{3}-/, file);
+});
+
+import * as reading from "../app/pack-reading.ts";
+test("until the Dossier is on screen the ceremony keeps Escape and its focus trap, and a Dossier that cannot load closes", () => {
+  const { ceremonyKey, proofStatus } = reading;
+  assert.equal(typeof ceremonyKey, "function");
+  assert.equal(ceremonyKey("Escape", 2, true), "dossier", "the shown Dossier owns its keys");
+  assert.equal(ceremonyKey("Tab", 2, true), "dossier");
+  assert.equal(ceremonyKey("Escape", 2, false), "cancel-read", "Escape while the card data loads cancels the read");
+  assert.equal(ceremonyKey("Tab", 2, false), "trap", "focus stays in the ceremony while nothing else traps it");
+  assert.equal(ceremonyKey("Escape", null, false), "close");
+  assert.equal(ceremonyKey("Tab", null, false), "trap");
+
+  assert.equal(proofStatus({ wanted: true, loaded: false, failed: false, found: false }), "loading");
+  assert.equal(proofStatus({ wanted: true, loaded: true, failed: false, found: true }), "ready");
+  assert.equal(proofStatus({ wanted: true, loaded: false, failed: true, found: false }), "unavailable", "a failed load ends the wait");
+  assert.equal(proofStatus({ wanted: true, loaded: true, failed: false, found: false }), "unavailable", "a card with no proof record");
+  assert.equal(proofStatus({ wanted: false, loaded: false, failed: false, found: false }), "unavailable");
+
+  const dossier = read("pack-card-dossier.tsx");
+  assert.match(dossier, /\.catch\(/, "a failed card-data load is caught");
+  assert.match(dossier, /if \(status === "unavailable"\) onCloseRef\.current\(\);/, "an unavailable Dossier hands the reveal back");
+  assert.match(dossier, /onShown/, "the Dossier tells the ceremony when it is on screen");
+  assert.match(ceremony, /ceremonyKey\(event\.key, readingRef\.current, dossierShown\.current\)/);
+});
+
+test("closing the pack opening never drops focus on the page when its opener was removed or disabled", async () => {
+  const { returnFocusTarget } = await import("../app/focus-return.ts");
+  const element = (patch = {}) => ({ isConnected: true, tagName: "BUTTON", disabled: false, ...patch });
+  const opener = element();
+  const fallback = element({ tagName: "A" });
+  assert.equal(returnFocusTarget(opener, () => fallback), opener, "an opener that is still there gets focus back");
+  assert.equal(returnFocusTarget(element({ disabled: true }), () => fallback), fallback, "the Open button disabled by a finished series");
+  assert.equal(returnFocusTarget(element({ isConnected: false }), () => fallback), fallback, "the claim button swapped for its status line");
+  assert.equal(returnFocusTarget(element({ tagName: "BODY" }), () => fallback), fallback, "focus had already fallen to the page");
+  assert.equal(returnFocusTarget(null, () => null), null);
+
+  assert.match(ceremony, /returnFocusTarget\(opener, \(\) => returnFocusRef\.current\?\.\(\) \?\? null\)/);
+  assert.match(read("daily-claim.tsx"), /returnFocus=\{/, "Card of the Day hands focus to what replaced its claim button");
+  assert.match(read("pack-counter.tsx"), /returnFocus=\{/, "the Pack Counter hands focus to its series picker when Open is disabled");
 });
