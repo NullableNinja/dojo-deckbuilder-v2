@@ -31,7 +31,8 @@ import { CarePackageMark, CarePackageStamp } from "./care-package-parts";
 import { DeckRiffle } from "./deck-shuffle";
 import { RefinedMark, refinedCardWords } from "./refined-mark";
 import { AutoButton, AutoTakeOverBar, type AutoSeat } from "./auto-battle-ui";
-import { fanSlots, handCardWidth, handLayoutFrom, spotlightSlots, uprightIndex, wideSlots } from "./hand-layouts";
+import { fanSlots, handCardWidth, spotlightSlots, uprightIndex, wideSlots } from "./hand-layouts";
+import { useHandLayout } from "./hand-layout-setting";
 import { liftedWhy, PhoneHandCard, playStateOf, useBadgedFace, useHandCardSpeech } from "./phone-hand-card";
 import { handReasons, marketWhy, type HandWhy, type WhyReason } from "./why-chip.ts";
 import "./phone-mat.css";
@@ -318,7 +319,7 @@ function PhoneHandFan({ hand, why, still, deck, discard, riffle, onInspect, auto
   const select = auto ? () => undefined : hand.select;
   const enabled = auto ? () => false : hand.enabled;
   const [fanRef, width] = useWidth<HTMLOListElement>();
-  const [layout] = useState(() => { try { return handLayoutFrom(window.location.search); } catch { return "spotlight" as const; } });
+  const layout = useHandLayout();
   const cardWidth = handCardWidth(layout, width, cards.length);
   const selectedIndex = cards.findIndex((card) => card.instanceId === selectedId);
   const selected = selectedIndex >= 0 ? cards[selectedIndex] : null;

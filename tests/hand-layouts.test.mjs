@@ -3,14 +3,11 @@
 // the whole hand on screen at every phone width and hand size.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { BEHIND_SCALE, handCardWidth, handLayoutFrom, spotlightSlots, uprightIndex } from "../app/hand-layouts.ts";
+import { BEHIND_SCALE, HAND_LAYOUT_WORDS, HAND_LAYOUTS, handCardWidth, spotlightSlots, uprightIndex } from "../app/hand-layouts.ts";
 
-test("the phone hand is the spotlight unless the address asks for another layout", () => {
-  assert.equal(handLayoutFrom(""), "spotlight");
-  assert.equal(handLayoutFrom("?hand=fan"), "fan");
-  assert.equal(handLayoutFrom("?hand=wide"), "wide");
-  assert.equal(handLayoutFrom("?hand=rail"), "rail");
-  assert.equal(handLayoutFrom("?hand=nonsense"), "spotlight");
+test("the hand layouts: the spotlight first (the default), then the player's other choices, each named and described", () => {
+  assert.deepEqual([...HAND_LAYOUTS], ["spotlight", "wide", "rail", "fan"]);
+  for (const layout of HAND_LAYOUTS) assert.ok(HAND_LAYOUT_WORDS[layout].label && HAND_LAYOUT_WORDS[layout].detail, layout);
 });
 
 test("one card stands upright at full size; the others sit behind it, smaller, in hand order on both sides", () => {
@@ -45,4 +42,60 @@ test("the card that stands up: the picked one, Auto's next play, the last brough
   assert.equal(uprightIndex(hand.map((card) => ({ ...card, playable: false }))), 1, "no playable card: the first that is not Junk");
   assert.equal(uprightIndex([{ id: "x", playable: false, junk: true }, { id: "y", playable: false, junk: true }, { id: "z", playable: false, junk: true }]), 1);
   assert.equal(uprightIndex([]), -1);
+});
+
+import { readFileSync } from "node:fs";
+import { fanSlots, wideSlots } from "../app/hand-layouts.ts";
+const source = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
+
+test("the wide fan and the classic fan keep hand order and keep every card's centre on screen", () => {
+  for (const width of [360, 390, 430]) for (const count of [1, 5, 8, 10]) for (const [layout, slotsFor] of [["wide", wideSlots], ["fan", fanSlots]]) {
+    const slots = slotsFor(count, width, handCardWidth(layout, width, count));
+    for (let index = 1; index < count; index += 1) assert.ok(slots[index].x > slots[index - 1].x, `${layout} order at ${width}/${count}`);
+    for (const slot of slots) assert.ok(Math.abs(slot.x) <= width / 2, `${layout} on screen at ${width}/${count}`);
+  }
+});
+
+test("the hand layout is the player's choice, kept in the user preferences through the merging update", () => {
+  const prefs = source("app/user-preferences.ts");
+  assert.match(prefs, /handLayout: "spotlight",/);
+  assert.match(prefs, /handLayout: isHandLayout\(saved\.handLayout\) \? saved\.handLayout : DEFAULT_USER_PREFERENCES\.handLayout,/);
+  const setting = source("app/hand-layout-setting.tsx");
+  assert.match(setting, /updateUserPreferences\(\{ handLayout: layout \}\)/);
+  assert.doesNotMatch(setting, /writeUserPreferences/);
+  // Settings › Play (behind the Field Agent menu, no new Settings button) carries the choice, with a preview each.
+  assert.match(source("app/settings-page.tsx"), /<SettingRow label="Hand layout" value=\{HAND_LAYOUT_WORDS\[handLayout\]\.label\} eyebrow="On the mat"><HandLayoutSettings/);
+  assert.match(setting, /<HandLayoutPreview layout=\{id\} \/>/);
+  assert.match(setting, /aria-pressed=\{on\}/);
+  // The address no longer picks a layout.
+  assert.doesNotMatch(source("app/phone-mat.tsx"), /\?hand=|handLayoutFrom|URLSearchParams/);
+  assert.match(source("app/phone-mat.tsx"), /const layout = useHandLayout\(\);/);
+});
+
+test("every layout keeps the hand's keys, touch rules and reduced motion", () => {
+  const mat = source("app/phone-mat.tsx");
+  const css = source("app/phone-mat.css");
+  // Keyboard: ← → Home End along the hand in every layout, from the card in focus.
+  assert.match(mat, /\(\{ ArrowRight: from \+ 1, ArrowLeft: from - 1, Home: 0, End: cards\.length - 1 \} as Record<string, number>\)\[event\.key\]/);
+  // Touch: the sideways scrub picks cards in the fans and the spotlight; in the rail a sideways swipe scrolls instead.
+  assert.match(mat, /event\.pointerType !== "mouse" && layout !== "rail"/);
+  assert.match(css, /\.pm-hand\[data-hand="rail"\] \.pm-fan \{ display: flex;[^}]*overflow-x: auto;[^}]*touch-action: pan-x pan-y;/);
+  // Every layout's hand keeps its own swipes away from any pager around it.
+  assert.match(mat, /className="pm-fan pf-fan" data-pager-ignore=""/);
+  // The rail scrolls inside the screen and never widens the mat (the action bar stays whole at 360).
+  assert.match(css, /\.phone-mat \.pm-hand \{ grid-area: hand; min-width: 0; \}/);
+  // Reduced motion: the mat's still mode drops every transition, in every layout.
+  assert.match(css, /\.phone-mat\.is-still \*, \.phone-mat\.is-still \*::before, \.phone-mat\.is-still \*::after \{ animation: none !important; transition: none !important; \}/);
+  // Spotlight: the cards behind carry their name down their outer edge, out of the accessible name (the card says it).
+  assert.match(source("app/phone-hand-card.tsx"), /slot\.behind && <span className=\{`pm-card-name is-\$\{slot\.behind < 0 \? "left" : "right"\}`\} aria-hidden="true">\{card\.name\}<\/span>/);
+});
+
+test("the chosen hand layout survives page changes: the app's presentation state holds only its own keys", () => {
+  // The app writes its presentation state back on every page change; holding the whole saved record there undid a hand
+  // layout chosen in Settings > Play on the next page (decision 295).
+  const app = source("app/companion-app.tsx");
+  assert.doesNotMatch(app, /useState<PresentationPreferences>\(\(\) => readUserPreferences\(\)\)/, "no whole-record presentation state");
+  const init = app.slice(app.indexOf("useState<PresentationPreferences>("), app.indexOf("const [accent, setAccent]"));
+  assert.match(init, /return \{ density, reducedMotion, toastDuration, effectIntensity, displayFace \};/);
+  assert.doesNotMatch(init, /handLayout/);
 });
