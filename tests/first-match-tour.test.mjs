@@ -14,13 +14,19 @@ import { orientationSetup as setupFor } from "../app/orientation.ts";
 import { matchOf } from "../app/tour/first-match.ts";
 import { matTourFacts } from "../app/tour/mat-tour-facts.ts";
 import { TourRunner } from "../app/tour/tour-runner.ts";
-import { fileTour, readTours } from "../app/tour/tour-progress.ts";
+import { fileTour, readTours, startTour } from "../app/tour/tour-progress.ts";
 import { ALL_TOURS, FIRST_MATCH_TOUR as TOUR_IN_FORCE } from "../app/tour/tours.ts";
-import { litTargets, placeholders, tourCards, tourHooks } from "../app/tour/tour-script.ts";
+import { fillText, guideFor, litTargets, placeholders, tourCards, tourHooks } from "../app/tour/tour-script.ts";
 import { editionFor, withSwitch } from "../app/edition-policy.ts";
 import { withEdition } from "../app/editions.ts";
 import cardsJson from "../app/data/cards.json" with { type: "json" };
 import secondPrintingCards from "../content/editions/second-printing/cards.json" with { type: "json" };
+
+const fundamentals = JSON.parse(readFileSync(new URL("../content/fundamentals.json", import.meta.url), "utf8"));
+const source = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
+/** The code that runs the first-match tour: none of it may name a guide (the rotation is data in the tour files). */
+const TOUR_CODE = ["app/quick-duel-table.tsx", "app/orientation-launch.ts", "app/orientation.ts", "app/tour/guided-tours.tsx", "app/tour/first-match.ts", "app/tour/mat-tour-facts.ts", "app/tour/tour-runner.ts", "app/tour/tour-script.ts", "app/tour/use-tour.ts", "app/tour/spotlight-overlay.tsx", "app/tour/tours.ts", "app/tour/tour-starters.ts"];
+const TRAINERS = ["Alice", "Bob", "The Dummy", "Formless"];
 
 EngineSession.cardPoolSource = () => null;
 EngineSession.careerSource = () => false;
@@ -191,6 +197,38 @@ test("golden line: every step appears in order and the copy's numbers are the ma
   assert.equal(seen.at(-1).total, 13);
 });
 
+test("the guides are The Fundamentals' trainers, taking turns run by run with their own words; Coach Karen is gone and no code names a guide", () => {
+  const names = FIRST_MATCH_TOUR.guides.map((guide) => guide.name);
+  assert.deepEqual(names, TRAINERS);
+  assert.ok(!JSON.stringify(FIRST_MATCH_TOUR).includes("Karen"), "the tutorial's guide is not Coach Karen");
+  assert.deepEqual([1, 2, 3, 4, 5, 6].map((run) => guideFor(FIRST_MATCH_TOUR, run).name), [...TRAINERS, ...TRAINERS.slice(0, 2)]);
+  const examiners = new Set(fundamentals.examiners.map((examiner) => examiner.name));
+  for (const guide of FIRST_MATCH_TOUR.guides) {
+    assert.ok(examiners.has(guide.art ?? guide.name), `${guide.name}'s portrait is an examiner's (app/examiner-actors.ts)`);
+    assert.ok(guide.say?.welcome && guide.say?.counter && guide.say?.["finish-it"] && guide.outro, `${guide.name} has their own first step, both endings and closing note`);
+  }
+  const code = TOUR_CODE.map(source).join("\n");
+  for (const name of names) assert.doesNotMatch(code, new RegExp(`"${name}"`), `no code names ${name}: the rotation is data`);
+  assert.doesNotMatch(code, /Karen/, "no tour code names Coach Karen");
+});
+
+test("each run brings the next trainer, who welcomes and finishes in their own words with the match's numbers", () => {
+  const store = memoryStore();
+  for (const [index, name] of TRAINERS.entries()) {
+    assert.equal(startTour(FIRST_MATCH_TOUR, store), index + 1, "Orientation Day counts its runs (launchOrientation starts the tour)");
+    const { seen, runner } = playTour(tutorialTable(), { store });
+    const guide = runner.guide;
+    assert.equal(guide.name, name);
+    assert.equal(seen[0].text, fillText(guide.say.welcome, seen[0].facts));
+    assert.match(seen[0].text, new RegExp(`${FIRST_MATCH.opponent.hp}\\b`), "the welcome names the Dummy's HP");
+    assert.doesNotMatch(seen[0].text, /\{/, "every placeholder is filled");
+    assert.equal(seen.at(-1).id, "counter");
+    assert.equal(seen.at(-1).text, guide.say.counter);
+    assert.equal(runner.outcome, "completed");
+  }
+  assert.equal(readTours(store)["first-match"].runs, TRAINERS.length);
+});
+
 test("off-script: taking the hit costs what the copy says, and step 14 finishes the match", () => {
   const table = tutorialTable();
   const { seen, runner } = playTour(table, { prefer: { defend: "dock-decline" } });
@@ -348,3 +386,12 @@ test("every step that lights a standing card has a brief, so a note folded besid
 });
 
 }
+
+baseTest("both printings' Orientation Day files have the same trainers in the same words, so a switch of printing keeps the voice", () => {
+  const files = ALL_TOURS.filter((tour) => tour.id === "first-match");
+  assert.equal(files.length, 2, "one first-match tour file per printing");
+  assert.deepEqual(files[1].guides, files[0].guides);
+  for (const guide of files[0].guides) for (const id of Object.keys(guide.say)) {
+    assert.equal(files[0].steps.find((step) => step.id === id)?.text, files[1].steps.find((step) => step.id === id)?.text, `${guide.name} speaks for "${id}", which says the same in both printings`);
+  }
+});
