@@ -5,7 +5,6 @@ import { bundleFromFile, bundleToFile, collectBundle, decodeTransfer, describeBu
 import type { ToastInput } from "./paper-toast-context";
 import { CloudAccount } from "./cloud-account";
 import { cloudEnabled, framedPage } from "./cloud-config";
-import { DeviceSaveStatus, LegacyRescue } from "./save-status";
 import "./profile-save.css";
 import { SettingRow, SettingsRows } from "./setting-rows";
 import { saveStorage } from "./save-store.ts";
@@ -54,7 +53,6 @@ export function ProfileSave({ onToast, initialCode }: { onToast: (toast: ToastIn
     const link = Object.assign(document.createElement("a"), { href: url, download: file.name });
     link.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-    navigator.storage?.persist?.().catch(() => undefined);
     onToast({ kind: "stamp", eyebrow: "Your saves", title: "Save file filed", message: "Keep it somewhere safe, or load it on another device.", duration: 3200 });
   };
   const canShare = typeof navigator !== "undefined" && typeof navigator.canShare === "function";
@@ -109,11 +107,9 @@ export function ProfileSave({ onToast, initialCode }: { onToast: (toast: ToastIn
   return <section ref={section} className="settings-section paper-stack profile-save" aria-labelledby="profile-save-title">
     <div className="settings-section-heading"><div><span className="eyebrow">Your saves</span><h2 id="profile-save-title">Keep and move your progress</h2><p>Everything you have earned lives in this browser: your career, card stamps and foils, Personnel Files, Story Mode, Kata, Corporate Ladder runs, your Card Forge binder and settings. Pictures you uploaded to forged cards stay on this device. Save it to a file, or copy a transfer code, to move it to another browser or device or to keep it safe if this browser is cleared. {cloudEnabled ? "Nothing is uploaded unless you sign in." : "Nothing is uploaded anywhere."}</p></div></div>
 
-    <div className="save-grid save-grid--status">
-      <LegacyRescue onToast={onToast} />
-      <DeviceSaveStatus onToast={onToast} />
+    {cloudEnabled && <div className="save-grid save-grid--status">
       <CloudAccount />
-    </div>
+    </div>}
 
     {/* Summary first (docs/design/pages/pages-plan.md, M2/M12): the one action anyone needs, "Back up now", then the
         ways to keep and move a save as rows; each opens its sheet. With sign-in on offer, the save file and transfer

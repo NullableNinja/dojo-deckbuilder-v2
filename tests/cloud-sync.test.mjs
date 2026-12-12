@@ -255,7 +255,7 @@ test("signing out revokes the session and removes every token from the device", 
   assert.ok(calls.some((call) => call.url?.endsWith("/auth/v1/logout?scope=local") && call.init.headers.Authorization === "Bearer access"));
 });
 
-test("the sign-in tokens are never part of a save file or the device mirror", () => {
+test("the sign-in tokens are never part of a save file", () => {
   const records = { [saveKey("cloud-session-v1")]: "{\"accessToken\":\"x\"}", [saveKey("cloud-pkce-v1")]: "{}", [saveKey("paper-fu-theme")]: "dark" };
   const storage = { get length() { return Object.keys(records).length; }, key: (index) => Object.keys(records)[index], getItem: (key) => records[key] ?? null };
   assert.deepEqual(Object.keys(exportableRecords(storage)), ["paper-fu-theme"]);
