@@ -4,6 +4,7 @@
 import registry from "../content/experimental/experiments.json" with { type: "json" };
 import { saveStorage } from "./save-store.ts";
 
+import { saveKey } from "./save-manifest.ts";
 /** `visuals`: look-and-feel tests. They change only how the mat looks, so they never enter the engine's table option. */
 export type ExperimentSettings = { modules: string[]; exclude: string[]; visuals: string[] };
 
@@ -12,7 +13,7 @@ export const VISUAL_EXPERIMENTS = [
   { id: "fighter-sprites", name: "Fighter sprites", summary: "Fighters change pose with the fight: strikes and guards by zone, hits, K.O., Reversal, Combos, Yell, Kata, buying, gearing up, healing, Victory and Defeat, with a quick paper flip between poses. A fighter without sprites keeps its portrait." },
 ] as const;
 
-const STORAGE_KEY = "dojo-deckbuilder-v2:ddb-experiments";
+const STORAGE_KEY = saveKey("ddb-experiments");
 const KNOWN = new Set(registry.modules.map((module) => module.id));
 const KNOWN_VISUALS = new Set<string>(VISUAL_EXPERIMENTS.map((entry) => entry.id));
 export const EMPTY_EXPERIMENTS: ExperimentSettings = { modules: [], exclude: [], visuals: ["fighter-sprites"] };

@@ -14,6 +14,7 @@ import { recordPersonnel } from "./personnel.ts";
 import { saveStorage } from "./save-store.ts";
 import { knockoutHp } from "./spare-uniform.ts";
 
+import { saveKey } from "./save-manifest.ts";
 /** The calls these records need; app/save-store.ts provides them in the browser, a test hands in its own. */
 type Store = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 
@@ -37,7 +38,7 @@ export type FilingDeps = {
   fileEvent?: (kind: string, event: FinishedEvent) => unknown;
 };
 
-const LEDGER_KEY = "dojo-deckbuilder-v2:filed-matches-v1";
+const LEDGER_KEY = saveKey("filed-matches-v1");
 const KEEP = 30;
 const filedNow = new Map<string, FiledMatch>();
 

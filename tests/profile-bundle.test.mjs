@@ -74,7 +74,7 @@ test("junk is refused before anything is read in: wrong types, prototype tricks,
   }
   assert.ok(!isBundle(JSON.parse('{"format":"paper-fu-profile","version":1,"savedAt":"x","keys":{"__proto__":"x"}}')), "a prototype key");
   assert.ok(!isBundle(bundle({ "Paper-Fu-Kata": "x" })), "upper case is not a record name");
-  assert.ok(!isBundle(bundle({ "dojo-deckbuilder-v2:paper-fu-kata-v1": "x" })), "a full storage key is not a record name");
+  assert.ok(!isBundle(bundle({ "paper-fu:paper-fu-kata-v1": "x" })), "a full storage key is not a record name");
   for (const text of ["", "{", "null", "[]", "{\"format\":\"paper-fu-profile\"}", "<html>"]) assert.throws(() => bundleFromFile(text), /not a Paper-Fu save/);
 });
 

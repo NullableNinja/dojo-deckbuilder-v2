@@ -28,11 +28,11 @@ The objective is to make Dojo Deckbuilder feel like one interconnected universe 
 
 **Canonical repository:**
 
-https://github.com/NullableNinja/dojo-deckbuilder-v2
+https://github.com/NullableNinja/dojo-deckbuilder
 
 **Website:**
 
-https://nullableninja.github.io/dojo-deckbuilder-v2/
+https://nullableninja.github.io/dojo-deckbuilder/
 
 Tommy is the originator of the world, its characters, creative identity and intended experience. The AI development team exists to help express and realize that vision.
 

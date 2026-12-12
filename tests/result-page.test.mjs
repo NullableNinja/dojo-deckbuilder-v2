@@ -124,7 +124,7 @@ test("a level-up on the result is owed its ceremony, played later and only once"
 test("a ceremony still owed after a reload reads as the same snapshot each time (useSyncExternalStore never loops)", () => {
   resetCeremonyMemory();
   const storage = memoryStorage();
-  storage.setItem("dojo-deckbuilder-v2:paper-fu-ceremony-owed-v1", JSON.stringify({ level: 3, rewards: [], unlocks: [] }));
+  storage.setItem("paper-fu:paper-fu-ceremony-owed-v1", JSON.stringify({ level: 3, rewards: [], unlocks: [] }));
   const first = owedCeremony(storage);
   assert.equal(first.level, 3);
   assert.equal(owedCeremony(storage), first, "the same object until the owed ceremony changes");

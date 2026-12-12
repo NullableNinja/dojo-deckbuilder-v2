@@ -61,7 +61,7 @@ test("a launch can only narrow who has Auto: a lesson stays the player's even wh
 
 test("starting on Auto without a style plays the player's remembered style", () => {
   const storage = memoryStorage();
-  storage.setItem("dojo-deckbuilder-v2:auto-style:agent-1", "combo-hunter");
+  storage.setItem("paper-fu:auto-style:agent-1", "combo-hunter");
   const watched = newMatSession(launch({ auto: { start: {} } }), DEFAULTS, storage);
   assert.equal(watched.controllerOf(0).style, "combo-hunter");
 });

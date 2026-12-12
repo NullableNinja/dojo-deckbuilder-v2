@@ -20,16 +20,17 @@ import { saveStorage } from "./save-store.ts";
 import { SAVE_PREFIX } from "./save-manifest.ts";
 import { modesEvidenced } from "./mode-unlocks.ts";
 import { eventOffClock } from "./match-events.ts";
+import { saveKey } from "./save-manifest.ts";
 import secondPrintingSeries from "../content/editions/second-printing/series.json" with { type: "json" };
 import collectionMigration from "../content/editions/second-printing/migration.json" with { type: "json" };
 import reprints from "../content/editions/second-printing/reprints.json" with { type: "json" };
 
-export const CAREER_KEY = "dojo-deckbuilder-v2:paper-fu-career-v1";
-export const CAREER_BACKUP_KEY = "dojo-deckbuilder-v2:paper-fu-career-v1-backup";
+export const CAREER_KEY = saveKey("paper-fu-career-v1");
+export const CAREER_BACKUP_KEY = saveKey("paper-fu-career-v1-backup");
 /** The career as it was before the one-collection migration (cut-over M11), kept once and carried in the save file. */
 /** This device's wallet ledger source (engine/collection.mjs "The wallet ledger"): never exported or synced. */
-export const CAREER_SOURCE_KEY = "dojo-deckbuilder-v2:paper-fu-career-v1-source";
-export const CAREER_BEFORE_ONE_COLLECTION_KEY = "dojo-deckbuilder-v2:paper-fu-career-v1-before-one-collection";
+export const CAREER_SOURCE_KEY = saveKey("paper-fu-career-v1-source");
+export const CAREER_BEFORE_ONE_COLLECTION_KEY = saveKey("paper-fu-career-v1-before-one-collection");
 const CODE_PREFIX = "PFC1";
 
 export type Wallet = Record<string, number>;

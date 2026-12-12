@@ -1,5 +1,8 @@
 # Dojo Deckbuilder canonical game source
 
+> **Adding content?** Drop files in their folders: the map is [docs/content/README.md](../docs/content/README.md)
+> (`content/additions/<kind>/`, Story packages, art), checked by `npm run content:check`.
+
 The `content/` directory is the canonical authoring layer for Dojo Deckbuilder. It is intentionally split into focused source files rather than one giant multi-megabyte document:
 
 - `content/dojo-game.json` — mechanical definition, revision metadata, source policy, mode/economy/combat/progression configuration.

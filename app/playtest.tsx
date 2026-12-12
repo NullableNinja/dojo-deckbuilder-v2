@@ -44,6 +44,7 @@ import { withUpgradesOnMat } from "./workshop-table";
 import { currentUpgrades } from "./workshop-store";
 import { useForgeBinder } from "./forge-binder-store";
 
+import { saveKey } from "./save-manifest.ts";
 /**
  * THE PLAY PAGE
  *
@@ -331,13 +332,13 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards" 
   });
   const [mode, setMode] = useState<GameModeId>(() => {
     let saved: string | null = null;
-    try { saved = saveStorage.getItem("dojo-deckbuilder-v2:ddb-selected-game-mode"); } catch { /* storage blocked: default mode */ }
+    try { saved = saveStorage.getItem(saveKey("ddb-selected-game-mode")); } catch { /* storage blocked: default mode */ }
     return CANONICAL_GAME_MODES.some((entry) => entry.id === saved) ? saved as GameModeId : "quick-duel";
   });
   const [settings, setSettings] = useState<HouseSettings>(() => {
     try {
-      const saved = JSON.parse(saveStorage.getItem("dojo-deckbuilder-v2:ddb-field-settings") ?? "null") as Partial<HouseSettings> | null;
-      const storedMotion = saveStorage.getItem("dojo-deckbuilder-v2:ddb-vfx-mode");
+      const saved = JSON.parse(saveStorage.getItem(saveKey("ddb-field-settings")) ?? "null") as Partial<HouseSettings> | null;
+      const storedMotion = saveStorage.getItem(saveKey("ddb-vfx-mode"));
       const motion = saved?.motion ?? (storedMotion === "reduced" || storedMotion === "off" ? storedMotion : "full");
       return { tempo: saved?.tempo ?? true, locations: saved?.locations ?? true, guided: saved?.guided ?? true, balancedMarket: saved?.balancedMarket ?? true, difficulty: saved?.difficulty && DIFFICULTIES[saved.difficulty] ? saved.difficulty : "certified", motion, houseRuleIds: sanitizeQuickDuelHouseRuleIds(saved?.houseRuleIds) };
     } catch { return DEFAULT_SETTINGS; }
@@ -364,12 +365,12 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards" 
   }, []);
   useEffect(() => {
     try {
-      saveStorage.setItem("dojo-deckbuilder-v2:ddb-field-settings", JSON.stringify(settings));
-      saveStorage.setItem("dojo-deckbuilder-v2:ddb-vfx-mode", settings.motion);
+      saveStorage.setItem(saveKey("ddb-field-settings"), JSON.stringify(settings));
+      saveStorage.setItem(saveKey("ddb-vfx-mode"), settings.motion);
     } catch { /* storage blocked or full: settings last this visit */ }
   }, [settings]);
   useEffect(() => {
-    try { saveStorage.setItem("dojo-deckbuilder-v2:ddb-selected-game-mode", mode); } catch { /* storage blocked: the mode lasts this visit */ }
+    try { saveStorage.setItem(saveKey("ddb-selected-game-mode"), mode); } catch { /* storage blocked: the mode lasts this visit */ }
   }, [mode]);
 
   const duelSerial = useRef(0);

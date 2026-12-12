@@ -11,6 +11,8 @@ type Json = Record<string, unknown>;
 const OUTLINE = import.meta.glob<Json | Json[]>([
   "../content/story/packages/*/*.json", "../content/story/packages/*/arcs/*.json", "../content/story/packages/*/chapters/*/chapter.json",
   "../content/story/packages/*/events/global.json", "../content/story/packages/*/events/sets/*.json",
+  // Drop-in folders (content/story/packages/README.md): one file per batch of perks, Desk Items or dice, added after the main file.
+  "../content/story/packages/*/{perks,deskItems,dice}/*.json",
 ], { eager: true, import: "default" });
 const LATER = import.meta.glob<Json | Json[]>([
   "../content/story/packages/*/chapters/*/{script,board,events}.json", "../content/story/packages/*/events/act-*.json",
@@ -65,8 +67,14 @@ export function loadSagaRaw(id: string) {
       return { chapter, script: file(id, `chapters/${chapterId}/script.json`) ?? null, board, boardLater: !board && Boolean(chapter.board), events: file(id, `chapters/${chapterId}/events.json`) ?? [] };
     }),
     events: { acts, global: file(id, "events/global.json") ?? [], sets: Object.fromEntries(folder(id, "events/sets").map(({ name, json }) => [name, json])) },
-    perks: file(id, "perks.json") ?? [], deskItems: file(id, "deskItems.json") ?? [], dice: file(id, "dice.json") ?? [],
+    perks: withFolder(id, "perks"), deskItems: withFolder(id, "deskItems"), dice: withFolder(id, "dice"),
   };
+}
+
+/** A list kind's main file (perks.json) followed by every file dropped in its folder (perks/*.json), in name order. */
+function withFolder(id: string, kind: string): Json[] {
+  const listOf = (json: Json | Json[] | undefined) => (json === undefined ? [] : Array.isArray(json) ? json : [json]);
+  return [...listOf(file(id, `${kind}.json`)), ...folder(id, kind).flatMap(({ json }) => listOf(json))];
 }
 
 /**

@@ -4,7 +4,7 @@ The official interactive companion and Quick Duel field test for **Dojo Deckbuil
 
 ## Live site
 
-<https://nullableninja.github.io/dojo-deckbuilder-v2/>
+<https://nullableninja.github.io/dojo-deckbuilder/>
 
 ## Source of truth
 

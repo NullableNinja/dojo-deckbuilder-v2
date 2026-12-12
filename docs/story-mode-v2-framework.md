@@ -1183,9 +1183,9 @@ Kept as they are: `story-night-book*`, `story-drawers.tsx` (Corkboard, Record, D
 
 ### 8.3 Saves: v2 shape and carry-over
 
-- **Saga key** `dojo-deckbuilder-v2:paper-fu-story-saga-v1`:
+- **Saga key** `paper-fu:paper-fu-story-saga-v1`:
   `{ version: 1, revision, packageId, packageVersion, arcs: { [arcId]: { chapters: { [chapterId]: { won, bestReceipt } }, keepsake, card, flags } }, world: { revealed: [], applied: [] }, run: { arcId, chapterId, seed, actions: [], snapshot }, arcRun: { drawn: [] }, grants: { [canonKey]: true }, seen: { events: {...} }, receipts: [] }`.
-- **Archive key** `dojo-deckbuilder-v2:paper-fu-story-archive-v1`: the permanent collections that v1 keeps inside its
+- **Archive key** `paper-fu:paper-fu-story-archive-v1`: the permanent collections that v1 keeps inside its
   own key (`app/story-mode-types.ts` `StoryProgress`: `corkboard`, `nightBook`, `recordAdded`, `rulingsFiled`,
   `finale`, plus `witnessesHelped`, `gratitude` and Claims Cleared). Revision 3 said the v1 key is "read, never
   written" **and** that these "keep living where they are", which left v2's new finds nowhere to go. Revision 4: on

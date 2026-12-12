@@ -9,7 +9,7 @@ import { modeSummary } from "../engine/modes.mjs";
 const repo = resolve(process.cwd());
 const packageRoot = resolve(repo, "offline-package");
 const stage = resolve(packageRoot, "dojo-deckbuilder-offline");
-const zip = resolve(packageRoot, "Dojo-Deckbuilder-v2.3-r5-offline.zip");
+const zip = resolve(packageRoot, "Paper-Fu-offline.zip");
 const data = await loadGameData();
 const modes = modeSummary(data);
 const require = createRequire(import.meta.url);
