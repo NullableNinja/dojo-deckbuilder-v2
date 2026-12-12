@@ -3,10 +3,11 @@
 // another tab's change picked up through the storage event. Every read and write goes through the storage adapter
 // (app/save-store.ts) and is wrapped: blocked storage means an empty workshop and a refused write, never a crash.
 import { useSyncExternalStore } from "react";
-import { careerStore } from "./career";
+import { careerStore } from "./career.ts";
 import { saveStorage } from "./save-store.ts";
-import { cleanWorkshop, emptyWorkshop, forStorage, grantStamps, paidUpgrades, type Workshop } from "./workshop";
-import { NO_UPGRADES, type UpgradeProfile } from "./workshop-table";
+import { watchRecord } from "./watched-record.ts";
+import { cleanWorkshop, emptyWorkshop, forStorage, grantStamps, paidUpgrades, type Workshop } from "./workshop.ts";
+import { NO_UPGRADES, type UpgradeProfile } from "./workshop-table.ts";
 
 export const WORKSHOP_KEY = "dojo-deckbuilder-v2:paper-fu-forge-workshop-v1";
 /** This visit: a Gold Star spent during it can be returned until the page is left (app/workshop.ts returnSpend). */
@@ -17,6 +18,8 @@ let cached: Workshop | null = null;
 
 const storage = () => (saveStorage.available ? saveStorage : null);
 const notify = () => { for (const listener of listeners) listener(); };
+// A cloud merge, a loaded save or another tab may replace the record: drop the cached copy and read it again.
+watchRecord(WORKSHOP_KEY, () => { cached = null; notify(); });
 
 function read(): Workshop {
   try {
@@ -58,9 +61,7 @@ export function currentUpgrades(): UpgradeProfile {
 
 function subscribe(listener: () => void) {
   listeners.add(listener);
-  const onStorage = (event: StorageEvent) => { if (event.key === null || event.key === WORKSHOP_KEY) { cached = null; listener(); } };
-  window.addEventListener("storage", onStorage);
-  return () => { listeners.delete(listener); window.removeEventListener("storage", onStorage); };
+  return () => { listeners.delete(listener); };
 }
 
 const serverWorkshop = emptyWorkshop();
