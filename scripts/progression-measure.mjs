@@ -16,6 +16,7 @@
 // Pure and deterministic (a seeded RNG), so tests/progression.test.mjs runs the same simulation.
 import { Rng } from "../engine/rng.mjs";
 import { createEconomy } from "../engine/collection.mjs";
+import { loadEconomyInputs } from "./economy-inputs.mjs";
 
 /** The assumptions behind every number (minutes are wall-clock on a phone, setup and result screens included). */
 export const SESSION = {
@@ -221,10 +222,10 @@ export const FIT_AWAY = { pto: true, offline: true };
  * rounded down to a tidy number so no level takes longer than its target. Mode unlocks depend on the curve, so it is
  * refit a few times.
  */
-export function fitCurve(packs, cards, stamps, { away = FIT_AWAY } = {}) {
+export function fitCurve(packs, cards, stamps, { away = FIT_AWAY, options = {} } = {}) {
   let candidate = packs;
   for (let round = 0; round < 4; round += 1) {
-    const economy = createEconomy(candidate, cards, stamps);
+    const economy = createEconomy(candidate, cards, stamps, options);
     const merits = typicalMerit(economy, candidate.levelTrack.levels.map((entry) => targetHours(entry.level)), { away });
     const levels = candidate.levelTrack.levels.map((entry, index) => {
       const step = merits[index] < 1000 ? 25 : merits[index] < 10000 ? 50 : 100;
@@ -259,13 +260,9 @@ export function smoothCurve(totals) {
 }
 
 async function main() {
-  const { default: packs } = await import("../content/packs.json", { with: { type: "json" } });
-  const { default: cards } = await import("../app/data/cards.json", { with: { type: "json" } });
-  const { default: secondPrinting } = await import("../content/editions/second-printing/collectible.json", { with: { type: "json" } });
-  const { default: stamps } = await import("../content/card-stamps.json", { with: { type: "json" } });
-  const catalog = [...cards.cards, ...secondPrinting.cards];
-  if (process.argv.includes("--fit")) { console.log(JSON.stringify(fitCurve(packs, catalog, stamps))); return; }
-  const economy = createEconomy(packs, catalog, stamps);
+  const { packs, cards, stamps, options } = loadEconomyInputs();
+  if (process.argv.includes("--fit")) { console.log(JSON.stringify(fitCurve(packs, cards, stamps, { options }))); return; }
+  const economy = createEconomy(packs, cards, stamps, options);
   const rows = [
     ["Quick Duel, played yourself", modeRates(economy, "quick-duel", { auto: "none" })],
     ["Quick Duel, a quarter of turns on Auto", modeRates(economy, "quick-duel")],

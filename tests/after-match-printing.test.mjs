@@ -7,7 +7,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { EngineSession } from "../app/engine-session.ts";
 import { withEdition } from "../app/editions.ts";
-import { clashCardByCatalogId } from "../app/clash-engine.ts";
+import { readFileSync } from "node:fs";
+
+/** The First Printing names of the IDs the Second Printing renamed (frozen at the cut-over). */
+const OLD_NAMES = new Map(Object.entries(JSON.parse(readFileSync(new URL("../content/editions/second-printing/reprints.json", import.meta.url), "utf8")).cards).map(([id, { from }]) => [id, from]));
 import { buildReel } from "../app/replay-reel.ts";
 import { incidentReport } from "../app/incident-report.ts";
 import { senseiReview } from "../app/sensei-review.ts";
@@ -28,7 +31,7 @@ const hitsBy = (session, seat) => new Map(session.game.events.filter((event) => 
 function secondPrintingMatchWithSharedId() {
   for (let seed = 1; seed < 40; seed += 1) {
     const session = finishedMatch(seed, "second-printing");
-    const shared = [...hitsBy(session, 0)].filter(([id, name]) => clashCardByCatalogId(id) && clashCardByCatalogId(id).name !== name);
+    const shared = [...hitsBy(session, 0)].filter(([id, name]) => OLD_NAMES.has(id) && OLD_NAMES.get(id) !== name);
     if (shared.length) return { session, shared: new Map(shared) };
   }
   throw new Error("no seeded Second Printing match hit with a reused catalog ID");
@@ -41,7 +44,7 @@ test("the Instant Replay reel names a Second Printing match's cards from the Sec
   const reel = buildReel(spSaved);
   assert.ok(reel);
   for (const [id, name] of shared) {
-    assert.equal(reel.cardName(id), name, `${id} is ${name} in this match, not ${clashCardByCatalogId(id).name}`);
+    assert.equal(reel.cardName(id), name, `${id} is ${name} in this match, not ${OLD_NAMES.get(id)}`);
   }
 });
 
@@ -58,7 +61,7 @@ test("Sensei's Review frames the hit of the match with the card's name in the ma
   if (praise?.kind === "praise-hit") {
     const named = [...hitsBy(spMatch, 0).values()].some((name) => praise.text.startsWith(name));
     assert.ok(named, praise.text);
-    for (const [id, name] of shared) if (clashCardByCatalogId(id).name !== name) assert.ok(!praise.text.startsWith(`${clashCardByCatalogId(id).name} `), "never the First Printing name");
+    for (const [id, name] of shared) if (OLD_NAMES.get(id) !== name) assert.ok(!praise.text.startsWith(`${OLD_NAMES.get(id)} `), "never the First Printing name");
   }
 });
 

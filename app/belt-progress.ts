@@ -65,7 +65,7 @@ export function examSteps(kind: string, seat: EngineSeat): BeltStep[] {
 function nextStepFor(kind: string, steps: BeltStep[]): string {
   const missing = steps.filter((step) => !step.met).map((step) => step.label);
   if (kind === "market-types" || kind === "equipment-count") return "You can finish this exam right now: buy the card from the Market tab.";
-  if (kind === "combo") return "Trigger a learned Combo during a Yell; learn one from the Combo tab first.";
+  if (kind === "combo") return "Use a Learned Combo you know; a Belt draft or a Breakthrough teaches one.";
   return `Still needed: ${missing.join("; ") || "in progress"}. Earn it during a Yell or Honor; it stays done once you finish it.`;
 }
 

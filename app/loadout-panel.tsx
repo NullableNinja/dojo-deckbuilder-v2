@@ -1,11 +1,11 @@
 // A fighter's loadout, made transparent: every attached Equipment card, the Combos they know and where each number
 // comes from. Opened from the fighter panel's Loadout button, so Equipment never piles up over the stats. Presentation only.
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type RefObject } from "react";
 import { artistUrl } from "./card-art";
 import cardPlaceholderUrl from "./assets/art/card-placeholder-v2.webp";
 import type { EngineCard } from "./clash-engine.ts";
 import type { EngineGame, EngineSeat } from "./engine-session.ts";
-import { comboLimit, knownCombos, loadoutLedger, type LedgerLine } from "./mat-view.ts";
+import { comboChip, comboLimit, comboWindowText, knownCombos, loadoutLedger, type LedgerLine } from "./mat-view.ts";
 import { commendationLoadout } from "./workshop-table.ts";
 import { MomentumMeter } from "./mat-parts";
 import "./loadout-panel.css";
@@ -23,21 +23,58 @@ function Ledger({ title, line, hint }: { title: string; line: LedgerLine; hint?:
 }
 
 /**
- * The Combos a fighter knows, with what each costs to use. The Second Printing has no Combo step at Ascend (Combos are
- * learned at Belt promotions and by Breakthrough and used from the action dock), so this is where they are looked up.
+ * The Combos a fighter knows, with when each may be used and what it costs. Combos are learned in the Belt draft and by
+ * Breakthrough and used from the action dock, so this is where they are looked up (the loadout, and the mat's chip).
  */
-function KnownCombos({ game, seat, onInspect }: { game: EngineGame; seat: EngineSeat; onInspect: (card: EngineCard) => void }) {
+function KnownCombos({ game, seat, onInspect, heading = true }: { game: EngineGame; seat: EngineSeat; onInspect: (card: EngineCard) => void; heading?: boolean }) {
   const combos = knownCombos(game, seat);
   if (!game.comboRules) return null;
   const momentum = (card: EngineCard) => card.stats?.Momentum;
   return <section className="loadout__shelf loadout__combos" aria-label="Combos known">
-    <h3>Combos <small>{combos.length} of {comboLimit(game)} known</small></h3>
+    {heading && <h3>Combos <small>{combos.length} of {comboLimit(game)} known</small></h3>}
     <MomentumMeter game={game} seat={seat} />
-    {combos.length ? <ul>{combos.map((card) => <li key={card.instanceId}><button type="button" onClick={() => onInspect(card)} aria-label={`Inspect ${card.name}`}>
+    {combos.length ? <ul>{combos.map((card) => <li key={card.instanceId}><button type="button" onClick={() => onInspect(card)} aria-label={`Inspect ${card.name}: ${comboWindowText(card)}${momentum(card) ? `, ${momentum(card)} Momentum` : ""}`}>
       <span className="loadout__art"><img src={artistUrl(card) ?? cardPlaceholderUrl} alt="" loading="lazy" /></span>
-      <span className="loadout__card"><span className="loadout__kind">{card.subtype || "Combo"}{momentum(card) ? ` · ${momentum(card)} Momentum` : ""}</span><b>{card.name}</b><small>{card.rulesText}</small></span>
-    </button></li>)}</ul> : <p className="loadout__empty">No Combos yet. Each Belt promotion offers some to learn, and a Breakthrough can teach one mid-match.</p>}
+      <span className="loadout__card"><span className="loadout__kind">{comboWindowText(card)}{momentum(card) ? ` · ${momentum(card)} Momentum` : ""}</span><b>{card.name}</b><small>{card.rulesText}</small></span>
+    </button></li>)}</ul> : <p className="loadout__empty">No Combos yet. Each Belt promotion offers a draft, and a Breakthrough can teach one mid-match.</p>}
   </section>;
+}
+
+/** A modal sheet's keyboard contract: focus the close button, trap Tab inside, Escape closes, focus returns to the opener. */
+function useSheetFocus(sheetRef: RefObject<HTMLElement | null>, closeRef: RefObject<HTMLButtonElement | null>, onClose: () => void) {
+  useEffect(() => {
+    const opener = document.activeElement as HTMLElement | null;
+    closeRef.current?.focus();
+    const onKey = (event: KeyboardEvent) => {
+      // The top sheet takes its own Escape: a desk or dialog underneath stays open.
+      if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); onClose(); return; }
+      if (event.key !== "Tab" || !sheetRef.current) return;
+      const focusable = [...sheetRef.current.querySelectorAll<HTMLElement>("button")];
+      const first = focusable[0]; const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    };
+    window.addEventListener("keydown", onKey, true);
+    return () => { window.removeEventListener("keydown", onKey, true); opener?.focus?.(); };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+}
+
+/** Known Combos, opened from the mat's Combos chip: each Combo's window and Momentum cost; a tap opens its card. */
+export function KnownCombosSheet({ game, seat, title, onInspect, onClose }: { game: EngineGame; seat: EngineSeat; title: string; onInspect: (card: EngineCard) => void; onClose: () => void }) {
+  useShellHold("modal");
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const sheetRef = useRef<HTMLElement>(null);
+  useSheetFocus(sheetRef, closeRef, onClose);
+  const chip = comboChip(game, seat);
+  return <TopLayer rank={LAYER.payroll}><div className="loadout" role="presentation" onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}>
+    <section ref={sheetRef} className="loadout__sheet loadout__sheet--combos" role="dialog" aria-modal="true" aria-labelledby="known-combos-title">
+      <header className="loadout__head">
+        <div><span className="loadout__eyebrow">{title}{chip ? ` · ${chip.text}` : ""}</span><h2 id="known-combos-title">Known Combos</h2></div>
+        <button type="button" ref={closeRef} className="loadout__close" onClick={onClose} aria-label="Close Known Combos">×</button>
+      </header>
+      <KnownCombos game={game} seat={seat} onInspect={onInspect} heading={false} />
+    </section>
+  </div></TopLayer>;
 }
 
 export function LoadoutPanel({ game, seat, title, onInspect, onClose }: { game: EngineGame; seat: EngineSeat; title: string; onInspect: (card: EngineCard) => void; onClose: () => void }) {
@@ -48,20 +85,7 @@ export function LoadoutPanel({ game, seat, title, onInspect, onClose }: { game: 
   const fighter = seat.character as EngineCard;
   // What the player's Gold Stars bought for this fighter, as the table recorded it (app/workshop-table.ts).
   const commendation = commendationLoadout((game as { tableOptions?: Parameters<typeof commendationLoadout>[0] }).tableOptions, seat.id, fighter.catalogId, seat.maxHp);
-  useEffect(() => {
-    const opener = document.activeElement as HTMLElement | null;
-    closeRef.current?.focus();
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") { event.preventDefault(); onClose(); return; }
-      if (event.key !== "Tab" || !sheetRef.current) return;
-      const focusable = [...sheetRef.current.querySelectorAll<HTMLElement>("button")];
-      const first = focusable[0]; const last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => { window.removeEventListener("keydown", onKey); opener?.focus?.(); };
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useSheetFocus(sheetRef, closeRef, onClose);
   return <TopLayer rank={LAYER.payroll}><div className="loadout" role="presentation" onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}>
     <section ref={sheetRef} className="loadout__sheet" role="dialog" aria-modal="true" aria-labelledby="loadout-title">
       <header className="loadout__head">

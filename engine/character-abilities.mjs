@@ -38,7 +38,7 @@ const strikeHas = (game, key) => Boolean(game.combat?.marks?.includes(key));
 const markStrike = (game, key) => { if (game.combat) (game.combat.marks ??= []).push(key); };
 
 export const CHARACTER_ABILITIES = Object.freeze({
-  // ---- Abilities the engine applies at a fixed step (zone offers, prices, Combo reveal) --------
+  // ---- Abilities the engine applies at a fixed step (zone offers, prices) --------
   // Their limits live here; the engine reads them through characterAbilityAvailable().
   "character.firstSpinAttackRound": { on: "zoneGrant", limit: "round" },
   "character.firstHighAttackToMid": { on: "zoneGrant", limit: "turn" },
@@ -46,26 +46,6 @@ export const CHARACTER_ABILITIES = Object.freeze({
   "character.discardToChangeDeclaredZone": { on: "zoneGrant", limit: "round" },
   "character.incomingAttackSlowChoice": { on: "incomingDeclaration", limit: "round" },
   "character.marketDiscountFloor": { on: "purchasePrice", limit: "round" },
-  "character.comboRevealChoice": {
-    on: "comboReveal", limit: "round",
-    resolve: ({ game, player, resolver }) => {
-      const first = player.comboOffered;
-      const second = game.comboDeck.pop();
-      if (!first || !second) { if (second) game.comboDeck.push(second); return false; }
-      player.comboRevealed = [first, second];
-      game.emit({ type: "combo-offered", player: player.id, combo: second.catalogId, cost: Number.parseInt(String(second.fpCost ?? 0), 10) || 0 });
-      return game.offerCharacterChoice(player, resolver, [first, second].map((card) => ({ id: card.instanceId, label: card.name })));
-    },
-    // "Choose one to attempt to learn; return the other face down to the bottom of the Combo Deck."
-    choose: ({ game, player, selected }) => {
-      const revealed = player.comboRevealed ?? [];
-      const chosen = revealed.find((card) => card.instanceId === selected) ?? revealed[0];
-      for (const card of revealed) if (card !== chosen) game.comboDeck.unshift(card);
-      player.comboOffered = chosen;
-      player.comboRevealed = null;
-      return true;
-    },
-  },
   // ---- Zone changes at declaration (the engine offers the zones; these record the change) ----
   "character.speedChangeNextAttackZone": {
     on: "speedChanged", limit: "round",
