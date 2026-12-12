@@ -9,6 +9,8 @@ import { dealEvent, duePayoff, flagsSetBy } from "../engine/run/events.mjs";
 import { buildStops, dealLayouts, forkTradeStats, nextStopIndex, MAX_PER_TRADE } from "../engine/run/ladder-path.mjs";
 import { bandOf } from "../engine/run/twists.mjs";
 import { stepRng } from "../engine/run/seeds.mjs";
+import { mergeById } from "../engine/content/drop-ins.mjs";
+import { readDropIns } from "./drop-ins/read.mjs";
 
 export const DECKS = Object.freeze(["office", "landing", "door", "wager", "errand", "payoff", "coffee-break", "notice"]);
 export const LANE_STOP_KINDS = Object.freeze(["rival", "event", "boon", "shop", "infirmary"]);
@@ -216,7 +218,9 @@ export function ladderCheck(config, events) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const config = readJson(new URL("../content/field-test.json", import.meta.url));
-  const { events } = readJson(new URL("../content/ladder-events.json", import.meta.url));
+  const { events: deck } = readJson(new URL("../content/ladder-events.json", import.meta.url));
+  // The deck file plus every event dropped in content/additions/ladder-events/ (content:check explains a bad one).
+  const events = mergeById(deck, readDropIns("ladder-events"));
   const report = ladderCheck(config, events);
   const counts = Object.entries(events.reduce((tally, event) => ({ ...tally, [event.deck]: (tally[event.deck] ?? 0) + 1 }), {})).map(([deck, count]) => `${deck} ${count}`).join(", ");
   console.log(`ladder:check: ${events.length} events (${counts})`);

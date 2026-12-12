@@ -3,6 +3,8 @@
 // list, so every contract is posted once before any repeats. Each contract is a Quick Duel set up with an engine
 // position; its fee is paid once per contract per day (content/packs.json earnRules.jobBoard).
 import config from "../content/job-board.json" with { type: "json" };
+import contractDropIns from "#drop-ins/job-board";
+import { mergeById } from "../engine/content/drop-ins.mjs";
 import { Rng } from "../engine/rng.mjs";
 import { worldAllows } from "../engine/world-flags.mjs";
 import { completedOnDay, completeContract, readJobProgress, writeJobProgress } from "./job-progress.ts";
@@ -12,7 +14,8 @@ export type Twist = { opponentHp?: number; yourHp?: number; yourFocus?: number; 
 /** `requires: { worldFlag }`: a contract a Story Mode World Change posts (framework §1.3), off the shared rotation. */
 export type Contract = { id: string; title: string; tier: Tier; client: string; opponent: string; brief: string; twist?: Twist; requires?: { worldFlag?: string | string[] } };
 export const BOARD = config;
-const ALL_CONTRACTS = config.contracts as Contract[];
+/** The board file's contracts plus every contract dropped in content/additions/job-board/. */
+const ALL_CONTRACTS = mergeById(config.contracts, contractDropIns) as Contract[];
 // The shared rotation never includes a World Change's contract, so every player's daily board stays the same; a
 // contract the story has opened is posted every day on top of it, for this player only.
 const CONTRACTS = ALL_CONTRACTS.filter((contract) => !contract.requires);
@@ -22,7 +25,7 @@ const BY_ID = new Map(ALL_CONTRACTS.map((contract) => [contract.id, contract]));
 const EPOCH = Date.UTC(2026, 0, 1);
 const DAY_MS = 86_400_000;
 
-const contractById = (id: string) => BY_ID.get(id);
+export const contractById = (id: string) => BY_ID.get(id);
 export const tierOf = (contract: Contract) => config.tiers[contract.tier];
 
 /** "2026-12-05" for a local date. */

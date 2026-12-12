@@ -3,6 +3,8 @@
 // Setup, the solver and line replay live in app/kata-problems.ts.
 // A position names catalog IDs, and those mean that printing's cards, so a problem always plays in its own printing.
 import secondPrintingFile from "../content/kata-problems-second-printing.json" with { type: "json" };
+import kataDropIns from "#drop-ins/kata-problems";
+import { kataFormsWith, mergeById } from "../engine/content/drop-ins.mjs";
 import type { SessionSetup } from "./engine-session.ts";
 import type { Edition } from "./editions.ts";
 
@@ -42,7 +44,10 @@ function setOf(file: KataSetFile, edition: Edition): KataSet {
 
 /** The one set: positions built from Second Printing catalog IDs (docs/second-printing-backlog.md, item 1). The
  * First Printing set is retired with its printing (cut-over M11); its solves still count on the reward ladder. */
-const SECOND_FILE = secondPrintingFile as KataSetFile & { edition: Edition };
+const BASE_FILE = secondPrintingFile as KataSetFile & { edition: Edition };
+/** The set file with every problem dropped in content/additions/kata-problems/ (a problem past the last Form opens one). */
+const SECOND_PROBLEMS = mergeById(BASE_FILE.problems, kataDropIns) as KataSetFile["problems"];
+const SECOND_FILE = { ...BASE_FILE, problems: SECOND_PROBLEMS, forms: kataFormsWith(BASE_FILE.forms ?? [], SECOND_PROBLEMS as { number: number }[], BASE_FILE.formSize ?? DEFAULT_FORM_SIZE) };
 const SECOND_SET = setOf(SECOND_FILE, SECOND_FILE.edition);
 
 /** Every set the Kata page lists. */

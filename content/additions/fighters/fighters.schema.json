@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "New fighter (content/additions/fighters/<slug>/fighter.json)",
+  "type": "object",
+  "required": ["name", "card", "personnel"],
+  "additionalProperties": false,
+  "properties": {
+    "$comment": { "type": "string" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 40 },
+    "card": {
+      "type": "object", "required": ["hp", "atk", "def", "speed", "ability"],
+      "properties": {
+        "hp": { "type": "integer", "minimum": 1, "maximum": 40 },
+        "atk": { "type": "integer", "minimum": 0, "maximum": 9 },
+        "def": { "type": "integer", "minimum": 0, "maximum": 9 },
+        "speed": { "type": "integer", "minimum": 1, "maximum": 6 },
+        "school": { "type": "string" },
+        "ability": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "resolver": { "type": "string", "description": "the engine resolver the ability uses (content/card-effects/characters.json); leave it out to be told which rule is missing" },
+        "flavor": { "type": "string", "maxLength": 200 }
+      }
+    },
+    "personnel": { "type": "object", "required": ["title", "summary"], "properties": { "title": { "type": "string" }, "summary": { "type": "string", "maxLength": 600 } } },
+    "junior": { "type": "boolean" },
+    "voice": { "type": "array", "items": { "type": "object", "required": ["context", "text"], "properties": { "context": { "type": "string" }, "text": { "type": "string", "maxLength": 140 } } } },
+    "relationships": { "type": "array", "items": { "type": "object", "required": ["with", "kind"], "properties": { "with": { "type": "string", "description": "the other fighter's name or catalog ID" }, "kind": { "type": "string" }, "note": { "type": "string" } } } },
+    "art": { "type": "object" }
+  }
+}
