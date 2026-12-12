@@ -36,8 +36,8 @@ test("filing wins keeps the best one, not the latest", () => {
 test("the Ledger lists every act in order, each arc's chapters with stars paid and possible, and totals", () => {
   const empty = arcLedger(PKG, emptySaga(PKG), { acts: ACTS, finale: { title: "Finale" } });
   assert.deepEqual(empty.acts.map((act) => act.id), ["I", "II", "III", "IV", "V", "VI"]);
-  assert.ok(empty.acts[0].written && empty.acts[0].arcs.length >= 2);
-  assert.ok(empty.acts.slice(1).every((act) => !act.written));
+  // Every act holds arcs since the Classic boards' chapters became Saga arcs.
+  assert.ok(empty.acts.every((act) => act.written && act.arcs.length >= 2));
   assert.equal(empty.finale.title, "Finale");
   assert.equal(empty.totals.starsPaid, 0);
   assert.ok(empty.totals.starsPossible > 0);
@@ -57,13 +57,14 @@ test("the Ledger lists every act in order, each arc's chapters with stars paid a
 test("a chapter carried over from v1 is won without stars, and an unwritten act shows its Archive shelf", () => {
   const saga = emptySaga(PKG);
   saga.arcs["arc-parry"] = { chapters: { "parry-1": { won: true, fromV1: true, bestReceipt: null } }, complete: false, keepsake: null, card: null, flags: [] };
-  saga.archiveShelf = [{ act: "III", filed: true, pagesFiled: ["p"], chaptersWon: ["n1", "n2"] }];
-  const ledger = arcLedger(PKG, saga, { acts: ACTS });
+  // An act with no arcs yet (here a seventh) shows the Classic shelf.
+  saga.archiveShelf = [{ act: "VII", filed: true, pagesFiled: ["p"], chaptersWon: ["n1", "n2"] }];
+  const ledger = arcLedger(PKG, saga, { acts: [...ACTS, { id: "VII", title: "Act VII" }] });
   const first = ledger.acts[0].arcs[0].chapters[0];
   assert.ok(first.won && first.fromV1);
   assert.equal(first.stars.paid, 0);
   assert.equal(first.best, null);
-  assert.deepEqual(ledger.acts.find((act) => act.id === "III").archive.chaptersWon, ["n1", "n2"]);
+  assert.deepEqual(ledger.acts.find((act) => act.id === "VII").archive.chaptersWon, ["n1", "n2"]);
   assert.equal(ledger.acts.find((act) => act.id === "II").archive, null);
 });
 
