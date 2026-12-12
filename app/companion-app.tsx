@@ -591,11 +591,10 @@ function deskReturnTarget(opener: HTMLElement | null): HTMLElement | null {
 
 export default function CompanionApp() {
   const [route, setRoute] = useState<SiteRoute>(() => publicRoute(readRoute()));
-  // A quiet daily backup of everything this browser keeps (app/profile-bundle.ts), once the site is idle.
+  // A Story Mode run is waiting (Home's Continue): once the site is idle, fetch its screens, so the board opens at
+  // once (SM2-009).
   useEffect(() => {
     const run = () => {
-      import("./profile-bundle").then((module) => module.dailyBackup()).catch(() => undefined);
-      // A Story Mode run is waiting (Home's Continue): fetch its screens now, so the board opens at once (SM2-009).
       if (/"run":\{/.test(saveStorage.getItem(SAGA_SAVE_KEY) ?? "")) import("./saga-home").catch(() => undefined);
     };
     const idle = (window as Window & { requestIdleCallback?: (callback: () => void) => number }).requestIdleCallback;

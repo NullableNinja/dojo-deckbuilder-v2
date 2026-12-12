@@ -133,7 +133,7 @@ function QuickRow(props: FrontProps) {
     {packs.sealedAt !== null
       ? <button type="button" className="is-sealed" onClick={props.onSealedPacks} aria-label={`Packs: open at Clearance Level ${packs.sealedAt}`}><b>{packs.label}</b><small>{packs.note}</small></button>
       : <button type="button" onClick={props.onPacks}><b>{packs.label}</b><small>{packs.note}</small></button>}
-    <button type="button" onClick={props.onSaves}><b>Saves</b><small>Backups</small></button>
+    <button type="button" onClick={props.onSaves}><b>Saves</b><small>File and code</small></button>
   </div>;
 }
 

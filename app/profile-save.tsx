@@ -1,7 +1,7 @@
 // Personal settings: "Your save". Download or share a save file, copy a transfer code (with a QR when it fits), load
-// either one, and restore an automatic backup. Everything stays on the player's devices; nothing is uploaded.
+// either one. Everything stays on the player's devices; nothing is uploaded.
 import { useEffect, useRef, useState } from "react";
-import { bundleFromFile, bundleToFile, collectBundle, decodeTransfer, describeBundle, encodeTransfer, listBackups, loadBundle, saveBackup, saveFileName, type Backup, type ProfileBundle } from "./profile-bundle";
+import { bundleFromFile, bundleToFile, collectBundle, decodeTransfer, describeBundle, encodeTransfer, loadBundle, saveFileName, type ProfileBundle } from "./profile-bundle";
 import type { ToastInput } from "./paper-toast-context";
 import { CloudAccount } from "./cloud-account";
 import { cloudEnabled, framedPage } from "./cloud-config";
@@ -10,7 +10,6 @@ import { SettingRow, SettingsRows } from "./setting-rows";
 import { saveStorage } from "./save-store.ts";
 
 const QR_LIMIT = 2800;
-const BACKUP_REASONS: Record<Backup["reason"], string> = { daily: "Daily", "before-load": "Before loading a save", "before-sync": "Before syncing" };
 /** A link that opens this site with the code ready to load (what the QR carries). */
 const saveLink = (code: string) => `${window.location.origin}${window.location.pathname}#save/${code}`;
 const when = (iso: string) => new Date(iso).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
@@ -35,9 +34,7 @@ export function ProfileSave({ onToast, initialCode }: { onToast: (toast: ToastIn
   const [code, setCode] = useState("");
   const [incoming, setIncoming] = useState("");
   const [pending, setPending] = useState<{ bundle: ProfileBundle; source: string } | null>(null);
-  const [backups, setBackups] = useState<Backup[]>([]);
   const [busy, setBusy] = useState(false);
-  useEffect(() => { listBackups().then(setBackups); }, []);
   const section = useRef<HTMLElement>(null);
   useEffect(() => {
     if (!initialCode) return;
@@ -80,7 +77,6 @@ export function ProfileSave({ onToast, initialCode }: { onToast: (toast: ToastIn
     try { await loadBundle(pending.bundle); window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}#settings`); window.location.reload(); }
     catch (error) { setBusy(false); fail(error); }
   };
-  const backupNow = async () => { const made = await saveBackup("daily"); setBackups(await listBackups()); if (made) onToast({ kind: "stamp", eyebrow: "Your saves", title: "Backup filed", message: "Kept on this device.", duration: 2600 }); };
   const summary = pending ? describeBundle(pending.bundle) : null;
   const accountOnOffer = cloudEnabled && !framedPage();
   const withoutAccount = <>
@@ -111,18 +107,9 @@ export function ProfileSave({ onToast, initialCode }: { onToast: (toast: ToastIn
       <CloudAccount />
     </div>}
 
-    {/* Summary first (docs/design/pages/pages-plan.md, M2/M12): the one action anyone needs, "Back up now", then the
-        ways to keep and move a save as rows; each opens its sheet. With sign-in on offer, the save file and transfer
-        code wait behind one small link (the owner, Dec 12); without it (an offline or local build, or a framed page)
-        they are the backup and stay in view. */}
-    <div className="save-actions save-actions--lead"><button type="button" className="button primary" onClick={backupNow}>Back up now</button>{!accountOnOffer && <button type="button" className="button ghost" onClick={download}>Download my save</button>}</div>
-    <SettingsRows label="Keep and move your save">
-      <SettingRow label="Automatic backups" value={backups.length ? `${backups.length} on this device · last ${when(backups[0].at)}` : "None yet"} eyebrow="Your saves">
-        <p>Kept on this device: one a day when you visit, and one before every load.</p>
-        {backups.length ? <ul className="save-backups">{backups.map((backup) => <li key={backup.id}><span><b>{when(backup.at)}</b><small>{BACKUP_REASONS[backup.reason] ?? "Backup"} · {describeBundle(backup.bundle).level !== null ? `Clearance Level ${describeBundle(backup.bundle).level}` : "no career"}</small></span><button type="button" className="button ghost" onClick={() => setPending({ bundle: backup.bundle, source: `backup from ${when(backup.at)}` })}>Restore</button></li>)}</ul> : <p className="save-empty">No backups yet.</p>}
-        <div className="save-actions"><button type="button" className="button ghost" onClick={backupNow}>Back up now</button></div>
-      </SettingRow>
-    </SettingsRows>
+    {/* With sign-in on offer, the cloud save is the backup and the save file and transfer code wait behind one small
+        link (the owner, Dec 12); without it (an offline or local build, or a framed page) they are the backup and stay
+        in view. */}
     <details className="save-without-account" open={!accountOnOffer || Boolean(initialCode) || undefined}>
       <summary hidden={!accountOnOffer}>Back up without an account</summary>
       <SettingsRows label={accountOnOffer ? "Back up without an account" : "Save file and transfer code"}>{withoutAccount}</SettingsRows>
@@ -130,7 +117,7 @@ export function ProfileSave({ onToast, initialCode }: { onToast: (toast: ToastIn
 
     {pending && summary && <div className="save-confirm" role="alertdialog" aria-labelledby="save-confirm-title" aria-describedby="save-confirm-copy">
       <h3 id="save-confirm-title">Load this save?</h3>
-      <p id="save-confirm-copy">From the {pending.source}, filed {when(summary.savedAt)}: {summary.items} records{summary.level !== null ? `, Clearance Level ${summary.level} (${summary.merit?.toLocaleString()} Merit, ${summary.wins} ${summary.wins === 1 ? "win" : "wins"})` : ""}. Your career is merged, so nothing in it is lost; everything else is replaced. This browser is backed up first, so you can undo it from Automatic backups.</p>
+      <p id="save-confirm-copy">From the {pending.source}, filed {when(summary.savedAt)}: {summary.items} records{summary.level !== null ? `, Clearance Level ${summary.level} (${summary.merit?.toLocaleString()} Merit, ${summary.wins} ${summary.wins === 1 ? "win" : "wins"})` : ""}. Your career is merged, so nothing in it is lost; everything else is replaced.</p>
       <div className="save-actions"><button type="button" className="button primary" onClick={confirmLoad} disabled={busy}>{busy ? "Loading…" : "Load it"}</button><button type="button" className="button ghost" onClick={() => setPending(null)} disabled={busy}>Cancel</button></div>
     </div>}
   </section>;

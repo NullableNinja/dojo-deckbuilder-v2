@@ -55,7 +55,6 @@ export function BadgeOffice(props: Props) {
     case "linking": return <>{title("Filing your agent")}<p className="office-why">One moment. Don't close this tab.</p></>;
     case "merged": return <>{title("Welcome back, Agent")}<p className="office-why">This device and your file are now one record.</p>
       <dl className="office-kv"><div><dt>Level, Merit and cards</dt><dd>The higher counts and every card from both</dd></div><div><dt>Everything else</dt><dd>The newest copy is kept</dd></div></dl>
-      <div className="office-callout is-brass"><b>Nothing was thrown away.</b><span>Before merging, a copy of this device's save was kept in Your saves › Backups.</span></div>
       <button type="button" className="button primary office-block" onClick={props.onDone}>Back to the dojo</button></>;
     case "welcome": return <>{title("You're on file")}<p className="office-why">From now on your progress files itself after every change, on every device you sign in on.</p><button type="button" className="button primary office-block" onClick={props.onDone}>Back to the dojo</button></>;
     case "failed": return <>{title("That link didn't work")}<div className="office-callout is-ember" role="alert"><b>It may have expired, been used already, or opened in a different browser.</b><span>Your progress on this device is safe.</span></div><button type="button" className="button primary office-block" onClick={() => props.onAction(null)}>Send a new link</button></>;

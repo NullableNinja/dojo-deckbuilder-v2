@@ -1,7 +1,7 @@
 // The profile bundle: everything this browser keeps for the player in one portable package (career, card stamps and
-// foils, Personnel, Kata, Field Test, Living Dojo, banter memory, settings, the Forge binder...). It travels three
-// ways: a save file, a transfer code (and QR), and automatic backups kept on this device. Loading a bundle merges
-// the career (nothing is ever removed from it) and replaces the rest, after backing this browser up first. The Forge
+// foils, Personnel, Kata, Field Test, Living Dojo, banter memory, settings, the Forge binder...). It travels two
+// ways: a save file and a transfer code (and QR). Loading a bundle merges the career (nothing is ever removed from it)
+// and replaces the rest. The Forge
 // binder travels as text (store v3; an older bundle's v1 binder is migrated as it loads). Pictures uploaded to forged
 // cards stay on the device they were made on (IndexedDB), so a loaded binder shows their scenes instead.
 // No account and no server: cloud sync can later upload exactly this package.
@@ -105,12 +105,11 @@ export async function decodeTransfer(code: string): Promise<ProfileBundle> {
 // ---------- Loading ----------
 
 /**
- * Load a bundle into this browser: back up first, merge the career (cards, foils, stamps, Merit: the larger of each),
+ * Load a bundle into this browser: merge the career (cards, foils, stamps, Merit: the larger of each),
  * replace everything else. The page reloads afterwards so every screen reads the new records.
  */
 export async function loadBundle(bundle: ProfileBundle, storage: Pick<Storage, "getItem" | "setItem" | "removeItem"> = saveStorage) {
   if (!isBundle(bundle)) throw new Error("That is not a Paper-Fu save.");
-  await saveBackup("before-load");
   // Staged: remember what each record held, and if any write fails (storage full) put every record back as it was.
   const writes = Object.entries(withBinderV3(bundle.keys)).filter(([key]) => key !== CAREER && isExported(key));
   const previous = writes.map(([key]) => [key, storage.getItem(PREFIX + key)] as const);
@@ -125,47 +124,4 @@ export async function loadBundle(bundle: ProfileBundle, storage: Pick<Storage, "
     if (careerStore.get().status === "career" && careerStore.get().state) careerStore.importState(incoming);
     else storage.setItem(CAREER_KEY, bundle.keys[CAREER]);
   }
-}
-
-// ---------- Automatic backups (IndexedDB: room for full bundles, kept apart from the live records) ----------
-
-/** `before-sync`: taken before cloud sync first replaces a record on this device with another device's copy. */
-export type Backup = { id: string; at: string; reason: "daily" | "before-load" | "before-sync"; bundle: ProfileBundle };
-const DB = "paper-fu-backups", STORE = "backups", KEEP = 8;
-function database(): Promise<IDBDatabase> {
-  return new Promise((resolve, reject) => {
-    const request = indexedDB.open(DB, 1);
-    request.onupgradeneeded = () => { request.result.createObjectStore(STORE, { keyPath: "id" }); };
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
-  });
-}
-async function inStore<T>(mode: IDBTransactionMode, work: (store: IDBObjectStore) => IDBRequest<T> | void): Promise<T | undefined> {
-  const db = await database();
-  return new Promise((resolve, reject) => {
-    const transaction = db.transaction(STORE, mode);
-    const request = work(transaction.objectStore(STORE));
-    transaction.oncomplete = () => { db.close(); resolve(request ? request.result : undefined); };
-    transaction.onerror = () => { db.close(); reject(transaction.error); };
-  });
-}
-export async function listBackups(): Promise<Backup[]> {
-  try { return ((await inStore<Backup[]>("readonly", (store) => store.getAll())) ?? []).sort((a, b) => b.at.localeCompare(a.at)); } catch { return []; }
-}
-export async function saveBackup(reason: Backup["reason"]) {
-  try {
-    const bundle = collectBundle(saveStorage);
-    if (!Object.keys(bundle.keys).length) return null;
-    const backup: Backup = { id: `${bundle.savedAt}-${reason}`, at: bundle.savedAt, reason, bundle };
-    await inStore("readwrite", (store) => store.put(backup));
-    const all = await listBackups();
-    for (const old of all.slice(KEEP)) await inStore("readwrite", (store) => store.delete(old.id));
-    return backup;
-  } catch { return null; }
-}
-/** Once a day, quietly: called after the site loads. */
-export async function dailyBackup(now = Date.now()) {
-  const latest = (await listBackups()).find((backup) => backup.reason === "daily");
-  if (latest && now - Date.parse(latest.at) < 20 * 3600_000) return null;
-  return saveBackup("daily");
 }

@@ -69,8 +69,8 @@ All durable records live in `localStorage` under the prefix `dojo-deckbuilder-v2
 | Collection extras | `paper-fu-cosmetics-v1`, `paper-fu-card-picks-v1`, `paper-fu-card-layout-v1`, `dojo-binder-v1`, `paper-fu-forge-v3` (+ legacy `-v1`), Forge ledger | `cosmetics.ts`, `card-style.ts`, `playtest.tsx`, `forge-binder*.ts` |
 | Matches in progress | `ddb-engine-duel`, `ddb-field-match` | `quick-duel-table.tsx`, `playtest.tsx` |
 | Settings | `paper-fu-theme`, `paper-fu-user-profile-v1`, `paper-fu-sound-v1`, `paper-fu-edition-v1`, `ddb-experiments`, `paper-fu-mat-layout`, `ddb-saved-teams`, `ddb-vfx-mode`, `paper-fu-field-test-watch`, friends | `user-preferences.ts`, `paper-foley.ts`, `editions.ts`, ... |
-| Pictures | IndexedDB `paper-fu-forge-pictures` (Forge uploads) | `forge-pictures.ts` |
-| Backups | IndexedDB `paper-fu-backups`: up to 8 full bundles, one a day plus one before any load | `profile-bundle.ts` |
+| Pictures | IndexedDB `paper-fu-forge` (Forge uploads) | `forge-pictures.ts` |
+| Backups | Removed Dec 12 (IndexedDB `paper-fu-backups`: daily, before-load and before-sync bundles). The cloud save, save file and transfer code are the backups | — |
 | Per-visit only (sessionStorage, by design) | launch hand-off, open page tabs, library tab, quick-start ticks, Fundamentals "seen" note, stale-build reload guards | `launch-queue.ts`, `page-tabs.tsx`, ... |
 
 What is already good: the career is checksummed with a backup copy; a damaged career is restored rather than
@@ -128,13 +128,14 @@ keeps its own pure reducer; only the read/write lines change).
   and on a save-file download) and the "On this device" card in Settings are gone, with the copy about how safe the
   save is in this browser.
 - **Mirror**: after each write (debounced to once every few seconds and on `pagehide`), the adapter writes the same
-  bundle to IndexedDB (`paper-fu-backups`, a `mirror` entry beside the daily backups). On start, if the career is
+  bundle to IndexedDB (`paper-fu-save-mirror`). On start, if the career is
   missing in localStorage but the mirror has one, it restores the mirror automatically and shows a toast "Your save
   was restored from this device's backup". This covers localStorage-only clears, a failed write when storage is
   full, and damaged records. (It cannot survive a full "delete site data".)
   **Removed (Dec 12):** the mirror (`app/save-mirror.ts`, IndexedDB `paper-fu-save-mirror`), its automatic restore at
   start and the "Your save was restored" toast are gone. Startup (`app/save-startup.ts`) now runs the migrations, the
-  outside-writes check and the profile settle only. The daily backups in `paper-fu-backups` stay.
+  outside-writes check and the profile settle only, and deletes the orphaned `paper-fu-save-mirror` and
+  `paper-fu-backups` databases. The automatic backups (`paper-fu-backups`) were removed the same day.
 - **Files and codes** keep working exactly as today (`profile-bundle.ts`): Save file, transfer code and QR. Add an
   "Export now" reminder in Settings after every 5 Clearance Levels if the player is not signed in.
 - **Pre-Dec-3 rescue**: a one-time migration looks for the old bare names. If it finds a career there it does *not*

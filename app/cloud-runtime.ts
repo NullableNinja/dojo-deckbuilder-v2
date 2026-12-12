@@ -7,7 +7,6 @@ import { cloudConfig, withoutTokenFragment } from "./cloud-config.ts";
 import { syncOnce, travelsToCloud, type SyncDevice, type SyncResult } from "./cloud-sync.ts";
 import type { Provider, SupabaseCloud } from "./cloud-supabase.ts";
 import { recordName } from "./save-manifest.ts";
-import { saveBackup } from "./profile-bundle.ts";
 import { applyRecords, listRecords, noticeOutsideWrites, onSaveChange, readStamps, saveKey, saveStorage, visitStorage } from "./save-store.ts";
 import type { ToastInput } from "./paper-toast-context.ts";
 
@@ -37,22 +36,13 @@ function cloud(): Promise<SupabaseCloud> {
   return service;
 }
 
-/** True when writing `records` would replace a different record this device holds (the career is merged, never replaced). */
-const replacesLocal = (records: Record<string, string>) => {
-  const local = listRecords(saveStorage);
-  return Object.entries(records).some(([name, value]) => name !== CAREER && local[name] !== undefined && local[name] !== value);
-};
-let backedUpThisVisit = false;
-
 const device: SyncDevice = {
   read() {
     noticeOutsideWrites(); // Story Mode and the Forge write around the adapter: give their changes a time first
     return { records: listRecords(saveStorage), stamps: readStamps() };
   },
   apply(records, stamps) {
-    // Newest copy wins, so a record from another device can replace this one's. Keep a backup of this device first
-    // (once a visit; the bundle is taken before the call returns), so a wrong guess is always one Restore away.
-    if (!backedUpThisVisit && replacesLocal(records)) { backedUpThisVisit = true; void saveBackup("before-sync"); }
+    // The career is merged (app/cloud-sync.ts), never replaced; any other record takes the newest copy by its stamp.
     applyRecords(records, stamps);
     if (CAREER in records) careerStore.reload();
   },
