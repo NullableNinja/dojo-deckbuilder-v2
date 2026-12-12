@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { Rng } from "../engine/rng.mjs";
 import { createEconomy, validateClearanceRules } from "../engine/collection.mjs";
+import { turnSplit } from "../engine/seat-control.mjs";
 import { createShop } from "../engine/shop.mjs";
 import { CAREER_KEY, createCareerStore, crc32, economy, exportCode, normalizeState, parseCode } from "../app/career.ts";
 import { clearanceSplitWords, meritOnlyNote, meritOnlyReasons } from "../app/clearance-words.ts";
@@ -198,4 +199,75 @@ test("the payroll meter moves by the counted Merit only", () => {
   const beats = revealBeats(input);
   assert.equal(revealState(input, beats, 0).merit, 900);
   assert.equal(revealState(input, beats, beats.length).merit, meritAfter);
+});
+
+test("watched Auto counts less the faster it is watched, so it never out-levels playing per minute at any speed", () => {
+  const speeds = Object.keys(rules.watchedBySpeed).map(Number);
+  assert.deepEqual(speeds.sort((a, b) => a - b), [1, 2, 4]);
+  assert.equal(rules.watchedBySpeed["1"], rules.weights.watched);
+  const hand = pay(fresh(), {});
+  for (const speed of speeds) {
+    const control = { turns: 12, autoTurns: 12, ...(speed > 1 ? { watchedSpeeds: { [speed]: 12 } } : {}) };
+    const watched = pay(fresh(), { control });
+    assert.equal(watched.merit, pay(fresh(), { control: { turns: 12, autoTurns: 12 } }).merit, "Merit paid is the same at every speed");
+    // A bout watched at `speed` takes 1 / speed of the time: per minute it must still count less than playing it.
+    assert.ok(watched.counted * speed < hand.counted, `${speed}x: ${watched.counted} x ${speed} >= ${hand.counted}`);
+  }
+  // A speed between the listed ones counts as the slower listed one; a mixed bout counts each turn at its own speed.
+  const three = pay(fresh(), { control: { turns: 12, autoTurns: 12, watchedSpeeds: { 3: 12 } } });
+  assert.equal(three.counted, pay(fresh(), { control: { turns: 12, autoTurns: 12, watchedSpeeds: { 2: 12 } } }).counted);
+  const mixed = pay(fresh(), { control: { turns: 12, autoTurns: 6, watchedSpeeds: { 4: 3 } } });
+  assert.ok(mixed.counted < pay(fresh(), { control: { turns: 12, autoTurns: 6 } }).counted);
+  assert.match(clearanceSplitWords(mixed).detail, /Auto turns you watched \(60%\) and Auto turns you watched at 4× \(15%\)/);
+  // A receipt's speeds are data: never more fast turns than watched Auto turns, and nonsense is dropped.
+  const capped = economy.applyMatchResult(fresh(), receipt({ control: { turns: 12, autoTurns: 4, unwatchedTurns: 1, watchedSpeeds: { 4: 9, x: 3, 1: 5 } } }));
+  assert.deepEqual(capped.state.receipts.at(-1).control.watchedSpeeds, { 4: 3 });
+});
+
+test("property: hand play out-levels watching every turn on Auto per minute, at 1x, 2x and 4x, however long the day", () => {
+  for (const minutesPerDay of [20, 45, 120]) for (const autoSpeed of [1, 2, 4]) {
+    const perMinute = (auto) => { const { trace } = simulate(economy, { hours: 12, seed: 9, auto, session: { ...SESSION, minutesPerDay, autoSpeed } }); return trace.at(-1).merit / trace.at(-1).minutes; };
+    assert.ok(perMinute("all") < perMinute("none"), `${minutesPerDay} min a day at ${autoSpeed}x`);
+  }
+});
+
+test("the turn ledger records the speed Auto turns were watched at; unwatched turns are not fast-watched", () => {
+  const marks = [
+    { seat: 0, own: true, turn: 1, auto: false },
+    { seat: 0, own: true, turn: 3, auto: true, speed: 2 },
+    { seat: 0, own: false, turn: 4, auto: true, speed: 4 },
+    { seat: 0, own: true, turn: 5, auto: true, speed: 4 },
+    { seat: 0, own: true, turn: 7, auto: true },
+    { seat: 0, own: true, turn: 9, auto: true, unwatched: true },
+  ];
+  assert.deepEqual(turnSplit(marks, 0), { turns: 5, autoTurns: 4, unwatchedTurns: 1, watchedSpeeds: { 4: 2 } }, "the window at turn 4 belongs to turn 3, so that turn was watched at 4x");
+  assert.deepEqual(turnSplit(marks.slice(0, 1), 0), { turns: 1, autoTurns: 0 });
+});
+
+test("revision 3: a career saved on the Dec 11 track keeps its level and share of the way, and every Merit it earned", () => {
+  const old = packs.levelTrack.previousRevisions.find((entry) => entry.revision === 2).meritTotals;
+  const rng = new Rng(267);
+  for (let trial = 0; trial < 60; trial += 1) {
+    const level = 1 + Math.floor(rng.next() * 30);
+    const low = old[level - 1];
+    const high = old[level] ?? low + 6500;
+    const merit = low + Math.floor(rng.next() * (high - low));
+    const claimedLevels = old.map((total, index) => (merit >= total ? index + 1 : null)).filter(Boolean);
+    const saved = { ...fresh(trial), curveRevision: 2, merit, meritOnly: trial % 4 ? 0 : 120, claimedLevels, levelFloor: level };
+    delete saved.meritOnly;
+    if (trial % 4 === 0) saved.meritOnly = 120;
+    const storage = memoryStorage();
+    saveCareer(storage, saved);
+    const loaded = storeOn(storage).get().state;
+    assert.equal(loaded.curveRevision, economy.curveRevision);
+    assert.equal(economy.levelOf(loaded), level, `level ${level} stays level ${level}`);
+    assert.equal(lifetime(loaded), merit + (saved.meritOnly ?? 0), "no Merit is lost: what the new track does not need is Merit only");
+    if (level < 30) {
+      const share = (merit - low) / (high - low);
+      const progress = economy.levelProgress(loaded.merit);
+      assert.ok(Math.abs(progress.into / progress.span - share) < 0.01, `share ${share.toFixed(3)} kept`);
+    }
+    // Written back once: a second load changes nothing.
+    assert.deepEqual(storeOn(storage).get().state.merit, loaded.merit);
+  }
 });

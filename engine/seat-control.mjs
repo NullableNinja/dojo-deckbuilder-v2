@@ -93,7 +93,9 @@ export function controllerPolicies({ computer, styles }) {
  * the engine's turn counter (`turn`) has already moved on to it. `marks`: one `{ seat, own, turn, auto }` per decision,
  * in order. Returns `{ turns, autoTurns }`: turns with any decision, and those in which Auto made at least one; plus
  * `unwatchedTurns` when Auto finished any of them with nobody watching (a mark with `unwatched`: Skip to result, a
- * bout finished while its player was away). Their Merit is charged to the Timesheet (engine/timesheet.mjs).
+ * bout finished while its player was away). Their Merit is charged to the Timesheet (engine/timesheet.mjs). Plus
+ * `watchedSpeeds` when Auto turns were watched faster than 1x (a mark with `speed`): { [speed]: turns }, each turn at the
+ * fastest speed any of its Auto decisions was watched at. They count less toward the level (packs.json earnRules.clearance).
  */
 export function turnSplit(marks, seat) {
   const mine = marks.filter((mark) => mark.seat === seat);
@@ -104,15 +106,18 @@ export function turnSplit(marks, seat) {
     const turn = ownTurns.has(mark.turn) ? mark.turn : openTurn;
     if (turn !== openTurn) {
       // The first own turn absorbs any windows answered before it.
-      if (openTurn !== null || !groups.length) groups.push({ auto: false, unwatched: false });
+      if (openTurn !== null || !groups.length) groups.push({ auto: false, unwatched: false, speed: 1 });
       openTurn = turn;
     }
-    if (!groups.length) groups.push({ auto: false, unwatched: false });
+    if (!groups.length) groups.push({ auto: false, unwatched: false, speed: 1 });
     if (mark.auto) groups.at(-1).auto = true;
     if (mark.auto && mark.unwatched) groups.at(-1).unwatched = true;
+    if (mark.auto && !mark.unwatched && Number(mark.speed) > 1) groups.at(-1).speed = Math.max(groups.at(-1).speed, Number(mark.speed));
   }
   const unwatchedTurns = groups.filter((group) => group.unwatched).length;
-  return { turns: groups.length, autoTurns: groups.filter((group) => group.auto).length, ...(unwatchedTurns ? { unwatchedTurns } : {}) };
+  const watchedSpeeds = {};
+  for (const group of groups) if (group.auto && !group.unwatched && group.speed > 1) watchedSpeeds[group.speed] = (watchedSpeeds[group.speed] ?? 0) + 1;
+  return { turns: groups.length, autoTurns: groups.filter((group) => group.auto).length, ...(unwatchedTurns ? { unwatchedTurns } : {}), ...(Object.keys(watchedSpeeds).length ? { watchedSpeeds } : {}) };
 }
 
 /** The share of a seat's turns its person played themself: 1 with no Auto turns (or no turns at all). */
