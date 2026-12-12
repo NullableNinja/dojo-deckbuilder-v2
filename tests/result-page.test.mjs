@@ -159,3 +159,14 @@ test("the result's stylesheet reads only defined tokens and no guard green", () 
     assert.doesNotMatch(css, /!important/, `${file}: no !important`);
   }
 });
+
+test("Orientation Day's welcome bonus is data, paid once per career, and filed without an event id", async () => {
+  const packs = JSON.parse(read("content/packs.json"));
+  assert.equal(packs.earnRules.orientation.welcomeMerit, 100);
+  const filers = read("app/match-kind-filers.ts");
+  assert.match(filers, /grantRewards\(\{ receiptId: ORIENTATION\.receiptId/, "one receipt per career: a second Orientation Day is already paid");
+  assert.doesNotMatch(filers, /\b100\b/, "the amount lives in content/packs.json, not in code");
+  const { FILED_WITHOUT_ID, KIND_FILERS } = await import("../app/match-kind-filers.ts");
+  assert.ok(FILED_WITHOUT_ID.has("orientation"));
+  assert.equal(typeof KIND_FILERS.orientation, "function");
+});

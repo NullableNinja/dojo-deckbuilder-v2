@@ -95,6 +95,8 @@ export const SAVE_RECORDS: readonly SaveRecordSpec[] = [
     "cloud-arrival",
     // The phone pages' folder tabs (docs/design/pages/pages-plan.md): Home's lower folder, Personnel Files.
     "paper-fu-home-folder", "paper-fu-personnel-tab",
+    // A level-up a match result owes its ceremony, played once the player leaves the result (app/deferred-ceremony.ts).
+    "paper-fu-ceremony-owed-v1", "paper-fu-ceremony-level-v1",
   ]),
   ...visit(["ddb-reloaded-"], { family: true }),
 ];

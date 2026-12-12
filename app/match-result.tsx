@@ -13,7 +13,7 @@ import { useEffect, useMemo, useReducer, useRef, useState, type ReactNode } from
 import { careerStore, economy, type Payroll } from "./career";
 import { plural } from "./career-labels";
 import { CharacterCard, characterArt, type CharacterCardData } from "./character-card";
-import { PayrollSlip, refusalWords } from "./career-payroll";
+import { PayrollReceipt, PayrollSlip, refusalWords } from "./career-payroll";
 import { deliveryNote, usePostMatchBanter } from "./banter-runtime";
 import { oweCeremony } from "./deferred-ceremony.ts";
 import { decidedItWords, incidentReport } from "./incident-report.ts";
@@ -94,8 +94,8 @@ export function MatchResult(props: MatchResultProps) {
   const [flow, dispatch] = useReducer(resultFlow, undefined, initialFlow);
   useEffect(() => { dispatch({ type: "settled", skipBeat: skipsBeat({ reducedMotion: still, arrivedFinished }) || !story }); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   // A level-up on this payroll is owed its ceremony, played after the player leaves the result.
-  const payroll = props.filed?.payroll ?? null;
-  useEffect(() => { if (payroll?.eligible) oweCeremony(payroll); }, [payroll]);
+  const paid = payroll(props.filed, props.session.setup.event?.kind);
+  useEffect(() => { if (paid?.eligible) oweCeremony(paid); }, [paid]);
   if (flow.phase === "playing") return null;
   if (flow.phase === "beat" && story) return <KoBeat game={game} story={story} onDone={() => dispatch({ type: "beat-done" })} />;
   return <ResultSheetPage {...props} human={human} sheet={flow.sheet} onOpen={(sheet) => dispatch({ type: "open", sheet })} onClose={() => dispatch({ type: "close" })} />;
@@ -149,7 +149,7 @@ function ResultSheetPage({ game, session, human, saved, filed, friendly = false,
   const decided = report ? decidedItWords(report, human, them.character.name) : null;
   const winnerLine = banter?.winner ? spoken(banter.winner) : null;
   const tip = !won && review?.notes[0] ? review.notes[0].text : null;
-  const pay = payrollSpoken(payroll(filed), view.receipt);
+  const pay = payrollSpoken(payroll(filed, kind), view.receipt);
   const live = `${view.h1} ${view.sentence} ${me.hp > 0 ? `${me.hp} of ${me.maxHp} HP left.` : ""} ${pay}`.replace(/\s+/g, " ").trim();
   const [announce, setAnnounce] = useState("");
   useEffect(() => { const timer = window.setTimeout(() => setAnnounce(live), 250); return () => window.clearTimeout(timer); }, []); // eslint-disable-line react-hooks/exhaustive-deps
@@ -200,7 +200,7 @@ function ResultSheetPage({ game, session, human, saved, filed, friendly = false,
                 <span className="mr-folder-body" aria-hidden="true"><span className="mr-folder-label">What decided it</span><span className="mr-folder-text">{decided}</span></span>
                 <span className="mr-folder-open" aria-hidden="true">Open <span>›</span></span>
               </button>}
-              <Receipt kind={view.receipt} payroll={payroll(filed)} onOpen={(from) => open("pay", from)} />
+              <Receipt kind={view.receipt} payroll={payroll(filed, kind)} onOpen={(from) => open("pay", from)} />
               {(verdict || notes) && <ResultPrimaryScope onClaim={setClaimed}><div className="mr-verdict">{verdict}{notes}</div></ResultPrimaryScope>}
               {view.tiles.length > 0 && <nav className="mr-tiles" aria-label="More from this match">
                 {view.tiles.map((which) => <button key={which} type="button" className="mr-tile" onClick={(event) => tile(which, event.currentTarget)}>
@@ -217,9 +217,11 @@ function ResultSheetPage({ game, session, human, saved, filed, friendly = false,
       </section>
       <p className="sr-only" aria-live="polite">{announce}</p>
     </div>
-    {sheet === "pay" && <ResultSheet kind="pay" eyebrow="Department payroll · Form PF-1" title={view.receipt === "orientation" ? "No payroll this time" : "How it adds up"} onClose={close}>
-      {view.receipt === "orientation" ? <p className="mr-sheet-lede">Payroll needs a few rounds, and Orientation Day is a short guided match. Your first real match pays <Term id="merit">Merit</Term> and tickets.</p>
-        : <PayrollSlip session={session} filed={filed} motion={motion} startDelay={still ? 0 : 200} ceremony={false} />}
+    {sheet === "pay" && <ResultSheet kind="pay" eyebrow="Department payroll · Form PF-1" title={view.receipt === "orientation" ? "Certificate of Orientation" : "How it adds up"} onClose={close}>
+      {view.receipt === "orientation" ? <>
+        <p className="mr-sheet-lede">Orientation Day pays a one-time welcome bonus. From your first real match on, every match pays <Term id="merit">Merit</Term> and tickets.</p>
+        <PayrollReceipt payroll={payroll(filed, kind)} motion={motion} startDelay={still ? 0 : 200} ceremony={false} />
+      </> : <PayrollSlip session={session} filed={filed} motion={motion} startDelay={still ? 0 : 200} ceremony={false} />}
     </ResultSheet>}
     {sheet === "ir" && saved && <ResultSheet kind="ir" eyebrow={`Form IR-7 · Case ${caseNumber(matchId)} · ${game.round} rounds`} title="Incident Report" onClose={close}>
       {decided && <p className="mr-sheet-lede">{decided}</p>}
@@ -233,10 +235,12 @@ function ResultSheetPage({ game, session, human, saved, filed, friendly = false,
 }
 
 const spoken = (said: { text: string; delivery: string }) => deliveryNote(said.delivery) === "writes" ? `(writes) ${said.text}` : deliveryNote(said.delivery) === "captioned" ? `[${said.text}]` : said.text;
-const payroll = (filed: FiledMatch | null): Payroll | null => filed?.payroll ?? null;
+/** What this result paid: the match's payroll, or Orientation Day's one-time welcome bonus (app/match-kind-filers.ts). */
+const payroll = (filed: FiledMatch | null, kind: string | undefined): Payroll | null =>
+  kind === "orientation" ? (filed?.event as Payroll | null | undefined) ?? null : filed?.payroll ?? null;
 
 function payrollSpoken(pay: Payroll | null, kind: string) {
-  if (kind === "orientation") return "Certificate of Orientation filed.";
+  if (kind === "orientation") return `Certificate of Orientation filed.${pay?.eligible ? ` Welcome bonus: ${pay.merit} Merit.` : ""}`;
   if (kind === "friendly" || !pay) return "";
   if (!pay.eligible) return "No payroll this time.";
   const promoted = pay.levelAfter > pay.levelBefore ? ` Promoted to Clearance Level ${pay.levelAfter}.` : "";
@@ -249,7 +253,10 @@ function Receipt({ kind, payroll: pay, onOpen }: { kind: string; payroll: Payrol
   if (kind === "orientation") return <section className="mr-receipt" aria-label="Filed">
     <p className="mr-receipt-row"><span className="mr-receipt-label">Filed</span><span className="mr-receipt-paid" aria-hidden="true">Filed</span></p>
     <p className="mr-receipt-title">Certificate of Orientation</p>
-    <p className="mr-receipt-note">Payroll starts with your first real match.</p>
+    {pay?.eligible ? <>
+      <p className="mr-receipt-row"><span className="mr-receipt-merit">+{pay.merit}<small> <Term id="merit">Merit</Term></small></span><span className="mr-receipt-note">welcome bonus</span></p>
+      <LevelLine pay={pay} />
+    </> : <p className="mr-receipt-note">{pay?.reason === "already-paid" ? "Your welcome bonus was paid on your first Orientation Day." : "Payroll starts with your first real match."}</p>}
     {more("Details")}
   </section>;
   if (kind === "friendly") return <section className="mr-receipt" aria-label="Payroll">
