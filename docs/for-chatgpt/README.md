@@ -17,6 +17,7 @@ Status values:
 | 5 | The four Fundamentals examiners (the Dummy, Alice, Bob, the Formless) as playable level-30 fighters: Personnel Files, Second Printing fighter cards, voice lines, banter, poses | [fundamentals-examiners-fighters.md](fundamentals-examiners-fighters.md) | ready | Dec 11 |
 | 6 | Signature moves: each fighter's own Signature Guard (50 Momentum) and Signature Super (100 Momentum, a real martial-arts technique), in waves; also a rules name for the guard ("Cover Up" is taken) | [signature-moves.md](signature-moves.md) | ready | Dec 11 |
 | 7 | Story Mode v2 copy: rewrite pass on the 47 chapter events, 31 perks and 5 Torn Pages (ids and numbers unchanged), plus four seasonal event packs (winter party, spring clean, Halloween copier, summer picnic) | [story-events-and-seasonal.md](story-events-and-seasonal.md) | ready | Dec 11 |
+| 8 | Speed and Tempo tuning: re-price the eleven Second Printing Speed-4 fighters one card at a time, and fix two cards' Tempo wording (Skylight Pitch Terrace, Disco Dojo Dan) | [speed-tempo-tuning.md](speed-tempo-tuning.md) | ready | Dec 12 |
 
 ## How to add to this list
 
