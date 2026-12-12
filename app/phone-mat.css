@@ -435,3 +435,28 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
 .phone-mat .auto-takeover { font: 400 20px/1 var(--pf-display); }
 .phone-mat .auto-speed button { font: 800 13px/1 var(--pf-mono); }
 .phone-mat .auto-skip { font: 800 13px/1.1 var(--pf-label); }
+
+/* ---------- Hand layout prototypes (?hand=wide|spotlight|rail; docs/design/phone-hand/) ---------- */
+/* Wide fan: the cards turn about a pivot below the hand, so their tops (badge, name, art) spread apart. */
+.phone-mat .pm-hand[data-hand="wide"] .pm-fan { height: calc(var(--pm-card-w) * 1.4 + 44px); }
+.phone-mat .pm-hand[data-hand="wide"] .pm-slot { transform-origin: 50% 210%; }
+.phone-mat .pm-hand[data-hand="wide"] .pm-slot,
+.phone-mat .pm-hand[data-hand="wide"] .pm-slot.is-digital.is-unplayable { transform: translateX(calc(-50% + var(--x))) translateY(calc(var(--drop) + 18px)) rotate(var(--r)); }
+.phone-mat .pm-hand[data-hand="wide"] .pm-slot.is-playable { transform: translateX(calc(-50% + var(--x))) translateY(calc(var(--drop) + 4px)) rotate(var(--r)); }
+
+/* Spotlight: one card upright and full size in the middle of the hand; the rest small and fanned behind it. */
+.phone-mat .pm-hand[data-hand="spotlight"] .pm-fan { height: calc(var(--pm-card-w) * 1.4 + 20px); }
+.phone-mat .pm-hand[data-hand="spotlight"] .pm-slot,
+.phone-mat .pm-hand[data-hand="spotlight"] .pm-slot.is-playable,
+.phone-mat .pm-hand[data-hand="spotlight"] .pm-slot.is-digital.is-unplayable { transform-origin: 50% 100%; transform: translateX(calc(-50% + var(--x))) translateY(calc(var(--drop) + 4px)) rotate(var(--r)) scale(var(--s)); }
+.phone-mat .pm-hand[data-hand="spotlight"] .pm-slot:not([style*="--s: 1;"]) .sf-why { visibility: hidden; }
+.phone-mat.has-stand .pm-hand[data-hand="spotlight"] .pm-slot { transform: translateX(calc(-50% + var(--x))) translateY(calc(var(--drop) + 18px)) rotate(var(--r)) scale(var(--s)); }
+
+/* Rail: no overlap; one row of full cards that scrolls sideways (snap), the whole face of each card in view. */
+.phone-mat .pm-hand[data-hand="rail"] .pm-fan { display: flex; gap: 8px; height: auto; margin: 0 calc(0px - var(--pm-gutter)); padding: 22px var(--pm-gutter) 8px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: var(--pm-gutter); touch-action: pan-x pan-y; scrollbar-width: thin; }
+.phone-mat .pm-hand[data-hand="rail"] .pm-slot,
+.phone-mat .pm-hand[data-hand="rail"] .pm-slot.is-playable,
+.phone-mat .pm-hand[data-hand="rail"] .pm-slot.is-digital.is-unplayable,
+.phone-mat.has-stand .pm-hand[data-hand="rail"] .pm-slot { position: relative; left: auto; bottom: auto; flex: 0 0 var(--pm-card-w); transform: none; scroll-snap-align: start; }
+.phone-mat .pm-hand[data-hand="rail"] .pm-slot.is-digital.is-unplayable { translate: 0 8px; }
+.phone-mat .pm-hand[data-hand="rail"] .pm-piles { top: 2px; }

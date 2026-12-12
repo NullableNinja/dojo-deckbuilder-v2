@@ -316,6 +316,39 @@ function fanSlots(count: number, width: number, cardWidth: number) {
   });
 }
 
+/**
+ * Hand layout prototypes for the owner to compare (docs/design/phone-hand/): `?hand=wide|spotlight|rail` on the address.
+ * Not a setting and not in any menu; without the parameter the hand is today's fan.
+ *   wide       bigger cards fanned from a low pivot, so each card's top and a wedge of its art show
+ *   spotlight  one card upright and large in the hand, the rest fanned small behind it (the Design Lab treatment)
+ *   rail       no overlap: one sideways row of full cards that scrolls
+ */
+type HandLayout = "fan" | "wide" | "spotlight" | "rail";
+function handLayout(): HandLayout {
+  try { const pick = new URLSearchParams(window.location.search).get("hand"); return pick === "wide" || pick === "spotlight" || pick === "rail" ? pick : "fan"; } catch { return "fan"; }
+}
+
+/** Wide fan: every card turns about a pivot well below the hand, so the tops spread apart and their art shows. */
+function wideSlots(count: number, width: number, cardWidth: number) {
+  const middle = (count - 1) / 2;
+  const tilt = count > 1 ? Math.min(11, 52 / (count - 1)) : 0;
+  const step = count > 1 ? Math.min(cardWidth * .5, Math.max(10, (width - cardWidth - 28) / (count - 1))) : 0;
+  return Array.from({ length: count }, (_, index) => { const offset = index - middle; return { x: offset * step, rotate: offset * tilt, drop: offset * offset * 2.4 }; });
+}
+
+/** Spotlight: the card at `at` stands upright in the middle; the others fan out behind it, smaller, on both sides. */
+function spotlightSlots(count: number, at: number, width: number, cardWidth: number) {
+  const left = at, right = count - 1 - at;
+  const room = width / 2 - cardWidth * .48 - cardWidth * .34;
+  return Array.from({ length: count }, (_, index) => {
+    const k = index - at;
+    if (k === 0) return { x: 0, rotate: 0, drop: -10, scale: 1, z: count + 2 };
+    const side = Math.sign(k), depth = Math.abs(k), many = side < 0 ? left : right;
+    const step = many > 1 ? Math.min(30, Math.max(8, room / (many - 1))) : 0;
+    return { x: side * (cardWidth * .5 + (depth - 1) * step), rotate: side * (5 + depth * 2.5), drop: 18 + depth * 5, scale: .7, z: count - depth };
+  });
+}
+
 const SWIPE_PLAY = 72;
 const LONG_PRESS_MS = 480;
 const SWIPE_BROWSE = 44;
@@ -323,6 +356,9 @@ const SWIPE_BROWSE = 44;
 /** Hand cards are a fixed width, so the badge and its word keep their size: 100 px, 92 px on a narrow phone or an
  * 8-card hand, and a shelf-size card where the phone mat is wider than a phone. */
 const handCardWidth = (width: number, count: number) => width >= 560 ? 150 : width < 360 || count >= 8 ? 92 : 100;
+/** The prototypes' card sizes: bigger, so the art reads (the wide fan shrinks a little for a full hand). */
+const layoutCardWidth = (layout: HandLayout, width: number, count: number) =>
+  layout === "fan" ? handCardWidth(width, count) : width >= 560 ? 160 : layout === "spotlight" ? (width < 380 ? 128 : 140) : layout === "rail" ? (width < 380 ? 112 : 120) : count >= 8 ? 112 : 124;
 
 function PhoneHandFan({ hand, why, still, deck, discard, riffle, onInspect, auto }: { hand: PhoneHand; why: HandWhy; still: boolean; deck: number; discard: number; riffle?: ReactNode; onInspect: (card: MatCard) => void; auto: { pickId: string | null } | null }) {
   const { cards, hint, preview, play } = hand;
@@ -332,11 +368,25 @@ function PhoneHandFan({ hand, why, still, deck, discard, riffle, onInspect, auto
   const select = auto ? () => undefined : hand.select;
   const enabled = auto ? () => false : hand.enabled;
   const [fanRef, width] = useWidth<HTMLOListElement>();
-  const cardWidth = handCardWidth(width, cards.length);
-  const slots = fanSlots(cards.length, width, cardWidth);
+  const [layout] = useState(handLayout);
+  const cardWidth = layoutCardWidth(layout, width, cards.length);
   const selectedIndex = cards.findIndex((card) => card.instanceId === selectedId);
   const selected = selectedIndex >= 0 ? cards[selectedIndex] : null;
-  const pickAt = (index: number) => { if (auto) return; const card = cards[Math.max(0, Math.min(cards.length - 1, index))]; if (card && card.instanceId !== selectedId) { select(card.instanceId!); buzz(still, 4); } };
+  // Spotlight: which card stands upright in the hand (not yet picked): the picked card, else the first playable one.
+  const [peekId, setPeekId] = useState<string | null>(null);
+  const peeked = cards.findIndex((card) => card.instanceId === peekId);
+  const firstPlayable = cards.findIndex((card) => enabled(card));
+  const peekIndex = layout !== "spotlight" ? -1
+    : selectedIndex >= 0 ? selectedIndex : peeked >= 0 ? peeked : firstPlayable >= 0 ? firstPlayable : Math.floor((cards.length - 1) / 2);
+  const slots = layout === "wide" ? wideSlots(cards.length, width, cardWidth) : layout === "spotlight" ? spotlightSlots(cards.length, peekIndex, width, cardWidth) : fanSlots(cards.length, width, cardWidth);
+  const pickAt = (index: number) => {
+    if (auto) return;
+    const card = cards[Math.max(0, Math.min(cards.length - 1, index))];
+    if (!card) return;
+    // In the spotlight a swipe or an arrow brings a card upright; a tap on it then picks it.
+    if (layout === "spotlight" && !selected) { if (card.instanceId !== peekId) { setPeekId(card.instanceId!); buzz(still, 4); } return; }
+    if (card.instanceId !== selectedId) { select(card.instanceId!); buzz(still, 4); }
+  };
 
   // Sliding a finger sideways along the fan flips through the hand; the card under the finger stands up.
   const scrub = useRef<{ id: number; x: number; y: number; active: boolean } | null>(null);
@@ -348,7 +398,7 @@ function PhoneHandFan({ hand, why, still, deck, discard, riffle, onInspect, auto
     slots.forEach((slot, index) => { const gap = Math.abs(slot.x - x); if (gap < distance) { best = index; distance = gap; } });
     return best;
   };
-  const onDown = (event: ReactPointerEvent<HTMLOListElement>) => { if (event.pointerType !== "mouse") scrub.current = { id: event.pointerId, x: event.clientX, y: event.clientY, active: false }; };
+  const onDown = (event: ReactPointerEvent<HTMLOListElement>) => { if (event.pointerType !== "mouse" && layout !== "rail") scrub.current = { id: event.pointerId, x: event.clientX, y: event.clientY, active: false }; };
   const onMove = (event: ReactPointerEvent<HTMLOListElement>) => {
     const now = scrub.current;
     if (!now || now.id !== event.pointerId) return;
@@ -367,7 +417,7 @@ function PhoneHandFan({ hand, why, still, deck, discard, riffle, onInspect, auto
     window.requestAnimationFrame(() => fanRef.current?.querySelectorAll<HTMLButtonElement>(".pm-card")[Math.max(0, Math.min(cards.length - 1, to))]?.focus());
   };
 
-  return <section className="pm-hand" aria-label="Your hand" style={{ "--pm-card-w": `${cardWidth}px` } as CSSProperties}>
+  return <section className="pm-hand" data-hand={layout} aria-label="Your hand" style={{ "--pm-card-w": `${cardWidth}px` } as CSSProperties}>
     <p className="pm-piles" aria-label={`Deck ${deck} cards, discard ${discard} cards`}><span><i aria-hidden="true">▤</i>{deck}{riffle}</span><span><i aria-hidden="true">⌫</i>{discard}</span></p>
     <ol ref={fanRef} className="pm-fan pf-fan" data-pager-ignore="" aria-label={`Your hand, ${cards.length} card${cards.length === 1 ? "" : "s"}. ${auto ? "Auto is playing it; tap a card to read it." : hand.heading}`} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onKeyDown={onKey}>
       {cards.map((card, index) => {
@@ -375,7 +425,7 @@ function PhoneHandFan({ hand, why, still, deck, discard, riffle, onInspect, auto
         const isSelected = card.instanceId === selectedId;
         return <PhoneHandCard key={card.instanceId} card={card} index={index} count={cards.length} slot={slots[index]} playable={playable} why={why(card.instanceId)} answering={Boolean(hand.answering)} selected={isSelected}
           action={playable ? hint(card) : undefined} preview={playable ? preview(card) : null} auto={auto ? { pick: auto.pickId === card.instanceId } : null}
-          onPress={() => { if (auto) onInspect(card as MatCard); else if (isSelected && playable) play(card); else select(isSelected ? null : card.instanceId!); }} />;
+          onPress={() => { if (auto) onInspect(card as MatCard); else if (layout === "spotlight" && !selected && index !== peekIndex) pickAt(index); else if (isSelected && playable) play(card); else select(isSelected ? null : card.instanceId!); }} />;
       })}
     </ol>
     {selected && <StandingCard key={selected.instanceId} card={selected} playable={enabled(selected)} why={why(selected.instanceId)} action={hint(selected)} preview={enabled(selected) ? preview(selected) : null} answering={Boolean(hand.answering)} still={still}
