@@ -13,7 +13,7 @@ watchRecord(KEY, () => { cached = null; for (const listener of listeners) listen
 
 export function duelEntries(): DuelEntry[] {
   if (cached) return cached;
-  try { const parsed = JSON.parse(saveStorage.getItem(KEY) ?? "[]"); cached = Array.isArray(parsed) ? parsed : []; } catch { cached = []; }
+  try { const parsed = JSON.parse(saveStorage.getItem(KEY) ?? "[]"); cached = Array.isArray(parsed) ? parsed : []; } catch { /* storage blocked or the record unreadable: use the fallback */ cached = []; }
   return cached;
 }
 

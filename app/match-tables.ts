@@ -3,6 +3,7 @@
 // Incident, Orientation Day) only need it at the tap. It is fetched once the page is idle (prefetchMatchTables), so the
 // tap does not wait, and the shell never downloads it before first paint (docs/performance-audit.md).
 import { reloadForNewVersion } from "./lazy-with-retry";
+import { softFailure } from "./soft-failure.ts";
 
 type MatchEdition = typeof import("./match-edition");
 type MatchTable = MatchEdition["matchTable"];
@@ -16,7 +17,7 @@ function loadMatchTables(): Promise<MatchEdition> {
 
 /** Fetch the builder when the browser is idle, so a launch tap finds it ready. */
 export function prefetchMatchTables() {
-  const run = () => { loadMatchTables().catch(() => undefined); };
+  const run = () => { loadMatchTables().catch((error) => softFailure("match-tables-prefetch", error)); };
   if (typeof window.requestIdleCallback === "function") window.requestIdleCallback(run, { timeout: 4000 });
   else window.setTimeout(run, 2000);
 }

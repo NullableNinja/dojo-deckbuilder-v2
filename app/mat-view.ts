@@ -6,9 +6,10 @@ import arenaEffectsJson from "../content/experimental/status-effects.json" with 
 import type { EngineAction, EngineEvent, EngineGame, EnginePending, EngineSeat, EngineStatus } from "./engine-session.ts";
 import { previewAttack, previewDefense } from "../engine/preview.mjs";
 import { cloneGame } from "../engine/game-clone.mjs";
+import { softFailure } from "./soft-failure.ts";
 const ARENA_EFFECTS = arenaEffectsJson.effects as { id: string; name: string; durationUnit?: string }[];
 
-/** A step of the Ascend desk: the Market, the Combo offer (First Printing) and the Belt Check. */
+/** A step of the Ascend desk: the Market and the Belt Check. */
 export type DeskView = "market" | "belt";
 
 export type MatPhase = "player-initiate" | "player-yell" | "player-ascend" | "defense-window" | "reversal-window" | "ai-ready";
@@ -75,7 +76,7 @@ function passiveEquipmentTotals(game: EngineGame, seat: EngineSeat): PassiveTota
       totals.defense[zone] = result.defenseModifier ?? 0;
     }
     return totals;
-  } catch {
+  } catch (error) { softFailure("mat-view-totals", error);
     return none;
   }
 }
@@ -606,7 +607,7 @@ export function livePreviews(game: EngineGame, human: number, targetId?: number)
       if (preview) byCard[action.cardId] = attackLine(preview);
     }
     return { byCard, takeTheHit: null };
-  } catch {
+  } catch (error) { softFailure("mat-view-damage-by-card", error);
     return empty;
   }
 }

@@ -15,6 +15,7 @@ import worldBanter from "../content/world-banter.json";
 import banterDropIns from "#drop-ins/banter";
 import voiceLineDropIns from "#drop-ins/voice-lines";
 import { mergeById, withVoiceLines } from "../engine/content/drop-ins.mjs";
+import { softFailure } from "./soft-failure.ts";
 
 import { saveKey } from "./save-manifest.ts";
 const voiceFiles = import.meta.glob<{ default: Voice }>("./data/living-dojo/voices/*.json");
@@ -24,7 +25,7 @@ const cache = new Map<string, Promise<Voice | null>>();
 function loadVoice(id: string): Promise<Voice | null> {
   if (!cache.has(id)) {
     const load = voiceFiles[`./data/living-dojo/voices/${id}.json`];
-    cache.set(id, load ? load().then((module) => module.default.schemaVersion === 6 ? withVoiceLines(module.default, voiceLineDropIns) : null).catch(() => null) : Promise.resolve(null));
+    cache.set(id, load ? load().then((module) => module.default.schemaVersion === 6 ? withVoiceLines(module.default, voiceLineDropIns) : null).catch((error) => { softFailure("banter-voice-load", error); return null; }) : Promise.resolve(null));
   }
   return cache.get(id)!;
 }

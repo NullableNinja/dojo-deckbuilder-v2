@@ -33,4 +33,4 @@ function packageOutline() {
 export const docketFrom = (text: string | null): Docket => docketFor(packageOutline(), text);
 
 /** The docket for this device's Saga. */
-export const sagaDocket = (): Docket => { try { return docketFrom(saveStorage.getItem(SAGA_RECORD)); } catch { return docketFrom(null); } };
+export const sagaDocket = (): Docket => { try { return docketFrom(saveStorage.getItem(SAGA_RECORD)); } catch { /* storage blocked or the record unreadable: use the fallback */ return docketFrom(null); } };

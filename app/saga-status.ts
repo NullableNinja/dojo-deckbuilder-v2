@@ -29,7 +29,7 @@ export function sagaStatusFrom(raw: string | null): SagaStatus {
 }
 
 /** This device's Story Mode status. */
-export const sagaStatus = (): SagaStatus => { try { return sagaStatusFrom(saveStorage.getItem(SAGA_RECORD)); } catch { return NONE; } };
+export const sagaStatus = (): SagaStatus => { try { return sagaStatusFrom(saveStorage.getItem(SAGA_RECORD)); } catch { /* storage blocked or the record unreadable: use the fallback */ return NONE; } };
 
 /** The run's short line ("Lap 2 · 31/37 HP"), for a card's caption. */
 export const sagaRunLine = (active: NonNullable<SagaStatus["active"]>) => `${active.night ? "Night Shift · " : ""}Lap ${active.lap} · ${active.hp}/${active.maxHp} HP`;

@@ -20,7 +20,7 @@ export function resultFor(code: string | undefined): SavedSession | null {
   try {
     const kept = JSON.parse(visitStorage.getItem(KEY) ?? "null") as Kept | null;
     return kept && kept.code === code && kept.saved?.setup ? kept.saved : null;
-  } catch { return null; }
+  } catch { /* storage blocked or the record unreadable: use the fallback */ return null; }
 }
 
 /** The way back was taken (or is no longer wanted). */

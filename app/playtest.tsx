@@ -162,7 +162,7 @@ function SetupView({ selectedId, setSelectedId, settings, setSettings, begin, mo
   const toggleHouseRule = (id: string) => setSettings({ ...settings, houseRuleIds: settings.houseRuleIds.includes(id) ? settings.houseRuleIds.filter((entry) => entry !== id) : [...settings.houseRuleIds, id] });
   const selectedMode = CANONICAL_GAME_MODES.find((entry) => entry.id === mode) ?? CANONICAL_GAME_MODES[0];
   const [step, setStep] = useState<1 | 2 | 3>(1);
-  // The printing this format deals: a format the Second Printing engine does not run deals the First Printing.
+  // The printing this format deals (app/edition-policy.ts).
   const sessionMode = mode === "boss-blitz" ? "dojo-drama" : mode;
   const edition = editionForMode(useMatchEdition("play"), sessionMode);
   const roll = tagMode ? randomTeam : randomize;
@@ -216,7 +216,7 @@ function SetupView({ selectedId, setSelectedId, settings, setSettings, begin, mo
   ].filter(Boolean) as string[];
   const settingsSummary = `${changed.length ? `Custom: ${changed.join(" · ")}` : "Standard rules · Coach on"}`;
   const modeName = plainModeName(mode, selectedMode.title);
-  // The printing is never named here: the First Printing is retiring, so there is only one to deal.
+  // The printing is never named here: there is only one to deal.
   const readySummary = `${modeName} · ${fighterSummary}`;
   const fighterBody = <>
       <section className={`play-desk__grid${tagMode ? " is-team" : ""}`} aria-label={`${selectedMode.title} fighters`}>

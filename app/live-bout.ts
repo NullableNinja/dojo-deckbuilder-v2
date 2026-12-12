@@ -14,6 +14,7 @@ import { browserDeps, fileFinishedMatch, type FiledMatch } from "./match-filing.
 import { BEAT_GAP_MS } from "./pose-sequence.ts";
 import { matchLabelOf } from "./saved-match.ts";
 import { saveStorage, visitStorage } from "./save-store.ts";
+import { softFailure } from "./soft-failure.ts";
 
 import { saveKey } from "./save-manifest.ts";
 /** The calls these records need; app/save-store.ts provides them in the browser, a test hands in its own. */
@@ -289,7 +290,7 @@ export class LiveBout {
     const from = session.game.events.length;
     const decisions = session.decisions.length;
     const hpBefore = session.game.players.map((player) => Math.max(0, player.hp));
-    try { stepPaced(session); } catch { this.stall(); return; }
+    try { stepPaced(session); } catch (error) { softFailure("live-bout-step", error); this.stall(); return; }
     if (!session.over && session.decisions.length === decisions && session.game.events.length === from) { this.stall(); return; }
     this.pair = stagePair(session.game, this.seat);
     const before: [number, number] = [hpBefore[this.pair[0]] ?? 0, hpBefore[this.pair[1]] ?? 0];

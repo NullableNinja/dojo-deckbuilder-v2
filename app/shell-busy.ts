@@ -1,3 +1,4 @@
+import { softFailure } from "./soft-failure.ts";
 // The shell busy registry (docs/design/nav-shell/plan.md, M1): one shared signal for "something has the player's
 // attention right now". Anything that must not be interrupted holds the shell while it is up and releases it after;
 // the sign-in reminder waits for a quiet shell, and the toast lane waits while an overlay is open.
@@ -28,7 +29,7 @@ let version = 0;
 const announce = () => {
   version += 1;
   for (const listener of [...listeners]) {
-    try { listener(); } catch { /* one broken listener never stops the others */ }
+    try { listener(); } catch (error) { softFailure("shell-busy-listener", error); /* one broken listener never stops the others */ }
   }
 };
 
