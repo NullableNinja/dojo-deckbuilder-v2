@@ -258,7 +258,7 @@ export function PackCeremony({ source, cards, packNumber, remaining, mode, ticke
       </header>
       <div className={`pack-ceremony-stage${shown ? " has-spotlight" : ""}`} key={packNumber}>
         {phase === "sealed" && <button type="button" className="pack-bag-button" onClick={tear} aria-label={`Tear open ${source.name}`}>
-          <PaperBag name={source.name} note={daily ? "Today's special issue" : `${slots.length} ${slots.length === 1 ? "card" : "cards"} inside`} size="lg" />
+          <PaperBag name={source.name} note={daily ? "Today's special issue" : `${slots.length} ${slots.length === 1 ? "card" : "cards"} inside`} size="lg" look={source.look} />
           <span className="pack-sealed-hint">Tap to tear it open</span>
         </button>}
         {phase !== "sealed" && <>

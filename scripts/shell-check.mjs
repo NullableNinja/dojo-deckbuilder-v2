@@ -33,6 +33,9 @@ const PAGES = [
   ["#rules", "Desk", "true"], ["#settings", null, null],
 ];
 
+// Pages with the phone folder strip, checked tab by tab at 360 and 390 (the Manual has six tabs).
+const STRIP_PAGES = ["#manual", "#settings", "#personnel", "#kata"];
+
 const freePort = () => new Promise((resolve) => { const server = createServer(); server.listen(0, () => { const { port } = server.address(); server.close(() => resolve(port)); }); });
 
 async function serve() {
@@ -130,6 +133,37 @@ try {
     if (shut.open || !shut.badge) failures.push(`${width} ${theme} ID card: Escape left ${JSON.stringify(shut)}`);
     await context.close();
   }
+  // The phone folder strip (PageTabs `sticky`): at 360 and 390, whichever tab is open sits whole inside the strip,
+  // clear of the ‹ › steps and of the fading trailing edge, so its label is never read cut short (decision 201).
+  let stripTurns = 0;
+  for (const [width, height] of [[360, 780], [390, 844]]) for (const theme of THEMES) {
+    const context = await browser.newContext({ viewport: { width, height }, colorScheme: theme, isMobile: true, hasTouch: true, serviceWorkers: "block" });
+    const page = await context.newPage();
+    for (const hash of STRIP_PAGES) {
+      await page.goto(server.base + hash);
+      await page.waitForSelector(".shell-top");
+      await page.waitForTimeout(300);
+      const tabs = page.locator(".page-tabs-shell.is-sticky > .page-tabs-bar [role=tab]");
+      const count = await tabs.count();
+      for (let index = 0; index < count; index += 1) {
+        await tabs.nth(index).click();
+        await page.waitForTimeout(150);
+        stripTurns += 1;
+        const fit = await page.evaluate(() => {
+          const row = document.querySelector(".page-tabs-shell.is-sticky > .page-tabs-bar > .page-tabs");
+          const open = row?.querySelector("[aria-selected=true]");
+          if (!row || !open) return null;
+          const masked = getComputedStyle(row).maskImage?.startsWith("linear-gradient") || getComputedStyle(row).getPropertyValue("-webkit-mask-image").startsWith("linear-gradient");
+          const rowBox = row.getBoundingClientRect();
+          const tab = open.getBoundingClientRect();
+          return { label: open.querySelector("b")?.textContent ?? "", left: Math.round(tab.left - rowBox.left), right: Math.round(rowBox.right - (masked ? 22 : 0) - tab.right) };
+        });
+        if (!fit || fit.left < -1 || fit.right < -1) failures.push(`${width} ${theme} ${hash}: the open tab "${fit?.label}" is cut by the strip (${JSON.stringify(fit)})`);
+      }
+    }
+    await context.close();
+  }
+  if (!stripTurns) failures.push("no sticky folder strip was found to check");
 } finally {
   await browser.close();
   server.stop();
