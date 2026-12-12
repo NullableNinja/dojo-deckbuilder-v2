@@ -20,6 +20,8 @@ import { oddsChange } from "../engine/story/odds.mjs";
 import { sagaPrinting, sagaTable } from "./saga-launch";
 import { autoPlayStep } from "../engine/story/sim.mjs";
 import { paced, readSagaPrefs, writeSagaPrefs, type SagaPrefs } from "./saga-prefs";
+import { sagaCuesFor, sagaHaptic, stampsSpace, type CueTiming } from "./saga-foley";
+import { playFoleyCues } from "./paper-foley";
 import "./saga.css";
 
 export type BoutResult = { won: boolean; hpAfter: number; how?: "hand" | "watched" | "quick" | "sim" };
@@ -97,16 +99,21 @@ export function SagaChapterPlay({ env, arcId, chapterId, seed, actions: savedAct
     const drawn = result.log.find((entry) => entry.kind === "gamble");
     if (drawn && Array.isArray(drawn.shares)) setWheel({ label: String(drawn.label), index: Number(drawn.index), shares: drawn.shares as WheelDraw["shares"] });
     setFocusKeep(null);
-    animate(from, result.log);
+    const timing = animate(from, result.log);
+    playFoleyCues(sagaCuesFor(result.log, timing));
+    if (stampsSpace(result.log)) timers.current.push(window.setTimeout(() => sagaHaptic(still), timing.reveal));
   };
 
-  /** The throw tumbles, then the peg hops along the journey, then the space is revealed (instant when still). */
-  const animate = (from: string, log: LogEntry[]) => {
+  /**
+   * The throw tumbles, then the peg hops along the journey, then the space is revealed (instant when still). Returns
+   * when each of those happens, for the Foley to keep time with.
+   */
+  const animate = (from: string, log: LogEntry[]): CueTiming => {
     timers.current.forEach((timer) => window.clearTimeout(timer));
     timers.current = [];
     const threw = log.some((entry) => entry.kind === "throw");
     const path = travelOf(log).path;
-    if (still || (!threw && !path.length)) { setAnim(null); return; }
+    if (still || (!threw && !path.length)) { setAnim(null); return { tumble: 0, hops: path.map(() => 0), reveal: 0 }; }
     const tumble = threw ? paced(ROLL_MS.tumble, prefs.fast) : 0;
     const base = travelTimes(path.length, still);
     const times = { hops: base.hops.map((ms) => paced(ms, prefs.fast)), reveal: paced(base.reveal, prefs.fast) };
@@ -115,6 +122,7 @@ export function SagaChapterPlay({ env, arcId, chapterId, seed, actions: savedAct
     later(tumble, () => setAnim((now) => now && { ...now, tumbling: false }));
     times.hops.forEach((ms, index) => later(tumble + ms, () => setAnim((now) => now && { ...now, at: index })));
     later(tumble + (path.length ? times.reveal : 0), () => setAnim(null));
+    return { tumble, hops: times.hops.map((ms) => tumble + ms), reveal: tumble + (path.length ? times.reveal : 0) };
   };
 
   const pegAt = anim ? (anim.at >= 0 ? anim.path[anim.at] : anim.from) : described.peg;
