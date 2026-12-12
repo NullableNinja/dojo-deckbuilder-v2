@@ -2,13 +2,17 @@
 // copy, written through the pure ledger functions and announced to the others. Matches are recorded through
 // app/forge-ledger-record.ts, which needs the engine; this store does not, so Home can show the ledger cheaply.
 import { useSyncExternalStore } from "react";
-import { emptyLedger, forgetCard, readLedgerFrom, writeLedgerTo, type ForgeLedger } from "./forge-ledger";
+import { emptyLedger, forgetCard, LEDGER_KEY, readLedgerFrom, writeLedgerTo, type ForgeLedger } from "./forge-ledger.ts";
+import { saveKey } from "./save-store.ts";
+import { watchRecord } from "./watched-record.ts";
 
 const listeners = new Set<() => void>();
 let cached: ForgeLedger | null = null;
 
 const storage = () => { try { return window.localStorage; } catch { return null; } };
 const notify = () => { for (const listener of listeners) listener(); };
+// A cloud merge, a loaded save or another tab may replace the ledger: drop the cached copy and read it again.
+watchRecord(saveKey(LEDGER_KEY), () => { cached = null; notify(); });
 
 export function ledgerNow(): ForgeLedger {
   return cached ??= readLedgerFrom(storage());
@@ -27,9 +31,7 @@ export const forgetForgedCard = (uid: string) => commitLedger(forgetCard(ledgerN
 
 function subscribe(listener: () => void) {
   listeners.add(listener);
-  const onStorage = (event: StorageEvent) => { if (event.key === null || event.key.includes("paper-fu-forge-field")) { cached = null; listener(); } };
-  window.addEventListener("storage", onStorage);
-  return () => { listeners.delete(listener); window.removeEventListener("storage", onStorage); };
+  return () => { listeners.delete(listener); };
 }
 
 const serverLedger = emptyLedger();

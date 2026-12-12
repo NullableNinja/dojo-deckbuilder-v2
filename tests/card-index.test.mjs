@@ -9,15 +9,21 @@ test("app/data/card-index.json matches the card databases (run `npm run cards:in
   assert.equal(readFileSync(new URL(`../${INDEX_PATH}`, import.meta.url), "utf8"), serializeIndex(buildCardIndex(readSources())));
 });
 
-test("the index keeps every card, in catalog order, with the fields the shell reads", () => {
+test("the index keeps every fighter and every Second Printing card, in catalog order, with the fields the shell reads", () => {
   const sources = readSources();
   const index = buildCardIndex(sources);
-  assert.deepEqual(index.firstPrinting.cards.map((card) => card.catalogId), sources.firstPrinting.cards.map((card) => card.catalogId));
+  const fighters = sources.baseCatalog.cards.filter((card) => card.cardType === "Character");
+  assert.deepEqual(index.fighters.map((card) => card.catalogId), fighters.map((card) => card.catalogId));
   assert.deepEqual(index.secondPrinting.runtime.map((card) => card.catalogId), sources.secondPrintingRuntime.cards.map((card) => card.catalogId));
   assert.deepEqual(index.secondPrinting.collectible.map((card) => card.catalogId), sources.secondPrintingCollectible.cards.map((card) => card.catalogId));
-  assert.equal(index.firstPrinting.total, sources.firstPrinting.cards.length);
-  const fighter = sources.firstPrinting.cards.find((card) => card.cardType === "Character");
-  assert.deepEqual(index.firstPrinting.characters[0], { catalogId: fighter.catalogId, name: fighter.name, cardType: fighter.cardType, flavorText: fighter.flavorText, stats: fighter.stats, image: fighter.image });
+  const [fighter] = fighters;
+  assert.deepEqual(index.fighters[0], { catalogId: fighter.catalogId, name: fighter.name, cardType: fighter.cardType, deck: fighter.deck, flavorText: fighter.flavorText, stats: fighter.stats, image: fighter.image });
+});
+
+test("the index carries no retired First Printing card list", () => {
+  const index = buildCardIndex(readSources());
+  assert.equal(index.firstPrinting, undefined);
+  assert.deepEqual(Object.keys(index).sort(), ["fighters", "note", "schemaVersion", "secondPrinting"]);
 });
 
 test("the index is small enough for the shell", () => {

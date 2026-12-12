@@ -1,7 +1,9 @@
-// content/packs.json (collection / booster / Clearance Level proposal) stays valid against the catalog.
+// content/packs.json (collection / booster / Clearance Level proposal) stays valid against the catalog: the collectible
+// cards and booster series of the Second Printing, the shared fighters and the Second Printing's Boss Profiles.
 import assert from "node:assert/strict";
 import test from "node:test";
 import { checkPacks, loadPackInputs, validateSchema } from "../scripts/check-packs.mjs";
+import { economyCards } from "../engine/collection.mjs";
 
 const canonical = loadPackInputs();
 const fresh = () => structuredClone(canonical);
@@ -11,16 +13,19 @@ const assertFlags = (inputs, pattern) => {
   assert.ok(errors.some((error) => pattern.test(error)), `expected an error matching ${pattern}, got:\n${errors.join("\n") || "(none)"}`);
 };
 const pack = (inputs, id) => inputs.packs.packs.find((candidate) => candidate.id === id);
-const firstBooster = (inputs) => inputs.packs.packs.find((candidate) => candidate.kind === "booster");
+const firstBooster = (inputs) => inputs.series[0];
+/** The cards the economy names: fighters, Boss Profiles and the collectible cards. */
+const catalogOf = (inputs) => economyCards(inputs.packs, inputs);
 
 test("the canonical packs proposal passes every check", () => {
   assert.deepEqual(errorsOf(fresh()), []);
 });
 
-test("every collectible card is assigned to exactly one pack", () => {
-  const { packs, cards } = fresh();
-  const collectible = cards.filter((card) => packs.collection.collectibleDecks.includes(card.deck)).map((card) => card.catalogId).sort();
-  const assigned = packs.packs.flatMap((candidate) => candidate.cards.map((entry) => entry.catalogId)).sort();
+test("every collectible card is assigned to exactly one pack or series", () => {
+  const inputs = fresh();
+  const { packs, series } = inputs;
+  const collectible = catalogOf(inputs).filter((card) => packs.collection.collectibleDecks.includes(card.deck)).map((card) => card.catalogId).sort();
+  const assigned = [...packs.packs, ...series].flatMap((candidate) => candidate.cards.map((entry) => entry.catalogId)).sort();
   assert.deepEqual(assigned, collectible);
   assert.equal(packs.status, "approved");
 });
@@ -34,36 +39,46 @@ test("a card assigned twice is reported", () => {
 test("an unassigned collectible card is reported", () => {
   const inputs = fresh();
   firstBooster(inputs).cards.pop();
-  assertFlags(inputs, /is collectible but in no pack/);
+  assertFlags(inputs, /is collectible but in no pack or series/);
 });
 
-test("unknown Catalog IDs, renamed cards and non-collectible cards are reported", () => {
+test("unknown keys, renamed cards and non-collectible cards are reported", () => {
   const unknown = fresh();
-  firstBooster(unknown).cards[0].catalogId = "DDB-ATK-CORE-999";
-  assertFlags(unknown, /DDB-ATK-CORE-999 is not in content\/cards.json/);
+  pack(unknown, "orientation").cards[0].catalogId = "SP:DDB-ATK-CORE-999";
+  assertFlags(unknown, /SP:DDB-ATK-CORE-999 is not a collectible card/);
 
   const renamed = fresh();
-  firstBooster(renamed).cards[0].name = "Not The Printed Name";
-  assertFlags(renamed, /is named ".*" in cards.json/);
+  pack(renamed, "orientation").cards[0].name = "Not The Printed Name";
+  assertFlags(renamed, /is named ".*", not "Not The Printed Name"/);
 
-  const starterCard = fresh();
-  firstBooster(starterCard).cards.push({ catalogId: "DDB-STA-CORE-002", name: "Basic Body Kick" });
-  assertFlags(starterCard, /which is not collectible/);
+  const fighter = fresh();
+  firstBooster(fighter).cards.push({ catalogId: "DDB-CHR-CORE-001", name: "Auntie Parry" });
+  assertFlags(fighter, /which is not collectible/);
+
+  const bareId = fresh();
+  pack(bareId, "orientation").cards[0].catalogId = pack(bareId, "orientation").cards[0].catalogId.replace(/^SP:/, "");
+  assertFlags(bareId, /must match/);
 });
 
 test("packs carry no rarity, and every booster holds at least one pack", () => {
   const rarity = fresh();
-  firstBooster(rarity).cards[0].rarity = "common";
+  pack(rarity, "orientation").cards[0].rarity = "common";
   assertFlags(rarity, /unexpected property "rarity"/);
 
   const tiny = fresh();
   firstBooster(tiny).cards.splice(4);
   assertFlags(tiny, /fewer than one pack of 5/);
+
+  const booster = fresh();
+  booster.packs.packs.push({ ...pack(booster, "orientation"), id: "extra", kind: "booster" });
+  assertFlags(booster, /\.kind: must be one of starter/);
 });
 
 test("every Character and Boss Profile starts available or is unlocked exactly once", () => {
-  const { packs, cards } = fresh();
-  const rewards = [...packs.levelTrack.levels.flatMap((level) => level.rewards), ...packs.packs.flatMap((candidate) => candidate.completionRewards ?? [])];
+  const inputs = fresh();
+  const { packs, series } = inputs;
+  const cards = catalogOf(inputs);
+  const rewards = [...packs.levelTrack.levels.flatMap((level) => level.rewards), ...series.flatMap((candidate) => candidate.completionRewards ?? [])];
   for (const [kind, rewardKind] of [["characters", "unlock-character"], ["bosses", "unlock-boss"]]) {
     const { deck, starting } = packs.unlockables[kind];
     // A fighter marked comingSoon reserves its ID before its card exists (the level-30 examiners): counted once it exists.
@@ -91,7 +106,7 @@ test("the starting roster covers every mode", () => {
   assertFlags(fewFighters, /only 2 starting Characters; the largest roster needs 3/);
 
   const noFinalBoss = fresh();
-  const byId = new Map(noFinalBoss.cards.map((card) => [card.catalogId, card]));
+  const byId = new Map(catalogOf(noFinalBoss).map((card) => [card.catalogId, card]));
   noFinalBoss.packs.unlockables.bosses.starting = noFinalBoss.packs.unlockables.bosses.starting.filter((ref) => !byId.get(ref.catalogId).tags.includes("Final Boss"));
   assertFlags(noFinalBoss, /cannot field a different starting Boss Profile for every stage/);
 });
@@ -101,22 +116,22 @@ test("unlockEverything is the single switch that turns packs and unlocks off", (
   open.packs.unlockEverything = true;
   firstBooster(open).cards.pop();
   for (const level of open.packs.levelTrack.levels) level.rewards = level.rewards.filter((reward) => reward.kind !== "unlock-character" && reward.kind !== "unlock-boss");
-  for (const candidate of open.packs.packs) delete candidate.completionRewards;
+  for (const candidate of open.series) delete candidate.completionRewards;
+  delete open.packs.secondPrinting.mirrorCompletionRewards;
   assert.deepEqual(errorsOf(open), []);
 });
 
-test("the starter pool must play a full game and its Combos must be completable", () => {
+test("the starter pool must play a full game", () => {
   const noLowAttack = fresh();
   const orientation = pack(noLowAttack, "orientation");
-  const byId = new Map(noLowAttack.cards.map((card) => [card.catalogId, card]));
-  const coversLow = (entry) => byId.get(entry.catalogId).subtype === "Attack" && /Low|Any/.test(byId.get(entry.catalogId).zone);
+  const byId = new Map(catalogOf(noLowAttack).map((card) => [card.catalogId, card]));
+  const coversLow = (entry) => byId.get(entry.catalogId).designType === "Attack" && /Low|Any/.test(byId.get(entry.catalogId).zone);
   orientation.cards = orientation.cards.filter((entry) => !coversLow(entry));
   assertFlags(noLowAttack, /no Low Attack/);
 
-  const deadCombo = fresh();
-  const comboEntry = pack(deadCombo, "orientation").cards.find((entry) => entry.catalogId.startsWith("DDB-CMB"));
-  deadCombo.comboRequirements[comboEntry.catalogId] = { requirements: [{ kind: "currentCardMatches", family: "Attack", tags: ["No Such Tag"] }] };
-  assertFlags(deadCombo, new RegExp(`Combo ${comboEntry.catalogId} .* is guaranteed to have matches it`));
+  const fewArmor = fresh();
+  pack(fewArmor, "orientation").cards = pack(fewArmor, "orientation").cards.filter((entry) => byId.get(entry.catalogId).designType !== "Armor");
+  assertFlags(fewArmor, /has 0 Armor cards; needs at least/);
 });
 
 test("the level track and earn rules reference real modes, belts, currencies and boosters", () => {
@@ -136,9 +151,17 @@ test("the level track and earn rules reference real modes, belts, currencies and
   currency.packs.earnRules.matchResults.win = { doubloons: 1 };
   assertFlags(currency, /unknown currency "doubloons"/);
 
-  const neverUnlocked = fresh();
-  for (const level of neverUnlocked.packs.levelTrack.levels) level.rewards = level.rewards.filter((reward) => reward.pack !== "iron-wall");
-  assertFlags(neverUnlocked, /booster "iron-wall" is unlocked 0 times/);
+  // A series opens at its own unlockLevel; a track reward announces it at that level, at most once, and names a series.
+  const wrongLevel = fresh();
+  const announced = wrongLevel.packs.levelTrack.levels.find((level) => level.rewards.some((reward) => reward.kind === "unlock-booster"));
+  const reward = announced.rewards.find((candidate) => candidate.kind === "unlock-booster");
+  wrongLevel.packs.levelTrack.levels[announced.level].rewards.push({ ...reward });
+  assertFlags(wrongLevel, new RegExp(`"${reward.pack}" opens at level ${announced.level} \\(its unlockLevel\\), not here`));
+  assertFlags(wrongLevel, new RegExp(`booster "${reward.pack}" is opened 2 times`));
+
+  const unknownSeries = fresh();
+  unknownSeries.packs.levelTrack.levels[0].rewards.push({ kind: "unlock-booster", pack: "iron-wall" });
+  assertFlags(unknownSeries, /"iron-wall" is not a booster/);
 });
 
 test("the schema rejects unknown properties and the checker rejects unknown schema keywords", () => {

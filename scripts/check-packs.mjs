@@ -1,16 +1,17 @@
 #!/usr/bin/env node
-// Validates content/packs.json: its schema shape, pack membership against content/cards.json,
-// starting and unlockable Characters and Bosses, starter-pool health, Combo coherence, earn rules
-// and the Clearance Level track. Run directly (`npm run packs:check`) or import checkPacks() in tests.
+// Validates content/packs.json: its schema shape, pack and series membership against the collectible cards
+// (content/editions/second-printing/collectible.json, "SP:" keys; the series are content/editions/second-printing/
+// series.json), starting and unlockable Characters (content/cards.json) and Boss Profiles (the Second Printing's,
+// content/editions/second-printing/runtime.json), starter-pool health, earn rules and the Clearance Level track.
+// No First Printing Technique or Item card is read. Run directly (`npm run packs:check`) or import checkPacks() in tests.
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { stepMatches } from "../engine/combo-runtime.mjs";
+import { economyCards } from "../engine/collection.mjs";
 
 const ZONES = ["High", "Mid", "Low"];
 const SCHEMA_KEYWORDS = new Set(["$ref", "type", "const", "enum", "minLength", "pattern", "minimum", "maximum", "exclusiveMinimum", "minItems", "uniqueItems", "items", "required", "properties", "additionalProperties"]);
 const SCHEMA_METADATA_KEYWORDS = new Set(["$schema", "$id", "$defs", "title", "description", "$comment"]);
-const CARD_MATCHING_REQUIREMENTS = new Set(["orderedSequence", "currentCardMatches", "priorCardMatches", "equippedCardMatches", "playedCardHistory"]);
 
 export function loadPackInputs(root = resolve(dirname(fileURLToPath(import.meta.url)), "..")) {
   const readJson = (path) => JSON.parse(readFileSync(resolve(root, path), "utf8"));
@@ -18,8 +19,11 @@ export function loadPackInputs(root = resolve(dirname(fileURLToPath(import.meta.
     packs: readJson("content/packs.json"),
     stamps: readJson("content/card-stamps.json"),
     schema: readJson("content/packs.schema.json"),
-    cards: readJson("content/cards.json").cards,
-    comboRequirements: readJson("content/combo-requirements.json").cards,
+    /** The shared fighters (Characters) live in content/cards.json; nothing else is read from it. */
+    fighters: readJson("content/cards.json").cards,
+    printed: readJson("content/editions/second-printing/runtime.json").cards,
+    collectible: readJson("content/editions/second-printing/collectible.json").cards,
+    series: readJson("content/editions/second-printing/series.json").series,
     game: readJson("content/dojo-game.json"),
     modes: readJson("content/modes.json").modes,
     cosmetics: readJson("content/cosmetics.json"),
@@ -84,22 +88,27 @@ const countBy = (items, keyOf) => items.reduce((counts, item) => counts.set(keyO
 const duplicates = (values) => [...countBy(values, (value) => value)].filter(([, count]) => count > 1).map(([value]) => value);
 const cardZones = (card) => (String(card.zone).trim() === "Any" ? ZONES : String(card.zone ?? "").split(/,\s*/).filter((zone) => ZONES.includes(zone)));
 
+/** A card's family: its `subtype`, or a collectible card's `designType`. */
+const familyOf = (card) => card.subtype ?? card.designType;
+
 function context(inputs) {
-  const { packs, cards } = inputs;
+  const { packs } = inputs;
+  // The economy's own catalog (engine/collection.mjs economyCards): fighters, Boss Profiles and the collectible cards.
+  const cards = economyCards(packs, { fighters: inputs.fighters, printed: inputs.printed, collectible: inputs.collectible });
   const cardsById = new Map(cards.map((card) => [card.catalogId, card]));
   const collectible = cards.filter((card) => packs.collection.collectibleDecks.includes(card.deck));
-  const packById = new Map(packs.packs.map((pack) => [pack.id, pack]));
+  // Every pack and series a card can come from: packs.json's packs and the booster series.
+  const sources = [...packs.packs, ...inputs.series.map((entry) => ({ ...entry, kind: "booster" }))];
+  const packById = new Map(sources.map((pack) => [pack.id, pack]));
   const everyProfilePacks = packs.packs.filter((pack) => pack.kind === "starter" && pack.grant === "every-profile");
   const cardsOf = (pack) => pack.cards.map((entry) => cardsById.get(entry.catalogId)).filter(Boolean);
-  const starterDeck = (inputs.game.definition.starterDeck ?? []).map((entry) => cardsById.get(entry.catalogId)).filter(Boolean);
-  const alwaysOwned = [...starterDeck, ...everyProfilePacks.flatMap(cardsOf)];
-  return { ...inputs, cardsById, collectible, packById, everyProfilePacks, cardsOf, alwaysOwned };
+  return { ...inputs, cards, cardsById, collectible, sources, packById, everyProfilePacks, cardsOf };
 }
 
 function checkUniqueIds(ctx, fail) {
   const { packs } = ctx;
   const groups = {
-    pack: packs.packs, currency: packs.earnRules.currencies,
+    "pack or series": ctx.sources, currency: packs.earnRules.currencies,
     diploma: packs.levelTrack.diplomas, "match pool": packs.collection.matchPools, bonus: packs.earnRules.bonuses,
   };
   for (const [label, items] of Object.entries(groups)) for (const id of duplicates(items.map((item) => item.id))) fail(`duplicate ${label} id "${id}"`);
@@ -109,9 +118,11 @@ function checkCollection(ctx, fail) {
   const { packs, cards, game } = ctx;
   const { collectibleDecks, alwaysAvailableDecks, unlockableDecks, matchPools } = packs.collection;
   if (packs.rulesVersion !== game.rulesVersion) fail(`rulesVersion ${packs.rulesVersion} does not match content/dojo-game.json (${game.rulesVersion})`);
+  // The economy's catalog holds the collectible and unlockable decks; the always-available decks are dealt by the
+  // printing and never collected, so they are only classified here.
   const catalogDecks = new Set(cards.map((card) => card.deck));
   const classified = [...collectibleDecks, ...alwaysAvailableDecks, ...unlockableDecks];
-  for (const deck of classified) if (!catalogDecks.has(deck)) fail(`unknown deck "${deck}"`);
+  for (const deck of [...collectibleDecks, ...unlockableDecks]) if (!catalogDecks.has(deck)) fail(`unknown deck "${deck}"`);
   for (const deck of duplicates(classified)) fail(`deck "${deck}" is listed under more than one of collectible, always available and unlockable`);
   for (const deck of catalogDecks) if (!classified.includes(deck)) fail(`deck "${deck}" is not listed as collectible, always available or unlockable`);
   const unlockableKinds = Object.values(packs.unlockables).map((kind) => kind.deck);
@@ -125,8 +136,9 @@ function checkCollection(ctx, fail) {
 
 function checkBoosterSizes(ctx, fail) {
   const { cardsPerPack } = ctx.packs.boosterRules;
-  for (const pack of ctx.packs.packs.filter((candidate) => candidate.kind === "booster")) {
-    if (pack.cards.length < cardsPerPack) fail(`booster "${pack.id}" has ${pack.cards.length} cards, fewer than one pack of ${cardsPerPack}`);
+  for (const pack of ctx.sources.filter((candidate) => candidate.kind === "booster")) {
+    const size = pack.boosterRules?.cardsPerPack ?? cardsPerPack;
+    if (pack.cards.length < size) fail(`booster "${pack.id}" has ${pack.cards.length} cards, fewer than one pack of ${size}`);
   }
 }
 
@@ -143,12 +155,12 @@ function checkFoilOrders(ctx, fail) {
 
 function checkMembership(ctx, fail) {
   const { packs, cardsById, collectible } = ctx;
-  const entries = packs.packs.flatMap((pack) => pack.cards.map((entry) => ({ ...entry, pack })));
+  const entries = ctx.sources.flatMap((pack) => pack.cards.map((entry) => ({ ...entry, pack })));
   for (const entry of entries) {
     const card = cardsById.get(entry.catalogId);
     const where = `${entry.pack.id}: ${entry.catalogId}`;
-    if (!card) { fail(`${where} is not in content/cards.json`); continue; }
-    if (card.name !== entry.name) fail(`${where} is named "${card.name}" in cards.json, not "${entry.name}"`);
+    if (!card) { fail(`${where} is not a collectible card (content/editions/second-printing/collectible.json)`); continue; }
+    if (card.name !== entry.name) fail(`${where} is named "${card.name}", not "${entry.name}"`);
     if (!packs.collection.collectibleDecks.includes(card.deck)) fail(`${where} is in ${card.deck}, which is not collectible`);
   }
   for (const id of duplicates(entries.map((entry) => entry.catalogId))) {
@@ -156,19 +168,17 @@ function checkMembership(ctx, fail) {
   }
   if (packs.unlockEverything) return;
   const assigned = new Set(entries.map((entry) => entry.catalogId));
-  for (const card of collectible) if (!assigned.has(card.catalogId)) fail(`${card.catalogId} (${card.name}) is collectible but in no pack`);
+  for (const card of collectible) if (!assigned.has(card.catalogId)) fail(`${card.catalogId} (${card.name}) is collectible but in no pack or series`);
 }
 
 function checkPackFields(ctx, fail) {
-  const knownBuildPaths = new Set(ctx.cards.flatMap((card) => card.buildPaths ?? []));
-  for (const pack of ctx.packs.packs) {
+  for (const pack of ctx.sources) {
     if (pack.kind === "starter" && !pack.grant) fail(`starter pack "${pack.id}" needs a grant`);
     if (pack.kind === "booster" && pack.grant) fail(`booster "${pack.id}" cannot have a grant`);
     for (const { reward, where } of completionRewardsOf(pack)) {
       if (pack.kind !== "booster") fail(`starter pack "${pack.id}" cannot have a completion reward`);
       checkReward(ctx, reward, where, fail);
     }
-    for (const path of pack.themeBuildPaths) if (!knownBuildPaths.has(path)) fail(`pack "${pack.id}" theme build path "${path}" is used by no card`);
   }
 }
 
@@ -176,37 +186,14 @@ function checkStarterPool(ctx, fail) {
   const minimum = ctx.packs.collection.minimumStarterPool;
   const starterPool = ctx.everyProfilePacks.flatMap(ctx.cardsOf);
   if (!ctx.everyProfilePacks.length) fail("no starter pack is granted to every profile");
-  const bySubtype = countBy(starterPool, (card) => card.subtype);
+  const bySubtype = countBy(starterPool, familyOf);
   for (const [subtype, needed] of Object.entries(minimum.subtypes)) {
     const have = bySubtype.get(subtype) ?? 0;
     if (have < needed) fail(`every-profile starter pool has ${have} ${subtype} cards; needs at least ${needed}`);
   }
-  const zonesCovered = (subtype) => new Set(starterPool.filter((card) => card.subtype === subtype).flatMap(cardZones));
+  const zonesCovered = (subtype) => new Set(starterPool.filter((card) => familyOf(card) === subtype).flatMap(cardZones));
   for (const zone of minimum.attackZones) if (!zonesCovered("Attack").has(zone)) fail(`every-profile starter pool has no ${zone} Attack`);
   for (const zone of minimum.defenseZones) if (!zonesCovered("Defense").has(zone)) fail(`every-profile starter pool has no Defense covering ${zone}`);
-}
-
-const cardSatisfiesStep = (step, card) => (cardZones(card).length ? cardZones(card) : [""]).some((zone) => stepMatches(step, card, zone));
-
-function unsatisfiedRequirement(requirements, available) {
-  for (const requirement of requirements) {
-    const steps = CARD_MATCHING_REQUIREMENTS.has(requirement.kind) ? requirement.steps ?? [requirement] : requirement.tag ? [{ tags: [requirement.tag] }] : [];
-    const missing = steps.find((step) => !available.some((card) => cardSatisfiesStep(step, card)));
-    if (missing) return { requirement, step: missing };
-  }
-  return null;
-}
-
-function checkComboCoherence(ctx, fail) {
-  for (const pack of ctx.packs.packs) {
-    const available = pack.grant === "every-profile" ? ctx.alwaysOwned : [...ctx.alwaysOwned, ...ctx.cardsOf(pack)];
-    for (const card of ctx.cardsOf(pack).filter((candidate) => candidate.deck === "Combo Deck")) {
-      const requirements = ctx.comboRequirements[card.catalogId]?.requirements;
-      if (!requirements) { fail(`${pack.id}: ${card.catalogId} has no entry in content/combo-requirements.json`); continue; }
-      const gap = unsatisfiedRequirement(requirements, available);
-      if (gap) fail(`${pack.id}: Combo ${card.catalogId} (${card.name}) needs ${JSON.stringify(gap.step)} for "${gap.requirement.kind}", but no card a player who owns this pack is guaranteed to have matches it`);
-    }
-  }
 }
 
 function checkEarnRules(ctx, fail) {
@@ -248,10 +235,13 @@ function checkLevelTrack(ctx, fail) {
   });
   const rewards = trackRewards(ctx.packs);
   rewards.forEach(({ reward, where }) => checkReward(ctx, reward, where, fail));
-  const unlocks = rewards.filter(({ reward }) => reward.kind === "unlock-booster").map(({ reward }) => reward.pack);
-  for (const pack of ctx.packs.packs.filter((candidate) => candidate.kind === "booster")) {
-    const times = unlocks.filter((id) => id === pack.id).length;
-    if (times !== 1) fail(`booster "${pack.id}" is unlocked ${times} times by the level track; expected exactly once`);
+  // A series opens at its own unlockLevel (series.json); a track reward announces it, at most once and at that level.
+  const unlocks = rewards.filter(({ reward }) => reward.kind === "unlock-booster");
+  for (const pack of ctx.sources.filter((candidate) => candidate.kind === "booster")) {
+    const announced = unlocks.filter(({ reward }) => reward.pack === pack.id);
+    if (announced.length > 1) fail(`booster "${pack.id}" is opened ${announced.length} times by the level track; expected at most once`);
+    for (const { where, position } of announced) if (position !== pack.unlockLevel) fail(`${where}: "${pack.id}" opens at level ${pack.unlockLevel} (its unlockLevel), not here`);
+    if (!announced.length && !Number.isInteger(pack.unlockLevel)) fail(`booster "${pack.id}" has no unlockLevel and no level-track reward opens it`);
   }
   checkForgeSlots(levels, fail);
   checkModes(ctx, rewards, fail);
@@ -266,10 +256,10 @@ const trackRewards = (packs) => [
   ...packs.levelTrack.afterFinalLevel.rewards.map((reward) => ({ reward, where: "afterFinalLevel" })),
 ];
 
-const allRewards = (packs) => [
-  ...trackRewards(packs),
-  ...packs.packs.flatMap(completionRewardsOf),
-  ...(packs.secondPrinting?.mirrorCompletionRewards ?? []).map((reward) => ({ reward, where: "secondPrinting mirrorCompletionRewards" })),
+const allRewards = (ctx) => [
+  ...trackRewards(ctx.packs),
+  ...ctx.sources.flatMap(completionRewardsOf),
+  ...(ctx.packs.secondPrinting?.mirrorCompletionRewards ?? []).map((reward) => ({ reward, where: "secondPrinting mirrorCompletionRewards" })),
 ];
 
 /** A series' completion rewards: its list, or the single reward older files carry. */
@@ -345,8 +335,8 @@ function checkReward(ctx, reward, where, fail) {
 
 function checkCardRef(ctx, ref, deck, where, fail) {
   const card = ctx.cardsById.get(ref.catalogId);
-  if (!card) return fail(`${where}: ${ref.catalogId} is not in content/cards.json`);
-  if (card.name !== ref.name) fail(`${where}: ${ref.catalogId} is named "${card.name}" in cards.json, not "${ref.name}"`);
+  if (!card) return fail(`${where}: ${ref.catalogId} is not a known fighter or Boss Profile`);
+  if (card.name !== ref.name) fail(`${where}: ${ref.catalogId} is named "${card.name}", not "${ref.name}"`);
   if (card.deck !== deck) fail(`${where}: ${ref.catalogId} is in ${card.deck}, not ${deck}`);
 }
 
@@ -354,7 +344,7 @@ function checkCardRef(ctx, ref, deck, where, fail) {
 // and the starting sets are enough to play every mode.
 function checkUnlockables(ctx, fail) {
   const { unlockables } = ctx.packs;
-  const rewards = allRewards(ctx.packs);
+  const rewards = allRewards(ctx);
   for (const [kind, entry] of Object.entries(unlockables)) {
     entry.starting.forEach((ref) => checkCardRef(ctx, ref, entry.deck, `unlockables.${kind}.starting`, fail));
     const unlockKind = Object.keys(UNLOCK_KINDS).find((rewardKind) => UNLOCK_KINDS[rewardKind] === kind);
@@ -389,11 +379,11 @@ function hasDistinctAssignment(candidatesPerSlot, used = new Set(), slot = 0) {
 }
 
 function summarize(ctx) {
-  return ctx.packs.packs.map((pack) => ({
+  return ctx.sources.map((pack) => ({
     id: pack.id,
     kind: pack.kind,
     cards: pack.cards.length,
-    subtypes: Object.fromEntries(countBy(ctx.cardsOf(pack), (card) => card.subtype)),
+    subtypes: Object.fromEntries(countBy(ctx.cardsOf(pack), familyOf)),
     completionReward: completionRewardsOf(pack).find(({ reward }) => reward.kind === "unlock-character")?.reward.name ?? null,
   }));
 }
@@ -405,7 +395,7 @@ export function checkPacks(inputs) {
   const ctx = context(inputs);
   const errors = [];
   const fail = (message) => errors.push(message);
-  for (const check of [checkUniqueIds, checkCollection, checkBoosterSizes, checkFoilOrders, checkMembership, checkPackFields, checkUnlockables, checkStarterPool, checkComboCoherence, checkEarnRules, checkLevelTrack]) check(ctx, fail);
+  for (const check of [checkUniqueIds, checkCollection, checkBoosterSizes, checkFoilOrders, checkMembership, checkPackFields, checkUnlockables, checkStarterPool, checkEarnRules, checkLevelTrack]) check(ctx, fail);
   return { errors, summary: summarize(ctx) };
 }
 
@@ -419,8 +409,8 @@ function main() {
   }
   const collectible = summary.reduce((total, pack) => total + pack.cards, 0);
   const { characters, bosses } = inputs.packs.unlockables;
-  console.log(`content/packs.json (${inputs.packs.status}) is valid: ${summary.length} packs, ${collectible} collectible cards each assigned once; ${characters.starting.length} starting Characters, ${bosses.starting.length} starting Boss Profiles.`);
-  for (const pack of summary) console.log(`  ${pack.kind.padEnd(8)} ${pack.id.padEnd(18)} ${String(pack.cards).padStart(3)} cards${pack.completionReward ? `  completion: ${pack.completionReward}` : ""}`);
+  console.log(`content/packs.json (${inputs.packs.status}) is valid: ${summary.length} packs and series, ${collectible} collectible cards each assigned once; ${characters.starting.length} starting Characters, ${bosses.starting.length} starting Boss Profiles.`);
+  for (const pack of summary) console.log(`  ${pack.kind.padEnd(8)} ${pack.id.padEnd(32)} ${String(pack.cards).padStart(3)} cards${pack.completionReward ? `  completion: ${pack.completionReward}` : ""}`);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

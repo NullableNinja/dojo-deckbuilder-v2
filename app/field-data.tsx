@@ -1,7 +1,7 @@
 // Field Data in a card's Dossier: what thousands of seeded bot games on the real engine say about the card
 // (app/data/field-data-second-printing.json, made by scripts/field-data.mjs). Bots, not people, so it reads as a lead,
 // not a verdict.
-import { FIRST_PRINTING_CHARACTERS } from "./card-index.ts";
+import { FIGHTER_CARDS } from "./card-index.ts";
 import { FIELD_DATA, fieldEntry } from "./field-data-files.ts";
 import { SECOND_PRINTING_CARDS } from "./search-second-printing.ts";
 import "./field-data.css";
@@ -10,7 +10,7 @@ const DATA = FIELD_DATA;
 const percent = (value: number) => `${Math.round(value * 100)}%`;
 /** A card the data names (a pairing) by its current name; a fighter (best with) by the roster's. */
 const CARD_NAMES = new Map(SECOND_PRINTING_CARDS.map((card) => [card.sourceCatalogId, card.name]));
-const FIGHTER_NAMES = new Map(FIRST_PRINTING_CHARACTERS.map((fighter) => [fighter.catalogId, fighter.name]));
+const FIGHTER_NAMES = new Map(FIGHTER_CARDS.map((fighter) => [fighter.catalogId, fighter.name]));
 const cardName = (id: string | null | undefined) => (id && CARD_NAMES.get(id)) || "—";
 const fighterName = (id: string | null | undefined) => (id && FIGHTER_NAMES.get(id)) || "—";
 

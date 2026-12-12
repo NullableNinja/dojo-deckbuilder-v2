@@ -1,5 +1,6 @@
 // Supporting the game (app/support.ts, app/support-links.tsx; the owner, Dec 12: "Buy me a coffee ... easily stumbled
-// across"). Only a buymeacoffee.com page is used; while none is set every entry is hidden. Plain links, no script,
+// across"). Only a buymeacoffee.com page is used; while none is set every entry is hidden. The owner's page
+// (Dec 12) is https://buymeacoffee.com/nullableninja, so every entry shows. Plain links, no script,
 // no tracking, no policy change. The Home slip is gentle: never the first visit, after a few matches, once a fortnight.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -19,7 +20,7 @@ test("only a Buy Me a Coffee page counts; anything else (or nothing) hides every
   }
   const json = JSON.parse(read("content/support.json"));
   assert.equal(SUPPORT_URL, coffeeUrl(json.buyMeACoffeeUrl), "the build reads content/support.json");
-  if (!json.buyMeACoffeeUrl) assert.equal(SUPPORT_URL, null, "empty for now: hidden until the owner sends the page");
+  assert.equal(SUPPORT_URL, "https://buymeacoffee.com/nullableninja", "the owner's page (Dec 12): every entry shows");
 });
 
 test("every entry is gated on the support page: the Desk, the ID card, the Field Manual, Home and search", () => {

@@ -8,21 +8,22 @@ import { loadSecondPrintingGameData } from "../engine/rules-loader.mjs";
 import { SecondPrintingGame } from "../engine/second-printing-game.mjs";
 import { SecondPrintingBossGame } from "../engine/second-printing-boss.mjs";
 import { replayGame, replayMatches } from "../engine/replay.mjs";
-import { createEconomy } from "../engine/collection.mjs";
 import { pooledDecks } from "../engine/table-options.mjs";
 import { EngineSession } from "../app/engine-session.ts";
+import { loadEconomy } from "../scripts/economy-inputs.mjs";
 
 const data = await loadSecondPrintingGameData();
 const packs = JSON.parse(readFileSync(new URL("../content/packs.json", import.meta.url), "utf8"));
-const economy = createEconomy(packs, data.cards);
+const economy = loadEconomy();
 const recruit = economy.newCareer({ profileId: "pool-test", createdAt: "2026-11-27T00:00:00Z", rngSeed: 99 });
-// The career catalog still names a few First Printing-only cards; the Second Printing pools only the cards it deals.
-const recruitPool = economy.resolveMatchPool([economy.manifest(recruit)]).filter((id) => data.byId.has(id));
+// A career owns collection keys ("SP:" + catalog ID); the Second Printing deals by catalog ID and pools only the cards it deals.
+const prefix = packs.secondPrinting.keyPrefix;
+const recruitPool = economy.resolveMatchPool([economy.manifest(recruit)]).map((key) => (key.startsWith(prefix) ? key.slice(prefix.length) : key)).filter((id) => data.byId.has(id)).sort();
 const poolSet = new Set(recruitPool);
 const pooled = new Set(pooledDecks(data.definition));
 const fighters = data.cards.filter((card) => card.cardType === "Character");
 const allIds = (cards) => cards.map((card) => card.catalogId);
-const tableCards = (game) => [...game.market, ...game.marketDeck, ...game.comboDeck, ...game.locationDeck, ...(game.currentLocation ? [game.currentLocation] : [])];
+const tableCards = (game) => [...game.market, ...game.marketDeck, ...game.locationDeck, ...(game.currentLocation ? [game.currentLocation] : [])];
 
 test("the cardPool option is declared canonically and pools the collectible decks plus Boss Profiles", () => {
   const option = data.definition.tableOptions.find((entry) => entry.id === "cardPool");
@@ -39,13 +40,11 @@ test("without a pool the setup and the game are exactly as before", () => {
   assert.deepEqual(allIds(explicitNull.marketDeck), allIds(plain.marketDeck));
 });
 
-test("a pool builds the Market, Combo and Location decks only from pooled cards", () => {
+test("a pool builds the Market and Location decks only from pooled cards", () => {
   const game = new SecondPrintingGame(data, { seed: 4, mode: "standard-clash", players: 2, table: { cardPool: recruitPool } });
   const cards = tableCards(game);
   assert.ok(cards.length > 0);
   for (const card of cards) assert.ok(!pooled.has(card.deck) || poolSet.has(card.catalogId), `${card.catalogId} is in the pool`);
-  const ownedCombos = recruitPool.filter((id) => data.byId.get(id)?.deck === "Combo Deck");
-  assert.equal(game.comboDeck.length, ownedCombos.length);
   assert.equal(game.market.length, data.definition.economy.market.rowSize);
 });
 

@@ -9,7 +9,7 @@ import { withEdition } from "../app/editions.ts";
 import { EngineSession } from "../app/engine-session.ts";
 import { parseRoute, serializeRoute } from "../app/routing.ts";
 import { MATCH_EVENTS } from "../app/match-events.ts";
-import { createEconomy } from "../engine/collection.mjs";
+import { loadEconomy } from "../scripts/economy-inputs.mjs";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 const OFF = withSwitch(false);
@@ -102,8 +102,7 @@ test("the Card Library has one set of cards; older #cards addresses still parse 
 
 test("no Clearance Level clears the retired First Printing for play (cut-over M11)", () => {
   const packs = JSON.parse(read("content/packs.json"));
-  const cards = JSON.parse(read("app/data/cards.json")).cards;
-  const economy = createEconomy(packs, cards);
+  const economy = loadEconomy({ packs, stamps: null });
   assert.equal(economy.editionUnlockLevel("first-printing"), null);
   assert.ok(packs.levelTrack.levels.every((entry) => entry.rewards.every((reward) => reward.kind !== "unlock-edition")));
 });

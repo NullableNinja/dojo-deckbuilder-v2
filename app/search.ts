@@ -1,4 +1,4 @@
-import { FIRST_PRINTING_CHARACTERS as FIGHTERS } from "./card-index.ts";
+import { FIGHTER_CARDS as FIGHTERS } from "./card-index.ts";
 import { SUPPORT_URL } from "./support";
 import { searchSecondPrinting, searchSecondPrintingSeries, secondPrintingSeriesOf, seriesShortName } from "./search-second-printing.ts";
 // The rulebook itself, not app/canonical-presentation.ts (which also reads the card database for its starter examples).

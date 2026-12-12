@@ -6,6 +6,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { createEconomy } from "../engine/collection.mjs";
+import { loadEconomyInputs } from "../scripts/economy-inputs.mjs";
 import { createShop, shopProblems } from "../engine/shop.mjs";
 import { createCareerStore, exportCode, normalizeState, parseCode } from "../app/career.ts";
 import { claimCelebrations, markCelebrated, CELEBRATED_KEY } from "../app/series-celebration.ts";
@@ -14,16 +15,15 @@ import { tallySeries } from "../app/series-progress.ts";
 import { SAVE_RECORDS } from "../app/save-manifest.ts";
 
 const readJson = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
-const packs = readJson("../content/packs.json");
+const { packs, cards, options } = loadEconomyInputs();
 const shopJson = readJson("../content/shop.json");
 const cosmetics = readJson("../content/cosmetics.json");
-const cards = [...readJson("../app/data/cards.json").cards, ...readJson("../content/editions/second-printing/collectible.json").cards];
-const economy = createEconomy(packs, cards);
+const economy = createEconomy(packs, cards, null, options);
 const shop = createShop(shopJson, economy);
 const TICKET = "booster-ticket";
 const SHEET = "foil-sheet";
 const fresh = (rngSeed = 7, profileId = `profile-${rngSeed}`) => economy.newCareer({ profileId, createdAt: "2026-12-11T09:00:00Z", rngSeed });
-const firstSeries = (state) => economy.seriesStatus(state).find((series) => series.unlocked && series.edition === "first-printing");
+const firstSeries = (state) => economy.seriesStatus(state).find((series) => series.unlocked);
 const seriesCards = (seriesId) => economy.boosters.find((pack) => pack.id === seriesId).cards.map((entry) => entry.catalogId);
 const sheetsFor = (seriesId) => economy.seriesStatus(fresh()).find((series) => series.id === seriesId).rewards.filter((reward) => reward.kind === SHEET).reduce((sum, reward) => sum + reward.count, 0);
 
@@ -52,8 +52,9 @@ test("booster contents are unchanged for the same seed and serial (200 seeded pr
       state = opened.state;
     }
   }
-  // Recorded from the engine before this workstream changed it: the packs a profile gets never move.
-  assert.equal(hash.digest("hex"), "8cad4afc2272052c0b0e5847048c5de2671fc7faa7e50cdadaae04d2ee3dc484");
+  // The packs a profile gets never move. Recorded at cut-over M13 (the economy stopped reading First Printing cards),
+  // equal to what the app's economy dealt before it from the same series (the First Printing boosters left).
+  assert.equal(hash.digest("hex"), "bccfe17353b7b0100ad23fb14d4f8b844214b1fd139a9e7cc5cff7eac8661ae2");
 });
 
 test("the same seed and serial deal the same cards and the same foils", () => {
@@ -100,14 +101,18 @@ test("the collection engine and the shop never name a card", () => {
 
 // ---- Series rewards ------------------------------------------------------------------------------
 
-test("every booster series pays a list of rewards, and Second Printing series pay too", () => {
+test("every booster series pays a list of rewards, and a retired booster a career completed still pays what it earned", () => {
   const series = economy.seriesStatus(fresh());
-  assert.ok(series.length >= 16);
+  assert.equal(series.filter((entry) => !entry.retired).length, options.secondPrintingSeries.series.length);
   for (const entry of series) assert.ok(entry.rewards.some((reward) => reward.kind === "gold-star"), `${entry.id} pays a Gold Star`);
-  for (const entry of series.filter((candidate) => candidate.edition === "first-printing")) {
+  const retired = series.filter((candidate) => candidate.retired);
+  assert.equal(retired.length, options.migration.retiredSeries.length);
+  for (const entry of retired) {
+    assert.equal(entry.unlocked, false, `${entry.id} is never opened again`);
+    assert.equal(entry.complete, false, `${entry.id} is complete for nobody who never opened it`);
     assert.ok(entry.completionReward?.kind === "unlock-character", `${entry.id} still pays its fighter`);
     const title = entry.rewards.find((reward) => reward.kind === "title");
-    assert.ok(cosmetics.titles.some((item) => item.id === title?.id && item.series === entry.id), `${entry.id}'s title is in the Wardrobe and unlocks with the series`);
+    assert.ok(cosmetics.titles.some((item) => item.id === title?.id && item.series === entry.successor), `${entry.id}'s title is in the Wardrobe and unlocks with the series it became (${entry.successor})`);
   }
 });
 
@@ -156,12 +161,27 @@ test("merging a career that completed a series into one that did not pays nothin
 test("Gold Stars and titles from a series are derived from completion, so they never double", () => {
   const series = firstSeries(fresh()).id;
   const done = fileSeries(fresh(), series);
-  const tally = tallySeries(economy.seriesStatus(done));
-  assert.ok(tally.complete.has(series));
-  const title = COSMETICS.title.find((item) => item.series === series);
+  assert.ok(tallySeries(economy.seriesStatus(done)).complete.has(series));
+  assert.equal(economy.mergeCareers(done, done).claimedSeries.filter((id) => id === series).length, 1);
+  // The series titles name the Second Printing series (content/cosmetics.json): a career that completed one earns its
+  // title, and a career that completed the retired First Printing booster it replaced before the switch (its plain IDs
+  // opened) keeps it, with no First Printing card data.
+  const retired = options.migration.retiredSeries[0];
+  const title = COSMETICS.title.find((item) => item.series === retired.series);
+  assert.ok(title, `${retired.series} has a series title`);
+  const finisher = fileSeries(fresh(), retired.series);
+  assert.equal(isUnlocked(title, 1, { solved: 0, clean: 0 }, { ledger: 0 }, tallySeries(economy.seriesStatus(finisher))), true, "finishing the series earns its title");
+  const veteran = economy.settle({ ...fresh(), opened: [...fresh().opened, ...retired.cards] }).state;
+  const tally = tallySeries(economy.seriesStatus(veteran));
+  assert.ok(tally.complete.has(retired.id));
+  assert.equal(tally.complete.has(retired.series), true, "the retired booster counts as the series it became");
   assert.equal(isUnlocked(title, 1, { solved: 0, clean: 0 }, { ledger: 0 }, tally), true);
   assert.equal(isUnlocked(title, 1, { solved: 0, clean: 0 }, { ledger: 0 }, tallySeries(economy.seriesStatus(fresh()))), false);
-  assert.equal(economy.mergeCareers(done, done).claimedSeries.filter((id) => id === series).length, 1);
+});
+
+test("every series title names a booster series the economy offers", () => {
+  const offered = new Set(economy.boosters.map((pack) => pack.id));
+  for (const item of COSMETICS.title.filter((entry) => entry.series !== undefined)) assert.ok(offered.has(item.series), `${item.id} names ${item.series}`);
 });
 
 test("the collection score adds up from data", () => {

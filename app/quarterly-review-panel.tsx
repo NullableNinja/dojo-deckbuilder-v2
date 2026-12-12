@@ -116,7 +116,7 @@ export function QuarterlyReview() {
       <details className="qr-details">
         <summary>Review briefing</summary>
         <p className="qr-briefing">{review.briefing}</p>
-        <p>The Manager carries {reviewCardName(review.equipment, review.edition) ?? "something heavy"}. Your agent fights on its own, and you call the plan every {COACHING.every} rounds. Your score is the damage you deal before you go down. Milestones pay once a week.</p>
+        <p>The Manager carries {reviewCardName(review.equipment) ?? "something heavy"}. Your agent fights on its own, and you call the plan every {COACHING.every} rounds. Your score is the damage you deal before you go down. Milestones pay once a week.</p>
       </details>
     </div>
     {attempt && <BoutReelDialog beats={attempt.beats} start={attempt.start} place={REVIEW.title} cardName={cardName} onClose={close}
