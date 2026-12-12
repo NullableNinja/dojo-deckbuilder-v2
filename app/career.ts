@@ -20,6 +20,7 @@ import { readPaidTimeOff } from "../engine/paid-time-off.mjs";
 import { saveStorage } from "./save-store.ts";
 import { SAVE_PREFIX } from "./save-manifest.ts";
 import { modesEvidenced } from "./mode-unlocks.ts";
+import secondPrintingSeries from "../content/editions/second-printing/series.json" with { type: "json" };
 
 export const CAREER_KEY = "dojo-deckbuilder-v2:paper-fu-career-v1";
 export const CAREER_BACKUP_KEY = "dojo-deckbuilder-v2:paper-fu-career-v1-backup";
@@ -41,6 +42,8 @@ export type CareerState = {
   foils?: string[];
   /** Card stamps (content/card-stamps.json): plays and wins per card, by usage key. */
   usage?: Record<string, { plays: number; wins: number }>;
+  /** Set once the one-collection migration ran (engine/collection.mjs COLLECTION_MIGRATION): it never runs twice. */
+  collectionMigration?: { version: number; added: number; foils: number; renamed: number };
   packHistory: PackRecord[];
   wallet: Wallet;
   /** Merit that counted toward the Clearance Level (packs.json earnRules.clearance): the level is read from this. */
@@ -163,6 +166,8 @@ export type Economy = {
   diplomaFor(level: number): Diploma;
   pendingKitChoices(state: CareerState): number;
   ownedCards(state: CareerState): Set<string>;
+  /** The one-collection migration (cut-over M10): written and tested, run by the switch (M11). Idempotent. */
+  migrateToOneCollection(state: CareerState): { state: CareerState; summary: { already: boolean; added: string[]; foils: string[]; stamps: string[]; renamed: { catalogId: string; from: string; to: string }[] } };
   seriesStatus(state: CareerState): SeriesStatus[];
   unlockedRoster(state: CareerState): { characters: Set<string>; bosses: Set<string> };
   editionUnlockLevel(edition: string): number | null;
@@ -224,7 +229,7 @@ export type FieldRunFiling = { runId: string; floorsCleared: number; passed: boo
 
 type CatalogCard = { catalogId: string; deck: string; subtype?: string; zone?: string; name: string };
 // The Second Printing is collected too: its cards (keys "SP:" + catalog ID) fill the mirror booster series.
-export const economy = createEconomy(packsJson, [...(cardsJson as unknown as { cards: CatalogCard[] }).cards, ...(secondPrintingCollectible as unknown as { cards: CatalogCard[] }).cards], cardStamps) as Economy;
+export const economy = createEconomy(packsJson, [...(cardsJson as unknown as { cards: CatalogCard[] }).cards, ...(secondPrintingCollectible as unknown as { cards: CatalogCard[] }).cards], cardStamps, { secondPrintingSeries }) as Economy;
 export const TICKET = "booster-ticket";
 export const STUB = "ticket-stub";
 
