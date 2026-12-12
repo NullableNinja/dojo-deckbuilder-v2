@@ -78,6 +78,8 @@ try {
     await page.locator(".shell-tab--desk").click();
     await page.waitForSelector(".desk");
     await page.waitForTimeout(200);
+    // Measure the Desk at rest: mid slide-in, a 44px control can read 43.99999px high.
+    await page.evaluate(() => Promise.all(document.getAnimations().filter((animation) => animation.effect?.getTiming().iterations !== Infinity).map((animation) => animation.finished.catch(() => null))));
     const desk = await page.evaluate(() => ({
       focus: document.activeElement?.id ?? "",
       sealedTiles: document.querySelectorAll(".desk-tile--sealed").length,

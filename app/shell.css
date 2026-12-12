@@ -2,7 +2,8 @@
    left rail (1100px and up), the Field Agent badge, and the in-match pull tab. Tokens only, one layer, one z-index
    scale, light and dark designed together. Pages size themselves from the --pf-* space variables set here.
 
-   z-index: page 0 < top bar 50 < bar / rail 60 < toasts 62 < reminder 64 < Desk 90 < modals (top layer). */
+   z-index: page 0 < top bar 50 (56 while its ID card is open, over the auto-battle pop-up) < bar / rail 60
+   < toasts 62 < reminder 64 < Desk 90 < modals (top layer). */
 @layer shell {
   :root {
     --pf-shell-top: 56px;
@@ -10,6 +11,7 @@
     --pf-shell-rail: 0px;
     --pf-shell-gutter: 16px;
     --pf-z-top: 50;
+    --pf-z-top-open: 56;
     --pf-z-bar: 60;
     --pf-z-toasts: 62;
     --pf-z-reminder: 64;
@@ -44,6 +46,9 @@
     border-bottom: 2px solid var(--pf-blue);
   }
   :root[data-theme="dark"] .shell-top { background: var(--pf-surface); border-bottom-color: var(--pf-line-strong); }
+  /* The ID card hangs from the top bar, so the bar rises while it is open: the auto-battle pop-up (z 50, later in the
+     page) would otherwise cover Settings, "Before you go" and Your saves. Still under the Thumb Tabs bar and notes. */
+  .shell-top:has(.user-menu-panel) { z-index: var(--pf-z-top-open); }
   .shell-brand, .shell-back, .shell-search {
     flex: none; min-width: 44px; min-height: 44px; display: grid; place-items: center;
     border: 0; border-radius: 50%; color: var(--pf-ink); background: transparent; text-decoration: none; cursor: pointer;

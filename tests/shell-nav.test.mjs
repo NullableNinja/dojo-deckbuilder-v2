@@ -64,6 +64,14 @@ test("Settings stays behind the Field Agent badge: no standalone Settings contro
   for (const file of ["app/shell-bar.tsx", "app/shell-top.tsx"]) assert.doesNotMatch(read(file), /settings/i, file);
 });
 
+test("the open ID card sits over the auto-battle pop-up and under the Thumb Tabs bar", () => {
+  const shell = read("app/shell.css");
+  const z = (name) => Number(shell.match(new RegExp(`--pf-z-${name}: (\\d+);`))[1]);
+  const dock = Number(read("app/live-bout.css").match(/\.live-dock \{[^}]*?z-index: (\d+);/)[1]);
+  assert.match(shell, /\.shell-top:has\(\.user-menu-panel\) \{ z-index: var\(--pf-z-top-open\); \}/);
+  assert.ok(z("top-open") > dock && z("top-open") < z("bar"), `top bar while open ${z("top-open")}, pop-up ${dock}, bar ${z("bar")}`);
+});
+
 // M8: quiet page tabs and the two lanes (docs/design/nav-shell/plan.md, M8).
 const rule = (css, selector) => { const start = css.indexOf(`${selector} {`); return start < 0 ? "" : css.slice(start, css.indexOf("}", start)); };
 

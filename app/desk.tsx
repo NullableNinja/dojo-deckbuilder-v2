@@ -204,9 +204,13 @@ function placeSeal(target: SiteRoute, sealOf: SealOf): number | null {
 /** A sealed tile's envelope: what the mode is, the level that opens it, how far away that is, and the way forward. */
 function SealedEnvelope({ place, onClose, onGo }: { place: (Place & { level: number }) | null; onClose: () => void; onGo: (route: SiteRoute) => void }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const backRef = useRef<HTMLButtonElement>(null);
   const titleId = useId();
   const career = useCareer();
   useModalDialog(ref, Boolean(place));
+  // showModal() focuses the first button (the Ladder); the envelope opens on "Back to the Desk" instead, so Enter or a
+  // stray tap never leaves the Desk by surprise.
+  useEffect(() => { if (place) backRef.current?.focus(); }, [place]);
   const state = career.state;
   const level = economy.levelOf(state);
   const target = place ? economy.levels.find((entry) => entry.level === place.level) : undefined;
@@ -224,7 +228,7 @@ function SealedEnvelope({ place, onClose, onGo }: { place: (Place & { level: num
       <div className="desk-envelope-actions">
         <button type="button" className="button primary" onClick={go(topLevelRoute("fieldtest"))}>Earn Merit on the Ladder <span aria-hidden="true">→</span></button>
         <button type="button" className="button ghost" onClick={go(topLevelRoute("playtest"))}>Quick Duel</button>
-        <button type="button" className="button ghost" onClick={onClose} autoFocus>Back to the Desk</button>
+        <button ref={backRef} type="button" className="button ghost" onClick={onClose}>Back to the Desk</button>
       </div>
     </div>}
   </dialog>;

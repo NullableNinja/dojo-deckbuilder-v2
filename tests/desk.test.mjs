@@ -83,3 +83,12 @@ test("the Desk adopts the shell's rules: a non-modal dialog with the page inert,
   assert.match(app, /useShellHold\("desk", deskOpen\)/, "the open Desk holds the shell");
   for (const gone of ["dojo-index", "search-palette", "mobile-menu", "menuState"]) assert.ok(!app.includes(gone), gone);
 });
+
+test("a sealed tile's envelope opens on Back to the Desk, not on the Ladder", () => {
+  const desk = readFileSync(new URL("../app/desk.tsx", import.meta.url), "utf8");
+  const envelope = desk.slice(desk.indexOf("function SealedEnvelope"));
+  // React's autoFocus never reaches showModal(), which would focus the first button; the envelope focuses its own.
+  assert.doesNotMatch(envelope, /autoFocus/);
+  assert.match(envelope, /useEffect\(\(\) => \{ if \(place\) backRef\.current\?\.focus\(\); \}, \[place\]\);/);
+  assert.match(envelope, /<button ref=\{backRef\}[^>]*>Back to the Desk<\/button>/);
+});
