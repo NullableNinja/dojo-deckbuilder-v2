@@ -395,3 +395,19 @@ baseTest("both printings' Orientation Day files have the same trainers in the sa
     assert.equal(files[0].steps.find((step) => step.id === id)?.text, files[1].steps.find((step) => step.id === id)?.text, `${guide.name} speaks for "${id}", which says the same in both printings`);
   }
 });
+
+baseTest("every tour guide's name fits on a phone without breaking inside a word (\"Formless\" once read FORMLES / S)", () => {
+  const css = source("app/tour/spotlight.css");
+  const name = css.match(/\.tour-guide-name \{[^}]*font: 700 (\d+(?:\.\d+)?)px\/[^;]+;[^}]*letter-spacing: ([\d.]+)em/);
+  const bleed = css.match(/\.tour-guide-wrap \{[^}]*margin-inline: -(\d+)px/);
+  const phoneColumn = css.match(/@media \(max-width: 720px\) \{\s*\.tour-note \{ grid-template-columns: (\d+)px/);
+  assert.ok(name && bleed && phoneColumn, "the guide name's font, the wrap's bleed and the phone column are where this test reads them");
+  const [size, spacing] = [Number(name[1]), Number(name[2])];
+  const room = Number(phoneColumn[1]) + 2 * Number(bleed[1]);
+  const MONO_ADVANCE = 0.6; // SFMono, Liberation Mono: 0.6em a character (Consolas is narrower)
+  const words = ALL_TOURS.flatMap((tour) => tour.guides.flatMap((guide) => guide.name.split(" ")));
+  for (const word of words) {
+    const width = word.length * size * (MONO_ADVANCE + spacing);
+    assert.ok(width <= room, `"${word}" needs ${width.toFixed(1)}px; the name has ${room}px on a phone`);
+  }
+});
