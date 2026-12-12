@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Personnel Files (prototype)</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="pf.css">
+<style>
+  .drawer { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 6px; margin: 0; padding: 0; list-style: none; }
+  .drawer a { position: relative; display: grid; gap: 3px; color: var(--pf-manila-ink); text-decoration: none; text-align: center; }
+  .drawer img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 8%; border: 1.5px solid var(--ph-tab-edge); border-radius: 4px 10px 4px 4px; background: var(--pf-surface-raised); }
+  .drawer b { font: 700 12px/1.05 var(--pf-label); letter-spacing: .02em; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; min-height: 25px; }
+  .sheet .drawer a { color: var(--pf-ink); }
+  .sheet .drawer img { border-color: var(--pf-line-strong); }
+  .sheet .drawer .unplayed img { filter: saturate(.25); opacity: .85; }
+  /* Seal pips replace "Bronze Seal 0% / Silver Seal 0%" text: three small rings, filled when earned, a quarter-arc for progress. */
+  .seal-pips { display: inline-flex; gap: 3px; justify-content: center; }
+  .seal-pips i { width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--c); background: conic-gradient(var(--c) calc(var(--p, 0) * 1turn), transparent 0); }
+  .seal-pips i:nth-child(1) { --c: #a5652c; } .seal-pips i:nth-child(2) { --c: #8d96a3; } .seal-pips i:nth-child(3) { --c: var(--pf-brass); }
+  .drawer .seal-pips { position: absolute; top: 4px; right: 4px; padding: 2px 3px; border-radius: 8px; background: var(--pf-surface-raised); }
+  .seal-key { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .seal-key div { display: grid; gap: 4px; justify-items: center; padding: 10px 6px; border: 1px solid var(--pf-line); border-radius: 3px; background: var(--pf-surface); text-align: center; }
+  .seal-key .medal { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; border: 3px double var(--c); color: var(--c); font: 400 16px/1 var(--pf-impact); transform: rotate(-8deg); }
+  .seal-key b { font: 700 14px/1 var(--pf-label); text-transform: uppercase; letter-spacing: .05em; }
+  .seal-key span { color: var(--pf-muted); font-size: 12px; line-height: 1.25; }
+  .archive-row .ico { font-size: 13px; }
+  .filters { margin: 0 0 4px; }
+  .file-head { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 12px; align-items: center; margin-bottom: 10px; }
+  .file-head img { width: 84px; height: 84px; object-fit: cover; object-position: 50% 8%; border: 1.5px solid var(--pf-line-strong); border-radius: 4px; background: var(--pf-surface-raised); transform: rotate(-2deg); box-shadow: 3px 4px 0 var(--pf-shadow-ink-color); }
+  .file-head h1 { font: 400 28px/.95 var(--pf-display); text-transform: uppercase; }
+  .file-nav { display: flex; justify-content: space-between; gap: 8px; margin: 0 0 10px; }
+  .file-nav a { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; padding: 0 10px; color: var(--pf-ink); border: 1.5px solid var(--pf-line-strong); border-radius: 4px; background: var(--pf-surface); font: 700 13px/1 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; }
+</style>
+</head>
+<body data-nav="" data-level="14">
+<main class="ph-page" id="cabinet">
+  <header class="page-head">
+    <div><span class="eyebrow">Human resources · confidential</span><h1>Personnel Files</h1></div>
+    <p>Every fighter has a file. Play them to earn seals.</p>
+  </header>
+  <section class="folder" data-folder="personnel" data-label="Personnel Files">
+    <div class="folder-strip" style="grid-template-columns: minmax(0,1fr)">
+      <div class="folder-tabs" role="tablist" aria-label="Personnel Files">
+        <button role="tab" data-tab="files" id="t-files" aria-controls="p-files" data-default><b>Your files</b><small>5 on file</small></button>
+        <button role="tab" data-tab="seals" id="t-seals" aria-controls="p-seals"><b>Seals</b><small>4 earned</small></button>
+        <button role="tab" data-tab="archive" id="t-archive" aria-controls="p-archive"><b>Archive</b><small>9 sealed cases</small></button>
+      </div>
+    </div>
+    <div class="folder-panel" role="tabpanel" id="p-files" aria-labelledby="t-files" tabindex="-1">
+      <span class="section-label">Played recently</span>
+      <ul class="drawer" id="played"></ul>
+      <span class="section-label">Waiting for you</span>
+      <ul class="drawer" id="suggested"></ul>
+      <button class="open-file on-manila" type="button" data-sheet="index-sheet">All 41 files · search</button>
+    </div>
+    <div class="folder-panel" role="tabpanel" id="p-seals" aria-labelledby="t-seals" tabindex="-1" hidden>
+      <article class="sheet-paper is-brass dog-ear">
+        <span class="eyebrow">How seals work · said once, not 41 times</span>
+        <div class="seal-key">
+          <div><span class="medal" style="--c:#a5652c">B</span><b>Bronze</b><span>Play 3 matches</span></div>
+          <div><span class="medal" style="--c:#8d96a3">S</span><b>Silver</b><span>Win 5</span></div>
+          <div><span class="medal" style="--c:var(--pf-brass)">G</span><b>Gold</b><span>Win 12, one inside 6 rounds</span></div>
+        </div>
+      </article>
+      <span class="section-label">Closest to the next seal</span>
+      <ul class="rows" id="closest"></ul>
+    </div>
+    <div class="folder-panel" role="tabpanel" id="p-archive" aria-labelledby="t-archive" tabindex="-1" hidden>
+      <article class="sheet-paper is-blue">
+        <span class="eyebrow">Investigation Archive</span>
+        <p>Each case opens when you win <b>all</b> of one of its fighters' chapters in Story Mode.</p>
+      </article>
+      <ul class="rows" id="archive"></ul>
+    </div>
+  </section>
+  <footer class="ph-footer"><a href="manual.html">Field Manual</a><a href="#">Credits</a><span>Paper-Fu · v2</span></footer>
+</main>
+
+<main class="ph-page" id="file" hidden>
+  <nav class="file-nav" aria-label="Files"><a href="#personnel/files">‹ Cabinet</a><a href="#" id="next-file">Next file ›</a></nav>
+  <header class="file-head"><img id="file-img" src="" alt=""><div><span class="eyebrow">Personnel File</span><h1 id="file-name"></h1><span class="seal-pips" aria-label="Bronze earned, Silver 3 of 5"><i style="--p:1"></i><i style="--p:.6"></i><i></i></span></div></header>
+  <section class="folder" data-folder="personnel/auntie-parry" data-label="File sections">
+    <div class="folder-strip">
+      <button class="folder-step" type="button" data-step="prev" aria-label="Previous section">‹</button>
+      <div class="folder-tabs" role="tablist" aria-label="File sections">
+        <button role="tab" data-tab="profile" id="f-profile" aria-controls="fp-profile" data-default><b>Profile</b></button>
+        <button role="tab" data-tab="record" id="f-record" aria-controls="fp-record"><b>Record</b></button>
+        <button role="tab" data-tab="relationships" id="f-rel" aria-controls="fp-rel"><b>Rivals</b></button>
+        <button role="tab" data-tab="story" id="f-story" aria-controls="fp-story"><b>Story</b></button>
+        <button role="tab" data-tab="classified" id="f-class" aria-controls="fp-class"><b>Classified</b><svg class="lock" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" role="img" aria-label="sealed"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
+        <button role="tab" data-tab="cases" id="f-cases" aria-controls="fp-cases"><b>Cases</b></button>
+      </div>
+      <button class="folder-step" type="button" data-step="next" aria-label="Next section">›</button>
+    </div>
+    <div class="folder-panel" role="tabpanel" id="fp-profile" aria-labelledby="f-profile" tabindex="-1">
+      <article class="sheet-paper is-lead dog-ear"><span class="tape" aria-hidden="true"></span>
+        <span class="eyebrow">Profile</span>
+        <p style="font-size:15px;color:var(--pf-ink)">Retired from the front desk, never from the front line. Parries first, asks about your mother second.</p>
+        <dl class="facts"><dt>Style</dt><dd>Defense, Reversals</dd><dt>Speed</dt><dd>3</dd><dt>Max HP</dt><dd>30</dd></dl>
+        <a class="btn primary wide" href="#" data-primary>Play as Auntie Parry</a>
+      </article>
+      <button class="open-file on-manila" type="button">Full biography</button>
+    </div>
+    <div class="folder-panel" role="tabpanel" id="fp-record" aria-labelledby="f-record" tabindex="-1" hidden><article class="sheet-paper"><p>Matches 9 · Wins 3 · Best K.O. round 7</p></article></div>
+    <div class="folder-panel" role="tabpanel" id="fp-rel" aria-labelledby="f-rel" tabindex="-1" hidden><article class="sheet-paper"><p>Rivals and friends.</p></article></div>
+    <div class="folder-panel" role="tabpanel" id="fp-story" aria-labelledby="f-story" tabindex="-1" hidden><article class="sheet-paper"><p>Three chapters in Story Mode.</p></article></div>
+    <div class="folder-panel" role="tabpanel" id="fp-class" aria-labelledby="f-class" tabindex="-1" hidden><article class="sheet-paper"><p>Sealed until all three chapters are won.</p></article></div>
+    <div class="folder-panel" role="tabpanel" id="fp-cases" aria-labelledby="f-cases" tabindex="-1" hidden><article class="sheet-paper"><p>Cases and the cards that mention her.</p></article></div>
+  </section>
+</main>
+
+<dialog class="sheet" id="index-sheet" aria-labelledby="index-title">
+  <div class="sheet-head"><div><span class="eyebrow">The cabinet</span><h2 id="index-title">All 41 files</h2></div><button class="sheet-close" type="button" aria-label="Close">✕</button></div>
+  <div class="sheet-body">
+    <label class="search"><span class="sr-only">Find a fighter</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="find" type="search" placeholder="Find a fighter"></label>
+    <div class="chip-rail filters" role="group" aria-label="Show"><button class="chip" type="button" aria-pressed="true">All 41</button><button class="chip" type="button" aria-pressed="false">Played 5</button><button class="chip" type="button" aria-pressed="false">Seals 4</button><button class="chip" type="button" aria-pressed="false">Story filed 2</button></div>
+    <ul class="drawer" id="all"></ul>
+  </div>
+</dialog>
+
+<script src="manual-data.js"></script>
+<script src="roster-data.js"></script>
+<script>
+  const short = (n) => n.split(",")[0].replace(/ and the .*/, "").replace(/ the .*Combat Robot.*/, "");
+  const played = { "auntie-parry": [1, .6, 0], "karatesaurus": [1, .2, 0], "coach-karen": [1, .2, 0], "janitor-joe": [.67, 0, 0], "gramma-uppercut": [.33, 0, 0] };
+  const pips = (p = [0, 0, 0]) => `<span class="seal-pips" aria-hidden="true">${p.map((v) => `<i style="--p:${v}"></i>`).join("")}</span>`;
+  const tile = (f) => `<li><a href="#personnel/${f.img}/profile" class="${played[f.img] ? "" : "unplayed"}"${played[f.img] ? ` aria-label="${short(f.name)}, seals in progress"` : ""}>${played[f.img] ? pips(played[f.img]) : ""}<img src="img/${f.img}.webp" alt=""><b>${short(f.name)}</b></a></li>`;
+  const byImg = (id) => ROSTER.find((f) => f.img === id);
+  document.getElementById("played").innerHTML = Object.keys(played).slice(0, 4).map((id) => tile(byImg(id))).join("");
+  document.getElementById("suggested").innerHTML = ["librarian-lin", "el-pollo-rojo", "boo-fu", "late-bell-lee"].map((id) => tile(byImg(id) || ROSTER[0])).join("");
+  document.getElementById("all").innerHTML = [...ROSTER].sort((a, b) => a.name.localeCompare(b.name)).map(tile).join("");
+  document.getElementById("find").addEventListener("input", (e) => { const s = e.target.value.toLowerCase(); document.querySelectorAll("#all li").forEach((li) => { li.hidden = !li.textContent.toLowerCase().includes(s); }); });
+  document.getElementById("closest").innerHTML = [["auntie-parry", "Silver · 3 of 5 wins"], ["janitor-joe", "Bronze · 2 of 3 matches"], ["gramma-uppercut", "Bronze · 1 of 3 matches"]]
+    .map(([id, t]) => `<li><a class="row" href="#personnel/${id}/record"><img src="img/${id}.webp" alt="" style="width:40px;height:40px;object-fit:cover;object-position:50% 8%;border-radius:50%;border:1.5px solid var(--pf-line-strong)"><span><b>${short(byImg(id).name)}</b><span class="sub">${t}</span></span>${pips(played[id])}</a></li>`).join("");
+  const cases = Array.from({ length: 9 }); // the real archive shows sealed cases by number only
+  document.getElementById("archive").innerHTML = cases.map((c, i) => `<li><button class="row archive-row" type="button"><span class="ico is-sealed">${String(i + 1).padStart(2, "0")}</span><span><b>Case ${String(i + 1).padStart(2, "0")} · sealed</b><span class="sub">${i < 2 ? "1 fighter's chapters away" : "Open a fighter's Story Mode chapters"}</span></span></button></li>`).join("");
+  // Two views on one page for the prototype: the cabinet (#personnel/<tab>) and an open file (#personnel/<fighter>/<tab>).
+  const parts = location.hash.slice(1).split("/");
+  const inFile = parts[0] === "personnel" && parts[1] && !["files", "seals", "archive"].includes(parts[1]);
+  document.getElementById("cabinet").hidden = inFile; document.getElementById("file").hidden = !inFile;
+  const f = byImg("auntie-parry");
+  document.getElementById("file-img").src = `img/${f.img}.webp`; document.getElementById("file-name").textContent = short(f.name);
+  addEventListener("hashchange", () => location.reload());
+</script>
+<script src="pf.js"></script>
+</body>
+</html>

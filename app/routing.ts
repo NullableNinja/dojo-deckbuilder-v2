@@ -88,7 +88,8 @@ export type SiteRoute =
   | { page: "rulings"; tab?: RulingsTab; query?: string }
   | { page: "glossary"; term?: string }
   | { page: "lab" }
-  | { page: "settings" }
+  /** Settings. `tab` names the open tab (#settings/look); the page checks it against its tabs. */
+  | { page: "settings"; tab?: string }
   | { page: "collection" }
   | { page: "cases" }
   /** Personnel Files. `fighterId` opens that fighter's file over the cabinet (#personnel/DDB-CHR-CORE-001). */
@@ -248,7 +249,7 @@ export function parseRoute(location: string): SiteRoute {
       return term ? { page: "glossary", term } : { page: "glossary" };
     }
     case "lab": return { page: "lab" };
-    case "settings": return { page: "settings" };
+    case "settings": { const tab = nonEmpty(parts[0])?.toLocaleLowerCase(); return tab ? { page: "settings", tab } : { page: "settings" }; }
     case "collection": return { page: "collection" };
     case "cases": return { page: "cases" };
     case "personnel": { const fighterId = nonEmpty(parts[0]); return fighterId ? { page: "personnel", fighterId } : { page: "personnel" }; }
@@ -288,7 +289,7 @@ export function serializeRoute(route: SiteRoute): string {
     }
     case "glossary": return `#glossary${route.term ? `/${encodePart(route.term)}` : ""}`;
     case "lab": return "#lab";
-    case "settings": return "#settings";
+    case "settings": return `#settings${route.tab ? `/${encodePart(route.tab)}` : ""}`;
     case "collection": return "#collection";
     case "cases": return "#cases";
     case "personnel": return `#personnel${route.fighterId ? `/${encodePart(route.fighterId)}` : ""}`;

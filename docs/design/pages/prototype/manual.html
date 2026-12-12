@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Field Manual (prototype)</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="pf.css">
+<style>
+  .manual-search { position: relative; margin-bottom: 12px; }
+  .results { display: grid; gap: 10px; }
+  .results .rows .tag { max-width: 90px; overflow: hidden; text-overflow: ellipsis; }
+  .pays { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .pays th, .pays td { padding: 7px 4px; border-bottom: 1px solid var(--pf-line); text-align: left; vertical-align: top; }
+  .pays th { color: var(--pf-muted); font: 700 10px/1.3 var(--pf-mono); letter-spacing: .06em; text-transform: uppercase; }
+  .pays td:first-child { font: 700 15px/1.2 var(--pf-label); letter-spacing: .03em; text-transform: uppercase; }
+  .chain { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font: 700 14px/1 var(--pf-label); letter-spacing: .04em; text-transform: uppercase; }
+  .chain i { color: var(--pf-action-text); font-style: normal; }
+  .pips { display: inline-flex; gap: 3px; }
+  .pips i { width: 10px; height: 10px; border: 1.5px solid var(--pf-ink); border-radius: 2px; transform: rotate(45deg); }
+  .pips i.on { background: var(--pf-violet); border-color: var(--pf-violet); }
+  .gauges { display: grid; grid-template-columns: auto auto; gap: 1px 6px; color: var(--pf-muted); font: 700 9px/1.2 var(--pf-mono); text-transform: uppercase; }
+  .judge ol { margin: 0; padding-left: 20px; font-size: 14px; color: var(--pf-ink-soft); display: grid; gap: 3px; }
+  .draft-flag { justify-self: start; padding: 3px 7px; border: 1.5px dashed var(--pf-brass-text); color: var(--pf-brass-text); font: 700 10px/1.3 var(--pf-mono); letter-spacing: .06em; text-transform: uppercase; }
+  details.ruling { border-top: 1px solid var(--pf-line); padding: 10px 0; }
+  details.ruling summary { min-height: 44px; display: flex; align-items: center; gap: 8px; cursor: pointer; font: 700 16px/1.15 var(--pf-label); letter-spacing: .03em; }
+  details.ruling summary .mono { color: var(--pf-muted); }
+  details.ruling p { margin-top: 6px; }
+</style>
+</head>
+<body data-nav="" data-level="1" data-badge="1">
+<main class="ph-page">
+  <header class="page-head">
+    <div><span class="eyebrow">Reference</span><h1>Field Manual</h1></div>
+    <p>Every word the game uses. Tap one for the full entry.</p>
+  </header>
+  <label class="search manual-search"><span class="sr-only">Search the Field Manual</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+    <input id="q" type="search" placeholder="Search 139 entries: Merit, Guard, Durability…" autocomplete="off">
+  </label>
+  <section id="results" class="results" hidden aria-live="polite"></section>
+
+  <section class="folder" data-folder="manual" data-label="Field Manual sections" id="folder">
+    <div class="folder-strip">
+      <button class="folder-step" type="button" data-step="prev" aria-label="Previous section">‹</button>
+      <div class="folder-tabs" role="tablist" aria-label="Field Manual sections">
+        <button role="tab" data-tab="terms" id="t-terms" aria-controls="p-terms" data-default><b>Terms</b><small>62 rules words</small></button>
+        <button role="tab" data-tab="rewards" id="t-rewards" aria-controls="p-rewards"><b>Rewards</b><small>Merit, tickets</small></button>
+        <button role="tab" data-tab="mat" id="t-mat" aria-controls="p-mat"><b>On the mat</b><small>Momentum, Auto</small></button>
+        <button role="tab" data-tab="modes" id="t-modes" aria-controls="p-modes"><b>Modes</b><small>13 ways to play</small></button>
+        <button role="tab" data-tab="house" id="t-house" aria-controls="p-house"><b>House rules</b><small>11 optional</small></button>
+        <button role="tab" data-tab="rulings" id="t-rulings" aria-controls="p-rulings"><b>Rulings</b><small>27 judge calls</small></button>
+      </div>
+      <button class="folder-step" type="button" data-step="next" aria-label="Next section">›</button>
+    </div>
+
+    <div class="folder-panel" role="tabpanel" id="p-terms" aria-labelledby="t-terms" tabindex="-1">
+      <article class="sheet-paper is-lead dog-ear">
+        <span class="eyebrow">Start here</span>
+        <h2>Your first match in eight words</h2>
+        <ul class="chips" data-ids="attack,defense,zone,guard,hit,focus,market,belt"></ul>
+      </article>
+      <div id="terms-topics" style="display:grid;gap:12px"></div>
+    </div>
+
+    <div class="folder-panel" role="tabpanel" id="p-rewards" aria-labelledby="t-rewards" tabindex="-1" hidden>
+      <article class="sheet-paper is-brass dog-ear">
+        <span class="eyebrow">The one table you need</span>
+        <h2>What a match pays</h2>
+        <table class="pays">
+          <thead><tr><th scope="col">Result</th><th scope="col">Pays</th></tr></thead>
+          <tbody>
+            <tr><td>Win</td><td>100 <button class="term" data-entry="merit">Merit</button> + 1 <button class="term" data-entry="booster-ticket">Booster Ticket</button></td></tr>
+            <tr><td>Loss</td><td>40 Merit + 1 <button class="term" data-entry="ticket-stub">Ticket Stub</button></td></tr>
+            <tr><td>First win today</td><td>+50 Merit + 1 stub</td></tr>
+            <tr><td>Auto battle</td><td>60% of the Merit, no tickets, up to 750 a day</td></tr>
+          </tbody>
+        </table>
+        <p class="chain" aria-label="Merit raises Clearance Level, which sets your Diploma. Three stubs make a ticket, which opens a booster.">Merit <i>›</i> Clearance Level <i>›</i> Diploma &nbsp;·&nbsp; 3 stubs <i>›</i> 1 ticket <i>›</i> 1 booster</p>
+        <button class="open-file" type="button" data-entry="rewards-by-mode">Pay by mode and difficulty</button>
+      </article>
+      <div id="rewards-topics" style="display:grid;gap:12px"></div>
+    </div>
+
+    <div class="folder-panel" role="tabpanel" id="p-mat" aria-labelledby="t-mat" tabindex="-1" hidden>
+      <article class="sheet-paper is-lead dog-ear">
+        <span class="eyebrow">Second Printing · on the mat</span>
+        <h2>Momentum</h2>
+        <p><span class="pips" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>&nbsp; Your own Hits and Blocks fill it, up to 5. A <button class="term" data-entry="learned-combo">Learned Combo</button> spends it.</p>
+      </article>
+      <span class="section-label">Combos you learn</span>
+      <ul class="rows" data-ids="learned-combo,learned-combo-draft,breakthrough"></ul>
+      <span class="section-label">Auto battle</span>
+      <ul class="rows" data-ids="auto-battle,take-over"></ul>
+      <span class="section-label">The five Auto styles</span>
+      <ul class="rows" data-ids="balanced,offensive,defensive,tempo-(style),combo-hunter" data-gauges="1"></ul>
+    </div>
+
+    <div class="folder-panel" role="tabpanel" id="p-modes" aria-labelledby="t-modes" tabindex="-1" hidden>
+      <article class="sheet-paper is-blue">
+        <span class="eyebrow">Not sure what to play?</span>
+        <p>New: <b>The Fundamentals</b>, then a <b>Quick Duel</b>. Short on time: the <b>Daily Bout</b>. Every mode pays the <button class="term" data-entry="merit">Merit</button> table in Rewards unless it says so.</p>
+      </article>
+      <span class="section-label">Today</span><ul class="rows" data-ids="daily-bout,the-quarterly-review,jobs"></ul>
+      <span class="section-label">On your own</span><ul class="rows" data-ids="quick-duel,the-corporate-ladder,story-mode,case-files"></ul>
+      <span class="section-label">Learn</span><ul class="rows" data-ids="the-fundamentals,kata-problems"></ul>
+      <span class="section-label">With others</span><ul class="rows" data-ids="fight-a-friend,free-for-all,tag-team,boss-blitz"></ul>
+    </div>
+
+    <div class="folder-panel" role="tabpanel" id="p-house" aria-labelledby="t-house" tabindex="-1" hidden>
+      <article class="sheet-paper is-blue">
+        <span class="eyebrow">Optional · off unless you pick them</span>
+        <p>House rules change one thing about a match. Turn them on in <b>Play › step 3</b>. Two of them also show up elsewhere: <button class="term" data-entry="durability">Durability</button> (the Wear price on cards) and <button class="term" data-entry="care-package">Care Package</button> (Story Mode).</p>
+      </article>
+      <ul class="rows" data-tab-list="house"></ul>
+    </div>
+
+    <div class="folder-panel" role="tabpanel" id="p-rulings" aria-labelledby="t-rulings" tabindex="-1" hidden>
+      <article class="sheet-paper is-lead judge dog-ear">
+        <span class="eyebrow">When the table disagrees</span>
+        <h2>The two-minute table judge</h2>
+        <ol><li>Pause for no more than two minutes.</li><li>Read the exact card text aloud.</li><li>Apply Rule Priority; the card beats the rulebook.</li><li>Make a temporary ruling and play on.</li></ol>
+      </article>
+      <span class="section-label">27 official rulings, by topic</span>
+      <ul class="rows" id="ruling-topics"></ul>
+    </div>
+  </section>
+  <footer class="ph-footer"><a href="#">Full Rules</a><a href="#">Credits</a><span>Paper-Fu · v2</span></footer>
+</main>
+
+<dialog class="sheet" id="entry-sheet" aria-labelledby="entry-title">
+  <div class="sheet-head"><div><span class="eyebrow" id="entry-eyebrow"></span><h2 id="entry-title"></h2></div><button class="sheet-close" type="button" aria-label="Close">✕</button></div>
+  <div class="sheet-body" id="entry-body"></div>
+  <div class="sheet-foot" id="entry-foot"></div>
+</dialog>
+
+<span class="proto-note" id="note">Field Manual · prototype</span>
+<script src="manual-data.js"></script>
+<script src="pf.js"></script>
+<script>
+  // Extra entries used only by sheets (not separate Manual words).
+  MANUAL.push({ id: "rewards-by-mode", term: "Pay by mode", tab: "rewards", topic: "Earning", meaning: "Student difficulty pays ×0.75 Merit, Master ×1.25 and a Ticket Stub on a win. Free-for-All: only the winner takes the win reward; ×1.25 effort and 15 Merit per extra opponent. Tag Team and Boss Blitz: ×2 effort. The Corporate Ladder: ×1.5. Hot-seat games pay Merit only. A match must reach round 3 to pay." });
+  const house = MANUAL.filter((e) => e.tab === "house");
+  ["durability", "care-package"].forEach((id) => { const e = MANUAL.find((x) => x.id === id); if (e) e.seen = id === "durability" ? ["Card Library (Wear price)", "Play step 3"] : ["Play step 3", "Story Mode run kit"]; });
+  const byId = (id) => MANUAL.find((e) => e.id === id);
+  const TAB_NAME = { terms: "Rules terms", rewards: "Rewards", mat: "On the mat", modes: "Modes", house: "House rules", rulings: "Rulings" };
+  const chip = (e) => `<li><button class="chip${e.draft ? " is-new" : ""}" type="button" data-entry="${e.id}">${e.term}</button></li>`;
+  const row = (e, opts = {}) => `<li><button class="row" type="button" data-entry="${e.id}">${opts.icon ?? ""}<span class="txt"><b>${e.term}</b><span class="sub">${e.gist || e.meaning}</span></span>${opts.tag && opts.tag !== (e.gist || e.meaning) ? `<span class="tag">${opts.tag}</span>` : ""}</button></li>`;
+  const gauge = (n) => "●".repeat(n) + "○".repeat(3 - n);
+  const STYLE_GAUGES = { balanced: [2, 2, 2], offensive: [3, 1, 2], defensive: [1, 3, 1], "tempo-(style)": [2, 1, 3], "combo-hunter": [2, 2, 3] };
+
+  // Fill the index lists from the data.
+  document.querySelectorAll("[data-ids]").forEach((list) => {
+    const ids = list.dataset.ids.split(",");
+    list.innerHTML = ids.map((id) => { const e = byId(id); if (!e) return ""; if (list.classList.contains("chips")) return chip(e);
+      const g = list.dataset.gauges && STYLE_GAUGES[id]; return row(e, g ? { tag: `<span class="gauges" aria-label="Attack ${g[0]}, Guard ${g[1]}, Focus ${g[2]} of 3"><span>ATK</span><span>${gauge(g[0])}</span><span>GRD</span><span>${gauge(g[1])}</span><span>FOC</span><span>${gauge(g[2])}</span></span>` } : { tag: e.route ? e.gist : "" }); }).join("");
+  });
+  document.querySelector('[data-tab-list="house"]').innerHTML = house.map((e) => row(e, { tag: e.topic })).join("");
+  function topics(tab, holder) {
+    const groups = {};
+    MANUAL.filter((e) => e.tab === tab && e.id !== "rewards-by-mode").forEach((e) => (groups[e.topic] ||= []).push(e));
+    holder.innerHTML = Object.entries(groups).map(([topic, list]) => `<span class="section-label">${topic} · ${list.length}</span><ul class="chips">${list.sort((a, b) => a.term.localeCompare(b.term)).map(chip).join("")}</ul>`).join("");
+  }
+  topics("terms", document.getElementById("terms-topics"));
+  topics("rewards", document.getElementById("rewards-topics"));
+  const rulingGroups = {};
+  MANUAL.filter((e) => e.tab === "rulings").forEach((e) => (rulingGroups[e.topic] ||= []).push(e));
+  document.getElementById("ruling-topics").innerHTML = Object.entries(rulingGroups).sort((a, b) => b[1].length - a[1].length)
+    .map(([topic, list]) => `<li><button class="row" type="button" data-group="${topic}"><span class="ico">${list.length}</span><span><b>${topic}</b><span class="sub">${list[0].term}${list[1] ? " · " + list[1].term : ""}</span></span></button></li>`).join("");
+
+  // Entry sheet.
+  const sheet = document.getElementById("entry-sheet");
+  function openEntry(id, trigger, replace) {
+    const e = byId(id); if (!e) return;
+    document.getElementById("entry-eyebrow").textContent = `${TAB_NAME[e.tab]} · ${e.topic}`;
+    document.getElementById("entry-title").textContent = e.term;
+    const related = MANUAL.filter((x) => x !== e && x.tab === e.tab && x.topic === e.topic).slice(0, 6);
+    document.getElementById("entry-body").innerHTML = `${e.draft ? '<span class="draft-flag">New entry · draft wording</span>' : ""}<p style="font-size:16px;color:var(--pf-ink)">${e.meaning}</p>
+      ${e.notes ? `<p>${e.notes}</p>` : ""}
+      <dl class="facts">${e.seen?.length ? `<dt>Shows up on</dt><dd>${e.seen.join(", ")}</dd>` : ""}${e.filed ? `<dt>Ruling</dt><dd>${e.id} · ${e.filed}</dd>` : ""}${e.alias?.length ? `<dt>Also</dt><dd>${e.alias.join(", ")}</dd>` : ""}<dt>Link</dt><dd>#manual/${e.tab}/${e.id}</dd></dl>
+      ${related.length ? `<span class="section-label" style="color:var(--pf-ink)">Related</span><ul class="chips">${related.map(chip).join("")}</ul>` : ""}`;
+    document.getElementById("entry-foot").innerHTML = e.route ? `<a class="btn primary" href="${e.route}">Play it</a>` : e.tab === "house" ? `<a class="btn primary" href="#">Turn on in Play</a>` : `<button class="btn" type="button" onclick="navigator.clipboard?.writeText(location.href)">Copy link</button>`;
+    history.replaceState(null, "", `#manual/${e.tab}/${e.id}`);
+    if (!sheet.open) PF.openSheet(sheet, trigger);
+    sheet.querySelector(".sheet-body").scrollTop = 0;
+  }
+  function openGroup(topic, trigger) {
+    const list = rulingGroups[topic];
+    document.getElementById("entry-eyebrow").textContent = `Rulings · ${list.length} on file`;
+    document.getElementById("entry-title").textContent = topic;
+    document.getElementById("entry-body").innerHTML = list.map((e) => `<details class="ruling" id="r-${e.id}"><summary><span class="mono">${e.id.replace("DDB-RUL-", "")}</span>${e.term}</summary><p>${e.meaning}</p></details>`).join("");
+    document.getElementById("entry-foot").innerHTML = `<button class="btn sheet-close" type="button">Done</button>`;
+    PF.openSheet(sheet, trigger);
+  }
+  sheet.addEventListener("close", () => { const f = PF.folders[0]; history.replaceState(null, "", `#manual/${f.at}`); });
+  document.addEventListener("click", (event) => {
+    const t = event.target.closest("[data-entry]"); if (t) { openEntry(t.dataset.entry, t); return; }
+    const g = event.target.closest("[data-group]"); if (g) openGroup(g.dataset.group, g);
+  });
+
+  // Search: one box over every tab. Results replace the folder while there is a query.
+  const q = document.getElementById("q"), results = document.getElementById("results"), folder = document.getElementById("folder");
+  function search(text) {
+    const s = text.trim().toLowerCase();
+    folder.hidden = !!s; results.hidden = !s;
+    if (!s) return;
+    const hits = MANUAL.filter((e) => e.id !== "rewards-by-mode" && (e.term.toLowerCase().includes(s) || (e.alias || []).some((a) => a.toLowerCase().includes(s)) || e.meaning.toLowerCase().includes(s)))
+      .sort((a, b) => (b.term.toLowerCase().startsWith(s) - a.term.toLowerCase().startsWith(s)) || (b.term.toLowerCase().includes(s) - a.term.toLowerCase().includes(s)));
+    results.innerHTML = `<span class="section-label on-page">${hits.length} ${hits.length === 1 ? "entry" : "entries"} for “${text.trim()}”</span>` + (hits.length ? `<ul class="rows">${hits.slice(0, 12).map((e) => row(e, { tag: TAB_NAME[e.tab] })).join("")}</ul>${hits.length > 12 ? `<p class="muted">Showing 12 of ${hits.length}. Keep typing to narrow it down.</p>` : ""}` : `<p class="muted">Nothing filed under that. Try a shorter word.</p>`);
+  }
+  q.addEventListener("input", () => search(q.value));
+
+  // Deep link: #manual/<tab>/<entry> opens the entry over its tab; ?q= pre-fills the search (screenshots).
+  const parts = location.hash.slice(1).split("/");
+  if (parts[0] === "manual" && parts[2]) openEntry(decodeURIComponent(parts[2]));
+  const pre = new URLSearchParams(location.search).get("q"); if (pre) { q.value = pre; search(pre); }
+  const note = new URLSearchParams(location.search).get("note"); if (note) document.getElementById("note").textContent = note;
+</script>
+</body>
+</html>
