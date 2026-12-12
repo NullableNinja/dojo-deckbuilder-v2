@@ -32,7 +32,7 @@
   .personnel-tabs button { flex: 0 0 auto; min-height: 44px; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border: 1.5px solid color-mix(in srgb, var(--pf-manila-ink) 35%, transparent); border-bottom: 0; border-radius: 6px 6px 0 0; color: inherit; background: color-mix(in srgb, var(--pf-manila-deep) 35%, var(--pf-manila)); font: 700 12px/1 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
   .personnel-tabs button.is-on { position: relative; top: 2px; background: var(--pf-surface-raised); color: var(--pf-ink); }
   .personnel-tabs button:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: -3px; }
-  .personnel-tabs small { padding: 2px 5px; border-radius: 8px; background: color-mix(in srgb, var(--pf-manila-ink) 14%, transparent); font: 700 10px/1 var(--pf-mono); }
+  .personnel-tabs small { padding: 2px 5px; border-radius: 8px; background: color-mix(in srgb, var(--pf-manila-ink) 14%, transparent); font: 700 12px/1 var(--pf-mono); }
   .personnel-panel { padding: 18px; color: var(--pf-ink); background: var(--pf-surface-raised); border: 1.5px solid color-mix(in srgb, var(--pf-manila-ink) 35%, transparent); border-top: 0; }
   .personnel-panel:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
   .personnel-panel h3:first-child { margin-top: 0; }
@@ -42,7 +42,7 @@
   .personnel-bio p { margin: 0 0 6px; }
   .personnel-sheet { display: grid; gap: 6px; padding: 14px; border: 1.5px dashed var(--pf-line-strong); border-radius: 4px; background: var(--pf-surface); }
   .personnel-sheet dl { display: grid; gap: 8px; margin: 0; }
-  .personnel-sheet dt { color: var(--pf-ink-soft); font: 700 10px/1.2 var(--pf-mono); letter-spacing: .06em; text-transform: uppercase; }
+  .personnel-sheet dt { color: var(--pf-ink-soft); font: 700 12px/1.2 var(--pf-mono); letter-spacing: .06em; text-transform: uppercase; }
   .personnel-sheet dd { margin: 2px 0 0; font-size: 14px; line-height: 1.45; }
   .personnel-sheet .personnel-quote { font-size: 14px; }
 
@@ -54,7 +54,7 @@
   .personnel-relations img { width: 72px; height: 88px; object-fit: contain; }
   .personnel-relations h4 { margin: 2px 0 4px; font: 700 16px/1.3 var(--pf-sans); }
   .personnel-relations p { margin: 0; font-size: 14px; }
-  .personnel-relation-type { display: inline-flex; gap: 8px; align-items: center; color: var(--pf-ink-soft); font: 700 10px/1.2 var(--pf-mono); letter-spacing: .08em; text-transform: uppercase; }
+  .personnel-relation-type { display: inline-flex; gap: 8px; align-items: center; color: var(--pf-ink-soft); font: 700 12px/1.2 var(--pf-mono); letter-spacing: .08em; text-transform: uppercase; }
   .personnel-relation-type i { color: var(--pf-action); font-style: normal; letter-spacing: 2px; }
   .personnel-overheard-toggle { min-height: 44px; margin-top: 6px; padding: 0; border: 0; color: var(--pf-action); background: none; font: 700 12px/1.2 var(--pf-label); letter-spacing: .05em; text-transform: uppercase; cursor: pointer; }
   .personnel-overheard-toggle:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
@@ -75,7 +75,7 @@
   .personnel-story-number { display: grid; place-items: center; width: 32px; height: 32px; border: 2px solid var(--pf-ink-soft); border-radius: 50%; color: var(--pf-ink-soft); font: 400 18px/1 var(--pf-display); }
   .personnel-story-chapters > li.is-won .personnel-story-number { border-color: var(--pf-brass-text); color: var(--pf-brass-text); }
   .personnel-story-copy { display: grid; gap: 3px; min-width: 0; }
-  .personnel-story-copy small { color: var(--pf-ink-soft); font: 700 10px/1.2 var(--pf-mono); letter-spacing: .06em; text-transform: uppercase; }
+  .personnel-story-copy small { color: var(--pf-ink-soft); font: 700 12px/1.2 var(--pf-mono); letter-spacing: .06em; text-transform: uppercase; }
   .personnel-story-copy b { font: 400 19px/1.1 var(--pf-display); text-transform: uppercase; overflow-wrap: anywhere; }
   .personnel-story-chapters > li.is-open .personnel-story-copy b { color: var(--pf-ink-soft); font: italic 400 14px/1.3 var(--pf-sans); text-transform: none; }
   .personnel-story-actions { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -86,7 +86,7 @@
   .personnel-classified { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
   .personnel-classified > li { position: relative; padding: 30px 14px 14px; border: 1.5px solid var(--pf-line-strong); border-radius: 4px; background: var(--pf-surface); }
   .personnel-classified p { margin: 0; }
-  .personnel-classified-stamp { position: absolute; top: 8px; left: 12px; padding: 2px 8px; border: 2px solid var(--pf-action); color: var(--pf-action); font: 700 10px/1.3 var(--pf-mono); letter-spacing: .1em; text-transform: uppercase; transform: rotate(-2deg); }
+  .personnel-classified-stamp { position: absolute; top: 8px; left: 12px; padding: 2px 8px; border: 2px solid var(--pf-action); color: var(--pf-action); font: 700 12px/1.3 var(--pf-mono); letter-spacing: .1em; text-transform: uppercase; transform: rotate(-2deg); }
   .personnel-classified > li.is-highly_classified .personnel-classified-stamp { border-style: double; border-width: 4px; }
   .personnel-redacted { color: var(--pf-ink-soft); }
   .personnel-redacted span[aria-hidden] { display: block; margin-bottom: 6px; color: var(--pf-ink); letter-spacing: 1px; word-break: break-all; }
@@ -94,7 +94,7 @@
   .personnel-case-links button { width: 100%; min-height: 52px; display: grid; gap: 2px; padding: 10px 12px; border: 1.5px dashed var(--pf-line-strong); border-radius: 4px; color: var(--pf-ink); background: var(--pf-surface); text-align: left; cursor: pointer; }
   .personnel-case-links button:hover { border-style: solid; border-color: var(--pf-action); }
   .personnel-case-links button:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
-  .personnel-case-links small { color: var(--pf-ink-soft); font: 700 10px/1.2 var(--pf-mono); letter-spacing: .06em; text-transform: uppercase; }
+  .personnel-case-links small { color: var(--pf-ink-soft); font: 700 12px/1.2 var(--pf-mono); letter-spacing: .06em; text-transform: uppercase; }
   .personnel-lore li { padding: 8px 0; border-bottom: 1px dashed var(--pf-line); }
   .personnel-lore p { margin: 4px 0 0; font-size: 14px; }
 
@@ -113,7 +113,7 @@
   .archive-case p { margin: 0; line-height: 1.5; }
   .archive-case h4 { margin: 8px 0 2px; font: 700 12px/1.2 var(--pf-label); letter-spacing: .08em; text-transform: uppercase; }
   .archive-case h4 small { color: var(--pf-ink-soft); font: 500 12px/1.2 var(--pf-sans); letter-spacing: 0; text-transform: none; }
-  .archive-case-stamp { position: absolute; top: 12px; right: 12px; padding: 3px 7px; border: 2px solid var(--pf-ink-soft); color: var(--pf-ink-soft); font: 700 10px/1.2 var(--pf-mono); letter-spacing: .1em; text-transform: uppercase; transform: rotate(4deg); }
+  .archive-case-stamp { position: absolute; top: 12px; right: 12px; padding: 3px 7px; border: 2px solid var(--pf-ink-soft); color: var(--pf-ink-soft); font: 700 12px/1.2 var(--pf-mono); letter-spacing: .1em; text-transform: uppercase; transform: rotate(4deg); }
   .archive-case.is-teaser .archive-case-stamp { border-color: var(--pf-brass-text); color: var(--pf-brass-text); }
   .archive-case.is-open .archive-case-stamp { border-color: var(--pf-action); color: var(--pf-action); }
   :root[data-theme="dark"] .archive-case.is-teaser .archive-case-stamp { border-color: var(--pf-brass); color: var(--pf-brass); }
@@ -186,7 +186,7 @@
   .personnel-folder.is-lifted { visibility: hidden; }
   /* The back panel and its tab: a third-cut tab, left, middle or right by position in the drawer. */
   .personnel-folder-back { position: absolute; inset: 14px 0 0; background: var(--pf-manila-deep); border: 1px solid color-mix(in srgb, var(--pf-manila-ink) 35%, transparent); border-radius: 3px 3px 4px 4px; }
-  .personnel-folder-tab { position: absolute; bottom: 100%; left: calc(var(--tab-slot) * 21%); width: 58%; min-width: 0; overflow: hidden; padding: 3px 8px 2px; background: var(--pf-manila-deep); border: 1px solid color-mix(in srgb, var(--pf-manila-ink) 35%, transparent); border-bottom: 0; border-radius: 6px 6px 0 0; font: 700 9.5px/1.3 var(--pf-mono); letter-spacing: .05em; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
+  .personnel-folder-tab { position: absolute; bottom: 100%; left: calc(var(--tab-slot) * 21%); width: 58%; min-width: 0; overflow: hidden; padding: 3px 8px 2px; background: var(--pf-manila-deep); border: 1px solid color-mix(in srgb, var(--pf-manila-ink) 35%, transparent); border-bottom: 0; border-radius: 6px 6px 0 0; font: 700 12px/1.3 var(--pf-mono); letter-spacing: .05em; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
   /* The record sheet inside, with the photo clipped to it; it rises when you reach for the folder. */
   .personnel-folder-sheet { position: absolute; inset: 24px 8% 20% 8%; display: grid; place-items: start center; overflow: hidden; background: var(--pf-surface-raised); border: 1px solid var(--pf-line); box-shadow: 0 1px 0 var(--pf-line); transform: rotate(-1.2deg); transition: transform .22s cubic-bezier(.2, .9, .3, 1); }
   .personnel-folder:hover .personnel-folder-sheet, .personnel-folder:focus-visible .personnel-folder-sheet { transform: translateY(-12px) rotate(-1.2deg); }
@@ -221,7 +221,7 @@
   .pf-open-step { display: inline-flex; align-items: center; gap: 10px; min-width: 0; min-height: 44px; padding: 4px 8px; color: inherit; background: none; border: 0; border-radius: var(--pf-radius-small); font: inherit; text-align: left; cursor: pointer; }
   .pf-open-step.is-next { justify-self: end; text-align: right; }
   .pf-open-step > span:not([aria-hidden]) { display: grid; min-width: 0; }
-  .pf-open-step small { color: var(--pf-brass-on-ink); font: 800 10px/1.3 var(--pf-mono); letter-spacing: .1em; text-transform: uppercase; }
+  .pf-open-step small { color: var(--pf-brass-on-ink); font: 800 12px/1.3 var(--pf-mono); letter-spacing: .1em; text-transform: uppercase; }
   .pf-open-step b { overflow: hidden; font: 400 16px/1.2 var(--pf-display); text-overflow: ellipsis; white-space: nowrap; }
   .pf-open-step:disabled { cursor: default; opacity: .45; }
   .pf-open-step:not(:disabled):hover b { text-decoration: underline; }
@@ -245,7 +245,7 @@
   .pf-open-tab { position: absolute; top: 0; right: 26px; padding: 2px 14px; color: var(--pf-manila-ink); background: var(--pf-manila); border: 1px solid color-mix(in srgb, var(--pf-manila-ink) 35%, transparent); border-top: 0; border-radius: 0 0 6px 6px; font: 700 11px/1.5 var(--pf-mono); letter-spacing: .06em; text-transform: uppercase; }
   /* The record sheet: paper on the back cover, a couple of sheets beneath it. */
   .pf-sheet { position: relative; margin: 14px 0 22px; padding: 22px 26px 26px; background: var(--pf-surface-raised); border: 1px solid var(--pf-line); box-shadow: 3px 3px 0 var(--pf-surface), 6px 6px 0 color-mix(in srgb, var(--pf-surface) 70%, transparent), 0 10px 20px rgba(0, 0, 0, .12); }
-  .pf-letterhead { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin: -6px 0 16px; padding-bottom: 8px; border-bottom: 3px double var(--pf-line-strong); color: var(--pf-muted); font: 700 10px/1.4 var(--pf-mono); letter-spacing: .12em; text-transform: uppercase; }
+  .pf-letterhead { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin: -6px 0 16px; padding-bottom: 8px; border-bottom: 3px double var(--pf-line-strong); color: var(--pf-muted); font: 700 12px/1.4 var(--pf-mono); letter-spacing: .12em; text-transform: uppercase; }
   .pf-sheet-kicker { color: var(--pf-action-text); font: 800 11px/1.3 var(--pf-mono); letter-spacing: .1em; text-transform: uppercase; }
   .pf-sheet h2 { margin: 4px 0 4px; font: 400 clamp(30px, 4vw, 44px)/1 var(--pf-display); text-transform: uppercase; }
   .pf-sheet-flavor { margin: 0 0 14px; color: var(--pf-ink-soft); font-style: italic; line-height: 1.5; }
@@ -253,10 +253,10 @@
   .pf-sheet-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 0; margin: 0 0 16px; border: 1px solid var(--pf-line-strong); }
   .pf-sheet-fields > div { display: flex; flex-direction: column-reverse; gap: 2px; padding: 8px 10px; border-right: 1px solid var(--pf-line); }
   .pf-sheet-fields > div:last-child { border-right: 0; }
-  .pf-sheet-fields dt { color: var(--pf-muted); font: 700 9.5px/1.3 var(--pf-mono); letter-spacing: .1em; text-transform: uppercase; }
+  .pf-sheet-fields dt { color: var(--pf-muted); font: 700 12px/1.3 var(--pf-mono); letter-spacing: .1em; text-transform: uppercase; }
   .pf-sheet-fields dd { margin: 0; font: 700 18px/1.2 var(--pf-mono); }
   .pf-sheet-wants { margin: 0 0 18px; padding: 10px 14px; border-left: 4px solid var(--pf-action); background: var(--pf-surface); }
-  .pf-sheet-wants > span { display: block; margin-bottom: 4px; color: var(--pf-action-text); font: 800 10px/1.3 var(--pf-mono); letter-spacing: .12em; text-transform: uppercase; }
+  .pf-sheet-wants > span { display: block; margin-bottom: 4px; color: var(--pf-action-text); font: 800 12px/1.3 var(--pf-mono); letter-spacing: .12em; text-transform: uppercase; }
   .pf-sheet-wants p { margin: 0; font-size: 16px; line-height: 1.5; }
   /* Index dividers along the top of the sheet's sections. */
   .pf-sheet .personnel-tabs { flex-wrap: wrap; margin: 0 -6px; padding: 0 6px; gap: 4px 3px; overflow: visible; border-bottom: 2px solid var(--pf-manila-deep); }
@@ -356,4 +356,27 @@
     .personnel-cabinet.roster-strip { grid-auto-columns: 152px; padding: 22px 10px 12px; }
   }
   @media (prefers-reduced-motion: reduce) { .archive-sealed .archive-case-stamp { transform: none; } }
+}
+
+/* Phones: the record's header is short, so the file's section tabs are on the first screen of the pop-up (mobile audit
+   reference-5, owner calls): the letterhead (decoration) folds away and the six fields sit three to a row. */
+@layer components {
+  @media (max-width: 600px), (max-height: 500px) and (orientation: landscape) {
+    .pf-sheet .pf-letterhead { display: none; }
+    .pf-sheet .pf-sheet-flavor { margin-bottom: 10px; }
+    .pf-sheet .pf-sheet-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 10px; }
+    .pf-sheet .pf-sheet-fields > div { padding: 6px 8px; border-bottom: 1px solid var(--pf-line); }
+    .pf-sheet .pf-sheet-fields > div:nth-child(3n) { border-right: 0; }
+    .pf-sheet .pf-sheet-fields dd { font-size: 16px; }
+    .pf-sheet .pf-sheet-wants { margin-bottom: 12px; padding: 8px 12px; }
+    .pf-sheet .pf-sheet-wants p { font-size: 15px; line-height: 1.4; }
+  }
+}
+@layer components {
+  .personnel-glance > summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; color: var(--pf-ink); font: 800 14px/1.2 var(--pf-label); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; list-style: none; }
+  .personnel-glance > summary::-webkit-details-marker { display: none; }
+  .personnel-glance > summary::after { content: "›"; font-size: 24px; transition: rotate .18s ease; }
+  .personnel-glance[open] > summary::after { rotate: 90deg; }
+  .personnel-glance > summary:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .personnel-glance > summary::after { transition: none; } }
 }

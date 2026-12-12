@@ -1,6 +1,6 @@
 // React hooks over the shell busy registry (app/shell-busy.ts).
 import { useEffect, useSyncExternalStore } from "react";
-import { holdShell, shellBusyVersion, shellHolds, shellOverlayHeld, subscribeShellBusy, type ShellHoldReason } from "./shell-busy";
+import { domModalOpen, holdShell, shellBusyVersion, shellHolds, shellOverlayHeld, subscribeShellBusy, type ShellHoldReason } from "./shell-busy";
 
 /** Hold the shell with `reason` while `active` is true (and the component is mounted). */
 export function useShellHold(reason: ShellHoldReason, active = true) {
@@ -18,7 +18,23 @@ export function useShellQuiet(): boolean {
 /** True while an overlay (not a match or a tour) holds the shell. */
 export function useShellOverlay(): boolean {
   useShellVersion();
-  return shellOverlayHeld();
+  const domModal = useSyncExternalStore(subscribeDomModal, readDomModal, () => false);
+  return shellOverlayHeld() || domModal;
+}
+
+// The DOM safety net, live: a dialog that never held the shell (the mat's "Your decision" sheet is an aria-modal
+// element) still holds the toasts back while it is open (mobile audit follow-up: a note covered the decision sheet).
+// Mutations are coalesced to one check per frame.
+const readDomModal = () => typeof document !== "undefined" && domModalOpen(document);
+function subscribeDomModal(listener: () => void): () => void {
+  if (typeof MutationObserver === "undefined" || typeof document === "undefined" || !document.body) return () => {};
+  let frame = 0;
+  const observer = new MutationObserver(() => {
+    if (frame) return;
+    frame = window.requestAnimationFrame(() => { frame = 0; listener(); });
+  });
+  observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["aria-modal", "open"] });
+  return () => { observer.disconnect(); if (frame) window.cancelAnimationFrame(frame); };
 }
 
 /** The same hold as an element, for markup that renders conditionally (a live mat, an inline sheet). */
