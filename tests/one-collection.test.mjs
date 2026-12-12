@@ -19,7 +19,9 @@ test("the Second Printing series are their own lists, valid, with the ids and ke
   assert.deepEqual(seriesProblems(series, packs, collectible), []);
   const mirrored = createEconomy(packs, [...firstCards, ...collectible.cards], stamps);
   const fresh = (econ) => econ.newCareer({ profileId: "p", createdAt: "2026-12-12T00:00:00Z", rngSeed: 3 });
-  const ids = (econ) => econ.seriesStatus(fresh(econ)).filter((entry) => entry.edition === "second-printing").map((entry) => [entry.id, entry.total, entry.unlockLevel]);
+  const mirrorIds = new Set(series.series.filter((entry) => entry.from).map((entry) => entry.id));
+  const ids = (econ) => econ.seriesStatus(fresh(econ)).filter((entry) => mirrorIds.has(entry.id)).map((entry) => [entry.id, entry.total, entry.unlockLevel]);
+  assert.equal(ids(economy).length, 8, "the eight mirrored series");
   assert.deepEqual(ids(economy), ids(mirrored), "same series, sizes and Clearance Levels as the mirrors: collections carry over");
   const names = new Map(collectible.cards.map((card) => [card.catalogId, card.name]));
   for (const entry of series.series) for (const card of entry.cards) assert.equal(card.name, names.get(card.catalogId), "named with its Second Printing name");
@@ -27,7 +29,52 @@ test("the Second Printing series are their own lists, valid, with the ids and ke
   const trimmed = { ...series, series: series.series.map((entry, index) => (index ? entry : { ...entry, cards: entry.cards.slice(1) })) };
   const own = createEconomy(packs, [...firstCards, ...collectible.cards], stamps, { secondPrintingSeries: trimmed });
   assert.equal(own.seriesStatus(fresh(own)).find((entry) => entry.id === series.series[0].id).total, series.series[0].cards.length - 1);
-  assert.deepEqual(seedSeries(packs, collectible).series.map((entry) => entry.id), series.series.map((entry) => entry.id), "the seed matches the file's series");
+  assert.deepEqual(seedSeries(packs, collectible).series.map((entry) => entry.id), series.series.filter((entry) => entry.from).map((entry) => entry.id), "the seed matches the file's mirrored series");
+});
+
+test("the Paperwork cards are a ninth series of their own: collectible, opened from packs, no longer owned by default", () => {
+  const own = series.series.filter((entry) => !entry.from);
+  assert.equal(own.length, 1, "one series with no First Printing original");
+  const [paperwork] = own;
+  const listed = new Set(series.series.flatMap((entry) => entry.cards.map((card) => card.catalogId)));
+  const paperworkCards = collectible.cards.filter((card) => card.catalogId.includes("-PPR-"));
+  assert.equal(paperworkCards.length, 49);
+  for (const card of paperworkCards) assert.ok(listed.has(card.catalogId), `${card.catalogId} is in a series`);
+  const fresh = economy.newCareer({ profileId: "p9", createdAt: "2026-12-12T00:00:00Z", rngSeed: 9 });
+  const status = (state) => economy.seriesStatus(state).find((entry) => entry.id === paperwork.id);
+  assert.deepEqual([status(fresh).total, status(fresh).owned, status(fresh).unlockLevel, status(fresh).unlocked], [49, 0, paperwork.unlockLevel, false]);
+  assert.equal(economy.seriesStatus(fresh).filter((entry) => entry.edition === "second-printing").length, 9);
+  for (const card of paperwork.cards) assert.equal(economy.unlockSource(card.catalogId).kind, "booster", "a Paperwork card is collected, not issued");
+  assert.ok(status(fresh).look && status(fresh).cardsPerPack === paperwork.boosterRules.cardsPerPack);
+  // Open packs until the series is filed: each pack holds only unfiled Paperwork cards, the last one what is left.
+  const level = packs.levelTrack.levels.find((entry) => entry.level === paperwork.unlockLevel);
+  let state = { ...fresh, merit: level.meritTotal, wallet: { ...fresh.wallet, "booster-ticket": 20 } };
+  assert.equal(economy.boosterBlocker(state, paperwork.id), null);
+  const seen = new Set();
+  while (!status(state).complete) {
+    const opened = economy.openBooster(state, paperwork.id);
+    assert.equal(opened.error, null);
+    assert.ok(opened.cards.length >= 1 && opened.cards.length <= paperwork.boosterRules.cardsPerPack);
+    for (const key of opened.cards) { assert.ok(!seen.has(key), "never a repeat"); seen.add(key); }
+    state = opened.state;
+  }
+  assert.equal(seen.size, 49);
+  assert.equal(economy.boosterBlocker(state, paperwork.id), "complete");
+});
+
+test("a series' own boosterRules and unlockLevel are read from the data, so the packs can be re-cut without code", () => {
+  const recut = { ...series, series: series.series.map((entry) => (entry.from ? entry : { ...entry, unlockLevel: 1, boosterRules: { cardsPerPack: 2, foil: { chance: 1 } } })) };
+  const econ = createEconomy(packs, [...firstCards, ...collectible.cards], stamps, { secondPrintingSeries: recut });
+  const id = recut.series.find((entry) => !entry.from).id;
+  const fresh = econ.newCareer({ profileId: "p", createdAt: "2026-12-12T00:00:00Z", rngSeed: 4 });
+  const state = { ...fresh, wallet: { ...fresh.wallet, "booster-ticket": 1 } };
+  assert.equal(econ.seriesStatus(state).find((entry) => entry.id === id).unlocked, true, "opens at Level 1");
+  const opened = econ.openBooster(state, id);
+  assert.equal(opened.cards.length, 2);
+  assert.deepEqual(opened.foils, opened.cards, "foil chance 1 foils every card");
+  const broken = { ...series, series: [...series.series, { id: "x", name: "X", cards: [series.series[0].cards[0]] }] };
+  const problems = seriesProblems(broken, packs, collectible);
+  assert.ok(problems.some((line) => line.includes("unlockLevel")) && problems.some((line) => line.includes("also in")), problems.join("; "));
 });
 
 test("the collection migration keeps every First Printing card, foil and stamp and adds each one's Second Printing twin", () => {
@@ -77,6 +124,15 @@ test("search finds a Second Printing card by its rules text", async () => {
   assert.ok(searchSecondPrinting(words).some((entry) => entry.sourceCatalogId === card.sourceCatalogId), `"${words}" finds ${card.name}`);
   const tagged = collectible.cards.find((entry) => (entry.tags ?? []).length);
   assert.ok(searchSecondPrinting(tagged.tags[0].toLowerCase()).some((entry) => entry.sourceCatalogId === tagged.sourceCatalogId), "and by its tags");
+});
+
+test("search finds the Paperwork series by name, and a Paperwork card names its series", async () => {
+  const { searchSecondPrintingSeries, secondPrintingSeriesOf, seriesShortName } = await import("../app/search-second-printing.ts");
+  const paperwork = series.series.find((entry) => !entry.from);
+  const short = seriesShortName(paperwork.name);
+  assert.deepEqual(searchSecondPrintingSeries(short.toLowerCase()).map((entry) => entry.id), [paperwork.id]);
+  assert.equal(secondPrintingSeriesOf(paperwork.cards[0].catalogId.replace(/^SP:/, "")), short);
+  assert.equal(searchSecondPrintingSeries("iron wall").length, 1, "every series is findable, not only the new one");
 });
 
 // ---- Reconciled from the sp-cutover-2 branch: what else the migration and the lists must hold -------------------------

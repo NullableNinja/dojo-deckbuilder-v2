@@ -1,7 +1,7 @@
 // The Collection: the Pack Counter (the one place packs are opened), the Supply Cabinet, today's filing, your card
 // series as binder pages, your Clearance Level and its track, the fighters and Bosses still locked, and how Merit is
 // earned (docs/collection-packs-plan.md). Presentation only: every number comes from the career store and the data.
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import cardsJson from "./data/cards.json";
 import { artistUrl, fighterIllustrationUrl } from "./card-art";
 import { CareerRing, holdingsText, useCareerSummary } from "./career-ui";
@@ -250,7 +250,7 @@ export default function CollectionPage({ art, routeTab }: { art: CardArt; routeT
         <section className="collection-block" aria-labelledby="series-title">
           <header><span className="eyebrow">{collectionPrintingLabel(edition)} · {filed} of {inSeries} series cards filed</span><h2 id="series-title">Card series</h2><p>Booster packs hold up to five cards you have not filed yet. Finishing a series pays every time: its rewards, and confetti. Choose a series to open its binder page.</p></header>
           <div className="series-grid" data-pager-ignore="">
-            {editionSeries.map((entry) => <button type="button" key={entry.id} aria-pressed={entry.id === binderSeries?.id} onClick={() => setBinderId(entry.id)} className={`series-card${entry.unlocked ? "" : " is-locked"}${entry.complete ? " is-complete" : ""}`}>
+            {editionSeries.map((entry) => <button type="button" key={entry.id} aria-pressed={entry.id === binderSeries?.id} onClick={() => setBinderId(entry.id)} className={`series-card${entry.unlocked ? "" : " is-locked"}${entry.complete ? " is-complete" : ""}${entry.look ? " has-look" : ""}`} style={entry.look ? ({ "--series-tape": entry.look.tape } as CSSProperties) : undefined}>
               <h3>{collectionSeriesName(entry.name)}</h3>
               <div className="series-bar" role="img" aria-label={`${entry.owned} of ${entry.total} cards`}><i style={{ width: `${entry.total ? Math.round((entry.owned / entry.total) * 100) : 0}%` }} /></div>
               <p><b>{entry.owned}/{entry.total}</b> {entry.complete ? "· complete" : entry.unlocked ? "· open" : `· opens at Clearance Level ${entry.unlockLevel}`}</p>

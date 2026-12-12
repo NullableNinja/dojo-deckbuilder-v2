@@ -181,17 +181,6 @@ export function PageTabs<T extends string>({ id, label, tabs, value, onChange, c
   const labels = tabs.map((entry) => entry.label);
   const change = (tab: T) => { onChange(tab); if (route) replaceRoute(route(tab)); };
   const { turnTo, panelProps, slideClass, announcement } = usePager({ labels, at, onTurn: (index) => change(tabs[index].id), enabled: pager });
-  // When the tab row scrolls sideways (phones), keep the chosen tab in it without moving the page.
-  const activeTabId = `${id}-tab-${tabs[at]?.id ?? value}`;
-  useEffect(() => {
-    const tab = document.getElementById(activeTabId);
-    const row = tab?.parentElement;
-    if (!tab || !row || row.scrollWidth <= row.clientWidth) return;
-    const tabBounds = tab.getBoundingClientRect();
-    const rowBounds = row.getBoundingClientRect();
-    if (tabBounds.left < rowBounds.left) row.scrollLeft += tabBounds.left - rowBounds.left - 8;
-    else if (tabBounds.right > rowBounds.right) row.scrollLeft += tabBounds.right - rowBounds.right + 8;
-  }, [activeTabId]);
   // The ‹ › steps show only when the tab row does not fit on one line (docs/design/nav-shell/plan.md, M8).
   const rowRef = useRef<HTMLDivElement>(null);
   const [overflowing, setOverflowing] = useState(false);
@@ -205,6 +194,22 @@ export function PageTabs<T extends string>({ id, label, tabs, value, onChange, c
     observer.observe(row);
     return () => observer.disconnect();
   }, [tabs.length]);
+  // When the tab row scrolls sideways (phones), keep the chosen tab in it without moving the page.
+  const activeTabId = `${id}-tab-${tabs[at]?.id ?? value}`;
+  useEffect(() => {
+    const tab = document.getElementById(activeTabId);
+    const row = tab?.parentElement;
+    if (!tab || !row || row.scrollWidth <= row.clientWidth) return;
+    const tabBounds = tab.getBoundingClientRect();
+    const rowBounds = row.getBoundingClientRect();
+    // A row that fades its trailing edge (the phone folder strip) keeps the open tab clear of the fade, so its label
+    // is never read cut short.
+    const fade = getComputedStyle(row).maskImage?.startsWith("linear-gradient") || getComputedStyle(row).getPropertyValue("-webkit-mask-image").startsWith("linear-gradient") ? 26 : 0;
+    // A snapping row (the folder strip) brings a hidden tab to its start, where the snap keeps it; others nudge it in.
+    const snaps = getComputedStyle(row).scrollSnapType.startsWith("x");
+    if (tabBounds.left < rowBounds.left) row.scrollLeft += tabBounds.left - rowBounds.left - (snaps ? 0 : 8);
+    else if (tabBounds.right > rowBounds.right - fade) row.scrollLeft += snaps ? tabBounds.left - rowBounds.left : tabBounds.right - rowBounds.right + fade + 8;
+  }, [activeTabId, overflowing]);
   // Turns once per request (a new `advance` object), whatever else re-renders.
   useEffect(() => { if (advance) turnTo(tabs.findIndex((entry) => entry.id === advance.to), true, advance.announce); }, [advance]);
   const move = (event: KeyboardEvent<HTMLButtonElement>) => {
