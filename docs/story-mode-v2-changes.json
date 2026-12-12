@@ -4,7 +4,7 @@
   "plan": "docs/story-mode-v2-framework.md",
   "supersedes": "version 1 (Dec 7, docs/story-mode-v2-plan.md, milestones M1a-M4)",
   "status": [
-    "Dec 12, later: Take over: a watched Story bout continues on the real mat from the beat on screen, with the turns before it filed as Auto's so the pay is in proportion; the mat's Auto hands it back. Ringside nudges you at the big moments. Replays pay half then no Merit (decision 301). The Highlight Binder on the Arc Ledger keeps up to ten Story bouts to watch again in Instant Replay.",
+    "Dec 12, later: Take over: a watched Story bout continues on the real mat from the beat on screen, with the turns before it filed as Auto's so the pay is in proportion; the mat's Auto hands it back. Ringside nudges you at the big moments. Replays pay half then no Merit (decision 301). The Highlight Binder on the Arc Ledger keeps up to ten Story bouts to watch again in Instant Replay. Hand back to Ringside resumes the reel ('Handed back, round N') under the watched bout's own policy.",
     "Dec 12, story-v2-m3 (M4 under way): Auto-roll and Auto-steer play the board until something matters (Stop is one tap), Fast animations halves every Story duration, paper Foley and a guarded landing haptic on the board, 'Next on the docket' on the receipt and on Home's Story card (a run in progress is one tap from the die), and Ringside speeds Step/1x/2x/4x/Skip remembered per bout kind. The Night Shift: one board a day, the same for everyone, played beside the arc run (parked, never overwritten), with an archive and no streak. Next: Take over and Hand back, the Highlight Binder.",
     "Dec 12, story-v2-m3: the rest of M3's tools. World Changes add pre-bout banter (banter.add). Writers can deliver script.md (npm run story:script; story:check keeps it in step with script.json). Laps change the board: at least 3 spaces each new lap with 'New' tabs, including an optional Carbon challenge that never costs the run. Dice are build pieces: Third and Loaded dice join Slow, Sprint and the wheel, with a face picker and a dominance check in story:check. A dev-only spot picker places spaces on delivered board art. The Arc Ledger (#campaigns/story/ledger) shows every act, arc and chapter with Gold Stars paid and the best run.",
     "Dec 12, later: seasonal and special event sets (owner's ask) ship as data in events/sets/<id>.json, switched on in content or by a date window, layered on or replacing the general pool, with their own perks; fixed per run so replays match; validated and simulated by story:check; the writers' guide explains how to ship a season.",
@@ -2127,8 +2127,8 @@
       "scorecard": [
         5
       ],
-      "status": "partial",
-      "statusNote": "Take over on a watched Story bout opens the real mat at exactly the beat on screen (the fewest decisions after which that beat happened), the player in the protagonist's seat. Left: a hand-back that replays the watched bout's own policy, so watched-to-end and taken-over-and-handed-back match."
+      "status": "delivered",
+      "statusNote": "Take over opens the real mat at exactly the beat on screen; taken over and handed straight back, a bout ends exactly as watching it would have (same winner, events and HP; tested on several seeds)."
     },
     {
       "id": "SM2-134",
@@ -2144,8 +2144,8 @@
       "scorecard": [
         5
       ],
-      "status": "partial",
-      "statusNote": "Hand back is the mat's own Auto, which plays the bout to its end from where you are. Left: Ringside resuming the reel with 'Handed back, round N'."
+      "status": "delivered",
+      "statusNote": "A bout taken over and left on the mat offers 'Hand back to Ringside' on its bout card: Ringside plays on from there under the watched bout's own policy and opens 'Handed back, round N'; the turns played by hand stay the player's on the receipt. The mat's Auto button still works too."
     },
     {
       "id": "SM2-135",

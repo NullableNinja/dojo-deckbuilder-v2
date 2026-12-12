@@ -57,3 +57,43 @@ test("handing back plays it to the end on Auto, and the payroll pays in proporti
   const byHand = economy.applyMatchResult(fresh(), { ...receipt, matchId: `${receipt.matchId}:hand`, control: { turns: receipt.control.turns, autoTurns: Math.floor(receipt.control.turns / 2) }, ...day }).payroll;
   assert.ok(byHand.merit > auto.merit, `playing half by hand pays more: ${byHand.merit} > ${auto.merit}`);
 });
+
+test("handed straight back, a taken-over bout ends exactly as watching it would have", async () => {
+  const { handBackSession } = await import("../app/saga-bout-play.ts");
+  for (const seed of [9, 10, 11]) {
+    const { session, game } = sagaBoutSession({ ...BOUT, seed }, TABLE, EVENT);
+    playToEnd(session, game);
+    const mid = game.events.findIndex((event, index) => event.type === "attack" && index > game.events.length / 2);
+    const back = handBackSession(takeOverSave(session, mid));
+    assert.equal(back.handTurns, 0);
+    assert.ok(back.fromEvent > mid);
+    playToEnd(back.session, back.game);
+    assert.equal(back.game.winner, game.winner, `seed ${seed}`);
+    assert.deepEqual(back.game.players.map((player) => player.hp), game.players.map((player) => player.hp));
+    assert.equal(back.game.events.length, game.events.length);
+  }
+});
+
+test("a hand-back keeps the turns played by hand as the player's on the receipt", async () => {
+  const { handBackReceipt, handBackSession } = await import("../app/saga-bout-play.ts");
+  const { session, mid } = watched();
+  const save = takeOverSave(session, mid);
+  // The player plays on by hand on the mat until a few turns are theirs, then hands back.
+  const onMat = EngineSession.restore(save);
+  for (let guard = 0; guard < 400 && onMat.game.winner === null && onMat.turnSplit(0).turns - onMat.turnSplit(0).autoTurns < 2; guard += 1) {
+    if (onMat.humanToAct()) {
+      const pending = onMat.game.pendingChoice;
+      if (pending && pending.playerId === 0) onMat.choose(onMat.game.defaultChoice().optionId);
+      else onMat.act(onMat.game.defaultAction(onMat.legalFor(0)));
+    } else onMat.stepBots(1);
+  }
+  const hand = onMat.turnSplit(0);
+  const back = handBackSession(onMat.save());
+  assert.ok(back, "the bout is still on");
+  assert.ok(hand.turns - hand.autoTurns >= 2, "two turns played by hand");
+  assert.equal(back.handTurns, hand.turns - hand.autoTurns);
+  playToEnd(back.session, back.game);
+  const receipt = handBackReceipt(back.session, back.game, back.handTurns);
+  assert.equal(receipt.control.turns - receipt.control.autoTurns, back.handTurns);
+  assert.equal(handBackSession({ ...save, decisions: [...save.decisions, { kind: "action", action: { type: "nonsense" } }] }), null, "a save that no longer replays hands nothing back");
+});
