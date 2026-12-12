@@ -135,3 +135,18 @@ test("the site footer is drawn only beside the desktop rail; on phones its lines
   for (const match of styles.matchAll(narrowFooter)) assert.ok(Number(match[1]) >= Number(rail), `a phone-only footer rule is dead at ${match[1]}px`);
   assert.match(shell, /\.site-frame \{ padding-bottom: calc\(var\(--pf-thumb-bar-space\) \+ var\(--pf-dock-space, 0px\)\); \}/);
 });
+
+test("closing the Desk puts focus back on a control at once, on the rail as on the bar", () => {
+  const app = read("app/companion-app.tsx");
+  assert.match(app, /useLayoutEffect\(\(\) => \{\s*if \(desk \|\| !deskFocusReturn\.current\) return;/, "in the commit that removes the Desk, not a later frame");
+  assert.doesNotMatch(app, /requestAnimationFrame\(\(\) => \(opener\?\.isConnected/, "no frame-late focus return");
+  assert.match(app, /element !== document\.body && element\.getClientRects\(\)\.length > 0/, "never back to the page body or a hidden control");
+  assert.match(app, /querySelectorAll<HTMLElement>\("\.shell-tab--desk, \.shell-match-tab"\)\]\.find\(shown\)/, "else the Desk tab on screen");
+});
+
+test("Escape closes the Desk wherever focus is, but never under a sheet or dialog open above it", () => {
+  const desk = read("app/desk.tsx");
+  assert.match(desk, /window\.addEventListener\("keydown", listen\)/, "listens on the window, not only inside the Desk");
+  assert.match(desk, /sealedPlace \|\| document\.querySelector\("dialog\[open\]"\)\) return;/, "a sealed envelope or another dialog handles its own Escape");
+  assert.doesNotMatch(desk, /onKeyDown=\{onKeyDown\}/);
+});
