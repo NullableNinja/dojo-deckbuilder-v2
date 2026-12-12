@@ -14,7 +14,7 @@
 //   - Writes say which revision they last saw; if another device wrote in between, download, merge and try again.
 //   - Before anything is sent, the save is checked against the database's own rules (app/cloud-save-rules.ts). A
 //     record whose name the database refuses stays on the device instead of blocking the whole save.
-import { CAREER_KEY, crc32, economy, parseStoredRecord, type CareerState } from "./career.ts";
+import { CAREER_KEY, careerRecordText, crc32, economy, parseStoredRecord } from "./career.ts";
 import { CAREER_SCHEMA } from "../engine/collection.mjs";
 import { isHeavy, isSynced, recordName, recordSpec } from "./save-manifest.ts";
 import { stampOf, type SaveStamps } from "./save-store.ts";
@@ -70,8 +70,6 @@ export function isCloudSave(value: unknown): value is CloudSave {
   return typeof stamps === "object" && !Array.isArray(stamps) && Object.values(stamps).every((entry) => typeof entry === "string");
 }
 
-/** A career as a stored record, without the device's ledger source (each device stamps its own). */
-const careerRecord = ({ ledgerSource: _device, ...state }: CareerState) => JSON.stringify({ checksum: crc32(JSON.stringify(state)), data: state });
 const later = (left: string, right: string) => (Date.parse(left) >= Date.parse(right) ? left : right);
 
 /** True for an intact career record whose schema is newer than this build (or the build schema given) reads. */
@@ -91,9 +89,9 @@ export function mergeCareerRecords(local: string | undefined, remote: string | u
   if (isNewerCareer(local)) return local;
   const mine = parseStoredRecord(local), theirs = parseStoredRecord(remote);
   if (!mine || !theirs) return theirs ? remote : mine ? local : remote ?? local;
-  const merged = careerRecord(economy.mergeCareers(theirs, mine, { source: ledgerSource }));
+  const merged = careerRecordText(economy.mergeCareers(theirs, mine, { source: ledgerSource }));
   // Nothing new on this device: keep the cloud's record exactly, so an unchanged career is never uploaded again.
-  return merged === careerRecord(theirs) ? remote : merged;
+  return merged === careerRecordText(theirs) ? remote : merged;
 }
 
 /** A record name this build has never heard of (a newer build's record). */

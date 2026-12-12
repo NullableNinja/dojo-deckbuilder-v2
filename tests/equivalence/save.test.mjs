@@ -18,18 +18,22 @@ const THIS_DEVICE = "device:this";
  * A fresh device's career store starts its own profile (a random id, the wall clock) before the loaded career merges
  * into it (app/career.ts careerStore.importState), and books its wallet ledger to a random device source (the
  * `ledgerSource` and its `ledger` entry); so the landed career is digested without that identity, this device under
- * one fixed name. Only this device's own source is renamed (the record's `ledgerSource`, else the -source record the
- * store keeps; the store caches it per process, so the second case finds it only in the record), so a ledger entry
- * from another device keeps its key and is digested on its own.
+ * one fixed name. Only this device's own source is renamed (the record's `ledgerSource` from builds that stored it, else
+ * the -source record the store keeps; the store caches it per process, so a later case may find neither, and then it is
+ * the one ledger source the loaded save did not bring), so a ledger entry from another device keeps its key and is
+ * digested on its own.
  */
-function careerContent(record, deviceRecord) {
+function careerContent(record, deviceRecord, broughtSources) {
   const { profileId, createdAt, rngSeed, ...content } = JSON.parse(record).data;
-  const own = content.ledgerSource ?? deviceRecord;
+  const own = content.ledgerSource ?? deviceRecord ?? Object.keys(content.ledger ?? {}).find((source) => !broughtSources.has(source));
   const thisDevice = (source) => (source === own ? THIS_DEVICE : source);
   if (content.ledgerSource) content.ledgerSource = thisDevice(content.ledgerSource);
   if (content.ledger) content.ledger = Object.fromEntries(Object.entries(content.ledger).map(([source, entry]) => [thisDevice(source), entry]));
   return content;
 }
+
+/** The wallet ledger sources the loaded save's career carries (every device that booked to it before). */
+const broughtSources = (bundle) => new Set(Object.keys(JSON.parse(bundle.keys["paper-fu-career-v1"] ?? "null")?.data?.ledger ?? {}));
 
 async function roundTrip({ light }) {
   const source = memoryStorage(veteranStorageEntries());
@@ -41,7 +45,7 @@ async function roundTrip({ light }) {
     const bundle = collectBundle(source, { light }, new Date(AT));
     const decoded = await decodeTransfer(await encodeTransfer(bundle));
     await loadBundle(decoded, target);
-    const landed = Object.fromEntries([...target.data.entries()].filter(([key]) => !CAREER_SHADOWS.has(key)).map(([key, value]) => [key, key === CAREER_KEY ? careerContent(value, target.getItem(SOURCE_KEY)) : value]).sort(([a], [b]) => a.localeCompare(b)));
+    const landed = Object.fromEntries([...target.data.entries()].filter(([key]) => !CAREER_SHADOWS.has(key)).map(([key, value]) => [key, key === CAREER_KEY ? careerContent(value, target.getItem(SOURCE_KEY), broughtSources(decoded)) : value]).sort(([a], [b]) => a.localeCompare(b)));
     return {
       records: Object.keys(bundle.keys).length,
       bundleHash: stableHash(bundle),
