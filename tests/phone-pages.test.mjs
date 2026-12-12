@@ -309,3 +309,13 @@ test("mobile audit batch 18: 44px word and permalink targets, folded study notes
   assert.doesNotMatch(read("app/personnel.css"), /font:[^;]*\b(9\.5|10)px/, "personnel labels at the 12px floor");
   assert.match(read("app/card-forge.css"), /\.forge-builder-main:has\(> \.forge-bench\) \{ display: grid; grid-template-columns: 168px minmax\(0, 1fr\);/, "sideways the Forge bench stands beside the step");
 });
+
+test("mobile-fix-19: selected tab and chip text holds its paper-on-ink pair whatever the cascade-layer order", () => {
+  // Unlayered (at column 0, outside any @layer block) so reset's "button { color: inherit }" cannot win in production.
+  assert.match(read("app/play-setup.css"), /\n\.play-tabs__list button\[aria-selected="true"\] \{ color: var\(--pf-canvas\); \}/, "selected Play settings tab: paper text on the ink fill");
+  assert.match(read("app/ownership-look.css"), /\n\.ownership-filters button\[aria-pressed="true"\] \{ color: var\(--pf-on-blue\); \}/, "pressed ownership chip: on-blue text on the blue fill");
+  for (const file of ["app/play-setup.css", "app/ownership-look.css"]) {
+    const css = read(file); const tail = css.slice(css.lastIndexOf("\n}") + 2);
+    assert.match(tail, /aria-(selected|pressed)="true"\] \{ color:/, `${file}: the override sits after the last layer block`);
+  }
+});

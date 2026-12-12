@@ -5,12 +5,17 @@ separate simulator: `app/auto-continue.ts` `chainStep` asks `app/ladder-orders.t
 with `applyStep`, and every bout (grudge matches included) is played on the engine by `app/ladder-bout.ts`
 `autoBattle`, the function auto-continue uses in the browser. Runs are spread over worker threads.
 
+> **Superseded numbers (Dec 12, branch `ladder-balance`).** After the Second Printing cut-over (decisions 324-325) this
+> measure fell to balanced 42.0% (lost 13/28/22/15/4/2/3 of 150), outside its band. The balance pass in
+> `docs/ladder-balance.md` re-tunes the floors on the Second Printing with a wider simulator (`npm run ladder:balance`:
+> hand-like and Auto players, every route, counterfactual choices) and re-measures here; the tables below are history.
+
 ## Settings
 
 - Standing Orders: every row's default (`content/field-test.json` `autoContinue.orders`), the Auto style under test
   (`content/auto-styles.json`), every stop toggle off (nothing asks), `handFloor` = 7 (no new-ground stops), Timesheet
   never full.
-- Table: the Field Test's First Printing table (`tempo`, no locations, balanced Market), no Forge Five, no upgrades
+- Table: the Field Test table on the Second Printing (the run's printing; the First Printing is retired) (`tempo`, no locations, balanced Market), no Forge Five, no upgrades
   (a fresh player). No career facts (every event deals at its plain weight).
 - Run `i` (0-based) uses seed `seedFor(1, i)`, fighter `FIGHTERS[(i + 1) % 41]` (every fighter in turn) and the date
   2026-12-01 + `i mod 31` days (so the Building Notice rotates). The three styles meet the same seeds and fighters.
