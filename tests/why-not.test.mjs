@@ -1,11 +1,10 @@
-// The engine's read-only "why can't I play this" query (engine/why-not.mjs; docs/card-faces-plan.md step 6), on both
-// printings: one seeded position per reason, the parity sweep ("legal" always means "no reason"), no mutation and no
+// The engine's read-only "why can't I play this" query (engine/why-not.mjs; docs/card-faces-plan.md step 6), on the
+// Second Printing (the First Printing cases went with the printing, cut-over M12): one seeded position per reason, the parity sweep ("legal" always means "no reason"), no mutation and no
 // dice, and the cost of asking for a whole hand.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { loadGameData } from "../engine/rules-loader.mjs";
-import { Game } from "../engine/core.mjs";
 import { CANONICAL_STARTERS, SecondPrintingGame, createSecondPrintingData } from "../engine/second-printing-game.mjs";
 import { HAND_WINDOWS, WHY_NOT_KINDS, whyNotPlayable, whyNotPlayableHand } from "../engine/why-not.mjs";
 
@@ -28,7 +27,6 @@ const pinnedData = createSecondPrintingData(base, pinnedPack, { starters: CANONI
 const liveData = createSecondPrintingData(base, currentPack);
 
 const PRINTINGS = {
-  first: { data: base, make: (seed) => new Game(base, { seed }) },
   second: { data: pinnedData, make: (seed, data = pinnedData) => withoutScenes(new SecondPrintingGame(data, { seed, characters: [fighters[0], fighters[1]] })) },
 };
 
@@ -60,7 +58,7 @@ function strike(game, me, zone) {
   assert.ok(game.pendingChoice && HAND_WINDOWS.includes(game.pendingChoice.kind), `the defender is answering, not ${game.pendingChoice?.kind}: ${JSON.stringify(game.pendingChoice?.options)}`);
 }
 
-for (const printing of ["first", "second"]) {
+for (const printing of ["second"]) {
   test(`${printing} printing: whose turn it is, and an open choice`, () => {
     const { game, me, them } = atYell(printing);
     const mine = give(game, me, attackId(game));
@@ -114,8 +112,8 @@ for (const printing of ["first", "second"]) {
   });
 }
 
-test("first printing: a Defense practised once this Yell is \"used\"; a Reaction Window comes before the block", () => {
-  const { game, me, them } = atYell("first");
+test("second printing: a Defense practised once this Yell is \"used\"; a Reaction Window comes before the block", () => {
+  const { game, me, them } = atYell("second");
   const one = give(game, me, defenseFor(game.data, "High"));
   const two = give(game, me, defenseFor(game.data, "Mid"));
   assert.equal(why(game, me, two), null, "a Defense may be practised in Yell");
@@ -153,7 +151,7 @@ test("second printing: a mandatory cost it cannot pay, a \"play only if\" that d
 });
 
 test("a finished game answers NOT NOW for every card", () => {
-  const { game, me } = atYell("first");
+  const { game, me } = atYell("second");
   const jab = give(game, me, attackId(game));
   game.winner = me.id;
   assert.deepEqual(why(game, me, jab), { kind: "not-now" });
@@ -204,7 +202,6 @@ function sweep(makeGame, seeds, onStep) {
 }
 
 const SWEEPS = {
-  first: (seed) => new Game(base, { seed }),
   second: (seed) => new SecondPrintingGame(liveData, { seed, characters: [fighters[seed % fighters.length], fighters[(seed * 7 + 3) % fighters.length]] }),
 };
 

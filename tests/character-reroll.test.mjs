@@ -2,13 +2,13 @@
 // from the same deck." Offered on reveal events; spent only when taken.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { loadGameData } from "../engine/rules-loader.mjs";
-import { createModeGame } from "../engine/game-factory.mjs";
+import { loadSecondPrintingGameData } from "../engine/rules-loader.mjs";
+import { createSecondPrintingModeGame } from "../engine/game-factory.mjs";
 
-const data = await loadGameData();
+const data = await loadSecondPrintingGameData();
 const ronin = data.cards.find((card) => card.name === "Ronin Reroll");
 const other = data.cards.find((card) => card.name === "Auntie Parry");
-const newGame = () => createModeGame(data, { seed: 8, mode: "quick-duel", characters: [ronin, other] });
+const newGame = () => createSecondPrintingModeGame(data, { seed: 8, mode: "quick-duel", characters: [ronin, other] });
 
 test("Ronin Reroll is offered the opening Location and can replace it once", () => {
   const game = newGame();

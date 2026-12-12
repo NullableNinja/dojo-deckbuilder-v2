@@ -1,7 +1,7 @@
 # Repo map
 
 What each top-level folder is for now (Dec 12 cleanup, decision row in `docs/owner-decisions.md`). Old folders that
-were removed (`redesign/`, `review/`, `qr/`) are still in git history.
+were removed (`redesign/`, `review/`, `qr/`, the Training Mat in `playground/`) are still in git history.
 
 | Folder | What it is for |
 |---|---|
@@ -11,9 +11,7 @@ were removed (`redesign/`, `review/`, `qr/`) are still in git history.
 | `desktop/` | Electron entry points for the offline desktop package (`npm run package:offline`). |
 | `docs/` | Plans and specs still in force, the decision log (`owner-decisions.md`), the backlog, and requests for ChatGPT (`docs/for-chatgpt/`). |
 | `engine/` | The one rules engine (framework-free, seeded), shared by the browser, the simulator and online play. |
-| `playground/` | The Training Mat page (`/playground/`), a separate internal sandbox built with the site. |
 | `public/` | Files served as-is: favicon, PWA manifest, icons and the service worker. |
-| `scenarios/` | Small JSON overlays the starter-deck experiments and workflow checks load. |
 | `scripts/` | Build, generate and check scripts (`npm run ...`), including the card-authoring helpers in `scripts/card-authoring/`. |
 | `src/` | The Vite entry (`src/main.tsx`) and the mat's VFX runtime that `index.html` loads. |
 | `tests/` | The `npm test` suite and its fixtures (`tests/fixtures/`). |

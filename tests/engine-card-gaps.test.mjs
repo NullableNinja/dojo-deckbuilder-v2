@@ -8,7 +8,6 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { loadGameData } from "../engine/rules-loader.mjs";
-import { Game } from "../engine/core.mjs";
 import { createSecondPrintingData, SecondPrintingGame } from "../engine/second-printing-game.mjs";
 import { inspectCardProgram, inspectProgram, LIMIT_KEYWORDS, normalizeLimit } from "../engine/effect-program.mjs";
 import { keywords as authoredKeywords } from "../scripts/card-authoring/standard.mjs";
@@ -237,21 +236,6 @@ test("with both Hands full, hand-slot Armor replaces a held Weapon and the Hands
   const sword = equip(game, me, twoHandedWeapon);
   assert.deepEqual(game.equipReplacementOptions(me, instance(game, handSlotArmor)), [[sword.instanceId]]);
   assert.deepEqual(game.equipReplacementOptions(me, instance(game, chestArmor)), [[]], "Chest Armor never competes for Hands");
-});
-
-test("First Printing: hand-slot Armor takes no Hands and never replaces a Weapon (Weapons-only, as the mat counts)", () => {
-  const printedSlot = (card) => String(card.stats?.Slot ?? card.details?.Slot ?? "");
-  const firstHandSlotArmor = base.cards.find((card) => card.subtype === "Defense Equipment" && printedSlot(card) === "2 Hands");
-  const firstTwoHandedWeapon = base.cards.find((card) => card.subtype === "Weapon" && String(card.stats?.Hands ?? "") === "2");
-  assert.ok(firstHandSlotArmor && firstTwoHandedWeapon);
-  assert.equal(base.definition.equipment.weaponHands.slotStat, undefined, "the shared definition keeps Weapons-only Hands");
-  assert.equal(data.definition.equipment.weaponHands.slotStat, "Slot", "only the Second Printing reads the Slot");
-  const game = new Game(base, { seed: 7, characters: [fighters[0], fighters[1]] });
-  const me = game.players[game.activePlayer];
-  assert.equal(game.handsOccupiedBy(game.cardInstance(firstHandSlotArmor)), 0);
-  const sword = game.cardInstance(firstTwoHandedWeapon);
-  me.equipment.push(sword);
-  assert.deepEqual(game.equipReplacementOptions(me, game.cardInstance(firstHandSlotArmor)), [[]]);
 });
 
 // ---- 4. "When your Defense card Blocks" and the Reversal ---------------------------------------------

@@ -90,4 +90,9 @@
   .bout-reel:has(.qr-call) .bout-reel__stage { min-height: 0; }
   .bout-reel:has(.qr-call) .reel-standee img { height: clamp(80px, 13vh, 120px); }
 }
+/* A phone held sideways (667x375): the three plans sit side by side, so the last one is not cut by the pop-up's edge. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .qr-call-plans { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .qr-plan { padding: 8px 10px; }
+}
 @media (prefers-reduced-motion: reduce) { .qr-plan:hover { transform: none; } }

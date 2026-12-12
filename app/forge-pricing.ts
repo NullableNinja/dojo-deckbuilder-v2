@@ -1,8 +1,7 @@
 // How the Card Forge explains a price (app/card-forge-page.tsx): the cost part by part (the requisition slip), what
 // each effect adds and does before you choose it, and the printed cards a design is "priced like". Every number comes
 // from the engine's one cost formula (engine/custom-cards.mjs), so the slip always adds up to the card's cost.
-import cardsJson from "./data/cards.json" with { type: "json" };
-import cardEffectsJson from "./data/card-effects.json" with { type: "json" };
+import secondPrintingPack from "../content/editions/second-printing/runtime.json" with { type: "json" };
 import statusJson from "../content/experimental/status-effects.json" with { type: "json" };
 import { customCardCostParts, customEffectCost, nearestPrintedCards } from "../engine/custom-cards.mjs";
 import { FORGE_MENU, specOf, type ForgeDesign, type ForgeKind, type MenuEffect } from "./card-forge.ts";
@@ -37,6 +36,7 @@ export function effectHelp(effect: MenuEffect): string {
   return opening(effect.status ? STATUS_SUMMARY.get(effect.status) ?? "" : "");
 }
 
-const PRINTED = { forge: FORGE_MENU, cards: (cardsJson as { cards: unknown[] }).cards, cardEffectById: (cardEffectsJson as { cards: Record<string, unknown> }).cards };
-/** The printed cards this design is priced like: same kind, nearest cost, then power, then shared effects. */
+/** The printed cards matches deal (the Second Printing's) and their effect programs. */
+const PRINTED = { forge: FORGE_MENU, cards: (secondPrintingPack as { cards: unknown[] }).cards, programs: (secondPrintingPack as { programs: Record<string, unknown> }).programs };
+/** The printed cards this design is priced like: same kind, nearest cost, then power, then shared program operations. */
 export const pricedLike = (design: ForgeDesign, count = 2) => nearestPrintedCards(PRINTED, specOf(design), count) as PricedLike[];
