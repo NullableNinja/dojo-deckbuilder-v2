@@ -12,6 +12,8 @@ import { basename, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { schemaProblems } from "../engine/content/schema-check.mjs";
 import { DROP_IN_KINDS, dropInEntries, mergeById } from "../engine/content/drop-ins.mjs";
+import { fighterIdOf, fighterSlug, proposeFighterId } from "../engine/content/fighter-import.mjs";
+import { FIGHTER_RESOLVERS } from "./drop-ins/fighter-drops.mjs";
 import { validateEffects } from "../engine/run/effects.mjs";
 import { editionAttackTags, programReasons } from "../engine/second-printing-game.mjs";
 import { STATUS_NAMES } from "../engine/status-service.mjs";
@@ -56,11 +58,22 @@ export function imageInfo(path) {
 }
 
 const MAX_IMAGE_BYTES = 2_500_000;
+const SLUG_WEBP = /^[a-z0-9]+(-[a-z0-9]+)*\.webp$/;
 /** The art folders the game already finds by file name (docs/content/README.md "Art"), and what each takes. */
 export const ART_FOLDERS = Object.freeze([
   { dir: "app/assets/editions/second-printing", what: "card art", formats: ["webp"], exact: [640, 480], name: /^ddb-[a-z]{3}-[a-z]{3,4}-[0-9]{3}\.webp$/, nameHint: "the card's catalog ID in lowercase, e.g. ddb-atk-core-001.webp" },
   { dir: "app/assets/locations/backdrops", what: "location backdrop", formats: ["webp"], min: [1280, 720], ratio: [1.6, 1.9], name: /^[a-z0-9]+(-[a-z0-9]+)*\.webp$/, nameHint: "the location's slug, e.g. copy-room.webp" },
   { dir: "app/assets/fighters", what: "fighter sprite or portrait", formats: ["webp", "png"], min: [256, 256], max: [2048, 2048], name: /^(portrait\.webp|[0-9]{2}-[a-z0-9-]+\.(webp|png))$/, nameHint: "portrait.webp, or sprites/NN-<pose>.webp" },
+  { dir: "content/additions/fighters", what: "new fighter's sprite or portrait", images: true, formats: ["webp", "png"], min: [256, 256], max: [2048, 2048], name: /^(portrait\.webp|[0-9]{2}-[a-z0-9-]+\.(webp|png))$/, nameHint: "portrait.webp, or sprites/NN-<pose>.webp, next to fighter.json" },
+  // Story art (docs/story-mode-asset-requests.md): found by path by app/saga-assets.ts (sagaChapterArt, sagaStoryArt).
+  { dir: "app/assets/story/campaigns", what: "chapter illustration", formats: ["webp"], min: [1280, 720], ratio: [1.6, 1.9], name: /^[0-9]{3}-chapter-[0-9]+\.webp$/, nameHint: "NNN/NNN-chapter-K.webp" },
+  { dir: "app/assets/story/covers", what: "arc cover", formats: ["webp"], min: [720, 1080], ratio: [0.6, 0.72], name: SLUG_WEBP, nameHint: "the arc id: arc-parry.webp" },
+  { dir: "app/assets/story/boards", what: "board sheet", formats: ["webp"], min: [1080, 1920], ratio: [0.5, 0.62], name: SLUG_WEBP, nameHint: "the board or chapter id: bento-1.webp" },
+  { dir: "app/assets/story/backdrops", what: "Story backdrop", formats: ["webp"], min: [1080, 1920], ratio: [0.5, 0.62], name: /^[a-z0-9]+(-[a-z0-9]+)*(--[a-z0-9-]+)?\.webp$/, nameHint: "the location slug: front-desk.webp, a variant front-desk--invoices-taped.webp" },
+  { dir: "app/assets/story/events", what: "event art", formats: ["webp"], min: [1080, 720], ratio: [1.4, 1.6], name: SLUG_WEBP, nameHint: "the event id: g01-laminator-warm.webp" },
+  { dir: "app/assets/story/vignettes", what: "space vignette", formats: ["webp"], min: [1080, 720], ratio: [1.4, 1.6], name: SLUG_WEBP, nameHint: "the space kind: treasure.webp" },
+  { dir: "app/assets/story/stamps", what: "outcome stamp", formats: ["webp"], min: [400, 400], ratio: [0.9, 1.1], name: SLUG_WEBP, nameHint: "the stamp: won.webp" },
+  { dir: "app/assets/story/pegs", what: "board peg", formats: ["webp"], min: [320, 440], ratio: [0.65, 0.8], name: SLUG_WEBP, nameHint: "the fighter slug: auntie-parry.webp" },
 ]);
 
 function* imageFiles(dir) {
@@ -91,7 +104,7 @@ function checkArt(root, report, refs) {
       if (folder.exact && (info.width !== folder.exact[0] || info.height !== folder.exact[1])) say("error", `is ${info.width}x${info.height}; ${folder.what} must be exactly ${folder.exact[0]}x${folder.exact[1]}.`, `Resize it to ${folder.exact[0]}x${folder.exact[1]}.`);
       if (folder.min && (info.width < folder.min[0] || info.height < folder.min[1])) say("error", `is ${info.width}x${info.height}; ${folder.what} must be at least ${folder.min[0]}x${folder.min[1]}.`, `Export it larger.`);
       if (folder.max && (info.width > folder.max[0] || info.height > folder.max[1])) say("error", `is ${info.width}x${info.height}; ${folder.what} may be at most ${folder.max[0]}x${folder.max[1]}.`, `Export it smaller.`);
-      if (folder.ratio && (info.width / info.height < folder.ratio[0] || info.width / info.height > folder.ratio[1])) say("error", `is ${info.width}x${info.height}; a backdrop is a wide picture (about 16:9).`, `Crop it to about 16:9.`);
+      if (folder.ratio && (info.width / info.height < folder.ratio[0] || info.width / info.height > folder.ratio[1])) say("error", `is ${info.width}x${info.height}; a ${folder.what} is ${folder.ratio[0] >= 1 ? "a wide" : "an upright"} picture (width ÷ height ${folder.ratio[0]} to ${folder.ratio[1]}).`, `Crop it to that shape (see docs/story-mode-asset-requests.md).`);
       if (statSync(path).size > MAX_IMAGE_BYTES) say("error", `is ${(statSync(path).size / 1e6).toFixed(1)} MB; the limit is ${MAX_IMAGE_BYTES / 1e6} MB.`, `Compress it (webp quality 82 is the house setting).`);
       if (folder.exact && folder.name.test(name) && !refs.cardIds.has(basename(name, ".webp").toUpperCase())) say("error", `names no card: no card has the ID ${basename(name, ".webp").toUpperCase()}.`, `Name it after an existing catalog ID (lowercase).`);
       const pose = name.match(/^[0-9]{2}-([a-z0-9-]+)\.(webp|png)$/)?.[1];
@@ -259,19 +272,81 @@ export async function checkContent({ root = REPO, additionsDir = defaultAddition
     else report(path, "waiting", `needs a new engine rule: the status "${entry.name}" (statuses run in engine/status-service.mjs). Kept as a proposal until the engine team builds it.`, "Nothing to fix in the file.");
   }
 
-  // Fighters: validated and staged for the importer.
-  const fighterNames = new Map([...fighters].map(([id, name]) => [name.toLowerCase(), id]));
-  const resolvers = new Set(Object.values(readJson(join(root, "content/card-effects/characters.json"))).flatMap((value) => (Array.isArray(value) ? value : Object.values(value ?? {}))).map((effect) => effect?.resolver).filter(Boolean));
+  // Fighters: the importer (engine/content/fighter-import.mjs) adds a fighter once it has an ID and an ability the
+  // engine runs; until then it is staged with the reason.
+  const fighterNames = new Map();
+  for (const [id, name] of fighters) { fighterNames.set(name.toLowerCase(), id); fighterNames.set(name.split(",")[0].trim().toLowerCase(), id); }
+  const fighterLedgerPath = join(additionsDir, "fighter-ids.json");
+  const fighterIds = existsSync(fighterLedgerPath) ? readJson(fighterLedgerPath) : {};
+  let fighterLedgerChanged = false;
+  const reserved = readJson(join(root, "content/packs.json")).levelTrack?.levels?.flatMap((level) => level.rewards ?? []).filter((reward) => reward.kind === "unlock-character" && reward.comingSoon) ?? [];
+  const takenIds = new Set([...fighters.keys(), ...Object.values(fighterIds)]);
+  const dropped = kinds.fighters.valid.map(({ entry }) => entry);
+  for (const entry of dropped) { fighterNames.set(String(entry.fighter).toLowerCase(), "new"); fighterNames.set(entry.card.name.toLowerCase(), "new"); }
   for (const { path, entry } of kinds.fighters.valid) {
-    if (fighterNames.has(entry.name.toLowerCase())) { report(path, "error", `"${entry.name}" is already a fighter (${fighterNames.get(entry.name.toLowerCase())}).`, "For an existing fighter, send voice lines (content/additions/voice-lines/) or errata."); continue; }
-    for (const relation of entry.relationships ?? []) if (!fighters.has(relation.with) && !fighterNames.has(String(relation.with).toLowerCase())) report(path, "error", `relationship "with" names "${relation.with}", which is no fighter.`, "Use a fighter's name or catalog ID.");
-    if (entry.card.resolver && !resolvers.has(entry.card.resolver)) report(path, "waiting", `needs a new engine rule: the fighter ability resolver "${entry.card.resolver}".`, "Ask the engine team for the rule, or use an existing resolver.");
-    report(path, "waiting", `fighter "${entry.name}" is checked and staged; a new fighter joins the roster through the fighter importer (docs/cleanup/content-dropin-study.md, step 5).`, "Nothing to fix in the file.");
+    const name = entry.card.name;
+    const existing = fighters.has(fighterIds[name] ?? "") ? null : [...fighters].find(([, known]) => known.toLowerCase() === name.toLowerCase());
+    if (existing) { report(path, "error", `"${name}" is already a fighter (${existing[0]}).`, "For an existing fighter, send voice lines (content/additions/voice-lines/) or errata (content/additions/errata/)."); continue; }
+    const folder = path.split("/").at(-2);
+    if (folder !== fighterSlug(name)) report(path, "error", `the folder is "${folder}" but the card is named "${name}".`, `Put the file in content/additions/fighters/${fighterSlug(name)}/ (its art goes there too).`);
+    for (const relation of entry.personnel.relationships ?? []) if (!fighters.has(relation.with) && !fighterNames.has(String(relation.with).toLowerCase())) report(path, "error", `relationship "with" names "${relation.with}", which is no fighter.`, "Use a fighter's name or catalog ID.");
+    for (const turn of (entry.personnel.relationships ?? []).flatMap((relation) => (relation.banter ?? []).flatMap((talk) => talk.turns ?? []))) if (!fighterNames.has(String(turn.speaker).toLowerCase()) && !fighters.has(turn.speaker)) report(path, "error", `a banter turn's speaker "${turn.speaker}" is no fighter.`, "Name the speaker as the fighter's name.");
+    let catalogId = fighterIdOf(entry, fighterIds);
+    if (!catalogId && assign) { catalogId = proposeFighterId(entry, reserved, takenIds); takenIds.add(catalogId); fighterIds[name] = catalogId; fighterLedgerChanged = true; }
+    const effects = entry.card.effects ?? [];
+    const unknown = effects.map((effect) => effect.resolver).filter((resolver) => !FIGHTER_RESOLVERS.has(resolver));
+    if (!effects.length) report(path, "waiting", `needs a new engine rule: the ability "${entry.card.rulesText.slice(0, 80)}…" has no engine effects yet. The fighter is staged until it does.`, `The engine team adds "card.effects" (each naming a resolver from engine/character-abilities.mjs), or builds the resolver it needs.`);
+    else if (unknown.length) report(path, "waiting", `needs a new engine rule: the engine has no fighter ability resolver ${unknown.map((name) => `"${name}"`).join(", ")}.`, "Build the resolver (engine/character-abilities.mjs), or use one that exists.");
+    else if (!catalogId) report(path, "waiting", `is playable but has no catalog ID yet.`, "Run npm run content:check -- --assign.");
+    else if (!fighters.has(catalogId)) report(path, "waiting", `is playable and will be ${catalogId}; it is not in the roster yet.`, "Run npm run game:generate.");
+    else ok(path, `fighter "${name}" (${catalogId}) is in the roster, with its Personnel File and voice.`);
+  }
+  if (fighterLedgerChanged) writeFileSync(fighterLedgerPath, `${JSON.stringify(fighterIds, null, 2)}\n`);
+
+  // Errata: an existing card, only named fields, applied by the build.
+  const models = new Map(readJson(join(root, "content/editions/second-printing/source/published-models.json")).models.map((model) => [model.sourceCatalogId, model]));
+  const spById = new Map(spCards.map((card) => [card.catalogId, card]));
+  const classicById = new Map(classic.map((card) => [card.catalogId, card]));
+  const errataSeen = new Map();
+  const FIGHTER_ONLY = ["stats", "rulesText", "flavorText"];
+  const STAT_NAME = { HP: "Starting HP", ATK: "ATK", DEF: "DEF", Speed: "Speed" };
+  for (const { path, entry } of kinds.errata.valid) {
+    const id = entry.catalogId;
+    if (errataSeen.has(id)) { report(path, "error", `${id} already has errata in ${errataSeen.get(id)}.`, "Put every change to one card in one file."); continue; }
+    errataSeen.set(id, path);
+    const fields = Object.keys(entry.set);
+    if (id.startsWith("DDB-CHR-")) {
+      const card = classicById.get(id);
+      if (!card) { report(path, "error", `${id} is no fighter.`, "Use the fighter's catalog ID exactly."); continue; }
+      const wrong = fields.filter((field) => !FIGHTER_ONLY.includes(field) && field !== "tags");
+      if (wrong.length) { report(path, "error", `a fighter's errata may set stats, rulesText, flavorText and tags; ${wrong.join(", ")} ${wrong.length === 1 ? "is" : "are"} not a fighter's field.`, "Remove them."); continue; }
+      const changes = [...Object.entries(entry.set.stats ?? {}).map(([stat, value]) => `${stat} ${card.stats?.[STAT_NAME[stat]]} → ${value}`), ...fields.filter((field) => field !== "stats").map((field) => field)];
+      const applied = Object.entries(entry.set.stats ?? {}).every(([stat, value]) => card.stats?.[STAT_NAME[stat]] === String(value)) && (entry.set.rulesText === undefined || card.rulesText === entry.set.rulesText) && (entry.set.flavorText === undefined || card.flavorText === entry.set.flavorText);
+      if (entry.set.rulesText !== undefined) report(path, "note", `the ability text of ${card.name} changes; its engine effects (content/card-effects/characters.json) do not. Check they still agree.`);
+      if (applied) ok(path, `errata for ${card.name} (${id}) is applied: ${changes.join(", ")}.`);
+      else report(path, "waiting", `errata for ${card.name} (${id}): ${changes.join(", ")}. Not applied yet.`, "Run npm run game:generate.");
+      continue;
+    }
+    const model = models.get(id);
+    if (!model) { report(path, "error", `${id} is no Second Printing card.`, "Use the card's catalog ID exactly (docs/for-chatgpt/card-data-round-2.md)."); continue; }
+    const wrong = fields.filter((field) => FIGHTER_ONLY.includes(field));
+    if (wrong.length) { report(path, "error", `${wrong.join(", ")} ${wrong.length === 1 ? "is a fighter's field" : "are fighters' fields"}; ${model.name} is a ${model.type}.`, "Use the card fields: cost, power, guard, rules, flavor, effectProgram and the rest of the schema."); continue; }
+    const changes = fields.map((field) => (typeof entry.set[field] === "number" || model[field] === undefined || typeof model[field] === "number" ? `${field} ${JSON.stringify(model[field] ?? null)} → ${JSON.stringify(entry.set[field])}` : field));
+    const program = entry.set.effectProgram ?? model.effectProgram;
+    const card = { catalogId: id, name: entry.set.name ?? model.name, cardType: TYPES[model.type]?.[0], subtype: TYPES[model.type]?.[1], designType: model.type, tags: entry.set.tags ?? model.tags ?? [], combo: null };
+    const reasons = Array.isArray(program) && program.length && TYPES[model.type] ? programReasons(card, program, attackTags) : [];
+    if (reasons.length) { report(path, "waiting", `needs a new engine rule: ${reasons.map(engineRuleWords).join("; ")}. The card would leave the Market until the rule exists.`, "Ask the engine team for the rule, or keep the effect to operations the engine has."); continue; }
+    if (entry.set.rules !== undefined && entry.set.effectProgram === undefined && model.effectProgram) report(path, "note", `the rules text of ${model.name} changes but its effect program does not. Check they still agree.`);
+    const printed = spById.get(id);
+    const out = { cost: "fpCost", focus: "focusValue", rules: "rulesText", flavor: "flavorText" };
+    const applied = printed && fields.every((field) => field === "effectProgram" || field === "power" || field === "guard" || field === "rail" || JSON.stringify(printed[out[field] ?? field]) === JSON.stringify(entry.set[field]));
+    if (applied) ok(path, `errata for ${model.name} (${id}) is applied: ${changes.join(", ")}.`);
+    else report(path, "waiting", `errata for ${model.name} (${id}): ${changes.join(", ")}. Not applied yet.`, "Run npm run editions:build.");
   }
 
   // Every other valid drop-in with no error is ready.
   for (const kind of DROP_IN_KINDS) for (const { path, entry, at } of kinds[kind.id].valid) {
-    if (!(files.get(path) ?? []).length) ok(path, `${kind.entry} "${entry[kind.idField ?? "speakerId"] ?? entry.name}"${at} is ready (${kind.title}).`);
+    if (!(files.get(path) ?? []).some((item) => item.level !== "note")) ok(path, `${kind.entry} "${entry[kind.idField ?? "speakerId"] ?? entry.name}"${at} is ready (${kind.title}).`);
   }
 
   // Story packages: the full Story check (schema, references, voice mix, Walk away, boards).
@@ -300,7 +375,7 @@ export async function checkContent({ root = REPO, additionsDir = defaultAddition
 /** The report as text: problems first, then a one-line summary. Ready files are listed only with --verbose. */
 export function formatReport({ files, counts }, { verbose = false } = {}) {
   const lines = [];
-  const mark = { ok: "ok    ", waiting: "WAIT  ", error: "ERROR " };
+  const mark = { ok: "ok    ", note: "NOTE  ", waiting: "WAIT  ", error: "ERROR " };
   for (const [path, messages] of [...files].sort(([a], [b]) => a.localeCompare(b))) {
     const shown = messages.filter((item) => verbose || item.level !== "ok");
     if (!shown.length) continue;

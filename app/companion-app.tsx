@@ -214,7 +214,7 @@ function PaperToastStack({ toasts, onDismiss }: { toasts: PaperToast[]; onDismis
   return <aside className="paper-toast-stack" aria-label="Dojo notifications" aria-live="polite" data-held={overlay && shown.length < toasts.length ? "true" : undefined}>{shown.map((toast) => <PaperToastItem key={toast.id} toast={toast} onDismiss={onDismiss} />)}</aside>;
 }
 
-const fighterCutoutModules = import.meta.glob<string>("./assets/fighters/*/portrait.webp", { eager: true, query: "?url", import: "default" });
+const fighterCutoutModules = import.meta.glob<string>(["./assets/fighters/*/portrait.webp", "../content/additions/fighters/*/portrait.webp"], { eager: true, query: "?url", import: "default" });
 const FIGHTER_CUTOUTS: Record<string, string> = Object.fromEntries(Object.entries(fighterCutoutModules).map(([path, url]) => [path.split("/").at(-2) ?? path, url]));
 const fighterSlug = (name: string) => name.toLocaleLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 type HomeFighter = { card: IndexedFighter; art: string };

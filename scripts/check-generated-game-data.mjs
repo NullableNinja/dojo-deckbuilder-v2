@@ -1,4 +1,6 @@
 import { readdir, readFile } from "node:fs/promises";
+import { catalogWithFighters } from "../engine/content/fighter-import.mjs";
+import { fighterDrops } from "./drop-ins/fighter-drops.mjs";
 import { expectedCardEffectAggregate } from "./card-effect-registry.mjs";
 import { loadSecondPrintingGameData } from "../engine/rules-loader.mjs";
 
@@ -25,7 +27,7 @@ const [source, generated, canonicalRules, generatedRules, canonicalCards, genera
   readJson("app/data/game-definition.json"),
   readJson("content/rules.json"),
   readJson("app/data/rules.json"),
-  readJson("content/cards.json"),
+  readJson("content/cards.json").then((base) => catalogWithFighters(base, fighterDrops())),
   readJson("app/data/cards.json"),
   readJson("content/effects.json"),
   readJson("content/card-effects.json"),

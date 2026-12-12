@@ -1,6 +1,6 @@
 // A small JSON Schema reader for drop-in content (content/additions/*/<kind>.schema.json). It covers the keywords the
 // drop-in schemas use (type, enum, const, pattern, minLength, maxLength, minimum, maximum, required, properties,
-// additionalProperties, items, minItems, maxItems) and says each problem in plain words: which field, what is wrong,
+// additionalProperties, minProperties, items, minItems, maxItems) and says each problem in plain words: which field, what is wrong,
 // and how to fix it. The schema files stay the single source of truth; this reads them. Pure, framework-free.
 
 const typeOf = (value) => (value === null ? "null" : Array.isArray(value) ? "array" : Number.isInteger(value) ? "integer" : typeof value);
@@ -42,6 +42,7 @@ export function schemaProblems(value, schema, path = "") {
     if (schema.items) value.forEach((item, index) => problems.push(...schemaProblems(item, schema.items, `${path}[${index}]`)));
   }
   if (typeOf(value) === "object") {
+    if (schema.minProperties !== undefined && Object.keys(value).length < schema.minProperties) add("is empty.", `Add at least ${schema.minProperties} field${schema.minProperties === 1 ? "" : "s"}${hint(schema)}.`);
     for (const key of schema.required ?? []) {
       if (value[key] === undefined) problems.push({ field: path ? `${path}.${key}` : key, problem: `${fieldName(path ? `${path}.${key}` : key)} is missing.`, fix: `Add "${key}"${hint(schema.properties?.[key] ?? {})}.` });
     }

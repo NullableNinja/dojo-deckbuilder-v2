@@ -242,12 +242,19 @@ test("the meter shows the level's quarter markers, which are paid, and the next 
 test("fighters are the chase: all 41 reachable, spread over the track, the four examiners reserved for Level 30", () => {
   const deck = packs.unlockables.characters.deck;
   const fighters = cards.filter((card) => card.deck === deck).map((card) => card.catalogId);
-  assert.equal(fighters.length, 41);
+  // The 41 of the base catalog, plus any fighter dropped in content/additions/fighters/ (an examiner takes its reserved ID).
+  const base = readJson("../content/cards.json").cards.filter((card) => card.deck === deck).map((card) => card.catalogId);
+  assert.equal(base.length, 41);
+  assert.ok(base.every((id) => fighters.includes(id)) && fighters.length >= 41, `${fighters.length} fighters`);
   const roster = economy.unlockedRoster({ ...fresh(), merit: meritFor(30), opened: economy.boosters.flatMap((pack) => pack.cards.map((card) => card.catalogId)) });
   assert.deepEqual([...roster.characters].sort(), [...fighters].sort(), "Level 30 with every series finished has every fighter");
-  const examiners = levelEntry(30).rewards.filter((reward) => reward.kind === "unlock-character" && reward.comingSoon);
+  // Four fighters reserved beyond the base 41: "coming soon" until their card arrives (a fighter dropped in
+  // content/additions/fighters/ takes its reserved ID, and the reward becomes an ordinary unlock).
+  const examiners = levelEntry(30).rewards.filter((reward) => reward.kind === "unlock-character" && !base.includes(reward.catalogId));
   assert.equal(examiners.length, 4);
-  for (const reward of examiners) assert.equal(cards.some((card) => card.catalogId === reward.catalogId), false, `${reward.catalogId} is reserved, not taken`);
+  for (const reward of examiners) assert.equal(Boolean(reward.comingSoon), !fighters.includes(reward.catalogId), `${reward.catalogId} is coming soon exactly until its card exists`);
+  // A reserved ID is free, or taken by a dropped-in fighter (never by a base card).
+  for (const reward of examiners) assert.equal(base.includes(reward.catalogId), false, `${reward.catalogId} is reserved, not taken`);
   assert.doesNotThrow(() => economy.unlockedRoster({ ...fresh(), merit: meritFor(30) }), "a missing examiner never breaks the roster");
 });
 

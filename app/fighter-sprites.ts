@@ -100,7 +100,8 @@ export function poseFromFileName(fileName: string, fighterSlug = ""): PoseId | n
   return index >= 1 && index <= POSE_IDS.length ? POSE_IDS[index - 1] : null;
 }
 
-const spriteModules = import.meta.glob<string>("./assets/fighters/*/sprites/*.{webp,png}", { eager: true, query: "?url", import: "default" });
+// The roster's sprite packs, and those of fighters dropped in content/additions/fighters/<slug>/sprites/.
+const spriteModules = import.meta.glob<string>(["./assets/fighters/*/sprites/*.{webp,png}", "../content/additions/fighters/*/sprites/*.{webp,png}"], { eager: true, query: "?url", import: "default" });
 
 type FighterSprites = { poses: Partial<Record<PoseId, string>>; unmatched: string[] };
 const SPRITES: Record<string, FighterSprites> = {};

@@ -1,4 +1,6 @@
 import { readFile, readdir } from "node:fs/promises";
+import { catalogWithFighters, characterEffectsWith } from "../engine/content/fighter-import.mjs";
+import { fighterDrops } from "./drop-ins/fighter-drops.mjs";
 
 const root = new URL("../", import.meta.url);
 const readJson = async (path) => JSON.parse(await readFile(new URL(path, root), "utf8"));
@@ -84,11 +86,14 @@ function validateVocabulary(vocabulary, source) {
 }
 
 export async function loadCardEffectArchitecture() {
-  const [source, cards, vocabulary] = await Promise.all([
+  const [source, baseCards, vocabulary] = await Promise.all([
     readJson("content/dojo-game.json"),
     readJson("content/cards.json"),
     readJson("content/effects.json"),
   ]);
+  // Fighters dropped in content/additions/fighters/ join the catalog and the Character family (docs/content/README.md).
+  const drops = fighterDrops();
+  const cards = catalogWithFighters(baseCards, drops);
   validateVocabulary(vocabulary, source);
 
   const directory = new URL("content/card-effects/", root);
@@ -104,7 +109,7 @@ export async function loadCardEffectArchitecture() {
     assert(registry.rulesRevision === source.rulesRevision, `content/card-effects/${file} rulesRevision does not match canonical rulesRevision.`);
     assert(family, `content/card-effects/${file} must declare a family.`);
     assert(registry.cards && typeof registry.cards === "object", `content/card-effects/${file} is missing cards.`);
-    families.push({ file, family, registry });
+    families.push({ file, family, registry: family === "Character" ? characterEffectsWith(registry, drops.fighters) : registry });
   }
   return { source, cards, vocabulary, families };
 }

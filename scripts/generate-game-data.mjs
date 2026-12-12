@@ -1,15 +1,20 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { expectedCardEffectAggregate } from "./card-effect-registry.mjs";
+import { catalogWithFighters } from "../engine/content/fighter-import.mjs";
+import { fighterDrops } from "./drop-ins/fighter-drops.mjs";
+import { importFighters } from "./import-fighters.mjs";
 
 const root = new URL("../", import.meta.url);
 const readText = (path) => readFile(new URL(path, root), "utf8");
 const readJson = async (path) => JSON.parse(await readText(path));
 const writeJson = async (path, value) => writeFile(new URL(path, root), `${JSON.stringify(value, null, 2)}\n`, "utf8");
 
+const drops = fighterDrops();
 const [source, rules, cards, effects, effectArchitecture] = await Promise.all([
   readJson("content/dojo-game.json"),
   readJson("content/rules.json"),
-  readJson("content/cards.json"),
+  // The base catalog plus the fighters and fighter errata dropped in content/additions/ (docs/content/README.md).
+  readJson("content/cards.json").then((base) => catalogWithFighters(base, drops)),
   readJson("content/effects.json"),
   expectedCardEffectAggregate(),
 ]);
@@ -34,6 +39,8 @@ await Promise.all([
   writeJson("app/data/card-effects.json", cardEffects),
 ]);
 
+const imported = importFighters(drops.fighters);
+if (imported.length) console.log(`Imported ${imported.length} dropped-in fighter${imported.length === 1 ? "" : "s"} into app/data/living-dojo: ${imported.join(", ")}.`);
 console.log(`Generated content/card-effects.json from ${families.length} active family source file${families.length === 1 ? "" : "s"}.`);
 console.log(`Validated content/effects.json (${Object.keys(effects.effects ?? {}).length} canonical reusable effects).`);
 console.log(`Generated app/data/game-definition.json from content/dojo-game.json (${source.rulesRevision}).`);

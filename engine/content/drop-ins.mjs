@@ -13,8 +13,9 @@ export const DROP_IN_KINDS = Object.freeze([
   { id: "banter", title: "World banter lines", entry: "line", idField: "id", live: true },
   { id: "voice-lines", title: "Fighter voice lines", entry: "voice file", idField: null, live: true },
   { id: "cards", title: "Second Printing cards", entry: "card", idField: "name", live: "after npm run editions:build" },
+  { id: "errata", title: "Card errata", entry: "errata", idField: "catalogId", live: "after npm run editions:build (cards) or npm run game:generate (fighters)" },
   { id: "statuses", title: "Statuses", entry: "status", idField: "name", live: false },
-  { id: "fighters", title: "Fighters and Personnel Files", entry: "fighter", idField: "name", live: false },
+  { id: "fighters", title: "Fighters and Personnel Files", entry: "fighter", idField: "fighter", live: "after npm run game:generate" },
 ]);
 
 export const ADDITIONS_DIR = "content/additions";
@@ -75,4 +76,18 @@ export function kataFormsWith(forms, problems, formSize) {
     out.push({ number, title: problem.form?.title ?? `Form ${number}`, blurb: problem.form?.blurb ?? "" });
   }
   return out.sort((a, b) => a.number - b.number);
+}
+
+/**
+ * Card models with each card errata (content/additions/errata/) laid over: only the fields an errata sets change, and
+ * never the catalog ID. Fighter errata (DDB-CHR-…, stats and ability text) patch the base catalog instead
+ * (engine/content/fighter-import.mjs). `usable(set)` keeps out an errata the build cannot take yet.
+ */
+export function modelsWithErrata(models, files, usable = () => true) {
+  const FIGHTER_FIELDS = new Set(["stats", "rulesText", "flavorText"]);
+  const patches = new Map(dropInEntries(files).map(({ entry }) => entry)
+    .filter((entry) => entry?.set && typeof entry.set === "object" && typeof entry.catalogId === "string" && !entry.catalogId.startsWith("DDB-CHR-") && usable(entry.set))
+    .map((entry) => [entry.catalogId, Object.fromEntries(Object.entries(entry.set).filter(([field]) => !FIGHTER_FIELDS.has(field)))]));
+  if (!patches.size) return models;
+  return models.map((model) => (patches.has(model.sourceCatalogId) ? { ...model, ...structuredClone(patches.get(model.sourceCatalogId)) } : model));
 }
