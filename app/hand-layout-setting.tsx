@@ -23,7 +23,7 @@ export function useHandLayout(): HandLayout {
 }
 
 /** File a new hand layout and tell every open mat. */
-export function chooseHandLayout(layout: HandLayout) {
+function chooseHandLayout(layout: HandLayout) {
   updateUserPreferences({ handLayout: layout });
   window.dispatchEvent(new Event(CHANGED));
 }

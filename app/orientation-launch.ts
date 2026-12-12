@@ -7,7 +7,7 @@ import { navigate } from "./routing";
 import { saveStorage } from "./save-store.ts";
 
 const KEY = "dojo-deckbuilder-v2:paper-fu-orientation-v1";
-export type OrientationStatus = { completed: boolean; won: boolean };
+type OrientationStatus = { completed: boolean; won: boolean };
 
 export function orientationStatus(): OrientationStatus {
   try {

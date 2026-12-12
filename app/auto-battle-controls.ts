@@ -19,7 +19,7 @@ type Store = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 
 // ---------- The session, as the mat uses it ----------
 
-export type AutoController = { kind: "person" } | { kind: "auto"; style: string } | { kind: "computer" };
+type AutoController = { kind: "person" } | { kind: "auto"; style: string } | { kind: "computer" };
 export type { TurnSplit } from "./merit-split.ts";
 type PolicyLike = { chooseAction(game: EngineGame, legal: EngineAction[]): EngineAction; chooseChoice(game: EngineGame, pending: EnginePending): { optionId: string } };
 
@@ -115,7 +115,7 @@ export const AUTO_SPEEDS: readonly AutoSpeed[] = [1, 2, 4];
 export const AUTO_BEAT_MS = 900;
 export const AUTO_STAND_MS = 400;
 /** The computer opponent's own floor between moves (app/quick-duel-table.tsx), divided by the speed while Auto plays. */
-export const COMPUTER_FLOOR_MS = 650;
+const COMPUTER_FLOOR_MS = 650;
 
 /**
  * How long the mat waits before the next step while Auto holds the seat. Auto's own step waits a whole Auto beat; the

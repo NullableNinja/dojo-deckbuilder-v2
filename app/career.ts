@@ -28,13 +28,13 @@ export const CAREER_KEY = "dojo-deckbuilder-v2:paper-fu-career-v1";
 export const CAREER_BACKUP_KEY = "dojo-deckbuilder-v2:paper-fu-career-v1-backup";
 /** The career as it was before the one-collection migration (cut-over M11), kept once and carried in the save file. */
 /** This device's wallet ledger source (engine/collection.mjs "The wallet ledger"): never exported or synced. */
-export const CAREER_SOURCE_KEY = "dojo-deckbuilder-v2:paper-fu-career-v1-source";
+const CAREER_SOURCE_KEY = "dojo-deckbuilder-v2:paper-fu-career-v1-source";
 export const CAREER_BEFORE_ONE_COLLECTION_KEY = "dojo-deckbuilder-v2:paper-fu-career-v1-before-one-collection";
 const CODE_PREFIX = "PFC1";
 
 export type Wallet = Record<string, number>;
 /** Per source (a device, the starter grant, a career saved before the ledger): each currency earned and spent. */
-export type WalletLedger = Record<string, { earned: Wallet; spent: Wallet }>;
+type WalletLedger = Record<string, { earned: Wallet; spent: Wallet }>;
 /** `kind`: a foil drawn with a Foil Sheet ("foil-draw"); the retired foil packs and orders ("foil-reprint", "foil-order") stay in old histories. */
 export type PackRecord = { serial: number; series: string; cards: string[]; foils?: string[]; kind?: "foil-draw" | "foil-reprint" | "foil-order"; at: string | null };
 export type CareerState = {
@@ -99,10 +99,10 @@ export type CareerState = {
 };
 export type Purchase = { id: string; item: string; kind: string; price: number; count: number; at: string | null };
 /** Who played a match: its turns, those Auto played, and those Auto finished while nobody watched (Skip, away). */
-export type TurnControl = { turns: number; autoTurns: number; unwatchedTurns?: number; watchedSpeeds?: Record<string, number> };
+type TurnControl = { turns: number; autoTurns: number; unwatchedTurns?: number; watchedSpeeds?: Record<string, number> };
 /** Where unattended Merit came from (content/packs.json earnRules.timesheet.sources). */
-export type TimesheetSource = "ladder-auto" | "auto-continue" | "offline" | "unwatched";
-export type TimesheetLedger = { day: string | null; used: number; carried: number; bySource: Partial<Record<TimesheetSource, number>> };
+type TimesheetSource = "ladder-auto" | "auto-continue" | "offline" | "unwatched";
+type TimesheetLedger = { day: string | null; used: number; carried: number; bySource: Partial<Record<TimesheetSource, number>> };
 /** A sheet of offline sparring reports to file (engine/away.mjs): its id, and each report's result. */
 export type SparringSheetFiling = { sheetId: string; reports: { won: boolean }[]; difficulty?: string };
 /** The Paid Time Off bank: what is banked, the cap, what an hour away adds, and the bonus on hand-played Merit. */
@@ -112,7 +112,7 @@ export type TimesheetStatus = { day: string | null; allowance: number; used: num
 export type Reward = { kind: string; count?: number; pack?: string; catalogId?: string; name?: string; id?: string; choiceGroup?: string; edition?: string; slot?: number; mode?: string; comingSoon?: boolean };
 /** A track milestone: a level-up (`quarter` null) or a quarter of the way to the next level. */
 export type Milestone = { key: string; level: number; quarter: number | null; merit: number; rewards: Reward[] };
-export type QuarterMark = { quarter: number; merit: number; claimed: boolean; rewards: Reward[] };
+type QuarterMark = { quarter: number; merit: number; claimed: boolean; rewards: Reward[] };
 /**
  * `turns`, `autoTurns`, `unwatchedTurns` and `rate`: the "auto-share" line, how much of the match Auto played and the
  * Merit rate it set. `source`, `charged`, `asked`, `short`, `unpaid`, `used`, `allowance` and `carried`: the
@@ -120,7 +120,7 @@ export type QuarterMark = { quarter: number; merit: number; claimed: boolean; re
  * "paid-time-off" line, what Paid Time Off is left after this match drew its bonus.
  */
 export type PayrollLine = { id: string; merit: number; counted?: number; tickets: number; stubs: number; times?: number; cap?: number; tier?: string; dispatched?: boolean; multiplier?: { kind: "difficulty" | "stage" | "effort"; key: string; value: number } | null; turns?: number; autoTurns?: number; unwatchedTurns?: number; watchedSpeeds?: Record<string, number>; rate?: number; source?: TimesheetSource; charged?: number; asked?: number; short?: number; unpaid?: boolean; used?: number; allowance?: number; carried?: number; bank?: number; wins?: number };
-export type StampEarned = { key: string; stamp: string; unlocks: string };
+type StampEarned = { key: string; stamp: string; unlocks: string };
 export type StampRung = { id: string; name: string; plays: number; wins: number; unlocks: string };
 export type Payroll = {
   /** Card stamps reached in this match (content/card-stamps.json). */
@@ -149,21 +149,21 @@ export type SeriesStatus = { id: string; name: string; edition: string; retired?
 export type SeriesLook = { tape: string; ink: string; stamp: string };
 export type Teaser = { when: string; glow: "prismatic" | "brass"; stamp: string };
 export type RevealPlan = { order: { key: string; teaser: Teaser | null }[]; completesSeries: boolean; flipMs: { plain?: number; teased?: number; hold?: number; shimmer?: number } };
-export type CollectionScore = { total: number; parts: Record<"card" | "foil" | "seriesComplete" | "seriesGilded" | "fighter", number> };
-export type UnlockSourceInfo =
+type CollectionScore = { total: number; parts: Record<"card" | "foil" | "seriesComplete" | "seriesGilded" | "fighter", number> };
+type UnlockSourceInfo =
   | { kind: "starting" } | { kind: "standard" }
   | { kind: "level"; level: number }
   | { kind: "series"; series: string; seriesName: string }
   | { kind: "booster"; series: string; seriesName: string; level: number | null }
   | { kind: "every-profile"; pack: string; packName: string };
-export type LevelProgress = { level: number; maxed: boolean; floor: number; next: number | null; into: number; span: number };
+type LevelProgress = { level: number; maxed: boolean; floor: number; next: number | null; into: number; span: number };
 export type CareerProgress = LevelProgress & { quarters: QuarterMark[] };
 type Manifest = { cards: string[]; bosses: string[] };
 type Diploma = { id: string; name: string; belt: string; fromLevel: number };
 type PackDefinition = { id: string; kind: string; name: string; tagline: string; grant?: string; themeBuildPaths: string[]; cards: { catalogId: string; name: string }[]; completionReward?: Reward; completionRewards?: Reward[]; edition?: string; unlockLevel?: number; look?: SeriesLook };
 
 /** The economy bound to content/packs.json and the card catalog (engine/collection.mjs). */
-export type Economy = {
+type Economy = {
   packs: typeof packsJson;
   stampLadder: StampRung[];
   unlockEverything: boolean;
@@ -247,7 +247,7 @@ export type Economy = {
 };
 
 /** A finished Corporate Ladder run's commendation. `timesheetSource`: who played its auto bouts (default the one-tap auto-battle); `unpaid`: Keep going unpaid. */
-export type FieldRunFiling = { runId: string; floorsCleared: number; passed: boolean; firstPassWithFighter?: boolean; foughtShare?: number; timesheetSource?: TimesheetSource; unpaid?: boolean };
+type FieldRunFiling = { runId: string; floorsCleared: number; passed: boolean; firstPassWithFighter?: boolean; foughtShare?: number; timesheetSource?: TimesheetSource; unpaid?: boolean };
 
 // The economy reads no First Printing card but the shared fighters: the collectible cards are the Second Printing's
 // ("SP:" keys), its Boss Profiles come from the cards the browser deals, and the series, the migration's lists and the

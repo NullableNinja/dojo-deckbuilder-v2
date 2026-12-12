@@ -9,7 +9,7 @@ import { playsSecondPrintingPack } from "./editions.ts";
 import { cardRefinement, fighterCards, fighterCommendation, REPRINTED, UPGRADE_RULES, type Workshop } from "./workshop.ts";
 
 /** The seat the player plays in their own matches (app/quick-duel-table.tsx `humanSeats: [0]`). */
-export const PLAYER_SEAT = 0;
+const PLAYER_SEAT = 0;
 
 /** What a match may bring: the player's workshop record (its commendations, refinements and switch). */
 export type UpgradeProfile = Pick<Workshop, "commendations" | "refinements" | "upgradesOn">;
@@ -18,7 +18,7 @@ export const NO_UPGRADES: UpgradeProfile = { commendations: {}, refinements: [],
 type UpgradeTable = { printing?: unknown; customCards?: unknown[]; customCardPlacement?: string; seatUpgrades?: unknown };
 
 /** Why upgrades sit out a match, or null when they play. */
-export type UpgradesSitOut = "excluded" | "off" | "none" | null;
+type UpgradesSitOut = "excluded" | "off" | "none" | null;
 export function upgradesSitOut(activity: string, profile: UpgradeProfile): UpgradesSitOut {
   if (!FORGE_FIVE_POLICY.activities.includes(activity) || FORGE_FIVE_POLICY.excluded.includes(activity)) return "excluded";
   if (!profile.upgradesOn) return "off";

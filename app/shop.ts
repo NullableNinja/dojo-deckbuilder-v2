@@ -4,8 +4,8 @@ import { createShop } from "../engine/shop.mjs";
 import { careerStore, economy, type CareerState } from "./career.ts";
 
 export type ShopItem = { id: string; kind: string; count: number; price: number; label: string; summary: string };
-export type ShopBalance = { earned: number; spent: number; left: number; owed: number };
-export type BuyBlocker = "unknown-item" | "open-dojo" | "owed" | "short" | "nothing-to-open" | "duplicate-receipt" | "no-career";
+type ShopBalance = { earned: number; spent: number; left: number; owed: number };
+type BuyBlocker = "unknown-item" | "open-dojo" | "owed" | "short" | "nothing-to-open" | "duplicate-receipt" | "no-career";
 type Shop = {
   currency: { id: string; name: string; perMerit: number };
   items: ShopItem[];

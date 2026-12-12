@@ -9,7 +9,7 @@ import { consolationFor } from "./consolation.mjs";
 
 export const BOUT_KINDS = Object.freeze(["fight", "elite", "boss", "carbon"]);
 /** How a bout was settled: on the mat by hand, watched, quick-filed (routine fights only), or by the simulator. */
-export const BOUT_HOW = Object.freeze(["hand", "watched", "quick", "sim"]);
+const BOUT_HOW = Object.freeze(["hand", "watched", "quick", "sim"]);
 /** How many Desk Items an elite's reward offers, beside one rare perk (SM2-089). */
 const ELITE_DESK_ITEMS = 2;
 
@@ -17,7 +17,7 @@ const chapterOf = (env, state) => env.pkg.chapters.get(state.chapterId);
 const boutData = (chapter, kind) => (kind === "boss" ? chapter.bouts.boss : kind === "elite" ? chapter.bouts.elite : chapter.bouts.fights) ?? {};
 
 /** A difficulty `steps` rungs up the package's ladder from `base`. */
-export function stepDifficulty(ladder, base, steps) {
+function stepDifficulty(ladder, base, steps) {
   const at = Math.max(0, ladder.indexOf(base));
   return ladder[Math.min(ladder.length - 1, at + steps)];
 }

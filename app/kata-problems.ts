@@ -17,7 +17,7 @@ export const KATA_TABLE = { tempo: false, locations: false, balancedMarket: true
  * offer or Momentum) and with the canonical starter deck its positions were built and solved with, so the solved lines
  * stay exactly the ones the solver filed.
  */
-export function problemSetup(problem: KataProblem): SessionSetup {
+function problemSetup(problem: KataProblem): SessionSetup {
   const table = withEdition(KATA_TABLE, problem.edition);
   return { mode: "quick-duel", seed: problem.seed, fighters: problem.fighters, humanSeats: [0], rulesVersion: "kata", table: problem.edition === "second-printing" ? { ...table, learnedCombos: "off", starters: "canonical" } : table, difficulty: "certified", position: problem.position, event: { kind: "kata", id: problem.id } };
 }
@@ -32,7 +32,7 @@ export function startProblem(problem: KataProblem): EngineSession {
   return session;
 }
 
-export type ProblemStatus = "solving" | "solved" | "failed";
+type ProblemStatus = "solving" | "solved" | "failed";
 
 /** Solved on a knockout; failed once your Yell is over without one. */
 export function problemStatus(session: EngineSession): ProblemStatus {
@@ -71,7 +71,7 @@ function settle(session: EngineSession) {
   }
 }
 
-export type Solution = { wins: number; lines: number; best: number; winning: string[][] };
+type Solution = { wins: number; lines: number; best: number; winning: string[][] };
 
 /**
  * Walks every line of play from the start of the puzzle and counts the ones that end in a knockout. `best` is

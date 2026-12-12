@@ -6,7 +6,7 @@ import { useSyncExternalStore } from "react";
 import { careerStore } from "./career.ts";
 import { saveStorage } from "./save-store.ts";
 import { watchRecord } from "./watched-record.ts";
-import { cleanWorkshop, emptyWorkshop, forStorage, grantStamps, paidUpgrades, type Workshop } from "./workshop.ts";
+import { cleanWorkshop, emptyWorkshop, forStorage, paidUpgrades, type Workshop } from "./workshop.ts";
 import { NO_UPGRADES, type UpgradeProfile } from "./workshop-table.ts";
 
 export const WORKSHOP_KEY = "dojo-deckbuilder-v2:paper-fu-forge-workshop-v1";
@@ -54,15 +54,6 @@ export function commitWorkshop(next: Workshop): { ok: boolean } {
     notify();
     return { ok: true };
   } catch { return { ok: false }; }
-}
-
-/**
- * File Gold Stars from a source, once per source: Story Mode v2 calls this when a chapter or an arc is
- * completed (source "story:<chapter or arc id>"), with the count its data grants. Returns whether it was filed now.
- */
-export function grantGoldStars(source: string, count = 1): boolean {
-  const result = grantStamps(workshopNow(), source, count, new Date().toISOString());
-  return !result.error && commitWorkshop(result.workshop).ok;
 }
 
 /** What the player's own matches carry on this device right now: the upgrades the career's Gold Stars paid for (app/workshop-table.ts). Never throws. */

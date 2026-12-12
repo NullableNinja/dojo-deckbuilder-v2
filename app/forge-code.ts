@@ -125,7 +125,7 @@ function unpackDesign(bytes: Uint8Array): ForgeDesign | null {
 
 // ---------- Links ----------
 
-export type ShortCode = { code: string; flavorDropped: boolean };
+type ShortCode = { code: string; flavorDropped: boolean };
 
 /**
  * The short code for a design (`c/<base64url>`) whose link, `prefix` + code, stays under the budget: with its flavor

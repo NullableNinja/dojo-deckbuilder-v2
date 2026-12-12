@@ -4,7 +4,7 @@
 import secondPrintingSeries from "../content/editions/second-printing/series.json" with { type: "json" };
 import secondPrintingCollectible from "../content/editions/second-printing/collectible.json" with { type: "json" };
 
-export type SecondPrintingEntry = { sourceCatalogId: string; name: string; designType: string; rulesText?: string; tags?: string[]; zone?: string | null; flavorText?: string };
+type SecondPrintingEntry = { sourceCatalogId: string; name: string; designType: string; rulesText?: string; tags?: string[]; zone?: string | null; flavorText?: string };
 export const SECOND_PRINTING_CARDS = (secondPrintingCollectible as unknown as { cards: SecondPrintingEntry[] }).cards;
 
 const normalize = (value: string) => value.normalize("NFKC").trim().replace(/\s+/g, " ").toLocaleLowerCase();
@@ -18,7 +18,7 @@ export const searchSecondPrinting = (term: string) => SECOND_PRINTING_CARDS.filt
 // The Second Printing booster series (content/editions/second-printing/series.json): a search finds a series by its
 // name, tagline or description, and each card result names the series it is collected from.
 
-export type SecondPrintingSeriesEntry = { id: string; name: string; tagline: string; description: string; cards: { catalogId: string }[] };
+type SecondPrintingSeriesEntry = { id: string; name: string; tagline: string; description: string; cards: { catalogId: string }[] };
 const SERIES = (secondPrintingSeries as unknown as { series: SecondPrintingSeriesEntry[] }).series;
 /** A series' name without the printing suffix ("Fine Print · Second Printing" is "Fine Print"). */
 export const seriesShortName = (name: string) => name.replace(/ · Second Printing$/, "");

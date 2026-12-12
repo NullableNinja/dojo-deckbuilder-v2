@@ -9,7 +9,7 @@ export const BINDER_KEY = "dojo-deckbuilder-v2:paper-fu-highlight-binder-v1";
 export const BINDER_LIMIT = 10;
 export const BINDER_BYTES = 64 * 1024;
 /** The archive's event kinds that are Story bouts (v2 and the Classic boards). */
-export const STORY_EVENTS: readonly string[] = ["saga", "story", "story-mode"];
+const STORY_EVENTS: readonly string[] = ["saga", "story", "story-mode"];
 
 /** The kept highlights, newest first; anything unreadable is an empty binder. */
 export function readBinder(): Highlight[] {

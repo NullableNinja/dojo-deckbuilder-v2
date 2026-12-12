@@ -19,7 +19,7 @@ import { KNOWN_ENTITLEMENTS, entitlementsFromUser, photoFromUser, safePhotoUrl, 
 
 export type Provider = "google" | "discord";
 /** `photo`: the sign-in photo (https, a known host); `entitlements`: from app_metadata, which only SQL can write. */
-export type CloudSession = { accessToken: string; refreshToken: string; expiresAt: number; userId: string; email: string | null; provider: string | null; photo?: string | null; entitlements?: Entitlement[] };
+type CloudSession = { accessToken: string; refreshToken: string; expiresAt: number; userId: string; email: string | null; provider: string | null; photo?: string | null; entitlements?: Entitlement[] };
 type Pkce = { verifier: string; createdAt: number; returnHash: string };
 
 type Deps = {
@@ -41,8 +41,8 @@ const SIGN_IN_FAILED = "The sign-in was cancelled or did not go through. Try aga
 
 const base64Url = (bytes: Uint8Array) => { let text = ""; for (const byte of bytes) text += String.fromCharCode(byte); return btoa(text).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };
 
-export type CloudErrorKind = "offline" | "signed-out" | "refused" | "rate-limited" | "too-large" | "conflict";
-export class CloudError extends Error {
+type CloudErrorKind = "offline" | "signed-out" | "refused" | "rate-limited" | "too-large" | "conflict";
+class CloudError extends Error {
   readonly kind: CloudErrorKind;
   constructor(message: string, kind: CloudErrorKind = "refused") { super(message); this.kind = kind; }
 }

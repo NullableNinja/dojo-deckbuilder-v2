@@ -13,7 +13,7 @@ const AutoReel = lazy(() => import("./auto-reel"));
 export const FINISHED_WORDS = { title: "Your fighter finished the bout.", away: "While you were away", watched: "Auto played it out", seeResult: "See the result", watchBack: "Watch it back", done: "Done" } as const;
 
 /** Where the card sits: over the mat's arena, or in the live bout pop-up (which has its own live region and Done). */
-export type FinishedPlacement = "mat" | "reel";
+type FinishedPlacement = "mat" | "reel";
 
 /** The card itself: the result, the round, your HP left, what it paid and the Merit split. */
 export function AutoFinishedCard({ facts, placement, onSee, onWatch, onDismiss, autoFocus = placement === "mat", eyebrow = FINISHED_WORDS.away, children }: { facts: FinishedFacts; placement: FinishedPlacement; onSee: () => void; onWatch?: () => void; onDismiss?: () => void; autoFocus?: boolean; eyebrow?: string; children?: ReactNode }) {
@@ -46,7 +46,7 @@ export function AutoFinishedCard({ facts, placement, onSee, onWatch, onDismiss, 
 }
 
 /** The Merit split as its own line on a receipt, a certificate or the card ("Auto played 6 of 8 turns: 81% of Merit"). */
-export function MeritSplitLine({ words, className = "auto-merit-split" }: { words: string | null; className?: string }) {
+function MeritSplitLine({ words, className = "auto-merit-split" }: { words: string | null; className?: string }) {
   return words ? <p className={className}><b aria-hidden="true">Split</b>{words}</p> : null;
 }
 

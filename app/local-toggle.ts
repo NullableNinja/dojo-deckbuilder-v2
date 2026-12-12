@@ -3,9 +3,9 @@
 import { useSyncExternalStore } from "react";
 import { saveStorage } from "./save-store.ts";
 
-export type ToggleStore = { get(): boolean; set(value: boolean): void; use(): boolean };
+type ToggleStore = { get(): boolean; set(value: boolean): void; use(): boolean };
 
-export function toggleStore(key: string, fallback: boolean): ToggleStore {
+function toggleStore(key: string, fallback: boolean): ToggleStore {
   let value: boolean | null = null;
   const listeners = new Set<() => void>();
   const get = () => {

@@ -1,7 +1,7 @@
 // An HP bar in words as well as colour (outside UX review, accessibility; decision 250): the tier a fighter's HP is in
 // and its word. Shared by the mat (app/mat-parts.tsx) and the live bout pop-up (app/live-reel.ts). Pure.
 
-export type HealthTier = "healthy" | "warning" | "critical";
+type HealthTier = "healthy" | "warning" | "critical";
 
 export function healthTier(hp: number, maxHp: number): HealthTier {
   const ratio = maxHp > 0 ? hp / maxHp : 0;

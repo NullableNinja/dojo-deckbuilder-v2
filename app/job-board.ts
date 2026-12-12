@@ -7,7 +7,7 @@ import { Rng } from "../engine/rng.mjs";
 import { worldAllows } from "../engine/world-flags.mjs";
 import { completedOnDay, completeContract, readJobProgress, writeJobProgress } from "./job-progress.ts";
 
-export type Tier = keyof typeof config.tiers;
+type Tier = keyof typeof config.tiers;
 export type Twist = { opponentHp?: number; yourHp?: number; yourFocus?: number; opponentEquipment?: string[]; yourEquipment?: string[] };
 /** `requires: { worldFlag }`: a contract a Story Mode World Change posts (framework §1.3), off the shared rotation. */
 export type Contract = { id: string; title: string; tier: Tier; client: string; opponent: string; brief: string; twist?: Twist; requires?: { worldFlag?: string | string[] } };
@@ -22,7 +22,7 @@ const BY_ID = new Map(ALL_CONTRACTS.map((contract) => [contract.id, contract]));
 const EPOCH = Date.UTC(2026, 0, 1);
 const DAY_MS = 86_400_000;
 
-export const contractById = (id: string) => BY_ID.get(id);
+const contractById = (id: string) => BY_ID.get(id);
 export const tierOf = (contract: Contract) => config.tiers[contract.tier];
 
 /** "2026-12-05" for a local date. */

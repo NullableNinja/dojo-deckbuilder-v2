@@ -19,9 +19,9 @@ const SETTINGS_TABS: PageTab<SettingsTab>[] = [
   { id: "save", label: "Your saves", hint: "Back up, move" },
 ];
 /** A Settings tab named in the address, or nothing when the address names none (or one that is not a tab). */
-export const settingsTabOf = (named: string | undefined): SettingsTab | undefined => SETTINGS_TABS.find((entry) => entry.id === named)?.id;
+const settingsTabOf = (named: string | undefined): SettingsTab | undefined => SETTINGS_TABS.find((entry) => entry.id === named)?.id;
 /** Each tab's address. "Your saves" keeps its own, #save, which the Field Agent menu and transfer links use. */
-export const settingsRoute = (tab: SettingsTab): SiteRoute => (tab === "save" ? { page: "save" } : { page: "settings", tab });
+const settingsRoute = (tab: SettingsTab): SiteRoute => (tab === "save" ? { page: "save" } : { page: "settings", tab });
 import { AVATAR_IMAGES } from "./avatar-catalog";
 import { AgentAvatar } from "./agent-avatar";
 import type { AvatarPicture, PictureSource } from "./avatar-picture";

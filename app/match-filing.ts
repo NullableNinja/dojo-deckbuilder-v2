@@ -18,7 +18,7 @@ import { knockoutHp } from "./spare-uniform.ts";
 type Store = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 
 /** What the Forge Five did in the match (app/forge-ledger-record.ts), kept for the receipt. */
-export type FiledForge = { lines: unknown[]; awarded: unknown[] };
+type FiledForge = { lines: unknown[]; awarded: unknown[] };
 
 /**
  * What filing a match did: its payroll (null without a career or for a match that does not pay), the Forge Five's
@@ -27,7 +27,7 @@ export type FiledForge = { lines: unknown[]; awarded: unknown[] };
 export type FiledMatch = { resultId: string; payroll: Payroll | null; forge?: FiledForge; daily?: { official: boolean; assisted: boolean }; event?: unknown };
 
 /** The stores a filing writes to. The browser's are the defaults; Node tests hand in their own. */
-export type FilingDeps = {
+type FilingDeps = {
   storage: Store | null;
   recordResult: (session: EngineSession) => Payroll | null;
   recordForge: (session: EngineSession) => FiledForge | void;

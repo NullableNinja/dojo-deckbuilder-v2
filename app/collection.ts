@@ -15,7 +15,7 @@ import { FIGHTER_CARDS, SECOND_PRINTING_RUNTIME_CARDS } from "./card-index.ts";
 import { economyCards } from "../engine/collection.mjs";
 import { economy, type CareerSnapshot, type CareerState, type SeriesStatus, type SeriesLook } from "./career";
 
-export type UnlockSourceKind = "starter" | "booster" | "roster";
+type UnlockSourceKind = "starter" | "booster" | "roster";
 export type UnlockSource = {
   id: string;
   kind: UnlockSourceKind;
@@ -29,7 +29,7 @@ export type UnlockSource = {
   /** A Second Printing series' bag colours and stamp (series.json `look`). */
   look?: SeriesLook | null;
 };
-export type CollectionView = "career" | "open-dojo";
+type CollectionView = "career" | "open-dojo";
 /**
  * How a card looks in the Collection and the Card Library (never in a match, a preview or the dossier's large face):
  * "filed" (you own it: full colour and a FILED stamp), "unfiled" (not yet: muted art, a dashed outline and a tab),
@@ -37,8 +37,8 @@ export type CollectionView = "career" | "open-dojo";
  */
 export type OwnershipLook = "filed" | "unfiled" | "issued" | "loan";
 /** "career": a saved collection. "preview": a new recruit's collection, nothing saved. "open-dojo": everything. */
-export type CollectionMode = "career" | "preview" | "open-dojo";
-export type CollectionSnapshot = {
+type CollectionMode = "career" | "preview" | "open-dojo";
+type CollectionSnapshot = {
   view: CollectionView;
   mode: CollectionMode;
   label: string;
@@ -53,7 +53,7 @@ export type CollectionSnapshot = {
   /** Per-series state for the career or preview profile. */
   series: Map<string, SeriesStatus>;
 };
-export type SourceProgress = { source: UnlockSource; owned: number; total: number; locked: boolean };
+
 
 type RawRoster = { deck: string; starting: { catalogId: string }[] };
 type RawPacks = {
@@ -70,9 +70,6 @@ const raw = packsJson as unknown as RawPacks;
 // Character deck, and the Second Printing's Boss Profiles in its Boss Profile deck, each in its own catalog order.
 const cards = economyCards(packsJson, { fighters: FIGHTER_CARDS, printed: SECOND_PRINTING_RUNTIME_CARDS }) as RawCard[];
 
-/** "proposal" until the owner approves pack membership; the ledger says "draft packs" while it is. */
-export const COLLECTION_STATUS = raw.status;
-
 const unlockLevelByPack = new Map<string, number>();
 raw.levelTrack.levels.forEach(({ level, rewards }) => rewards.forEach((reward) => {
   if (reward.kind === "unlock-booster" && reward.pack && !unlockLevelByPack.has(reward.pack)) unlockLevelByPack.set(reward.pack, level);
@@ -86,7 +83,7 @@ const ROSTERS: UnlockSource[] = [
   { id: "roster-bosses", kind: "roster", name: "Boss profiles", tagline: "Oversized problems, cleared for your table as you play.", catalogIds: rosterIds(bosses.deck) },
 ];
 
-export const UNLOCK_SOURCES: UnlockSource[] = [
+const UNLOCK_SOURCES: UnlockSource[] = [
   // packs.json holds the every-profile pack (its cards by collection key); the booster series are the economy's.
   ...raw.packs.map((pack) => ({
     id: pack.id,
@@ -105,7 +102,6 @@ UNLOCK_SOURCES.forEach((source) => source.catalogIds.forEach((catalogId) => SOUR
 
 /** Where a card is unlocked from. Undefined means standard issue: the Starter Deck and Boss decks. */
 export const sourceFor = (catalogId: string): UnlockSource | undefined => SOURCE_BY_CARD.get(catalogId);
-export const isUnlockable = (catalogId: string) => SOURCE_BY_CARD.has(catalogId);
 
 /** A brand-new profile, for the preview view: built by the same economy, never saved. */
 const RECRUIT = economy.newCareer({ profileId: "preview", createdAt: "", rngSeed: 1 });
@@ -179,16 +175,6 @@ export function readCollection(view: CollectionView, career: CareerSnapshot): Co
   };
 }
 
-/** Per-source ownership for the ledger. A booster series above the profile's Clearance Level reads as locked. */
-export function sourceProgress(snapshot: CollectionSnapshot): SourceProgress[] {
-  return UNLOCK_SOURCES.map((source) => ({
-    source,
-    owned: source.catalogIds.filter(snapshot.owns).length,
-    total: source.catalogIds.length,
-    locked: source.kind === "booster" && snapshot.mode !== "open-dojo" && snapshot.series.get(source.id)?.unlocked === false,
-  }));
-}
-
 /** How a locked card, Character or Boss is obtained, in one line for envelopes and the Dossier. */
 export function unlockHint(catalogId: string, snapshot: CollectionSnapshot): string {
   const source = economy.unlockSource(catalogId);
@@ -202,22 +188,3 @@ export function unlockHint(catalogId: string, snapshot: CollectionSnapshot): str
   return "Standard issue";
 }
 
-/** Cards per booster pack. Packs only ever hold cards you do not own yet; the last pack holds what is left. */
-export const CARDS_PER_PACK = raw.boosterRules.cardsPerPack;
-
-/**
- * A preview pack: up to CARDS_PER_PACK still-sealed cards from one booster series, in catalog order once
- * drawn. Preview only, so it uses the browser's randomness; real packs are rolled from the profile seed
- * by the career store. `mustInclude` puts a specific sealed card in the pack (opening from its Dossier).
- */
-export function drawPreviewPack(source: UnlockSource, isSealed: (catalogId: string) => boolean, mustInclude?: string, random = Math.random): string[] {
-  const sealed = source.catalogIds.filter(isSealed);
-  const pinned = mustInclude && sealed.includes(mustInclude) ? [mustInclude] : [];
-  const pool = sealed.filter((catalogId) => !pinned.includes(catalogId));
-  for (let index = pool.length - 1; index > 0; index -= 1) {
-    const swap = Math.floor(random() * (index + 1));
-    [pool[index], pool[swap]] = [pool[swap], pool[index]];
-  }
-  const pack = new Set([...pinned, ...pool.slice(0, CARDS_PER_PACK - pinned.length)]);
-  return source.catalogIds.filter((catalogId) => pack.has(catalogId));
-}

@@ -20,7 +20,7 @@ export type { FaceCard } from "./card-face-model.ts";
 export { familyOf } from "./card-frame.ts";
 export { hasFinishedArt, RulesText } from "./card-face-parts";
 
-export type CardFaceProps = {
+type CardFaceProps = {
   card: FaceCard;
   finish?: "plain" | "foil";
   /** The Case File face's size hint; the Standard and Two Faces faces pick their version from their own width. */

@@ -91,7 +91,7 @@ function combatLedger() {
   };
 }
 
-export const CARD_FAMILIES = Object.freeze([
+const CARD_FAMILIES = Object.freeze([
   "Attacks", "Defenses", "Consumables", "Katas", "Weapons", "Defense Equipment",
   "Gear", "Reaction Items", "Combos", "Other",
 ]);
@@ -139,15 +139,7 @@ export const HEADLESS_RESOLVER_ACTIONS = Object.freeze({
   "consumable.setSpeedToValue": "setSpeed", "consumable.modifyDefenseUntilNextTurn": "modifyDefenseUntilNextTurn", "consumable.preventAttackUntilNextTurn": "restrictAttack",
 });
 
-export const HEADLESS_GENERIC_ACTIONS = new Set([
-  "gainFocus", "draw", "modifyAttackPower", "modifySpeed", "modifyGuard", "modifyDefense", "preventDamage", "heal", "dealDamage", "minimumSpeed", "piercing", "chooseZone",
-  "discard", "destroy", "ready", "exhaust", "reveal", "gainXP", "spendFocus", "modifyDefenseContribution", "grantFlow", "modifyCost", "cycleDiscardDraw", "deckLook", "structured",
-  "removeTemporaryNegativeStatModifier", "removeTemporaryStatus", "recoverThenDiscard", "recycle", "equipFromHand", "equipFromDiscard", "setSpeed", "modifyDefenseUntilNextTurn", "restrictAttack",
-  "restrictReaction", "restrictConsumable", "restrictWeapon", "untargetable", "reactionDefense", "grantKataFocus", "hitChoice", "equipmentToggle", "discardOrDestroy", "incomingAttackChoice",
-  "moveCard", "shuffleDeck", "starter.gainFocusIfFastest",
-]);
-
-export const HEADLESS_STRUCTURED_RESOLVERS = new Set([
+const HEADLESS_STRUCTURED_RESOLVERS = new Set([
   "equipment.structured", "location.structured",
   "attack.final.defensiveReaction", "attack.final.comboMultiplicity", "attack.final.fireDrillFeint", "attack.final.cycle", "attack.final.hitChoice",
   "character.noWeaponOffenseDefenseChoice", "character.ignoreTemporaryAttackBonusesOnceGame", "character.reduceLargeAttackModifier", "character.discardToChangeDeclaredZone",
@@ -211,7 +203,7 @@ const structuredParameterKinds = new Set([
   "itemPlayedBeforeFirstAttack", "reveal", "includeDiscard",
 ]);
 
-export function resolveMode(definition, requested = null) {
+function resolveMode(definition, requested = null) {
   const id = requested ?? definition.mode?.id;
   const declared = (definition.modes ?? []).find((mode) => mode.id === id);
   if (declared) return declared;
@@ -3565,5 +3557,3 @@ export const getLegalActions = (game, playerId) => game.getLegalActions(playerId
 export const applyAction = (game, action) => game.applyAction(action);
 export const resolveChoice = (game, choice) => game.resolveChoice(choice);
 export const advanceAutomaticEvents = (game) => game.advanceAutomaticEvents();
-export const isGameOver = (game) => game.winner !== null;
-export const getWinner = (game) => game.winner;

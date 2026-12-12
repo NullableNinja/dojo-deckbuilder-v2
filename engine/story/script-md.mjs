@@ -16,7 +16,7 @@
 // The full grammar, with an example, is in docs/story/story-package-guide.md ("Scripts in Markdown").
 
 /** Caption deliveries and the label a writer types for each. */
-export const CAPTION_LABELS = Object.freeze({
+const CAPTION_LABELS = Object.freeze({
   night_book: "NIGHT BOOK", minutes: "MINUTES", narrator_caption: "NARRATOR", memo: "MEMO", sticky_note: "STICKY NOTE", overheard: "OVERHEARD",
 });
 /** Beat kinds written with a label of their own instead of a speaker. */

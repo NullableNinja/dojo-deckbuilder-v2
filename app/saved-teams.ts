@@ -4,7 +4,7 @@
 import { saveStorage } from "./save-store.ts";
 export type SavedTeam = { id: string; name: string; fighters: string[] };
 
-export const SAVED_TEAMS_KEY = "dojo-deckbuilder-v2:ddb-saved-teams";
+const SAVED_TEAMS_KEY = "dojo-deckbuilder-v2:ddb-saved-teams";
 export const MAX_SAVED_TEAMS = 12;
 
 const isTeam = (value: unknown): value is SavedTeam => {

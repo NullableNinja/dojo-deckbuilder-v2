@@ -98,6 +98,3 @@ export function forkTradeStats(config, seeds) {
   }
   return stats;
 }
-
-/** The route cards' facts for a half floor's fork: each lane with its stops (for the UI and Standing Orders). */
-export const lanesAt = (stops, half) => ["a", "b"].map((lane) => ({ lane, stops: stops.filter((stop) => stop.half === half && stop.lane === lane) }));

@@ -6,9 +6,9 @@ import { economy } from "./career.ts";
 import type { Edition } from "./editions";
 
 /** The face-up cards (by their place in the reveal) and the card being read, if any. */
-export type RevealView = { faceUp: ReadonlySet<number>; reading: number | null };
+type RevealView = { faceUp: ReadonlySet<number>; reading: number | null };
 /** What a tap on a card in the reveal does: flip a face-down card, or open the Dossier for a face-up one. */
-export type RevealTap = { kind: "flip"; index: number } | { kind: "read"; index: number };
+type RevealTap = { kind: "flip"; index: number } | { kind: "read"; index: number };
 /** The card the Dossier opens: its collection key, its printing, its catalog id in that printing, and its finish. */
 export type ReadTarget = { key: string; printing: Edition; catalogId: string; foil: boolean };
 

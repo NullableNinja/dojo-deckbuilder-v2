@@ -7,7 +7,7 @@ import { eventLabel } from "./match-events.ts";
 import { isRetiredSave } from "./retired-match.ts";
 import { saveKey, saveStorage } from "./save-store.ts";
 
-export const SAVED_MATCH_RECORD = "ddb-engine-duel";
+const SAVED_MATCH_RECORD = "ddb-engine-duel";
 
 export type SavedMatch = {
   /** The player's fighter (seat 0) and the first opponent, by catalog ID. */

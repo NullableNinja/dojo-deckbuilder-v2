@@ -13,7 +13,7 @@ import type { PosterModel } from "./ko-poster-model.ts";
  * A fighter cut out of paper in one pose. A fighter with no drawn fall (only a portrait, or a standing stand-in) is
  * folded flat on the floor like a knocked-over standee, with a DOWN stamp, instead of being spun on its side.
  */
-export function standeeArt(card: ArtCard, pose: PoseId) {
+function standeeArt(card: ArtCard, pose: PoseId) {
   const sprite = resolveSprite(card, pose);
   const down = pose === "defeat" || pose === "ko-flat";
   const folded = down && (sprite.source === "portrait" || !["defeat", "ko-flat", "knockdown", "winded"].includes(sprite.pose ?? ""));
@@ -36,7 +36,7 @@ export function KoStandee({ card, pose, facing, className = "" }: { card: ArtCar
   </span>;
 }
 
-export type KoPosterProps = {
+type KoPosterProps = {
   model: PosterModel;
   fighters: readonly [ArtCard, ArtCard];
   backdrop: string | null;

@@ -5,7 +5,7 @@
 import { DESK_DRAWERS, PLACES, drawerPlaces, type DeskDrawer, type Place } from "./site-navigation.ts";
 
 /** A place's seal for this player: null when it is open (or never sealed). */
-export type PlaceSeal = { level: number } | null;
+type PlaceSeal = { level: number } | null;
 export type SealOf = (place: Place) => PlaceSeal;
 
 export type DrawerContent = { open: Place[]; reference: Place[] };
@@ -28,7 +28,7 @@ export function drawerHint(drawer: DeskDrawer, content: DrawerContent): string {
 }
 
 /** Just what sealedResult reads of a search result (app/search.ts SearchResult). */
-export type ResultLike = { type: string; title: string; route: { page: string } };
+type ResultLike = { type: string; title: string; route: { page: string } };
 
 /** Whether a search result is a place the player cannot open yet: search never lists one (the Desk and the page). */
 export function sealedResult(result: ResultLike, sealOf: SealOf): boolean {

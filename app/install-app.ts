@@ -4,7 +4,7 @@
 import { useSyncExternalStore } from "react";
 
 type InstallPromptEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: "accepted" | "dismissed" }> };
-export type InstallOffer = "prompt" | "ios" | "installed" | null;
+type InstallOffer = "prompt" | "ios" | "installed" | null;
 
 let deferred: InstallPromptEvent | null = null;
 let installed = false;

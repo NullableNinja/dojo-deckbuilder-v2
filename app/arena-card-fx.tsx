@@ -8,10 +8,10 @@ import type { CSSProperties, ReactNode } from "react";
 import effectsJson from "../content/experimental/status-effects.json";
 import "./arena-card-fx.css";
 
-export type ArenaEntry = { id: string; stacks: number; turns: number | null };
+type ArenaEntry = { id: string; stacks: number; turns: number | null };
 export type ArenaSeatState = { effects: ArenaEntry[]; armed: { effect: string; stacks: number } | null; reimburse: boolean; lastZone: string | null };
 /** One arena event for this fighter, with its position in the game's event log (the replay key). */
-export type ArenaMoment = { index: number; kind: string; effect?: string; amount?: number; stacks?: number; reason?: string };
+type ArenaMoment = { index: number; kind: string; effect?: string; amount?: number; stacks?: number; reason?: string };
 
 type ArenaEvent = { type: string; player?: number; kind?: unknown; effect?: unknown; amount?: unknown; stacks?: unknown; reason?: unknown };
 

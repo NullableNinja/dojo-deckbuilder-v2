@@ -17,7 +17,7 @@ import { cleanDesign, costOf, effectsFor, FORGE_KINDS, FORGE_MENU, MENU_REVISION
 export const BINDER_V1_KEY = "paper-fu-forge-v1";
 export const BINDER_KEY = "paper-fu-forge-v3";
 const STORAGE_PREFIX = "dojo-deckbuilder-v2:";
-export const BINDER_FILE_FORMAT = "paper-fu-forge-binder";
+const BINDER_FILE_FORMAT = "paper-fu-forge-binder";
 /** The largest binder file Import reads. */
 export const MAX_FILE_BYTES = 2_000_000;
 /** How many binder cards the grid renders before "Show more". */
@@ -45,7 +45,7 @@ export type BinderEntry = {
 };
 /** `menuRevision`: the menu this binder was last read under (MENU_REVISION). */
 export type Binder = { v: 3; nextSerial: number; designs: BinderEntry[]; five: string[]; fiveOn: boolean; menuRevision?: string };
-export type BinderFile = { format: typeof BINDER_FILE_FORMAT; v: 3; exportedAt: string; designs: Omit<BinderEntry, "serial">[]; five: string[] };
+type BinderFile = { format: typeof BINDER_FILE_FORMAT; v: 3; exportedAt: string; designs: Omit<BinderEntry, "serial">[]; five: string[] };
 
 export const emptyBinder = (): Binder => ({ v: 3, nextSerial: 1, designs: [], five: [], fiveOn: true, menuRevision: MENU_REVISION });
 export const serialLabel = (serial: number) => `No. ${String(serial).padStart(4, "0")}`;
@@ -246,7 +246,7 @@ export function restoreDesign(binder: Binder, { entry, index, fiveIndex }: Remov
 // ---------- The Forge Five ----------
 
 
-export type FiveToggle = "added" | "removed" | "full";
+type FiveToggle = "added" | "removed" | "full";
 /**
  * Star or unstar a design. With every open slot filled, nothing changes and the answer is "full": the page then
  * offers the swap sheet. `slots` is how many Forge Five slots the player has opened (app/forge-five.ts).
@@ -332,7 +332,7 @@ export function exportBinder(binder: Binder, now: string): BinderFile {
   };
 }
 
-export type ImportResult = { binder: Binder; imported: number; duplicates: number; unknown: number };
+type ImportResult = { binder: Binder; imported: number; duplicates: number; unknown: number };
 
 /** Why a design from a file cannot join the binder: it names an effect or a type this version of the Forge doesn't know. */
 function unknownToThisForge(raw: Partial<ForgeDesign> | undefined): boolean {
