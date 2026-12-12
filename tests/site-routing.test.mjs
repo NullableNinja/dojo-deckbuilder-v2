@@ -96,3 +96,14 @@ test("the Saga is Story Mode's home; acts, the hearing, the Night Book and old f
   assert.equal(classicPage("classic"), undefined);
   assert.equal(classicPage("board"), undefined);
 });
+
+test("every Settings tab has its own address; #save stays the Your saves tab", () => {
+  for (const tab of ["you", "look", "play"]) {
+    assert.deepEqual(parseRoute(`#settings/${tab}`), { page: "settings", tab });
+    assert.equal(serializeRoute({ page: "settings", tab }), `#settings/${tab}`);
+  }
+  assert.deepEqual(parseRoute("#settings/LOOK"), { page: "settings", tab: "look" });
+  assert.deepEqual(parseRoute("#settings"), { page: "settings" });
+  assert.equal(serializeRoute({ page: "settings" }), "#settings");
+  assert.deepEqual(parseRoute("#save"), { page: "save" });
+});

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Home (prototype)</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="pf.css">
+<style>
+  /* Home: one screen, as in mobile-review/screens/future-01-dojo.png. Hero, Today, the folder strip, two desk notes,
+     then a drawer of tabs for what used to be five more sections. */
+  .hero { position: relative; display: grid; color: var(--pf-ink); background: var(--pf-surface-raised); border: 1.5px solid var(--pf-line-strong); border-radius: 6px; box-shadow: var(--pf-stack-sheets); margin-right: 10px; }
+  .hero-art { position: relative; height: 196px; overflow: hidden; border-radius: 5px 5px 0 0; background: radial-gradient(circle at 70% 0%, var(--pf-stage-glow), var(--pf-stage) 60%, var(--pf-stage-deep)); }
+  .hero-art::before { content: ""; position: absolute; inset: auto 0 0; height: 46px; background: repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 26px, transparent 26px 52px), linear-gradient(transparent, rgba(0,0,0,.25)); }
+  .hero-art img { position: absolute; left: 8px; bottom: -14px; height: 214px; filter: drop-shadow(3px 0 0 #fffaf0) drop-shadow(-3px 0 0 #fffaf0) drop-shadow(0 3px 0 #fffaf0) drop-shadow(0 -3px 0 #fffaf0); }
+  .hero-art .shelves { position: absolute; right: 14px; top: 26px; display: grid; grid-template-columns: repeat(3, 34px); gap: 8px 6px; opacity: .85; }
+  .hero-art .shelves i { position: relative; height: 24px; border: 2px solid #31557d; border-top-width: 3px; background: #0b2238; }
+  .hero-art .shelves i::after { content: ""; position: absolute; left: 4px; right: 4px; bottom: 2px; height: 11px; border-radius: 1px; background: linear-gradient(160deg, transparent 47%, rgba(23,38,58,.35) 49% 51%, transparent 53%), linear-gradient(20deg, transparent 47%, rgba(23,38,58,.35) 49% 51%, transparent 53%), #e9dcc2; }
+  .hero-art .shelves i:nth-child(3n+2)::after { right: 9px; background-color: #f0dca9; } .hero-art .shelves i:nth-child(4)::after, .hero-art .shelves i:nth-child(8)::after { content: none; }
+  .hero-art .stamp { position: absolute; right: 10px; bottom: 14px; color: #1b1310; background: #f3866c; border: 0; padding: 7px 10px; box-shadow: 3px 3px 0 rgba(0,0,0,.35); font-size: 14px; }
+  .hero-body { display: grid; gap: 8px; padding: 12px 14px 14px; text-align: center; }
+  .hero-body h2 { font: 400 34px/.95 var(--pf-display); text-transform: uppercase; }
+  .hero-body .sub { color: var(--pf-action-text); font: 900 11px/1.2 var(--pf-sans); letter-spacing: .14em; text-transform: uppercase; }
+  :root[data-theme="dark"] .hero-body .sub { color: var(--pf-brass-text); }
+  .today-head { display: flex; align-items: center; gap: 10px; margin: 18px 0 8px; font: 400 20px/1 var(--pf-display); text-transform: uppercase; }
+  .today-head::before { content: "//"; color: var(--pf-brass); }
+  .today-head::after { content: ""; flex: 1; height: 2px; background: var(--pf-brass); opacity: .7; }
+  .today { display: grid; grid-template-columns: 1fr 1.45fr; gap: 8px; }
+  .today a { display: grid; grid-template-rows: 92px auto; overflow: hidden; color: var(--pf-ink); background: var(--pf-surface-raised); border: 1.5px solid var(--pf-line-strong); border-radius: 5px; box-shadow: 3px 4px 0 var(--pf-shadow-ink-color); text-decoration: none; }
+  .today .art { position: relative; overflow: hidden; background: radial-gradient(circle, var(--pf-stage-glow), var(--pf-stage)); }
+  .today .art img { position: absolute; left: 50%; bottom: -10px; height: 108px; transform: translateX(-50%); }
+  .today .art .gloves { position: absolute; inset: 0; display: grid; place-items: center; font-size: 46px; }
+  .today b { display: grid; place-items: center; min-height: 48px; padding: 4px 6px; font: 400 17px/1 var(--pf-display); text-align: center; text-transform: uppercase; }
+  .folder-band { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0 0; padding: 18px 10px 10px; background: var(--pf-manila); border: 1.5px solid var(--ph-tab-edge); border-radius: 4px 10px 6px 6px; }
+  .folder-band::before { content: ""; position: absolute; left: 22px; top: -12px; width: 110px; height: 14px; background: var(--pf-manila); border: 1.5px solid var(--ph-tab-edge); border-bottom: 0; border-radius: 6px 12px 0 0; }
+  .folder-band a { min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--pf-ink); background: var(--pf-surface-raised); border: 1.5px solid var(--pf-ink); border-radius: 4px; box-shadow: 3px 3px 0 var(--pf-shadow-ink-color); font: 700 15px/1 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; }
+  .notes { display: grid; gap: 8px; margin: 14px 0 0; }
+  .ticket-note { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 10px; min-height: 52px; padding: 6px 12px; color: var(--pf-ink); background: var(--pf-surface-raised); border: 1.5px dashed var(--pf-action); border-radius: var(--pf-radius-small); text-decoration: none; }
+  .ticket-note .tk { width: 40px; height: 28px; display: grid; place-items: center; color: var(--pf-on-action); background: var(--pf-action); border-radius: 3px; font: 400 15px/1 var(--pf-impact); clip-path: polygon(0 0, 100% 0, 100% 35%, 92% 50%, 100% 65%, 100% 100%, 0 100%, 0 65%, 8% 50%, 0 35%); }
+  .ticket-note b { display: block; font: 700 15px/1.1 var(--pf-label); letter-spacing: .05em; text-transform: uppercase; }
+  .ticket-note span { display: block; color: var(--pf-muted); font-size: 12.5px; }
+  .ticket-note::after { content: "›"; color: var(--pf-faint); font: 400 22px/1 var(--pf-display); }
+  .drawer-title { margin: 20px 0 6px; }
+  .bulletin li { font-size: 14px; color: var(--pf-ink-soft); }
+  .cotd { display: grid; grid-template-columns: 96px minmax(0,1fr); gap: 12px; align-items: start; }
+  .mini-card { aspect-ratio: 5/7; padding: 5px; border: 1.5px solid var(--pf-ink); border-radius: 4px; background: linear-gradient(var(--pf-action) 0 18%, var(--pf-surface) 18%); box-shadow: 3px 3px 0 var(--pf-shadow-ink-color); }
+  .mini-card i { display: block; height: 52%; margin-top: 18%; border-radius: 2px; background: radial-gradient(circle at 50% 70%, var(--pf-brass-soft), var(--pf-surface-dim)); }
+  .five { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+  .five .mini-card { background: linear-gradient(var(--pf-violet) 0 18%, var(--pf-surface) 18%); }
+  .five .mini-card.empty { background: transparent; border-style: dashed; box-shadow: none; }
+</style>
+</head>
+<body data-nav="dojo" data-level="14" data-badge="1">
+<main class="ph-page">
+  <h1 class="sr-only">Dojo</h1>
+  <article class="hero">
+    <div class="hero-art" aria-hidden="true"><div class="shelves"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><img src="img/karatesaurus.webp" alt=""><span class="stamp">Run in progress</span></div>
+    <div class="hero-body">
+      <h2>The Mailroom</h2>
+      <span class="sub">Corporate Ladder · Floor 1 of 7</span>
+      <a class="btn primary wide" href="#" data-primary>Continue run →</a>
+    </div>
+  </article>
+
+  <h2 class="today-head">Today</h2>
+  <div class="today">
+    <a href="#"><span class="art" aria-hidden="true"><img src="img/el-pollo-rojo.webp" alt=""></span><b>Daily Bout</b></a>
+    <a href="#"><span class="art" aria-hidden="true"><img src="img/gramma-uppercut.webp" alt=""></span><b>The Quarterly Review</b></a>
+  </div>
+  <nav class="folder-band" aria-label="Campaigns"><a href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H3zM21 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg> Story Mode →</a><a href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg> Case Files →</a></nav>
+
+  <div class="notes">
+    <a class="ticket-note" href="collection.html#collection/packs"><span class="tk">×3</span><span><b>3 Booster Tickets waiting</b><span>Open a pack in Collection</span></span></a>
+    <a class="career-stamp" href="collection.html#collection/level"><span class="lv">14</span><span><b>Dojo Record · Purple Diploma</b><span>4,200 Merit · 175 to Clearance Level 15</span></span></a>
+  </div>
+
+  <h2 class="sr-only">Around the dojo</h2>
+  <section class="folder drawer-title" data-folder="home" data-label="Around the dojo">
+    <div class="folder-strip" style="grid-template-columns: minmax(0,1fr)">
+      <div class="folder-tabs" role="tablist" aria-label="Around the dojo">
+        <button role="tab" data-tab="bulletin" id="t-bulletin" aria-controls="p-bulletin" data-default><b>Bulletin</b><small>2 new notices</small></button>
+        <button role="tab" data-tab="card" id="t-card" aria-controls="p-card"><b>Card of the day</b><small>Calculated Flinch</small></button>
+        <button role="tab" data-tab="forge" id="t-forge" aria-controls="p-forge"><b>Forge Five</b><small>3 of 5 filled</small></button>
+      </div>
+    </div>
+    <div class="folder-panel" role="tabpanel" id="p-bulletin" aria-labelledby="t-bulletin" tabindex="-1" style="min-height:0">
+      <article class="sheet-paper is-blue">
+        <span class="eyebrow">Department Bulletin · Dec 11</span>
+        <ul class="bulletin" style="margin:0;padding-left:18px;display:grid;gap:4px">
+          <li><b>Tempo has been suspended</b> on the mat this week (a Field setting, not the <button class="term" data-term="tempo-(style)" type="button">Auto style</button>).</li>
+          <li>The Quarterly Review boss changed: Gramma Uppercut.</li>
+        </ul>
+        <button class="open-file" type="button">Read the whole Bulletin</button>
+      </article>
+    </div>
+    <div class="folder-panel" role="tabpanel" id="p-card" aria-labelledby="t-card" tabindex="-1" hidden style="min-height:0">
+      <article class="sheet-paper cotd"><span class="mini-card" aria-hidden="true"><i></i></span>
+        <div style="display:grid;gap:6px"><span class="eyebrow">Defense · Second Printing</span><h3>Calculated Flinch</h3><p>After damage: if it was exactly 1 HP, draw 2 and discard 1.</p><button class="open-file" type="button">Open the card</button></div>
+      </article>
+    </div>
+    <div class="folder-panel" role="tabpanel" id="p-forge" aria-labelledby="t-forge" tabindex="-1" hidden style="min-height:0">
+      <article class="sheet-paper"><p>Your <button class="term" data-term="forge-five" type="button">Forge Five</button> join the Market in your own matches.</p>
+        <div class="five" aria-label="3 of 5 slots filled"><span class="mini-card"><i></i></span><span class="mini-card"><i></i></span><span class="mini-card"><i></i></span><span class="mini-card empty"></span><span class="mini-card empty"></span></div>
+        <button class="open-file" type="button">Open the binder</button>
+      </article>
+    </div>
+  </section>
+  <footer class="ph-footer"><a href="manual.html">Field Manual</a><a href="#">Credits</a><span>Paper-Fu · v2</span></footer>
+</main>
+<span class="proto-note">Home · veteran · prototype</span>
+<script src="manual-data.js"></script>
+<script src="pf.js"></script>
+</body>
+</html>

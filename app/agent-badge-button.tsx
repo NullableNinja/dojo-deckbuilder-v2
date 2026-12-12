@@ -5,15 +5,17 @@ import { badgeAccount, badgeSentence, badgeWord } from "./agent-badge";
 import { cloudEnabled, framedPage } from "./cloud-config";
 import { useCloudStatus } from "./cloud-runtime";
 
-type Props = { name: string; avatarSrc: string; level: number | null; open: boolean; controls: string; onToggle: () => void };
+/** `ticketsWaiting`: Booster Tickets not yet opened, shown as a dot on the photo (the ID card says how many). */
+type Props = { name: string; avatarSrc: string; level: number | null; ticketsWaiting?: number; open: boolean; controls: string; onToggle: () => void };
 
-export const AgentBadge = forwardRef<HTMLButtonElement, Props>(function AgentBadge({ name, avatarSrc, level, open, controls, onToggle }, ref) {
+export const AgentBadge = forwardRef<HTMLButtonElement, Props>(function AgentBadge({ name, avatarSrc, level, ticketsWaiting = 0, open, controls, onToggle }, ref) {
   const cloud = useCloudStatus();
   const account = badgeAccount({ configured: cloudEnabled, framed: cloudEnabled && framedPage(), state: cloud.state });
   const word = badgeWord(account, cloud.state);
-  const label = `Your Field Agent ID card. ${name}${level !== null ? `, Clearance Level ${level}` : ""}. ${badgeSentence(account, cloud.state)}.`;
+  const waiting = ticketsWaiting > 0 ? ` ${ticketsWaiting} Booster ${ticketsWaiting === 1 ? "Ticket" : "Tickets"} waiting.` : "";
+  const label = `Your Field Agent ID card. ${name}${level !== null ? `, Clearance Level ${level}` : ""}. ${badgeSentence(account, cloud.state)}.${waiting}`;
   return <button ref={ref} type="button" className="agent-badge" data-account={account} onClick={onToggle} aria-haspopup="dialog" aria-expanded={open} aria-controls={controls} aria-label={label}>
-    <span className="agent-badge-photo"><img src={avatarSrc} alt="" /></span>
+    <span className="agent-badge-photo"><img src={avatarSrc} alt="" />{ticketsWaiting > 0 && <i className="agent-badge-dot" aria-hidden="true" />}</span>
     <span className="agent-badge-text"><span className="agent-badge-name">{name}</span>{level !== null && <b>L{level}</b>}<small>{word}</small></span>
   </button>;
 });

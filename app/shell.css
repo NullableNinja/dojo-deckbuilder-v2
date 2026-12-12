@@ -28,6 +28,8 @@
   }
   /* A live match owns the whole screen: no bar, no rail, and the top bar folds to its pull tab. */
   :root:has(.site-frame--match) { --pf-shell-bar: 0px; --pf-shell-rail: 0px; --pf-mobile-header-space: 0px; }
+  /* A sticky folder strip (PageTabs `sticky`, app/globals.css) sits under the top bar on phones: focus clears it too. */
+  @media (max-width: 860px) { :root:has(.page-tabs-shell.is-sticky) { scroll-padding-top: calc(var(--pf-mobile-header-space) + 52px + 8px); } }
 
   /* The page's foot clears the bar and the auto-battle pop-up (--pf-dock-space, set by app/live-bout-dock.tsx). */
   .site-frame { padding-bottom: calc(var(--pf-thumb-bar-space) + var(--pf-dock-space, 0px)); }
@@ -77,6 +79,8 @@
   .agent-badge-photo::after { content: ""; position: absolute; inset: -3px; border: 2px solid var(--pf-brass); border-radius: 5px; }
   .agent-badge[data-account="out"] .agent-badge-photo::after { border-style: dashed; }
   .agent-badge[data-account="attention"] .agent-badge-photo::after { border-color: var(--pf-action); }
+  /* Booster Tickets waiting: an ember dot on the photo's corner, ringed in the bar's paper so it reads on any avatar. */
+  .agent-badge-dot { position: absolute; top: -6px; right: -6px; z-index: 1; width: 13px; height: 13px; background: var(--pf-action); border: 2px solid var(--pf-surface); border-radius: 50%; }
   .agent-badge-text { display: grid; gap: 1px; line-height: 1; }
   .agent-badge-text b { font: 400 17px/1 var(--pf-display); }
   .agent-badge-text small { color: var(--pf-brass-text); font: 700 12px/1 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
@@ -228,6 +232,11 @@
   .desk-clearance-copy b { font: 700 13px/1.2 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; }
   .desk-clearance-copy small { color: var(--pf-muted); }
   .shell-level-seal { flex: none; display: inline-grid; place-items: center; width: 40px; height: 40px; border: 2px solid var(--pf-brass-text); border-radius: 50%; color: var(--pf-brass-text); font: 400 15px/1 var(--pf-display); }
+  /* The site footer's lines, where there is no footer (below the rail): a filing slip, not a button. */
+  .desk-colophon { margin: 0; display: grid; gap: 4px; padding: 12px 14px 4px; border-top: 1.5px dashed var(--pf-line-strong); color: var(--pf-ink-soft); text-align: center; }
+  .desk-colophon b { font: 700 11px/1.2 var(--pf-label); letter-spacing: .14em; text-transform: uppercase; color: var(--pf-ink); }
+  .desk-colophon span { font: 400 16px/1.25 var(--pf-display); }
+  .desk-colophon small { color: var(--pf-brass-text); font: 700 11px/1.3 var(--pf-mono); letter-spacing: .06em; text-transform: uppercase; }
   .shell-meter { display: block; height: 8px; border: 1px solid var(--pf-ink); background: var(--pf-surface); }
   .shell-meter i { display: block; height: 100%; background: var(--pf-brass); }
 

@@ -4,7 +4,8 @@
 // board), classified records (sealed until every chapter is won, then the Gold Seal), and the cases and
 // cards that mention them. Under the cabinet sits the Investigation Archive. Dossiers load
 // when a file is opened; locked text is never put on the page, so it cannot be found by search or hover.
-import { PagerSteps, usePager } from "./page-tabs";
+import { PagerSteps, PageTabs, usePager, usePageTab, type PageTab } from "./page-tabs";
+import { RosterStrip } from "./roster-strip";
 import { jobsByFighter, jobsForClient, readJobProgress, trusts, TRUST_JOBS, type JobProgress } from "./job-progress";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
@@ -351,16 +352,23 @@ function FileModal({ fighter, origin, onClose, children }: { fighter: Fighter; o
 
 // ---------- The Investigation Archive ----------
 
+/** A sealed case is one row in the sealed drawer: its title and the fighters whose chapters open it. */
+function SealedCase({ file, focused }: { file: CaseFile; focused: boolean }) {
+  const ref = useRef<HTMLLIElement>(null);
+  useEffect(() => { if (focused) { ref.current?.scrollIntoView({ block: "start", behavior: reduceMotion() ? "auto" : "smooth" }); ref.current?.focus({ preventScroll: true }); } }, [focused]);
+  return <li ref={ref} id={`case-${file.id}`} className={`archive-sealed-case${focused ? " is-focused" : ""}`} tabIndex={-1} aria-labelledby={`case-${file.id}-title`}>
+    <b id={`case-${file.id}-title`}>{file.title}</b>
+    <small>{file.fighters.map(nameOf).join(" · ")}</small>
+  </li>;
+}
+
 function CaseRecord({ file, access, focused }: { file: CaseFile; access: "sealed" | "teaser" | "open"; focused: boolean }) {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => { if (focused) { ref.current?.scrollIntoView({ block: "start", behavior: reduceMotion() ? "auto" : "smooth" }); ref.current?.focus({ preventScroll: true }); } }, [focused]);
   return <article ref={ref} id={`case-${file.id}`} className={`archive-case is-${access}${focused ? " is-focused" : ""}`} tabIndex={-1} aria-labelledby={`case-${file.id}-title`}>
-    <header><span className="archive-case-stamp">{access === "open" ? "Declassified" : access === "teaser" ? "Partial" : "Sealed"}</span><h3 id={`case-${file.id}-title`}>{file.title}</h3><small>{file.fighters.map(nameOf).join(" · ")}</small></header>
-    {access === "sealed" && <p className="personnel-redacted"><b>Win all of any one of these fighters' chapters in Story Mode to see what this case is about.</b></p>}
-    {access !== "sealed" && <>
-      <p>{file.teaser}</p>
-      {file.evidence && <p className="archive-evidence"><b>Evidence on file:</b> {file.evidence}</p>}
-    </>}
+    <header><span className="archive-case-stamp">{access === "open" ? "Declassified" : "Partial"}</span><h3 id={`case-${file.id}-title`}>{file.title}</h3><small>{file.fighters.map(nameOf).join(" · ")}</small></header>
+    <p>{file.teaser}</p>
+    {file.evidence && <p className="archive-evidence"><b>Evidence on file:</b> {file.evidence}</p>}
     {access === "teaser" && <p className="personnel-redacted"><b>{unlockHint(file.unlock, nameOf)} to read the full report.</b></p>}
     {access === "open" && <>
       <div className="archive-report"><span className="eyebrow">{file.report.title}</span>{file.report.body.map((line, index) => <p key={index}>{line}</p>)}</div>
@@ -371,19 +379,61 @@ function CaseRecord({ file, access, focused }: { file: CaseFile; access: "sealed
   </article>;
 }
 
-function InvestigationArchive({ facts, focus }: { facts: Facts; focus: string | null }) {
-  const archive = useArchive();
+type Archive = ReturnType<typeof useArchive>;
+const archiveCounts = (archive: NonNullable<Archive>, facts: Facts) => archive.caseFiles.reduce((sum, file) => { sum[caseAccess(file, facts)] += 1; return sum; }, { sealed: 0, teaser: 0, open: 0 });
+
+function InvestigationArchive({ archive, facts, focus }: { archive: Archive; facts: Facts; focus: string | null }) {
   if (archive === undefined) return <section className="archive" aria-labelledby="archive-title"><h2 id="archive-title">Investigation Archive</h2><p className="personnel-empty" role="status">Pulling the archive…</p></section>;
   if (!archive) return null;
-  const counts = archive.caseFiles.reduce((sum, file) => { sum[caseAccess(file, facts)] += 1; return sum; }, { sealed: 0, teaser: 0, open: 0 });
+  const counts = archiveCounts(archive, facts);
+  // Cases you can read are shown in full; the sealed ones wait in one closed drawer (opened when a file points at one).
+  const readable = archive.caseFiles.filter((file) => caseAccess(file, facts) !== "sealed");
+  const sealed = archive.caseFiles.filter((file) => caseAccess(file, facts) === "sealed");
+  const focusSealed = sealed.some((file) => file.id === focus);
   return <section className="archive" aria-labelledby="archive-title">
-    <header><span className="eyebrow">Incidents the Department would rather not discuss</span><h2 id="archive-title">Investigation Archive</h2><p>Each case touches several fighters. Winning all of one fighter's chapters in Story Mode declassifies part of the file; all of theirs opens the report. {counts.open} open · {counts.teaser} partial · {counts.sealed} sealed.</p></header>
-    <div className="archive-cases">{archive.caseFiles.map((file) => <CaseRecord key={file.id} file={file} access={caseAccess(file, facts)} focused={focus === file.id} />)}</div>
+    <header><span className="eyebrow">Incidents the Department would rather not discuss</span><h2 id="archive-title">Investigation Archive</h2><p>Each case touches several fighters. Win all of any one of a case's fighters' chapters in Story Mode to see what it is about; all of theirs opens the report. {counts.open} open · {counts.teaser} partial · {counts.sealed} sealed.</p></header>
+    {readable.length > 0 && <div className="archive-cases">{readable.map((file) => <CaseRecord key={file.id} file={file} access={caseAccess(file, facts)} focused={focus === file.id} />)}</div>}
+    {sealed.length > 0 && <details className="archive-sealed" open={focusSealed || undefined}>
+      <summary><span className="archive-case-stamp">Sealed</span><b>{sealed.length} sealed {sealed.length === 1 ? "case" : "cases"}</b><small>Who can open each one</small></summary>
+      <ul>{sealed.map((file) => <SealedCase key={file.id} file={file} focused={focus === file.id} />)}</ul>
+    </details>}
     {archive.supportingCast.length > 0 && <details className="archive-cast"><summary>Off-screen personnel <small>never on the mat</small></summary><ul>{archive.supportingCast.map((person) => <li key={person.id}><b>{person.name}</b> <span>{person.role}</span> <em>“{person.sample}”</em></li>)}</ul></details>}
   </section>;
 }
 
+// ---------- Seals, said once ----------
+
+const SEAL_KEY = sealsFor(undefined);
+
+/** How seals work, said once (not on every folder), then the files closest to their next seal. */
+function SealsGuide({ personnel, onOpen }: { personnel: Personnel; onOpen: (id: string, from: HTMLElement) => void }) {
+  const closest = FIGHTERS.flatMap((fighter) => {
+    const record = personnel.fighters[fighter.catalogId];
+    const next = record?.matches ? sealsFor(record).find((seal) => !seal.earned) : undefined;
+    return next ? [{ fighter, next }] : [];
+  }).sort((a, b) => b.next.progress - a.next.progress).slice(0, 8);
+  return <div className="personnel-seals-guide">
+    <section aria-labelledby="seals-key-title">
+      <h2 id="seals-key-title">How seals work</h2>
+      <ol className="personnel-seal-key">{SEAL_KEY.map((seal) => <li key={seal.id}><ul className="personnel-seals" aria-hidden="true"><li className={`is-${seal.id} is-earned`}>★</li></ul><b>{seal.name}</b><span>{seal.need}</span></li>)}</ol>
+      <p>Each file shows its three seals as rings on the folder; a filled ring is earned. The highest seal gives the fighter a title.</p>
+    </section>
+    <section aria-labelledby="seals-next-title">
+      <h2 id="seals-next-title">Closest to the next seal</h2>
+      {closest.length ? <ul className="personnel-seal-next">{closest.map(({ fighter, next }) => <li key={fighter.catalogId}>
+        <button type="button" onClick={(event) => onOpen(fighter.catalogId, event.currentTarget)} aria-haspopup="dialog">
+          <img src={fighterIllustrationUrl(fighter)} alt="" loading="lazy" decoding="async" />
+          <span><b>{fighter.name.split(",")[0]}</b><small>{next.name} · {next.need}</small></span>
+          <i role="meter" aria-label={`${next.name} progress`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(next.progress * 100)}><em style={{ width: `${next.progress * 100}%` }} /></i>
+        </button>
+      </li>)}</ul> : <p className="personnel-empty">No seals in progress yet. Play a match as any fighter to start their record.</p>}
+    </section>
+  </div>;
+}
+
 // ---------- Page ----------
+
+type FolderTab = "files" | "seals" | "archive";
 
 /** `fighterId` (from #personnel/<catalogId>) is the file open over the cabinet: opening one pushes its address, paging
  *  between files replaces it and closing returns to #personnel, so a file can be linked and Back reopens it. */
@@ -403,7 +453,22 @@ export default function PersonnelPage({ fighterId }: { fighterId?: string }) {
   const campaigns = FIGHTERS.filter((fighter) => campaignDone(save, fighter.catalogId)).length;
   const chosen = open ? byId.get(open) : null;
   const searchTerm = query.trim().toLowerCase();
-  const visibleFighters = FIGHTERS.filter((fighter) => `${fighter.name} ${fighter.catalogId}`.toLowerCase().includes(searchTerm));
+  // The strip leads with the files you have played, most recent first; the rest follow in drawer order.
+  const visibleFighters = useMemo(() => {
+    const matching = FIGHTERS.filter((fighter) => `${fighter.name} ${fighter.catalogId}`.toLowerCase().includes(searchTerm));
+    const last = (id: string) => personnel.fighters[id]?.matches ? personnel.fighters[id].lastPlayed : "";
+    return [...matching].sort((a, b) => (last(b.catalogId) > last(a.catalogId) ? 1 : last(b.catalogId) < last(a.catalogId) ? -1 : 0));
+  }, [personnel, searchTerm]);
+  const archive = useArchive();
+  const counts = archive ? archiveCounts(archive, facts) : null;
+  const tabs: PageTab<FolderTab>[] = [
+    { id: "files", label: "Your files", hint: played.length ? `${played.length} on file` : `${FIGHTERS.length} in the drawer` },
+    { id: "seals", label: "Seals", hint: `${sealsEarned} earned` },
+    { id: "archive", label: "Archive", hint: counts ? `${counts.open + counts.teaser} open · ${counts.sealed} sealed` : "Cases" },
+  ];
+  const [tab, setTab] = usePageTab(tabs, "paper-fu-personnel-tab");
+  // A case opened from a file lands on the Archive tab.
+  useEffect(() => { if (caseFocus) setTab("archive"); }, [caseFocus]); // eslint-disable-line react-hooks/exhaustive-deps
   const neighbours = (id: string) => { const at = FIGHTERS.findIndex((fighter) => fighter.catalogId === id); return { prev: FIGHTERS[at - 1] ?? null, next: FIGHTERS[at + 1] ?? null, position: at + 1, total: FIGHTERS.length }; };
   const openFile = (id: string, from?: HTMLElement) => {
     if (from) { const rect = from.getBoundingClientRect(); setOrigin({ left: rect.left, top: rect.top, width: rect.width, height: rect.height }); returnTo.current = from; }
@@ -414,26 +479,31 @@ export default function PersonnelPage({ fighterId }: { fighterId?: string }) {
     {chosen && <FileModal key={origin ? `${origin.left}:${origin.top}` : "file"} fighter={chosen} origin={origin} onClose={() => { replaceRoute({ page: "personnel" }); setOrigin(null); window.requestAnimationFrame(() => returnTo.current?.focus({ preventScroll: true })); }}>{(close) =>
       <FileDetail key={chosen.catalogId} {...neighbours(chosen.catalogId)} fighter={chosen} record={personnel.fighters[chosen.catalogId]} save={save} facts={facts} onClose={close} onOpen={(id) => openFile(id)} onOpenCase={(id) => { close(); setCaseFocus(null); window.setTimeout(() => setCaseFocus(id), CLOSE_MS + 40); }} />}
     </FileModal>}
-    <div className="reference-tools personnel-finder">
-      <label className="search-box large"><span aria-hidden="true">⌕</span><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Find a fighter" aria-label="Find a fighter by name or file number" />{query && <button type="button" onClick={() => setQuery("")} aria-label="Clear fighter search">×</button>}</label>
-      <span role="status">{visibleFighters.length} {visibleFighters.length === 1 ? "file" : "files"}</span>
-    </div>
-    {visibleFighters.length === 0 && <div className="empty-state"><strong>No matching files</strong><p>Try a fighter’s name or file number.</p></div>}
-    <ol className="personnel-cabinet">{visibleFighters.map((fighter, index) => {
-      const record = personnel.fighters[fighter.catalogId];
-      const won = save.campaigns[fighter.catalogId]?.nodes.length ?? 0;
-      const done = campaignDone(save, fighter.catalogId);
-      // A hanging folder: the back panel with its tab (tabs staggered left, middle, right like a real drawer), the
-      // record sheet with the clipped photo peeking out, and the front panel with its typed label.
-      return <li key={fighter.catalogId}><button type="button" className={`personnel-folder${record?.matches ? "" : " is-empty"}${open === fighter.catalogId ? " is-lifted" : ""}`} style={{ "--tab-slot": index % 3 } as CSSProperties} onClick={(event) => openFile(fighter.catalogId, event.currentTarget)} aria-haspopup="dialog" aria-label={`${fighter.name}: ${record?.matches ? `${record.wins} wins in ${record.matches} matches` : "no record on file"}. Chapters ${done ? "all won" : `${won} of 3 won`}.`}>
-        <span className="personnel-folder-back" aria-hidden="true"><span className="personnel-folder-tab">{fighter.name.split(",")[0]}</span></span>
-        <span className="personnel-folder-sheet" aria-hidden="true"><i className="pf-clip" /><img src={fighterIllustrationUrl(fighter)} alt="" loading="lazy" decoding="async" /></span>
-        <span className="personnel-folder-front" aria-hidden="true">
-          <span className="personnel-folder-label">File {fighter.catalogId.slice(-3)}<span className="personnel-folder-record"> · {record?.matches ? `${record.wins}–${record.matches - record.wins}` : "no record"}</span></span>
-          <span className="personnel-folder-foot"><SealRow record={record} /><span className={`personnel-folder-chapters${done ? " is-done" : ""}`}>{done ? "Chapters ✓" : `Chapters ${won}/3`}</span></span>
-        </span>
-      </button></li>;
-    })}</ol>
-    <InvestigationArchive facts={facts} focus={caseFocus} />
+    <PageTabs id="personnel" label="Personnel Files" tabs={tabs} value={tab} onChange={setTab} className="personnel-folder-tabs">
+      {tab === "files" && <>
+        <div className="reference-tools personnel-finder">
+          <label className="search-box large"><span aria-hidden="true">⌕</span><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Find a fighter" aria-label="Find a fighter by name or file number" />{query && <button type="button" onClick={() => setQuery("")} aria-label="Clear fighter search">×</button>}</label>
+          <span role="status">{visibleFighters.length} {visibleFighters.length === 1 ? "file" : "files"}</span>
+        </div>
+        {visibleFighters.length === 0 && <div className="empty-state"><strong>No matching files</strong><p>Try a fighter’s name or file number.</p></div>}
+        {visibleFighters.length > 0 && <RosterStrip label={searchTerm ? `Files matching “${query.trim()}”` : `All ${FIGHTERS.length} files`} items={visibleFighters} itemKey={(fighter) => fighter.catalogId} wrapWide className="personnel-cabinet" renderItem={(fighter, index) => {
+          const record = personnel.fighters[fighter.catalogId];
+          const won = save.campaigns[fighter.catalogId]?.nodes.length ?? 0;
+          const done = campaignDone(save, fighter.catalogId);
+          // A hanging folder: the back panel with its tab (tabs staggered left, middle, right like a real drawer), the
+          // record sheet with the clipped photo peeking out, and the front panel with its typed label.
+          return <button type="button" className={`personnel-folder${record?.matches ? "" : " is-empty"}${open === fighter.catalogId ? " is-lifted" : ""}`} style={{ "--tab-slot": index % 3 } as CSSProperties} onClick={(event) => openFile(fighter.catalogId, event.currentTarget)} aria-haspopup="dialog" aria-label={`${fighter.name}: ${record?.matches ? `${record.wins} wins in ${record.matches} matches` : "no record on file"}. Chapters ${done ? "all won" : `${won} of 3 won`}.`}>
+            <span className="personnel-folder-back" aria-hidden="true"><span className="personnel-folder-tab">{fighter.name.split(",")[0]}</span></span>
+            <span className="personnel-folder-sheet" aria-hidden="true"><i className="pf-clip" /><img src={fighterIllustrationUrl(fighter)} alt="" loading="lazy" decoding="async" /></span>
+            <span className="personnel-folder-front" aria-hidden="true">
+              <span className="personnel-folder-label">File {fighter.catalogId.slice(-3)}<span className="personnel-folder-record"> · {record?.matches ? `${record.wins}–${record.matches - record.wins}` : "no record"}</span></span>
+              <span className="personnel-folder-foot"><SealRow record={record} /><span className={`personnel-folder-chapters${done ? " is-done" : ""}`}>{done ? "Chapters ✓" : `Chapters ${won}/3`}</span></span>
+            </span>
+          </button>;
+        }} />}
+      </>}
+      {tab === "seals" && <SealsGuide personnel={personnel} onOpen={(id, from) => openFile(id, from)} />}
+      {tab === "archive" && <InvestigationArchive archive={archive} facts={facts} focus={caseFocus} />}
+    </PageTabs>
   </main>;
 }

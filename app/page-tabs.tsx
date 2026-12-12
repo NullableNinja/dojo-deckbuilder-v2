@@ -8,13 +8,18 @@
 // the Tab key only meet the current one. The chosen tab can be remembered. A page can also turn itself (`advance`: The
 // Fundamentals moving on to the next exam after a pass).
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
-import { keyedTab, NO_WHEEL_GESTURE, startsGesture, swipeDirection, turnPage, wheelPixels, wheelTurn } from "./pager-swipe";
+import { replaceRoute, type SiteRoute } from "./routing";
+import { keyedTab, NO_WHEEL_GESTURE, showsSteps, startsGesture, swipeDirection, turnPage, wheelPixels, wheelTurn } from "./pager-swipe";
 import { prefersReducedMotion } from "./paper-toast-context";
 import { SAVE_PREFIX, visitStorage } from "./save-store.ts";
 
 export type PageTab<T extends string> = { id: T; label: string; hint?: string };
 
-/** The tab the page shows, remembered in sessionStorage under `storageKey` (when given) for the rest of the visit. */
+/**
+ * The tab the page shows, remembered in sessionStorage under `storageKey` (when given) for the rest of the visit.
+ * `initial` is the tab the address names (#settings/look): it wins over the remembered one, on arrival and whenever
+ * the address changes while the page is open (Back, a link to another tab).
+ */
 export function usePageTab<T extends string>(tabs: PageTab<T>[], storageName?: string, initial?: T) {
   // Every visit record lives under the site's prefix (app/save-manifest.ts lists them).
   const storageKey = storageName && (storageName.startsWith(SAVE_PREFIX) ? storageName : `${SAVE_PREFIX}${storageName}`);
@@ -24,6 +29,7 @@ export function usePageTab<T extends string>(tabs: PageTab<T>[], storageName?: s
     return tabs[0].id;
   });
   const choose = (next: T) => { setTab(next); try { if (storageKey) visitStorage.setItem(storageKey, next); } catch { /* storage blocked */ } };
+  useEffect(() => { if (initial && tabs.some((entry) => entry.id === initial)) choose(initial); }, [initial]); // eslint-disable-line react-hooks/exhaustive-deps
   return [tab, choose] as const;
 }
 
@@ -162,11 +168,18 @@ export type PageAdvance<T extends string> = { to: T; announce: string };
  * `pager` (default on) adds swipe and the ‹ › counter; turn it off for tab rows that sit inside something that owns
  * horizontal drags. `className` styles a variant (for example a compact strip inside a sheet). `advance` turns the
  * page like the › button does (slide, focus on the new panel), with the page's own announcement.
+ *
+ * The phone folder variant (docs/design/pages/pages-plan.md, M2): `route` gives every tab its own address
+ * (#settings/look). A turn *replaces* the history entry, so Back leaves the page in one press however many tabs were
+ * turned; the page reads the tab back from the address, which wins over the remembered one. `sticky` keeps the strip
+ * under the top bar on phones, with the ‹ n of N › steps at its ends from five tabs (or whenever it overflows); the
+ * row snaps whole tabs to its start, so a label is never cut mid-word there.
  */
-export function PageTabs<T extends string>({ id, label, tabs, value, onChange, children, pager = true, className = "", advance = null }: { id: string; label: string; tabs: PageTab<T>[]; value: T; onChange: (tab: T) => void; children: ReactNode; pager?: boolean; className?: string; advance?: PageAdvance<T> | null }) {
+export function PageTabs<T extends string>({ id, label, tabs, value, onChange, children, pager = true, className = "", advance = null, route, sticky = false }: { id: string; label: string; tabs: PageTab<T>[]; value: T; onChange: (tab: T) => void; children: ReactNode; pager?: boolean; className?: string; advance?: PageAdvance<T> | null; route?: (tab: T) => SiteRoute; sticky?: boolean }) {
   const at = Math.max(0, tabs.findIndex((entry) => entry.id === value));
   const labels = tabs.map((entry) => entry.label);
-  const { turnTo, panelProps, slideClass, announcement } = usePager({ labels, at, onTurn: (index) => onChange(tabs[index].id), enabled: pager });
+  const change = (tab: T) => { onChange(tab); if (route) replaceRoute(route(tab)); };
+  const { turnTo, panelProps, slideClass, announcement } = usePager({ labels, at, onTurn: (index) => change(tabs[index].id), enabled: pager });
   // When the tab row scrolls sideways (phones), keep the chosen tab in it without moving the page.
   const activeTabId = `${id}-tab-${tabs[at]?.id ?? value}`;
   useEffect(() => {
@@ -201,12 +214,13 @@ export function PageTabs<T extends string>({ id, label, tabs, value, onChange, c
     document.getElementById(`${id}-tab-${tabs[next].id}`)?.focus();
   };
 
-  return <div className={`page-tabs-shell${pager ? " is-pager" : ""}${className ? ` ${className}` : ""}`}>
+  const steps = pager && showsSteps(tabs.length, overflowing, sticky);
+  return <div className={`page-tabs-shell${pager ? " is-pager" : ""}${sticky ? " is-sticky" : ""}${className ? ` ${className}` : ""}`}>
     <div className="page-tabs-bar">
       <div ref={rowRef} className="page-tabs" role="tablist" aria-label={label} style={{ ["--tab-count" as string]: tabs.length }}>{tabs.map((entry, index) => <button key={entry.id} type="button" role="tab" id={`${id}-tab-${entry.id}`} aria-selected={value === entry.id} aria-controls={`${id}-panel`} tabIndex={value === entry.id ? 0 : -1} className={value === entry.id ? "is-on" : ""} onClick={() => turnTo(index, false)} onKeyDown={move}>
         <b>{entry.label}</b>{entry.hint && <small>{entry.hint}</small>}
       </button>)}</div>
-      {pager && overflowing && <PagerSteps labels={labels} at={at} onStep={(index) => turnTo(index, true)} minPages={2} />}
+      {steps && <PagerSteps labels={labels} at={at} onStep={(index) => turnTo(index, true)} minPages={2} />}
     </div>
     <div {...panelProps} key={value} className={`page-tabpanel${slideClass}`} role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${value}`} tabIndex={-1}>{children}</div>
     {pager && announcement}

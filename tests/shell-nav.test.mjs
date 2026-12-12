@@ -84,7 +84,8 @@ test("page tabs are quiet: plain labels with an ink-blue underline, no folder ta
   assert.match(rule(globals, "  .page-tabs button.is-on"), /border-bottom-color: var\(--pf-blue\)/);
   assert.doesNotMatch(rule(globals, "  .page-tabs button.is-on"), /--pf-action/, "no ember edge on the open tab");
   const tabs = read("app/page-tabs.tsx");
-  assert.match(tabs, /pager && overflowing && <PagerSteps/, "the ‹ › steps only when the row overflows");
+  // The ‹ › steps: when the row overflows, and from five tabs only on the phone folder strip (tests/pager-swipe.test.mjs).
+  assert.match(tabs, /const steps = pager && showsSteps\(tabs\.length, overflowing, sticky\)/, "the ‹ › steps when the row overflows (or a sticky strip has five tabs)");
   assert.match(read("app/shell.css"), /\.page-tabs--desk \.page-tabs \[role="tab"\]/, "only the Desk keeps the paper-tab look");
 });
 
@@ -107,4 +108,46 @@ test("the Card Forge builder puts the Thumb Tabs bar and its space aside on phon
   const phone = forge.slice(forge.lastIndexOf(phoneMedia, forge.indexOf(".forge-dock.is-fixed {")));
   assert.match(phone, /:root:has\(\.forge-builder\) \{ --pf-shell-bar: 0px; \}/);
   assert.match(phone, /\.site-frame:has\(\.forge-builder\) \.shell-bar, body:has\(\.forge-builder\) \.back-to-top \{ display: none; \}/);
+});
+
+test("the site footer is drawn only beside the desktop rail; on phones its lines close the Desk (decision 271)", async () => {
+  const { COLOPHON, SHELL_RAIL_QUERY } = await import("../app/site-navigation.ts");
+  const app = read("app/companion-app.tsx");
+  const desk = read("app/desk.tsx");
+  const shell = read("app/shell.css");
+  const styles = read("app/globals.css");
+  // One breakpoint: the width where the Thumb Tabs bar becomes the rail is the width where the footer appears.
+  const rail = SHELL_RAIL_QUERY.match(/min-width: (\d+)px/)[1];
+  assert.match(shell, new RegExp(`Desktop \\(${rail}\\+\\)[^\\n]*\\n\\s*@media \\(min-width: ${rail}px\\)`), "the rail starts at the footer's width");
+  assert.match(shell, new RegExp(`@media \\(max-width: ${Number(rail) - 1}px\\)`), "below it the Thumb Tabs bar is the foot");
+  // Phone width: not rendered at all. Desktop width: rendered, as before.
+  assert.match(app, /const footer = useMediaQuery\(SHELL_RAIL_QUERY\);/);
+  assert.match(app, /\{footer && <footer className="site-footer">/);
+  assert.equal((app.match(/<footer className="site-footer"/g) ?? []).length, 1, "one footer, behind the rail query");
+  // Everything the footer carried is reachable on a phone: it has no links, and its words are on the Desk.
+  const footer = app.slice(app.indexOf('<footer className="site-footer"'), app.indexOf("</footer>"));
+  assert.doesNotMatch(footer, /<a |href=|onClick=/, "the footer carries no links that a phone would lose");
+  assert.match(footer, /\{COLOPHON\.motto\}[\s\S]*\{COLOPHON\.filing\}/);
+  assert.match(desk, /const wide = useMediaQuery\(SHELL_RAIL_QUERY\);/);
+  assert.match(desk, /!wide && <p className="desk-colophon">[^\n]*\{COLOPHON\.motto\}[^\n]*\{COLOPHON\.filing\}/);
+  assert.ok(COLOPHON.motto.length > 10 && COLOPHON.filing.length > 10);
+  // No page padding left over for a phone footer; the page foot still clears the bar and the auto-battle lane.
+  const narrowFooter = /@media \(max-width: (\d+)px\)[^@]*?\.(site-footer|footer-inner)\b/g;
+  for (const match of styles.matchAll(narrowFooter)) assert.ok(Number(match[1]) >= Number(rail), `a phone-only footer rule is dead at ${match[1]}px`);
+  assert.match(shell, /\.site-frame \{ padding-bottom: calc\(var\(--pf-thumb-bar-space\) \+ var\(--pf-dock-space, 0px\)\); \}/);
+});
+
+test("closing the Desk puts focus back on a control at once, on the rail as on the bar", () => {
+  const app = read("app/companion-app.tsx");
+  assert.match(app, /useLayoutEffect\(\(\) => \{\s*if \(desk \|\| !deskFocusReturn\.current\) return;/, "in the commit that removes the Desk, not a later frame");
+  assert.doesNotMatch(app, /requestAnimationFrame\(\(\) => \(opener\?\.isConnected/, "no frame-late focus return");
+  assert.match(app, /element !== document\.body && element\.getClientRects\(\)\.length > 0/, "never back to the page body or a hidden control");
+  assert.match(app, /querySelectorAll<HTMLElement>\("\.shell-tab--desk, \.shell-match-tab"\)\]\.find\(shown\)/, "else the Desk tab on screen");
+});
+
+test("Escape closes the Desk wherever focus is, but never under a sheet or dialog open above it", () => {
+  const desk = read("app/desk.tsx");
+  assert.match(desk, /window\.addEventListener\("keydown", listen\)/, "listens on the window, not only inside the Desk");
+  assert.match(desk, /sealedPlace \|\| document\.querySelector\("dialog\[open\]"\)\) return;/, "a sealed envelope or another dialog handles its own Escape");
+  assert.doesNotMatch(desk, /onKeyDown=\{onKeyDown\}/);
 });

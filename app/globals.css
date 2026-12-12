@@ -696,6 +696,24 @@
     :root:not([data-motion="reduced"]) .is-from-right:is(.page-tabpanel, .personnel-panel, .result-pages-panel, .story-chapter-page) { animation: page-turn-right .2s ease-out; }
     :root:not([data-motion="reduced"]) .is-from-left:is(.page-tabpanel, .personnel-panel, .result-pages-panel, .story-chapter-page) { animation: page-turn-left .2s ease-out; }
   }
+  /* The phone folder variant (PageTabs `sticky`, docs/design/pages/pages-plan.md M2): the strip stays under the top
+     bar while the tab scrolls, one row of whole tabs that snap to its start, the trailing edge fading where more wait,
+     and ‹ n of N › at its two ends (44px steps) instead of on a row of their own. A focused control is never hidden
+     under the strip: the page's scroll padding and the panel's scroll margin both count it. Wide screens keep the
+     quiet tabs as they are. */
+  @media (max-width: 860px) {
+    .page-tabs-shell.is-sticky { --pf-strip-height: 52px; }
+    .page-tabs-shell.is-sticky > .page-tabs-bar { position: sticky; top: var(--pf-mobile-header-space); z-index: 9; display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: stretch; column-gap: 2px; margin: 0 0 12px; padding: 0; background: var(--pf-canvas); border-bottom: 1.5px solid var(--pf-line-strong); }
+    .page-tabs-shell.is-sticky > .page-tabs-bar > .page-tabs { grid-column: 2; grid-row: 1; margin: 0; border-bottom: 0; scroll-snap-type: x proximity; overscroll-behavior-x: contain; }
+    .page-tabs-shell.is-sticky > .page-tabs-bar > .page-tabs button { min-height: var(--pf-strip-height); scroll-snap-align: start; }
+    .page-tabs-shell.is-sticky > .page-tabs-bar:has(> .page-tabs-pager) > .page-tabs { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent); }
+    .page-tabs-shell.is-sticky > .page-tabs-bar > .page-tabs-pager { display: contents; }
+    .page-tabs-shell.is-sticky .page-tabs-step { grid-row: 1; align-self: center; min-height: 44px; border-width: 1.5px; font-size: 24px; }
+    .page-tabs-shell.is-sticky .page-tabs-step:first-child { grid-column: 1; }
+    .page-tabs-shell.is-sticky .page-tabs-count { grid-column: 3; grid-row: 1; align-self: center; min-width: 0; padding-inline: 4px; white-space: nowrap; }
+    .page-tabs-shell.is-sticky .page-tabs-step:last-child { grid-column: 4; }
+    .page-tabs-shell.is-sticky > .page-tabpanel { scroll-margin-top: calc(var(--pf-mobile-header-space) + var(--pf-strip-height) + 8px); }
+  }
   @keyframes page-turn-right { from { transform: translateX(28px); opacity: .35; } }
   @keyframes page-turn-left { from { transform: translateX(-28px); opacity: .35; } }
   .settings-choice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 22px; }
@@ -828,8 +846,6 @@
     .settings-avatar-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
     .settings-profile-actions { grid-column: auto; }
     .search-page-paper-art { min-height: 130px; }
-
-    .site-footer { padding-bottom: 58px; }
   }
   @media (max-width: 600px) {
     .shell { width: calc(100% - 28px); }
@@ -888,9 +904,6 @@
     .settings-current-swatch, .settings-profile-badge { width: fit-content; }
     .accent-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .settings-control-grid { grid-template-columns: 1fr; }
-    .footer-inner { min-height: 190px; align-items: flex-start; flex-direction: column; justify-content: center; gap: 12px; padding-block: 26px; }
-    .footer-inner p { margin: 0; }
-    .footer-inner > span { font-size: 8px; }
     .back-to-top { right: 14px; bottom: 73px; }
   }
   @media (hover: none), (pointer: coarse) {
@@ -1248,7 +1261,6 @@
 }
 @layer responsive {
   @media (max-width: 860px) {
-    .site-footer { padding-bottom: 0; }
     /* Touch widths: a compact stacked tab (arrow over label) so it fits the 72px gutter the Play ready bar leaves. */
     .back-to-top { bottom: calc(18px + var(--pf-dock-space)); width: 52px; height: 52px; flex-direction: column; gap: 4px; padding: 0; }
     .back-to-top b { font-size: 10px; letter-spacing: .08em; }
@@ -1732,7 +1744,6 @@
   .footer-inner { position: relative; z-index: 1; }
   .footer-inner p { color: #fffaf0; font-family: var(--pf-display); font-size: 17px; }
   .footer-inner > span { color: #f0dca9; }
-
   @media (max-width: 600px) {
     .quickstart-v2 .quickstart-hero,
     .section-header,
