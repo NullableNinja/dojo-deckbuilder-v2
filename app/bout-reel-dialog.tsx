@@ -36,7 +36,7 @@ export const REEL_SPEEDS = [0, 1, 2, 4] as const;
 export type ReelSpeed = (typeof REEL_SPEEDS)[number];
 const SPEED_WORDS: Record<ReelSpeed, string> = { 0: "Step", 1: "1×", 2: "2×", 4: "4×" };
 
-export function BoutReelDialog({ beats, fighters, start, place, cardName, onClose, between, stamp, eyebrow, opening, closing, calls, finishLabel = "See the report", fastStart = false, closeAfterMs, ticker, startStatus, speed: initialSpeed, onSpeed, onSkip, onDismiss, onTakeOver }: {
+export function BoutReelDialog({ beats, fighters, start, place, cardName, onClose, between, stamp, eyebrow, opening, closing, calls, finishLabel = "See the report", fastStart = false, closeAfterMs, ticker, startStatus, speed: initialSpeed, onSpeed, onSkip, onDismiss, onTakeOver, resumedAt }: {
   beats: ReelBeat[]; fighters: [Fighter, Fighter]; start: [number, number]; place: string; cardName: (id: string) => string; onClose: () => void;
   /**
    * A watch-it-back reel (nothing waits on its result) can be left at any moment: a close button in the header and a
@@ -72,6 +72,8 @@ export function BoutReelDialog({ beats, fighters, start, place, cardName, onClos
   onSkip?: (skippedShare: number) => void;
   /** Take over (Story Mode): play on from the beat on screen; gets that beat's event index (-1 before the first). */
   onTakeOver?: (eventIndex: number) => void;
+  /** The reel resumes a bout handed back at this round (SM2-134): the opening says so instead of the first bell. */
+  resumedAt?: number;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [still] = useState(() => cardMotionDisabled());
@@ -146,7 +148,7 @@ export function BoutReelDialog({ beats, fighters, start, place, cardName, onClos
     <header className="bout-reel__head">
       <span className="eyebrow">{eyebrow ?? `Auto-battle · ${place}`}</span>
       <h2 id="bout-reel-title">{fighters[0].name} <em>vs</em> {fighters[1].name}</h2>
-      <span className="bout-reel__round">{beat ? `Round ${beat.round}` : "Round 1"}</span>
+      <span className="bout-reel__round">{beat ? `Round ${beat.round}` : `Round ${resumedAt ?? 1}`}</span>
       {onDismiss && <button type="button" className="bout-reel__close" aria-label="Close the replay" onClick={onDismiss}><span aria-hidden="true">✕</span></button>}
     </header>
     <div className="bout-reel__stage">
@@ -159,7 +161,7 @@ export function BoutReelDialog({ beats, fighters, start, place, cardName, onClos
     </div>
     {(beat?.status ?? startStatus) && <ReelStatusStrip status={(beat?.status ?? startStatus)!} round={beat?.round ?? 1} hp={hp} fighters={fighters} />}
     {speeds && <p className="sr-only" aria-live="polite">{roundLine}</p>}
-    <p className="bout-reel__caption" aria-live={perRound ? "off" : "polite"}>{captionFor(beat, fighters, cardName)}
+    <p className="bout-reel__caption" aria-live={perRound ? "off" : "polite"}>{!beat && resumedAt ? `Handed back, round ${resumedAt}: your agent plays on.` : captionFor(beat, fighters, cardName)}
       {talk && <span className="sr-only">{talk.map((line, side) => line ? ` ${fighters[side].name}: “${line}”` : "").join("")}</span>}
       {called && <span className="sr-only">{called.map((line) => ` ${ANNOUNCERS[line.voice].name}: ${line.text}`).join("")}</span>}</p>
     <div className="bout-reel__progress" aria-hidden="true"><i style={{ width: `${((index + 1) / beats.length) * 100}%` }} /></div>

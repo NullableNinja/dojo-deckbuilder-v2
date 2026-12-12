@@ -30,6 +30,14 @@ import { NightShift } from "./saga-night";
 import { replayMeritLine } from "./replay-merit";
 import { sagaHaptic } from "./saga-foley";
 import type { SavedSession } from "./engine-session";
+import { ENGINE_DUEL_STORAGE_KEY } from "./launch-queue";
+import { saveStorage } from "./save-store.ts";
+
+/** The bout the mat holds (a Story bout taken over and left there), for a hand-back. */
+function matSave(): SavedSession | null {
+  try { return JSON.parse(saveStorage.getItem(ENGINE_DUEL_STORAGE_KEY) ?? "null") as SavedSession | null; } catch { return null; }
+}
+const clearMatSave = () => { try { saveStorage.removeItem(ENGINE_DUEL_STORAGE_KEY); } catch { /* storage blocked: the mat keeps it */ } };
 import "./saga.css";
 
 const SagaWatch = lazyWithRetry(() => import("./saga-watch"));
@@ -37,7 +45,7 @@ const SagaLedger = lazyWithRetry(() => import("./saga-ledger"));
 
 /** A run that has just ended, kept on screen for its receipt after the Saga has filed it; `arcComplete` when it won the arc. */
 type Finished = { run: SagaRun; granted: number; won: boolean; arcComplete: ArcCompleteView | null; shardFiled: boolean; foil: string | null; worldChanges: WorldBulletinRecord[] };
-type Watching = { bout: SagaBout; key: string; file: (result: BoutResult) => void };
+type Watching = { bout: SagaBout; key: string; file: (result: BoutResult) => void; from?: SavedSession | null };
 
 /** Files whatever is waiting: a bout result the mat noted, then a run that has ended. Idempotent. */
 function settle(env: RunEnv): { saga: Saga; finished: Finished | null } {
@@ -184,10 +192,17 @@ export default function SagaHome({ board, ledger = false }: { board: boolean; le
     setState(finishIfOver(env, next, state));
   };
 
-  const onBout = (bout: SagaBout, how: "hand" | "watched", file: (result: BoutResult) => void) => {
+  const onBout = (bout: SagaBout, how: "hand" | "watched" | "handback", file: (result: BoutResult) => void) => {
     if (!saga.run) return;
     const key = boutKey(saga.run);
     if (how === "watched") { setWatching({ bout, key, file }); return; }
+    // Hand back: the bout taken over and left on the mat finishes in Ringside from where it stands; the mat lets it go.
+    if (how === "handback") {
+      const from = matSave();
+      if (!from) { setWatching({ bout, key, file }); return; }
+      setWatching({ bout, key, from, file: (result) => { clearMatSave(); file(result); } });
+      return;
+    }
     const state = runState(env, saga.run);
     commitSaga((stored) => withBoutOut(stored, "hand"));
     if (state) launchSagaBout(bout, key, boutContext(env, state, bout));
@@ -237,7 +252,7 @@ export default function SagaHome({ board, ledger = false }: { board: boolean; le
         />
       {watching && <Suspense fallback={<p className="saga-watch-loading" role="status">Setting up the bout…</p>}>
         <SagaWatch bout={watching.bout} boutKey={watching.key} place={chapterPlace} onDone={(result) => { const { file } = watching; setWatching(null); file({ ...result, how: "watched" }); }}
-          onTakeOver={(save) => takeOver(watching, save)} />
+          onTakeOver={(save) => takeOver(watching, save)} from={watching.from ?? null} />
       </Suspense>}
     </div>;
   }
