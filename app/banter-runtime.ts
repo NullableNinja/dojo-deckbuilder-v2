@@ -13,6 +13,7 @@ import { saveStorage } from "./save-store.ts";
 import { allowedByWorld, currentWorldFlags } from "./world-state.ts";
 import worldBanter from "../content/world-banter.json";
 
+import { saveKey } from "./save-manifest.ts";
 const voiceFiles = import.meta.glob<{ default: Voice }>("./data/living-dojo/voices/*.json");
 const TRIGGERS = (index as unknown as { triggers: Trigger[] }).triggers ?? [];
 const JUNIOR = (index as unknown as { juniorFighterIds: string[] }).juniorFighterIds ?? [];
@@ -27,7 +28,7 @@ export function loadVoice(id: string): Promise<Voice | null> {
 
 // ---------- Memory store ----------
 
-const KEY = "dojo-deckbuilder-v2:paper-fu-banter-v1";
+const KEY = saveKey("paper-fu-banter-v1");
 let cached: BanterMemory | null = null;
 export function readBanterMemory(): BanterMemory {
   if (cached) return cached;

@@ -14,6 +14,7 @@ import { autoStyleById, AUTO_STYLES, ladderHabitsOf } from "./auto-styles.ts";
 import { runCard, takeOfferInto, type Offer } from "./run-kit.ts";
 import { afterBuying, BOONS, buyOffer, canAfford, chooseIncident, chooseInfirmary, chooseLane, currentStop, FLOORS, forkFor, incidentFor, infirmaryFor, isFight, leaveShop, offersFor, outcomesOf, passStop, recordBout, rerollOffers, rerollsLeft, resolverOf, shopFor, spendsCash, takeOffer, type FieldRun, type RouteCardData, type Twist } from "./field-test.ts";
 
+import { saveKey } from "./save-manifest.ts";
 type Option = { id: string; label: string };
 type OrderRow = { id: string; label: string; default: string; options: Option[] };
 type StopRow = { id: string; label: string; default: boolean };
@@ -351,7 +352,7 @@ export function stepWords(before: FieldRun, step: OrderStep): string {
 // ---------- Saved preferences ----------
 
 /** The record that keeps the player's Standing Orders and view between runs (app/save-manifest.ts). */
-export const ORDERS_KEY = "dojo-deckbuilder-v2:paper-fu-ladder-orders-v1";
+export const ORDERS_KEY = saveKey("paper-fu-ladder-orders-v1");
 export type OrdersView = "watch" | "brief";
 type Store = Pick<Storage, "getItem" | "setItem">;
 

@@ -73,7 +73,7 @@ test("the note is owed once, only to a career this device migrated, and the Coll
   assert.equal(listOffered(SEEN, 12, false), true, "read on another device");
   assert.equal(listOffered(null, 54, false), false, "never for a new recruit");
   assert.equal(listOffered(SEEN, 0, true), false, "only when there is something to list");
-  const storage = (value) => ({ getItem: (key) => (key === "dojo-deckbuilder-v2:paper-fu-career-v1-before-one-collection" ? value : null) });
+  const storage = (value) => ({ getItem: (key) => (key === "paper-fu:paper-fu-career-v1-before-one-collection" ? value : null) });
   assert.equal(migratedHere(storage('{"checksum":1,"data":{}}')), true);
   assert.equal(migratedHere(storage(null)), false);
   assert.equal(migratedHere({ getItem: () => { throw new Error("SecurityError"); } }), false);
@@ -138,7 +138,7 @@ test("Home's shell loads the note only on a device that may owe it (the gate rea
   const store = (entries) => ({ getItem: (key) => entries[key] ?? null });
   assert.equal(reprintNoteMayBeOwed(store({})), false, "a career this device never migrated");
   assert.equal(reprintNoteMayBeOwed(store({ [CAREER_BEFORE_ONE_COLLECTION_KEY]: "{}" })), true);
-  assert.equal(reprintNoteMayBeOwed(store({ [CAREER_BEFORE_ONE_COLLECTION_KEY]: "{}", "dojo-deckbuilder-v2:paper-fu-reprints-seen-v1": '{"seen":true}' })), false, "already read");
+  assert.equal(reprintNoteMayBeOwed(store({ [CAREER_BEFORE_ONE_COLLECTION_KEY]: "{}", "paper-fu:paper-fu-reprints-seen-v1": '{"seen":true}' })), false, "already read");
   const source = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
   assert.doesNotMatch(source("app/companion-app.tsx"), /from "\.\/reprinted-cards"/, "the note's module is lazy");
   assert.doesNotMatch(source("app/reprinted-cards-gate.ts"), /reprints\.json|from "\.\/career/, "the gate loads no card data");

@@ -64,6 +64,7 @@ import { LiveBoutMount } from "./live-bout-mount";
 import { openBeforeYouGo } from "./away-events";
 import { prefetchMatchTables } from "./match-tables";
 
+import { saveKey } from "./save-manifest.ts";
 // The game client is the largest chunk; load it only when someone opens the mat.
 const PlaytestView = lazyWithRetry(() => import("./playtest"));
 // "While you were out" and "Before you go" (docs/offline-play.md): a background helper, loaded after the page paints.
@@ -79,7 +80,7 @@ const PersonnelPage = lazyWithRetry(() => import("./personnel-page"));
 // Story Mode's home is the Saga (v2, app/saga-home.tsx), in its own chunk so the board never loads the mat.
 const SagaHome = lazyWithRetry(() => import("./saga-home"));
 /** The Saga's save record (engine/story/saga.mjs SAGA_KEY), read only to see whether a run is waiting. */
-const SAGA_SAVE_KEY = "dojo-deckbuilder-v2:paper-fu-story-saga-v1";
+const SAGA_SAVE_KEY = saveKey("paper-fu-story-saga-v1");
 const CasesPage = lazyWithRetry(() => import("./cases-page"));
 const JobBoardPage = lazyWithRetry(() => import("./job-board-page"));
 const FundamentalsPage = lazyWithRetry(() => import("./fundamentals-page"));

@@ -368,7 +368,7 @@ The new model splits it into two tiers, because a face is a whole reading system
 ### 4.3 Migrating the existing setting
 
 Storage today:
-- `dojo-deckbuilder-v2:paper-fu-card-layout-v1` holds the default layout.
+- `paper-fu:paper-fu-card-layout-v1` holds the default layout.
 - `…:paper-fu-card-picks-v1` holds the per-card picks.
 
 Both are listed in `app/save-manifest.ts`, so they sync and survive the save fixes from decision 247.

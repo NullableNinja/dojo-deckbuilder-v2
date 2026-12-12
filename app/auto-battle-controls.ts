@@ -132,7 +132,7 @@ export const beatAtSpeed = (ms: number, speed: AutoSpeed) => Math.round(ms / spe
 
 // ---------- Per-viewer and per-player memory (the device save store, never required) ----------
 
-const SPEED_KEY = "dojo-deckbuilder-v2:auto-speed";
+const SPEED_KEY = saveKey("auto-speed");
 
 /** The device's save store (app/save-store.ts): every record goes through the adapter and is listed in app/save-manifest.ts. */
 const browserStorage = (): Store | null => saveStorage;

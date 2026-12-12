@@ -6,6 +6,7 @@
 import reprintsJson from "../content/editions/second-printing/reprints.json" with { type: "json" };
 import { CAREER_BEFORE_ONE_COLLECTION_KEY, economy, type CareerState } from "./career.ts";
 
+import { saveKey } from "./save-manifest.ts";
 /** The collection key prefix of the current cards: a catalog ID owned now is held as `SP:<catalogId>`. */
 export const CURRENT_KEY_PREFIX = "SP:";
 
@@ -30,7 +31,7 @@ export const reprintedOwned = (state: CareerState): ReprintedCard[] => reprinted
 
 // The seen-state. A progress record (app/save-manifest.ts), so it travels with saves and the cloud and never replays.
 export const REPRINTS_SEEN_RECORD = "paper-fu-reprints-seen-v1";
-export const REPRINTS_SEEN_KEY = `dojo-deckbuilder-v2:${REPRINTS_SEEN_RECORD}`;
+export const REPRINTS_SEEN_KEY = saveKey(REPRINTS_SEEN_RECORD);
 
 /** `seen`: the note has been read (closed any way: Got it, the ✕, Escape, the scrim). */
 export type ReprintRecord = { seen: boolean };

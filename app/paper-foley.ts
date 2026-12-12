@@ -5,9 +5,10 @@ import { useSyncExternalStore } from "react";
 import type { FoleyCue, FoleySound } from "./foley-cues";
 import { saveStorage } from "./save-store.ts";
 
+import { saveKey } from "./save-manifest.ts";
 export type FoleySettings = { enabled: boolean; volume: number };
 
-const STORAGE_KEY = "dojo-deckbuilder-v2:paper-fu-sound-v1";
+const STORAGE_KEY = saveKey("paper-fu-sound-v1");
 const DEFAULT_SETTINGS: FoleySettings = { enabled: true, volume: 0.6 };
 const MAX_VOICES = 14;
 
