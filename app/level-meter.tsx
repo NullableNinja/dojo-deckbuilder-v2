@@ -1,8 +1,10 @@
 // The Clearance Level meter with its quarter milestones (owner, Dec 11): a bar to the next level with a marker at 25%,
 // 50% and 75% (filled once paid), and the next reward in words. Shared by the Collection, Home, the locked-mode page and
-// the payroll. Presentation only: the numbers come from engine/collection.mjs progressOf and upcomingMilestones.
+// the payroll, with Merit only (paid, not counted toward the level) noted under the bar. Presentation only: the numbers
+// come from engine/collection.mjs progressOf and upcomingMilestones.
 import { economy, type CareerState, type Milestone } from "./career";
 import { rewardLabel } from "./career-labels";
+import { meritOnlyNote } from "./clearance-words";
 import "./level-meter.css";
 
 const QUARTER_WORDS: Record<number, string> = { 25: "A quarter of the way", 50: "Halfway", 75: "Three quarters of the way" };
@@ -26,12 +28,13 @@ export function LevelMeter({ state, compact = false, underHeading = false }: { s
   return <div className={`level-meter${compact ? " is-compact" : ""}`}>
     <div className="level-meter-head">
       <b>{underHeading && !progress.maxed ? `Toward Level ${progress.level + 1}` : `Clearance Level ${progress.level}`}</b>
-      {progress.next !== null && <span>{Math.max(state.merit, progress.floor).toLocaleString()} / {progress.next.toLocaleString()} Merit</span>}
+      {progress.next !== null && <span>{Math.max(state.merit, progress.floor).toLocaleString()} / {progress.next.toLocaleString()} Merit toward level</span>}
     </div>
     <div className="level-meter-bar" role="progressbar" aria-label={`Merit toward Clearance Level ${progress.level + 1}`} aria-valuemin={0} aria-valuemax={progress.span || 1} aria-valuenow={Math.min(progress.into, progress.span || 1)} aria-valuetext={`${Math.round(pct)} per cent of the way to Level ${progress.level + 1}`}>
       <i className="level-meter-fill" style={{ width: `${pct}%` }} />
       {progress.quarters.map((mark) => <span key={mark.quarter} className={`level-meter-mark${mark.claimed ? " is-paid" : ""}`} style={{ left: `${mark.quarter}%` }} aria-hidden="true" title={`${mark.quarter}%: ${mark.rewards.map(rewardLabel).join(", ")}`} />)}
     </div>
+    {meritOnlyNote(state, compact) && <p className="level-meter-only">{meritOnlyNote(state, compact)}</p>}
     {next && <p className="level-meter-next"><span className="eyebrow">Next reward{left ? ` · ${left.toLocaleString()} Merit` : ""}</span> {milestoneLine(next)}</p>}
   </div>;
 }

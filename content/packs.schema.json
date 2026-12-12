@@ -322,6 +322,17 @@
             }
           }
         },
+        "clearance": {
+          "type": "object",
+          "description": "What counts toward the Clearance Level (engine/collection.mjs countLines, docs/progression.md): the share of each source's Merit that moves the level; the rest is paid as Merit only. hand, watched and every Timesheet source need a weight (checked by validateClearanceRules).",
+          "required": ["summary", "weights", "handOffFullCreditShare"],
+          "additionalProperties": false,
+          "properties": {
+            "summary": { "type": "string" },
+            "weights": { "type": "object", "required": ["hand", "watched"], "additionalProperties": { "type": "number", "minimum": 0, "maximum": 1 } },
+            "handOffFullCreditShare": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        },
         "paidTimeOff": {
           "type": "object",
           "description": "Paid Time Off (engine/paid-time-off.mjs, docs/proposals/progression-plan.md section 3.2): a bank built by whole hours away and spent only on hand-played Merit.",
