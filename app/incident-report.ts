@@ -133,3 +133,43 @@ export function decidedItWords(report: Pick<IncidentReport, "winner" | "turningP
   const words = [lead, big].filter(Boolean).join(" ");
   return words || null;
 }
+
+export type TurningRow = { round: number; text: string; delta: string; key: boolean };
+
+/**
+ * Up to three rounds that tell the match, in order: the round the loser hit hardest (when it is not the turning point),
+ * the turning point (marked), and the last round. Words only from the report: damage each side dealt and the HP after.
+ * `you` names the human's side ("You"), `them` the opponent.
+ */
+export function turningPointRows(report: Pick<IncidentReport, "winner" | "turningPoint" | "damageByRound" | "timeline" | "rounds" | "seats">, human: number, them: string): TurningRow[] {
+  if (report.seats.length !== 2 || !report.timeline.length) return [];
+  const other = 1 - human;
+  const hpAfter = (round: number) => report.timeline.find((point) => point.round === round)?.hp ?? report.timeline.at(-1)!.hp;
+  const dealt = (round: number) => report.damageByRound.find((entry) => entry.round === round)?.dealt ?? [0, 0];
+  const last = report.rounds;
+  const key = report.turningPoint?.round ?? null;
+  const loser = report.winner === null ? null : 1 - report.winner;
+  let hardest: number | null = null;
+  if (loser !== null) for (const entry of report.damageByRound) if (entry.dealt[loser] > 0 && (hardest === null || entry.dealt[loser] > dealt(hardest)[loser])) hardest = entry.round;
+  const rounds = [...new Set([hardest, key, last].filter((round): round is number => round !== null && round >= 1 && round <= last))].sort((a, b) => a - b);
+  return rounds.map((round) => {
+    const [mine, theirs] = [dealt(round)[human] ?? 0, dealt(round)[other] ?? 0];
+    const hp = hpAfter(round);
+    const text = mine && theirs ? `You dealt ${mine}, ${them} dealt ${theirs}.` : mine ? `You dealt ${mine}; ${them} landed nothing.` : theirs ? `${them} dealt ${theirs}; you landed nothing.` : "No damage either way.";
+    const ko = round === last && report.winner !== null;
+    return { round, text, delta: ko ? "K.O." : `${hp[human]}–${hp[other]}`, key: round === key };
+  });
+}
+
+export type TapeRow = { label: string; you: number; them: number; youPct: number; themPct: number };
+
+/** The tale of the tape, each row scaled to its own larger number: 0 against 28 draws no bar against a full bar. */
+export function tapeRows(totals: SeatTotals[], human: number, rows: readonly (readonly [string, keyof SeatTotals])[]): TapeRow[] {
+  const other = 1 - human;
+  return rows.map(([label, key]) => {
+    const you = totals[human]?.[key] ?? 0;
+    const them = totals[other]?.[key] ?? 0;
+    const top = Math.max(you, them, 1);
+    return { label, you, them, youPct: Math.round((you / top) * 100), themPct: Math.round((them / top) * 100) };
+  });
+}

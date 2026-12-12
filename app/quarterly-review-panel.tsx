@@ -19,7 +19,7 @@ import type { TableOptions } from "./engine-session";
 import { attemptsLeft, fileDamage, readReview, REVIEW, reviewCardName, reviewFor, reviewSetup, spendAttempt, weekKey } from "./quarterly-review";
 import { navigate } from "./routing";
 import "./quarterly-review.css";
-import { LeadOn } from "./result-primary";
+import { FoldPay, LeadOn } from "./result-primary";
 
 type Card = { catalogId: string; name: string; cardType: string };
 const CARDS = (cardsJson as unknown as { cards: Card[] }).cards;
@@ -181,7 +181,7 @@ export function QuarterlyVerdict({ week, damage, fighterId, resultId }: { week: 
   return <section className="qr-verdict" aria-label={REVIEW.title}>
     <span className="eyebrow">{REVIEW.title}</span>
     <p><b>{damage} damage</b> to the {REVIEW.bossTitle}. {improved ? (previous ? `A new best this week (up from ${previous}).` : "Your first score this week.") : `Your best this week is still ${best}.`}</p>
-    {payroll?.eligible ? <PayrollReceipt payroll={payroll} startDelay={200} /> : null}
+    <FoldPay id="quarterly-milestone" label="Quarterly Review milestone" payroll={payroll}>{payroll?.eligible ? <PayrollReceipt payroll={payroll} startDelay={200} /> : null}</FoldPay>
     <LeadOn label="Back to the review" onPress={() => navigate({ page: "review" })} />
   </section>;
 }
