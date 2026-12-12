@@ -7,16 +7,15 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { creditPaidTimeOff, fillHours, mergePaidTimeOff, readPaidTimeOff, spendPaidTimeOff, validatePaidTimeOffRules } from "../engine/paid-time-off.mjs";
 import { accrueAway, emptyAway, HOUR_MS, hoursAway, markPresent, readAway, validateAwayRules } from "../engine/away.mjs";
-import { createEconomy } from "../engine/collection.mjs";
+import { loadEconomy } from "../scripts/economy-inputs.mjs";
 import { Rng } from "../engine/rng.mjs";
 import { offlineShareWords, paidTimeOffLineWords, paidTimeOffWords } from "../app/timesheet-words.ts";
 
 const readJson = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
 const packs = readJson("../content/packs.json");
 const awayRules = readJson("../content/away.json");
-const cards = readJson("../app/data/cards.json").cards;
 const rules = packs.earnRules.paidTimeOff;
-const economy = createEconomy(packs, cards);
+const economy = loadEconomy({ packs, stamps: null });
 const fresh = () => economy.newCareer({ profileId: "pto", createdAt: "2026-12-11T09:00:00Z", rngSeed: 7 });
 const DAY = "2026-12-11";
 const NOW = Date.UTC(2026, 11, 11, 9);

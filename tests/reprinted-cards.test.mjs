@@ -51,7 +51,7 @@ test("reprintedAmong lists only owned renamed cards, by new name", () => {
 test("reprintedOwned reads a migrated career's collection", () => {
   const before = economy.newCareer({ profileId: "reprint", createdAt: "2026-12-01T09:00:00Z", rngSeed: 5 });
   const fresh = economy.migrateToOneCollection(before).state;
-  const target = Object.keys(reprints.cards).find((id) => economy.isCollectible(id) && !economy.ownedCards(fresh).has(`${CURRENT_KEY_PREFIX}${id}`));
+  const target = Object.keys(reprints.cards).find((id) => economy.isCollectible(`${CURRENT_KEY_PREFIX}${id}`) && !economy.ownedCards(fresh).has(`${CURRENT_KEY_PREFIX}${id}`));
   assert.ok(target, "a renamed card a new career does not own");
   const veteran = economy.migrateToOneCollection({ ...before, opened: [...before.opened, target] }).state;
   const ids = (state) => reprintedOwned(state).map((entry) => entry.catalogId);

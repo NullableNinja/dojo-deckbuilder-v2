@@ -36,7 +36,7 @@ The `decision`, `weakness`, `ruling` and `example` fields on main still describe
 
 ## Background
 
-**Round 2 facts (Dec 12).** Only the Second Printing exists; the First Printing is retired. Canonical card data is `content/editions/second-printing/cards.json` (sources in `content/editions/second-printing/source/`). Learned Combos are learned at **Belt drafts** (choose 1 of 3, at most 2 known) or by a quiet **Breakthrough** offer, and are used by paying **100 Momentum**. There is **no Combo Deck** and **no Combo step at Ascend**: the Ascend Combo station is being removed, so Ascend is Buy, then Belt.
+**Round 2 facts (Dec 12).** Only the Second Printing exists; the First Printing is retired. Canonical card data is `content/editions/second-printing/cards.json` (sources in `content/editions/second-printing/source/`). Learned Combos are learned at **Belt drafts** (choose 1 of 3, at most 2 known) or by a quiet **Breakthrough** offer, and are used by paying **100 Momentum**. There is **no Combo Deck** and **no Combo step at Ascend**: the Ascend Combo station has been removed (decision 339), so Ascend is Buy, then Belt.
 
 These three cards are the only Second Printing cards that cannot be played (602 of 646 run; `COVERAGE.md` in the edition folder). (`COVERAGE.md` counts the 41 fighters as "locked", not "blocked", so Librarian Lin in section 4 is not one of the three, although her ability also does nothing today.) Each one refers to a rule or a keyword that no longer exists or never existed. They are wording problems, not engine problems. Once the new text is in, the engine team programs and tests them.
 

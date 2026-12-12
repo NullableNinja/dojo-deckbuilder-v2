@@ -375,7 +375,7 @@ test("every control the tour lights has its data-tour hook on the mat (phone and
   assert.match(sources, /data-tour=\{`dock-\$\{button\.id\}`\}/);
   assert.match(sources, /data-tour=\{`desk-tab-\$\{(?:tab\.view|station)\}`\}/);
   assert.match(sources, /data-tour=\{`choice-\$\{pending\.kind\}`\}/);
-  const families = [...dockIds, "desk-tab-market", "desk-tab-combo", "desk-tab-belt", "choice-attack-zone", "choice-sp-precommit"];
+  const families = [...dockIds, "desk-tab-market", "desk-tab-belt", "choice-attack-zone", "choice-sp-precommit"];
   const known = new Set([...literal, ...families]);
   for (const hook of tourHooks(FIRST_MATCH_TOUR)) assert.ok(known.has(hook), `the mat renders data-tour="${hook}"`);
 });

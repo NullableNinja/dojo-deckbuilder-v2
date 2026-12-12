@@ -33,7 +33,8 @@ export function loadStoryModeContext(root = ".") {
   const dir = join(root, "app/data/living-dojo/fighters");
   const dossiers = readdirSync(dir).filter((name) => name.endsWith(".json")).map((name) => read(root, join("app/data/living-dojo/fighters", name)));
   const archive = read(root, "app/data/living-dojo/archive.json");
-  const cards = read(root, "app/data/cards.json").cards;
+  // The fighters and canonical starters (the base catalog) over the cards the Second Printing deals (its Boss Profiles).
+  const cards = [...read(root, "content/editions/second-printing/runtime.json").cards, ...read(root, "app/data/cards.json").cards];
   const definition = read(root, "app/data/game-definition.json");
   const bossMode = definition.modes.find((mode) => mode.boss?.stages);
   return {

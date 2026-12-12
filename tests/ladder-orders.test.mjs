@@ -9,7 +9,7 @@ import { afterHandBack, AUTO_CONTINUE, decide, defaultOrders, RESUMES_AFTER_ANSW
 import { chainStep, chainTally, fileChainBout, logBeforeReel, startChain, stopChain } from "../app/auto-continue.ts";
 import { autoBattle } from "../app/ladder-bout.ts";
 import { withEdition } from "../app/editions.ts";
-import { createEconomy } from "../engine/collection.mjs";
+import { loadEconomy } from "../scripts/economy-inputs.mjs";
 import { takeOfferInto } from "../app/run-kit.ts";
 import { FIELD_TEST_KEY } from "../app/field-test-status.ts";
 import { resetSaveBackends, saveStorage, setSaveBackend } from "../app/save-store.ts";
@@ -19,7 +19,7 @@ const ALL_FLOORS = FLOORS.length;
 const TABLE = withEdition({ tempo: true, locations: false, balancedMarket: true, houseRules: [] }, "second-printing");
 const readJson = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
 const packs = readJson("../content/packs.json");
-const economy = createEconomy(packs, readJson("../app/data/cards.json").cards);
+const economy = loadEconomy({ packs, stamps: null });
 const DAY = "2026-12-11";
 const AT = `${DAY}T08:00:00Z`;
 

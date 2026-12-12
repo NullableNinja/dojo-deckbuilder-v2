@@ -8,9 +8,7 @@ import secondPrinting from "../content/editions/second-printing/runtime.json";
 import { artistUrl, fighterIllustrationUrl, type ArtCard } from "./card-art";
 import { CASE_FILES, caseOpen, readCaseProgress, type CaseFile, type CaseProgress } from "./case-files.ts";
 import { OFFERS_AUTO, queueLaunch } from "./launch-queue.ts";
-import { editionForMode } from "./edition-policy";
-import { matchTable, useMatchEdition } from "./match-edition";
-import type { Edition } from "./editions";
+import { matchTable } from "./match-edition";
 import { newSeed } from "./engine-session.ts";
 import { navigate } from "./routing";
 import { PageTabs, type PageTab } from "./page-tabs";
@@ -24,7 +22,6 @@ import archiveArt from "./assets/locations/backdrops/archive-basement.webp";
 
 type Card = ArtCard & { cardType: string; rulesText?: string | null };
 const CARDS = (cardsJson as unknown as { cards: Card[] }).cards;
-const byId = new Map(CARDS.map((card) => [card.catalogId, card]));
 const secondBosses = new Map((secondPrinting.cards as unknown as Card[]).filter((card) => card.cardType === "Boss").map((card) => [card.catalogId, { ...card, edition: "second-printing" }]));
 const FIGHTERS = CARDS.filter((card) => card.cardType === "Character").sort((a, b) => a.name.localeCompare(b.name));
 const STAGES = ["Rival", "Mini-Boss", "Final Boss"];
@@ -45,9 +42,10 @@ function caseStatus(open: boolean, record: CaseRecord) {
   return record ? `Open · best ${record.bestStage} of 3` : "Open";
 }
 
-function BossLineup({ file, compact, edition }: { file: CaseFile; compact: boolean; edition: Edition }) {
+function BossLineup({ file, compact }: { file: CaseFile; compact: boolean }) {
   const [stage, setStage] = useState(0);
-  const bosses = file.bosses.map((id) => (edition === "second-printing" ? secondBosses.get(id) : undefined) ?? byId.get(id));
+  // The Boss Profiles are the Second Printing's (the only printing a case deals).
+  const bosses = file.bosses.map((id) => secondBosses.get(id));
   const artFor = (boss: Card | undefined) => boss ? fighterIllustrationUrl(boss) ?? artistUrl(boss) : undefined;
   if (!compact) return <ol className="case-ladder">{bosses.map((boss, index) => <li key={file.bosses[index]}><img src={artFor(boss)} alt="" /><small>{STAGES[index]}</small><b>{shortName(boss?.name)}</b></li>)}</ol>;
 
@@ -68,7 +66,7 @@ function BossLineup({ file, compact, edition }: { file: CaseFile; compact: boole
   </section>;
 }
 
-function Briefing({ file, record, compact, edition }: { file: CaseFile; record: CaseRecord; compact: boolean; edition: Edition }) {
+function Briefing({ file, record, compact }: { file: CaseFile; record: CaseRecord; compact: boolean }) {
   const [team, setTeam] = useState<string[]>(file.team);
   const teamPicker = <fieldset className="case-team"><legend>Your task force</legend>{team.map((id, index) => <label key={index}><span>Fighter {index + 1}</span><select value={id} onChange={(event) => setTeam(team.map((entry, at) => at === index ? event.target.value : entry))}>{FIGHTERS.map((fighter) => <option key={fighter.catalogId} value={fighter.catalogId} disabled={team.includes(fighter.catalogId) && fighter.catalogId !== id}>{fighter.name}</option>)}</select></label>)}</fieldset>;
   return <section className={`case-briefing${record?.closed ? " is-closed" : ""}`} aria-labelledby="case-briefing-title">
@@ -76,7 +74,7 @@ function Briefing({ file, record, compact, edition }: { file: CaseFile; record: 
     <span className="eyebrow">Case {file.number} · {caseStatus(true, record)}</span>
     <h2 id="case-briefing-title">{file.title}</h2>
     {!compact && <p>{file.briefing}</p>}
-    <BossLineup file={file} compact={compact} edition={edition} />
+    <BossLineup file={file} compact={compact} />
     {compact ? <>
       <details className="case-disclosure"><summary>Read the briefing</summary><p>{file.briefing}</p><p className="case-twist"><b>Table rules</b> {file.twist}</p></details>
       <details className="case-disclosure"><summary>Change task force</summary>{teamPicker}</details>
@@ -100,7 +98,6 @@ const startingCase = (progress: CaseProgress) => CASE_FILES[Math.max(0, CASE_FIL
 
 export default function CasesPage() {
   const compact = useMediaQuery("(max-width: 860px)");
-  const edition = editionForMode(useMatchEdition("case"), "dojo-drama");
   const [progress] = useState(readCaseProgress);
   const [chosen, setChosen] = useState(() => startingCase(progress));
   const closed = CASE_FILES.filter((file) => progress[file.id]?.closed).length;
@@ -110,7 +107,7 @@ export default function CasesPage() {
   return <main className="page-shell shell cases-page" aria-labelledby="cases-title">
     <header className="page-hero"><div><span className="eyebrow">Boss Fight series · three Bosses per case</span><h1 id="cases-title">Department Case Files</h1><HeroIntro>Four cases, every Boss on file. Pick a task force of three and take each ladder from Rival to Final Boss. Close the first three and the original case reopens.</HeroIntro></div><div className="page-hero-tally"><b>{closed}</b><span>of {CASE_FILES.length} closed</span></div></header>
     <PageTabs id="cases" label="Case files" className="case-file-tabs" tabs={tabs} value={file.id} onChange={setChosen}>
-      {caseOpen(at, progress) ? <Briefing key={file.id} file={file} record={progress[file.id]} compact={compact} edition={edition} /> : <SealedCase file={file} finale={at === CASE_FILES.length - 1} />}
+      {caseOpen(at, progress) ? <Briefing key={file.id} file={file} record={progress[file.id]} compact={compact} /> : <SealedCase file={file} finale={at === CASE_FILES.length - 1} />}
     </PageTabs>
   </main>;
 }

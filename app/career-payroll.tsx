@@ -23,7 +23,7 @@ import { levelMeritOf, revealBeats, revealState, type RevealInput } from "./payr
 import { clearanceSplitWords } from "./clearance-words";
 import { playFoley } from "./paper-foley";
 import "./career-payroll.css";
-import { FIRST_PRINTING_CHARACTERS, SECOND_PRINTING_RUNTIME_CARDS } from "./card-index.ts";
+import { FIGHTER_CARDS, SECOND_PRINTING_RUNTIME_CARDS } from "./card-index.ts";
 
 // Labels for the earn rules' `when` vocabulary (content/packs.json earnRules.bonuses).
 const BONUS_LABELS: Record<string, (times: number) => string> = {
@@ -113,7 +113,7 @@ function useReveal(beatMs: number[], still: boolean, startDelay: number) {
 
 /** `startDelay`: milliseconds to wait before the slip starts filing, e.g. for a K.O. slam to finish first. */
 /** A card's name for a stamp key: a card by its collection key ("SP:" + catalog ID), a fighter by its catalog ID. */
-const STAMP_NAMES = new Map([...FIRST_PRINTING_CHARACTERS.map((fighter) => [fighter.catalogId, fighter.name] as const), ...SECOND_PRINTING_RUNTIME_CARDS.map((card) => [`SP:${card.catalogId}`, card.name] as const)]);
+const STAMP_NAMES = new Map([...FIGHTER_CARDS.map((fighter) => [fighter.catalogId, fighter.name] as const), ...SECOND_PRINTING_RUNTIME_CARDS.map((card) => [`SP:${card.catalogId}`, card.name] as const)]);
 const stampCardName = (key: string) => STAMP_NAMES.get(key) ?? key.replace(/^SP:/, "");
 
 /**

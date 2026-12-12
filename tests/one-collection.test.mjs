@@ -1,42 +1,53 @@
 // Second Printing cut-over M10 (docs/second-printing-cutover-plan.md): one collection. The Second Printing booster
 // series are their own card lists; search reads the Second Printing's rules text; and the collection migration is
-// written and tested (the switch, M11, runs it): nothing is lost, and running it twice changes nothing.
+// written and tested (the switch, M11, runs it): nothing is lost, and running it twice changes nothing. Since M13 the
+// economy reads no First Printing card: these tests build it from the fighters, the Second Printing's cards and series,
+// and the migration's own lists (content/editions/second-printing/migration.json).
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { createEconomy, COLLECTION_MIGRATION } from "../engine/collection.mjs";
-import { seedSeries, seriesProblems } from "../scripts/build-second-printing-series.mjs";
+import { createEconomy, economyCards, COLLECTION_MIGRATION } from "../engine/collection.mjs";
+import { seriesProblems } from "../scripts/build-second-printing-series.mjs";
+import { loadEconomyInputs } from "../scripts/economy-inputs.mjs";
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
-const packs = read("../content/packs.json");
-const stamps = read("../content/card-stamps.json");
+const { packs, cards, stamps, options } = loadEconomyInputs();
 const collectible = read("../content/editions/second-printing/collectible.json");
-const series = read("../content/editions/second-printing/series.json");
-const firstCards = read("../app/data/cards.json").cards;
-const economy = createEconomy(packs, [...firstCards, ...collectible.cards], stamps, { secondPrintingSeries: series });
+const series = options.secondPrintingSeries;
+const migration = options.migration;
+const reprints = options.reprints;
+const economy = createEconomy(packs, cards, stamps, options);
+/** The economy with one input replaced (a re-cut series file, say). */
+const economyWith = (change) => createEconomy(packs, cards, stamps, { ...options, ...change });
+/** The series that replaced a retired First Printing booster, and the ones that never had one. */
+const replacing = new Set(migration.retiredSeries.map((entry) => entry.series));
+const ownSeries = () => series.series.filter((entry) => !replacing.has(entry.id));
 
-test("the Second Printing series are their own lists, valid, with the ids and keys their mirrors had", () => {
-  assert.deepEqual(seriesProblems(series, packs, collectible), []);
-  const mirrored = createEconomy(packs, [...firstCards, ...collectible.cards], stamps);
+test("the Second Printing series are their own lists, valid, with the ids, keys and Clearance Levels the boosters had", () => {
+  assert.deepEqual(seriesProblems(series, packs, collectible, migration), []);
   const fresh = (econ) => econ.newCareer({ profileId: "p", createdAt: "2026-12-12T00:00:00Z", rngSeed: 3 });
-  const mirrorIds = new Set(series.series.filter((entry) => entry.from).map((entry) => entry.id));
-  const ids = (econ) => econ.seriesStatus(fresh(econ)).filter((entry) => mirrorIds.has(entry.id)).map((entry) => [entry.id, entry.total, entry.unlockLevel]);
-  assert.equal(ids(economy).length, 8, "the eight mirrored series");
-  // Same series and Clearance Levels as the mirrors; three also carry the retired starter kits' cards (cut-over M12).
-  const kitCards = new Set(packs.packs.filter((pack) => pack.grant === "retired").flatMap((pack) => pack.cards.map((card) => `${prefix}${card.catalogId}`)));
-  const listed = new Map(series.series.map((entry) => [entry.id, entry.cards.filter((card) => kitCards.has(card.catalogId)).length]));
-  assert.deepEqual(ids(economy).map(([id, total, level]) => [id, total - listed.get(id), level]), ids(mirrored), "same series, sizes (less the kit cards) and Clearance Levels as the mirrors");
+  assert.equal(replacing.size, 8, "the eight series that replaced a booster");
+  // Each holds its booster's cards (as "SP:" keys) and, for three of them, the retired starter kits' cards (cut-over
+  // M12); each opens at its own unlockLevel, the level the track opened its booster at (so at the same level as before).
+  const kitCards = new Set(migration.retiredKits.flatMap((kit) => kit.cards.map((id) => `${prefix}${id}`)));
+  for (const retired of migration.retiredSeries) {
+    const entry = series.series.find((candidate) => candidate.id === retired.series);
+    assert.deepEqual(entry.cards.map((card) => card.catalogId).filter((key) => !kitCards.has(key)).sort(), retired.cards.map((id) => `${prefix}${id}`).sort(), entry.id);
+    const status = economy.seriesStatus(fresh(economy)).find((candidate) => candidate.id === entry.id);
+    assert.deepEqual([status.total, status.unlockLevel], [entry.cards.length, entry.unlockLevel], entry.id);
+    const announced = packs.levelTrack.levels.find((row) => row.rewards.some((reward) => reward.kind === "unlock-booster" && reward.pack === entry.id));
+    assert.equal(announced?.level, entry.unlockLevel, `${entry.id}: the level track announces it at its own level`);
+  }
   const names = new Map(collectible.cards.map((card) => [card.catalogId, card.name]));
   for (const entry of series.series) for (const card of entry.cards) assert.equal(card.name, names.get(card.catalogId), "named with its Second Printing name");
-  // A list can now differ from its First Printing booster: drop a card and the economy follows the list.
+  // A list is content: drop a card and the economy follows the list.
   const trimmed = { ...series, series: series.series.map((entry, index) => (index ? entry : { ...entry, cards: entry.cards.slice(1) })) };
-  const own = createEconomy(packs, [...firstCards, ...collectible.cards], stamps, { secondPrintingSeries: trimmed });
+  const own = economyWith({ secondPrintingSeries: trimmed });
   assert.equal(own.seriesStatus(fresh(own)).find((entry) => entry.id === series.series[0].id).total, series.series[0].cards.length - 1);
-  assert.deepEqual(seedSeries(packs, collectible).series.map((entry) => entry.id), series.series.filter((entry) => entry.from).map((entry) => entry.id), "the seed matches the file's mirrored series");
 });
 
 test("the Paperwork cards are a ninth series of their own: collectible, opened from packs, no longer owned by default", () => {
-  const own = series.series.filter((entry) => !entry.from);
+  const own = ownSeries();
   assert.equal(own.length, 1, "one series with no First Printing original");
   const [paperwork] = own;
   const listed = new Set(series.series.flatMap((entry) => entry.cards.map((card) => card.catalogId)));
@@ -66,9 +77,9 @@ test("the Paperwork cards are a ninth series of their own: collectible, opened f
 });
 
 test("a series' own boosterRules and unlockLevel are read from the data, so the packs can be re-cut without code", () => {
-  const recut = { ...series, series: series.series.map((entry) => (entry.from ? entry : { ...entry, unlockLevel: 1, boosterRules: { cardsPerPack: 2, foil: { chance: 1 } } })) };
-  const econ = createEconomy(packs, [...firstCards, ...collectible.cards], stamps, { secondPrintingSeries: recut });
-  const id = recut.series.find((entry) => !entry.from).id;
+  const id = ownSeries()[0].id;
+  const recut = { ...series, series: series.series.map((entry) => (entry.id !== id ? entry : { ...entry, unlockLevel: 1, boosterRules: { cardsPerPack: 2, foil: { chance: 1 } } })) };
+  const econ = economyWith({ secondPrintingSeries: recut });
   const fresh = econ.newCareer({ profileId: "p", createdAt: "2026-12-12T00:00:00Z", rngSeed: 4 });
   const state = { ...fresh, wallet: { ...fresh.wallet, "booster-ticket": 1 } };
   assert.equal(econ.seriesStatus(state).find((entry) => entry.id === id).unlocked, true, "opens at Level 1");
@@ -76,7 +87,7 @@ test("a series' own boosterRules and unlockLevel are read from the data, so the 
   assert.equal(opened.cards.length, 2);
   assert.deepEqual(opened.foils, opened.cards, "foil chance 1 foils every card");
   const broken = { ...series, series: [...series.series, { id: "x", name: "X", cards: [series.series[0].cards[0]] }] };
-  const problems = seriesProblems(broken, packs, collectible);
+  const problems = seriesProblems(broken, packs, collectible, migration);
   assert.ok(problems.some((line) => line.includes("unlockLevel")) && problems.some((line) => line.includes("also in")), problems.join("; "));
 });
 
@@ -84,8 +95,9 @@ test("the collection migration keeps every First Printing card, foil and stamp a
   const start = economy.newCareer({ profileId: "fixture", createdAt: "2026-12-01T00:00:00Z", rngSeed: 11 });
   const prefix = collectible.keyPrefix;
   const twins = new Set(collectible.cards.map((card) => card.catalogId));
-  const booster = packs.packs.find((pack) => pack.kind === "booster").cards.map((card) => card.catalogId).filter((id) => twins.has(`${prefix}${id}`)).slice(0, 12);
-  const renamedId = booster.find((id) => firstCards.find((card) => card.catalogId === id).name !== collectible.cards.find((card) => card.catalogId === `${prefix}${id}`).name);
+  const booster = migration.retiredSeries[0].cards.filter((id) => twins.has(`${prefix}${id}`)).slice(0, 12);
+  // The old names come from the frozen reprints list, never from First Printing card data.
+  const renamedId = booster.find((id) => reprints.cards[id]);
   assert.ok(renamedId, "the fixture holds a renamed card");
   const career = {
     ...start, opened: [...start.opened, ...booster],
@@ -103,7 +115,7 @@ test("the collection migration keeps every First Printing card, foil and stamp a
   assert.deepEqual(state.usage[booster[0]], { plays: 7, wins: 3 }, "the First Printing stamp record is kept");
   assert.deepEqual(state.usage[`${prefix}${booster[0]}`], { plays: 9, wins: 4 }, "plays and wins summed into the twin");
   assert.deepEqual(state.usage[`${prefix}${booster[3]}`], { plays: 4, wins: 0 });
-  assert.ok(summary.renamed.some((entry) => entry.catalogId === renamedId && entry.from !== entry.to), "renamed cards are listed for the summary");
+  assert.ok(summary.renamed.some((entry) => entry.catalogId === renamedId && entry.from === reprints.cards[renamedId].from && entry.to === reprints.cards[renamedId].to), "renamed cards are listed for the summary");
   assert.equal(state.collectionMigration.version, COLLECTION_MIGRATION);
   // Everything the career had is untouched apart from what the migration adds.
   for (const key of ["merit", "wallet", "claimedLevels", "packHistory", "starterKits", "stats", "receipts"]) assert.deepEqual(state[key], career[key], key);
@@ -131,7 +143,7 @@ test("search finds a Second Printing card by its rules text", async () => {
 
 test("search finds the Paperwork series by name, and a Paperwork card names its series", async () => {
   const { searchSecondPrintingSeries, secondPrintingSeriesOf, seriesShortName } = await import("../app/search-second-printing.ts");
-  const paperwork = series.series.find((entry) => !entry.from);
+  const paperwork = ownSeries()[0];
   const short = seriesShortName(paperwork.name);
   assert.deepEqual(searchSecondPrintingSeries(short.toLowerCase()).map((entry) => entry.id), [paperwork.id]);
   assert.equal(secondPrintingSeriesOf(paperwork.cards[0].catalogId.replace(/^SP:/, "")), short);
@@ -141,7 +153,8 @@ test("search finds the Paperwork series by name, and a Paperwork card names its 
 // ---- Reconciled from the sp-cutover-2 branch: what else the migration and the lists must hold -------------------------
 
 const prefix = collectible.keyPrefix;
-const boosterIds = (id) => packs.packs.find((pack) => pack.id === id).cards.map((card) => card.catalogId);
+/** A retired First Printing booster's plain catalog IDs (migration data). */
+const boosterIds = (id) => migration.retiredSeries.find((entry) => entry.id === id).cards;
 /** An old career: a chosen kit (as saved before kits were retired), one First Printing series finished and claimed,
  *  foils, stamps in both printings. */
 function oldCareer() {
@@ -225,28 +238,49 @@ test("the switch (M11) runs the migration once as the career store loads an olde
   assert.equal(fresh.collectionMigration?.version, COLLECTION_MIGRATION, "a new career starts on one collection");
 });
 
+test("the economy reads no First Printing Technique or Item card: fighters, the printing's Boss Profiles and collectible cards are enough", () => {
+  const firstCards = read("../app/data/cards.json").cards;
+  const printed = read("../content/editions/second-printing/runtime.json").cards;
+  // Only the fighters survive from the First Printing's file; the full file gives the same catalog.
+  const onlyFighters = firstCards.filter((card) => card.deck === packs.unlockables.characters.deck);
+  const lean = economyCards(packs, { fighters: onlyFighters, printed, collectible: collectible.cards });
+  assert.deepEqual(economyCards(packs, { fighters: firstCards, printed, collectible: collectible.cards }), lean);
+  for (const card of lean) if (packs.collection.collectibleDecks.includes(card.deck)) assert.ok(card.catalogId.startsWith(prefix), `${card.catalogId} is a collection key`);
+  const leanEconomy = createEconomy(packs, lean, stamps, options);
+  const fresh = leanEconomy.migrateToOneCollection(leanEconomy.newCareer({ profileId: "lean", createdAt: "2026-12-12T00:00:00Z", rngSeed: 8 })).state;
+  const veteran = leanEconomy.settle(leanEconomy.migrateToOneCollection(oldCareer()).state).state;
+  for (const state of [fresh, veteran]) {
+    const view = (econ) => ({ series: econ.seriesStatus(state), owned: [...econ.ownedCards(state)].sort(), roster: Object.values(econ.unlockedRoster(state)).map((set) => [...set].sort()), foilPool: econ.foilPool(state), done: econ.nothingLeftToCollect(state) });
+    assert.deepEqual(view(leanEconomy), view(economy));
+  }
+  assert.ok(leanEconomy.unlockedRoster(veteran).characters.has("DDB-CHR-CORE-026"), "a retired booster's fighter, kept with no First Printing card");
+  assert.ok(veteran.claimedSeries.includes("iron-wall-second-printing"));
+});
+
 test("Starter Kits are retired (M12): a kit chosen before the migration still files its twins, and no current card is lost", () => {
-  const kits = packs.packs.filter((pack) => pack.grant === "retired");
+  const kits = migration.retiredKits;
   assert.equal(kits.length, 3, "the three kits stay as data, for the migration only");
   for (const kit of kits) {
     const chose = { ...economy.newCareer({ profileId: `kit-${kit.id}`, createdAt: "2026-11-01T00:00:00Z", rngSeed: 4 }), starterKits: [kit.id] };
     const { state } = economy.migrateToOneCollection(chose);
     const owned = economy.ownedCards(state);
-    const twins = kit.cards.map((entry) => `${prefix}${entry.catalogId}`).filter((key) => collectible.cards.some((card) => card.catalogId === key));
+    const twins = kit.cards.map((id) => `${prefix}${id}`).filter((key) => collectible.cards.some((card) => card.catalogId === key));
     assert.equal(twins.length, kit.cards.length, `${kit.id}: every kit card has a current twin`);
     for (const key of twins) assert.ok(owned.has(key), `${kit.id}: ${key} is owned after the migration`);
     // The kit's own (retired) keys are not owned any more: only the current cards count.
-    for (const entry of kit.cards) assert.ok(!owned.has(entry.catalogId), `${kit.id}: ${entry.catalogId} is not owned under its retired key`);
+    for (const id of kit.cards) assert.ok(!owned.has(id), `${kit.id}: ${id} is not owned under its retired key`);
     // A career migrated while kits were still owned keeps every current card: the twins live in `opened`.
     const current = (set) => [...set].filter((key) => key.startsWith(prefix)).sort();
-    assert.deepEqual(current(owned), current(new Set([...economy.ownedCards(chose), ...twins, ...economy.everyProfile.flatMap((pack) => pack.cards.map((card) => `${prefix}${card.catalogId}`)).filter((key) => collectible.cards.some((card) => card.catalogId === key))])));
+    assert.deepEqual(current(owned), current(new Set([...economy.ownedCards(chose), ...twins, ...economy.everyProfile.flatMap((pack) => pack.cards.map((card) => card.catalogId))])));
   }
 });
 
-test("each Second Printing series that replaces a booster pays that booster's completion rewards (its fighter and title)", () => {
-  for (const entry of series.series.filter((item) => item.from)) {
-    const original = packs.packs.find((pack) => pack.id === entry.from);
-    assert.deepEqual(entry.completionRewards, original.completionRewards, entry.id);
+test("each Second Printing series that replaces a booster pays what that booster paid (its fighter and title), and so does the retired booster for a career that completed it", () => {
+  const statuses = economy.seriesStatus(economy.newCareer({ profileId: "r", createdAt: "2026-12-12T00:00:00Z", rngSeed: 2 }));
+  for (const retired of migration.retiredSeries) {
+    const entry = series.series.find((item) => item.id === retired.series);
+    assert.ok(entry.completionRewards.some((reward) => reward.kind === "unlock-character") && entry.completionRewards.some((reward) => reward.kind === "title"), entry.id);
+    assert.deepEqual(statuses.find((status) => status.id === retired.id).rewards, entry.completionRewards, retired.id);
   }
 });
 
@@ -259,9 +293,9 @@ test("after the migration a Foil Sheet never draws a card that has a Second Prin
 
 test("a Second Printing series finished before the kit cards joined it keeps its fighter and never pays twice", () => {
   // A career that collected the shorter list (before M12 added the retired kits' cards) and claimed it.
-  const kitCards = new Set(packs.packs.filter((pack) => pack.grant === "retired").flatMap((pack) => pack.cards.map((card) => `${prefix}${card.catalogId}`)));
+  const kitCards = new Set(migration.retiredKits.flatMap((kit) => kit.cards.map((id) => `${prefix}${id}`)));
   const shorter = { ...series, series: series.series.map((entry) => ({ ...entry, cards: entry.cards.filter((card) => !kitCards.has(card.catalogId)) })) };
-  const before = createEconomy(packs, [...firstCards, ...collectible.cards], stamps, { secondPrintingSeries: shorter });
+  const before = economyWith({ secondPrintingSeries: shorter });
   const grown = ["iron-wall-second-printing", "pressure-point-second-printing", "flow-state-second-printing"];
   let state = before.newCareer({ profileId: "sp-only", createdAt: "2026-12-01T00:00:00Z", rngSeed: 3 });
   state = before.settle({ ...state, merit: before.levels.find((entry) => entry.level === 14).meritTotal }).state;
@@ -286,21 +320,31 @@ test("a Second Printing series finished before the kit cards joined it keeps its
 
 test("every Second Printing twin of a retired starter kit's cards is in a series, so a new career can collect it", () => {
   const inSeries = new Set(series.series.flatMap((entry) => entry.cards.map((card) => card.catalogId)));
-  const kits = packs.packs.filter((pack) => pack.grant === "retired");
+  const kits = migration.retiredKits;
   assert.equal(kits.length, 3);
-  for (const kit of kits) for (const { catalogId } of kit.cards) {
+  for (const kit of kits) for (const catalogId of kit.cards) {
     const twin = `${prefix}${catalogId}`;
     if (collectible.cards.some((card) => card.catalogId === twin)) assert.ok(inSeries.has(twin), `${kit.id}: ${twin}`);
   }
 });
 
 test("the series check catches a misnamed card, a card in two series, two series replacing one booster and a short list", () => {
-  const edit = (change) => { const copy = structuredClone(series); change(copy.series); return seriesProblems(copy, packs, collectible); };
+  const edit = (change, migrationChange = () => {}) => {
+    const copy = structuredClone(series); const moved = structuredClone(migration);
+    change(copy.series); migrationChange(moved);
+    return seriesProblems(copy, packs, collectible, moved);
+  };
   assert.ok(edit((list) => { list[0].cards[0].name = "Wrong Name"; }).some((line) => /is named ".*" in the Second Printing, not "Wrong Name"/.test(line)));
   assert.ok(edit((list) => { list[1].cards.push({ ...list[0].cards[0] }); }).some((line) => /is also in/.test(line)));
-  assert.ok(edit((list) => { list[1].from = list[0].from; }).some((line) => /another series already replaces/.test(line)));
+  assert.ok(edit((list) => { list[1].cards.push({ ...packs.packs[0].cards[0] }); }).some((line) => /which every profile owns/.test(line)), "a card every profile owns is in no series");
+  assert.ok(edit(() => {}, (moved) => { moved.retiredSeries[1].series = moved.retiredSeries[0].series; }).some((line) => /another retired booster already became/.test(line)));
   assert.ok(edit((list) => { list[0].cards = list[0].cards.slice(0, 2); }).some((line) => /fewer than one pack/.test(line)));
-  assert.ok(edit((list) => { list[0].id = "iron-wall"; }).some((line) => /used twice/.test(line)), "a Second Printing id may not reuse a First Printing pack's");
+  assert.ok(edit((list) => { list[0].id = "orientation"; }).some((line) => /used twice/.test(line)), "a series id may not reuse a pack's");
+  assert.ok(edit((list) => { list[0].id = migration.retiredSeries[1].id; }).some((line) => /reuses a series id/.test(line)), "nor a retired booster's");
+  // Each series names its own Clearance Level, and the track's reward (when it has one) announces that same level.
+  assert.ok(edit((list) => { delete list[0].unlockLevel; }).some((line) => /needs a whole-number "unlockLevel"/.test(line)));
+  assert.ok(edit((list) => { list[0].unlockLevel += 1; }).some((line) => /the level track opens it at level/.test(line)));
+  assert.ok(edit(() => {}, (moved) => { moved.retiredKits[0].cards.push("DDB-ATK-CORE-999"); }).some((line) => /has no collectible twin/.test(line)));
 });
 
 test("search finds a Second Printing card by its flavour text and its zone", async () => {

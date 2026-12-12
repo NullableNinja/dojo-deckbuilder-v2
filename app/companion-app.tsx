@@ -9,7 +9,7 @@ import { pictureStore, usePicture } from "./picture-store";
 import { AVATAR_IMAGES } from "./avatar-catalog";
 import headerCardsUrl from "./assets/art/cards-archive-v3.webp";
 import headerRulesUrl from "./assets/art/full-rules-field-guide-v1.webp";
-import { FIRST_PRINTING_CARDS, FIRST_PRINTING_CHARACTERS, type IndexedFighter } from "./card-index.ts";
+import { FIGHTER_CARDS, SECOND_PRINTING_RUNTIME_CARDS, type IndexedFighter } from "./card-index.ts";
 import { PAPER_FU_TOAST_EVENT, type PaperFuToastDetail } from "./paper-fu-events";
 import { paperScrollBehavior, ToastContext, type ToastInput, type ToastKind } from "./paper-toast-context";
 import { MobileDojoHome } from "./mobile-dojo-home";
@@ -217,11 +217,12 @@ const fighterCutoutModules = import.meta.glob<string>("./assets/fighters/*/portr
 const FIGHTER_CUTOUTS: Record<string, string> = Object.fromEntries(Object.entries(fighterCutoutModules).map(([path, url]) => [path.split("/").at(-2) ?? path, url]));
 const fighterSlug = (name: string) => name.toLocaleLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 type HomeFighter = { card: IndexedFighter; art: string };
-const HOME_FIGHTERS: HomeFighter[] = FIRST_PRINTING_CHARACTERS
+const HOME_FIGHTERS: HomeFighter[] = FIGHTER_CARDS
   .flatMap((card) => { const art = FIGHTER_CUTOUTS[fighterSlug(card.name)]; return art ? [{ card, art }] : []; });
 const HOME_ROSTER = HOME_FIGHTERS.map((fighter) => fighter.card.catalogId);
 const HOME_FIGHTER_BY_ID = new Map(HOME_FIGHTERS.map((fighter) => [fighter.card.catalogId, fighter]));
-const homeFighterName = (id: string) => HOME_FIGHTER_BY_ID.get(id)?.card.name ?? FIRST_PRINTING_CARDS.find((card) => card.catalogId === id)?.name ?? "a fighter";
+// A fighter's name, or a Boss Profile's (the Second Printing's, a Boss Mode match's opponent).
+const homeFighterName = (id: string) => HOME_FIGHTER_BY_ID.get(id)?.card.name ?? [...FIGHTER_CARDS, ...SECOND_PRINTING_RUNTIME_CARDS].find((card) => card.catalogId === id)?.name ?? "a fighter";
 const fighterStat = (card: IndexedFighter, key: string) => card.stats?.[key] ?? "—";
 
 function FighterStandee({ fighter, side }: { fighter: HomeFighter; side: "left" | "right" }) {

@@ -38,16 +38,11 @@ function playedOut(edition) {
   } finally { EngineSession.secondPrintingData = original; }
 }
 const attacks = (game) => game.events.filter((event) => event.type === "attack");
-/** A catalog ID that names a different card in each printing. */
-const renamed = (game, catalogId) => {
-  const first = clashCardByCatalogId(catalogId);
-  return Boolean(first) && game.data.byId.get(catalogId)?.name !== first.name;
-};
 
 test("a Second Printing game names a shared catalog ID as its own card", () => {
   const sp = playedOut("second-printing");
   assert.equal(sessionCardName(sp, "DDB-BDF-CORE-001"), "Hard-Hat Complaint Box");
-  assert.notEqual(clashCardByCatalogId("DDB-BDF-CORE-001").name, "Hard-Hat Complaint Box", "the ID really is shared");
+  assert.equal(clashCardByCatalogId("DDB-BDF-CORE-001"), undefined, "the base catalog holds no Boss card: the name is the Second Printing's");
   assert.equal(sessionCard(sp, 7), null);
   assert.equal(sessionCardName(sp, "NOT-A-CARD"), "a card");
 });
@@ -59,12 +54,9 @@ test("a Second Printing Boss fight's exchange receipt and fight log show the car
   const exchange = latestExchange(game);
   assert.equal(exchange.attackCard, game.data.byId.get(struck.at(-1).card), "the receipt shows the Second Printing card face");
   // The log reads the latest 160 events (app/mat-view.ts).
-  const shared = attacks({ events: game.events.slice(-160) }).filter((event) => renamed(game, event.card));
-  assert.ok(shared.length > 0, "this fight plays a catalog ID the First Printing names differently");
+  const played = attacks({ events: game.events.slice(-160) }).filter((event) => game.data.byId.get(event.card)?.edition === "second-printing");
+  assert.ok(played.length > 0, "this fight plays Second Printing Attacks");
   const log = fightLog(game, 0, 10_000).join("\n");
-  for (const event of shared) {
-    assert.ok(log.includes(game.data.byId.get(event.card).name), `the log names ${event.card} as dealt`);
-    assert.equal(log.includes(` ${clashCardByCatalogId(event.card).name} `), false, `the log never names ${event.card} as the First Printing card`);
-  }
+  for (const event of played) assert.ok(log.includes(game.data.byId.get(event.card).name), `the log names ${event.card} as dealt`);
 });
 

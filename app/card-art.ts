@@ -2,21 +2,18 @@
 // app/fighter-art.ts (re-exported here), so Home can show fighters without this module's map of every card picture.
 import { presentationSlug, type ArtCard } from "./fighter-art";
 export { facingProps, fighterIllustrationUrl, fighterPortraitUrl, presentationSlug, type ArtCard } from "./fighter-art";
-import starterJabArtUrl from "./assets/starter/starter-jab-art-v2.webp";
-import highGuardArtUrl from "./assets/starter/high-guard-art-v2.webp";
 
-
-const cardArtModules = import.meta.glob<string>("./assets/cards/{attacks,defenses,katas,consumables,defense-equipment,gear,weapons,reactions,combos,characters,starters,locations,bosses}/*.webp", { eager: true, query: "?url", import: "default" });
+// The base catalog's printed art (app/data/cards.json `image`): the fighters' cards and the canonical starters (older
+// tables and the Kata Problems deal them). The First Printing's other cards were retired with their art.
+const cardArtModules = import.meta.glob<string>("./assets/cards/{characters,starters}/*.webp", { eager: true, query: "?url", import: "default" });
 
 const CARD_ART = Object.fromEntries(Object.entries(cardArtModules).map(([path, url]) => [`/cards/${path.split("/cards/")[1]}`, url]));
 const CARD_ART_BY_CATALOG_ID = Object.fromEntries(
   Object.entries(cardArtModules).flatMap(([path, url]) => {
-    const match = path.match(/\/(ddb-(?:atk|def|kat|con|deq|gea|wpn|rit|cmb|sta|loc|bat|bdf|btq|bpr|bst)-core-\d{3})_/i);
+    const match = path.match(/\/(ddb-sta-core-\d{3})_/i);
     return match ? [[match[1].toUpperCase(), url]] : [];
   }),
 );
-// Two starters have newer full-bleed art than their catalog image.
-const STARTER_ART_OVERRIDES: Record<string, string> = { "DDB-STA-CORE-003": starterJabArtUrl, "DDB-STA-CORE-009": highGuardArtUrl };
 
 
 // Second Printing cards share catalog IDs with the First Printing, so their art is looked up by edition.
@@ -26,7 +23,7 @@ const SECOND_PRINTING_ART = new Map(Object.entries(editionArtModules).map(([path
 export function artistUrl(card: ArtCard): string | undefined {
   if (card.edition === "second-printing") return SECOND_PRINTING_ART.get(card.catalogId);
   if (card.image && CARD_ART[card.image]) return CARD_ART[card.image];
-  return CARD_ART_BY_CATALOG_ID[card.catalogId] ?? STARTER_ART_OVERRIDES[card.catalogId];
+  return CARD_ART_BY_CATALOG_ID[card.catalogId];
 }
 
 
