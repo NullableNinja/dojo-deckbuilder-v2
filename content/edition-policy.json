@@ -21,6 +21,6 @@
     "weekly": { "label": "Quarterly Review", "rule": "main", "note": "One table for everyone. The Regional Manager's Equipment is drawn from the printing dealt (content/quarterly-review.json bossEquipment), so the same week can carry a different card in each printing." },
     "contract": { "label": "Job Board (fought)", "rule": "first-printing", "waitsFor": "job-board", "note": "Contract twists hand out First Printing Equipment by catalog ID." },
     "dispatch": { "label": "Job Board (dispatched)", "rule": "first-printing", "waitsFor": "job-board" },
-    "forge": { "label": "Card Forge test bench", "rule": "first-printing", "waitsFor": "card-forge", "note": "Forged cards are built from First Printing card shapes and the First Printing status layer." }
+    "forge": { "label": "Card Forge test bench", "rule": "player", "note": "Cut-over M7: a forged card plays in either printing, as effect records in the First Printing and as an effect program in the Second Printing (engine/custom-cards.mjs), so the test bench and sparring deal the player's own printing, the same one their Forge Five play in. Once the switch is on that is the main printing for everyone." }
   }
 }

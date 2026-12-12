@@ -21,6 +21,11 @@ export const settingsTabOf = (named: string | undefined): SettingsTab | undefine
 /** Each tab's address. "Your saves" keeps its own, #save, which the Field Agent menu and transfer links use. */
 export const settingsRoute = (tab: SettingsTab): SiteRoute => (tab === "save" ? { page: "save" } : { page: "settings", tab });
 import { AVATAR_IMAGES } from "./avatar-catalog";
+import { AgentAvatar } from "./agent-avatar";
+import type { AvatarPicture, PictureSource } from "./avatar-picture";
+import { PictureSettings } from "./picture-settings";
+
+const PICTURE_WORDS: Record<PictureSource, string> = { "built-in": "Paper-Fu avatar", "sign-in": "Sign-in photo", gravatar: "Gravatar", upload: "Your own picture" };
 import { careerStore, economy, walletOf } from "./career";
 import { CareerRecord } from "./career-record";
 import { readPersonalRecord } from "./personal-record";
@@ -48,6 +53,11 @@ type SettingsPageProps = { /** A transfer code from a #save/<code> link, ready t
   accent: AccentKey;
   agent: AgentIdentity;
   avatar: AvatarKey;
+  /** The player's own picture over the avatar (app/avatar-picture.ts), and what it draws now. */
+  picture: AvatarPicture;
+  pictureSrc: string | null;
+  signInPhoto: string | null;
+  onPictureChange: (picture: AvatarPicture) => void;
   presentationPreferences: PresentationPreferences;
   onAccentChange: (accent: AccentKey) => void;
   onRename: (typed: string) => ScreenNameCheck;
@@ -91,7 +101,7 @@ function SettingChoice({ label, detail, selected, onClick }: { label: string; de
   return <button type="button" className={`settings-choice${selected ? " is-selected" : ""}`} aria-pressed={selected} onClick={onClick}><strong>{label}</strong><span>{detail}</span>{selected && <b aria-hidden="true">✓</b>}</button>;
 }
 
-export default function SettingsPage({ theme, themeChoice, onThemeChoice, accent, agent, avatar, presentationPreferences, onAccentChange, onRename, onRollName, onAvatarChange, onPresentationPreferencesChange, onToast, saveCode, openSaves, routeTab }: SettingsPageProps) {
+export default function SettingsPage({ theme, themeChoice, onThemeChoice, accent, agent, avatar, picture, pictureSrc, signInPhoto, onPictureChange, presentationPreferences, onAccentChange, onRename, onRollName, onAvatarChange, onPresentationPreferencesChange, onToast, saveCode, openSaves, routeTab }: SettingsPageProps) {
   const [savedNotice, setSavedNotice] = useState("Profile loaded from this browser.");
   // One tab at a time instead of eight sections in a row. Every tab has an address (#settings/look); #save (and a
   // #save/<code> link) is "Your saves". The address wins; with none, the tab is remembered for the visit.
@@ -135,13 +145,16 @@ export default function SettingsPage({ theme, themeChoice, onThemeChoice, accent
         open in a sheet. The name is the one thing on "You", so it stays on the page. */}
     {tab === "you" && <>
       <section className="settings-section paper-stack" aria-labelledby="profile-settings-title">
-        <div className="settings-section-heading"><div><span className="eyebrow">Agent identity</span><h2 id="profile-settings-title">File your field agent</h2><p>Keep the name the Department dealt you, roll another, or file your own.</p></div><div className="settings-profile-badge"><img src={AVATAR_IMAGES[avatar]} alt="" /><span><small>Current agent</small><strong><AgentHandle agent={agent} /></strong></span></div></div>
+        <div className="settings-section-heading"><div><span className="eyebrow">Agent identity</span><h2 id="profile-settings-title">File your field agent</h2><p>Keep the name the Department dealt you, roll another, or file your own.</p></div><div className="settings-profile-badge"><AgentAvatar fallback={AVATAR_IMAGES[avatar]} picture={pictureSrc} /><span><small>Current agent</small><strong><AgentHandle agent={agent} /></strong></span></div></div>
         <AgentNameForm agent={agent} onRename={onRename} onRoll={onRollName} />
       </section>
       <SettingsRows label="Your agent">
         <SettingRow label="Avatar" value={AVATAR_OPTIONS.find((option) => option.id === avatar)?.label ?? ""} eyebrow="Agent identity">
           <p>The face on your ID card and beside your name.</p>
           <div className="settings-avatar-grid" role="radiogroup" aria-label="Choose your Paper-Fu avatar">{AVATAR_OPTIONS.map((option) => <button key={option.id} type="button" className={`settings-avatar-choice${avatar === option.id ? " is-selected" : ""}`} role="radio" aria-checked={avatar === option.id} onClick={() => onAvatarChange(option.id)}><img src={AVATAR_IMAGES[option.id]} alt="" loading="lazy" /><span><strong>{option.label}</strong><small>{option.quip}</small></span>{avatar === option.id && <b aria-hidden="true">✓</b>}</button>)}</div>
+        </SettingRow>
+        <SettingRow label="Picture" value={PICTURE_WORDS[picture.source]} eyebrow="Agent identity">
+          <PictureSettings picture={picture} avatarSrc={AVATAR_IMAGES[avatar]} signInPhoto={signInPhoto} onChange={onPictureChange} />
         </SettingRow>
         <SettingRow label="Board token" value="Story Mode and the Ladder" eyebrow="Agent identity">
           <div className="settings-token-row"><WardrobeRow slot="boardToken" level={position} /><p>Your board token is the piece that hops along Story Mode's board and the Corporate Ladder. More are paid on the Clearance Level track.</p></div>
