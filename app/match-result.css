@@ -42,7 +42,8 @@
 
   /* Auto's tape, owned by the card host: the existing Auto tape tokens (ink-blue, never green). */
   .mr-tape-clip { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
-  .mr-auto-tape { position: absolute; top: 68%; left: -10px; rotate: -6deg; padding: 4px 14px 4px 22px; background: var(--pf-auto-tape); color: var(--pf-auto-tape-ink);
+  /* Across the portrait, clear of the name, the crest and every number. */
+  .mr-auto-tape { position: absolute; top: 46%; left: -10px; rotate: -6deg; padding: 4px 14px 4px 22px; background: var(--pf-auto-tape); color: var(--pf-auto-tape-ink);
     border-block: 1.5px solid var(--pf-auto-tape-edge); font: 700 12px/1.1 var(--pf-label); letter-spacing: .12em; text-transform: uppercase; }
 
   /* The outcome stamp: a child of the card host, beside the card, biting only its corner, so it never covers the art,
