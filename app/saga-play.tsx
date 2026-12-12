@@ -112,7 +112,9 @@ export function SagaChapterPlay({ env, arcId, chapterId, seed, actions: savedAct
 
   const pegAt = anim ? (anim.at >= 0 ? anim.path[anim.at] : anim.from) : described.peg;
   const lights: BoardLight[] = !busy && decision.kind === "keep"
-    ? decision.keeps.filter((keep) => keep.landing.at).map((keep) => ({ id: keep.landing.at!, die: keep.steps ?? keep.label ?? "?", stop: keep.landing.stop, focus: focusKeep === keep.index }))
+    // A die whose face you pick lights every face's landing, numbered; any other die lights its one landing.
+    ? decision.keeps.flatMap((keep) => (keep.faces.length ? keep.faces.map((face) => ({ steps: face.steps as number | null, landing: face.landing })) : [{ steps: keep.steps, landing: keep.landing }])
+      .filter((entry) => entry.landing.at).map((entry) => ({ id: entry.landing.at!, die: entry.steps ?? keep.label ?? "?", stop: entry.landing.stop, focus: focusKeep === keep.index })))
     : !busy && decision.kind === "branch" ? decision.options.map((id) => ({ id, die: "→", stop: "land", focus: false })) : [];
   const dieName = (id: string) => env.pkg.dice.get(id)?.name ?? (id === "d6" ? "Plain die" : id);
   const trayName = (index: number) => dieName(run.state.tray[index]);

@@ -9,6 +9,7 @@ import { sceneChoices } from "./scenes.mjs";
 import { stream } from "./streams.mjs";
 import { receiptCost } from "./effects.mjs";
 import { QUIET_EVENT, voiceMix } from "./events.mjs";
+import { companionsOf, dieOf } from "./dice.mjs";
 
 /** Simulator bands a demo chapter should land in (framework §2.7; events raised to 8-12 by the M1 review). */
 export const SIM_BANDS = Object.freeze({ rolls: [14, 20], laps: [2, 3], bouts: [3, 4], levelUps: [5, 7], events: [8, 12] });
@@ -49,6 +50,35 @@ function optionScore(state, option) {
   return score - receiptCost(option.effects) / 4;
 }
 
+/** What a die can come up as, each with its share: a face, a wheel segment's steps or route, or the best face to choose. */
+function outcomes(env, id) {
+  const die = dieOf(env, id);
+  if (die.choose) return [{ choose: die.choose, share: 1 }];
+  if (die.type !== "wheel") return die.faces.map((steps) => ({ steps, share: 1 / die.faces.length }));
+  const total = die.segments.reduce((sum, segment) => sum + (segment.weight ?? 1), 0);
+  return die.segments.flatMap((segment) => {
+    const share = (segment.weight ?? 1) / total;
+    const { range, to, choose } = segment.move;
+    if (range) return Array.from({ length: range[1] - range[0] + 1 }, (_, at) => ({ steps: range[0] + at, share: share / (range[1] - range[0] + 1) }));
+    return [to ? { to, share } : { choose, share }];
+  });
+}
+
+/** How good an outcome is to keep: the score of the space it lands on (the best face, for a choice). */
+function outcomeScore(env, state, outcome) {
+  const at = (steps) => landingScore(env, state, aheadOf(env, state, steps).at(-1) ?? state.peg);
+  if (outcome.to) return 5;
+  if (outcome.choose) return Math.max(...Array.from({ length: outcome.choose[1] - outcome.choose[0] + 1 }, (_, index) => at(outcome.choose[0] + index)));
+  return at(outcome.steps);
+}
+
+/** The expected best keep from throwing a pair (with the tray's companion dice): what the policy picks a pair by. */
+export function pairScore(env, state, pair) {
+  const thrown = [...pair, ...companionsOf(env, state)].map((index) => outcomes(env, state.tray[index]).map((outcome) => ({ score: outcomeScore(env, state, outcome), share: outcome.share })));
+  const expected = (dice, best, share) => (dice.length ? dice[0].reduce((sum, outcome) => sum + expected(dice.slice(1), Math.max(best, outcome.score), share * outcome.share), 0) : best * share);
+  return expected(thrown, -Infinity, 1);
+}
+
 /** The auto policy: one action for any state (bouts are left to the caller). */
 export function autoAction(env, state) {
   const legal = legalActions(env, state);
@@ -68,6 +98,8 @@ export function autoAction(env, state) {
     const keeps = legal.filter((action) => action.type === "keep");
     return keeps.map((action) => ({ action, score: keepScore(env, state, action) })).sort((a, b) => b.score - a.score)[0].action;
   }
+  const rolls = legal.filter((action) => action.type === "roll");
+  if (rolls.length > 1) return rolls.map((action) => ({ action, score: pairScore(env, state, action.pair) })).sort((a, b) => b.score - a.score)[0].action;
   return legal[0];
 }
 
@@ -141,6 +173,7 @@ export function simulateMany(env, options, count = 200) {
   const sum = (key) => runs.reduce((total, run) => total + Number(run[key]), 0);
   return {
     runs: count, reachedGate: reached.length, fellBeforeGate: count - reached.length, reachRate: reached.length / count,
+    xpMean: runs.reduce((total, run) => total + run.xp, 0) / count,
     rolls: band("rolls"), laps: band("laps"), bouts: band("bouts"), levelUps: band("levelUps"), xp: band("xp"), events: band("events"),
     repeats: sum("repeats"), badOpponents: sum("badOpponents"), softLocks: sum("softLock"), winRate: sum("won") / count,
     voices: voiceMix(runs.flatMap((run) => run.voices).map((delivery) => ({ delivery }))),
@@ -173,4 +206,33 @@ export function bandFailures(summary, bands = SIM_BANDS, floors = SIM_FLOORS) {
   if (summary.softLocks) failures.push(`${summary.softLocks} soft-lock(s)`);
   if (summary.badOpponents) failures.push(`${summary.badOpponents} bout(s) with no opponent, or the protagonist against themselves`);
   return failures;
+}
+
+/** The measures a die is judged on (SM2-229): the chapter's win rate, the XP a run earns and how often the goal is done. */
+export const DIE_MEASURES = Object.freeze({ winRate: 0.03, xpMean: 2, objectiveRate: 0.03 });
+
+/**
+ * Each die of the package (and a plain d6) added to the starting tray, played over `count` seeds of every chapter given
+ * (§3.3): its win rate, mean XP and goal rate, pooled over the chapters so one chapter's noise does not decide. A die
+ * that beats another on every measure by more than the margin dominates it; a die must be a trade-off, never strictly
+ * better. Returns the per-die measures and the dominated pairs.
+ */
+export function diceReport(env, chapters, count = 100) {
+  const dice = ["d6", ...env.pkg.dice.keys()];
+  const measures = Object.fromEntries(dice.map((die) => {
+    const summaries = chapters.map((options) => simulateMany(env, { ...options, carry: { ...options.carry, dice: [die] } }, count));
+    const mean = (key) => summaries.reduce((sum, summary) => sum + summary[key], 0) / summaries.length;
+    return [die, { winRate: mean("winRate"), xpMean: mean("xpMean"), objectiveRate: mean("objectiveRate") }];
+  }));
+  return { measures, dominated: dominatedDice(measures) };
+}
+
+/** The pairs where one die beats another on every measure by more than that measure's margin. */
+export function dominatedDice(measures, margins = DIE_MEASURES) {
+  const dice = Object.keys(measures);
+  const dominated = [];
+  for (const better of dice) for (const worse of dice) {
+    if (better !== worse && Object.entries(margins).every(([key, margin]) => measures[better][key] > measures[worse][key] + margin)) dominated.push({ better, worse });
+  }
+  return dominated;
 }

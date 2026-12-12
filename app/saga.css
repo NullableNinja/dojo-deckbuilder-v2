@@ -86,6 +86,17 @@
 .saga-space.is-start .saga-glyph { stroke: var(--saga-on-ink); }
 .saga-space.is-objective button::after { content: ""; position: absolute; inset: 0; border: 2px dotted var(--pf-brass-text); border-radius: 50%; }
 /* The board is the record: a pencil tick on spaces passed, an ink stamp on spaces landed. */
+/* A die whose face you pick: a row of faces, each with the glyph of the space it lands on. */
+.saga-keep.is-faces { display: grid; gap: 6px; }
+.saga-faces-name { font: 700 13px/1.2 var(--pf-sans, inherit); color: var(--saga-on-ink); }
+.saga-faces { display: grid; grid-template-columns: repeat(auto-fit, minmax(44px, 1fr)); gap: 6px; }
+.saga-faces button {
+  display: grid; place-items: center; gap: 2px; min-width: 44px; min-height: 52px; padding: 4px 2px; color: var(--pf-ink); background: var(--pf-surface-raised);
+  border: 2px solid var(--pf-line-strong); border-radius: 6px; box-shadow: 1px 2px 0 var(--pf-line-strong); cursor: pointer;
+}
+.saga-faces button b { font: 900 16px/1 var(--pf-mono); }
+.saga-faces button .saga-glyph { width: 16px; height: 16px; }
+.saga-faces button:focus-visible { outline: 3px solid var(--pf-action); outline-offset: 2px; }
 .saga-tick { position: absolute; right: 2px; bottom: 4px; width: 9px; height: 5px; border: solid var(--pf-muted); border-width: 0 0 2px 2px; transform: rotate(-45deg); }
 .saga-stamp { position: absolute; top: 1px; right: 1px; width: 12px; height: 12px; background: var(--pf-ink); border: 2px solid var(--pf-surface-raised); border-radius: 50%; }
 .saga-space.mark-ahead button::before { box-shadow: none; }

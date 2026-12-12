@@ -3,6 +3,7 @@
 // decision the engine is waiting on, and asks the engine itself where a die would land (by stepping a copy of the run:
 // `step` is pure), so nothing here prices, scores or moves anything. It never branches on a story, chapter or fighter id.
 import { bossPreview, describe, legalActions, runReceipt, step } from "../engine/story/chapter-run.mjs";
+import { companionsOf } from "../engine/story/dice.mjs";
 import { gambleShares } from "../engine/story/events.mjs";
 import { sceneTree } from "../engine/story/scenes.mjs";
 import { conditionMet } from "../engine/story/conditions.mjs";
@@ -175,7 +176,8 @@ export function spaceRows(info: SpaceInfo, names?: Names, wingLabel?: string | n
 
 export type Decision =
   | { kind: "over"; status: string }
-  | { kind: "roll"; pairs: number[][]; pockets: number[] }
+  /** `companions`: tray positions thrown with every pair (a Third die). */
+  | { kind: "roll"; pairs: number[][]; pockets: number[]; companions: number[] }
   | { kind: "keep"; keeps: KeepChoice[]; reroll: boolean; nudges: number; pocketRoom: boolean }
   /** `ahead`: the spaces down each branch (the engine shows three), by the branch's first space. */
   | { kind: "branch"; at: string; options: string[]; ahead: Record<string, { id: string; kind: string }[]> }
@@ -186,7 +188,8 @@ export type Decision =
   | { kind: "levelUp"; pending: any; options: { option: Option; index: number; legal: boolean }[]; more: number }
   | { kind: "choice"; pending: any; options: { option: Option; index: number; legal: boolean }[] };
 
-export type KeepChoice = { index: number; die: string; steps: number | null; label: string | null; action: RunAction; landing: Landing };
+/** `faces`: a die whose face the player picks (a Loaded die, a wheel's "any 1-6"): each face with where it lands. */
+export type KeepChoice = { index: number; die: string; steps: number | null; label: string | null; action: RunAction; landing: Landing; faces: { steps: number; action: RunAction; landing: Landing }[] };
 
 /** The decision waiting now, read from the engine's queue and legal actions. */
 export function decisionOf(env: RunEnv, state: RunState): Decision {
@@ -206,11 +209,15 @@ export function decisionOf(env: RunEnv, state: RunState): Decision {
   if (state.thrown) {
     const keeps = state.thrown.results.map((result: any, index: number) => {
       const action = { type: "keep", index, pocket: false, nudge: 0, ...(result.choose ? { steps: result.choose[0] } : {}) };
-      return { index, die: result.die, steps: Number.isFinite(result.steps) ? result.steps : null, label: result.label ?? null, action, landing: landingOf(env, state, action) };
+      const faces = result.choose ? Array.from({ length: result.choose[1] - result.choose[0] + 1 }, (_, at) => {
+        const chosen = { ...action, steps: result.choose[0] + at };
+        return { steps: chosen.steps, action: chosen, landing: landingOf(env, state, chosen) };
+      }) : [];
+      return { index, die: result.die, steps: Number.isFinite(result.steps) ? result.steps : null, label: result.label ?? null, action, landing: landingOf(env, state, action), faces };
     });
     return { kind: "keep", keeps, reroll: legal.some((action) => action.type === "reroll"), nudges: state.tokens.nudge, pocketRoom: legal.some((action) => action.pocket) };
   }
-  return { kind: "roll", pairs: legal.filter((action) => action.type === "roll").map((action) => action.pair as number[]), pockets: legal.filter((action) => action.type === "usePocket").map((action) => action.index as number) };
+  return { kind: "roll", pairs: legal.filter((action) => action.type === "roll").map((action) => action.pair as number[]), pockets: legal.filter((action) => action.type === "usePocket").map((action) => action.index as number), companions: companionsOf(env, state) };
 }
 
 // ---------- Where a die would land (asked of the engine) ----------

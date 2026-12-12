@@ -36,7 +36,9 @@ export function SagaDice({ decision, pocket: pocketed = [], dieName, trayName, s
   useKeepFocusInDock(dock, !busy && !tumbling, decision.kind);
   if (decision.kind === "roll") {
     return <section ref={dock} className="saga-dice" aria-label="Dice">
-      <p className="saga-dice-hint">Roll two dice, then keep one. Both landing spaces light up before you choose.</p>
+      <p className="saga-dice-hint">{decision.companions.length
+        ? `Roll two dice; your ${decision.companions.map((index) => trayName(index)).join(" and ")} lands with them. Keep one. Nothing can be pocketed this turn.`
+        : "Roll two dice, then keep one. Both landing spaces light up before you choose."}</p>
       {decision.pockets.length > 0 && <div className="saga-dice-row">{decision.pockets.map((index) => <button key={index} type="button" className="saga-ghost saga-pocketed" disabled={busy} onClick={() => onAct({ type: "usePocket", index })}>
         <span className="saga-die is-small" aria-hidden="true"><i>{pocketed[index] ?? "?"}</i></span>Use the pocketed {pocketed[index] ?? "die"}
       </button>)}</div>}
@@ -51,6 +53,7 @@ export function SagaDice({ decision, pocket: pocketed = [], dieName, trayName, s
         const at = keep.landing.at ? space(keep.landing.at) : undefined;
         const where = at ? at.label ?? spaceName(at.kind) : "no move";
         const extra = stopWords(keep.landing.stop);
+        if (keep.faces.length && !tumbling) return <FacePicker key={keep.index} keep={keep} dieName={dieName} space={space} busy={busy} onKeep={(action) => onAct({ ...action, pocket: pocket && decision.pocketRoom })} onFocusKeep={onFocusKeep} />;
         return <div className="saga-keep" key={keep.index} onPointerEnter={() => onFocusKeep(keep.index)} onPointerLeave={() => onFocusKeep(null)}>
           <button type="button" className="saga-keep-main" disabled={busy || tumbling} onFocus={() => onFocusKeep(keep.index)} onBlur={() => onFocusKeep(null)} onClick={() => onAct(keepAction(keep))}
             aria-label={tumbling ? "Rolling" : `Keep the ${dieName(keep.die)}: ${keep.steps ?? keep.label ?? ""}, lands on ${where}${extra ? `, ${extra}` : ""}`}>
@@ -71,6 +74,24 @@ export function SagaDice({ decision, pocket: pocketed = [], dieName, trayName, s
   </section>;
 }
 
+/** A die whose face the player picks (a Loaded die): one button per face, each naming where it lands. */
+function FacePicker({ keep, dieName, space, busy, onKeep, onFocusKeep }: { keep: KeepChoice; dieName: (id: string) => string; space: (id: string) => Space | undefined; busy: boolean; onKeep: (action: RunAction) => void; onFocusKeep: (index: number | null) => void }) {
+  return <div className="saga-keep is-faces" role="group" aria-label={`${dieName(keep.die)}: pick its face`} onPointerEnter={() => onFocusKeep(keep.index)} onPointerLeave={() => onFocusKeep(null)}>
+    <span className="saga-faces-name">{dieName(keep.die)}: pick a face</span>
+    <span className="saga-faces">
+      {keep.faces.map((face) => {
+        const at = face.landing.at ? space(face.landing.at) : undefined;
+        const where = at ? at.label ?? spaceName(at.kind) : "no move";
+        const extra = stopWords(face.landing.stop);
+        return <button key={face.steps} type="button" disabled={busy} onFocus={() => onFocusKeep(keep.index)} onBlur={() => onFocusKeep(null)} onClick={() => onKeep(face.action)}
+          aria-label={`Keep the ${dieName(keep.die)} at ${face.steps}: lands on ${where}${extra ? `, ${extra}` : ""}`} title={where}>
+          <b>{face.steps}</b>{at && <SpaceGlyph kind={at.kind} />}
+        </button>;
+      })}
+    </span>
+  </div>;
+}
+
 /**
  * Keyboard continuity: when the button that had focus is gone (Roll gives way to the keeps, a sheet closes, the board
  * opens), focus lands on the dock's next move instead of falling back to the page's top. Focus that is somewhere
@@ -82,7 +103,7 @@ function useKeepFocusInDock(dock: RefObject<HTMLElement | null>, ready: boolean,
     const frame = window.requestAnimationFrame(() => {
       const active = document.activeElement;
       if (active && active !== document.body && active.isConnected) return;
-      dock.current?.querySelector<HTMLButtonElement>(".saga-roll:enabled, .saga-keep-main:enabled")?.focus({ preventScroll: true });
+      dock.current?.querySelector<HTMLButtonElement>(".saga-roll:enabled, .saga-keep-main:enabled, .saga-faces button:enabled")?.focus({ preventScroll: true });
     });
     return () => window.cancelAnimationFrame(frame);
   }, [dock, ready, kind]);

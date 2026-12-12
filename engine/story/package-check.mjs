@@ -483,6 +483,9 @@ export function checkPackage(raw, refs) {
   for (const [index, die] of (raw.dice ?? []).entries()) {
     if (die.type === "wheel") { if (!(die.segments ?? []).length) report.error("dice.json", `[${index}].segments`, "a wheel needs segments."); }
     else if (!(die.faces ?? []).length || die.faces.some((face) => !Number.isInteger(face) || face < 1)) report.error("dice.json", `[${index}].faces`, "a die's faces are whole numbers of 1 or more.");
+    if (die.choose && !(Array.isArray(die.choose) && die.choose.length === 2 && die.choose.every((face) => Number.isInteger(face) && face >= 1) && die.choose[0] <= die.choose[1])) report.error("dice.json", `[${index}].choose`, "choose is [lowest, highest] face the player may pick, e.g. [1, 6].");
+    if (die.becomes && die.becomes !== "d6" && !(raw.dice ?? []).some((other) => other.id === die.becomes)) report.error("dice.json", `[${index}].becomes`, `"${die.becomes}" is not a die in dice.json (or d6).`);
+    if (die.companion && die.becomes) report.error("dice.json", `[${index}]`, "a companion die is thrown every turn, so it cannot be spent (`becomes`).");
   }
   return { errors: report.errors, warnings: report.warnings };
 }

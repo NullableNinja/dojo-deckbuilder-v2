@@ -1486,6 +1486,25 @@
               "minimum": 1
             }
           },
+          "companion": {
+            "type": "boolean"
+          },
+          "noPocket": {
+            "type": "boolean"
+          },
+          "choose": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "becomes": {
+            "type": "string",
+            "minLength": 1
+          },
           "segments": {
             "type": "array",
             "items": {

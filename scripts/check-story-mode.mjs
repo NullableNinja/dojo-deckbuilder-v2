@@ -7,7 +7,7 @@ import { PACKAGES_DIR, loadCatalog, loadPackage, loadRefs, packageIds } from "./
 import { checkPackage, topologyReport } from "../engine/story/package-check.mjs";
 import { checkScriptMds } from "./story-script.mjs";
 import { indexPackage } from "../engine/story/package.mjs";
-import { SIM_FLOORS, bandFailures, simulateMany } from "../engine/story/sim.mjs";
+import { SIM_FLOORS, bandFailures, diceReport, simulateMany } from "../engine/story/sim.mjs";
 
 const plural = (count, word) => `${count} ${word}${count === 1 ? "" : "s"}`;
 let failed = false;
@@ -37,8 +37,10 @@ for (const id of packageIds(".")) {
   failed ||= errors.length > 0;
   if (!simRuns || errors.length) continue;
   const env = { pkg: indexPackage(raw), catalog: loadCatalog(".") };
+  const playable = [];
   for (const arc of env.pkg.arcs.values()) for (const chapterId of arc.chapters) {
     if (!env.pkg.chapters.get(chapterId)?.board) continue;
+    playable.push({ arcId: arc.id, chapterId });
     const summary = simulateMany(env, { arcId: arc.id, chapterId }, simRuns);
     const failures = bandFailures(summary);
     const median = (key) => summary[key].median;
@@ -53,6 +55,14 @@ for (const id of packageIds(".")) {
       for (const failure of seasonal) console.log(`error sim ${id}/${chapterId} with event sets ${sets.join(", ")}: ${failure}.`);
       failed ||= seasonal.length > 0;
     }
+  }
+  // Dice are build pieces with trade-offs (SM2-229): each die in the starting tray, pooled over every chapter.
+  if (env.pkg.dice.size && playable.length) {
+    const dice = diceReport(env, playable, Math.max(50, Math.round(simRuns / 2)));
+    const percent = (value) => `${Math.round(value * 100)}%`;
+    console.log(`dice ${id}: ${Object.entries(dice.measures).map(([die, measure]) => `${die} win ${percent(measure.winRate)}, XP ${measure.xpMean.toFixed(1)}, goal ${percent(measure.objectiveRate)}`).join("; ")}.`);
+    for (const { better, worse } of dice.dominated) console.log(`error dice ${id}: the ${better} die beats the ${worse} die on win rate, XP and goal rate; give one of them a trade-off.`);
+    failed ||= dice.dominated.length > 0;
   }
 }
 process.exitCode = failed ? 1 : 0;
