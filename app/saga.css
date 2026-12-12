@@ -366,11 +366,17 @@
 
 .saga-watch-loading { position: fixed; inset: auto 12px calc(var(--pf-thumb-bar-space, 0px) + 12px); z-index: 70; padding: 12px; color: var(--pf-ink); background: var(--pf-surface-raised); border: 1.5px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); text-align: center; }
 .saga-note.is-on-ink { margin: 0; color: var(--saga-on-ink); text-align: center; }
-/* A phone on its side: too short for strip, board and dock in one screen, so the page scrolls and the board keeps a
-   playable height. */
+/* A phone on its side (SM2-183): the board on the left, scrolling inside its own column at a playable portrait height,
+   and the run strip and the dice pinned on the right, so the next action is always on screen. */
 @media (max-height: 560px) and (orientation: landscape) {
-  .saga-page.is-board .saga-screen { height: auto; min-height: 0; overflow: visible; }
-  .saga-page.is-board .saga-board-wrap { height: max(420px, 70vw); max-height: 640px; }
+  .saga-page.is-board .saga-screen:not(.is-receipt) {
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 42%); grid-template-rows: auto minmax(0, 1fr);
+    height: calc(100dvh - var(--saga-chrome-top) - var(--saga-chrome-bottom)); min-height: 240px;
+  }
+  .saga-page.is-board .saga-screen:not(.is-receipt) > .saga-strip { grid-column: 2; grid-row: 1; }
+  .saga-page.is-board .saga-screen:not(.is-receipt) > .saga-board-wrap { grid-column: 1; grid-row: 1 / span 2; overflow-y: auto; overscroll-behavior: contain; }
+  .saga-page.is-board .saga-screen:not(.is-receipt) > .saga-board-wrap > .saga-board { position: relative; inset: auto; height: 560px; }
+  .saga-page.is-board .saga-screen:not(.is-receipt) > .saga-dock { grid-column: 2; grid-row: 2; --saga-dock-room: 0px; align-content: end; border-top: 0; border-left: 3px solid var(--pf-action); }
 }
 
 /* ---------- M2a: the bout card's who-fights line, odds in brass and three ways in, each with its pay ---------- */
