@@ -26,7 +26,7 @@ export function loadPackageDir(dir) {
     package: readJson(join(dir, "package.json")),
     arcs: jsonFiles(join(dir, "arcs")).map((name) => readJson(join(dir, "arcs", name))),
     chapters,
-    events: { acts, global: readOptional(join(dir, "events", "global.json"), []) },
+    events: { acts, global: readOptional(join(dir, "events", "global.json"), []), sets: Object.fromEntries(jsonFiles(join(dir, "events", "sets")).map((name) => [basename(name, ".json"), readJson(join(dir, "events", "sets", name))])) },
     perks: readOptional(join(dir, "perks.json"), []), deskItems: readOptional(join(dir, "deskItems.json"), []), dice: readOptional(join(dir, "dice.json"), []),
   };
 }

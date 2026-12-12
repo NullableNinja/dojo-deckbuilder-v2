@@ -8,6 +8,7 @@
 // option on the next level-up. Once two picks share a tag, offers lean 2:1 toward that tag.
 import { nextRng, pickWeighted, sampleWeighted } from "./streams.mjs";
 import { enqueue } from "./run-state.mjs";
+import { perkInSeason } from "./event-sets.mjs";
 
 export const PERK_RARITIES = Object.freeze(["common", "uncommon", "rare"]);
 const RARITY_WEIGHT = { common: 6, uncommon: 3, rare: 1 };
@@ -59,7 +60,7 @@ function unlocked(perk, state, picks) {
 function perksOpen(env, state) {
   const picks = tagPicks(env, state);
   const early = state.level <= COMMONS_UNTIL_LEVEL;
-  return [...env.pkg.perks.values()].filter((perk) => !state.perks.includes(perk.id) && !state.perksOffered.includes(perk.id)
+  return [...env.pkg.perks.values()].filter((perk) => perkInSeason(perk, state.eventSets) && !state.perks.includes(perk.id) && !state.perksOffered.includes(perk.id)
     && (perk.unlock ? unlocked(perk, state, picks) : !early || (perk.rarity ?? "common") === "common"));
 }
 

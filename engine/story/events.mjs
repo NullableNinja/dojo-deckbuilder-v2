@@ -4,6 +4,7 @@
 import { conditionMet } from "./conditions.mjs";
 import { nextRng, pickWeighted } from "./streams.mjs";
 import { enqueue, runFacts } from "./run-state.mjs";
+import { layerSets } from "./event-sets.mjs";
 
 export const RARITIES = Object.freeze(["common", "uncommon", "rare", "legendary"]);
 /** The voices an event's setup is delivered in (§4.1); a receipt is the till slip or invoice itself, read off the paper. */
@@ -20,7 +21,8 @@ function poolsFor(env, state) {
   const chapter = chapterOf(env, state);
   const mix = { ...env.pkg.rules.mix, ...chapter.events?.mix };
   const act = chapter.events?.act ?? env.pkg.arcs.get(state.arcId)?.act;
-  return [{ pool: `chapter:${chapter.id}`, weight: mix.chapter }, { pool: `act:${act}`, weight: mix.act }, { pool: "global", weight: mix.global }];
+  // The run's active event sets (seasonal or switched on in data) layer on top, at their own weights.
+  return layerSets(env.pkg, [{ pool: `chapter:${chapter.id}`, weight: mix.chapter }, { pool: `act:${act}`, weight: mix.act }, { pool: "global", weight: mix.global }], state.eventSets ?? []);
 }
 
 /** Whether an event may be dealt now. */

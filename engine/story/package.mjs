@@ -62,6 +62,7 @@ export function packageEvents(raw) {
   for (const entry of raw.chapters ?? []) for (const event of entry.events ?? []) pooled.push({ pool: `chapter:${entry.chapter.id}`, event });
   for (const [act, events] of Object.entries(raw.events?.acts ?? {})) for (const event of events) pooled.push({ pool: `act:${act}`, event });
   for (const event of raw.events?.global ?? []) pooled.push({ pool: "global", event });
+  for (const [id, set] of Object.entries(raw.events?.sets ?? {})) for (const event of set.events ?? []) pooled.push({ pool: `set:${set.id ?? id}`, event });
   return pooled;
 }
 
@@ -84,11 +85,16 @@ export function indexPackage(raw) {
   }
   const arcOfChapter = new Map();
   for (const arc of arcs.values()) for (const chapterId of arc.chapters ?? []) arcOfChapter.set(chapterId, arc.id);
+  // Event sets (engine/story/event-sets.mjs): their switch, window, weight and mode; a set's perks join the perk list,
+  // marked with the set so they are offered only while it is on.
+  const sets = Object.entries(raw.events?.sets ?? {}).map(([file, set]) => ({ ...set, id: set.id ?? file }));
+  const eventSets = new Map(sets.map((set) => [set.id, { id: set.id, label: set.label ?? set.id, tease: set.tease ?? null, enabled: set.enabled ?? true, window: set.window ?? null, weight: set.weight ?? 0.3, mode: set.mode ?? "add" }]));
+  const setPerks = sets.flatMap((set) => (set.perks ?? []).map((perk) => ({ ...perk, set: set.id })));
   return deepFreeze({
     id: meta.id, title: meta.title, version: meta.version, schemaVersion: meta.schemaVersion, meta,
     rules: mergeRules(meta.rules), curses: meta.curses ?? {}, cardPools: meta.cardPools ?? {},
     arcs, chapters, events, pools, arcOfChapter,
-    perks: byId(raw.perks), deskItems: byId(raw.deskItems), dice: byId(raw.dice),
+    eventSets, perks: byId([...(raw.perks ?? []), ...setPerks]), deskItems: byId(raw.deskItems), dice: byId(raw.dice),
   });
 }
 
