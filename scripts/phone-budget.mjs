@@ -105,8 +105,9 @@ try {
       } catch { /* storage blocked */ }
     }, { records: veteran, profile });
     const page = await context.newPage();
+    page.setDefaultTimeout(20000);
     page.on("pageerror", (error) => errors.push(`${width} ${theme} ${profile} ${page.url().split("#")[1] ?? ""}: ${error.message}`));
-    for (const [hash, kind] of routes) {
+    for (const [hash, kind] of routes) try {
       await page.goto(`${server.base}#${hash}`);
       await settle(page);
       const tabs = await page.$$eval(".view-stage .page-tabs-shell:not(.page-tabpanel *) > .page-tabs-bar [role=tab]", (found) => found.map((tab) => (tab.querySelector("b") ?? tab).textContent.trim()));
@@ -117,6 +118,9 @@ try {
         await page.waitForTimeout(250);
         rows.push({ ...base, tab: tabs[index], ...(await page.evaluate(measure)) });
       }
+    } catch (error) {
+      // One page that will not settle is reported and skipped; the rest of the walk goes on.
+      errors.push(`${width} ${theme} ${profile} #${hash}: not measured (${error.message.split("\n")[0]})`);
     }
     await context.close();
   }
