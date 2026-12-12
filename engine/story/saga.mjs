@@ -4,6 +4,7 @@
 // next unit of the Forge's material, and its Torn Page. Pure and framework-free: the app reads and writes localStorage
 // around these functions.
 import { retryFrom } from "./consolation.mjs";
+import { betterReceipt } from "./ledger.mjs";
 import { conditionMet } from "./conditions.mjs";
 import { emptyWorld, fireWorldChanges, revealedBy, worldOf } from "./world.mjs";
 
@@ -171,7 +172,8 @@ export function recordChapterResult(pkg, saga, { arcId, chapterId, won, receipt 
   const chapter = pkg.chapters.get(chapterId);
   const arcSave = next.arcs[arcId] ?? { chapters: {}, complete: false, keepsake: null, card: null, flags: [] };
   const previous = arcSave.chapters[chapterId] ?? { won: false, bestReceipt: null };
-  arcSave.chapters[chapterId] = { ...previous, won: previous.won || Boolean(won), bestReceipt: won && receipt ? receipt : previous.bestReceipt };
+  // The Ledger keeps the best win, not the latest (ledger.mjs betterReceipt: fewer rolls, then a higher level, ...).
+  arcSave.chapters[chapterId] = { ...previous, won: previous.won || Boolean(won), bestReceipt: won && receipt ? betterReceipt(previous.bestReceipt, receipt) : previous.bestReceipt };
   if (won) arcSave.chapters[chapterId].retry = null;
   arcSave.flags = union(arcSave.flags, (carry.flags ?? []).filter((flag) => flag.startsWith("arc.")));
   if (won && carry.keepsake !== undefined) arcSave.keepsake = carry.keepsake;

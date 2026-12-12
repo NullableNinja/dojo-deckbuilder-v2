@@ -4,7 +4,7 @@
    Every control is 44 px or more. Every animation has a still twin (.is-still and prefers-reduced-motion).
    Unlayered and prefixed .saga-, like the mat's own stylesheets. */
 
-.saga-screen, .saga-sheet, .saga-stage, .saga-arcs {
+.saga-screen, .saga-sheet, .saga-stage, .saga-arcs, .saga-ledger {
   --saga-on-ink: #fffaf0;
   --saga-gutter: 12px;
   --saga-space: 44px;
@@ -539,3 +539,32 @@
 .saga-margin-note { position: absolute; top: 56px; right: 12px; z-index: 2; max-width: min(260px, 70%); padding: 6px 10px; color: var(--pf-manila-ink); background: var(--pf-manila); border-left: 4px solid var(--pf-brass); box-shadow: 2px 3px 0 rgba(0, 0, 0, .2); font: 700 12px/1.35 var(--pf-sans); transform: rotate(1deg); }
 .saga-margin-note p { margin: 0; }
 .saga-later-lead { position: absolute; top: 6px; left: 50%; translate: -50% 0; padding: 2px 6px; color: var(--pf-ink-panel); background: var(--pf-brass-on-ink); border-radius: 2px; font: 800 9px/1.3 var(--pf-mono); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+
+/* The Arc Ledger (#campaigns/story/ledger, SM2-158): acts as filed sections, each arc a card of chapter rows, Gold
+   Stars in brass, the best run in mono. Same paper and ink tokens in both themes. */
+.saga-ledger { display: grid; gap: 16px; max-width: 560px; min-height: 100dvh; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 14px) var(--saga-gutter) calc(env(safe-area-inset-bottom) + 96px); color: var(--pf-ink); background: var(--pf-canvas); }
+.saga-ledger-head h1 { margin: 2px 0 6px; font: 400 28px/1.05 var(--pf-display); }
+.saga-ledger-totals { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0; color: var(--pf-ink-soft); font-size: 13px; }
+.saga-ledger-totals b { color: var(--pf-ink); font: 900 16px/1 var(--pf-mono); }
+.saga-ledger-act { display: grid; gap: 10px; }
+.saga-ledger-act h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin: 0; padding-bottom: 4px; border-bottom: 2px solid var(--pf-line-strong); font: 400 20px/1.15 var(--pf-display); }
+.saga-ledger-act h2 span { color: var(--pf-brass-text); font: 800 12px/1.2 var(--pf-label); letter-spacing: .14em; text-transform: uppercase; }
+.saga-ledger-act.is-unwritten h2 { color: var(--pf-ink-soft); border-bottom-style: dashed; }
+.saga-ledger-act .saga-note { margin: 0; color: var(--pf-ink-soft); font-size: 13px; line-height: 1.4; }
+.saga-ledger-arc { display: grid; gap: 8px; padding: 10px; background: var(--pf-surface); border: 1.5px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); box-shadow: 2px 3px 0 var(--pf-line); }
+.saga-ledger-arc.is-complete { border-color: var(--pf-brass-text); }
+.saga-ledger-arc > header { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; gap: 10px; }
+.saga-ledger-arc > header img, .saga-ledger-arc > header .saga-silhouette { width: 48px; height: 48px; object-fit: cover; object-position: 50% 15%; border-radius: 4px; background: var(--pf-stage); }
+.saga-ledger-arc > header b { display: block; font: 400 18px/1.1 var(--pf-display); }
+.saga-ledger-arc > header small { color: var(--pf-ink-soft); font-size: 12px; }
+.saga-ledger-stars { color: var(--pf-brass-text); font: 700 13px/1 var(--pf-mono); white-space: nowrap; }
+.saga-ledger-stars b { font-size: 18px; }
+.saga-ledger-chapters { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.saga-ledger-chapter { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: start; gap: 8px; min-height: 44px; padding: 6px 0; border-top: 1px solid var(--pf-line); }
+.saga-ledger-number { display: grid; place-items: center; width: 28px; height: 28px; color: var(--saga-on-ink); background: var(--pf-ink-panel); border-radius: 3px; font: 400 16px/1 var(--pf-display); }
+.saga-ledger-chapter.is-planned .saga-ledger-number { color: var(--pf-muted); background: transparent; border: 1.5px dashed var(--pf-line-strong); }
+.saga-ledger-text { display: grid; gap: 2px; min-width: 0; }
+.saga-ledger-text b { font: 400 16px/1.15 var(--pf-display); }
+.saga-ledger-text small { color: var(--pf-ink-soft); font-size: 12px; line-height: 1.35; }
+.saga-ledger-text small.saga-ledger-best { font-family: var(--pf-mono); font-size: 11px; }
+.saga-ledger-case { color: var(--pf-brass-text); }

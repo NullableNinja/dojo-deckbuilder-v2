@@ -29,6 +29,7 @@ import type { RunAction, RunEnv, RunState } from "./saga-view.ts";
 import "./saga.css";
 
 const SagaWatch = lazyWithRetry(() => import("./saga-watch"));
+const SagaLedger = lazyWithRetry(() => import("./saga-ledger"));
 
 /** A run that has just ended, kept on screen for its receipt after the Saga has filed it; `arcComplete` when it won the arc. */
 type Finished = { run: SagaRun; granted: number; won: boolean; arcComplete: ArcCompleteView | null; shardFiled: boolean; foil: string | null; worldChanges: WorldBulletinRecord[] };
@@ -109,7 +110,7 @@ function afterReceipt(env: RunEnv, run: SagaRun, won: boolean): { label: string;
   return { label: `Play chapter ${chapters.indexOf(nextId) + 1}`, arcId: run.arcId, chapterId: nextId };
 }
 
-export default function SagaHome({ board }: { board: boolean }) {
+export default function SagaHome({ board, ledger = false }: { board: boolean; ledger?: boolean }) {
   const env = sagaEnv();
   const [{ saga, finished }, setState] = useState(() => settle(env));
   const [watching, setWatching] = useState<Watching | null>(null);
@@ -206,8 +207,17 @@ export default function SagaHome({ board }: { board: boolean }) {
     </div>;
   }
 
+  if (ledger) {
+    return <div className="saga-page">
+      <Suspense fallback={<p className="saga-watch-loading" role="status">Opening the Ledger…</p>}>
+        <SagaLedger env={env} saga={saga} onBack={toChapters} />
+      </Suspense>
+    </div>;
+  }
+
   return <div className="saga-page">
     <SagaArcPicker env={env} progress={sagaProgress(saga)} shelf={shelfOf(env, saga)} initialArc={saga.run?.arcId} onPlay={play} />
+    <p className="saga-classic"><button type="button" className="saga-link" onClick={() => navigate({ page: "campaigns", story: { view: "ledger" } })}>Arc Ledger</button> Every arc's chapters, the Gold Stars they paid and your best runs.</p>
     <p className="saga-classic"><button type="button" className="saga-link" onClick={() => navigate({ page: "campaigns", story: { view: "classic" } })}>Classic boards</button> The v1 Story Mode, its six acts and your runs there.</p>
   </div>;
 }
