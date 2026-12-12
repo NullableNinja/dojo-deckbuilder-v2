@@ -76,7 +76,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Card Library
 
-- **[bad] Library search and results start below the fold on phones** `collection-3`  
+- **[bad] Library search and results start below the fold on phones** `collection-3` **Fixed in mobile-fix-10 (partly: search 50px higher, first card 158px higher).**  
   Opening the Card Library on a phone shows the heading, the printing switch, a Pack Counter button and two long paragraphs of explanation (about 420px of text) before the search box. Typing in search changes the results, but the results and the count are entirely off-screen (and on a real phone the keyboard covers even more), so it looks as if nothing happened.  
   _Fix:_ In app/second-printing-page.css (max-width: 760px) collapse the .sp-head explainer to one line with a 'How prices work' disclosure (the Wear/Durability paragraph into a details element), move the Pack Counter link below the grid, and on search input focus scroll the .sp-filters block to the top (scrollIntoView block:start) so results appear under it.  
   _Where:_ w360, se, w390, w430 light+dark, veteran (fresh sees it closed)  
@@ -89,7 +89,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Corporate Ladder, Job Board, Quarterly Review
 
-- **[bad] Real labels set at 10-11px (map stop names, records, kit headings)** `ladder-6`  
+- **[bad] Real labels set at 10-11px (map stop names, records, kit headings)** `ladder-6` **Fixed in mobile-fix-9.**  
   Several labels that carry information are printed at 10-11px on phones: the stop names under each map dot (Incident, Lucky find, Floor boss), each fighter's record on the pick screen ("No runs yet", "Best: Floor 1"), the "Stop 1 of 57 · Bout" line, the run kit headings (Reroll, Spare Uniform, Perks), the run report stats labels, the hero tallies, and on the Job Board "Posted by", "The job", the tier tag and the crew drawer's time/fee note.  
   _Fix:_ Raise these to 12px minimum: app/ladder-map.css:32 .ladder-label 10px -> 12px; app/field-test.css:75 .field-pick-record 10px -> 12px; app/field-test.css:90 .field-stop-label 11px -> 12px; run-kit and .field-end-stats dt 11px -> 12px (app/run-kit.css); app/job-board.css:28 .job-client small / .job-target small 10px -> 12px and the .job-tier and dispatch summary small to 12px. Keep the 10px eyebrows only where they repeat a visible heading.  
   _Where:_ all phone widths and tablet, light + dark  
@@ -174,7 +174,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Collection > Supply (foil draw)
 
-- **[bad] Closing the foil reveal drops keyboard focus to the page body** `collection-8`  
+- **[bad] Closing the foil reveal drops keyboard focus to the page body** `collection-8` **Fixed in mobile-fix-9.**  
   After drawing a foil, closing the reveal with Done or Escape leaves focus on nothing (the page body) instead of returning to the 'Draw a foil' button. Keyboard and switch users are thrown back to the top of the page; screen readers lose their place.  
   _Fix:_ In app/foil-draw.tsx keep a ref to the Draw button and focus it in onClose (or make useModalDialog (app/modal-dialog.ts) remember document.activeElement on open and restore it on unmount, since this dialog is unmounted rather than closed with dialog.close()).  
   _Where:_ all sizes, light+dark, veteran with Foil Sheets; with tap and with keyboard (Enter then Escape)  
@@ -206,7 +206,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Corporate Ladder (#fieldtest) run
 
-- **[bad] Ladder rewards: pinned 'Take reward' covers 'Leave it'** `modes-9`  
+- **[bad] Ladder rewards: pinned 'Take reward' covers 'Leave it'** `modes-9` **Fixed in Ladder v2 (already fixed on main).**  
   On a 'Pick one reward' stop the grey, half-transparent 'Take reward' button is pinned over the list and sits on top of 'Leave it' (and partly over 'Reroll all three'). Before a reward is chosen it is disabled, so tapping where 'Leave it' shows does nothing.  
   _Fix:_ field-test-page.tsx:155-158: put Reroll / Leave it / Take reward into one sticky footer bar with a solid background (or keep 'Take reward' unpinned until a reward is selected). Do not use opacity on a pinned disabled button; use the disabled token colours so content behind it is not visible.  
   _Where:_ se dark (Leave it covered), w390 light (overlap visible), likely all phone widths  
@@ -230,7 +230,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Corporate Ladder (bout report, stops); Quarterly Review
 
-- **[bad] Keyboard / screen-reader focus is dropped to the page after each Ladder step** `ladder-4`  
+- **[bad] Keyboard / screen-reader focus is dropped to the page after each Ladder step** `ladder-4` **Fixed in mobile-fix-9 (code-checked).**  
   After you tap Continue on a bout report, choose an incident option, take a find, rest at the Infirmary, or come back from the run report, the button you pressed disappears and focus falls back to the top of the page. A screen-reader or keyboard user has to find their place again on every stop of a 57-stop run. Closing the Quarterly Review fight also drops focus, and its result is filed below the fold under the Start button.  
   _Fix:_ app/field-test-page.tsx: give the stop label (`.field-stop-label`, line 324) or a stop heading tabIndex={-1} and focus it (preventScroll on large screens, scrollIntoView block:start on compact) whenever run.stop or run.status changes and no report is showing, as BoutReport already does for its own heading (lines 166-170). Do the same for RunReport's h2. app/quarterly-review-panel.tsx:85 close(): after setReport, focus the .qr-verdict section (tabIndex -1) and scroll it into view.  
   _Where:_ all sizes, light + dark, fresh + veteran  
@@ -286,7 +286,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Full Rules (#rules)
 
-- **[bad] Sticky rules search + chapter picker takes 167px; 57% left to read** `reference-2`  
+- **[bad] Sticky rules search + chapter picker takes 167px; 57% left to read** `reference-2` **Fixed in mobile-fix-10.**  
   On a 375x667 phone, the rules search box, the 'Jump to a chapter' label and the chapter drop-down stay pinned under the top bar while you read. With the top bar and the bottom bar, that leaves about 380px of the 667px screen for the actual rules text, on a page that is 5 to 11 screens long.  
   _Fix:_ app/mobile-pages.css:61 `.reference-tools { position: sticky }`: on phones, let the search box scroll away and pin only a slim one-line chapter bar (about 44px) that opens the chapter picker. Or hide the pinned tools while the reader scrolls down and bring them back on scroll up. Also shorten 'Jump to a chapter · 0 of 16 certified' so it fits on one line.  
   _Where:_ se 375x667 and w360/w390 portrait, light and dark. Not pinned in landscape.  
@@ -366,7 +366,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Personnel Files (#personnel) · fighter file
 
-- **[bad] Fighter file opens scrolled down; 'Fight as …' hidden under the file nav** `reference-4`  
+- **[bad] Fighter file opens scrolled down; 'Fight as …' hidden under the file nav** `reference-4` **Fixed in mobile-fix-9.**  
   Tapping a fighter's folder opens their file already scrolled about 120px down. The top of the file (the fighter card, the file number and the main 'Fight as Blurred Monk' button) is under the floating Previous / Next / Close bar, so the main action shows only as a cut-off orange strip. You have to scroll up inside the file to find it. With reduced motion turned on it opens at the top as it should.  
   _Fix:_ app/personnel-page.tsx:211 calls `scrollIntoView({ block: 'nearest' })` on the active file tab when the file mounts. The tab row sits below the fold, so this also scrolls the whole sheet. Scroll only the tab row sideways instead (set its scrollLeft from the tab's offsetLeft), or skip it on first mount. The sheet then opens at scrollTop 0, as line 324 already does when you move to the next file.  
   _Where:_ se 375x667 and the other phone portraits, light and dark, veteran (any player with files). Landscape uses two panes and is not affected.  
@@ -374,7 +374,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Phone mat: block / reaction decision
 
-- **[bad] Standing card covers the incoming attack on short phones** `mat-5`  
+- **[bad] Standing card covers the incoming attack on short phones** `mat-5` **Fixed in mobile-fix-9 (partly: the card is smaller on short phones).**  
   When you tap a guard card to block, it stands up over the arena. At 375x667 it covers the whole opponent strip and the INCOMING attack panel, so you can't see what is hitting you while you decide. The 'You 25 → 23 HP' preview chip also sits on top of the round bar. At 390 the card still covers half the incoming panel.  
   _Fix:_ app/phone-mat.css:245 (.pm-stand { --pm-stand-w: min(60vw, 240px); bottom: calc(100% - 64px) }): size the standing card by height too, e.g. --pm-stand-w: min(60vw, 240px, 30dvh), and pin it below the arena rail (top ≥ the incoming panel's bottom) during the reaction phase. Or repeat the incoming attack (zone + ATK) in the stand hint line.  
   _Where:_ 375x667 worst, 360x780 and 390 partly; light and dark.  
@@ -398,7 +398,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Quick Start (#quickstart) · Setup tab
 
-- **[bad] Starter-deck tiles spill out of their panel; white text lands on cream** `reference-1`  
+- **[bad] Starter-deck tiles spill out of their panel; white text lands on cream** `reference-1` **Fixed in mobile-fix-9.**  
   In the 'Build this exact 15-card deck' box on the Setup tab, the four card-type tiles (Attacks, Defenses, Katas, Junk) are wider than the dark box that holds them. The right-hand tiles hang out past the box. In light mode, 'Defenses' and 'Junk' are white text on the cream page and you can barely read them. In dark mode it only looks broken.  
   _Fix:_ app/globals.css:850 (phone rule for .starter-tabs): use `grid-template-columns: repeat(2, minmax(0, 1fr))` and add `.starter-tabs button { min-width: 0; padding: 10px 8px; }` so the tiles shrink to fit. Below about 380px, use one column. While in there, swap the hardcoded #c6d0dc / rgba colours (globals.css:367-368) for tokens.  
   _Where:_ w360 (37px past the panel), w390 (7px), light and dark, fresh and veteran. 430, tablet and landscape are fine.  
@@ -462,7 +462,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## The Fundamentals (#fundamentals)
 
-- **[bad] Pinned tabs + pinned exam box leave under half the screen** `reference-3`  
+- **[bad] Pinned tabs + pinned exam box leave under half the screen** `reference-3` **Fixed in mobile-fix-10 (partly: the pinned box; the tab strip's step row stays).**  
   On a 375x667 phone, while you scroll an exhibit, two things stay pinned: the '1 of 5' pager with the folder tabs at the top (107px), and the 'Take the exam' box near the bottom (111px, because it also pins the '14 HP · student difficulty' line). With the top and bottom bars, only about 317px (47%) is left for the exhibit you are reading.  
   _Fix:_ app/fundamentals.css:112 `.exhibit-action.pf-pinned-cta`: pin only the button. Move .exhibit-facts out of the pinned box, or hide it while pinned, which brings the box down to about 60px. For the sticky tab strip (page-tabs-shell.is-sticky, globals.css:682), drop the separate '‹ 1 of 5 ›' row on phones (the tabs already scroll sideways) so the strip is a single 52px row.  
   _Where:_ se 375x667 light and dark (worst). w390 window is about 470/844. Landscape does not pin.  
