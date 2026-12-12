@@ -1,0 +1,115 @@
+{
+  "mode": "on",
+  "bouts": "win",
+  "hpFrom": 99,
+  "hpAdd": 0,
+  "style": "balanced",
+  "lane": "rich-above-line",
+  "shop": "style",
+  "policy": "line",
+  "runs": 60,
+  "seconds": 2.3,
+  "plan": {
+    "floors": 7,
+    "mezzanines": 6,
+    "mainStops": 57,
+    "mezzanineStopsVisited": 36,
+    "mezzanineNodesOnMap": 48,
+    "eventPool": 58,
+    "eventPoolWithoutPayoffs": 52,
+    "breakroomMenus": 8
+  },
+  "passRate": 100,
+  "floorReached": {
+    "mean": 7,
+    "median": 7
+  },
+  "lostOnFloor": {},
+  "lossesByKind": {},
+  "stopsSeen": {
+    "mean": 93,
+    "median": 93,
+    "passedRun": 93
+  },
+  "kindsSeenMean": {
+    "bout": 14,
+    "event": 9,
+    "boon": 7,
+    "supply": 4,
+    "infirmary": 7,
+    "boss": 7,
+    "landing": 5,
+    "rival": 6,
+    "errand": 3.4,
+    "shop": 6,
+    "breakroom": 6,
+    "door": 3.7,
+    "elite": 6,
+    "vending": 3,
+    "payoff": 3.4,
+    "wager": 2.7
+  },
+  "boutsPerRun": 27,
+  "floorBoutWinRate": 100,
+  "rivals": {
+    "perRun": 6,
+    "winRate": 100,
+    "lanes": {
+      "fight": 6,
+      "quiet": 0
+    }
+  },
+  "pettyCash": {
+    "earnedFromFightsPerRun": 34,
+    "spentAtShopsPerRun": 36.9,
+    "itemsBoughtPerRun": 11.7,
+    "leftAtEnd": 27.3
+  },
+  "quests": {
+    "takenPerRun": 3.4,
+    "paidOffPerRun": 3.4
+  },
+  "distinctEventsPerRun": 27,
+  "distinctEventsPassedRun": 27,
+  "eventRepeatsInsideOneRun": 0,
+  "eventRepeatsPer10Runs": {
+    "windows": 6,
+    "shownPer10": 270,
+    "distinctPer10": 57.2,
+    "repeatsPer10": 212.8,
+    "repeatShare": 78.8
+  },
+  "runsToSeeWholeEventPool": 7,
+  "breakroom": {
+    "perRun": 6,
+    "repeatsPer10": {
+      "windows": 6,
+      "shownPer10": 60,
+      "distinctPer10": 8,
+      "repeatsPer10": 52,
+      "repeatShare": 86.7
+    }
+  },
+  "minutes": {
+    "hand": 322.5,
+    "handPassedRun": 322.5,
+    "autoWatch1x": 2.5,
+    "autoWatch1xPassed": 2.5,
+    "autoWatch2x": 1.9,
+    "autoWatch2xPassed": 1.9,
+    "autoBriefSecondsPassed": 17.7
+  },
+  "merit": {
+    "handPerRun": 4779,
+    "handPassedRun": 4779,
+    "handPerHour": 889,
+    "autoPerRun": 2025,
+    "autoPassedRun": 2025,
+    "timesheetDaysPerPassedAutoRun": 2.7
+  },
+  "endOfRunBuild": {
+    "maxHp": 59.6,
+    "cardsAdded": 15.1,
+    "equipment": 9.3
+  }
+}

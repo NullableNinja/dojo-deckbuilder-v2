@@ -1,0 +1,317 @@
+{
+  "$comment": "DESIGN STUDY ONLY (not repo data). The proposed plan-3 shape for content/field-test.json: floors as segments (trunks and forks), stop kinds as data with a generic resolver, per-floor incident decks, Stairwell Memos, Water Cooler, hazards, Trophy Case and elite twists. Floors 4-7 decks are not written yet: the simulator fills each with 6 placeholder incidents (effect shapes copied from floors 1-3) so pool sizes are counted honestly.",
+  "plan": 3,
+  "routeRoles": {
+    "fight": { "label": "Fight route", "stamp": "FIGHT", "hook": "More bouts and an elite. Pays Equipment." },
+    "paper": { "label": "Paper route", "stamp": "PAPER", "hook": "Incidents and finds. Few or no bouts." },
+    "supply": { "label": "Supply route", "stamp": "SUPPLY", "hook": "Shopping, hazards and a Trophy Case. Long." },
+    "express": { "label": "Express", "stamp": "EXPRESS", "hook": "Short. A rest and a find." }
+  },
+  "stopKinds": {
+    "bout": { "resolver": "fight", "label": "Bout" },
+    "elite": { "resolver": "fight", "label": "Elite", "hpBonus": 5, "difficultyStep": 1, "reward": "equipment" },
+    "boss": { "resolver": "fight", "label": "Floor boss" },
+    "boon": { "resolver": "offers", "source": "finds", "label": "Lucky find" },
+    "supply": { "resolver": "offers", "source": "cards", "label": "Supply Closet" },
+    "vending": { "resolver": "offers", "source": "cards", "hpCost": 4, "label": "Vending" },
+    "infirmary": { "resolver": "rest", "heal": 12, "label": "Infirmary" },
+    "event": { "resolver": "incident", "decks": ["floor", "general"], "label": "Incident" },
+    "memo": { "resolver": "incident", "decks": ["memo"], "label": "Stairwell Memo" },
+    "hazard": { "resolver": "incident", "decks": ["hazard"], "label": "Hazard" },
+    "cooler": { "resolver": "incident", "decks": ["cooler"], "label": "Water Cooler", "repeatable": true },
+    "trophy": { "resolver": "offers", "source": "equipment", "label": "Trophy Case" }
+  },
+  "floors": [
+    {
+      "id": "mailroom", "name": "The Mailroom", "halfName": "The Loading Dock", "difficulty": "student", "opponentHp": 14, "bossHpBonus": 4,
+      "segments": [
+        { "trunk": ["bout", "event"] },
+        { "fork": { "id": "sorting-hall", "title": "The Sorting Hall", "routes": [
+          { "id": "sorting-line", "name": "The Sorting Line", "role": "fight", "hook": "Two bouts on the conveyor belt, then whatever fell off it.", "stops": ["bout", "boon"] },
+          { "id": "dead-letter", "name": "The Dead Letter Office", "role": "paper", "hook": "Nobody comes here. Everything that was ever lost does.", "stops": ["event", "boon", "event", "supply"] }
+        ] } },
+        { "half": true, "trunk": ["memo"] },
+        { "fork": { "id": "loading-dock", "title": "The Loading Dock", "routes": [
+          { "id": "freight-elevator", "name": "Freight Elevator", "role": "express", "hook": "Straight up. Free water on the way.", "stops": ["cooler", "boon"] },
+          { "id": "parcel-cage", "name": "The Parcel Cage", "role": "supply", "hook": "Everything ordered by everyone, ever. Mind the stacks.", "stops": ["vending", "hazard", "supply", "boon", "event", "trophy"] },
+          { "id": "night-shift", "name": "Night Shift", "role": "fight", "hook": "The forklift crew does not like visitors.", "stops": ["event", { "kind": "elite", "twist": "forklift-certified" }, "trophy", "boon"] }
+        ] } },
+        { "trunk": ["infirmary", "boss"] }
+      ],
+      "deck": [
+        { "id": "return-to-sender", "title": "Return to Sender", "text": "A parcel addressed to you, postmarked next Tuesday. It is ticking politely.", "choices": [
+          { "label": "Open it", "effects": { "card": "market", "flag": "parcel-opened" } },
+          { "label": "Send it back", "effects": { "hp": 4 } } ] },
+        { "id": "franking-machine", "title": "The Franking Machine", "text": "It stamps anything put in front of it. Anything.", "choices": [
+          { "label": "Stamp your best card", "effects": { "copy": "added", "hp": -2 } },
+          { "label": "Stamp your forehead", "effects": { "nextBout": { "focus": 1 } } } ] },
+        { "id": "courier-returns", "title": "The Courier Returns", "needs": "parcel-opened", "text": "A courier in mirrored sunglasses wants Tuesday's parcel back. You have already opened it.", "choices": [
+          { "label": "Pay the postage", "effects": { "maxHp": -1, "equipment": "random" } },
+          { "label": "Plead ignorance", "effects": { "gamble": { "chance": 0.5, "win": { "hp": 5 }, "lose": { "hp": -4 } } } } ] },
+        { "id": "bubble-wrap", "title": "Bubble Wrap Amnesty", "text": "A roll of bubble wrap the size of a sofa. No one is watching.", "choices": [
+          { "label": "Pop all of it", "effects": { "hp": 5 } },
+          { "label": "Pad your uniform", "effects": { "maxHp": 2 } } ] },
+        { "id": "misdelivered-memo", "title": "A Misdelivered Memo", "text": "Meant for the floor boss: a list of their weak spots, in triplicate.", "choices": [
+          { "label": "Read it", "effects": { "bossHp": -4, "hp": -1 } },
+          { "label": "Forward it, unread", "effects": { "card": "market" } } ] },
+        { "id": "postage-due", "title": "Postage Due", "text": "The clerk will not let your paperwork leave without three HP of postage.", "choices": [
+          { "label": "Pay it", "effects": { "hp": -3, "rerolls": 1 } },
+          { "label": "Argue the rate", "effects": { "gamble": { "chance": 0.5, "win": { "shred": "starter" }, "lose": { "hp": -3 } } } } ] }
+      ]
+    },
+    {
+      "id": "copy-room", "name": "The Copy Room", "halfName": "The Toner Store", "difficulty": "student", "opponentHp": 16, "bossHpBonus": 4,
+      "segments": [
+        { "trunk": ["event", "bout"] },
+        { "fork": { "id": "print-queue", "title": "The Print Queue", "routes": [
+          { "id": "jam-clearance", "name": "Jam Clearance", "role": "fight", "hook": "Somebody has to clear the jam. Somebody is guarding it.", "stops": ["bout", { "kind": "elite", "twist": "employee-of-the-month" }] },
+          { "id": "collating-table", "name": "The Collating Table", "role": "paper", "hook": "Sort, staple, repeat. Read what you are stapling.", "stops": ["event", "boon", "event", "supply"] }
+        ] } },
+        { "half": true, "trunk": ["memo"] },
+        { "fork": { "id": "toner-store", "title": "The Toner Store", "routes": [
+          { "id": "shredder-chute", "name": "The Shredder Chute", "role": "express", "hook": "One slide down, one water cooler, straight to the Infirmary.", "stops": ["cooler"] },
+          { "id": "toner-vault", "name": "The Toner Vault", "role": "supply", "hook": "Cartridges worth more than your car. Wear a mask.", "stops": ["vending", "hazard", "supply", "event", "boon", "trophy"] },
+          { "id": "big-copier", "name": "The Big Copier", "role": "fight", "hook": "It has been printing a fighter all morning. It is nearly done.", "stops": ["event", "bout", { "kind": "elite", "twist": "duplex" }, "trophy"] }
+        ] } },
+        { "trunk": ["infirmary", "boss"] }
+      ],
+      "deck": [
+        { "id": "pc-load-letter", "title": "PC LOAD LETTER", "text": "The copier speaks only in riddles. It is speaking to you.", "choices": [
+          { "label": "Kick it", "effects": { "gamble": { "chance": 0.5, "win": { "card": "market", "hp": 2 }, "lose": { "hp": -4 } } } },
+          { "label": "Read the manual", "effects": { "rerolls": 1 } } ] },
+        { "id": "toner-cloud", "title": "Toner Cloud", "text": "A cartridge bursts. Everything is now a very fine grey.", "choices": [
+          { "label": "Clean your deck while you're at it", "effects": { "shred": "starter", "hp": -2 } },
+          { "label": "Step outside", "effects": { "hp": 2 } } ] },
+        { "id": "collate-staple", "title": "Collate, Staple, Repeat", "text": "Two hundred copies of the same move. One of them came out better.", "choices": [
+          { "label": "Keep the good copy", "effects": { "copy": "added", "maxHp": -1 } },
+          { "label": "Recycle the lot", "effects": { "hp": 3 } } ] },
+        { "id": "duplex-disaster", "title": "The Duplex Disaster", "text": "Both sides printed on one side. The next fighter you meet will be reading it.", "choices": [
+          { "label": "Leave it on their desk", "effects": { "nextBout": { "opponentHp": -3 }, "hp": -2 } },
+          { "label": "Bin it", "effects": {} } ] },
+        { "id": "confidential-bin", "title": "The Confidential Bin", "text": "Locked, labelled CONFIDENTIAL, and slightly ajar.", "choices": [
+          { "label": "Rummage", "effects": { "equipment": "random", "flag": "read-confidential" } },
+          { "label": "Close the lid", "effects": { "maxHp": 2 } } ] },
+        { "id": "copy-room-inquiry", "title": "The Copy Room Inquiry", "needs": "read-confidential", "text": "Somebody saw you at the Confidential Bin. HR has opened a folder. It is thick.", "choices": [
+          { "label": "Confess", "effects": { "maxHp": -1, "hp": 4 } },
+          { "label": "Blame the copier", "effects": { "gamble": { "chance": 0.5, "win": { "card": "market" }, "lose": { "bossHp": 4 } } } } ] }
+      ]
+    },
+    {
+      "id": "open-plan", "name": "The Open-Plan Office", "halfName": "The Glass Meeting Rooms", "difficulty": "certified", "opponentHp": 18, "bossHpBonus": 6,
+      "segments": [
+        { "trunk": ["bout", "event"] },
+        { "fork": { "id": "hot-desks", "title": "The Hot Desks", "routes": [
+          { "id": "quiet-zone", "name": "The Quiet Zone", "role": "express", "hook": "Library rules. Whisper your Attacks.", "stops": ["cooler", "boon"] },
+          { "id": "meeting-pods", "name": "The Meeting Pods", "role": "paper", "hook": "Four pods, four meetings, none of them yours.", "stops": ["event", "event", "boon", "supply"] },
+          { "id": "sales-floor", "name": "The Sales Floor", "role": "fight", "hook": "Quota day. Everyone here is closing.", "stops": ["bout", { "kind": "elite", "twist": "quota-crusher" }, "trophy"] }
+        ] } },
+        { "half": true, "trunk": ["memo"] },
+        { "fork": { "id": "glass-rooms", "title": "The Glass Meeting Rooms", "routes": [
+          { "id": "stand-up", "name": "The Stand-Up", "role": "fight", "hook": "Fifteen minutes, strictly. Nobody sits. Somebody gets knocked down.", "stops": ["bout", "event", { "kind": "elite", "twist": "reply-all" }, "boon"] },
+          { "id": "all-hands", "name": "The All-Hands", "role": "supply", "hook": "Free pastries, a raffle, and a slide deck that never ends.", "stops": ["vending", "event", "hazard", "supply", "event", "boon"] }
+        ] } },
+        { "trunk": ["infirmary", "boss"] }
+      ],
+      "deck": [
+        { "id": "hot-desking", "title": "Hot Desking", "text": "Someone is at your desk. They have personalised it.", "choices": [
+          { "label": "Take theirs instead", "effects": { "card": "market", "hp": -2 } },
+          { "label": "Stand all day", "effects": { "maxHp": 2, "hp": -3 } } ] },
+        { "id": "headphones", "title": "Noise-Cancelling Headphones", "text": "Left on a chair. The silence inside them is extraordinary.", "choices": [
+          { "label": "Wear them into the next bout", "effects": { "nextBout": { "focus": 2 } } },
+          { "label": "Return them", "effects": { "hp": 5 } } ] },
+        { "id": "reply-all-storm", "title": "The Reply-All Storm", "text": "Four hundred people have replied to ask to be removed from the list.", "choices": [
+          { "label": "Reply all", "effects": { "gamble": { "chance": 0.4, "win": { "focus": 1 }, "lose": { "hp": -5 } } } },
+          { "label": "Mute the thread", "effects": { "hp": 3 } } ] },
+        { "id": "standing-desk", "title": "The Standing Desk", "text": "It goes up. It goes down. It has never once stopped in the middle.", "choices": [
+          { "label": "All the way up", "effects": { "maxHp": 2, "hp": -2 } },
+          { "label": "All the way down", "effects": { "hp": 5 } } ] },
+        { "id": "watering-rota", "title": "The Watering Rota", "text": "Your name is on the fern rota. It has been for three years.", "choices": [
+          { "label": "Water the fern", "effects": { "hp": 2, "flag": "fern-watered" } },
+          { "label": "Let it fend for itself", "effects": { "card": "market" } } ] },
+        { "id": "fern-remembers", "title": "The Fern Remembers", "needs": "fern-watered", "text": "The fern has grown into a perfect Guard stance. It nods at you.", "choices": [
+          { "label": "Take a cutting", "effects": { "equipment": "random" } },
+          { "label": "Let it thrive", "effects": { "maxHp": 3 } } ] }
+      ]
+    },
+    {
+      "id": "break-room", "name": "The Break Room", "halfName": "The Kitchenette", "difficulty": "certified", "opponentHp": 19, "bossHpBonus": 6,
+      "segments": [
+        { "trunk": ["vending", "bout"] },
+        { "fork": { "id": "f4a", "title": "The Microwave Queue", "routes": [
+          { "id": "f4a-fight", "name": "Cutting In", "role": "fight", "stops": ["bout", { "kind": "elite", "twist": "off-the-clock" }] },
+          { "id": "f4a-paper", "name": "The Notice Board", "role": "paper", "stops": ["event", "boon", "event", "supply"] }
+        ] } },
+        { "half": true, "trunk": ["memo"] },
+        { "fork": { "id": "f4b", "title": "The Kitchenette", "routes": [
+          { "id": "f4b-express", "name": "The Back Stairs", "role": "express", "stops": ["cooler", "boon"] },
+          { "id": "f4b-supply", "name": "The Fridge Clear-Out", "role": "supply", "stops": ["vending", "hazard", "supply", "boon", "event", "trophy"] },
+          { "id": "f4b-fight", "name": "The Birthday Cake", "role": "fight", "stops": ["event", { "kind": "elite", "twist": "overtime" }, "trophy", "boon"] }
+        ] } },
+        { "trunk": ["infirmary", "boss"] }
+      ]
+    },
+    {
+      "id": "human-resources", "name": "Human Resources", "halfName": "The Filing Archive", "difficulty": "certified", "opponentHp": 20, "bossHpBonus": 6,
+      "segments": [
+        { "trunk": ["event", "bout"] },
+        { "fork": { "id": "f5a", "title": "The Grievance Desk", "routes": [
+          { "id": "f5a-express", "name": "Self-Service Kiosk", "role": "express", "stops": ["cooler", "boon"] },
+          { "id": "f5a-fight", "name": "The Disciplinary", "role": "fight", "stops": ["bout", { "kind": "elite", "twist": "union-rep" }, "trophy"] },
+          { "id": "f5a-paper", "name": "The Suggestion Box", "role": "paper", "stops": ["event", "boon", "event", "supply"] }
+        ] } },
+        { "half": true, "trunk": ["memo"] },
+        { "fork": { "id": "f5b", "title": "The Filing Archive", "routes": [
+          { "id": "f5b-express", "name": "The Shortcut Through Payroll", "role": "express", "stops": ["cooler", "boon"] },
+          { "id": "f5b-supply", "name": "The Old Files", "role": "supply", "stops": ["vending", "hazard", "supply", "event", "boon", "trophy"] },
+          { "id": "f5b-fight", "name": "The Exit Interview", "role": "fight", "stops": ["event", "bout", { "kind": "elite", "twist": "corner-office" }, "trophy"] }
+        ] } },
+        { "trunk": ["infirmary", "boss"] }
+      ]
+    },
+    {
+      "id": "server-room", "name": "The Server Room", "halfName": "The Cable Loft", "difficulty": "master", "opponentHp": 22, "bossHpBonus": 8,
+      "segments": [
+        { "trunk": ["bout", "event"] },
+        { "fork": { "id": "f6a", "title": "The Cold Aisle", "routes": [
+          { "id": "f6a-fight", "name": "The Hot Aisle", "role": "fight", "stops": ["bout", { "kind": "elite", "twist": "shift-supervisor" }] },
+          { "id": "f6a-paper", "name": "The Ticket Queue", "role": "paper", "stops": ["event", "boon", "event", "supply"] }
+        ] } },
+        { "half": true, "trunk": ["memo"] },
+        { "fork": { "id": "f6b", "title": "The Cable Loft", "routes": [
+          { "id": "f6b-express", "name": "The Maintenance Hatch", "role": "express", "stops": ["cooler"] },
+          { "id": "f6b-supply", "name": "Spare Parts", "role": "supply", "stops": ["vending", "hazard", "supply", "event", "boon", "trophy"] },
+          { "id": "f6b-fight", "name": "The Patch Panel", "role": "fight", "stops": ["event", "bout", { "kind": "elite", "twist": "forklift-certified" }, "trophy"] }
+        ] } },
+        { "trunk": ["infirmary", "boss"] }
+      ]
+    },
+    {
+      "id": "executive", "name": "The Executive Floor", "halfName": "The Boardroom Gallery", "difficulty": "master", "opponentHp": 24, "bossHpBonus": 10,
+      "segments": [
+        { "trunk": ["event", "bout"] },
+        { "fork": { "id": "f7a", "title": "The Corner Offices", "routes": [
+          { "id": "f7a-express", "name": "The Private Lift", "role": "express", "stops": ["cooler", "boon"] },
+          { "id": "f7a-fight", "name": "The Assistants", "role": "fight", "stops": ["bout", { "kind": "elite", "twist": "employee-of-the-month" }, "trophy"] },
+          { "id": "f7a-paper", "name": "The Executive Washroom", "role": "paper", "stops": ["event", "boon", "event", "supply"] }
+        ] } },
+        { "half": true, "trunk": ["memo"] },
+        { "fork": { "id": "f7b", "title": "The Boardroom Gallery", "routes": [
+          { "id": "f7b-express", "name": "The Fire Escape", "role": "express", "stops": ["cooler", "boon"] },
+          { "id": "f7b-supply", "name": "The Gift Room", "role": "supply", "stops": ["vending", "hazard", "supply", "boon", "event", "trophy"] },
+          { "id": "f7b-fight", "name": "The Board", "role": "fight", "stops": ["event", "bout", { "kind": "elite", "twist": "quota-crusher" }, "trophy"] }
+        ] } },
+        { "trunk": ["infirmary", "boss"] }
+      ]
+    }
+  ],
+  "decks": {
+    "general": [
+      { "id": "secret-santa", "title": "Secret Santa", "text": "Your gift is wrapped in a performance review. The tag says FROM: ?", "choices": [
+        { "label": "Open it", "effects": { "gamble": { "chance": 0.6, "win": { "equipment": "random" }, "lose": { "hp": -3 } } } },
+        { "label": "Regift it", "effects": { "card": "market" } } ] },
+      { "id": "badge-photo", "title": "Badge Photo Day", "text": "The photographer counts to three and takes it on two.", "choices": [
+        { "label": "Smile", "effects": { "maxHp": 2 } },
+        { "label": "Scowl like you mean it", "effects": { "nextBout": { "focus": 1, "opponentHp": -1 } } } ] },
+      { "id": "office-dog", "title": "Bring Your Dog to Work Day", "text": "A very good boy has chosen you. He would like to help.", "choices": [
+        { "label": "Pet him", "effects": { "hp": 4 } },
+        { "label": "Teach him a takedown", "effects": { "nextBout": { "opponentHp": -3 } } } ] },
+      { "id": "out-of-office", "title": "Out of Office", "text": "Your auto-reply says you are on a beach. Some part of you believes it.", "choices": [
+        { "label": "Set the reply", "effects": { "rerolls": 1 } },
+        { "label": "Answer every email", "effects": { "card": "market", "hp": -1 } } ] },
+      { "id": "lost-property", "title": "Lost Property", "text": "A box of things nobody came back for. Some of them are weapons.", "choices": [
+        { "label": "Rummage", "effects": { "equipment": "random", "hp": -3 } },
+        { "label": "Hand it to Security", "effects": { "maxHp": 2 } } ] },
+      { "id": "desk-yoga", "title": "Desk Yoga", "text": "A lunchtime class in the stairwell. The instructor is the floor boss's cousin.", "choices": [
+        { "label": "Join in", "effects": { "hp": 5 } },
+        { "label": "Ask about the cousin", "effects": { "bossHp": -3, "hp": -1 } } ] },
+      { "id": "turn-it-off", "title": "Have You Tried Turning It Off?", "text": "IT recommends a full restart. Of you.", "choices": [
+        { "label": "Reboot", "effects": { "hp": 8, "nextBout": { "focus": -1 } } },
+        { "label": "Refuse the ticket", "effects": {} } ] },
+      { "id": "fire-warden", "title": "The Fire Warden's Vest", "text": "High-visibility, reflective, and somehow armoured.", "choices": [
+        { "label": "Wear it", "effects": { "spare": 1, "maxHp": -3 } },
+        { "label": "Hang it back up", "effects": { "hp": 3 } } ] },
+      { "id": "expense-audit", "title": "The Expense Audit", "text": "Finance has questions about a receipt for one (1) nunchaku.", "choices": [
+        { "label": "Itemise everything", "effects": { "shred": "starter", "hp": -1 } },
+        { "label": "Round it up", "effects": { "gamble": { "chance": 0.5, "win": { "card": "market", "maxHp": 1 }, "lose": { "maxHp": -2 } } } } ] },
+      { "id": "long-lunch", "title": "The Long Lunch", "text": "Two hours, three courses, one floor boss watching the clock.", "choices": [
+        { "label": "Take it", "effects": { "hp": 8, "bossHp": 2 } },
+        { "label": "Eat at your desk", "effects": { "bossHp": -2 } } ] },
+      { "id": "fridge-note", "title": "A Note on the Fridge", "text": "WHOEVER TOOK MY YOGHURT: I KNOW KUNG FU.", "choices": [
+        { "label": "Replace the yoghurt", "effects": { "hp": -1, "maxHp": 2 } },
+        { "label": "Write back", "effects": { "nextBout": { "opponentHp": -2 }, "flag": "wrote-back" } } ] },
+      { "id": "yoghurt-thief", "title": "The Yoghurt Thief", "needs": "wrote-back", "text": "Somebody has answered your note. In person. Holding a spoon.", "choices": [
+        { "label": "Settle it now", "effects": { "gamble": { "chance": 0.55, "win": { "maxHp": 3, "hp": 3 }, "lose": { "hp": -5 } } } },
+        { "label": "Buy them a new one", "effects": { "card": "market" } } ] }
+    ],
+    "memo": [
+      { "id": "casual-friday", "title": "MEMO: Casual Friday", "text": "Effective immediately, the mezzanine is business casual. Define casual.", "choices": [
+        { "label": "Dress down", "effects": { "hp": 5 } },
+        { "label": "Dress for the fight", "effects": { "nextBout": { "focus": 1 } } } ] },
+      { "id": "floor-plan-revised", "title": "MEMO: Floor Plan Revised", "text": "The boss's office has moved. Again. A copy of the new plan is attached.", "choices": [
+        { "label": "Study the plan", "effects": { "bossHp": -3 } },
+        { "label": "Use it as a coaster", "effects": { "hp": 3 } } ] },
+      { "id": "conference-call", "title": "MEMO: Boss on a Call", "text": "The floor boss is on a conference call until further notice. Speaker on.", "choices": [
+        { "label": "Listen in", "effects": { "bossHp": -3, "hp": -2 } },
+        { "label": "Hang up for them", "effects": { "hp": 4 } } ] },
+      { "id": "fire-exit", "title": "MEMO: Fire Exit Propped Open", "text": "Whoever propped the fire door open: please continue, it is lovely.", "choices": [
+        { "label": "Take some air", "effects": { "hp": 4 } },
+        { "label": "Report it", "effects": { "maxHp": 1, "rerolls": 1 } } ] },
+      { "id": "wellness-week", "title": "MEMO: Wellness Week", "text": "Free fruit in the stairwell. Limit one (1) piece of fruit per agent.", "choices": [
+        { "label": "One apple", "effects": { "maxHp": 2 } },
+        { "label": "Six bananas", "effects": { "gamble": { "chance": 0.5, "win": { "hp": 8 }, "lose": { "hp": -2 } } } } ] },
+      { "id": "all-hands-reminder", "title": "MEMO: All-Hands at Four", "text": "Attendance is mandatory. Attention is optional. Snacks are limited.", "choices": [
+        { "label": "Sit at the back", "effects": { "nextBout": { "focus": 1 }, "hp": -1 } },
+        { "label": "Grab the snacks", "effects": { "hp": 5 } } ] },
+      { "id": "lost-pass", "title": "MEMO: Has Anyone Seen a Pass?", "text": "A visitor's pass for the floor above went missing. It was last seen near you.", "choices": [
+        { "label": "Check your pockets", "effects": { "rerolls": 1, "hp": -1 } },
+        { "label": "Say nothing", "effects": { "gamble": { "chance": 0.5, "win": { "bossHp": -4 }, "lose": { "bossHp": 2 } } } } ] },
+      { "id": "budget-freeze", "title": "MEMO: Budget Freeze", "text": "All spending is frozen. The Supply Closet is not technically spending.", "choices": [
+        { "label": "Raid the closet", "effects": { "card": "market", "hp": -2 } },
+        { "label": "Freeze with them", "effects": { "hp": 3 } } ] }
+    ],
+    "hazard": [
+      { "id": "wet-floor", "title": "Wet Floor", "text": "The yellow sign is lying down. So, soon, will you.", "choices": [
+        { "label": "Walk straight across", "effects": { "hp": -4 } },
+        { "label": "Go the long way round", "effects": { "maxHp": -1 } } ] },
+      { "id": "falling-boxes", "title": "A Falling Stack", "text": "Thirty boxes of A4, stacked by an optimist.", "choices": [
+        { "label": "Catch them", "effects": { "gamble": { "chance": 0.5, "win": { "card": "market" }, "lose": { "hp": -5 } } } },
+        { "label": "Dive clear", "effects": { "hp": -2 } } ] },
+      { "id": "lanyards", "title": "Tangled Lanyards", "text": "Somebody's lanyard is caught in the shutter, and somebody is still wearing it.", "choices": [
+        { "label": "Cut them free", "effects": { "hp": -3, "maxHp": 1 } },
+        { "label": "Fetch help", "effects": { "hp": -1 } } ] },
+      { "id": "rogue-chair", "title": "The Rogue Office Chair", "text": "It has wheels, momentum and a grudge.", "choices": [
+        { "label": "Ride it", "effects": { "gamble": { "chance": 0.6, "win": { "nextBout": { "focus": 1 } }, "lose": { "hp": -4 } } } },
+        { "label": "Step aside", "effects": { "hp": -2 } } ] },
+      { "id": "paper-cuts", "title": "The Paper Cut Gauntlet", "text": "A corridor of open filing drawers at exactly hand height.", "choices": [
+        { "label": "Run it", "effects": { "hp": -4, "shred": "starter" } },
+        { "label": "Crawl under", "effects": { "hp": -2 } } ] },
+      { "id": "loose-carpet", "title": "The Loose Carpet Tile", "text": "Facilities has marked it with tape. The tape has also come loose.", "choices": [
+        { "label": "Hop it", "effects": { "gamble": { "chance": 0.6, "win": {}, "lose": { "hp": -5 } } } },
+        { "label": "Fix it yourself", "effects": { "hp": -2, "maxHp": 1 } } ] },
+      { "id": "pallet-jack", "title": "A Runaway Pallet Jack", "text": "Unmanned, downhill, and carrying the quarterly printer paper.", "choices": [
+        { "label": "Stop it", "effects": { "hp": -4, "card": "market" } },
+        { "label": "Let it go", "effects": { "maxHp": -1 } } ] },
+      { "id": "stapler-misfire", "title": "Stapler Misfire", "text": "The heavy-duty stapler has jammed open and is pointing at you.", "choices": [
+        { "label": "Clear the jam", "effects": { "hp": -3, "equipment": "random" } },
+        { "label": "Back away", "effects": { "hp": -1 } } ] }
+    ],
+    "cooler": [
+      { "id": "water-cooler", "title": "The Water Cooler", "text": "A bubble rises through the bottle. Somebody nearby has news.", "choices": [
+        { "label": "Refill", "effects": { "hp": 8 } },
+        { "label": "Catch the gossip", "effects": { "hp": 2, "rerolls": 1 } },
+        { "label": "Stretch", "effects": { "maxHp": 2 } } ] }
+    ]
+  },
+  "eliteTwists": [
+    { "id": "forklift-certified", "name": "Forklift Certified", "text": "They start with +1 Focus.", "opponent": { "focus": 1 } },
+    { "id": "employee-of-the-month", "name": "Employee of the Month", "text": "+4 HP. Beat them and the Trophy Case deals one more Equipment.", "opponent": { "hp": 4 }, "prize": { "extraOffer": 1 } },
+    { "id": "duplex", "name": "Printed Twice", "text": "+3 HP and +1 Focus. A copy of their best card joins your deck if you win.", "opponent": { "hp": 3, "focus": 1 }, "prize": { "card": "market" } },
+    { "id": "quota-crusher", "name": "Quota Crusher", "text": "+2 Focus. Winning also heals 4.", "opponent": { "focus": 2 }, "prize": { "hp": 4 } },
+    { "id": "reply-all", "name": "Reply-All", "text": "They start with a piece of Equipment dealt from the run's printing.", "opponent": { "equipment": 1 } },
+    { "id": "off-the-clock", "name": "Off the Clock", "text": "−3 HP, but no Locker Key: they left it at home.", "opponent": { "hp": -3 }, "prize": { "noReward": true } },
+    { "id": "overtime", "name": "Overtime", "text": "You start 3 HP down. Win and gain +3 Max HP.", "you": { "hp": -3 }, "prize": { "maxHp": 3 } },
+    { "id": "union-rep", "name": "The Union Rep", "text": "Plays one step below the elite's difficulty, but +6 HP.", "opponent": { "hp": 6 }, "difficultyStep": 0 },
+    { "id": "corner-office", "name": "Corner Office", "text": "+2 Focus and +2 HP. Win for a free reroll.", "opponent": { "focus": 2, "hp": 2 }, "prize": { "rerolls": 1 } },
+    { "id": "shift-supervisor", "name": "Shift Supervisor", "text": "+5 HP. Win for a Spare Uniform.", "opponent": { "hp": 5 }, "prize": { "spare": 1 } }
+  ]
+}

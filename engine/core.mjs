@@ -9,6 +9,7 @@ import { openingPacks } from "./opening-pack.mjs";
 import { commendationMaxHp, commendationOpensBeltAbility, refineInstance, refinedOpeningRow, runCommendationAbility, seatUpgradeCardProblems, seatUpgradesFor } from "./seat-upgrades.mjs";
 
 import { Rng } from "./rng.mjs";
+import { actsBefore, tempoBonus, tempoRule } from "./tempo.mjs";
 
 export { Rng };
 
@@ -2126,13 +2127,46 @@ export class Game {
     effectContext[contextKey] = (effectContext[contextKey] ?? 0) + amount;
   }
 
-  // Tempo Advantage (rules: Tempo; DDB-RUL-003): once per round, a fighter whose current Speed is
-  // higher than the opposing fighter's spends Tempo for +1 Attack Power on an Attack or +1 Guard on
-  // a Defense card. A Boss is compared by its printed Speed. The engine spends it whenever it is legal.
-  hasTempoAdvantage(fighter, opposing) {
-    const speed = (side) => side.isBoss ? side.speed : this.currentSpeed(side);
-    return Boolean(fighter.tempo) && speed(fighter) > speed(opposing);
+  // Honor locks the round's turn order: highest Speed first, a tie to the seat nearest the referee marker (which passes
+  // every round, so a tie alternates). The Speeds read here are kept for the round: Tempo is sized from them.
+  lockTurnOrder() {
+    const initiativeSpeed = (player) => this.trainingSpeed?.(player) ?? this.currentSpeed(player);
+    const living = this.players.filter((player) => player.hp > 0).sort((left, right) => initiativeSpeed(right) - initiativeSpeed(left) || this.seatTiebreak(left) - this.seatTiebreak(right));
+    this.turnOrder = living.map((player) => player.id);
+    this.turnOrderSpeeds = Object.fromEntries(living.map((player) => [player.id, initiativeSpeed(player)]));
   }
+
+  // Tempo (rules: Tempo; definition.turn.tempo, read by engine/tempo.mjs): refreshed at Honor for the fighters who may
+  // use it this round. Under "acts-first" that is whoever acts before an opponent in the locked order (in a duel, the
+  // fighter who goes first); a Boss never holds it. The engine spends it whenever it is legal.
+  dealTempo() {
+    const rule = tempoRule(this.definition);
+    for (const player of this.players) player.tempo = Boolean(this.tableOptions.tempo) && (rule.holder !== "acts-first" || this.holdsTempoThisRound(player));
+  }
+
+  holdsTempoThisRound(player) {
+    return !player.isBoss && this.players.some((other) => other.team !== player.team && this.turnOrder.includes(other.id) && actsBefore(this.turnOrder, player.id, other.id));
+  }
+
+  hasTempoAdvantage(fighter, opposing) {
+    if (!fighter?.tempo || fighter.isBoss || !opposing) return false;
+    if (tempoRule(this.definition).holder === "acts-first") return actsBefore(this.turnOrder, fighter.id, opposing.id);
+    return this.tempoSpeed(fighter) > this.tempoSpeed(opposing);
+  }
+
+  /** What Tempo gives one strike: an Attack's Power or a Defense's Guard, grown by the Speed lead where the rule says so. */
+  tempoAmount(fighter, opposing, use = "attack") {
+    return tempoBonus(tempoRule(this.definition), use, this.lockedSpeed(fighter) - this.lockedSpeed(opposing));
+  }
+
+  /** A fighter's Speed as Honor read it this round (its current Speed when Honor did not order it, e.g. a Boss stage swap). */
+  lockedSpeed(fighter) {
+    const locked = this.turnOrderSpeeds?.[fighter.id];
+    return Number.isFinite(locked) ? locked : this.tempoSpeed(fighter);
+  }
+
+  /** The Speed the Tempo comparison reads: current Speed (a Boss by its printed Speed). */
+  tempoSpeed(side) { return side.isBoss ? side.speed : this.currentSpeed(side); }
 
   // Current Speed (glossary): printed and Belt Speed, changes that last until Hide, timed Speed
   // statuses (a "next round" status counts once Honor activates it) and the static Speed of
@@ -2234,8 +2268,8 @@ export class Game {
     if (defenseCard) defender.turnStats.defenseCount = (defender.turnStats.defenseCount ?? 0) + 1;
 
     // What hears the spend may change what Tempo gives this strike (an optional seam; the First Printing has none).
-    const tempo = attackerTempo ? num(this.definition.turn.tempoAttackPower) + (this.attackTempoSpent?.(attacker, defender, card, zone) ?? 0) : 0; if (attackerTempo) attacker.tempo = false;
-    const tempoGuard = defenderTempo ? num(this.definition.turn.tempoDefenseGuard) : 0; if (defenderTempo) defender.tempo = false;
+    const tempo = attackerTempo ? this.tempoAmount(attacker, defender, "attack") + (this.attackTempoSpent?.(attacker, defender, card, zone) ?? 0) : 0; if (attackerTempo) attacker.tempo = false;
+    const tempoGuard = defenderTempo ? this.tempoAmount(defender, attacker, "guard") : 0; if (defenderTempo) defender.tempo = false;
     const reversalBonus = reversal ? this.consumeReversalBonus(attacker, defender) : 0;
     const standingAttackStatus = this.statusValue(attacker, "modifyAttackPower");
     // The defender's Character may answer the strike's modifiers (e.g. ignore or trim temporary bonuses).
@@ -3288,9 +3322,8 @@ export class Game {
     if (this.winner !== null || this.pendingChoice || this.phase !== "Honor") return false;
     this.sceneChangedThisRound = false;
     this.revealLocation();
-    for (const player of this.players) { if (player.hp > 0) this.gainXp(player, this.definition.progression.xpPerHonor, "honor"); player.effectUsage.turn = {}; player.tempo = this.tableOptions.tempo; player.practiceUsed = false; player.attackCount = 0; player.comboTriggeredRound = []; player.honorStats = { attacked: false, blocked: false }; this.startRoundStatuses(player); player.turnStats = { zones: new Set(), attacked: false, hit: false, blocked: false, damageTaken: 0, hitCount: 0, defenseCount: 0, incomingAttackCount: 0, kataCount: 0, focusGenerated: 0, playedDefenseSinceLastTurn: false, previousAttackHit: false, previousAttackBlocked: false, previousCardType: null, previousAttackTags: [], previousOpponentId: null, previousZone: null, flowDrawUsed: false, boughtCardThisTurn: false, boughtCardThisAscend: false, usedConsumableThisRound: false, consumableCount: 0, completedBeltExamThisRound: false, playsThisTurn: 0, attacksThisTurn: 0, beltCheckActionUsed: false }; }
-    const initiativeSpeed = (player) => this.trainingSpeed?.(player) ?? this.currentSpeed(player);
-    const living = this.players.filter((player) => player.hp > 0).sort((left, right) => initiativeSpeed(right) - initiativeSpeed(left) || this.seatTiebreak(left) - this.seatTiebreak(right)); this.turnOrder = living.map((player) => player.id); this.turnOrderPosition = 0; if (this.equipmentReadyMoment() === "honor") for (const player of this.players) this.readyExhaustedEquipment(player); if (this.turnOrder.length) { this.activePlayer = this.turnOrder[0]; this.startTurn(this.players[this.activePlayer]); } this.phase = "Initiate"; this.emit({ type: "honor", players: this.players.map((player) => ({ id: player.id, xp: player.xp })), turnOrder: [...this.turnOrder] }); this.presentQueuedChoice(); return true;
+    for (const player of this.players) { if (player.hp > 0) this.gainXp(player, this.definition.progression.xpPerHonor, "honor"); player.effectUsage.turn = {}; player.practiceUsed = false; player.attackCount = 0; player.comboTriggeredRound = []; player.honorStats = { attacked: false, blocked: false }; this.startRoundStatuses(player); player.turnStats = { zones: new Set(), attacked: false, hit: false, blocked: false, damageTaken: 0, hitCount: 0, defenseCount: 0, incomingAttackCount: 0, kataCount: 0, focusGenerated: 0, playedDefenseSinceLastTurn: false, previousAttackHit: false, previousAttackBlocked: false, previousCardType: null, previousAttackTags: [], previousOpponentId: null, previousZone: null, flowDrawUsed: false, boughtCardThisTurn: false, boughtCardThisAscend: false, usedConsumableThisRound: false, consumableCount: 0, completedBeltExamThisRound: false, playsThisTurn: 0, attacksThisTurn: 0, beltCheckActionUsed: false }; }
+    this.lockTurnOrder(); this.dealTempo(); this.turnOrderPosition = 0; if (this.equipmentReadyMoment() === "honor") for (const player of this.players) this.readyExhaustedEquipment(player); if (this.turnOrder.length) { this.activePlayer = this.turnOrder[0]; this.startTurn(this.players[this.activePlayer]); } this.phase = "Initiate"; this.emit({ type: "honor", players: this.players.map((player) => ({ id: player.id, xp: player.xp })), turnOrder: [...this.turnOrder] }); this.presentQueuedChoice(); return true;
   }
 
   clearCharacterMarks(player, prefix) { for (const key of Object.keys(player.characterMarks ?? {})) if (key.startsWith(prefix)) delete player.characterMarks[key]; }

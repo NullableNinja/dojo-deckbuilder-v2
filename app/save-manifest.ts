@@ -4,11 +4,11 @@
 // browser, `visit` is sessionStorage and ends with the tab), and a policy that says where a copy may travel:
 //
 //   career   - the career: merged with the career merge (largest of each counter, union of cards; nothing removed)
-//   progress - a mode's progress: travels in save files, the device mirror and the cloud; newest copy wins
+//   progress - a mode's progress: travels in save files and the cloud; newest copy wins
 //   setting  - a preference: travels like progress; newest copy wins
-//   device   - this device only: the save file and the mirror carry it, the cloud never does (matches in progress)
-//   internal - bookkeeping: never exported, mirrored or synced (the career's own backup, format number, stamps, prints)
-//   private  - secrets: never exported, mirrored, synced or shown (sign-in tokens)
+//   device   - this device only: the save file carries it, the cloud never does (matches in progress)
+//   internal - bookkeeping: never exported or synced (the career's own backup, format number, stamps, prints)
+//   private  - secrets: never exported, synced or shown (sign-in tokens)
 //
 // tests/save-manifest.test.mjs fails when the code uses a record name that is not listed here, and when a name that
 // has shipped disappears without a `renamedFrom` entry. That stops a repeat of Dec 3, when every record was renamed and
@@ -75,18 +75,20 @@ export const SAVE_RECORDS: readonly SaveRecordSpec[] = [
   ...local("setting", ["auto-style"], { family: true }),
   // Standing Orders for auto-continue on the Corporate Ladder, and the Watch or Brief view (app/ladder-orders.ts).
   ...local("setting", ["paper-fu-ladder-orders-v1"]),
-  ...local("device", ["paper-fu-mat-layout", "paper-fu-recent-searches-v1", "save-rescue-v1", "cloud-sync-v1", "paper-fu-celebrated-series-v1"]),
+  ...local("device", ["paper-fu-mat-layout", "paper-fu-recent-searches-v1", "cloud-sync-v1", "paper-fu-celebrated-series-v1"]),
   ...local("device", ["ddb-engine-duel", "ddb-field-match", "paper-fu-forge-draft-v2"], { heavy: true }),
   // A bout Auto finished while its player was away (its card waits), and the ledger that files each result once.
   ...local("device", ["auto-finished-v1", "filed-matches-v1"], { heavy: true }),
   ...local("internal", ["paper-fu-career-v1-backup", "paper-fu-career-v1-probe", "paper-fu-design-lab-v2", "save-format", "save-stamps", "save-prints", "paper-fu-cotd-v1"]),
+  // The pre-Dec-3 rescue's answer. The rescue was retired Dec 12; the name stays listed so a stale copy is never exported.
+  ...local("internal", ["save-rescue-v1"]),
   ...local("private", ["cloud-session-v1", "cloud-pkce-v1"]),
   ...visit([
     "paper-fu-launch-v1", "ddb-stale-build-retry-at", "ddb-ticket-toast", "fundamentals-file-seen",
     "paper-fu-quickstart-setup", "paper-fu-quickstart-step", "paper-fu-library-tab", "paper-fu-settings-tab",
     "paper-fu-collection-printing", "paper-fu-collection-tab", "paper-fu-forge-draft",
     "paper-fu-forge-desk-v2", "paper-fu-collection-filter", "paper-fu-pack-counter-series",
-    "dojo-backstory-chapter", "ddb-dev-service-worker-cleared", "save-rescue-toast", "live-bout-view",
+    "dojo-backstory-chapter", "ddb-dev-service-worker-cleared", "live-bout-view",
     // The Desk drawer the player had open (app/desk.tsx), for the rest of the visit.
     "desk-drawer",
     // The sign-in reminder has shown in this tab (it shows at most once per visit).
@@ -112,7 +114,7 @@ export const recordName = (key: string) => (key.startsWith(SAVE_PREFIX) ? key.sl
 
 /** Policies whose records carry a change time and travel between devices. */
 const SYNCED: ReadonlySet<SavePolicy> = new Set(["career", "progress", "setting"]);
-/** Policies a save file and the device mirror carry. Unknown names travel too, so nothing new is ever left behind. */
+/** Policies a save file carries. Unknown names travel too, so nothing new is ever left behind. */
 const EXPORTED: ReadonlySet<SavePolicy> = new Set(["career", "progress", "setting", "device"]);
 
 export const isSynced = (name: string) => SYNCED.has(recordSpec(name)?.policy ?? "device");

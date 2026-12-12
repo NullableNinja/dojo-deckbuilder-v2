@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { CARD_VARIANT, LIGHTING_CHOICES, accountStrip, meritLine, packsButton, photoStamp } from "../app/agent-card-model.ts";
+import { CARD_VARIANT, LIGHTING_CHOICES, accountStrip, packsButton, photoStamp } from "../app/agent-card-model.ts";
 
 test("the stamp on the photo says the account state at a glance", () => {
   assert.deepEqual(photoStamp("local", "off"), { word: "Saved here", kind: "local" });
@@ -23,9 +23,7 @@ test("the account strip leads to sign-in when signed out, to the account when on
   assert.equal(accountStrip("framed", "signed-out", null).goesTo, null, "no account buttons inside a frame");
 });
 
-test("the Merit line, Packs and Lighting read honestly, and no closed mode is named or shown", () => {
-  assert.equal(meritLine(1250, 8), "1,250 Merit to Level 8");
-  assert.equal(meritLine(null, null), "Top clearance");
+test("Packs and Lighting read honestly, and no closed mode is named or shown", () => {
   assert.equal(packsButton(1, false), null, "no Packs button at all while the Collection is closed");
   assert.deepEqual(packsButton(3, true), { label: "Packs", note: "3 ready" });
   assert.deepEqual(packsButton(0, true), { label: "Packs", note: "None waiting" });
@@ -49,5 +47,20 @@ test("the card is one renderer swap away from the owner's pick, and Settings is 
   assert.match(card, /<summary>Change your name<\/summary>\{props\.nameForm\}/, "the card hosts the change-name form");
   assert.match(card, /discriminatorFor\(agent\.agentSeed\)/, "the dealt handle's number");
   assert.doesNotMatch(card, /Accent/, "the read-only Accent row is gone");
-  assert.match(card, /<LevelMeter state=\{props\.career\} compact underHeading \/>/, "the Clearance meter is the shared one: Merit toward the level, the rest Merit only (decision 268)");
+  // The shared meter in its simple form (the owner, Dec 12): "265 / 450 Merit to Level 3", the bar and the next reward;
+  // what counts as Merit only is in the Merit term slip (tap "Merit"), not a standing line.
+  assert.match(card, /<LevelMeter state=\{props\.career\} simple \/>/);
+  assert.match(card, /\{props\.onWardrobe && <button type="button" className="agent-card-wardrobe" onClick=\{props\.onWardrobe\}>Wardrobe/, "the Wardrobe is one tap from the card");
+});
+
+test("the card's level block is the bar, \"265 / 450 Merit to Level 3\" and the next reward; Merit only lives in the Merit slip", () => {
+  const meter = readFileSync(new URL("../app/level-meter.tsx", import.meta.url), "utf8");
+  const simple = meter.slice(meter.indexOf("if (simple) return"), meter.indexOf("return <div className={`level-meter${compact"));
+  assert.match(simple, /<Term id="merit">Merit<\/Term> to Level \{progress\.level \+ 1\}/);
+  assert.doesNotMatch(simple, /meritOnlyNote|level-meter-only|toward level/, "no standing Merit-only line");
+  assert.match(simple, /Next reward/);
+  const manual = JSON.parse(readFileSync(new URL("../content/field-manual.json", import.meta.url), "utf8"));
+  const merit = JSON.stringify(manual).match(/"id":"merit","term":"Merit"[^}]*"meaning":"([^"]+)"/)[1];
+  assert.match(merit, /filed as Merit only/);
+  assert.match(merit, /still yours \(it fills Petty Cash\); it just does not move your Clearance Level/);
 });
