@@ -6,7 +6,7 @@
 // switch is off. Pure and framework-free, so Node walks every activity and every event kind.
 import { FORGE_FIVE_POLICY, FORGE_MARKET } from "./forge-five.ts";
 import { playsSecondPrintingPack } from "./editions.ts";
-import { cardRefinement, fighterCards, fighterCommendation, UPGRADE_RULES, type Workshop } from "./workshop.ts";
+import { cardRefinement, fighterCards, fighterCommendation, REPRINTED, UPGRADE_RULES, type Workshop } from "./workshop.ts";
 
 /** The seat the player plays in their own matches (app/quick-duel-table.tsx `humanSeats: [0]`). */
 export const PLAYER_SEAT = 0;
@@ -35,27 +35,22 @@ export function refinementRoom(table: UpgradeTable) {
   return Math.max(0, Math.min(UPGRADE_RULES.cardRefinement.maxPerMatch, FORGE_MARKET.maxCards - forged));
 }
 
+/** The printing a table deals (app/editions.ts): refined cards are carried only to a table of the refinements' printing. */
+const tablePrinting = (table: UpgradeTable, mode: string) => playsSecondPrintingPack({ table: table as { printing?: string }, mode }) ? "second-printing" : "first-printing";
+
 /**
  * The player's seat upgrades for a table: a commendation for each fighter they opened one for (the engine applies the
  * one whose fighter the seat plays), and their refined cards in the order they were refined, as many as the Market
- * has room for. Refinements are First Printing cards, so a Second Printing table carries the commendations only.
- * Null when there is nothing to carry.
+ * has room for. Refinements name cards of one printing (content/fighter-upgrades.json `cardRefinement.printing`, the
+ * Second Printing), so a table of any other printing carries the commendations only. Null when there is nothing to carry.
  */
-/**
- * Whether a refined card reaches any new match: refinements are applied on First Printing tables only (the Second
- * Printing engine does not take them yet), and since the switch (cut-over M11) no new match deals the First Printing.
- * The Workshop pauses new refinements while this is false.
- */
-export const REFINEMENTS_REACH_MATCHES = false;
-
 export function playerSeatUpgrades(profile: UpgradeProfile, table: UpgradeTable, mode = "quick-duel") {
-  const workshop = { v: 1 as const, grants: [], spends: [], ...profile };
+  const workshop = { v: REPRINTED, grants: [], spends: [], ...profile };
   const commendations = fighterCards().flatMap((fighter) => {
     const option = profile.commendations[fighter.catalogId] ? fighterCommendation(workshop, fighter.catalogId) : null;
     return option ? [{ character: fighter.catalogId, effect: option.effect }] : [];
   });
-  const firstPrinting = !playsSecondPrintingPack({ table: table as { printing?: string }, mode });
-  const refinements = !firstPrinting ? [] : profile.refinements.flatMap((record) => {
+  const refinements = tablePrinting(table, mode) !== UPGRADE_RULES.cardRefinement.printing ? [] : profile.refinements.flatMap((record) => {
     const refined = cardRefinement(workshop, record.catalogId);
     return refined ? [{ catalogId: refined.card.catalogId, stat: refined.option.stat, amount: refined.option.amount }] : [];
   }).slice(0, refinementRoom(table));

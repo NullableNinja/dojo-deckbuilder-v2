@@ -140,6 +140,10 @@ body:has(main.forge-page) { --pf-tour-chip-lift: calc(var(--pf-thumb-bar-space, 
 .forge-gold-label { color: var(--pf-muted); font: 800 11px/1.2 var(--pf-mono); letter-spacing: .1em; text-transform: uppercase; }
 [data-improved] .forge-gold-label { color: var(--pf-brass-text); }
 .forge-gold-arrow { color: var(--pf-brass-text); font: 400 28px/1 var(--pf-display); }
+/* The printed and improved faces of the card (app/forge-gold-stars.tsx RefineFaces): side by side on every width. */
+.forge-gold-faces { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px; max-width: 400px; }
+.forge-gold-faces .pf-face { width: 100%; }
+.forge-gold-faces .forge-gold-arrow { rotate: none; }
 .forge-gold-actions { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; }
 .forge-gold-spend { gap: 10px; min-height: 52px; color: var(--pf-ink); background: var(--pf-brass-soft); border: 2px solid var(--pf-brass); box-shadow: 4px 5px 0 var(--pf-brass); font: 400 19px/1.1 var(--pf-display); text-transform: uppercase; }
 .forge-gold-spend small { font: 800 11px/1.2 var(--pf-mono); }
