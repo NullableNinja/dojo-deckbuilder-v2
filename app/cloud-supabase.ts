@@ -8,7 +8,7 @@
 //     verifier is waiting and less than 15 minutes old.
 //   - The return address is fixed by the build (or this page's own address) and must also be on the project's
 //     allow-list, which pins it to the Pages site.
-//   - Tokens live in the storage adapter under a private record: never in a save file, the mirror or the cloud.
+//   - Tokens live in the storage adapter under a private record: never in a save file or the cloud.
 //     Signing out revokes the session with the service and removes them.
 //   - Only the anon key is used; row-level security limits every request to the signed-in player's own row.
 import type { CloudConfig } from "./cloud-config.ts";

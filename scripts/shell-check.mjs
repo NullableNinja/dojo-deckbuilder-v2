@@ -181,6 +181,9 @@ try {
       await page.goto(server.base + hash);
       await page.waitForSelector(".shell-tab--play");
       await page.waitForTimeout(200);
+      // A fresh profile's one-time "First match?" offer is a modal over the whole page on #play, so it covers PLAY by
+      // design. Decline it (Escape) when it has opened in time; the check is about the shell's own layers.
+      if (await page.locator("dialog.tour-offer[open]").count()) { await page.keyboard.press("Escape"); await page.waitForTimeout(150); }
       const hits = await covered();
       if (hits.length) failures.push(`${width} ${theme} ${hash}: PLAY covered at ${hits.join("; ")}`);
     }

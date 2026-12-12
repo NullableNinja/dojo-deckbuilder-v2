@@ -144,7 +144,7 @@ function QuickRow(props: FrontProps) {
   return <div className={`agent-card-quick${packs ? "" : " agent-card-quick--two"}`}>
     <button type="button" onClick={props.onSettings}><b>Settings</b><small>You · look · play</small></button>
     {packs && <button type="button" onClick={props.onPacks}><b>{packs.label}</b><small>{packs.note}</small></button>}
-    <button type="button" onClick={props.onSaves}><b>Saves</b><small>Backups</small></button>
+    <button type="button" onClick={props.onSaves}><b>Saves</b><small>File and code</small></button>
   </div>;
 }
 

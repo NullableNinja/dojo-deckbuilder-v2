@@ -1,6 +1,6 @@
 // "Install the app" in the Field Agent menu. Chrome and Edge offer an install prompt (beforeinstallprompt), which this
 // module keeps until the player asks; iPhone and iPad Safari have no prompt, so the menu explains Share, then Add to
-// Home Screen. An installed app is usually granted protected storage and is exempt from Safari's seven-day rule.
+// Home Screen.
 import { useSyncExternalStore } from "react";
 
 type InstallPromptEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: "accepted" | "dismissed" }> };
