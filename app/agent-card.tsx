@@ -11,7 +11,7 @@
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import { formatDiscriminator, discriminatorFor } from "./agent-name";
 import type { AgentIdentity } from "./agent-identity";
-import { accountStrip, LIGHTING_CHOICES, nextUnlockLine, packsButton, photoStamp, type CardVariant } from "./agent-card-model";
+import { accountStrip, LIGHTING_CHOICES, meritLine, packsButton, photoStamp, type CardVariant } from "./agent-card-model";
 import type { BadgeAccount } from "./agent-badge";
 import type { CareerState } from "./career";
 import type { CareerSummary } from "./career-summary";
@@ -32,8 +32,8 @@ export type AgentCardProps = {
   summary: CareerSummary | null;
   /** The career itself, for the shared Clearance meter (app/level-meter.tsx): Merit toward the level, the rest Merit only. */
   career: CareerState | null;
-  nextUnlock: { level: number; names: string[] } | null;
-  packsSealedAt: number | null;
+  /** Packs live in the Collection: while it is closed the card shows no Packs button at all. */
+  packsOpen: boolean;
   account: BadgeAccount;
   cloudState: CloudState;
   lastSynced: string | null;
@@ -43,7 +43,6 @@ export type AgentCardProps = {
   onPacks: () => void;
   onSaves: () => void;
   onAccount: (to: "sign-in" | "account") => void;
-  onSealedPacks: () => void;
   onClose: () => void;
   /** The change-name form (app/agent-name-form.tsx): roll a new handle or file your own. */
   nameForm?: ReactNode;
@@ -100,7 +99,7 @@ function FrontC(props: FrontProps) {
           <p>Clearance Level <b>{summary.level}</b> · {summary.diploma}</p>
           {/* The same meter as the Desk, Home and the Collection: Merit toward the level, with what counted as Merit only. */}
           {props.career && <LevelMeter state={props.career} compact underHeading />}
-          <p className="agent-card-small">{nextUnlockLine(props.nextUnlock)}</p>
+          <p className="agent-card-small">{meritLine(summary.nextLevel && summary.progress.next !== null ? summary.progress.next - summary.merit : null, summary.nextLevel?.level ?? null)}</p>
         </>}
       </div>
     </div>
@@ -127,12 +126,10 @@ function AccountStripButton(props: FrontProps) {
 }
 
 function QuickRow(props: FrontProps) {
-  const packs = packsButton(props.summary?.tickets ?? 0, props.packsSealedAt);
-  return <div className="agent-card-quick">
+  const packs = packsButton(props.summary?.tickets ?? 0, props.packsOpen);
+  return <div className={`agent-card-quick${packs ? "" : " agent-card-quick--two"}`}>
     <button type="button" onClick={props.onSettings}><b>Settings</b><small>You · look · play</small></button>
-    {packs.sealedAt !== null
-      ? <button type="button" className="is-sealed" onClick={props.onSealedPacks} aria-label={`Packs: open at Clearance Level ${packs.sealedAt}`}><b>{packs.label}</b><small>{packs.note}</small></button>
-      : <button type="button" onClick={props.onPacks}><b>{packs.label}</b><small>{packs.note}</small></button>}
+    {packs && <button type="button" onClick={props.onPacks}><b>{packs.label}</b><small>{packs.note}</small></button>}
     <button type="button" onClick={props.onSaves}><b>Saves</b><small>File and code</small></button>
   </div>;
 }

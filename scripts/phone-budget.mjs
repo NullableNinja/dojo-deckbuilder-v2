@@ -77,15 +77,34 @@ function measure() {
   };
 }
 
+/**
+ * Waits until the page holds still: fonts loaded, and the document's height unchanged for `quietMs` (late pieces such as
+ * Home's Card of the day, a note or lazy art land first). Gives up after `maxMs` and measures what is there.
+ */
+async function holdStill(page, quietMs = 700, maxMs = 8000) {
+  await page.evaluate(async ({ quietMs, maxMs }) => {
+    await document.fonts?.ready;
+    const started = performance.now();
+    let height = document.documentElement.scrollHeight;
+    let since = performance.now();
+    while (performance.now() - started < maxMs) {
+      await new Promise((done) => setTimeout(done, 100));
+      const now = document.documentElement.scrollHeight;
+      if (now !== height) { height = now; since = performance.now(); }
+      else if (performance.now() - since >= quietMs && [...document.images].every((image) => image.complete)) return;
+    }
+  }, { quietMs, maxMs });
+}
+
 async function settle(page) {
   await page.waitForSelector(".shell-top", { timeout: 15000 });
-  await page.waitForTimeout(350);
+  await holdStill(page);
   // Scroll once through the page so lazy art and late sections are in before measuring.
   await page.evaluate(async () => {
-    for (let y = 0; y < document.documentElement.scrollHeight; y += window.innerHeight) { window.scrollTo(0, y); await new Promise((done) => setTimeout(done, 40)); }
+    for (let y = 0; y < document.documentElement.scrollHeight; y += window.innerHeight) { window.scrollTo(0, y); await new Promise((done) => setTimeout(done, 60)); }
     window.scrollTo(0, 0);
   });
-  await page.waitForTimeout(150);
+  await holdStill(page);
 }
 
 const server = flag("--base") ? { base: flag("--base"), stop: () => {} } : await serve();
@@ -115,7 +134,7 @@ try {
       if (!tabs.length) { rows.push({ ...base, tab: null, ...(await page.evaluate(measure)) }); continue; }
       for (let index = 0; index < tabs.length; index += 1) {
         await page.locator(".view-stage .page-tabs-shell:not(.page-tabpanel *) > .page-tabs-bar [role=tab]").nth(index).click();
-        await page.waitForTimeout(250);
+        await holdStill(page, 400);
         rows.push({ ...base, tab: tabs[index], ...(await page.evaluate(measure)) });
       }
     } catch (error) {

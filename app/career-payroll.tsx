@@ -18,7 +18,7 @@ import type { FiledMatch } from "./match-filing";
 import { navigate } from "./routing";
 import { payrollSplitWords } from "./merit-split";
 import { paidTimeOffLineWords, timesheetExemptWords, timesheetLineWords } from "./timesheet-words";
-import { plural, rewardLabel, ticketActionLabel, titleCase } from "./career-labels";
+import { plural, rewardLabel, surpriseLabels, ticketActionLabel, titleCase } from "./career-labels";
 import { cardMotionDisabled } from "./card-motion";
 import { levelMeritOf, revealBeats, revealState, type RevealInput } from "./payroll-reveal";
 import { clearanceSplitWords } from "./clearance-words";
@@ -223,7 +223,8 @@ function FiledSlip({ payroll, motion, startDelay }: { payroll: Payroll; motion?:
     </div>}
     {levelled && <div className={`payroll-level-up${shown.levelUpShown ? (finished ? " is-filed" : " is-burst") : " is-pending"}`} role="status">
       <b>Clearance Level {payroll.levelAfter}</b>
-      <ul>{levelUps.flatMap((entry) => entry.rewards.map((reward, index) => <li key={`${entry.level}-${entry.bonus ?? 0}-${index}`} style={{ "--reward-index": index } as React.CSSProperties}>{rewardLabel(reward)}</li>))}</ul>
+      {/* The modes this opened stay unnamed here: the unlock reveal on Home shows them (app/mode-reveal.tsx). */}
+      <ul>{levelUps.flatMap((entry) => surpriseLabels(entry.rewards).map((label, index) => <li key={`${entry.level}-${entry.bonus ?? 0}-${index}`} style={{ "--reward-index": index } as React.CSSProperties}>{label}</li>))}</ul>
     </div>}
     {quarters.length > 0 && <div className="payroll-milestones" role="status">
       <b>Milestones</b>

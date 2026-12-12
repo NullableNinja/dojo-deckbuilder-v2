@@ -1,5 +1,5 @@
 import cardsJson from "./data/cards.json";
-import { searchSecondPrinting } from "./search-second-printing.ts";
+import { searchSecondPrinting, searchSecondPrintingSeries, secondPrintingSeriesOf, seriesShortName } from "./search-second-printing.ts";
 import { CANONICAL_RULES } from "./canonical-presentation";
 import type { SiteRoute } from "./routing";
 import { PLACES as SITE_PLACES, placeRoute } from "./site-navigation";
@@ -196,7 +196,7 @@ export function searchDojo(query: string): SearchResult[] {
     .map((card) => ({
       type: "card",
       title: card.name,
-      detail: `Second Printing · ${card.sourceCatalogId} · ${card.designType}`,
+      detail: `Second Printing · ${card.sourceCatalogId} · ${card.designType}${secondPrintingSeriesOf(card.sourceCatalogId) ? ` · ${secondPrintingSeriesOf(card.sourceCatalogId)} series` : ""}`,
       body: card.rulesText || `${card.name} ${card.designType}`,
       identifier: `second-printing/${card.sourceCatalogId}`,
       route: { page: "cards", edition: "second-printing", cardId: card.sourceCatalogId },
@@ -224,7 +224,17 @@ export function searchDojo(query: string): SearchResult[] {
     route: { page: "manual", tab: entry.tab, entry: entry.id },
   }));
 
-  return [...placeResults(term), ...cards, ...ruleResults(term), ...manual]
+  // Each Second Printing booster series is a place: the Pack Counter, where its packs are opened.
+  const series: SearchResult[] = searchSecondPrintingSeries(term).map((entry) => ({
+    type: "place",
+    title: seriesShortName(entry.name),
+    detail: `Booster series · ${entry.cards.length} cards · ${entry.tagline}`,
+    body: entry.description,
+    identifier: `series/${entry.id}`,
+    route: { page: "collection", tab: "packs" },
+  }));
+
+  return [...placeResults(term), ...series, ...cards, ...ruleResults(term), ...manual]
     .sort((a, b) => resultRank(a, term) - resultRank(b, term)
       || SEARCH_GROUP_ORDER.indexOf(a.type) - SEARCH_GROUP_ORDER.indexOf(b.type)
       || a.title.localeCompare(b.title));

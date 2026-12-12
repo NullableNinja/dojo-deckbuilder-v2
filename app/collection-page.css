@@ -72,6 +72,10 @@
   .series-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
   .series-card { display: grid; gap: 8px; padding: 14px; border: 1.5px solid var(--pf-line-strong); border-radius: 4px; background: var(--pf-surface-raised); }
   .series-card.is-locked { border-style: dashed; opacity: .8; }
+  /* A series' own tape colour (series.json look): a strip of its bag's tape along the card's top edge. Printed, so the
+     same in both themes; it is decoration only, the name and count carry the meaning. */
+  .series-card.has-look { position: relative; padding-top: 20px; }
+  .series-card.has-look::before { content: ""; position: absolute; top: -1px; left: 14px; width: 56px; height: 10px; background: var(--series-tape); transform: rotate(-2deg); box-shadow: 0 1px 0 rgba(0, 0, 0, .25); }
   .series-card.is-complete { border-color: var(--pf-brass); box-shadow: 4px 5px 0 var(--pf-brass); }
   .series-card h3 { margin: 0; font: 400 18px/1.1 var(--pf-display); }
   .series-card p { margin: 0; font-size: 13px; color: var(--pf-ink-soft); }

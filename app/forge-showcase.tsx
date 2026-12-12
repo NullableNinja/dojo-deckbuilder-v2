@@ -1,6 +1,7 @@
 // Where the Card Forge is found outside it: the "Your Forge Five" block on Home (after Orientation Day or a first
 // match) and the "Forged cards" tile on the Collection page. Both show a small gallery of the player's forged cards
 // (the Forge Five first) and lead into the Forge; #forge/binder opens the binder itself. Neither adds a navigation item.
+import { useModeAccess } from "./mode-gate";
 import type { CSSProperties } from "react";
 import { CardFace } from "./card-face";
 import { faceFor } from "./card-forge";
@@ -41,8 +42,10 @@ function ForgeGallery({ entries }: { entries: BinderEntry[] }) {
 export function useForgeFiveShown(oriented: boolean) {
   const { binder } = useShowcase();
   const career = useCareer().state;
+  const forgeClosed = useModeAccess().forMode("forge")?.open === false;
   const played = (career?.stats.wins ?? 0) + (career?.stats.losses ?? 0) > 0;
-  return oriented || played || binder.designs.length > 0;
+  // The Forge is a mode of its own: while it is closed Home says nothing of it (it arrives with the unlock reveal).
+  return !forgeClosed && (oriented || played || binder.designs.length > 0);
 }
 
 /** The Forge Five's folder-tab note on a phone's Home: slots filled of slots open. */
