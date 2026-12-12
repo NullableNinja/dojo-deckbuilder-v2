@@ -4,7 +4,6 @@
 // Gold Stars, then tickets, Foil Sheets and keepsakes. Fighters are then unmasked one by one (app/unlock-reveal.tsx).
 // Reduced motion: no stamp slam, no confetti, the same content at once. Presentation only.
 import { useEffect, useRef } from "react";
-import { createPortal } from "react-dom";
 import type { Reward } from "./career";
 import { modeName, rewardLabel } from "./career-labels";
 import { cardMotionDisabled } from "./card-motion";
@@ -13,6 +12,7 @@ import { PaperConfetti } from "./paper-confetti";
 import { playFoley } from "./paper-foley";
 import { navigate, type SiteRoute } from "./routing";
 import "./level-up-ceremony.css";
+import { LAYER, TopLayer } from "./top-layer";
 
 /** Where "Open it" goes for a newly opened mode: its own page, or Play for a format such as Boss Blitz. */
 function modeRoute(id: string): SiteRoute {
@@ -51,7 +51,7 @@ export function LevelUpCeremony({ level, rewards, motion, onDone }: { level: num
     return () => window.removeEventListener("keydown", onKey);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const open = (id: string) => { onDone(); navigate(modeRoute(id)); };
-  return createPortal(<div className={`level-up${still ? " is-still" : ""}`} role="dialog" aria-modal="true" aria-labelledby="level-up-title" onClick={(event) => { if (event.target === event.currentTarget) onDone(); }}>
+  return <TopLayer rank={LAYER.levelUp}><div className={`level-up${still ? " is-still" : ""}`} role="dialog" aria-modal="true" aria-labelledby="level-up-title" onClick={(event) => { if (event.target === event.currentTarget) onDone(); }}>
     {!still && <PaperConfetti seed={level * 97} count={70} mode="poppers" gold />}
     <section ref={paperRef} className="level-up-paper">
       <span className="level-up-seal" aria-hidden="true"><small>Clearance</small><b>{level}</b><small>Level</small></span>
@@ -65,5 +65,5 @@ export function LevelUpCeremony({ level, rewards, motion, onDone }: { level: num
       {rest.length > 0 && <ul className="level-up-rest">{rest.map((reward, index) => <li key={index}>{rewardLabel(reward)}</li>)}</ul>}
       <button type="button" ref={doneRef} className={`button ${modes.length ? "ghost" : "primary"} level-up-done`} onClick={onDone}>File it <span aria-hidden="true">→</span></button>
     </section>
-  </div>, document.body);
+  </div></TopLayer>;
 }

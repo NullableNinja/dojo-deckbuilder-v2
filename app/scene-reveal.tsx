@@ -3,8 +3,8 @@
 // touched; the parent decides when to show this and removes it via onDone.
 
 import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
 import { useShellHold } from "./shell-busy-hooks";
+import { LAYER, TopLayer } from "./top-layer";
 
 export type SceneRevealCard = { name: string; rulesText?: string | null; flavorText?: string | null; catalogId: string };
 
@@ -92,7 +92,7 @@ export function SceneReveal({ card, art, previousName, round, opening, targetSel
 
   const titleId = `scene-reveal-title-${card.catalogId}`;
   const ruleId = `scene-reveal-rule-${card.catalogId}`;
-  return createPortal(<div className={`scene-reveal${leaving ? " is-leaving" : ""}${reducedMotion ? " is-still" : ""}`} ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={titleId} aria-describedby={ruleId}>
+  return <TopLayer rank={LAYER.page}><div className={`scene-reveal${leaving ? " is-leaving" : ""}${reducedMotion ? " is-still" : ""}`} ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={titleId} aria-describedby={ruleId}>
     <div className="scene-reveal-backdrop" ref={backdropRef} aria-hidden="true" onMouseDown={dismiss}><span className="scene-reveal-burst" /></div>
     <div className="scene-reveal-stage">
       <div className="scene-reveal-card" ref={cardRef}>
@@ -108,5 +108,5 @@ export function SceneReveal({ card, art, previousName, round, opening, targetSel
         <small className="scene-reveal-hint" aria-hidden="true">The card files itself under Current Scene. Tap it there any time to reread.</small>
       </div>
     </div>
-  </div>, document.body);
+  </div></TopLayer>;
 }
