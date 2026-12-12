@@ -12,6 +12,12 @@
 import { topLevelRoute, type SitePage, type SiteRoute } from "./routing.ts";
 import { fieldTestSummary } from "./field-test-pitch.ts";
 
+/** The width where the Thumb Tabs bar becomes the desktop rail (app/shell.css). Below it (phones and tablets in
+ *  portrait) the site footer is not drawn, and the Desk carries its lines (the colophon) instead. */
+export const SHELL_RAIL_QUERY = "(min-width: 1100px)";
+/** The site footer's words. The footer holds no links; on a phone the same lines close the Desk. */
+export const COLOPHON = { motto: "Build your deck. Earn your belt. File the incident.", filing: "Filed with the Department. Probably correctly." } as const;
+
 export type ShellTab = "home" | "story" | "play" | "cards" | "desk";
 export type PlaceOwner = ShellTab | "agent";
 export type DeskDrawer = "play" | "today" | "collect" | "learn";
