@@ -167,7 +167,7 @@ export type Economy = {
   pendingKitChoices(state: CareerState): number;
   ownedCards(state: CareerState): Set<string>;
   /** The one-collection migration (cut-over M10): written and tested, run by the switch (M11). Idempotent. */
-  migrateToOneCollection(state: CareerState): { state: CareerState; summary: { already: boolean; added: string[]; foils: string[]; stamps: string[]; renamed: { catalogId: string; from: string; to: string }[] } };
+  migrateToOneCollection(state: CareerState): { state: CareerState; summary: { already: boolean; added: string[]; foils: string[]; stamps: string[]; series: string[]; renamed: { catalogId: string; from: string; to: string }[] } };
   seriesStatus(state: CareerState): SeriesStatus[];
   unlockedRoster(state: CareerState): { characters: Set<string>; bosses: Set<string> };
   editionUnlockLevel(edition: string): number | null;
@@ -294,6 +294,7 @@ export async function exportCode(state: CareerState) {
     ...(state.claimedSeries?.length ? { cs: state.claimedSeries } : {}), ...(state.purchases?.length ? { pu: state.purchases } : {}),
     ...(state.claimedQuarters?.length ? { q: state.claimedQuarters } : {}), ...(state.curveRevision ? { cv: state.curveRevision } : {}),
     ...(state.levelFloor ? { lf: state.levelFloor } : {}), ...(state.keptRoster?.length ? { kr: state.keptRoster } : {}), ...(state.modesUsed?.length ? { mu: state.modesUsed } : {}),
+    ...(state.collectionMigration ? { cm: state.collectionMigration } : {}),
   });
   const bytes = new TextEncoder().encode(payload);
   const [mode, body] = canCompress() ? ["z", await pipeBytes(bytes, new CompressionStream("deflate-raw"))] : ["j", bytes];
@@ -340,8 +341,16 @@ export async function parseCode(code: string): Promise<CareerState> {
     starterKits: data.k, opened: decodeCardSet((data.o ?? {}) as { bits?: Record<string, string>; loose?: string[] }), wallet: data.w,
     merit: data.m, meritOnly: data.mo, claimedLevels: data.l, bonusRewards: data.b, streak: data.st, stats: data.x, foils: data.f, usage: data.u,
     claimedSeries: data.cs, purchases: data.pu,
-    claimedQuarters: data.q, curveRevision: data.cv, levelFloor: data.lf, keptRoster: data.kr, modesUsed: data.mu,
+    claimedQuarters: data.q, curveRevision: data.cv, levelFloor: data.lf, keptRoster: data.kr, modesUsed: data.mu, collectionMigration: data.cm,
   });
+}
+
+/** A stored one-collection migration stamp, or null when there is none or it is unreadable. */
+function collectionMigrationOf(value: unknown): CareerState["collectionMigration"] | null {
+  const stamp = (value && typeof value === "object" ? value : null) as Record<string, unknown> | null;
+  const version = Math.floor(asNumber(stamp?.version));
+  if (!stamp || version < 1) return null;
+  return { version, added: Math.max(0, Math.floor(asNumber(stamp.added))), foils: Math.max(0, Math.floor(asNumber(stamp.foils))), renamed: Math.max(0, Math.floor(asNumber(stamp.renamed))) };
 }
 
 /** Fill in defaults so a stored or imported record always has the full shape. */
@@ -384,6 +393,8 @@ export function normalizeState(raw: Record<string, unknown>): CareerState {
     timesheet: readTimesheet(raw.timesheet, raw.capped) as TimesheetLedger,
     // A career from before Paid Time Off has nothing banked.
     ...(raw.pto ? { pto: readPaidTimeOff(raw.pto) } : {}),
+    // The one-collection migration's stamp survives every reload, so it never runs twice (it would add stamps again).
+    ...(collectionMigrationOf(raw.collectionMigration) ? { collectionMigration: collectionMigrationOf(raw.collectionMigration)! } : {}),
   };
 }
 

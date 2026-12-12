@@ -11,6 +11,8 @@ import type { PlayState } from "./why-chip.ts";
 import { CaseFileFace } from "./card-face-case-file";
 import { StandardFace } from "./card-face-standard";
 import { TwoFacesFace } from "./card-face-two-faces";
+import { CharacterCard } from "./character-card";
+import { familyOf } from "./card-frame.ts";
 import "./foil.css";
 import "./card-face.css";
 
@@ -36,7 +38,15 @@ export type CardFaceProps = {
   state?: PlayState;
 };
 
-export function CardFace({ card, finish: finishProp, size = "md", className = "", style, face: faceProp, print: printProp, stampKey, price = false, state }: CardFaceProps) {
+/** A fighter wears the character face (app/character-card.tsx) in the face this account picked; every other card, the faces below. */
+export function CardFace(props: CardFaceProps) {
+  const { card, face, className, style } = props;
+  return familyOf(card.designType) === "fighter"
+    ? <CharacterCard fighter={card as never} face={face} className={className} style={style} />
+    : <PlayingCardFace {...props} />;
+}
+
+function PlayingCardFace({ card, finish: finishProp, size = "md", className = "", style, face: faceProp, print: printProp, stampKey, price = false, state }: CardFaceProps) {
   const worn = useCardFace();
   const defaultPrint = useDefaultPrint();
   const look = useCardLook(stampKey);

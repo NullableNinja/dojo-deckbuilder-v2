@@ -70,6 +70,12 @@
 .workshop-tile b { font-family: var(--pf-mono); font-size: 16px; }
 .workshop-more { justify-self: start; }
 
+/* Upgrade a fighter: the fighter's character card (app/character-card.tsx) beside the choice. */
+.forge-fighter-pair { display: grid; grid-template-columns: minmax(150px, 240px) minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 520px) {
+  .forge-fighter-pair { grid-template-columns: 1fr; }
+  .forge-fighter-card { justify-self: center; width: min(100%, 240px); }
+}
 @media (max-width: 520px) {
   .workshop-section, .workshop-counter, .workshop-fighter { padding: 12px; }
   .workshop-counter > .workshop-stamp { min-width: 52px; min-height: 52px; font-size: 24px; }
