@@ -1,5 +1,5 @@
 import cardsJson from "./data/cards.json";
-import secondPrintingCollectible from "../content/editions/second-printing/collectible.json";
+import { searchSecondPrinting } from "./search-second-printing.ts";
 import { CANONICAL_RULES } from "./canonical-presentation";
 import type { SiteRoute } from "./routing";
 import { PLACES as SITE_PLACES, placeRoute } from "./site-navigation";
@@ -188,8 +188,6 @@ const placeResults = (term: string): SearchResult[] => PLACES
   .filter((place) => normalizeSearchQuery(`${place.title} ${place.keywords.join(" ")}`).includes(term))
   .map((place) => ({ type: "place", title: place.title, detail: place.detail, body: place.keywords.join(" "), identifier: place.title, route: place.route }));
 
-/** Second Printing cards for search (names and families; full rules load with the Card Library). */
-const SECOND_PRINTING_CARDS = (secondPrintingCollectible as unknown as { cards: { sourceCatalogId: string; name: string; designType: string }[] }).cards;
 
 export function searchDojo(query: string): SearchResult[] {
   const term = normalizeSearchQuery(query);
@@ -197,13 +195,12 @@ export function searchDojo(query: string): SearchResult[] {
 
   // The Second Printing is the Card Library's main catalog; its cards share catalog IDs with the First Printing, so each
   // result names its printing and opens that printing's tab.
-  const secondPrinting: SearchResult[] = SECOND_PRINTING_CARDS
-    .filter((card) => normalizeSearchQuery(`${card.sourceCatalogId} ${card.name} ${card.designType}`).includes(term))
+  const secondPrinting: SearchResult[] = searchSecondPrinting(term)
     .map((card) => ({
       type: "card",
       title: card.name,
       detail: `Second Printing · ${card.sourceCatalogId} · ${card.designType}`,
-      body: `${card.name} ${card.designType}`,
+      body: card.rulesText || `${card.name} ${card.designType}`,
       identifier: `second-printing/${card.sourceCatalogId}`,
       route: { page: "cards", edition: "second-printing", cardId: card.sourceCatalogId },
     }));
