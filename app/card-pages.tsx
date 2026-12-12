@@ -9,6 +9,6 @@ export function CardsPage({ cardId, edition, headerArt }: { cardId?: string; edi
   return <CardLibrary cardId={cardId} edition={edition} headerArt={headerArt} imageUrlFor={cardImageUrl} hasArt={hasCardArt} />;
 }
 
-export function CollectionRoute() {
-  return <CollectionPage art={COLLECTION_ART} />;
+export function CollectionRoute({ routeTab }: { routeTab?: string }) {
+  return <CollectionPage art={COLLECTION_ART} routeTab={routeTab} />;
 }

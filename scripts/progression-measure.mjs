@@ -47,6 +47,10 @@ export const SESSION = {
   // A typical day of play, and how the rest of it is split between the three open-from-the-start modes.
   minutesPerDay: 45,
   mix: { "quick-duel": 0.35, story: 0.35, ladder: 0.3 },
+  // Story Mode is finite chapter content (owner, Dec 12): about 320 bouts on a first play-through (Classic's 123 chapter
+  // bouts and about 200 board bouts, and Story v2's chapters). Its bouts are never charged to the Timesheet, so once
+  // they are done the player's Story time goes to Quick Duel.
+  storyBouts: 320,
 };
 
 /**
@@ -120,9 +124,15 @@ export function simulate(economy, { hours = 120, seed = 7, session = { ...SESSIO
       note();
     }
   };
+  let storyBouts = 0;
+  const quickDuel = (day) => { match(day); spend(autoMinutes(session.matchMinutes)); };
   const activity = {
-    "quick-duel": (day) => { match(day); spend(autoMinutes(session.matchMinutes)); },
-    story: (day) => { match(day, { event: "story-mode" }); spend(autoMinutes(session.matchMinutes) + session.storyBoardMinutes); },
+    "quick-duel": quickDuel,
+    story: (day) => {
+      if (storyBouts >= (session.storyBouts ?? Infinity)) { quickDuel(day); return; }
+      storyBouts += 1;
+      match(day, { event: "story-mode" }); spend(autoMinutes(session.matchMinutes) + session.storyBoardMinutes);
+    },
     ladder: ladderBout,
   };
   const awayHours = Math.max(0, Math.floor(24 - session.minutesPerDay / 60));

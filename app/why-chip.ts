@@ -1,17 +1,18 @@
-// Why a card can't be played right now (docs/card-faces-plan.md, section 2.9). An unplayable card keeps its art and
-// type colour; it drops a little in the fan and wears a why-chip: an ink tab of at most two words of at most eight
-// letters, from a fixed vocabulary. The lifted card says the same thing as a sentence, and the screen reader hears it.
-// The reasons come from what the mat already knows (whose turn it is, an open choice, the Focus to spend); every other
-// case says NOT NOW until the engine can answer "why not" itself (the plan's step 6, waiting on the owner). Pure.
+// Why a card can't be played right now (docs/card-faces-plan.md, section 2.9 and step 6). An unplayable card keeps its
+// art and type colour; it drops a little in the fan and wears a why-chip: an ink tab of at most two words of at most
+// eight letters, from a fixed vocabulary. The lifted card says the same thing as a sentence, and the screen reader
+// hears it. The reasons come from the engine's read-only query (engine/why-not.mjs); the words live in
+// content/why-chips.json. Pure.
+import words from "../content/why-chips.json" with { type: "json" };
+import { whyNotPlayableHand } from "../engine/why-not.mjs";
+
+/** A turn window a card is used in (engine/why-not.mjs `timing`). */
+export type WhyWindow = "Initiate" | "Yell" | "Ascend" | "Defense";
 
 export type WhyReason =
-  | { kind: "their-turn" }
   | { kind: "zone"; incoming: string }
-  | { kind: "initiate" }
-  | { kind: "focus" }
-  | { kind: "used" }
-  | { kind: "answer-first" }
-  | { kind: "not-now" };
+  | { kind: "timing"; window: WhyWindow }
+  | { kind: "their-turn" | "waiting" | "answer-first" | "react-first" | "no-target" | "restricted" | "cost" | "condition" | "used" | "focus" | "not-now" };
 export type WhyKind = WhyReason["kind"];
 
 /** A card's state in a match: playable, or not and why. Outside a match a face has no state. */
@@ -19,33 +20,22 @@ export type PlayState = { playable: true } | { playable: false; why: WhyReason }
 
 export const NOT_NOW: WhyReason = { kind: "not-now" };
 
+type Words = { chip: string; sentence: string };
+const REASONS = words.reasons as Record<Exclude<WhyKind, "timing">, Words>;
+const TIMING = words.timing as Record<WhyWindow, Words>;
+const wordsFor = (reason: WhyReason): Words => (reason.kind === "timing" ? TIMING[reason.window] : REASONS[reason.kind]) ?? REASONS["not-now"];
+const fill = (text: string, values: Record<string, string>) => text.replace(/\{(\w+)\}/g, (_, key: string) => values[key] ?? "");
+
 /** The chip's words. Each is at most two words of at most eight characters (tests/card-faces.test.mjs). */
 export function whyChip(reason: WhyReason): string {
-  switch (reason.kind) {
-    case "their-turn": return "THEIR TURN";
-    case "zone": return `NOT ${reason.incoming.toUpperCase()}`;
-    case "initiate": return "INITIATE";
-    case "focus": return "NEEDS FOCUS";
-    case "used": return "USED";
-    case "answer-first": return "ANSWER FIRST";
-    case "not-now": return "NOT NOW";
-  }
+  return fill(wordsFor(reason).chip, { incoming: reason.kind === "zone" ? reason.incoming : "" }).toUpperCase();
 }
 
 /** The lifted card's full sentence. `card` gives the zone and type in the card's own words (data, never an ID). */
-export function whySentence(reason: WhyReason, card: { designType: string; zone?: string | null }): string {
-  switch (reason.kind) {
-    case "their-turn": return "Can't play: it is your opponent's turn.";
-    case "zone": {
-      const blocks = card.zone && card.zone !== "—" ? `, and this ${card.designType} covers ${card.zone}` : "";
-      return `Can't play: the incoming strike is ${reason.incoming}${blocks}.`;
-    }
-    case "initiate": return "Can't play: you need initiative.";
-    case "focus": return "Can't play: you don't have enough Focus.";
-    case "used": return "Can't play: its once-per-turn limit is spent.";
-    case "answer-first": return "Can't play: answer the open choice first.";
-    case "not-now": return "Can't play this right now.";
-  }
+export function whySentence(reason: WhyReason, card: { designType?: string; zone?: string | null }): string {
+  if (reason.kind !== "zone") return wordsFor(reason).sentence;
+  const covers = card.zone && card.zone !== "—" ? fill(words.coversClause, { type: card.designType || "card", zone: card.zone }) : "";
+  return fill(wordsFor(reason).sentence, { incoming: reason.incoming, covers });
 }
 
 /** What a screen reader hears at the end of a card's name: "Playable now." or "Not playable now: their turn." */
@@ -55,14 +45,16 @@ export function stateSpeech(state: PlayState | undefined): string {
   return state.why.kind === "not-now" ? "Not playable now." : `Not playable now: ${whyChip(state.why).toLowerCase()}.`;
 }
 
-/** Facts the mat already has, with no rules knowledge: whose turn, an open choice to answer, the Focus to spend. */
-export type MatFacts = { yourTurn: boolean; answering: boolean; openChoice: boolean };
+/** Why a hand card can't be played: one lookup per card, from a single engine query for the whole hand. */
+export type HandWhy = (instanceId: string | undefined) => WhyReason;
 
-/** Why a hand card the engine did not offer can't be played, from the mat's own facts; anything else is NOT NOW. */
-export function handWhy(facts: MatFacts): WhyReason {
-  if (facts.openChoice) return { kind: "answer-first" };
-  if (!facts.yourTurn && !facts.answering) return { kind: "their-turn" };
-  return NOT_NOW;
+/**
+ * Why each card in this seat's hand can't be played, from the engine's read-only query (engine/why-not.mjs). A card
+ * the engine calls playable, or does not know, says NOT NOW: the chip shows only on a card the mat could not play.
+ */
+export function handReasons(game: unknown, seat: number): HandWhy {
+  const reasons = whyNotPlayableHand(game, seat) as Map<string, WhyReason | null>;
+  return (instanceId) => (instanceId ? reasons.get(instanceId) : null) ?? NOT_NOW;
 }
 
 /** Why a Market card can't be bought: its price is more than the Focus to spend, else NOT NOW. */

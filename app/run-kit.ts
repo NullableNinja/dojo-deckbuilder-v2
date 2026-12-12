@@ -36,6 +36,12 @@ const NAMES = new Map([...SECOND_CARDS, ...FIRST_CARDS].map((card) => [card.cata
 export const marketFor = (edition: Edition = "first-printing"): Card[] => edition === "second-printing" ? SECOND_MARKET : FIRST_MARKET;
 /** The Equipment a Locker Key may hand out in a printing. */
 export const equipmentFor = (edition: Edition = "first-printing"): Card[] => marketFor(edition).filter((card) => EQUIPMENT_SUBTYPES.includes(card.subtype));
+/**
+ * A card's printed name. The Second Printing reuses some First Printing catalog IDs for different cards, so a caller that
+ * knows its printing passes it (a Corporate Ladder run names cards from the printing it is dealt in).
+ */
+const NAMES_IN: Record<Edition, Map<string, string>> = { "first-printing": new Map(FIRST_CARDS.map((card) => [card.catalogId, card.name])), "second-printing": new Map(SECOND_CARDS.map((card) => [card.catalogId, card.name])) };
+export const cardNameIn = (catalogId: string, edition: Edition) => NAMES_IN[edition]?.get(catalogId) ?? NAMES.get(catalogId) ?? catalogId;
 export const cardName = (catalogId: string) => NAMES.get(catalogId) ?? catalogId;
 /** The Character cards (every fighter). */
 export const FIGHTERS = FIRST_CARDS.filter((card) => card.cardType === "Character").map((card) => card.catalogId);
@@ -71,7 +77,7 @@ export function boonsAllowed(kit: Pick<RunKit, "picks" | "removed" | "hp" | "max
 export function offerFor(kit: Pick<RunKit, "removed">, boon: Boon, rng: SeededRng, edition: Edition = "first-printing"): Offer {
   if (boon.id === "requisition") { const card = rng.pick(marketFor(edition))!; return { boon: boon.id, catalogId: card.catalogId, label: `Requisition: ${card.name}`, text: card.rulesText || "Add this card to your deck." }; }
   if (boon.id === "gear-up") { const card = rng.pick(equipmentFor(edition))!; return { boon: boon.id, catalogId: card.catalogId, label: `Locker Key: ${card.name}`, text: `Start every bout with ${card.name} equipped.` }; }
-  if (boon.id === "shred") { const id = rng.pick(shreddable(kit))!; return { boon: boon.id, catalogId: id, label: `Shredder: ${cardName(id)}`, text: `Remove one ${cardName(id)} from your deck for good.` }; }
+  if (boon.id === "shred") { const id = rng.pick(shreddable(kit))!; return { boon: boon.id, catalogId: id, label: `Shredder: ${cardNameIn(id, edition)}`, text: `Remove one ${cardNameIn(id, edition)} from your deck for good.` }; }
   return { boon: boon.id, label: boon.name, text: boon.text };
 }
 
@@ -156,16 +162,18 @@ export type Dealt = Omit<Effects, "card" | "equipment" | "shred" | "copy" | "gam
 
 const signed = (value: number) => (value > 0 ? `+${value}` : `−${Math.abs(value)}`);
 /** A choice's effects in words. */
-export function describeEffects(effects: Dealt): string {
+/** What dealt effects do, in words, naming cards from the printing dealt (`edition`, else either catalog). */
+export function describeEffects(effects: Dealt, edition?: Edition): string {
+  const name = (id: string) => (edition ? cardNameIn(id, edition) : cardName(id));
   const parts = [
     effects.hp ? `${signed(effects.hp)} HP` : "",
     effects.maxHp ? `${signed(effects.maxHp)} Max HP` : "",
     effects.focus ? `+${effects.focus} Focus at the start of each bout` : "",
     effects.spare ? `+${effects.spare} Spare Uniform` : "",
-    effects.card ? `Add ${cardName(effects.card)} to your deck` : "",
-    effects.equipment ? `Locker Key: ${cardName(effects.equipment)}` : "",
-    effects.shred ? `Shred one ${cardName(effects.shred)}` : "",
-    effects.gamble ? `${Math.round(effects.gamble.chance * 100)}% chance: ${describeEffects(effects.gamble.win)}. Otherwise: ${describeEffects(effects.gamble.lose)}` : "",
+    effects.card ? `Add ${name(effects.card)} to your deck` : "",
+    effects.equipment ? `Locker Key: ${name(effects.equipment)}` : "",
+    effects.shred ? `Shred one ${name(effects.shred)}` : "",
+    effects.gamble ? `${Math.round(effects.gamble.chance * 100)}% chance: ${describeEffects(effects.gamble.win, edition)}. Otherwise: ${describeEffects(effects.gamble.lose, edition)}` : "",
   ].filter(Boolean);
   return parts.length ? parts.join(" · ") : "Nothing happens";
 }
@@ -209,7 +217,8 @@ export function settleGamble(effects: Dealt, lucky: boolean): { effects: Dealt; 
 
 /**
  * File a bout's result into the kit. A win keeps the HP you ended on (at least 1) and patches up a share of what the
- * bout cost; a loss spends a Spare Uniform (back in at half HP) or knocks the run out.
+ * bout cost; a loss spends a Spare Uniform (back in at half HP, against an opponent who keeps the damage:
+ * app/spare-uniform.ts) or knocks the run out.
  */
 export function afterBout<K extends RunKit>(kit: K, { won, hpAfter }: { won: boolean; hpAfter: number }, rules: { winHealShareOfLost: number }): { kit: K; outcome: "won" | "spare" | "out" } {
   if (!won && (kit.spares ?? 0) > 0) return { kit: { ...kit, spares: (kit.spares ?? 0) - 1, hp: Math.ceil(kit.maxHp / 2) }, outcome: "spare" };

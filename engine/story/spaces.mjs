@@ -83,6 +83,14 @@ export function shopChoice(env, state, id) {
   return { kind: "choice", source: "space", space: "shop", tile: id, title: "Surplus Supply", text: "Prices in Receipts.", options: [...options, walkAway("Leave")] };
 }
 
+/** A Carbon challenge (a lap mutation's space, §3.5): an optional bout off the docket that pays a card pick. */
+function carbonChoice() {
+  return { kind: "choice", source: "space", space: "carbon", title: "Carbon challenge", text: "A carbon copy of a fighter wants a go. Optional: it is off the docket, and a loss costs HP, never the run.", options: [
+    { label: "Take the challenge", effects: [{ kind: "bout.now", bout: "carbon" }] },
+    walkAway("Not today"),
+  ] };
+}
+
 function treasureChoice(env, state) {
   const rng = nextRng(state, "offers");
   const deskItems = [...env.pkg.deskItems.values()].filter((item) => !item.liability && !state.deskItems.includes(item.id)).map((item) => item.id);
@@ -160,6 +168,7 @@ const LANDING = {
     return seen ? quietLanding(env, state, log, "storySeen", [{ kind: "xp", amount: xp.storySeen }]) : quietLanding(env, state, log, "storyLocked", [{ kind: "xp", amount: xp.storyLocked }]);
   },
   treasure: (env, state) => enqueue(state, treasureChoice(env, state)),
+  carbon: (env, state) => enqueue(state, carbonChoice()),
   hazard: (env, state, id) => enqueue(state, hazardChoice(env, tileOf(env, state, id))),
   crossroads: () => [{ kind: "token.add", token: "nudge" }],
   shortcut: (env, state, id) => enqueue(state, shortcutChoice(tileOf(env, state, id))),
@@ -196,6 +205,31 @@ export function passOver(env, state, id, log) {
   if (effects.length) { log.push({ kind: "pass", at: id }); applyEffects(env, state, effects, log); }
 }
 
+/** Log entries that changed a space (what a mutation is announced for). */
+const CHANGES = new Set(["plant", "swap", "transform", "restock", "door", "tileState"]);
+const changedSpaces = (entries) => entries.filter((entry) => CHANGES.has(entry.kind) && entry.at !== null).flatMap((entry) => entry.at ?? entry.tiles ?? []);
+
+/**
+ * The board changes as a lap begins (§3.5): the chapter's own mutations for this lap, then the package's lap mutations
+ * from lap 2 on. Each is announced (a `mutation` entry naming the spaces it changed, which the board stamps) only when it
+ * changed something: a shop with no stock does not "restock".
+ */
+function mutateBoard(env, state, log) {
+  const chapter = chapterOf(env, state);
+  const lap = state.lapsDone + 1;
+  const due = [
+    ...(chapter.laps?.mutations ?? []).filter((mutation) => mutation.onLap === lap),
+    ...(lap >= 2 && chapter.laps?.defaultMutations !== false ? env.pkg.rules.lapMutations ?? [] : []),
+  ];
+  for (const mutation of due) {
+    const entries = [];
+    applyEffects(env, state, mutation.effects, entries);
+    const spaces = changedSpaces(entries);
+    if (spaces.length) log.push({ kind: "mutation", label: mutation.label, spaces: [...new Set(spaces)] });
+    log.push(...entries);
+  }
+}
+
 /** Entering the Front Desk starts a lap: the lap bonus (twice on an exact landing), lap mutations and IOUs. */
 export function enterStart(env, state, log, { exact }) {
   state.lapsDone += 1;
@@ -209,7 +243,7 @@ export function enterStart(env, state, log, { exact }) {
     { label: `Heal ${heal}`, effects: [{ kind: "hp", amount: heal }] },
     { label: `+${xp} XP`, effects: [{ kind: "xp", amount: xp }] },
   ] });
-  for (const mutation of chapterOf(env, state).laps?.mutations ?? []) if (mutation.onLap === state.lapsDone + 1) { log.push({ kind: "mutation", label: mutation.label }); applyEffects(env, state, mutation.effects, log); }
+  mutateBoard(env, state, log);
   for (const [id, tile] of Object.entries(state.tiles)) if (tile.stock) state.tiles[id] = { ...tile, stock: null, bought: [] };
   settleIous(env, state, "lapStart", log);
 }
@@ -252,6 +286,7 @@ const LANDING_INFO = {
     return { ...(seen ? quietInfo(env, "storySeen", [{ kind: "xp", amount: xp.storySeen }]) : quietInfo(env, "storyLocked", [{ kind: "xp", amount: xp.storyLocked }])), seen, opensOnLap: stop?.opensOnLap ?? null };
   },
   treasure: (env) => ({ does: "pick", of: ["card", "deskItem"], effects: [{ kind: "receipts", amount: env.pkg.rules.receipts.treasure }] }),
+  carbon: () => ({ does: "choice", ...carbonChoice() }),
   hazard: (env, state, id) => ({ does: "choice", ...hazardChoice(env, tileOf(env, state, id)) }),
   crossroads: () => ({ does: "effects", effects: [{ kind: "token.add", token: "nudge" }] }),
   shortcut: (env, state, id) => ({ does: "choice", ...shortcutChoice(tileOf(env, state, id)), exit: tileOf(env, state, id).exit }),

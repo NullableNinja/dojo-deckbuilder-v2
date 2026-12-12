@@ -11,8 +11,8 @@ import { packsLockedAt } from "./mode-gate";
 import { navigate, type SiteRoute } from "./routing";
 import "./career-stamp.css";
 
-/** Where the one Dojo Record lives. */
-export const DOJO_RECORD_ROUTE: SiteRoute = { page: "collection" };
+/** Where the one Dojo Record lives: the Collection's Record tab. */
+export const DOJO_RECORD_ROUTE: SiteRoute = { page: "collection", tab: "record" };
 
 /** "4,200 Merit · 175 to Clearance Level 15", or the last line once the track ends. */
 export function stampLine(summary: Pick<CareerSummary, "merit" | "level" | "progress" | "nextLevel">) {
@@ -50,6 +50,6 @@ export function BoosterTicketNote() {
   if (!note) return null;
   const body = <><span className="ticket-note-punch" aria-hidden="true" /><span className="ticket-note-text"><b>{note.title}</b><small>{note.detail}</small></span>{note.action && <em>{note.action} <i aria-hidden="true">›</i></em>}</>;
   return note.action
-    ? <button type="button" className="ticket-note" onClick={() => navigate({ page: "collection" })}>{body}</button>
+    ? <button type="button" className="ticket-note" onClick={() => navigate({ page: "collection", tab: "packs" })}>{body}</button>
     : <p className="ticket-note is-sealed">{body}</p>;
 }

@@ -65,7 +65,8 @@ import { carePackageCardWords, carePackageOf, carePackageOn } from "./care-packa
 import { CarePackageMark, CarePackageNote, CarePackageReveal, CarePackageStamp } from "./care-package-parts";
 import { RefinedMark, refinedCardWords } from "./refined-mark";
 import { hasDigitalFace, liftedWhy, playStateOf, useBadgedFace, useHandCardSpeech } from "./phone-hand-card";
-import { handWhy, type WhyReason } from "./why-chip.ts";
+import { handReasons, type HandWhy, type WhyReason } from "./why-chip.ts";
+import { HAND_WINDOWS } from "../engine/why-not.mjs";
 import { usePaperToast } from "./paper-toast-context";
 import { AutoButton, AutoFinishedCard, AutoLogLines, AutoSeatLayer, AutoTakeOverBar, LeaveMatSheet, useAutoSeat } from "./auto-battle-ui";
 import { AUTO_WORDS, autoFightLog, autoStyleOf, beatAtSpeed } from "./auto-battle-controls.ts";
@@ -370,7 +371,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
   // While Auto plays the seat (app/auto-battle-ui.tsx), nothing on the mat is the player's to answer or play.
   const autoOn = Boolean(autoStyleOf(session, HUMAN));
   const pending = !autoOn && game.pendingChoice?.playerId === HUMAN ? game.pendingChoice : null;
-  const handChoice = pending && ["defense", "reaction", "reversal"].includes(pending.kind) ? pending : null;
+  const handChoice = pending && HAND_WINDOWS.includes(pending.kind) ? pending : null;
   const dialogChoice = pending && !handChoice ? pending : null;
   const legal = autoOn ? [] : session.legalFor(HUMAN);
   const pass = legal.find((action) => action.type === "pass");
@@ -717,7 +718,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     </section>
 
     <HandFan cards={human.hand} raised={handRaised} idle={phase === "player-initiate" && !human.hand.some(handCardEnabled)} answering={handChoice?.kind ?? null} heading={autoOn ? "Auto is playing it; press a card to read it." : handHeading(game, phase, handChoice, human)} selectedId={autoOn ? auto.pickId : selectedId} auto={autoOn} enabled={handCardEnabled} hintFor={(card) => handChoice ? answerHint(handChoice) : actionHint(primaryAction(legal, card))} previewFor={(card) => card.instanceId && handCardEnabled(card) ? previews.byCard[card.instanceId] ?? null : null} onPress={autoOn ? (card) => setInspected(card as MatCard) : pressHandCard} onHover={hoverHand} onInspect={setInspected} onToggle={toggleHand}
-      why={handWhy({ yourTurn: phase.startsWith("player-"), answering: Boolean(handChoice), openChoice: Boolean(game.pendingChoice && game.pendingChoice.playerId === HUMAN && !handChoice) })}
+      why={handReasons(game, HUMAN)}
       pill={autoOn && !over ? <AutoTakeOverBar auto={auto} variant="desk" /> : pill} />
 
     {/* Mat utilities float as small chips beside the hand toggle (wide screens) or after the mat (phones). */}
@@ -909,8 +910,8 @@ type HandFanProps = {
   onHover: (inside: boolean) => void;
   onInspect: (card: MatCard) => void;
   onToggle: () => void;
-  /** Why a card the engine did not offer can't be played now (app/why-chip.ts). */
-  why: WhyReason;
+  /** Why a card the engine did not offer can't be played now, by instance ID (engine/why-not.mjs via app/why-chip.ts). */
+  why: HandWhy;
   pill: ReactNode;
   /** Auto is playing the seat: the hand is dimmed, to read only, and the card Auto picked stands up. */
   auto?: boolean;
@@ -935,7 +936,7 @@ function HandFan({ cards, raised, idle, answering, heading, selectedId, enabled,
   return <section className={`qd-hand${raised ? " is-raised" : ""}${idle ? " is-idle" : ""}${answering ? ` is-answering is-answering--${answering}` : ""}${selectedId ? " has-selection" : ""}${auto ? " is-auto" : ""}`} aria-label="Your hand">
     <div className="qd-hand-fan-zone" data-pager-ignore="" onPointerEnter={(event) => event.pointerType === "mouse" && onHover(true)} onPointerLeave={(event) => event.pointerType === "mouse" && onHover(false)}>
       <ol className="qd-hand-fan" id="qd-hand-fan" aria-label={`Your hand, ${cards.length} card${cards.length === 1 ? "" : "s"}. ${heading}`} onKeyDown={moveFocus}>
-        {cards.map((card, index) => <HandCard key={card.instanceId} card={card} offset={index - middle} total={cards.length} selected={selectedId === card.instanceId} playable={enabled(card)} why={why} answer={Boolean(answering) && enabled(card)} hint={hintFor(card)} preview={previewFor(card)}
+        {cards.map((card, index) => <HandCard key={card.instanceId} card={card} offset={index - middle} total={cards.length} selected={selectedId === card.instanceId} playable={enabled(card)} why={why(card.instanceId)} answer={Boolean(answering) && enabled(card)} hint={hintFor(card)} preview={previewFor(card)}
           auto={auto} onPress={() => onPress(card)} onInspect={() => onInspect(card)} />)}
       </ol>
     </div>

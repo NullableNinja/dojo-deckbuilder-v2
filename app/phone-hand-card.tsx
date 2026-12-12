@@ -49,7 +49,7 @@ export function useHandCardSpeech(card: EngineCard, state: PlayState) {
   return faceSpeech(face, faceModel(face, program)).replace(/\.$/, "");
 }
 
-/** The play state the face shows: playable, or not and why (the mat's own facts; NOT NOW otherwise). */
+/** The play state the face shows: playable, or not and why (the engine's reason, engine/why-not.mjs). */
 export const playStateOf = (playable: boolean, why: WhyReason): PlayState => playable ? { playable: true } : { playable: false, why };
 
 /** The sentence the lifted card shows when it can't be played. */

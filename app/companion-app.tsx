@@ -1,6 +1,6 @@
 "use client";
 
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ComponentProps, type CSSProperties, type MouseEvent as ReactMouseEvent } from "react";
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentProps, type CSSProperties, type MouseEvent as ReactMouseEvent } from "react";
 import { lazyWithRetry } from "./lazy-with-retry";
 import { AVATAR_IMAGES } from "./avatar-catalog";
 import headerCardsUrl from "./assets/art/cards-archive-v3.webp";
@@ -22,12 +22,10 @@ import { newAgentSeed } from "./agent-name.ts";
 import { homeHero, type HomeHero } from "./home-hero";
 import { usePersonnel } from "./personnel";
 import { storyModeStatus } from "./story-mode-status";
-import { BulletinBoard } from "./bulletin-board";
 import { applyCosmetics, equipped } from "./cosmetics";
 import "./cosmetics.css";
 import { launchOrientation, orientationStatus, skipOrientation } from "./orientation-launch";
 import { CareerBand, useCareerSummary } from "./career-ui";
-import { SeriesCelebrationHost } from "./series-celebration-host";
 import { classicPage, isClassicStory, navigate, readRoute, replaceRoute, subscribeToRoute, topLevelRoute, type SitePage, type SiteRoute, type StoryActId } from "./routing";
 import { COLOPHON, PLACES, SHELL_RAIL_QUERY, pageLabel, type Place } from "./site-navigation";
 import type { DeskLive } from "./desk";
@@ -111,15 +109,23 @@ const prefetchDesk = () => {
 // Home's lower half on a phone (the Dojo Record line and the Bulletin · Card of the day · Forge Five folder) draws card
 // faces and reads the Forge: one chunk of its own, like the stacked Home's card panels (docs/performance-audit.md).
 const loadHomeFolder = () => import("./home-folder");
-const LazyHomeRecordStamp = lazyWithRetry(() => loadHomeFolder().then((module) => ({ default: module.HomeRecordStamp })));
+const LazyHomeRecord = lazyWithRetry(() => loadHomeFolder().then((module) => ({ default: module.HomeRecord })));
 const LazyHomeLowerFolder = lazyWithRetry(() => loadHomeFolder().then((module) => ({ default: module.HomeLowerFolder })));
-const HomeRecordStamp = () => <Suspense fallback={null}><LazyHomeRecordStamp /></Suspense>;
+const HomeRecord = () => <Suspense fallback={null}><LazyHomeRecord /></Suspense>;
 const HomeLowerFolder = (props: { oriented: boolean; onBrowse: () => void }) => <Suspense fallback={null}><LazyHomeLowerFolder {...props} /></Suspense>;
 // The Field Agent ID card and its back (the Badge Office) open on a tap: their own chunk, fetched right after first paint.
 const LazyAgentCard = lazyWithRetry(() => import("./agent-card").then((module) => ({ default: module.AgentCard })));
 const LazyBadgeOffice = lazyWithRetry(() => import("./badge-office-view").then((module) => ({ default: module.BadgeOffice })));
 const AgentCard = (props: ComponentProps<typeof LazyAgentCard>) => <Suspense fallback={null}><LazyAgentCard {...props} /></Suspense>;
 const BadgeOffice = (props: ComponentProps<typeof LazyBadgeOffice>) => <Suspense fallback={null}><LazyBadgeOffice {...props} /></Suspense>;
+// The page-wide series celebration (certificates, confetti) waits for a completed series: its own chunk, mounted right
+// after first paint.
+const LazySeriesCelebrationHost = lazyWithRetry(() => import("./series-celebration-host").then((module) => ({ default: module.SeriesCelebrationHost })));
+const SeriesCelebrationHost = () => <Suspense fallback={null}><LazySeriesCelebrationHost /></Suspense>;
+// The stacked Home's Department Bulletin (wide screens) carries the Kata Problem sets and the fighters' rivalries for its
+// notices: its own chunk, below the fold, like the card panels beside it.
+const LazyBulletinBoard = lazyWithRetry(() => import("./bulletin-board").then((module) => ({ default: module.BulletinBoard })));
+const BulletinBoard = () => <Suspense fallback={null}><LazyBulletinBoard /></Suspense>;
 const MatLoading = () => <div className="mat-loading" role="status"><b>Unfolding the mat…</b><span>Filing your fighter paperwork.</span></div>;
 /** The Card Forge's own words while its page loads (the mat's would promise a match). */
 /** A reference page's words while its file loads. */
@@ -314,7 +320,7 @@ function HomeView({ goTo, displayName, avatar }: { goTo: (view: ViewId) => void;
 
     {/* Phones: the Dojo Record said once as one line, then one small folder (docs/design/pages/pages-plan.md, M9). */}
     {compact ? <>
-      <HomeRecordStamp />
+      <HomeRecord />
       <HomeLowerFolder oriented={oriented} onBrowse={() => goTo("cards")} />
     </> : <>
       <TodayChecklist />
@@ -346,6 +352,17 @@ function InstallAppRow() {
   if (offer === "prompt") return <button type="button" className="agent-card-link" onClick={() => { void promptInstall(); }}>Install the app <small>Keeps your save safer on this device</small> <span aria-hidden="true">↓</span></button>;
   if (offer === "ios") return <p className="agent-card-note">Install the app: tap Share, then <b>Add to Home Screen</b>. It keeps your save safer on this device.</p>;
   return null;
+}
+
+/**
+ * The control focus returns to when the Desk closes: the one that opened it, when that can hold focus (not the page body,
+ * as after "/" with nothing focused, and not something hidden); else the Desk tab that is on screen (the bar's or the
+ * rail's, or the pull tab in a match).
+ */
+function deskReturnTarget(opener: HTMLElement | null): HTMLElement | null {
+  const shown = (element: HTMLElement | null) => Boolean(element && element.isConnected && element !== document.body && element.getClientRects().length > 0);
+  if (shown(opener)) return opener;
+  return [...document.querySelectorAll<HTMLElement>(".shell-tab--desk, .shell-match-tab")].find(shown) ?? null;
 }
 
 export default function CompanionApp() {
@@ -432,12 +449,21 @@ export default function CompanionApp() {
     setOfficeAction(action);
     setUserMenuOpen(true);
   }, []);
+  // Where focus goes when the Desk closes: set by closeDesk, taken by the effect below once the Desk has left the page
+  // (the same commit, never a later frame, so no check or slow phone sees focus stranded on the page body).
+  const deskFocusReturn = useRef<HTMLElement | null>(null);
   const closeDesk = useCallback((restoreFocus = true) => {
     setDesk(null);
     const opener = deskOpenerRef.current;
     deskOpenerRef.current = null;
-    if (restoreFocus) window.requestAnimationFrame(() => (opener?.isConnected ? opener : document.querySelector<HTMLElement>(".shell-tab--desk, .shell-match-tab"))?.focus({ preventScroll: true }));
+    deskFocusReturn.current = restoreFocus ? deskReturnTarget(opener) : null;
   }, []);
+  useLayoutEffect(() => {
+    if (desk || !deskFocusReturn.current) return;
+    const target = deskFocusReturn.current.isConnected ? deskFocusReturn.current : deskReturnTarget(null);
+    deskFocusReturn.current = null;
+    target?.focus({ preventScroll: true });
+  }, [desk]);
   const openDesk = useCallback((opener: HTMLElement | null, search: boolean) => {
     if (!deskOpenerRef.current) deskOpenerRef.current = opener;
     setUserMenuOpen(false);
@@ -622,7 +648,7 @@ export default function CompanionApp() {
     {/* Sparring reports played while you were out, and the sheet that picks who trains (docs/offline-play.md). */}
     <Suspense fallback={null}><AwayLane quiet={route.page === "playtest"} /></Suspense>
     {desk && <Suspense fallback={null}><Desk route={route} focusSearch={desk.search} live={deskLive} summary={careerSummary} sealOf={sealOf} onNavigate={goRoute} onClose={closeDesk} onSignIn={cloudEnabled && !framedPage() && !cloudSignedIn ? () => openCard("back") : undefined} /></Suspense>}
-    <div key={routeKey} className="view-stage"><ModeGate route={route}>{route.page === "home" && <HomeView goTo={goTo} displayName={agent.displayName} avatar={avatar} />}{route.page === "playtest" && <Suspense fallback={<MatLoading />}><PlaytestView goTo={goTo} /></Suspense>}{route.page === "quickstart" && <Suspense fallback={<PageLoading />}><QuickStartView goTo={goTo} /></Suspense>}{route.page === "story" && <Suspense fallback={<PageLoading />}><BackstoryView goTo={goTo} /></Suspense>}{route.page === "rules" && <Suspense fallback={<PageLoading />}><RulesReader initialChapterId={route.chapterId ?? ""} initialSectionId={route.sectionId ?? ""} headerArt={headerRulesUrl} /></Suspense>}{route.page === "cards" && <Suspense fallback={<PageLoading />}><CardsPage cardId={route.cardId} edition={libraryEditionFor(route)} headerArt={headerCardsUrl} /></Suspense>}{route.page === "collection" && <Suspense fallback={<PageLoading />}><CollectionPage /></Suspense>}{route.page === "daily" && <Suspense fallback={<MatLoading />}><DailyBoutPage /></Suspense>}{route.page === "replay" && <Suspense fallback={<MatLoading />}><ReplayPage code={route.code} /></Suspense>}{route.page === "duel" && <Suspense fallback={<MatLoading />}><FriendsPage code={route.code} /></Suspense>}{route.page === "kata" && <Suspense fallback={<MatLoading />}><KataPage edition={route.edition} /></Suspense>}{route.page === "fieldtest" && <Suspense fallback={<MatLoading />}><FieldTestPage /></Suspense>}{route.page === "forge" && <Suspense fallback={<ForgeLoading />}><CardForgePage route={route} /></Suspense>}{route.page === "personnel" && <Suspense fallback={<MatLoading />}><PersonnelPage fighterId={route.fighterId} /></Suspense>}{route.page === "campaigns" && <Suspense fallback={<MatLoading />}>{isClassicStory(route.story) ? <StoryModePage act={route.story.act} view={classicPage(route.story.view)} fighter={route.story.fighter} /> : <SagaHome board={route.story.view === "board"} />}</Suspense>}{route.page === "cases" && <Suspense fallback={<MatLoading />}><CasesPage /></Suspense>}{route.page === "jobs" && <Suspense fallback={<MatLoading />}><JobBoardPage /></Suspense>}{route.page === "fundamentals" && <Suspense fallback={<MatLoading />}><FundamentalsPage /></Suspense>}{route.page === "review" && <Suspense fallback={<MatLoading />}><ReviewPage /></Suspense>}{route.page === "rulings" && <Suspense fallback={<PageLoading />}><RulingsView initialTab={route.tab ?? "official"} initialQuery={route.query ?? ""} /></Suspense>}{route.page === "glossary" && <Suspense fallback={<PageLoading />}><GlossaryPage initialQuery={route.term ?? ""} headerArt={headerGlossaryUrl} /></Suspense>}{route.page === "lab" && DesignLab && <Suspense fallback={null}><DesignLab theme={theme} onToggleTheme={toggleTheme} onToast={pushToast} /></Suspense>}{(route.page === "settings" || route.page === "save") && <Suspense fallback={<PageLoading />}><SettingsPage saveCode={route.page === "save" ? route.code : undefined} openSaves={route.page === "save"} theme={theme} themeChoice={themeChoice} onThemeChoice={chooseTheme} accent={accent} agent={agent} onRename={renameAgent} onRollName={rollAgentName} avatar={avatar} presentationPreferences={presentationPreferences} onPresentationPreferencesChange={changePresentationPreferences} onAccentChange={(next) => { setAccent(next); pushToast({ kind: "stamp", eyebrow: "Personal settings", title: `${next.toLocaleUpperCase()} accent filed`, message: "The whole website has received the memo.", duration: 2800 }); }} onAvatarChange={(next) => { setAvatar(next); pushToast({ kind: "stamp", eyebrow: "Personal settings", title: "Avatar filed", message: "The new field agent has been cleared for the dojo.", duration: 2800 }); }} onToast={pushToast} /></Suspense>}{route.page === "search" && <Suspense fallback={<PageLoading />}><SearchPage query={route.query ?? ""} /></Suspense>}</ModeGate></div>
+    <div key={routeKey} className="view-stage"><ModeGate route={route}>{route.page === "home" && <HomeView goTo={goTo} displayName={agent.displayName} avatar={avatar} />}{route.page === "playtest" && <Suspense fallback={<MatLoading />}><PlaytestView goTo={goTo} /></Suspense>}{route.page === "quickstart" && <Suspense fallback={<PageLoading />}><QuickStartView goTo={goTo} /></Suspense>}{route.page === "story" && <Suspense fallback={<PageLoading />}><BackstoryView goTo={goTo} /></Suspense>}{route.page === "rules" && <Suspense fallback={<PageLoading />}><RulesReader initialChapterId={route.chapterId ?? ""} initialSectionId={route.sectionId ?? ""} headerArt={headerRulesUrl} /></Suspense>}{route.page === "cards" && <Suspense fallback={<PageLoading />}><CardsPage cardId={route.cardId} edition={libraryEditionFor(route)} headerArt={headerCardsUrl} /></Suspense>}{route.page === "collection" && <Suspense fallback={<PageLoading />}><CollectionPage routeTab={route.tab} /></Suspense>}{route.page === "daily" && <Suspense fallback={<MatLoading />}><DailyBoutPage /></Suspense>}{route.page === "replay" && <Suspense fallback={<MatLoading />}><ReplayPage code={route.code} /></Suspense>}{route.page === "duel" && <Suspense fallback={<MatLoading />}><FriendsPage code={route.code} /></Suspense>}{route.page === "kata" && <Suspense fallback={<MatLoading />}><KataPage edition={route.edition} routeTab={route.tab} /></Suspense>}{route.page === "fieldtest" && <Suspense fallback={<MatLoading />}><FieldTestPage /></Suspense>}{route.page === "forge" && <Suspense fallback={<ForgeLoading />}><CardForgePage route={route} /></Suspense>}{route.page === "personnel" && <Suspense fallback={<MatLoading />}><PersonnelPage fighterId={route.fighterId} routeTab={route.tab} /></Suspense>}{route.page === "campaigns" && <Suspense fallback={<MatLoading />}>{isClassicStory(route.story) ? <StoryModePage act={route.story.act} view={classicPage(route.story.view)} fighter={route.story.fighter} /> : <SagaHome board={route.story.view === "board"} ledger={route.story.view === "ledger"} />}</Suspense>}{route.page === "cases" && <Suspense fallback={<MatLoading />}><CasesPage /></Suspense>}{route.page === "jobs" && <Suspense fallback={<MatLoading />}><JobBoardPage /></Suspense>}{route.page === "fundamentals" && <Suspense fallback={<MatLoading />}><FundamentalsPage /></Suspense>}{route.page === "review" && <Suspense fallback={<MatLoading />}><ReviewPage /></Suspense>}{route.page === "rulings" && <Suspense fallback={<PageLoading />}><RulingsView initialTab={route.tab ?? "official"} initialQuery={route.query ?? ""} /></Suspense>}{route.page === "glossary" && <Suspense fallback={<PageLoading />}><GlossaryPage initialQuery={route.term ?? ""} headerArt={headerGlossaryUrl} /></Suspense>}{route.page === "lab" && DesignLab && <Suspense fallback={null}><DesignLab theme={theme} onToggleTheme={toggleTheme} onToast={pushToast} /></Suspense>}{(route.page === "settings" || route.page === "save") && <Suspense fallback={<PageLoading />}><SettingsPage saveCode={route.page === "save" ? route.code : undefined} openSaves={route.page === "save"} theme={theme} themeChoice={themeChoice} onThemeChoice={chooseTheme} accent={accent} agent={agent} onRename={renameAgent} onRollName={rollAgentName} avatar={avatar} presentationPreferences={presentationPreferences} onPresentationPreferencesChange={changePresentationPreferences} onAccentChange={(next) => { setAccent(next); pushToast({ kind: "stamp", eyebrow: "Personal settings", title: `${next.toLocaleUpperCase()} accent filed`, message: "The whole website has received the memo.", duration: 2800 }); }} onAvatarChange={(next) => { setAvatar(next); pushToast({ kind: "stamp", eyebrow: "Personal settings", title: "Avatar filed", message: "The new field agent has been cleared for the dojo.", duration: 2800 }); }} onToast={pushToast} /></Suspense>}{route.page === "search" && <Suspense fallback={<PageLoading />}><SearchPage query={route.query ?? ""} /></Suspense>}</ModeGate></div>
     {!shellMatch && <ShellBar route={route} deskOpen={deskOpen} brand={<BrandMark />} summary={careerSummary} onNavigate={goRoute} onDesk={toggleDesk} onSearch={openDeskSearch} sealedAt={(page) => { const lock = modeAccessNow.forPage(page); return lock && !lock.open ? lock.level : null; }} />}
     {footer && <footer className="site-footer"><div className="shell footer-inner"><div className="brand footer-brand"><BrandMark /><span><b>DOJO</b><em>PAPER-FU // DECKBUILDER</em></span></div><p>{COLOPHON.motto}</p><span>{COLOPHON.filing}</span></div></footer>}
     {scrollProgress > .2 && !(route.page === "campaigns" && !isClassicStory(route.story)) && <button className="back-to-top" onClick={() => window.scrollTo({ top: 0, behavior: paperScrollBehavior() })} aria-label="Back to top"><span aria-hidden="true">↑</span><b>Top</b></button>}
