@@ -1,4 +1,5 @@
 import cardsJson from "./data/cards.json";
+import { SUPPORT_URL } from "./support";
 import { searchSecondPrinting, searchSecondPrintingSeries, secondPrintingSeriesOf, seriesShortName } from "./search-second-printing.ts";
 // The rulebook itself, not app/canonical-presentation.ts (which also reads the card database for its starter examples).
 import CANONICAL_RULES from "./data/rules.json";
@@ -158,6 +159,9 @@ const PLACES: Place[] = [
   })),
   { title: "The Night Book", detail: "Story Mode · every scene you have seen, to replay", keywords: ["night book", "scenes", "replay a scene"], route: { page: "campaigns", story: { view: "night-book" } } },
   { title: "The Renewal Hearing", detail: "Story Mode · the finale", keywords: ["renewal hearing", "hearing", "finale"], route: { page: "campaigns", story: { view: "hearing" } } },
+  // Supporting the game (app/support.ts): found by the words players use, it opens the Field Manual's About note, which
+  // carries the link. Only while a support page is set.
+  ...(SUPPORT_URL ? [{ title: "Buy the dojo a coffee", detail: "Paper-Fu is free: support it on Buy Me a Coffee", keywords: ["coffee", "buy me a coffee", "support", "donate", "donation", "tip", "tip jar"], route: { page: "manual" } as SiteRoute }] : []),
 ];
 const placeResults = (term: string): SearchResult[] => PLACES
   .filter((place) => normalizeSearchQuery(`${place.title} ${place.keywords.join(" ")}`).includes(term))

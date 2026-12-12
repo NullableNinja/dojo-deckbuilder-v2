@@ -2,10 +2,9 @@
 // state with the Paper-Fu mat, offers the human seat its legal actions and choices, and lets the
 // computer seat play through EngineSession. No rules live here.
 import { carriedUpgrades } from "./workshop-table";
-import { PagerSteps, usePager } from "./page-tabs";
 import { Suspense, useEffect, useMemo, useRef, useState, type CSSProperties, type DragEvent, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { lazyWithRetry } from "./lazy-with-retry";
-import { eventLabel, eventQuickReturn, eventReturn, eventReturnHash, type EventReturn } from "./match-events";
+import { eventLabel, eventReturn, eventReturnHash } from "./match-events";
 import { storyModeStatus } from "./story-mode-status";
 import { artistUrl, locationVariant, facingProps, fighterIllustrationUrl, hasLocationBackdrop, locationBackdropUrl, locationTheme, presentationSlug } from "./card-art";
 import { cardMotionDisabled } from "./card-motion";
@@ -14,12 +13,10 @@ import { useCardMotion } from "./use-card-motion";
 import type { EngineCard } from "./clash-engine.ts";
 import { sessionCardName, tableCardName, type CardNameSource } from "./session-card-name.ts";
 import { EngineSession, type TableOptions, type EngineAction, type EngineGame, type EnginePending, type EngineSeat, type SavedSession } from "./engine-session.ts";
-import { ascendStations, choicePrompt, choiceTitle, comboLimit, draftSheet, offersCombosAtAscend, standingOfferSheet, fightLog, fightLogEntries, findInstance, knownCombos, incomingAttack, latestExchange, livePreviews, matPhase, reasonLabel, seatStats, statusLabels, type Exchange, type MatPhase, type PreviewLine } from "./mat-view.ts";
+import { ascendStations, choicePrompt, choiceTitle, comboLimit, draftSheet, offersCombosAtAscend, standingOfferSheet, fightLog, fightLogEntries, findInstance, knownCombos, incomingAttack, latestExchange, livePreviews, matPhase, seatStats, statusLabels, type Exchange, type MatPhase, type PreviewLine } from "./mat-view.ts";
 import cardPlaceholderUrl from "./assets/art/card-placeholder-v2.webp";
-import { PayrollDialog, PayrollSlip } from "./career-payroll";
 import { LoadoutPanel } from "./loadout-panel";
 import { HitFeedback, type Impact } from "./hit-feedback";
-import { StampBurst, VictoryTape } from "./victory-tape";
 import { FighterSprite, useFighterPose, type LivePose } from "./fighter-sprite";
 import type { PoseId } from "./fighter-sprites";
 import { BEAT_GAP_MS, beatLength } from "./pose-sequence.ts";
@@ -30,15 +27,14 @@ import { statusTakesOverAttack, statusVfx, type StatusVfx } from "./status-cues"
 import { foleyCuesFor } from "./foley-cues";
 import { newMatSession, type MatLaunch } from "./mat-session.ts";
 import { FaceOff } from "./face-off";
-import { KoComic, koStory } from "./ko-comic";
-import { banterMode, deliveryNote, useMatchCue, usePostMatchBanter } from "./banter-runtime";
+import { koStory } from "./ko-story.ts";
+import { MatchResult } from "./match-result";
+import { banterMode, deliveryNote, useMatchCue } from "./banter-runtime";
 import { titleName, useEquipped } from "./cosmetics";
 import { careerStore, economy } from "./career";
 import { matchIdFor } from "./career";
 import { commentaryFor, type CommentaryLine } from "./commentary";
 import { CommentaryDesk, CommentaryTranscript } from "./commentary-desk";
-import { IncidentReportPanel } from "./incident-report-ui";
-import { SenseiReviewPanel } from "./sensei-review-ui";
 import { commentaryEnabled } from "./local-toggle";
 import { matTourFacts } from "./tour/mat-tour-facts.ts";
 import { useTour } from "./tour/use-tour.ts";
@@ -52,8 +48,7 @@ import { OneBoutGate } from "./live-bout-gate";
 import { browserDeps, fileFinishedMatch, type FiledMatch } from "./match-filing";
 import { recordForgeMatch } from "./forge-ledger-record";
 import { finishedFacts, reelable } from "./auto-finished";
-import { AutoReelLayer, MeritSplitLine } from "./auto-finished-card";
-import { payrollSplitWords } from "./merit-split";
+import { AutoReelLayer } from "./auto-finished-card";
 import { navigate } from "./routing";
 import { EventContextStrip } from "./event-context-strip";
 import { playFoleyCues, setFoleySettings, useFoleySettings } from "./paper-foley";
@@ -133,6 +128,8 @@ type TableProps = {
   restarted?: boolean;
   /** The bout came back from the pop-up (docs/auto-battle-reel-plan.md §3.4): the seat taken over, or Auto still playing. */
   returned?: ReleaseMode;
+  /** The mat opened on a bout already finished, from a "See the result" that showed how it ended: no K.O. beat. */
+  arrivedFinished?: boolean;
 };
 
 /** The mat's filing deps: the browser's stores, with the Forge ledger (already loaded here) recorded at once for the receipt. */
@@ -152,7 +149,7 @@ function clearSaved() {
   try { saveStorage.removeItem(ENGINE_DUEL_STORAGE_KEY); } catch { /* storage blocked: nothing was saved */ }
 }
 
-type Opening = { session: EngineSession | null; finishedAway: boolean; returned?: ReleaseMode };
+type Opening = { session: EngineSession | null; finishedAway: boolean; returned?: ReleaseMode; arrivedFinished?: boolean };
 
 /**
  * The session a mat opens with: a launch's new match, a finished save to show its result ("See the result" on the
@@ -162,7 +159,11 @@ type Opening = { session: EngineSession | null; finishedAway: boolean; returned?
  * run twice; the mat lets go of the pop-up's session once it is mounted.
  */
 function openingSession(start: QuickDuelStart, options: { rulesVersion: string; table: TableOptions; difficulty: string }): Opening {
-  if (start !== "resume") return { session: start.restore ? EngineSession.restore(start.restore) : newMatSession(start, { ...options, player: careerStore.get().state?.profileId ?? "" }), finishedAway: false };
+  if (start !== "resume") {
+    const session = start.restore ? EngineSession.restore(start.restore) : newMatSession(start, { ...options, player: careerStore.get().state?.profileId ?? "" });
+    // A finished save opened by "See the result" (the Auto pop-up's card): the player saw the ending already.
+    return { session, finishedAway: false, arrivedFinished: Boolean(start.restore && session?.over) };
+  }
   const saved = readSaved();
   if (!saved || saved.setup.rulesVersion !== options.rulesVersion) return { session: null, finishedAway: false };
   const released = liveBout().peekReleased(saved);
@@ -259,7 +260,7 @@ function QuickDuelMatBody({ start, startKey, rulesVersion, table, difficulty, on
   };
   return <QuickDuelTable {...props} key={restarts} session={session} sessionKey={startKey + restarts} onSave={save} onExit={() => leave("abandon")}
     onRestartBout={restartBout} onUnattended={markUnattendedNow} onHandOff={() => leave("hand-off")} onKeep={() => leave("keep")}
-    finishedAway={restarts === 0 && opening.finishedAway} restarted={restarts > 0} returned={restarts === 0 ? opening.returned : undefined} />;
+    finishedAway={restarts === 0 && opening.finishedAway} restarted={restarts > 0} returned={restarts === 0 ? opening.returned : undefined} arrivedFinished={restarts === 0 && opening.arrivedFinished} />;
 }
 
 /** How long the mat holds a promotion (the BELT UP! moment) before the Ascend desk returns. */
@@ -275,7 +276,7 @@ const IMPACT_WORDS = [
 const matHeading = (kind: string | undefined, round: number) => `${eventLabel(kind) ?? "Quick Duel"} mat, round ${round}`;
 
 /** The engine-driven game mat. Exported for the experimental status-effects feature, which hosts it with the arena rule variant. */
-export function QuickDuelTable({ session, sessionKey, agentName, guided, motion, onSave, onExit, onRematch, seatOverlay, seatDecor: hostDecor, nudge, sprites, viewSeat = 0, opponentTitle, friendly, autoChoice, resultless, briefing: hostBriefing, onRestartBout, onUnattended, onHandOff, onKeep, finishedAway, restarted, returned }: TableProps) {
+export function QuickDuelTable({ session, sessionKey, agentName, guided, motion, onSave, onExit, onRematch, seatOverlay, seatDecor: hostDecor, nudge, sprites, viewSeat = 0, opponentTitle, friendly, autoChoice, resultless, briefing: hostBriefing, onRestartBout, onUnattended, onHandOff, onKeep, finishedAway, restarted, returned, arrivedFinished = false }: TableProps) {
   // A mode's run context (a Story Mode run strip) rides on the match's event, so it survives a reload mid-bout.
   const eventContext = session.setup.event?.context;
   const briefing = hostBriefing ?? (eventContext ? <EventContextStrip context={eventContext} /> : undefined);
@@ -309,9 +310,6 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     if (menu) { menu.open = false; menu.querySelector("summary")?.focus({ preventScroll: true }); }
     run();
   };
-  // A quick-return match (a Story Mode v2 bout) leads straight back: the payroll and the K.O. comic wait behind buttons.
-  const quickReturn = eventQuickReturn(session.setup.event?.kind);
-  const [payrollOpen, setPayrollOpen] = useState(!quickReturn);
   const [loadoutSeat, setLoadoutSeat] = useState<number | null>(null);
   const [equipChoices, setEquipChoices] = useState<EngineAction[] | null>(null);
   // A quiet Breakthrough offer's sheet, opened from its chip (or at once, for a player who asked for that in Settings).
@@ -337,14 +335,14 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
   // The Face-off plays once, before the first bell of a new two-fighter match (not on a resumed save).
   // The K.O. Comic Strip plays once when a match ends on a knockout, before the result and payroll.
   const story = useMemo(() => game.winner !== null ? koStory(game) : null, [game.winner !== null]); // eslint-disable-line react-hooks/exhaustive-deps
-  const [comicDone, setComicDone] = useState(quickReturn);
   // The match's last moment (the K.O. hit) plays out on the mat before the comic, result and payroll take over.
   const [lastBeatDone, setLastBeatDone] = useState(false);
   const [awayCard, setAwayCard] = useState(Boolean(finishedAway));
   const [watching, setWatching] = useState<SavedSession | null>(null);
   const [leaveOpen, setLeaveOpen] = useState(false);
   const settled = game.winner !== null && lastBeatDone && !awayCard;
-  const comicOpen = Boolean(story) && settled && !comicDone && !resultless;
+  // "See the result" on the finished card showed how the bout ended: the result skips its K.O. beat.
+  const [sawEnding, setSawEnding] = useState(arrivedFinished);
   // Story chapters skip the face-off: their own scenes already introduced the fight (campaign scripts take precedence).
   const [facingOff, setFacingOff] = useState(() => game.players.length === 2 && session.decisions.length === 0 && game.round === 1 && game.winner === null && session.setup.event?.kind !== "story");
   // A Care Package (an assist house rule) is opened after the face-off, before the first bell of a new match.
@@ -678,7 +676,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     <ShuffleAnnouncer events={game.events} human={HUMAN} name={(seat) => game.players[seat]?.character.name ?? "The opponent"} />
     <AutoSeatLayer auto={auto} variant={phone ? "phone" : "desk"} />
     {onKeep && <LeaveMatSheet open={leaveOpen} variant={phone ? "phone" : "desk"} auto={auto} onKeep={() => { setLeaveOpen(false); onKeep(); }} onAbandon={() => { setLeaveOpen(false); onExit(); }} onClose={() => setLeaveOpen(false)} />}
-    {awayCard && auto.finished && over && <AutoFinishedCard facts={finishedFacts(game, HUMAN, filed?.payroll)} placement="mat" onSee={() => { setAwayCard(false); auto.dismissFinished(); }}
+    {awayCard && auto.finished && over && <AutoFinishedCard facts={finishedFacts(game, HUMAN, filed?.payroll)} placement="mat" onSee={() => { setSawEnding(true); setAwayCard(false); auto.dismissFinished(); }}
       onWatch={finished && reelable(finished) ? () => setWatching(finished) : undefined} />}
     <AutoReelLayer saved={watching} onClose={() => setWatching(null)} />
     {phone ? <PhoneMat {...phoneProps} /> : <>
@@ -694,10 +692,16 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
       </header>
     </>}
 
-    {comicOpen && story && <KoComic game={game} story={story} still={reducedMotion} onDone={() => setComicDone(true)} />}
-    {settled && !resultless && !comicOpen && <ResultCertificate still={reducedMotion} returnTo={eventReturn(session.setup.event?.kind)} leadWithReturn={quickReturn} game={game} friendly={friendly} matchId={matchIdFor(session.setup)} mode={banterMode(session.setup.event)} personnelId={finished ? `${matchIdFor(session.setup)}:${finished.decisions.length}` : ""} pages={finished && game.players.length === 2 && session.setup.mode === "quick-duel" ? [{ id: "report", label: "Incident Report", node: <IncidentReportPanel saved={finished} labels={game.players.map((seat) => seat.character.name)} /> }, ...(!friendly && !session.setup.position ? [{ id: "sensei", label: "Sensei's Review", node: <SenseiReviewPanel saved={finished} /> }] : [])] : []} addendum={<><MeritSplitLine words={payrollSplitWords(filed?.payroll?.lines)} /><EventVerdict game={game} setup={session.setup} human={HUMAN} decisions={finished?.decisions.length ?? 0} held={!friendly && payrollOpen} assisted={session.turnSplit(HUMAN).autoTurns > 0} filed={filed} /></>} payroll={<><button type="button" className="button ghost result-payroll-reopen" onClick={() => setPayrollOpen(true)}>View this match's payroll</button>{quickReturn && story && <button type="button" className="button ghost result-payroll-reopen" onClick={() => setComicDone(false)}>Read the K.O. comic</button>}</>} onRematch={onRematch} onExit={onExit} />}
+    {/* The result (app/match-result.tsx): one short K.O. beat, then one settled sheet with one primary. The payroll,
+        Incident Report, K.O. Comic and Sensei's Review open only when the player asks. */}
+    {settled && !resultless && <MatchResult game={game} session={session} human={HUMAN} saved={finished} filed={filed} friendly={friendly} story={story}
+      matchId={matchIdFor(session.setup)} banterMode={banterMode(session.setup.event)} personnelId={finished ? `${matchIdFor(session.setup)}:${finished.decisions.length}` : ""}
+      reportable={game.players.length === 2 && session.setup.mode === "quick-duel"} reviewable={!friendly && !session.setup.position}
+      arrivedFinished={sawEnding} still={reducedMotion} motion={motion}
+      verdict={<EventVerdict game={game} setup={session.setup} human={HUMAN} decisions={finished?.decisions.length ?? 0} assisted={session.turnSplit(HUMAN).autoTurns > 0} filed={filed} />}
+      notes={<>{durabilityOn(game.definition) && <p className="result-house-rule"><DurabilityStamp /><span>House rule on: Weapons and Armor wore out with use, could break, and cost their Wear price.</span></p>}{carePackageOn(game.definition) && <CarePackageNote won={game.winner === HUMAN} />}</>}
+      onWatch={finished && reelable(finished) ? () => setWatching(finished) : undefined} onRematch={onRematch} onExit={onExit} />}
     {loadoutSeat !== null && <LoadoutPanel game={game} seat={game.players[loadoutSeat]} title={loadoutSeat === HUMAN ? "You" : "Opponent"} onInspect={(card) => { setLoadoutSeat(null); setInspected(card as MatCard); }} onClose={() => setLoadoutSeat(null)} />}
-    {settled && !friendly && !resultless && !comicOpen && <PayrollDialog open={payrollOpen} onClose={() => setPayrollOpen(false)} delay={reducedMotion ? 300 : game.winner === HUMAN ? 3400 : 1900}><PayrollSlip session={session} filed={filed} motion={motion} startDelay={500} /></PayrollDialog>}
 
     {!phone && <>
     <section className={`playtest-arena${illustratedStage ? " playtest-arena--illustrated" : ""}`}>
@@ -747,7 +751,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
       <footer className="qd-choice__secondary"><button type="button" onClick={() => setEquipChoices(null)}>Keep my Weapons</button></footer>
     </section></div>}
     {orienting && <SpotlightTour view={tour.view} title={FIRST_MATCH_TOUR.title} guide={{ name: tour.guide.name, art: fighterIllustrationUrl({ name: tour.guide.art ?? tour.guide.name, catalogId: "" } as MatCard) }} still={reducedMotion}
-      hold={facingOff || packOpen || Boolean(sceneReveal) || Boolean(vfx) || comicOpen || over} onNext={tour.next} onPause={tour.pause} onResume={tour.resume} onSkip={tour.skip} onFinish={tour.finish}
+      hold={facingOff || packOpen || Boolean(sceneReveal) || Boolean(vfx) || over} onNext={tour.next} onPause={tour.pause} onResume={tour.resume} onSkip={tour.skip} onFinish={tour.finish}
       returnFocus={() => shellRef.current?.querySelector<HTMLElement>(".pm-dock-primary, .qd-pill-primary") ?? null} />}
     {dialogChoice && (dialogChoice.kind === "combo-draft"
       ? <ComboOfferSheet key={dialogChoice.options.map((option) => option.id).join()} sheet={draftSheet(game, dialogChoice)} eyebrow="Your decision · one free Combo" title={choiceTitle(dialogChoice)} prompt={choicePrompt(game, dialogChoice, HUMAN)} onAnswer={choose} />
@@ -1326,60 +1330,3 @@ function MatchCue({ said, name, side, still }: { said: { text: string; delivery:
   return <div className={`match-cue match-cue--${side}${note ? ` is-${note}` : ""}${still ? " is-still" : ""}`} role="status" aria-live="polite"><b>{name}</b><span>{note === "writes" ? `(writes) ${said.text}` : note === "captioned" ? `[${said.text}]` : `“${said.text}”`}</span></div>;
 }
 
-/** A page of the match result after the certificate itself (the Incident Report, Sensei's Review). */
-type ResultPage = { id: string; label: string; node: ReactNode };
-
-function ResultCertificate({ still = false, game, payroll, addendum, pages = [], friendly, matchId, mode, personnelId, returnTo, leadWithReturn = false, onRematch, onExit }: { still?: boolean; game: EngineGame; payroll: React.ReactNode; addendum?: ReactNode; pages?: ResultPage[]; friendly?: boolean; matchId: string; mode: string; personnelId: string; returnTo?: EventReturn | null; /** A quick-return event (Story Mode): the way back leads the result, above the certificate, so a phone never scrolls for it. */ leadWithReturn?: boolean; onRematch: () => void; onExit: () => void }) {
-  const { me: HUMAN } = useSeats();
-  const won = game.winner === HUMAN;
-  const winner = game.players[game.winner ?? 0].character as MatCard;
-  const human = game.players[HUMAN];
-  const wearOn = durabilityOn(game.definition);
-  const loser = game.players.find((seat) => seat.id !== game.winner);
-  // LD-02: the winner's and loser's last words (reactive lines when this device knows enough, else victory/defeat).
-  const banter = usePostMatchBanter({ matchId, mode, game, humanSeat: HUMAN, personnelId });
-  const spoken = (said: { text: string; delivery: string } | null | undefined) => said ? (deliveryNote(said.delivery) === "writes" ? `(writes) ${said.text}` : deliveryNote(said.delivery) === "captioned" ? `[${said.text}]` : said.text) : null;
-  const winnerLine = spoken(banter?.winner);
-  const loserLine = spoken(banter?.loser);
-  // Left/right through the result (owner: an app moves sideways, not down): the certificate, then each report page.
-  // Every page stays mounted (the report files the match in Your replays); only the current one is shown.
-  const labels = ["Result", ...pages.map((page) => page.label)];
-  const [pageAt, setPageAt] = useState(0);
-  const pager = usePager({ labels, at: pageAt, onTurn: setPageAt, enabled: pages.length > 0 });
-  // A mode with a home of its own (Story Mode) leads back there: a rematch or the Play setup would strand its run.
-  const actions = returnTo
-    ? <div className="match-result-actions"><button className="button primary" autoFocus={leadWithReturn} onClick={() => { window.location.hash = eventReturnHash(returnTo, storyModeStatus().active?.act ?? null); }}>{returnTo.label} <span aria-hidden="true">→</span></button></div>
-    : <div className="match-result-actions"><button className="button primary" onClick={onRematch}>Rematch</button><button className="button ghost" onClick={onExit}>Back to setup</button></div>;
-  return <section className={`match-result paper-stack ${won ? "is-victory" : "is-defeat"}`}>
-    {won && !still && <VictoryTape seed={[...matchId].reduce((sum, char) => (sum * 31 + char.charCodeAt(0)) >>> 0, game.round)} />}
-    <div className="ko-slam" aria-hidden="true"><b>K.O.!</b><span>{won ? "Opponent filed under defeated" : "You have been filed under defeated"}</span></div>
-    {pages.length > 0 && <div className="result-pages-bar">
-      <div className="page-tabs result-pages-tabs" role="tablist" aria-label="Match result pages" style={{ ["--tab-count" as string]: labels.length }}>{labels.map((label, index) => <button key={label} type="button" role="tab" id={`result-tab-${index}`} aria-selected={pageAt === index} aria-controls={`result-page-${index}`} tabIndex={pageAt === index ? 0 : -1} className={pageAt === index ? "is-on" : ""} onClick={() => pager.turnTo(index, false)}
-        onKeyDown={(event) => { const next = event.key === "ArrowRight" ? Math.min(labels.length - 1, index + 1) : event.key === "ArrowLeft" ? Math.max(0, index - 1) : event.key === "Home" ? 0 : event.key === "End" ? labels.length - 1 : -1; if (next < 0) return; event.preventDefault(); pager.turnTo(next, false); document.getElementById(`result-tab-${next}`)?.focus(); }}><b>{label}</b></button>)}</div>
-      <PagerSteps labels={labels} at={pageAt} onStep={(index) => pager.turnTo(index, true)} />
-    </div>}
-    {leadWithReturn && returnTo && <div className="match-result-lead">{actions}</div>}
-    <div {...pager.panelProps} className={`result-pages-panel${pager.slideClass}`} tabIndex={-1}>
-    <div className="victory-certificate" role={pages.length ? "tabpanel" : undefined} id="result-page-0" aria-labelledby={pages.length ? "result-tab-0" : undefined} hidden={pageAt !== 0}>
-      <div className="victory-stamp">{won && <StampBurst />}<span>{won ? "VICTORY" : "CLOSED"}</span><b>{won ? "CERTIFIED" : "FIELD TEST"}</b></div>
-      <div className="victory-fighter">
-        <div className="victory-art-frame"><CharacterCard fighter={winner as unknown as CharacterCardData} lazy={false} stamps={[won ? "Official winner" : "Official problem"]} /></div>
-        <div className="victory-copy">{winnerLine && <blockquote className="victory-quote">“{winnerLine}” <cite>{winner.name}</cite></blockquote>}<span className="eyebrow">Department of Questionably Regulated Martial Arts · {reasonLabel(game.reason)}</span><h2>{friendly ? `${winner.name} wins the friendly.` : won ? `${winner.name} remains standing!` : `${winner.name} wins the field test.`}</h2>{loserLine && loser && <p className="victory-retort">{loser.character.name}: “{loserLine}”</p>}<p>{friendly ? "No payroll for friendlies. Bragging rights have been filed in triplicate." : won ? "Confetti has been authorized and the clipboard has been notified." : "The Department has approved an immediate rematch."}</p></div>
-      </div>
-      {wearOn && <p className="result-house-rule"><DurabilityStamp /><span>House rule on: Weapons and Armor wore out with use, could break, and cost their Wear price.</span></p>}
-      {carePackageOn(game.definition) && <CarePackageNote won={won} />}
-      <dl className="match-report"><div><dt>{game.round}</dt><dd>Rounds</dd></div><div><dt>{human.xp}</dt><dd>XP filed</dd></div><div><dt>{human.purchases ?? 0}</dt><dd>Cards acquired</dd></div><div><dt>{knownCombos(game, human).length}</dt><dd>Combos known</dd></div>{wearOn && <div><dt>{brokenItems(game.events).filter((broke) => broke.player === HUMAN).length}</dt><dd>Items broken</dd></div>}</dl>
-      {!friendly && payroll}
-      {addendum}
-      <div className="victory-certificate-footer"><div className="victory-signature"><span>Certified by</span><b>Assistant Deputy Sensei, Filing Division</b><small>No one verified this signature.</small></div>{!leadWithReturn && actions}</div>
-    </div>
-    {/* The Incident Report and Sensei's Review are their own pages, there when you want them and never in the way
-        (owner, Dec 6). They stay mounted while hidden: the report files the match in Your replays. */}
-    {pages.map((page, index) => <div key={page.id} className="result-page" role="tabpanel" id={`result-page-${index + 1}`} aria-labelledby={`result-tab-${index + 1}`} hidden={pageAt !== index + 1}>
-      {page.node}
-      {!leadWithReturn && <div className="result-page-actions">{actions}</div>}
-    </div>)}
-    </div>
-    {pager.announcement}
-  </section>;
-}

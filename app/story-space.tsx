@@ -24,6 +24,7 @@ import { navigate } from "./routing";
 import { CarePackageAsk } from "./care-package-parts";
 import { boxToBeat, boxesToScript, hasWords } from "./story-scenes";
 import { ChapterArtwork, ChapterLauncher, launchChapter, type StoryScript } from "./story-runner";
+import { replayMeritLine } from "./replay-merit";
 import { chapterBoutFor } from "./story-mode-status";
 
 const portraitOf = fighterPortrait;
@@ -219,6 +220,7 @@ function ChapterScreen({ run, save, facts, dossier, commit }: SpaceProps) {
   const won = facts.won(nodeId);
   if (!node || !dossier) return <div className="sm-chapter"><Heading kicker="Chapter">{dossier === undefined ? "Pulling the file…" : "This chapter could not be found"}</Heading></div>;
   const terms = chapterBoutFor(dossier.id);
+  const replayLine = won ? replayMeritLine("story", `${dossier.id}/${node.id}`, 1) : null;
   return <div className="sm-chapter">
     <button type="button" className="button ghost sm-chapter-back" onClick={() => navigate({ page: "campaigns", story: { view: "classic" } })}><span aria-hidden="true">←</span> Classic boards</button>
     <header className="sm-chapter-heading">
@@ -239,6 +241,7 @@ function ChapterScreen({ run, save, facts, dossier, commit }: SpaceProps) {
       </fieldset>
       <p className="sm-chapter-terms"><b>{node.opponentName}</b> · {terms.opponentHp} HP · {terms.difficulty} difficulty. {dossier.name} starts at full HP; your run’s HP, deck and Desk Items stay on the board.</p>
       <button type="submit" className="button primary">{won ? "Replay chapter" : "Continue"} <span aria-hidden="true">→</span></button>
+      {won && replayLine && <p className="sm-note sm-chapter-replay">{replayLine}</p>}
       {won && <button type="button" className="button ghost" onClick={() => { const next = passSpace(run, save.story, facts); commit(next.run, next.story); }}>Move on</button>}
     </form>
     {launching && <ChapterLauncher dossier={dossier} node={node} withOpening={false} onClose={() => setLaunching(false)} />}

@@ -11,6 +11,7 @@ import { knockoutHp } from "./spare-uniform";
 import { queueLaunch, savedDuelEvent } from "./launch-queue";
 import { navigate } from "./routing";
 import { sagaNames } from "./saga-assets";
+import { boutChapter } from "./saga-chapter.ts";
 import type { RunEnv, RunState } from "./saga-view.ts";
 
 /** The match event kind of a Story Mode v2 bout. */
@@ -24,7 +25,7 @@ export const sagaPrinting = () => EDITIONS[editionOf({ table: sagaTable() as nev
 
 /** The engine's bout setup, as far as the launch reads it. */
 export type SagaBout = {
-  kind: string; protagonistId: string; opponentId: string; difficulty: string; seed: number; opponentHp: number;
+  kind: string; protagonistId: string; opponentId: string; difficulty: string; seed: number; opponentHp: number; chapterId?: string; chapterWon?: boolean;
   seats: Record<string, unknown>[];
 };
 
@@ -52,7 +53,7 @@ export function boutContext(env: RunEnv, state: RunState, bout: SagaBout): Event
 export function launchSagaBout(bout: SagaBout, key: string, context: EventContext) {
   queueLaunch({
     mode: "quick-duel", fighterId: bout.protagonistId, opponentId: bout.opponentId, seed: bout.seed, table: sagaTable(),
-    difficulty: bout.difficulty, event: { kind: SAGA_EVENT, id: key, context }, position: { seats: bout.seats as never },
+    difficulty: bout.difficulty, event: { kind: SAGA_EVENT, id: key, context, ...boutChapter(bout) }, position: { seats: bout.seats as never },
   });
   navigate({ page: "playtest" });
 }

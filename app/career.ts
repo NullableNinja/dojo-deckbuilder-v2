@@ -124,7 +124,7 @@ export type Payroll = {
  * without its player (auto-continue, a sparring report): all its Merit is charged to `source`, and `unpaid` ("Keep
  * going unpaid") files it for no Merit at all. A table with its own source (the Ladder's auto-battle) needs neither.
  */
-export type MatchReceipt = { matchId: string; mode: string; table: string; result: "win" | "loss"; rounds: number; difficulty?: string; promotions: number; opponents: number; bossStage?: string; day: string; at: string; played?: Record<string, number>; event?: string; assist?: string; control?: TurnControl; timesheet?: { source: TimesheetSource; unpaid?: boolean } };
+export type MatchReceipt = { matchId: string; mode: string; table: string; result: "win" | "loss"; rounds: number; difficulty?: string; promotions: number; opponents: number; bossStage?: string; day: string; at: string; played?: Record<string, number>; event?: string; chapter?: string; finishes?: boolean; finishedBefore?: number; assist?: string; control?: TurnControl; timesheet?: { source: TimesheetSource; unpaid?: boolean } };
 export type SeriesStatus = { id: string; name: string; edition: string; unlockLevel: number | null; unlocked: boolean; owned: number; total: number; complete: boolean; rewards: Reward[]; completionReward: Reward | null; foils: number; gilded: boolean; cardsPerPack: number; look: SeriesLook | null };
 /** A series' bag colours (content/editions/second-printing/series.json `look`): a printed object, the same in both themes. */
 export type SeriesLook = { tape: string; ink: string; stamp: string };
@@ -224,6 +224,8 @@ export type Economy = {
   poolIsPlayable(catalogIds: string[]): boolean;
   resolveMatchPool(manifests: Manifest[]): string[] | null;
   mergeCareers(local: CareerState, imported: CareerState): CareerState;
+  /** The Merit share a story chapter's bouts pay now (earnRules.storyReplay): 1, then 0.5 for the first replay, then 0. */
+  chapterReplayShare(state: CareerState, event: string, chapter: string, finishedBefore?: number): number;
 };
 
 /** A finished Corporate Ladder run's commendation. `timesheetSource`: who played its auto bouts (default the one-tap auto-battle); `unpaid`: Keep going unpaid. */

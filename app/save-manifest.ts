@@ -7,6 +7,8 @@
 //   progress - a mode's progress: travels in save files and the cloud; newest copy wins
 //   setting  - a preference: travels like progress; newest copy wins
 //   device   - this device only: the save file carries it, the cloud never does (matches in progress)
+//   account  - the signed-in account only: the cloud save carries it; save files, #save/ links, transfer codes and QR
+//              codes never do (the player's own picture: it should not travel in a file they share)
 //   internal - bookkeeping: never exported or synced (the career's own backup, format number, stamps, prints)
 //   private  - secrets: never exported, synced or shown (sign-in tokens)
 //
@@ -17,7 +19,7 @@
 export const SAVE_PREFIX = "dojo-deckbuilder-v2:";
 
 export type SaveArea = "local" | "visit";
-export type SavePolicy = "career" | "progress" | "setting" | "device" | "internal" | "private";
+export type SavePolicy = "career" | "progress" | "setting" | "device" | "account" | "internal" | "private";
 export type SaveRecordSpec = {
   name: string;
   area: SaveArea;
@@ -66,6 +68,11 @@ export const SAVE_RECORDS: readonly SaveRecordSpec[] = [
   ]),
   // Second Printing Combo offers: a Breakthrough waits as a quiet chip or opens its draft sheet at once.
   ...local("setting", ["combo-offers-open-v1"]),
+  // The player's own picture (app/picture-store.ts): an upload, a Gravatar hash or "use my sign-in photo". It rides the
+  // cloud save to the player's other devices, never a save file, a link or a code.
+  ...local("account", ["paper-fu-picture-v1"]),
+  // The "Coffee break?" slip on Home (app/support.ts): when this device first saw the profile, when the slip last showed.
+  ...local("device", ["paper-fu-coffee-v1"]),
   // The sign-in reminder's snooze (app/signin-reminder.ts): how many times "Not now", until when, or "Don't ask again".
   ...local("setting", ["signin-reminder-v1"]),
   // The Card Forge builder's layout: the five steps one at a time, or all on one page (docs/card-forge-v6-plan.md).
@@ -89,6 +96,8 @@ export const SAVE_RECORDS: readonly SaveRecordSpec[] = [
     "paper-fu-collection-printing", "paper-fu-collection-tab", "paper-fu-forge-draft",
     "paper-fu-forge-desk-v2", "paper-fu-collection-filter", "paper-fu-pack-counter-series",
     "dojo-backstory-chapter", "ddb-dev-service-worker-cleared", "live-bout-view",
+    // When this visit began, so the "Coffee break?" slip never shows in a profile's first visit (app/support-links.tsx).
+    "coffee-visit-start",
     // The Desk drawer the player had open (app/desk.tsx), for the rest of the visit.
     "desk-drawer",
     // The sign-in reminder has shown in this tab (it shows at most once per visit).
@@ -97,6 +106,8 @@ export const SAVE_RECORDS: readonly SaveRecordSpec[] = [
     "cloud-arrival",
     // The phone pages' folder tabs (docs/design/pages/pages-plan.md): Home's lower folder, Personnel Files.
     "paper-fu-home-folder", "paper-fu-personnel-tab",
+    // A level-up a match result owes its ceremony, played once the player leaves the result (app/deferred-ceremony.ts).
+    "paper-fu-ceremony-owed-v1", "paper-fu-ceremony-level-v1",
   ]),
   ...visit(["ddb-reloaded-"], { family: true }),
 ];
@@ -113,7 +124,7 @@ export function recordSpec(name: string, area: SaveArea = "local"): SaveRecordSp
 export const recordName = (key: string) => (key.startsWith(SAVE_PREFIX) ? key.slice(SAVE_PREFIX.length) : null);
 
 /** Policies whose records carry a change time and travel between devices. */
-const SYNCED: ReadonlySet<SavePolicy> = new Set(["career", "progress", "setting"]);
+const SYNCED: ReadonlySet<SavePolicy> = new Set(["career", "progress", "setting", "account"]);
 /** Policies a save file carries. Unknown names travel too, so nothing new is ever left behind. */
 const EXPORTED: ReadonlySet<SavePolicy> = new Set(["career", "progress", "setting", "device"]);
 
