@@ -10,7 +10,7 @@ Design study only: nothing in any repository was changed. These measurements are
 - **Screens** = document height ÷ viewport height. Fixed chrome takes 129px of every phone screen: a 63px top bar and a 66px bottom tab bar. That leaves **715px of usable fold at 390×844 (85%)**. Every page also ends in the same **190px site footer**.
 - Light and dark gave **identical heights on every route** (0px drift) and no route overflows sideways. So the length problem is one problem, not a theme problem. Light and dark only differ in look, and the screenshots cover both.
 - **Caveats:**
-  - Fresh fold screenshots show a "Your save was restored" toast. My harness clears localStorage on every page load and the save mirror puts the data back, so that toast is my doing. The "1 Booster Ticket waiting" toast is real: a brand-new player sees it on every page.
+  - Fresh fold screenshots show a "Your save was restored" toast. My harness clears localStorage on every page load and the save mirror puts the data back, so that toast is my doing (the mirror and this toast were removed Dec 12). The "1 Booster Ticket waiting" toast is real: a brand-new player sees it on every page.
   - The veteran Story Mode seed only partly took. Home shows the Act II run, but #campaigns/story still opens on the prologue.
   - "Term shown without explanation" is a heuristic: a term on the page with no definition-shaped sentence, title or glossary link nearby. It is curated below to remove fighter-name collisions such as *Ronin Reroll*, *Black Belt in Fine Print* and the *Wet Floor* card.
   - Mat-only terms (Momentum, Breakthrough, Auto styles, Take over) were checked in the source, not crawled, because no match was started.

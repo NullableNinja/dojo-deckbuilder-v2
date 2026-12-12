@@ -55,6 +55,9 @@ export const PLACES: readonly Place[] = [
   { id: "review", page: "review", label: "Quarterly Review", note: "The weekly boss: coach your agent from the corner.", owner: "home", drawer: "today", mode: "quarterly-review", aliases: ["the quarterly review", "weekly boss", "quarterly", "review"], art: "ronin-reroll" },
   { id: "cards", page: "cards", label: "Card Library", note: "Every card in both printings; open your boosters here.", owner: "cards", drawer: "collect", mode: "card-library", aliases: ["library", "cards", "catalog", "boosters"], art: "librarian-lin" },
   { id: "collection", page: "collection", label: "Collection", note: "Your series, tickets, foils and the Clearance Level track.", owner: "cards", drawer: "collect", mode: "collection", aliases: ["my cards", "packs", "booster", "series", "foils"], art: "the-belt-collector" },
+  // The Wardrobe is the Collection's folder tab, and a place of its own so the Desk and search find it (the owner,
+  // Dec 12: "I don't know how to access the wardrobe ... search doesn't find it"). It opens with the Collection.
+  { id: "wardrobe", page: "collection", label: "Wardrobe", note: "Card backs, mat frames, board tokens and titles: wear what you have earned.", owner: "cards", drawer: "collect", mode: "collection", route: { page: "collection", tab: "wardrobe" }, aliases: ["cosmetics", "card back", "card backs", "mat frame", "mat frames", "frame", "title", "titles", "board token", "board tokens", "outfit", "my look", "diplomas"], art: "glitterpunch" },
   { id: "forge", page: "forge", label: "Card Forge", note: "Make a card that plays in your matches.", owner: "cards", drawer: "collect", mode: "forge", aliases: ["forge", "custom card", "make a card", "create a card", "forge five", "binder", "forged cards", "recipes", "gold stars", "improve a card", "upgrade a fighter"], art: "janitor-joe" },
   { id: "personnel", page: "personnel", label: "Personnel Files", note: "Every fighter's record, seals and favourite cards.", owner: "story", drawer: "collect", mode: "personnel", aliases: ["fighters", "fighter files", "dossier", "roster", "personnel"], art: "auntie-parry" },
   { id: "replay", page: "replay", label: "Instant Replay", note: "Watch your recent matches again, or a shared one.", owner: "play", drawer: "collect", mode: "replays", aliases: ["replays", "your replays", "watch again"], art: "honorable-trash-panda" },
@@ -66,7 +69,7 @@ export const PLACES: readonly Place[] = [
   { id: "story", page: "story", label: "Backstory", note: "Why a filing cabinet became sacred.", owner: "story", drawer: "learn", reference: true, aliases: ["lore", "world", "history"] },
   { id: "search", page: "search", label: "Search", note: "Cards, rules, rulings and every place.", owner: "desk", reference: true },
   { id: "settings", page: "settings", label: "Settings", note: "Your name, look, play and saves.", owner: "agent", aliases: ["preferences", "lighting", "theme", "options"] },
-  { id: "save", page: "save", label: "Your saves", note: "Save file, transfer code and backups.", owner: "agent", aliases: ["saves", "save file", "transfer", "backup", "load a save"] },
+  { id: "save", page: "save", label: "Your saves", note: "Save file, transfer code and cloud save.", owner: "agent", aliases: ["saves", "save file", "transfer", "backup", "load a save"] },
 ];
 
 /** The five bar tabs in order. PLAY is the only ember control in the chrome. */
@@ -99,6 +102,18 @@ export const drawerPlaces = (drawer: DeskDrawer) => PLACES.filter((place) => pla
 /** A page's one name: its place's label. */
 export const pageLabel = (page: SitePage) => BY_PAGE.get(page)?.label ?? (page === "lab" ? "Design Lab" : "Home");
 export const placeRoute = (place: Place): SiteRoute => place.route ?? topLevelRoute(place.page);
+
+const tabOf = (route: SiteRoute) => ("tab" in route && typeof route.tab === "string" ? route.tab : undefined);
+/** Whether the player is at a place now: its page (Quick Duel alone on Play), and for a place that is a page's folder
+ *  tab (the Wardrobe), that tab; the page's own place is not "here" on a tab another place stands for. */
+export function placeIsHere(place: Place, route: SiteRoute): boolean {
+  if (place.page !== route.page) return false;
+  if (place.page === "playtest") return place.id === "playtest";
+  const tab = tabOf(placeRoute(place));
+  const at = tabOf(route);
+  if (tab) return at === tab;
+  return !PLACES.some((other) => other !== place && other.page === place.page && at !== undefined && tabOf(placeRoute(other)) === at);
+}
 
 /**
  * A tab's aria-current on a route: "page" when the route is the tab's own page, "true" when the route is a deeper page

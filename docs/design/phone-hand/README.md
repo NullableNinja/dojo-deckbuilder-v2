@@ -16,7 +16,7 @@ Three hand layouts on the real phone mat with real Second Printing cards. **Buil
 - `compare-390-light.webp`, `compare-390-dark.webp`: today and the three layouts, 5 and 8 cards, at 390.
 - `sheet-wide.webp`, `sheet-spotlight.webp`, `sheet-rail.webp`: each layout at 360, 390 and 430, 5 and 8 cards, light and dark.
 - `picked-390.webp`: each layout with a card picked (the standing card), light and dark.
-- `shots/`: every screenshot on its own (`<layout>-<cards>-<width>-<theme>.webp`; `-sel` = a card picked).
+- `shots/`: every screenshot on its own (`<layout>-<cards>-<width>-<theme>.webp`; `-sel` = a card picked). Kept on the `phone-hand` branch only, not on main (decision 292).
 
 ## Checked
 
