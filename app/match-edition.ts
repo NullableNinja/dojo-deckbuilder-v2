@@ -9,7 +9,7 @@ import { currentForgeFive, withForgeFive, type ForgeFiveHand } from "./forge-fiv
 import { withUpgrades, type UpgradeProfile } from "./workshop-table";
 import { currentUpgrades } from "./workshop-store";
 
-export { currentPrinting, matchEdition, useMatchEdition, usePrintingOptions, type PrintingOption } from "./match-printing";
+export { currentPrinting, matchEdition, useMatchEdition } from "./match-printing";
 
 type Table = Parameters<typeof withEdition>[0];
 

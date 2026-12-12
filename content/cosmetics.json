@@ -299,12 +299,12 @@
     },
     {
       "id": "title:first-printing-curator",
-      "name": "First Printing Curator",
+      "name": "Classic Curator",
       "printing": "first-printing"
     },
     {
       "id": "title:second-printing-curator",
-      "name": "Second Printing Curator",
+      "name": "Curator",
       "printing": "second-printing"
     },
     {

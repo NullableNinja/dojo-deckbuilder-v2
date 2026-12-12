@@ -32,7 +32,9 @@ export function seriesProblems(series, packs, collectible) {
     }
     if (entry.from === undefined && !(Number.isInteger(entry.unlockLevel) && entry.unlockLevel >= 1)) problems.push(`${entry.id}: a series with no "from" needs a whole-number "unlockLevel" from 1`);
     if (entry.from !== undefined && entry.unlockLevel !== undefined && !(Number.isInteger(entry.unlockLevel) && entry.unlockLevel >= 1)) problems.push(`${entry.id}: "unlockLevel" must be a whole number from 1`);
-    if (rules.nameSuffix && !entry.name?.endsWith(rules.nameSuffix)) problems.push(`${entry.id}: its name must end with "${rules.nameSuffix}"`);
+    // Players see one set of cards (cut-over M11): a series name never carries the printing suffix.
+    if (!entry.name?.trim()) problems.push(`${entry.id}: a series needs a name`);
+    else if (rules.nameSuffix && entry.name.endsWith(rules.nameSuffix)) problems.push(`${entry.id}: its name must not end with "${rules.nameSuffix}"`);
     const boosterRules = entry.boosterRules;
     if (boosterRules !== undefined) {
       if (boosterRules.cardsPerPack !== undefined && !(Number.isInteger(boosterRules.cardsPerPack) && boosterRules.cardsPerPack >= 1)) problems.push(`${entry.id}: boosterRules.cardsPerPack must be a whole number from 1`);
@@ -56,7 +58,7 @@ export function seriesProblems(series, packs, collectible) {
   return problems;
 }
 
-/** The series as today's mirrors deal them, with Second Printing names. */
+/** The series as today's mirrors deal them, under their booster names (no printing suffix). */
 export function seedSeries(packs, collectible) {
   const rules = packs.secondPrinting;
   const cards = new Map(collectible.cards.map((card) => [card.catalogId, card]));
@@ -64,7 +66,7 @@ export function seedSeries(packs, collectible) {
     $comment: "The Second Printing booster series (cut-over M10): their own card lists, edited by hand. Ids, keys and the Clearance offset match the mirrors they replace, so collections carry over. Validate with node scripts/build-second-printing-series.mjs --check.",
     schemaVersion: 1,
     series: packs.packs.filter((pack) => pack.kind === "booster").map((pack) => ({
-      id: `${pack.id}${rules.idSuffix}`, from: pack.id, name: `${pack.name}${rules.nameSuffix}`, tagline: pack.tagline, description: pack.description,
+      id: `${pack.id}${rules.idSuffix}`, from: pack.id, name: pack.name, tagline: pack.tagline, description: pack.description,
       themeBuildPaths: pack.themeBuildPaths, completionRewards: rules.mirrorCompletionRewards ?? [],
       cards: pack.cards.map((entry) => `${rules.keyPrefix}${entry.catalogId}`).filter((id) => cards.has(id)).map((id) => ({ catalogId: id, name: cards.get(id).name })),
     })),

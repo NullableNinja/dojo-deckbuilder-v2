@@ -56,7 +56,7 @@ test("Second Printing problems are dealt on the Second Printing engine, name the
       assert.ok(!REPRICING_SUBTYPES.has(card.subtype), `${problem.id}: ${card.name} is a Weapon or Armor`);
     }
   }
-  for (const problem of KATA_PROBLEMS) assert.equal(startProblem(problem).setup.edition, "first-printing", `${problem.id} stays on the First Printing`);
+  for (const problem of KATA_PROBLEMS) assert.equal(startProblem(problem).setup.edition, "second-printing", `${problem.id} is dealt in the Second Printing`);
 });
 
 test("a card change that moves a problem's best line fails the check instead of changing the puzzle", () => {
@@ -76,7 +76,8 @@ test("passing straight to Ascend fails the puzzle, and a position replays from i
   assert.equal(problemStatus(session), "failed");
 });
 
-test("each set is numbered 1..n, ids are unique across sets, and every Form after the first opens on solves in its own set", () => {
+test("the set is numbered 1..n, ids are unique, and every Form after the first opens on solves in the Form before", () => {
+  assert.deepEqual(KATA_SETS.map((set) => set.edition), ["second-printing"], "one set: the First Printing set is retired (cut-over M11)");
   for (const { problems } of KATA_SETS) assert.deepEqual(problems.map((problem) => problem.number), problems.map((_, index) => index + 1));
   const ids = KATA_SETS.flatMap((set) => set.problems.map((problem) => problem.id));
   assert.equal(new Set(ids).size, ids.length, "progress is kept by id, so no two problems share one");
@@ -91,26 +92,23 @@ test("each set is numbered 1..n, ids are unique across sets, and every Form afte
       assert.ok(formOpen(set, form, (id) => solved.has(id)), `${set.edition} Form ${form.number} opens after ${set.opensAfter} solves`);
     }
   }
-  const [first, second] = KATA_SETS;
-  const firstSolved = new Set(first.problems.map((problem) => problem.id));
-  assert.equal(formOpen(second, second.forms[1], (id) => firstSolved.has(id)), false, "solves in one set never open the other set's Forms");
 });
 
-test("a problem is found by id in any set, and the next problem comes from its own set", () => {
-  const [first, second] = KATA_SETS;
+test("a problem is found by id, a retired id finds nothing, and the next problem comes from the set", () => {
+  const [second] = KATA_SETS;
   assert.equal(kataProblemById(second.problems[0].id), second.problems[0]);
   assert.equal(kataProblemById("no-such-problem"), null);
+  assert.equal(kataProblemById("order-of-operations"), null, "a retired First Printing problem is not listed");
   assert.equal(nextOpenProblem(second.problems[0], () => false), second.problems[1]);
-  assert.equal(nextOpenProblem(first.problems.at(-1), () => false), null, "the last problem of a set has no next, even with another set unsolved");
+  assert.equal(nextOpenProblem(second.problems.at(-1), () => false), null, "the last problem of the set has no next");
   const lastOfFormOne = second.forms[0].problems.at(-1);
   assert.equal(nextOpenProblem(lastOfFormOne, () => false), null, "a sealed Form is skipped");
 });
 
-test("each set keeps its own tally, and the reward ladder counts both", async () => {
+test("the set keeps its tally, and the reward ladder still counts solves of the retired First Printing set", async () => {
   const { tallyFor, tallyKata } = await import("../app/kata-progress.ts");
-  const [first, second] = KATA_SETS;
-  const progress = { [first.problems[0].id]: { solvedAt: "t", attempts: 1, clean: true }, [second.problems[0].id]: { solvedAt: "t", attempts: 2, clean: false }, [second.problems[1].id]: { solvedAt: "", attempts: 1 } };
-  assert.deepEqual(tallyFor(progress, first.problems.map((problem) => problem.id)), { solved: 1, clean: 1 });
+  const [second] = KATA_SETS;
+  const progress = { "order-of-operations": { solvedAt: "t", attempts: 1, clean: true }, [second.problems[0].id]: { solvedAt: "t", attempts: 2, clean: false }, [second.problems[1].id]: { solvedAt: "", attempts: 1 } };
   assert.deepEqual(tallyFor(progress, second.problems.map((problem) => problem.id)), { solved: 1, clean: 0 });
   assert.deepEqual(tallyKata(progress), { solved: 2, clean: 1 });
 });

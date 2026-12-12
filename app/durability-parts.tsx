@@ -37,7 +37,7 @@ export function PriceExplainer({ card }: { card: DossierCard }) {
     <h3 id="price-explainer-title">{hasTwoPrices(card) ? <>{permanent} Focus · <WearGlyph />{wear} with Durability</> : <>{permanent} Focus, with or without Durability</>}</h3>
     <dl>
       <div><dt>{permanent} Focus</dt><dd><b>Normal price.</b> The standard game: this item lasts the whole match, so its price counts every use it gets in a typical match.</dd></div>
-      <div><dt><WearGlyph />{wear} Focus</dt><dd><b>Wear price.</b> With the Durability house rule on (Play → Rules &amp; difficulty → House rules, Second Printing only), the item wears out with each use and can break, so it costs {hasTwoPrices(card) ? "less" : "the same"}. In that match the cost coin shows this price.</dd></div>
+      <div><dt><WearGlyph />{wear} Focus</dt><dd><b>Wear price.</b> With the Durability house rule on (Play → Rules &amp; difficulty → House rules), the item wears out with each use and can break, so it costs {hasTwoPrices(card) ? "less" : "the same"}. In that match the cost coin shows this price.</dd></div>
       {quality && <div><dt>{quality}</dt><dd><b>Quality.</b> It only matters with Durability on: {/^[AEIOU]/i.test(quality) ? "an" : "a"} {quality} item {uses ? `usually lasts about ${uses} ${uses === 1 ? "use" : "uses"} before it breaks` : "wears with each use"}. Without Durability it never breaks.</dd></div>}
     </dl>
   </section>;

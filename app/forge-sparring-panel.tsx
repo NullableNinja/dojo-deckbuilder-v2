@@ -71,7 +71,7 @@ export function ForgeSparring({ design }: { design: ForgeDesign }) {
 
   return <fieldset className="forge-sparring">
     <legend>Sparring report</legend>
-    <p className="forge-hint">Is it fair? Certified bots play {SPARRING_PAIRS.quick} pairs of {printingOf(design) === "second-printing" ? "Second Printing " : ""}Quick Duels, each deal once with this card in the Market and once without, and compare it with printed {printingOf(design) === "second-printing" ? "Second Printing " : ""}{design.kind}s at the same price.</p>
+    <p className="forge-hint">Is it fair? Certified bots play {SPARRING_PAIRS.quick} pairs of Quick Duels, each deal once with this card in the Market and once without, and compare it with printed {design.kind}s at the same price.</p>
     <div role="status" className="forge-sparring-result">
       {run.status === "done" && <ReportView report={run.report} kind={design.kind} />}
       {run.status === "failed" && <p className="forge-hint">The sparring report could not run in this browser.</p>}

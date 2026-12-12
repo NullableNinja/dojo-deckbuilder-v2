@@ -13,7 +13,7 @@ import { examinerCharacter } from "./character-card-model.ts";
 import { careerStore } from "./career";
 import { readCollection } from "./collection";
 import { matchEdition } from "./match-edition";
-import { EDITIONS, withEdition, type Edition } from "./editions";
+import { withEdition, type Edition } from "./editions";
 import { newSeed } from "./engine-session";
 import { EXAMINERS, examSetup, FUNDAMENTALS, passedCount, practiceFor, readFundamentals, techniquesFor, type Examiner, type FundamentalsProgress } from "./fundamentals";
 import { CERTIFICATE_PAGE, exhibitLetter, exhibitState, FILE_PAGES, fileShift, openingPage, readSeenPassed, rememberSeenPassed, sealedUntil, shiftAnnouncement, type ExhibitState, type FileShift } from "./fundamentals-file";
@@ -130,14 +130,13 @@ function StudyNotes({ examiner, edition }: { examiner: Examiner; edition: Editio
   const solved = readKataProgress();
   const practice = practiceFor(examiner, edition);
   const techniques = techniquesFor(examiner, edition);
-  const printing = EDITIONS[edition].name;
   return <>
     <div className="exhibit-practice">
-      <h3>Recommended practice <small>· {printing} Kata Problems</small></h3>
+      <h3>Recommended practice <small>· Kata Problems</small></h3>
       <ul>{practice.map((problem) => <li key={problem.id}><button type="button" onClick={() => launchKata(problem)}><span>{solved[problem.id]?.solvedAt ? "✓" : `#${problem.number}`}</span>{problem.title}</button></li>)}</ul>
     </div>
     {techniques.length > 0 && <div className="exhibit-techniques">
-      <h3>Techniques to study <small>· {printing} cards</small></h3>
+      <h3>Techniques to study <small>· cards</small></h3>
       <ul>{techniques.map((card) => <li key={card.catalogId}><a href={serializeRoute({ page: "cards", cardId: card.catalogId, edition: card.edition })}>{card.name}</a></li>)}</ul>
     </div>}
   </>;

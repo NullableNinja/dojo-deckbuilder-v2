@@ -529,7 +529,7 @@ test("finishing a fighter's campaign awards that fighter's foil once, cosmetic o
   assert.equal(store.get().state.merit, before.merit, "no Merit, tickets or stats come with it");
 });
 
-test("each booster series has a Second Printing mirror: the same cards redesigned, opening a few levels later", async () => {
+test("each booster series has a Second Printing mirror: the same cards redesigned, opening at its original's level (the switch is on)", async () => {
   const collectible = JSON.parse(readFileSync(new URL("../content/editions/second-printing/collectible.json", import.meta.url), "utf8")).cards;
   const both = createEconomy(packs, [...cards, ...collectible]);
   const mirror = both.boosters.find((pack) => pack.id === "iron-wall-second-printing");
@@ -539,7 +539,9 @@ test("each booster series has a Second Printing mirror: the same cards redesigne
   const fresh = both.newCareer({ profileId: "sp", createdAt: "2026-12-04T00:00:00Z", rngSeed: 9 });
   const status = (state) => both.seriesStatus(state).find((series) => series.id === mirror.id);
   assert.equal(status(fresh).unlockLevel, both.seriesStatus(fresh).find((series) => series.id === "iron-wall").unlockLevel + packs.secondPrinting.unlockLevelOffset);
-  assert.equal(both.openBooster(withTickets(fresh, 1), mirror.id).error, "locked", "closed until its level");
+  const laterMirror = both.seriesStatus(fresh).find((series) => series.id.endsWith("-second-printing") && series.unlockLevel > 1);
+  assert.ok(laterMirror, "some mirror opens above Level 1");
+  assert.equal(both.openBooster(withTickets(fresh, 1), laterMirror.id).error, "locked", "closed until its level");
   const later = { ...withTickets(fresh, 1), merit: level(status(fresh).unlockLevel).meritTotal };
   const opened = both.openBooster(later, mirror.id);
   assert.equal(opened.error, null);

@@ -5,7 +5,7 @@
     {
       "id": "iron-wall-second-printing",
       "from": "iron-wall",
-      "name": "Iron Wall · Second Printing",
+      "name": "Iron Wall",
       "tagline": "Outlast the paperwork.",
       "description": "Guards, armor, healing and the Equipment to wear it all.",
       "themeBuildPaths": [
@@ -15,12 +15,21 @@
       ],
       "completionRewards": [
         {
+          "kind": "unlock-character",
+          "catalogId": "DDB-CHR-CORE-026",
+          "name": "Mr. Clip"
+        },
+        {
           "kind": "gold-star",
           "count": 1
         },
         {
           "kind": "foil-sheet",
           "count": 2
+        },
+        {
+          "kind": "title",
+          "id": "title:iron-wall-archivist"
         }
       ],
       "look": {
@@ -202,7 +211,7 @@
     {
       "id": "pressure-point-second-printing",
       "from": "pressure-point",
-      "name": "Pressure Point · Second Printing",
+      "name": "Pressure Point",
       "tagline": "Every Attack is a deadline.",
       "description": "Heavy strikes, armor breakers and Attack Setup.",
       "themeBuildPaths": [
@@ -212,12 +221,21 @@
       ],
       "completionRewards": [
         {
+          "kind": "unlock-character",
+          "catalogId": "DDB-CHR-CORE-035",
+          "name": "The Nerfhammer"
+        },
+        {
           "kind": "gold-star",
           "count": 1
         },
         {
           "kind": "foil-sheet",
           "count": 2
+        },
+        {
+          "kind": "title",
+          "id": "title:pressure-point-archivist"
         }
       ],
       "look": {
@@ -403,7 +421,7 @@
     {
       "id": "flow-state-second-printing",
       "from": "flow-state",
-      "name": "Flow State · Second Printing",
+      "name": "Flow State",
       "tagline": "Breathe in. Kick twice.",
       "description": "Flow, Katas, Speed, spins and jumps.",
       "themeBuildPaths": [
@@ -413,12 +431,21 @@
       ],
       "completionRewards": [
         {
+          "kind": "unlock-character",
+          "catalogId": "DDB-CHR-CORE-041",
+          "name": "Whirlwind Wynn"
+        },
+        {
           "kind": "gold-star",
           "count": 1
         },
         {
           "kind": "foil-sheet",
           "count": 2
+        },
+        {
+          "kind": "title",
+          "id": "title:flow-state-archivist"
         }
       ],
       "look": {
@@ -600,7 +627,7 @@
     {
       "id": "back-room-armory-second-printing",
       "from": "back-room-armory",
-      "name": "Back-Room Armory · Second Printing",
+      "name": "Back-Room Armory",
       "tagline": "Everything in here is technically a weapon.",
       "description": "Traditional and improvised Weapons, and the Katas that use them.",
       "themeBuildPaths": [
@@ -610,12 +637,21 @@
       ],
       "completionRewards": [
         {
+          "kind": "unlock-character",
+          "catalogId": "DDB-CHR-CORE-036",
+          "name": "The Rebooter"
+        },
+        {
           "kind": "gold-star",
           "count": 1
         },
         {
           "kind": "foil-sheet",
           "count": 2
+        },
+        {
+          "kind": "title",
+          "id": "title:back-room-armory-archivist"
         }
       ],
       "look": {
@@ -797,7 +833,7 @@
     {
       "id": "counter-culture-second-printing",
       "from": "counter-culture",
-      "name": "Counter Culture · Second Printing",
+      "name": "Counter Culture",
       "tagline": "Thank you for your Attack. Here is ours.",
       "description": "Parries, dodges, Reaction Items and punishing counters.",
       "themeBuildPaths": [
@@ -807,12 +843,21 @@
       ],
       "completionRewards": [
         {
+          "kind": "unlock-character",
+          "catalogId": "DDB-CHR-CORE-040",
+          "name": "Wavey Davey"
+        },
+        {
           "kind": "gold-star",
           "count": 1
         },
         {
           "kind": "foil-sheet",
           "count": 2
+        },
+        {
+          "kind": "title",
+          "id": "title:counter-culture-archivist"
         }
       ],
       "look": {
@@ -998,7 +1043,7 @@
     {
       "id": "stockroom-hustle-second-printing",
       "from": "stockroom-hustle",
-      "name": "Stockroom Hustle · Second Printing",
+      "name": "Stockroom Hustle",
       "tagline": "Buy low. Punch high.",
       "description": "Focus, Market tricks, Consumables and deck thinning.",
       "themeBuildPaths": [
@@ -1009,12 +1054,21 @@
       ],
       "completionRewards": [
         {
+          "kind": "unlock-character",
+          "catalogId": "DDB-CHR-CORE-023",
+          "name": "Master Bento Blitz"
+        },
+        {
           "kind": "gold-star",
           "count": 1
         },
         {
           "kind": "foil-sheet",
           "count": 2
+        },
+        {
+          "kind": "title",
+          "id": "title:stockroom-hustle-archivist"
         }
       ],
       "look": {
@@ -1200,7 +1254,7 @@
     {
       "id": "combo-theory-second-printing",
       "from": "combo-theory",
-      "name": "Combo Theory · Second Printing",
+      "name": "Combo Theory",
       "tagline": "Two kicks are a sentence. Three are a thesis.",
       "description": "Chains, zone changes, finishers and the cards that set them up.",
       "themeBuildPaths": [
@@ -1209,12 +1263,21 @@
       ],
       "completionRewards": [
         {
+          "kind": "unlock-character",
+          "catalogId": "DDB-CHR-CORE-038",
+          "name": "Tia Three Gates"
+        },
+        {
           "kind": "gold-star",
           "count": 1
         },
         {
           "kind": "foil-sheet",
           "count": 2
+        },
+        {
+          "kind": "title",
+          "id": "title:combo-theory-archivist"
         }
       ],
       "look": {
@@ -1396,7 +1459,7 @@
     {
       "id": "red-tape-riot-second-printing",
       "from": "red-tape-riot",
-      "name": "Red Tape Riot · Second Printing",
+      "name": "Red Tape Riot",
       "tagline": "Please take a number. Then take a hit.",
       "description": "Control, disruption, Belt Exam bureaucracy and absurd gambles.",
       "themeBuildPaths": [
@@ -1406,12 +1469,21 @@
       ],
       "completionRewards": [
         {
+          "kind": "unlock-character",
+          "catalogId": "DDB-CHR-CORE-034",
+          "name": "The Belt Collector"
+        },
+        {
           "kind": "gold-star",
           "count": 1
         },
         {
           "kind": "foil-sheet",
           "count": 2
+        },
+        {
+          "kind": "title",
+          "id": "title:red-tape-riot-archivist"
         }
       ],
       "look": {
@@ -1596,7 +1668,7 @@
     },
     {
       "id": "fine-print-second-printing",
-      "name": "Fine Print · Second Printing",
+      "name": "Fine Print",
       "tagline": "Read it before it reads you.",
       "description": "The Paperwork cards: Paper Cuts, Scorch, Ink Blots, Laminate, Wet Floors, Denied stamps and the desk supplies that deal them.",
       "themeBuildPaths": [

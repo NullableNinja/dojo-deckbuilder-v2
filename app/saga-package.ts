@@ -2,8 +2,8 @@
 // package folder under content/story/packages into the raw shape engine/story/package.mjs indexes, and the card
 // catalog a chapter run deals from. No rules here: the engine reads the package; this only gathers its JSON files.
 import { indexPackage } from "../engine/story/package.mjs";
-import cardsJson from "./data/cards.json";
-import definitionJson from "./data/game-definition.json";
+import { storyCatalog } from "../engine/story/catalog.mjs";
+import { EngineSession } from "./engine-session";
 
 type Json = Record<string, unknown>;
 const FILES = import.meta.glob<Json | Json[]>("../content/story/packages/*/**/*.json", { eager: true, import: "default" });
@@ -56,19 +56,12 @@ export function loadSagaRaw(id: string) {
   };
 }
 
-type CatalogCard = { catalogId: string; deck?: string; subtype?: string };
-const EQUIPMENT_SUBTYPES = new Set(["Weapon", "Gear", "Defense Equipment"]);
-
-/** The First Printing catalog a chapter run deals from (the same as scripts/story-package-fs.mjs loadCatalog). */
-export function sagaCatalog(): SagaEnv["catalog"] {
-  const cards = (cardsJson as unknown as { cards: CatalogCard[] }).cards;
-  const market = cards.filter((card) => card.deck === "Technique Deck" || card.deck === "Item Deck");
-  const starter = (definitionJson as unknown as { starterDeck: { catalogId: string; count?: number; copies?: number }[] }).starterDeck;
-  return {
-    starterDeck: starter.flatMap((entry) => Array.from({ length: entry.count ?? entry.copies ?? 1 }, () => entry.catalogId)),
-    pools: { market: market.map((card) => card.catalogId), equipment: market.filter((card) => EQUIPMENT_SUBTYPES.has(card.subtype ?? "")).map((card) => card.catalogId) },
-  };
-}
+/**
+ * The catalog a chapter run deals from, read by data rule (engine/story/catalog.mjs) from the Second Printing game data
+ * its bouts are played with: the fixed starter deck, the Market and the Market's Equipment. The same as
+ * scripts/story-package-fs.mjs loadCatalog.
+ */
+export const sagaCatalog = (): SagaEnv["catalog"] => storyCatalog(EngineSession.secondPrintingData());
 
 const loaded = new Map<string, SagaEnv>();
 

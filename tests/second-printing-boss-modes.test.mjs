@@ -139,7 +139,7 @@ test("a saved setup replays on the engine that played it: the engine's modes dec
 
 test("dojo-drama is listed, but a Boss fight deals the First Printing while its ladder still waits, and says why", () => {
   assert.ok(EDITION_POLICY.secondPrintingModes.includes("dojo-drama"));
-  assert.equal(EDITION_POLICY.secondPrintingPlayable, false, "the switch stays the owner's");
+  assert.equal(EDITION_POLICY.secondPrintingPlayable, true, "the switch is on (cut-over M11)");
   const waits = secondPrintingWaitsFor("dojo-drama");
   assert.deepEqual(waits, secondPrintingReadiness(runtimeData, { bossFights })["dojo-drama"]);
   if (waits.length) {
@@ -150,11 +150,11 @@ test("dojo-drama is listed, but a Boss fight deals the First Printing while its 
   assert.equal(editionFor("play", newcomer, ON, "quick-duel"), "second-printing", "Quick Duel never waits on Bosses");
 });
 
-test("once the ladder runs, Boss Blitz, Story Mode and the Case Files follow the switch (and a preview pick while it is off)", () => {
+test("once the ladder runs, Boss Blitz, Story Mode and the Case Files follow the switch", () => {
   for (const activity of ["play", "story-mode", "case"]) {
     assert.equal(editionFor(activity, newcomer, ready(ON), "dojo-drama"), "second-printing", `${activity}, switch on`);
     assert.equal(editionFor(activity, newcomer, ready(OFF), "dojo-drama"), "first-printing", `${activity}, switch off`);
-    assert.equal(editionFor(activity, picksSecond, ready(OFF), "dojo-drama"), "second-printing", `${activity}, preview pick (plan question 5)`);
+    assert.equal(editionFor(activity, picksSecond, ready(OFF), "dojo-drama"), "first-printing", `${activity}: no preview pick any more`);
   }
   assert.equal(runEdition(newcomer, ready(ON)), "second-printing");
   assert.equal(editionForMode("second-printing", "dojo-drama", ready(ON)), "second-printing");

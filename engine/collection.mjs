@@ -133,7 +133,12 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
   const rosterSource = new Map();
   for (const entry of [...characters.starting, ...bosses.starting]) rosterSource.set(entry.catalogId, { kind: "starting" });
   for (const { level, rewards } of levels) for (const reward of rewards) if (reward.catalogId) rosterSource.set(reward.catalogId, { kind: "level", level });
-  for (const pack of boosters) for (const reward of seriesRewards(pack)) if (reward.kind === "unlock-character" && reward.catalogId) rosterSource.set(reward.catalogId, { kind: "series", series: pack.id });
+  // A fighter paid by a series: since the switch (cut-over M11) a Second Printing series pays what the booster it
+  // replaces paid, so completing either unlocks it; `series` names the last listed (the Second Printing one).
+  for (const pack of boosters) for (const reward of seriesRewards(pack)) if (reward.kind === "unlock-character" && reward.catalogId) {
+    const earlier = rosterSource.get(reward.catalogId);
+    rosterSource.set(reward.catalogId, { kind: "series", series: pack.id, anyOf: [...(earlier?.kind === "series" ? earlier.anyOf : []), pack.id] });
+  }
   const seriesLevel = new Map();
   for (const { level, rewards } of levels) for (const reward of rewards) if (reward.kind === "unlock-booster" && !seriesLevel.has(reward.pack)) seriesLevel.set(reward.pack, level);
   for (const mirror of mirrors) if (mirror.unlockLevel !== undefined) seriesLevel.set(mirror.id, Math.min(finalLevel.level, Math.max(levels[0].level, mirror.unlockLevel)));
@@ -277,7 +282,7 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
     const kept = new Set(state.keptRoster ?? []);
     const unlocked = (catalogId) => {
       const source = rosterSource.get(catalogId);
-      return kept.has(catalogId) || source?.kind === "starting" || (source?.kind === "level" && level >= source.level) || (source?.kind === "series" && completed.has(source.series));
+      return kept.has(catalogId) || source?.kind === "starting" || (source?.kind === "level" && level >= source.level) || (source?.kind === "series" && source.anyOf.some((id) => completed.has(id)));
     };
     return { characters: new Set(all(characters.deck).filter(unlocked)), bosses: new Set(all(bosses.deck).filter(unlocked)) };
   }
@@ -304,7 +309,7 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
   /** How a card, Character or Boss is obtained, for sealed envelopes and the Dossier. */
   function unlockSource(catalogId) {
     const roster = rosterSource.get(catalogId);
-    if (roster?.kind === "series") return { ...roster, seriesName: packById.get(roster.series)?.name ?? roster.series };
+    if (roster?.kind === "series") { const { anyOf: _either, ...source } = roster; return { ...source, seriesName: packById.get(roster.series)?.name ?? roster.series }; }
     if (roster) return roster;
     const pack = packOfCard.get(catalogId);
     if (!pack) return { kind: "standard" };
@@ -465,7 +470,11 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
   /** Choose a Starter Kit for a pending choice. Returns the same state when the choice is not allowed. */
   function chooseStarterKit(state, kitId) {
     if (!pendingKitChoices(state) || state.starterKits.includes(kitId) || !kits.some((kit) => kit.id === kitId)) return state;
-    return settle({ ...state, starterKits: [...state.starterKits, kitId] }).state;
+    // On one collection (cut-over M11) a kit chosen after the migration also files each card's Second Printing twin,
+    // as the migration would have.
+    const prefix = mirrorRules?.keyPrefix ?? "SP:";
+    const twins = state.collectionMigration ? packIds(packById.get(kitId)).map((id) => `${prefix}${id}`).filter((key) => cardsById.has(key) && !state.opened.includes(key)) : [];
+    return settle({ ...state, starterKits: [...state.starterKits, kitId], opened: [...state.opened, ...twins] }).state;
   }
 
   // ---- Boosters -----------------------------------------------------------------------------
@@ -514,7 +523,9 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
   // ---- Foil Sheets: one sheet draws one foil (content/packs.json boosterRules.foil.draw) ---------
   const foilCurrency = foilDraw?.currency ?? null;
   /** Every collectible card of both printings this career does not hold in foil yet: the one pool foils are drawn from. */
-  const foilPool = (state) => { const foils = ownedFoils(state); return collectibleIds.filter((key) => !foils.has(key)); };
+  // On one collection (cut-over M11) a card is foiled as its Second Printing twin, so a key that has one is not drawn.
+  const hasTwin = (key) => !key.startsWith(mirrorRules?.keyPrefix ?? "SP:") && cardsById.has(`${mirrorRules?.keyPrefix ?? "SP:"}${key}`);
+  const foilPool = (state) => { const foils = ownedFoils(state); return collectibleIds.filter((key) => !foils.has(key) && !(state.collectionMigration && hasTwin(key))); };
   /** How likely each card is to be drawn: more for cards the career owns, more again for cards it has played. */
   function foilWeight(state, owned, key) {
     const weights = foilDraw?.weights ?? {};

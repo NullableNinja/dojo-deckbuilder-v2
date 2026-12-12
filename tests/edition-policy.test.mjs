@@ -1,6 +1,7 @@
 // The edition policy (app/edition-policy.ts, content/edition-policy.json): one switch decides which printing every
-// activity deals; Kata Problems stay First Printing; the First Printing is cleared for play at Clearance Level 5 once
-// the Second Printing is playable; the Card Library opens on the Second Printing; saves replay in their stamped printing.
+// activity deals, and it is on (cut-over M11): every match deals the Second Printing, there is no printing pick and no
+// Clearance Level unlock for the retired First Printing; the Card Library is the Second Printing, a bare #cards/<id>
+// included; saves replay in their stamped printing.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -18,16 +19,17 @@ const newcomer = { pick: null, firstPrintingCleared: false };
 const veteranPicksFirst = { pick: "first-printing", firstPrintingCleared: true };
 const newcomerPicksFirst = { pick: "first-printing", firstPrintingCleared: false };
 
-test("the switch is off today, and it is the only switch: the policy names the main printing and the Library's", () => {
-  assert.equal(EDITION_POLICY.secondPrintingPlayable, false);
+test("the switch is on, and it is the only switch: the policy names the main printing and the Library's", () => {
+  assert.equal(EDITION_POLICY.secondPrintingPlayable, true);
+  assert.equal("secondPrintingPreview" in EDITION_POLICY, false, "the preview pick is retired");
   assert.equal(EDITION_POLICY.mainEdition, "second-printing");
   assert.equal(EDITION_POLICY.libraryEdition, "second-printing");
   assert.deepEqual(EDITION_POLICY.secondPrintingModes, ["quick-duel", "dojo-drama", "tag-team", "standard-clash"]);
   for (const activity of ACTIVITIES) assert.ok(["player", "main", "first-printing"].includes(EDITION_POLICY.activities[activity].rule), activity);
 });
 
-test("switch off, no preview: every activity deals the First Printing, whatever the player picked", () => {
-  const closed = { ...OFF, secondPrintingPreview: false };
+test("switch off: every activity deals the First Printing, whatever the player picked", () => {
+  const closed = OFF;
   for (const activity of ACTIVITIES) for (const player of [newcomer, veteranPicksFirst, { pick: "second-printing", firstPrintingCleared: true }]) {
     assert.equal(editionFor(activity, player, closed), "first-printing", activity);
   }
@@ -36,41 +38,24 @@ test("switch off, no preview: every activity deals the First Printing, whatever 
   assert.equal(printingLock("first-printing", newcomer, closed), null, "the First Printing stays free while matches use it");
 });
 
-test("switch off, preview on: only a player who picks the Second Printing gets it, in their own matches where its engine runs", () => {
-  const preview = { ...OFF, secondPrintingPreview: true };
-  const picksSecond = { pick: "second-printing", firstPrintingCleared: false };
-  for (const activity of ACTIVITIES) {
-    for (const player of [newcomer, veteranPicksFirst]) assert.equal(editionFor(activity, player, preview), "first-printing", `${activity}: nobody gets the preview unasked`);
-    const rule = preview.activities[activity].rule;
-    const expected = rule === "player" ? editionForMode("second-printing", "quick-duel", preview) : "first-printing";
-    assert.equal(editionFor(activity, picksSecond, preview), expected, `${activity} (${rule})`);
-  }
-  assert.equal(editionFor("play", picksSecond, preview, "tag-team"), "second-printing", "Tag Team runs on the Second Printing engine (M9)");
-  assert.equal(editionFor("play", picksSecond, preview, "dojo-war"), "first-printing", "a mode the Second Printing engine does not run stays on the First Printing");
-  assert.equal(defaultMatchEdition(preview), "first-printing");
-  assert.equal(printingLock("second-printing", newcomer, preview), null, "the preview can be picked");
-  assert.equal(printingLock("first-printing", newcomer, preview), null, "the First Printing stays free");
-});
-
 test("switch on: each activity follows its written rule", () => {
   const expected = {
     play: "second-printing", friend: "second-printing", personnel: "second-printing", story: "second-printing", "story-mode": "second-printing", case: "second-printing",
     daily: "second-printing", incident: "second-printing", orientation: "second-printing", exam: "second-printing",
-    weekly: "second-printing", kata: "first-printing", "field-test": "second-printing", contract: "first-printing", dispatch: "first-printing", forge: "second-printing", saga: "first-printing",
+    weekly: "second-printing", kata: "second-printing", "field-test": "second-printing", contract: "first-printing", dispatch: "first-printing", forge: "second-printing", saga: "second-printing",
   };
   assert.deepEqual([...ACTIVITIES].sort(), Object.keys(expected).sort(), "every activity has an expected printing");
   for (const [activity, edition] of Object.entries(expected)) assert.equal(editionFor(activity, newcomer, ON), edition, activity);
   assert.equal(defaultMatchEdition(ON), "second-printing");
 });
 
-test("switch on: the First Printing is the player's only after Clearance Level 5, and shared tables ignore the pick", () => {
-  assert.equal(editionFor("play", veteranPicksFirst, ON), "first-printing");
-  assert.equal(editionFor("play", newcomerPicksFirst, ON), "second-printing", "a locked pick falls back to the main printing");
-  assert.equal(printingLock("first-printing", newcomer, ON), "clearance");
-  assert.equal(printingLock("first-printing", veteranPicksFirst, ON), null);
+test("switch on: the First Printing is retired, so an older stored pick of it (at any Clearance Level) is ignored", () => {
+  assert.equal(editionFor("play", veteranPicksFirst, ON), "second-printing");
+  assert.equal(editionFor("play", newcomerPicksFirst, ON), "second-printing");
+  assert.equal(printingLock("first-printing", newcomer, ON), "retired");
+  assert.equal(printingLock("first-printing", veteranPicksFirst, ON), "retired");
   assert.equal(printingLock("second-printing", newcomer, ON), null);
-  for (const activity of ["daily", "incident", "orientation", "exam", "weekly"]) assert.equal(editionFor(activity, veteranPicksFirst, ON), "second-printing", activity);
-  assert.equal(editionFor("kata", newcomer, ON), "first-printing", "Kata Problems are never locked");
+  for (const activity of ["daily", "incident", "orientation", "exam", "weekly", "kata", "story", "case", "field-test"]) assert.equal(editionFor(activity, veteranPicksFirst, ON), "second-printing", activity);
   assert.equal(playerEdition({ pick: "nonsense", firstPrintingCleared: true }, ON), "second-printing");
 });
 
@@ -106,7 +91,7 @@ test("every special match kind maps to a policy activity", () => {
 });
 
 test("pages ask the policy: no match-starting page names a printing itself", () => {
-  const pages = ["app/daily-launch.ts", "app/orientation-launch.ts", "app/bulletin-board.tsx", "app/field-test-page.tsx", "app/job-board-page.tsx", "app/job-dispatch-panel.tsx", "app/quarterly-review-panel.tsx", "app/fundamentals-page.tsx", "app/card-forge-page.tsx", "app/story-runner.tsx", "app/personnel-page.tsx", "app/cases-page.tsx", "app/friends-page.tsx", "app/playtest.tsx", "app/kata-catalog.ts", "app/story-launch.ts"];
+  const pages = ["app/daily-launch.ts", "app/orientation-launch.ts", "app/bulletin-board.tsx", "app/field-test-page.tsx", "app/job-board-page.tsx", "app/job-dispatch-panel.tsx", "app/quarterly-review-panel.tsx", "app/fundamentals-page.tsx", "app/card-forge-page.tsx", "app/story-runner.tsx", "app/personnel-page.tsx", "app/cases-page.tsx", "app/friends-page.tsx", "app/playtest.tsx", "app/story-launch.ts"];
   for (const page of pages) {
     const source = read(page);
     assert.doesNotMatch(source, /withEdition\([^)]*"(first|second)-printing"\)/, page);
@@ -115,9 +100,10 @@ test("pages ask the policy: no match-starting page names a printing itself", () 
   }
 });
 
-test("the Card Library opens on the Second Printing; older #cards/<id> links open the First Printing card", () => {
+test("the Card Library is the Second Printing; older #cards/<id> links open the Second Printing card of that ID", () => {
   assert.equal(libraryEditionFor(parseRoute("#cards")), "second-printing");
-  assert.equal(libraryEditionFor(parseRoute("#cards/DDB-ATK-CORE-001")), "first-printing");
+  assert.equal(libraryEditionFor(parseRoute("#cards/DDB-ATK-CORE-001")), "second-printing");
+  assert.equal(libraryEditionFor(parseRoute("#cards/first-printing")), "second-printing", "the retired tab's address lands on the Library");
   assert.deepEqual(parseRoute("#cards/first-printing"), { page: "cards", edition: "first-printing" });
   assert.deepEqual(parseRoute("#cards/second-printing/DDB-ATK-CORE-001"), { page: "cards", cardId: "DDB-ATK-CORE-001", edition: "second-printing" });
   assert.deepEqual(parseRoute("#printing"), { page: "cards", edition: "second-printing" }, "the old proofs address lands on the tab");
@@ -127,26 +113,12 @@ test("the Card Library opens on the Second Printing; older #cards/<id> links ope
   assert.equal(serializeRoute({ page: "cards", edition: "first-printing", cardId: "DDB-ATK-CORE-001" }), "#cards/DDB-ATK-CORE-001");
 });
 
-test("Clearance Level 5 clears the First Printing for play, and a career already past it has it at once", () => {
+test("no Clearance Level clears the retired First Printing for play (cut-over M11)", () => {
   const packs = JSON.parse(read("content/packs.json"));
   const cards = JSON.parse(read("app/data/cards.json")).cards;
   const economy = createEconomy(packs, cards);
-  assert.equal(economy.editionUnlockLevel("first-printing"), 5);
-  assert.equal(economy.editionUnlockLevel("second-printing"), null, "the main printing needs no clearing");
-  const fresh = economy.newCareer({ profileId: "p", createdAt: "2026-12-06T00:00:00Z", rngSeed: 3 });
-  assert.equal(economy.editionUnlocked(fresh, "first-printing"), false);
-  assert.equal(economy.editionUnlocked(fresh, "second-printing"), true);
-  const level5 = packs.levelTrack.levels.find((entry) => entry.level === 5);
-  assert.ok(level5.rewards.some((reward) => reward.kind === "unlock-edition" && reward.edition === "first-printing"));
-  assert.equal(economy.editionUnlocked({ ...fresh, merit: level5.meritTotal - 1 }, "first-printing"), false);
-  const settled = economy.settle({ ...fresh, merit: level5.meritTotal }).state;
-  assert.equal(economy.editionUnlocked(settled, "first-printing"), true);
-  // An older career saved before the reward existed: it never claimed it, but its Merit is past the level.
-  assert.equal(economy.editionUnlocked({ ...fresh, merit: 5000, claimedLevels: [1, 2, 3, 4, 5, 6] }, "first-printing"), true);
-  const open = createEconomy({ ...packs, unlockEverything: true }, cards);
-  assert.equal(open.editionUnlocked(fresh, "first-printing"), true);
-  const payroll = economy.settle({ ...fresh, merit: level5.meritTotal }).report.levels.find((entry) => entry.level === 5);
-  assert.ok(payroll.rewards.some((reward) => reward.kind === "unlock-edition"), "the payroll lists it with the level's rewards");
+  assert.equal(economy.editionUnlockLevel("first-printing"), null);
+  assert.ok(packs.levelTrack.levels.every((entry) => entry.rewards.every((reward) => reward.kind !== "unlock-edition")));
 });
 
 test("a saved session replays in the printing it was stamped with, whatever the switch says now", () => {

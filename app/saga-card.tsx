@@ -1,6 +1,6 @@
 // Cards in Story Mode v2 offers and on the bout card (SM2-163, SM2-164, SM2-165): the whole card, one per page, with
 // its rules text printed as text (never clipped by a thumbnail), a tap that only inspects, and Take as its own button.
-// The card's facts come from the catalog (app/data/cards.json) through app/saga-assets.ts; nothing here decides rules.
+// The card's facts come from the Second Printing game data Story Mode deals, through app/saga-assets.ts; nothing here decides rules.
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { useModalDialog } from "./modal-dialog";
 import { sagaCard, sagaCardArt, sagaCardFacts, type SagaCardFacts } from "./saga-assets";

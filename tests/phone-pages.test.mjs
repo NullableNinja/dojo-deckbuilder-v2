@@ -65,11 +65,10 @@ test("Personnel Files is one folder: Your files (one sideways strip), Seals said
   assert.match(page, /\.slice\(0, 8\)/);
 });
 
-test("Kata Problems is a folder per printing: a tab per Form plus Rewards, the next problem first, a sealed Form as one card", () => {
+test("Kata Problems is one folder: a tab per Form plus Rewards, the next problem first, a sealed Form as one card", () => {
   const page = read("app/kata-page.tsx");
-  // The printing is a switch in the page head, and #kata/<printing> addresses still pick it.
-  assert.match(page, /className="kata-printing-switch" role="group" aria-label="Printing"/);
-  assert.match(page, /replaceRoute\(\{ page: "kata", edition: set\.edition \}\)/);
+  // One set of cards (cut-over M11): no printing switch and no printing wording in the page head.
+  assert.doesNotMatch(page, /kata-printing-switch|aria-label="Printing"|one for each printing|both printings/);
   assert.match(page, /label: `Form \$\{formNumeral\(form\.number\)\}`/);
   assert.match(page, /\{ id: "rewards", label: "Rewards"/);
   // It opens on the first open Form that still has a problem to solve.

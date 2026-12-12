@@ -4,7 +4,7 @@
 // "Back to the board" (app/match-events.ts `saga`); the board files it (app/saga-store.ts fileBoutResult). No rules
 // here: every number is the engine's boutSetup.
 import { editionFor } from "./edition-policy";
-import { EDITIONS, editionOf, withEdition } from "./editions";
+import { withEdition } from "./editions";
 import type { EventContext, TableOptions } from "./engine-session";
 import { finishedBout } from "./finished-bouts";
 import { knockoutHp } from "./spare-uniform";
@@ -17,11 +17,12 @@ import type { RunEnv, RunState } from "./saga-view.ts";
 /** The match event kind of a Story Mode v2 bout. */
 export const SAGA_EVENT = "saga";
 
-/** The chapters' table: Tempo, Locations and a balanced Market, in the printing the policy gives Story Mode chapters. */
+/**
+ * The chapters' table: Tempo, Locations and a balanced Market, in the printing the policy gives Story Mode chapters (the
+ * main printing, the Second: the printing app/saga-package.ts sagaCatalog deals the run's cards from). The mat, Watch,
+ * Quick-file and the odds all play this table.
+ */
 export const sagaTable = (): TableOptions => withEdition({ tempo: true, locations: true, balancedMarket: true, houseRules: [] }, editionFor(SAGA_EVENT));
-
-/** The printing's name the chapters' bouts are dealt in (the bout card's "who fights" line). */
-export const sagaPrinting = () => EDITIONS[editionOf({ table: sagaTable() as never })].name;
 
 /** The engine's bout setup, as far as the launch reads it. */
 export type SagaBout = {

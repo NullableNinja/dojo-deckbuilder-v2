@@ -347,12 +347,12 @@ test("Standing Orders value a card as the run's printing prints it", async () =>
   assert.ok(shared.some((card) => styleCardScore(card.catalogId, "balanced", "second-printing") !== styleCardScore(card.catalogId, "balanced", "first-printing")));
 });
 
-test("the Ladder deals the player's printing: a preview pick gets the Second Printing now, everyone at the switch", async () => {
-  const { EDITION_POLICY, editionFor, withSwitch } = await import("../app/edition-policy.ts");
+test("the Ladder deals the Second Printing to everyone now the switch is on", async () => {
+  const { EDITION_POLICY, editionFor } = await import("../app/edition-policy.ts");
   assert.equal(EDITION_POLICY.activities["field-test"].rule, "player");
   assert.equal(editionFor("field-test", { pick: "second-printing", firstPrintingCleared: false }), "second-printing");
-  assert.equal(editionFor("field-test", { pick: null, firstPrintingCleared: false }), "first-printing");
-  assert.equal(editionFor("field-test", { pick: null, firstPrintingCleared: false }, withSwitch(true)), "second-printing");
+  assert.equal(editionFor("field-test", { pick: null, firstPrintingCleared: false }), "second-printing");
+  assert.equal(editionFor("field-test", { pick: "first-printing", firstPrintingCleared: true }), "second-printing", "an older First Printing pick is ignored");
 });
 
 test("the Forge Five sits at a run's table in either printing (cut-over M7: Second Printing tables play forged programs)", async () => {
