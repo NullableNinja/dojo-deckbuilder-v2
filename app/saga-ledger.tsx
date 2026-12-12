@@ -69,8 +69,9 @@ function ArcCard({ arc, opens }: { arc: LedgerArc; opens: ReadonlyMap<string, bo
       </span>
       <span className="saga-ledger-stars" aria-label={`${arc.stars.paid} of ${arc.stars.possible} Gold Stars paid`}><b>{arc.stars.paid}</b>/{arc.stars.possible} ★</span>
     </header>
-    <ol className="saga-ledger-chapters">{arc.chapters.map((chapter) => <ChapterRow key={chapter.id} chapter={chapter} open={arc.open && (opens.get(chapter.id) ?? false)} />)}</ol>
-    {arc.stars.arc > 0 && <p className="saga-note">{arc.complete ? `Arc complete: ${arc.stars.arc} Gold Stars paid.` : `Finishing the arc pays ${arc.stars.arc} Gold Stars, once.`}</p>}
+    {/* A locked arc is its header alone: its chapters are listed once it opens. */}
+    {arc.open && <ol className="saga-ledger-chapters">{arc.chapters.map((chapter) => <ChapterRow key={chapter.id} chapter={chapter} open={arc.open && (opens.get(chapter.id) ?? false)} />)}</ol>}
+    {arc.open && arc.stars.arc > 0 && <p className="saga-note">{arc.complete ? `Arc complete: ${arc.stars.arc} Gold Stars paid.` : `Finishing the arc pays ${arc.stars.arc} Gold Stars, once.`}</p>}
   </article>;
 }
 
@@ -148,6 +149,8 @@ export default function SagaLedger({ env, saga, onBack }: { env: RunEnv; saga: S
   // The Renewal Hearing is the finale act's last arc, so it is listed with that act.
   const ledger: Ledger = arcLedger(env.pkg as never, saga, { acts: ACTS.map((act) => ({ id: act.id, title: act.title })) });
   const { totals } = ledger;
+  // The act being played: the first with an open arc not yet complete (else the last act).
+  const currentAct = ledger.acts.find((act) => act.arcs.some((arc) => arc.open && !arc.complete))?.id ?? ledger.acts.at(-1)?.id;
   const opens = new Map((sagaSpine(env.pkg as never, saga as never) as { chapters: { id: string; open: boolean }[] }[]).flatMap((arc) => arc.chapters.map((chapter) => [chapter.id, chapter.open] as const)));
   return <section className="saga-ledger" aria-labelledby="saga-ledger-title">
     <header className="saga-ledger-head">
@@ -159,11 +162,16 @@ export default function SagaLedger({ env, saga, onBack }: { env: RunEnv; saga: S
         <span><b>{totals.arcsComplete}</b> of {plural(totals.arcs, "arc")} complete</span>
       </p>
     </header>
-    {ledger.acts.map((act) => <section key={act.id} className={`saga-ledger-act${act.written ? "" : " is-unwritten"}`} aria-labelledby={`saga-ledger-act-${act.id}`}>
-      <h2 id={`saga-ledger-act-${act.id}`}><span>Act {act.id}</span>{act.title && <> {act.title}</>}</h2>
-      {act.written ? act.arcs.map((arc) => <ArcCard key={arc.id} arc={arc} opens={opens} />)
-        : <p className="saga-note">Being written for the Saga.{act.archive && ` From the Classic boards: ${[act.archive.filed ? "act filed" : "", act.archive.chaptersWon.length ? plural(act.archive.chaptersWon.length, "chapter") + " won" : "", act.archive.pagesFiled.length ? plural(act.archive.pagesFiled.length, "page") + " filed" : ""].filter(Boolean).join(", ") || "started"}.`}</p>}
-    </section>)}
+    {/* Each act folds (42 arcs are a long read on a phone): the act being played is open, the others one line each. */}
+    {ledger.acts.map((act) => {
+      const chapters = act.arcs.flatMap((arc) => arc.chapters);
+      const wonHere = chapters.filter((chapter) => chapter.won).length;
+      return <details key={act.id} className={`saga-ledger-act${act.written ? "" : " is-unwritten"}`} open={act.id === currentAct}>
+        <summary><h2 id={`saga-ledger-act-${act.id}`}><span>Act {act.id}</span>{act.title && <> {act.title}</>}</h2><small>{act.written ? `${wonHere} of ${plural(chapters.length, "chapter")} won` : "Being written"}</small></summary>
+        {act.written ? act.arcs.map((arc) => <ArcCard key={arc.id} arc={arc} opens={opens} />)
+          : <p className="saga-note">Being written for the Saga.{act.archive && ` From the Classic boards: ${[act.archive.filed ? "act filed" : "", act.archive.chaptersWon.length ? plural(act.archive.chaptersWon.length, "chapter") + " won" : "", act.archive.pagesFiled.length ? plural(act.archive.pagesFiled.length, "page") + " filed" : ""].filter(Boolean).join(", ") || "started"}.`}</p>}
+      </details>;
+    })}
     {ledger.finale && <section className="saga-ledger-act is-unwritten" aria-labelledby="saga-ledger-finale">
       <h2 id="saga-ledger-finale"><span>Finale</span> {ledger.finale.title}</h2>
       <p className="saga-note">Being written for the Saga. It opens when every act is filed.</p>
