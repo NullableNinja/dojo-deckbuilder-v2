@@ -38,6 +38,22 @@ export function shareOut(total, weights) {
 }
 
 /**
+ * Every reason a Clearance rules block (packs.json earnRules.clearance) cannot be used. Each weight is the share of a
+ * source's Merit that counts toward the Clearance Level, in [0, 1]; "hand" and "watched" are required, and so is every
+ * Timesheet source, so a new way to earn without the player must say how much it counts before it pays.
+ */
+export function validateClearanceRules(rules, timesheetRules = null) {
+  if (!rules || typeof rules !== "object") return ["clearance: not an object"];
+  const errors = [];
+  const weights = rules.weights && typeof rules.weights === "object" ? rules.weights : {};
+  for (const [id, weight] of Object.entries(weights)) if (!(typeof weight === "number" && weight >= 0 && weight <= 1)) errors.push(`clearance weight ${id}: must be in [0, 1]`);
+  const required = ["hand", "watched", ...Object.keys(timesheetRules?.sources ?? {})];
+  for (const id of required) if (weights[id] === undefined) errors.push(`clearance: no weight for ${id}`);
+  if (rules.handOffFullCreditShare !== undefined && !(rules.handOffFullCreditShare >= 0 && rules.handOffFullCreditShare <= 1)) errors.push("clearance: handOffFullCreditShare must be in [0, 1]");
+  return errors;
+}
+
+/**
  * Bind the economy to one packs.json and one card catalog. Everything is precomputed once, so the
  * returned functions are cheap enough to call on every render.
  */
@@ -77,6 +93,8 @@ export function createEconomy(packs, cards, stamps = null) {
   if (timesheetRules) { const errors = validateTimesheetRules(timesheetRules); if (errors.length) throw new Error(errors.join("; ")); }
   const ptoRules = earn.paidTimeOff ?? null;
   if (ptoRules) { const errors = validatePaidTimeOffRules(ptoRules); if (errors.length) throw new Error(errors.join("; ")); }
+  const clearanceRules = earn.clearance ?? null;
+  if (clearanceRules) { const errors = validateClearanceRules(clearanceRules, timesheetRules); if (errors.length) throw new Error(errors.join("; ")); }
   const stubRate = earn.currencies.find((currency) => currency.id === STUB)?.exchangeRate ?? 3;
   const foilRules = packs.boosterRules.foil ?? null;
   /** What finishing a series pays: its list, or the single reward older packs.json files carry. */
@@ -413,7 +431,7 @@ export function createEconomy(packs, cards, stamps = null) {
   function newCareer({ profileId, createdAt, rngSeed }) {
     const blank = {
       schema: CAREER_SCHEMA, profileId, createdAt, packsRevision: packs.packsRevision, rngSeed: Number(rngSeed) >>> 0 || 1,
-      packSerial: 0, starterKits: [], opened: [], packHistory: [], wallet: { [TICKET]: 0, [STUB]: 0 }, merit: 0,
+      packSerial: 0, starterKits: [], opened: [], packHistory: [], wallet: { [TICKET]: 0, [STUB]: 0 }, merit: 0, meritOnly: 0,
       claimedLevels: [], claimedQuarters: [], curveRevision, levelFloor: levels[0].level, keptRoster: [], modesUsed: [], claimedSeries: [], purchases: [], bonusRewards: 0, streak: { current: 0, best: 0, lastWinDay: null },
       stats: { wins: 0, losses: 0, byMode: {} }, receipts: [], openDojo: false,
     };
@@ -577,6 +595,9 @@ export function createEconomy(packs, cards, stamps = null) {
     return { total, parts };
   }
 
+  /** Every Merit a career has been paid: what counted toward its level plus Merit only. Petty Cash reads this. */
+  const lifetimeMerit = (state) => (state ? state.merit + (Number(state.meritOnly) || 0) : 0);
+
   // ---- Matches ------------------------------------------------------------------------------
   const tableRule = (table) => earn.tables.find((entry) => entry.id === table)?.rewards ?? "none";
   /** The share of Merit a table pays (an auto-battled bout pays part of what fighting it yourself pays). */
@@ -638,15 +659,53 @@ export function createEconomy(packs, cards, stamps = null) {
   }
 
   /**
-   * How much of each line Auto earned in turns finished unwatched: of a match paid at `rate`, each Auto turn earned
-   * `floor / turns` of the full Merit, so the unwatched turns' part of what is paid is (floor x unwatched / turns) / rate.
+   * Who earned what share of a match's paid Merit: of a match paid at `rate`, each hand-played turn earned `1 / turns`
+   * of the full Merit and each Auto turn `floor / turns`, so a share is that turn count's part divided by the rate.
+   * A bout finished unwatched after fewer than handOffFullCreditShare of its turns were played by hand (packs.json
+   * earnRules.clearance) counts those hand turns as unwatched too: tapping one turn and skipping the rest is a hand-off,
+   * so it is charged to the Timesheet and counts toward the level like the rest of the bout (decision 257's option a).
    */
-  function unwatchedParts(lines, autoShare) {
-    const unwatched = autoShare.line?.unwatchedTurns ?? 0;
-    if (!unwatched) return lines.map(() => 0);
-    const part = (autoShare.floor * unwatched / autoShare.line.turns) / autoShare.rate;
-    return lines.map((line) => Math.min(line.merit, wholeMerit(line.merit * part)));
+  function controlShares(autoShare) {
+    if (!autoShare.line) return { hand: 1, watched: 0, unwatched: 0 };
+    const { turns, autoTurns, unwatchedTurns = 0 } = autoShare.line;
+    const handTurns = turns - autoTurns;
+    const hand = handTurns / turns / autoShare.rate;
+    const watched = (autoShare.floor * (autoTurns - unwatchedTurns)) / turns / autoShare.rate;
+    const unwatched = (autoShare.floor * unwatchedTurns) / turns / autoShare.rate;
+    const handedOff = unwatchedTurns > 0 && handTurns / turns < (clearanceRules?.handOffFullCreditShare ?? 0);
+    return handedOff ? { hand: 0, watched, unwatched: unwatched + hand } : { hand, watched, unwatched };
   }
+
+  /** How much of each line was earned without the player watching, by a match's control shares. */
+  const unwatchedParts = (lines, shares) => lines.map((line) => Math.min(line.merit, wholeMerit(line.merit * shares.unwatched)));
+
+  // ---- Clearance (packs.json earnRules.clearance): what counts toward the level -------------------------------------
+  /** The share of a source's Merit that counts toward the Clearance Level (1 for everything without rules). */
+  const clearanceWeight = (source) => (clearanceRules ? clearanceRules.weights[source] ?? 1 : 1);
+  /**
+   * Set each line's `counted`: the Merit of it that counts toward the Clearance Level. `before[i]` is the line's Merit
+   * before the Timesheet trimmed it and `parts[i]` the part of that earned without the player (charged to `source`);
+   * what the Timesheet paid of that part counts at the source's weight, the attended rest at the hand and watched
+   * weights in the proportion of `shares`. A line never counts more than it paid.
+   */
+  function countLines(lines, before, parts, shares, source) {
+    const attendedShares = shares.hand + shares.watched;
+    const attendedWeight = attendedShares > 0 ? (shares.hand * clearanceWeight("hand") + shares.watched * clearanceWeight("watched")) / attendedShares : clearanceWeight("hand");
+    lines.forEach((line, index) => {
+      const unattendedPaid = Math.max(0, parts[index] - (before[index] - line.merit));
+      const attended = Math.max(0, line.merit - unattendedPaid);
+      line.counted = Math.min(line.merit, wholeMerit(attended * attendedWeight + unattendedPaid * clearanceWeight(source)));
+    });
+  }
+  /** A payroll's totals: Merit paid, the part of it counted toward the level, Merit only, tickets and stubs. */
+  function tally(lines) {
+    const sum = (key) => lines.reduce((total, line) => total + (line[key] ?? 0), 0);
+    const merit = sum("merit");
+    const counted = lines.reduce((total, line) => total + (line.counted ?? line.merit ?? 0), 0);
+    return { merit, counted, meritOnly: merit - counted, tickets: sum("tickets"), stubs: sum("stubs") };
+  }
+  /** A career paid `totals`: the counted part moves the level, the rest is kept as Merit only (lifetime Merit, Petty Cash). */
+  const credit = (state, totals) => ({ merit: state.merit + totals.counted, meritOnly: (Number(state.meritOnly) || 0) + totals.meritOnly });
 
   /** The split a receipt keeps: turns, Auto turns, and the unwatched ones when there were any. */
   const receiptControl = ({ turns, autoTurns, unwatchedTurns }) => ({ turns, autoTurns, ...(unwatchedTurns ? { unwatchedTurns } : {}) });
@@ -667,7 +726,7 @@ export function createEconomy(packs, cards, stamps = null) {
     const selfShare = turns ? (turns - autoShare.line.autoTurns) / turns : 1;
     const merit = lines.reduce((sum, line) => sum + line.merit, 0);
     const { pto, spent } = spendPaidTimeOff(state.pto, ptoRules, { merit, selfShare });
-    return spent > 0 ? { pto, line: { id: "paid-time-off", merit: spent, tickets: 0, stubs: 0, bank: pto.bank } } : null;
+    return spent > 0 ? { pto, line: { id: "paid-time-off", merit: spent, counted: Math.min(spent, wholeMerit(spent * clearanceWeight("paid-time-off"))), tickets: 0, stubs: 0, bank: pto.bank } } : null;
   }
 
   /** The Timesheet source of a match played wholly without its player: the receipt's own (auto-continue, a sparring report), else its table's (a Ladder auto-battle). */
@@ -675,7 +734,7 @@ export function createEconomy(packs, cards, stamps = null) {
 
   function applyMatchResult(state, receipt) {
     const tableRewards = tableRule(receipt.table);
-    const none = (reason) => ({ state, payroll: { eligible: false, reason, lines: [], merit: 0, tickets: 0, stubs: 0, levelBefore: levelOf(state), levelAfter: levelOf(state), levels: [], stubsExchanged: 0, ticketsConverted: 0, meritFromTickets: 0, unlocked: { characters: [], bosses: [] } } });
+    const none = (reason) => ({ state, payroll: { eligible: false, reason, lines: [], merit: 0, counted: 0, meritOnly: 0, tickets: 0, stubs: 0, levelBefore: levelOf(state), levelAfter: levelOf(state), levels: [], stubsExchanged: 0, ticketsConverted: 0, meritFromTickets: 0, unlocked: { characters: [], bosses: [] } } });
     if (unlockEverything) return none("unlock-everything");
     if (tableRewards === "none") return none("open-dojo");
     if ((Number(receipt.rounds) || 0) < earn.eligibility.minimumCompletedRounds) return none("too-short");
@@ -718,8 +777,12 @@ export function createEconomy(packs, cards, stamps = null) {
     // charges all of its Merit to its source; a match on the mat charges the share earned by Auto turns finished
     // unwatched. Turns Auto played while you watched are never charged.
     const day = receipt.day ?? null;
-    const parts = unattended ? lines.map((line) => line.merit) : unwatchedParts(lines, autoShare);
-    const charged = chargeLines(state, lines, parts, { day, source: unattended ?? "unwatched", unpaid: Boolean(unattended && receipt.timesheet?.unpaid) });
+    const shares = unattended ? { hand: 0, watched: 0, unwatched: 1 } : controlShares(autoShare);
+    const parts = unwatchedParts(lines, shares);
+    const before = lines.map((line) => line.merit);
+    const source = unattended ?? "unwatched";
+    const charged = chargeLines(state, lines, parts, { day, source, unpaid: Boolean(unattended && receipt.timesheet?.unpaid) });
+    countLines(lines, before, parts, shares, source);
     // Paid Time Off (engine/paid-time-off.mjs): a match played by hand draws its bonus from the bank, scaled by the
     // share of turns played by hand. A match played wholly without its player never touches it.
     const pto = unattended ? null : paidTimeOffLine(state, lines, autoShare);
@@ -727,14 +790,13 @@ export function createEconomy(packs, cards, stamps = null) {
     if (autoShare.line) lines.push(autoShare.line);
     if (charged.line) lines.push(charged.line);
 
-    const merit = lines.reduce((sum, line) => sum + line.merit, 0);
-    const tickets = lines.reduce((sum, line) => sum + line.tickets, 0);
-    const stubs = lines.reduce((sum, line) => sum + line.stubs, 0);
+    const totals = tally(lines);
+    const { merit, tickets, stubs } = totals;
     const byMode = state.stats.byMode[receipt.mode] ?? { wins: 0, losses: 0 };
-    const before = unlockedRoster(state);
+    const rosterBefore = unlockedRoster(state);
     const paid = {
       ...state,
-      merit: state.merit + merit,
+      ...credit(state, totals),
       wallet: addWallet(addWallet(state.wallet, TICKET, tickets), STUB, stubs),
       streak: { current: streakCurrent, best: Math.max(state.streak.best, streakCurrent), lastWinDay: won ? receipt.day ?? state.streak.lastWinDay : state.streak.lastWinDay },
       stats: { wins: state.stats.wins + (won ? 1 : 0), losses: state.stats.losses + (won ? 0 : 1), byMode: { ...state.stats.byMode, [receipt.mode]: { wins: byMode.wins + (won ? 1 : 0), losses: byMode.losses + (won ? 0 : 1) } } },
@@ -750,10 +812,10 @@ export function createEconomy(packs, cards, stamps = null) {
     if (goldFoils.length) paid.foils = [...(state.foils ?? []), ...goldFoils];
     const settled = settle(paid);
     const after = unlockedRoster(settled.state);
-    const fresh = (key) => [...after[key]].filter((id) => !before[key].has(id));
+    const fresh = (key) => [...after[key]].filter((id) => !rosterBefore[key].has(id));
     return {
       state: settled.state,
-      payroll: { eligible: true, reason: null, stamps: stamped.earned, lines, merit, tickets, stubs, levelBefore: levelOf(state), levelAfter: levelOf(settled.state), levels: settled.report.levels, stubsExchanged: settled.report.stubsExchanged, ticketsConverted: settled.report.ticketsConverted, meritFromTickets: settled.report.meritFromTickets, unlocked: { characters: fresh("characters"), bosses: fresh("bosses") } },
+      payroll: { eligible: true, reason: null, stamps: stamped.earned, lines, merit, counted: totals.counted, meritOnly: totals.meritOnly, tickets, stubs, levelBefore: levelOf(state), levelAfter: levelOf(settled.state), levels: settled.report.levels, stubsExchanged: settled.report.stubsExchanged, ticketsConverted: settled.report.ticketsConverted, meritFromTickets: settled.report.meritFromTickets, unlocked: { characters: fresh("characters"), bosses: fresh("bosses") } },
     };
   }
 
@@ -765,7 +827,7 @@ export function createEconomy(packs, cards, stamps = null) {
   function applyFieldTestRun(state, { runId, floorsCleared, passed, firstPassWithFighter = false, foughtShare = 1, day = null, at = null, timesheetSource = "ladder-auto", unpaid = false }) {
     const rules = earn.fieldTestRun;
     const level = levelOf(state);
-    const none = (reason) => ({ state, payroll: { eligible: false, reason, lines: [], merit: 0, tickets: 0, stubs: 0, levelBefore: level, levelAfter: level, levels: [], stubsExchanged: 0, ticketsConverted: 0, meritFromTickets: 0, unlocked: { characters: [], bosses: [] } } });
+    const none = (reason) => ({ state, payroll: { eligible: false, reason, lines: [], merit: 0, counted: 0, meritOnly: 0, tickets: 0, stubs: 0, levelBefore: level, levelAfter: level, levels: [], stubsExchanged: 0, ticketsConverted: 0, meritFromTickets: 0, unlocked: { characters: [], bosses: [] } } });
     if (unlockEverything) return none("unlock-everything");
     const matchId = `field-run:${runId}`;
     if (!rules || state.receipts.some((entry) => entry.matchId === matchId)) return none("already-paid");
@@ -788,15 +850,16 @@ export function createEconomy(packs, cards, stamps = null) {
       ...(passed && firstPassWithFighter ? [grant("field-first-pass", rules.firstPassWithFighter, 1)] : []),
     ];
     if (!lines.length) return none("too-short");
+    const paidBefore = lines.map((line) => line.merit);
     const charged = chargeLines(state, lines, autoParts, { day, source: timesheetSource, unpaid });
+    countLines(lines, paidBefore, autoParts, { hand: 1, watched: 0, unwatched: 0 }, timesheetSource);
     if (charged.line) lines.push(charged.line);
-    const merit = lines.reduce((sum, line) => sum + line.merit, 0);
-    const tickets = lines.reduce((sum, line) => sum + line.tickets, 0);
-    const stubs = lines.reduce((sum, line) => sum + line.stubs, 0);
+    const totals = tally(lines);
+    const { merit, tickets, stubs } = totals;
     const before = unlockedRoster(state);
     const settled = settle({
       ...state,
-      merit: state.merit + merit,
+      ...credit(state, totals),
       wallet: addWallet(addWallet(state.wallet, TICKET, tickets), STUB, stubs),
       receipts: [...state.receipts, { matchId, mode: "field-test", result: passed ? "win" : "loss", merit, tickets, stubs, at, ...(charged.line ? { source: charged.line.source } : {}) }].slice(-100),
       ...charged.fields,
@@ -805,7 +868,7 @@ export function createEconomy(packs, cards, stamps = null) {
     const fresh = (key) => [...after[key]].filter((id) => !before[key].has(id));
     return {
       state: settled.state,
-      payroll: { eligible: true, reason: null, stamps: [], lines, merit, tickets, stubs, levelBefore: level, levelAfter: levelOf(settled.state), levels: settled.report.levels, stubsExchanged: settled.report.stubsExchanged, ticketsConverted: settled.report.ticketsConverted, meritFromTickets: settled.report.meritFromTickets, unlocked: { characters: fresh("characters"), bosses: fresh("bosses") } },
+      payroll: { eligible: true, reason: null, stamps: [], lines, merit, counted: totals.counted, meritOnly: totals.meritOnly, tickets, stubs, levelBefore: level, levelAfter: levelOf(settled.state), levels: settled.report.levels, stubsExchanged: settled.report.stubsExchanged, ticketsConverted: settled.report.ticketsConverted, meritFromTickets: settled.report.meritFromTickets, unlocked: { characters: fresh("characters"), bosses: fresh("bosses") } },
     };
   }
 
@@ -826,13 +889,16 @@ export function createEconomy(packs, cards, stamps = null) {
     const earned = reports.map((report) => wholeMerit((earn.matchResults[report.won ? "win" : "loss"].merit ?? 0) * rate));
     const wins = reports.filter((report) => report.won).length;
     const lines = [{ id: "sparring-reports", merit: earned.reduce((sum, merit) => sum + merit, 0), tickets: 0, stubs: 0, times: reports.length, wins }];
-    const charged = chargeLines(state, lines, [lines[0].merit], { day, source: "offline" });
+    const asked = [lines[0].merit];
+    const charged = chargeLines(state, lines, asked, { day, source: "offline" });
+    countLines(lines, asked, asked, { hand: 0, watched: 0, unwatched: 1 }, "offline");
     if (charged.line) lines.push(charged.line);
-    const merit = lines[0].merit;
+    const totals = tally(lines);
+    const merit = totals.merit;
     const before = unlockedRoster(state);
     const settled = settle({
       ...state,
-      merit: state.merit + merit,
+      ...credit(state, totals),
       receipts: [...state.receipts, { matchId: receiptId, mode: "sparring", result: `${wins}-${reports.length - wins}`, merit, tickets: 0, stubs: 0, at, ...(charged.line ? { source: "offline" } : {}) }].slice(-100),
       ...charged.fields,
     });
@@ -841,7 +907,7 @@ export function createEconomy(packs, cards, stamps = null) {
     return {
       state: settled.state,
       perReport: shareOut(merit, earned),
-      payroll: { eligible: true, reason: null, stamps: [], lines, merit, tickets: 0, stubs: 0, levelBefore: levelOf(state), levelAfter: levelOf(settled.state), levels: settled.report.levels, stubsExchanged: settled.report.stubsExchanged, ticketsConverted: settled.report.ticketsConverted, meritFromTickets: settled.report.meritFromTickets, unlocked: { characters: fresh("characters"), bosses: fresh("bosses") } },
+      payroll: { eligible: true, reason: null, stamps: [], lines, merit, counted: totals.counted, meritOnly: totals.meritOnly, tickets: 0, stubs: 0, levelBefore: levelOf(state), levelAfter: levelOf(settled.state), levels: settled.report.levels, stubsExchanged: settled.report.stubsExchanged, ticketsConverted: settled.report.ticketsConverted, meritFromTickets: settled.report.meritFromTickets, unlocked: { characters: fresh("characters"), bosses: fresh("bosses") } },
     };
   }
 
@@ -852,20 +918,19 @@ export function createEconomy(packs, cards, stamps = null) {
    */
   function applyWeeklyBoss(state, { week, damage, at = null }) {
     const level = levelOf(state);
-    const none = (reason) => ({ state, payroll: { eligible: false, reason, lines: [], merit: 0, tickets: 0, stubs: 0, levelBefore: level, levelAfter: level, levels: [], stubsExchanged: 0, ticketsConverted: 0, meritFromTickets: 0, unlocked: { characters: [], bosses: [] } } });
+    const none = (reason) => ({ state, payroll: { eligible: false, reason, lines: [], merit: 0, counted: 0, meritOnly: 0, tickets: 0, stubs: 0, levelBefore: level, levelAfter: level, levels: [], stubsExchanged: 0, ticketsConverted: 0, meritFromTickets: 0, unlocked: { characters: [], bosses: [] } } });
     if (unlockEverything) return none("unlock-everything");
     const milestones = earn.weeklyBoss?.milestones ?? [];
     const receiptId = (milestone) => `weekly:${week}:${milestone.damage}`;
     const reached = milestones.filter((milestone) => Number(damage) >= milestone.damage && !state.receipts.some((entry) => entry.matchId === receiptId(milestone)));
     if (!reached.length) return none("already-paid");
     const lines = reached.map((milestone) => ({ id: "weekly-milestone", merit: milestone.merit ?? 0, tickets: milestone[TICKET] ?? 0, stubs: milestone[STUB] ?? 0, times: milestone.damage }));
-    const merit = lines.reduce((sum, line) => sum + line.merit, 0);
-    const tickets = lines.reduce((sum, line) => sum + line.tickets, 0);
-    const stubs = lines.reduce((sum, line) => sum + line.stubs, 0);
+    const totals = tally(lines);
+    const { merit, tickets, stubs } = totals;
     const before = unlockedRoster(state);
     const settled = settle({
       ...state,
-      merit: state.merit + merit,
+      ...credit(state, totals),
       wallet: addWallet(addWallet(state.wallet, TICKET, tickets), STUB, stubs),
       receipts: [...state.receipts, ...reached.map((milestone, index) => ({ matchId: receiptId(milestone), mode: "weekly-boss", result: "win", merit: lines[index].merit, tickets: lines[index].tickets, stubs: lines[index].stubs, at }))].slice(-100),
     });
@@ -873,7 +938,7 @@ export function createEconomy(packs, cards, stamps = null) {
     const fresh = (key) => [...after[key]].filter((id) => !before[key].has(id));
     return {
       state: settled.state,
-      payroll: { eligible: true, reason: null, stamps: [], lines, merit, tickets, stubs, levelBefore: level, levelAfter: levelOf(settled.state), levels: settled.report.levels, stubsExchanged: settled.report.stubsExchanged, ticketsConverted: settled.report.ticketsConverted, meritFromTickets: settled.report.meritFromTickets, unlocked: { characters: fresh("characters"), bosses: fresh("bosses") } },
+      payroll: { eligible: true, reason: null, stamps: [], lines, merit, counted: totals.counted, meritOnly: totals.meritOnly, tickets, stubs, levelBefore: level, levelAfter: levelOf(settled.state), levels: settled.report.levels, stubsExchanged: settled.report.stubsExchanged, ticketsConverted: settled.report.ticketsConverted, meritFromTickets: settled.report.meritFromTickets, unlocked: { characters: fresh("characters"), bosses: fresh("bosses") } },
     };
   }
 
@@ -883,16 +948,17 @@ export function createEconomy(packs, cards, stamps = null) {
    */
   function noGrant(state, reason) {
     const level = levelOf(state);
-    return { state, payroll: { eligible: false, reason, lines: [], merit: 0, tickets: 0, stubs: 0, levelBefore: level, levelAfter: level, levels: [], stubsExchanged: 0, ticketsConverted: 0, meritFromTickets: 0, unlocked: { characters: [], bosses: [] } } };
+    return { state, payroll: { eligible: false, reason, lines: [], merit: 0, counted: 0, meritOnly: 0, tickets: 0, stubs: 0, levelBefore: level, levelAfter: level, levels: [], stubsExchanged: 0, ticketsConverted: 0, meritFromTickets: 0, unlocked: { characters: [], bosses: [] } } };
   }
   function grantOnce(state, { receiptId, mode, line, at = null }) {
     const level = levelOf(state);
     if (unlockEverything) return noGrant(state, "unlock-everything");
     if (state.receipts.some((entry) => entry.matchId === receiptId)) return noGrant(state, "already-paid");
     const before = unlockedRoster(state);
+    const totals = tally([line]);
     const settled = settle({
       ...state,
-      merit: state.merit + line.merit,
+      ...credit(state, totals),
       wallet: addWallet(addWallet(state.wallet, TICKET, line.tickets), STUB, line.stubs),
       receipts: [...state.receipts, { matchId: receiptId, mode, result: "win", merit: line.merit, tickets: line.tickets, stubs: line.stubs, at }].slice(-100),
     });
@@ -900,7 +966,7 @@ export function createEconomy(packs, cards, stamps = null) {
     const fresh = (key) => [...after[key]].filter((id) => !before[key].has(id));
     return {
       state: settled.state,
-      payroll: { eligible: true, reason: null, stamps: [], lines: [line], merit: line.merit, tickets: line.tickets, stubs: line.stubs, levelBefore: level, levelAfter: levelOf(settled.state), levels: settled.report.levels, stubsExchanged: settled.report.stubsExchanged, ticketsConverted: settled.report.ticketsConverted, meritFromTickets: settled.report.meritFromTickets, unlocked: { characters: fresh("characters"), bosses: fresh("bosses") } },
+      payroll: { eligible: true, reason: null, stamps: [], lines: [line], merit: line.merit, counted: totals.counted, meritOnly: totals.meritOnly, tickets: line.tickets, stubs: line.stubs, levelBefore: level, levelAfter: levelOf(settled.state), levels: settled.report.levels, stubsExchanged: settled.report.stubsExchanged, ticketsConverted: settled.report.ticketsConverted, meritFromTickets: settled.report.meritFromTickets, unlocked: { characters: fresh("characters"), bosses: fresh("bosses") } },
     };
   }
   const grantLine = (id, grant, extra = {}) => ({ id, merit: grant.merit ?? 0, tickets: grant[TICKET] ?? 0, stubs: grant[STUB] ?? 0, ...extra });
@@ -1005,6 +1071,7 @@ export function createEconomy(packs, cards, stamps = null) {
       packHistory: histories,
       wallet,
       merit: Math.max(local.merit, imported.merit),
+      meritOnly: Math.max(Number(local.meritOnly) || 0, Number(imported.meritOnly) || 0),
       claimedLevels: [...new Set([...local.claimedLevels, ...imported.claimedLevels].map(Number))].sort((left, right) => left - right),
       claimedSeries: sortedUnique([...(local.claimedSeries ?? []), ...(imported.claimedSeries ?? [])]),
       purchases: mergePurchases(local.purchases, imported.purchases),
@@ -1029,7 +1096,7 @@ export function createEconomy(packs, cards, stamps = null) {
     packs, unlockEverything, cardsPerPack, boosters, kits, everyProfile, levels,
     stampLadder: ladder, levelFor, levelOf, levelProgress, progressOf, quarterThreshold, trackPosition, earnedTrackRewards, upcomingMilestones, modeUnlockLevel, curveRevision, diplomaFor, pendingKitChoices, ownedCards, seriesStatus, unlockedRoster, editionUnlockLevel, editionUnlocked, forgeSlotLevels, forgeSlotsOpen, unlockSource,
     seriesRewards, revealPlan, collectionScore, FOIL_SHEET,
-    collectionComplete, foilRules, foilCurrency, ownedFoils, foilsComplete, nothingLeftToCollect, foilPool, foilDrawBlocker, drawFoil, ticketUse, foilTally, settle, migrateCurve, newCareer, chooseStarterKit, boosterBlocker, openBooster, claimCard, isCollectible: (catalogId) => collectibleSet.has(catalogId), applyMatchResult, applyFieldTestRun, applyWeeklyBoss, applyJobBoard, applyPunchCard, grantRewards, timesheet, timesheetRules, paidTimeOff, applyPaidTimeOffHours, applySparringSheet,
+    collectionComplete, foilRules, foilCurrency, ownedFoils, foilsComplete, nothingLeftToCollect, foilPool, foilDrawBlocker, drawFoil, ticketUse, foilTally, settle, migrateCurve, newCareer, chooseStarterKit, boosterBlocker, openBooster, claimCard, isCollectible: (catalogId) => collectibleSet.has(catalogId), applyMatchResult, applyFieldTestRun, applyWeeklyBoss, applyJobBoard, applyPunchCard, grantRewards, timesheet, timesheetRules, paidTimeOff, clearanceRules, clearanceWeight, lifetimeMerit, applyPaidTimeOffHours, applySparringSheet,
     manifest, poolIsPlayable, resolveMatchPool, mergeCareers,
   };
 }

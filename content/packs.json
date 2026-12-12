@@ -345,6 +345,19 @@
         "unwatched": { "label": "Auto turns you skipped" }
       }
     },
+    "clearance": {
+      "summary": "What counts toward the Clearance Level (owner, Dec 12: \"Stretch the curve we want online playing to be prioritized for level increases\"; docs/progression.md, \"What counts toward your level\"). Every Merit paid is the player's to keep (lifetime Merit fills Petty Cash), but only `weights[source]` of it counts toward the level: hand-played turns in full, Auto turns you watched at `watched`, and each way to earn without the player (the Timesheet's sources) and the Paid Time Off bonus at their own weight. The rest is filed as Merit only. A bout finished unwatched after fewer than handOffFullCreditShare of its turns were played by hand counts and charges those hand turns as unwatched.",
+      "weights": {
+        "hand": 1,
+        "watched": 0.6,
+        "unwatched": 0.1,
+        "ladder-auto": 0.1,
+        "auto-continue": 0.1,
+        "offline": 0.1,
+        "paid-time-off": 0.1
+      },
+      "handOffFullCreditShare": 0.5
+    },
     "paidTimeOff": {
       "summary": "Paid Time Off (docs/proposals/progression-plan.md section 3.2, engine/paid-time-off.mjs): each whole hour away (the app closed or hidden) banks perHour Merit, up to bank (three days). A hand-played match draws bonus x its Merit x the share of turns played by hand from the bank until it is spent. Not on the Timesheet: only hand play spends it, and it never decays.",
       "perHour": 10,
