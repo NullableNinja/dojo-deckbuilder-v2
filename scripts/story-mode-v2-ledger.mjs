@@ -157,6 +157,13 @@ export function renderLedger(ledger) {
   const out = [];
   out.push("# Story Mode v2: the change ledger", "");
   out.push("<!-- Rendered from docs/story-mode-v2-changes.json by `node scripts/story-mode-v2-ledger.mjs --write`. Edit the JSON, not this file. -->", "");
+  // The running status: a short list kept in the JSON's `status` (the newest first), so the top of the ledger says where
+  // the work stands today.
+  if (ledger.status?.length) {
+    out.push("## Where it stands", "");
+    for (const line of ledger.status) out.push(`- ${line}`);
+    out.push("");
+  }
   out.push("Owner (Tommy), Dec 7: \"For story mode v2, I want to see at least a hundred measurable changes. This is not a",
     "fix or an update; this is a true v2. It needs to have dramatically improved performance. It needs to be significantly",
     "better in every aspect that's measurable.\"", "");

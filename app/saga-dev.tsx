@@ -11,9 +11,9 @@ import { sagaEnv } from "./saga-package";
 import { SagaArcPicker } from "./saga-arc";
 import { SagaChapterPlay } from "./saga-play";
 import type { RunAction } from "./saga-view.ts";
-import { visitStorage } from "./save-store.ts";
 import "./globals.css";
 import "./saga.css";
+import { visitStorage } from "./save-store.ts";
 
 const params = new URLSearchParams(location.search);
 const theme = params.get("theme") === "dark" ? "dark" : params.get("theme") === "light" ? "light" : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";

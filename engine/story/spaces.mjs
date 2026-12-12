@@ -4,7 +4,7 @@
 // the same way.
 import { applyEffects, advanceObjective, receiptCost } from "./effects.mjs";
 import { dealEvent } from "./events.mjs";
-import { gateOpen, kindOf, storyStopAt, storyStopWaiting, tileOf } from "./board.mjs";
+import { gateOpen, gateText, kindOf, storyStopAt, storyStopWaiting, tileOf } from "./board.mjs";
 import { cardPool, enqueue } from "./run-state.mjs";
 import { nextRng, sampleWeighted } from "./streams.mjs";
 
@@ -216,3 +216,70 @@ export function enterStart(env, state, log, { exact }) {
 
 /** Whether the run can pay an option's Receipts cost. */
 export const affordable = (state, option) => receiptCost(option.effects) <= state.receipts;
+
+// ---------- What a space does, for its info sheet (read only) ----------
+
+const quietInfo = (env, outcome, payout) => env.pkg.rules.eventLandings.includes(outcome) ? { does: "event" } : { does: "effects", effects: payout };
+
+/** How a bout space stands: its bout while the chapter's docket has room, else a training spar. */
+function boutInfo(env, state, id, boutKind) {
+  const bouts = chapterOf(env, state).bouts;
+  const room = boutKind === "fight" ? state.docket.fights < (bouts.fights?.count ?? 0) : state.docket.elites < (bouts.elite ? 1 : 0);
+  if (!room) return { does: "choice", ...trainingChoice(env), spent: true };
+  const tile = tileOf(env, state, id);
+  const pinned = boutKind === "fight" ? tile.bout?.opponentId ?? null : boutKind === "elite" ? bouts.elite?.opponentId ?? null : null;
+  return { does: "bout", boutKind, opponentId: pinned };
+}
+
+const LANDING_INFO = {
+  start: (env) => ({ does: "effects", effects: [{ kind: "hp", amount: env.pkg.rules.heal.start }] }),
+  bout: (env, state, id) => boutInfo(env, state, id, "fight"),
+  elite: (env, state, id) => boutInfo(env, state, id, "elite"),
+  "boss-gate": (env, state) => gateOpen(env, state)
+    ? { does: "bout", boutKind: "boss", opponentId: chapterOf(env, state).bouts.boss.opponentId }
+    : { ...quietInfo(env, "gateClosed", [{ kind: "xp", amount: 1 }]), does: "gateClosed", gate: gateText(env, state) },
+  event: () => ({ does: "event" }),
+  shop: (env, state, id) => state.tiles[id]?.closedLap === state.lapsDone
+    ? { does: "effects", effects: [{ kind: "xp", amount: 1 }], closed: true }
+    : { does: "shop", prices: { ...env.pkg.rules.shop }, discount: state.modifiers.shopDiscount },
+  rest: (env) => ({ does: "choice", ...restChoice(env) }),
+  training: (env) => ({ does: "choice", ...trainingChoice(env) }),
+  story: (env, state, id) => {
+    const stop = storyStopAt(env, state, id);
+    if (storyStopWaiting(env, state, id)) return { does: "scene" };
+    const seen = Boolean(stop && state.seenScenes.includes(stop.scene));
+    const { xp } = env.pkg.rules;
+    return { ...(seen ? quietInfo(env, "storySeen", [{ kind: "xp", amount: xp.storySeen }]) : quietInfo(env, "storyLocked", [{ kind: "xp", amount: xp.storyLocked }])), seen, opensOnLap: stop?.opensOnLap ?? null };
+  },
+  treasure: (env) => ({ does: "pick", of: ["card", "deskItem"], effects: [{ kind: "receipts", amount: env.pkg.rules.receipts.treasure }] }),
+  hazard: (env, state, id) => ({ does: "choice", ...hazardChoice(env, tileOf(env, state, id)) }),
+  crossroads: () => ({ does: "effects", effects: [{ kind: "token.add", token: "nudge" }] }),
+  shortcut: (env, state, id) => ({ does: "choice", ...shortcutChoice(tileOf(env, state, id)), exit: tileOf(env, state, id).exit }),
+  witness: (env) => quietInfo(env, "witness", [{ kind: "focus", amount: 1 }, { kind: "xp", amount: env.pkg.rules.xp.witness }]),
+  door: (env) => quietInfo(env, "door", [{ kind: "xp", amount: env.pkg.rules.xp.door }]),
+  key: (env, state, id) => ({ does: "effects", effects: [{ kind: "flag.set", flag: tileOf(env, state, id).sets }, { kind: "xp", amount: 1 }] }),
+};
+
+/**
+ * What a space does, without touching the run: its kind, what landing on it does now (an effect list, a choice with
+ * its options, a bout, an event, a story scene), what passing it does, an exact-landing bonus, its own extras and
+ * whether it is a goal space. The board's info sheet prints this (SM2-046, SM2-124); the rules stay here.
+ */
+export function spaceInfo(env, state, id) {
+  const tile = tileOf(env, state, id);
+  if (!tile) return null;
+  const kind = kindOf(env, state, id);
+  const passing = [...(PASSING[kind]?.(env) ?? []), ...(tile.passing ?? [])];
+  return {
+    id, kind, label: tile.label ?? null, wing: tile.wing ?? null,
+    land: LANDING_INFO[kind]?.(env, state, id) ?? { does: "effects", effects: [] },
+    extra: tile.effects ?? [],
+    pass: passing.filter((effect) => effect.kind !== "event.draw"),
+    passDeals: passing.some((effect) => effect.kind === "event.draw"),
+    exact: tile.exact?.effects ?? [],
+    objective: Boolean(tile.objective) && !state.tiles[id]?.objectiveTaken,
+    visited: state.visited[id] ?? 0, passed: state.passed[id] ?? 0,
+    here: state.peg === id,
+    lap: kind === "start",
+  };
+}

@@ -4,7 +4,7 @@
 import { hashText, nextRng, sampleWeighted, stream } from "./streams.mjs";
 import { applyEffects } from "./effects.mjs";
 import { gainXp } from "./growth.mjs";
-import { emptyBoutNext, enqueue } from "./run-state.mjs";
+import { emptyBoutNext, enqueue, runDeck } from "./run-state.mjs";
 import { consolationFor } from "./consolation.mjs";
 
 export const BOUT_KINDS = Object.freeze(["fight", "elite", "boss", "carbon"]);
@@ -77,6 +77,8 @@ function setupFor(env, state, pending) {
     scene: data.scene ?? null, onWin: data.onWin ?? null, onLoss: data.onLoss ?? null, barks: data.barks ?? [], pinned: Boolean(pinned),
     quickFile: pending.boutKind === "fight" ? { minOdds: env.pkg.rules.quickFile.minOdds } : null, storyLoan: true, prizes: boutPrizes(env, pending.boutKind),
     seats: [you, { hp: opponentHp, maxHp: opponentHp }],
+    // Both decks as the bout deals them (the bout card lists them): the run's deck, and the opponent's starter deck.
+    decks: [runDeck(env, state), [...env.catalog.starterDeck]],
   };
 }
 
