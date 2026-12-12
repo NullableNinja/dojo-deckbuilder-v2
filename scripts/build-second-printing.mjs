@@ -195,10 +195,13 @@ const learnedCombos = JSON.parse(readFileSync(`${OUT}/learned-combos.json`, "utf
 write("runtime.json", { schemaVersion: 1, edition: "second-printing", source: sha256, cards: cards.filter((card) => running.includes(card.catalogId)).map(runtimeCard), programs: Object.fromEntries(running.map((id) => [id, effects[id]])), learnedCombos });
 const statuses = { schemaVersion: 1, edition: "second-printing", statuses: contract.statuses, removed: contract.removedActiveStatuses ?? [] };
 write("statuses.json", statuses);
-// What the collection deals in packs (engine/collection.mjs mirrors each First Printing booster): every printed card
-// a player can own, under its own collection key ("SP:" + catalog ID), small enough for the main bundle.
+// What the collection deals in packs (packs.json secondPrinting.series names these keys): every printed card a player
+// can own, under its own collection key ("SP:" + catalog ID), small enough for the main bundle.
 const DECK_OF = { Attack: "Technique Deck", Defense: "Technique Deck", Kata: "Technique Deck", Consumable: "Item Deck", Weapon: "Item Deck", Armor: "Item Deck", Gear: "Item Deck", "Reaction Item": "Item Deck", "Learned Combo": "Combo Deck", Location: "Location Deck" };
 write("collectible.json", { schemaVersion: 1, edition: "second-printing", keyPrefix: "SP:", cards: cards.filter((card) => DECK_OF[card.designType] && !card.catalogId.startsWith("DDB-STA-")).map((card) => ({ catalogId: `SP:${card.catalogId}`, sourceCatalogId: card.catalogId, name: card.name, designType: card.designType, deck: DECK_OF[card.designType], edition: "second-printing" })) });
+// What site search reads (app/search.ts): every Second Printing card but the fighters (whose cards the First Printing
+// catalog still holds), with the words a player searches for: name, type, zone, tags, rules text and flavour.
+write("search.json", { schemaVersion: 1, edition: "second-printing", cards: cards.filter((card) => card.designType !== "Fighter").map((card) => ({ catalogId: card.catalogId, name: card.name, designType: card.designType, zone: card.zone ?? null, tags: card.tags ?? [], rulesText: card.rulesText ?? "", flavorText: card.flavorText ?? "" })) });
 write("manifest.json", { schemaVersion: 1, edition: "second-printing", source: SOURCE, sha256, counts: { cards: cards.length, programs: Object.keys(effects).length, customResolvers: resolverCards.size }, vocabulary: { triggers: [...vocabulary.triggers], actions: [...vocabulary.actions], targets: [...vocabulary.targets], statuses: [...vocabulary.statuses] } });
 // What still keeps each Second Printing mode from being dealt (engine/game-factory.mjs), from the runtime pack the
 // browser deals, with every Boss fight content plans by catalog ID (scripts/planned-boss-fights.mjs). The edition policy
