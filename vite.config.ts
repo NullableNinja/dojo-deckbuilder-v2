@@ -7,6 +7,7 @@ import { pagesBase } from "./scripts/pages-base.mjs";
 import { routePreloads, withRoutePreload } from "./scripts/route-preload.mjs";
 import { loadSecondPrintingData } from "./scripts/story-package-fs.mjs";
 import { storyCardIndex } from "./engine/story/catalog.mjs";
+import { layerOrderPlugin } from "./scripts/layer-order.mjs";
 
 /**
  * `virtual:saga-cards`: the card faces and run catalog Story's board reads (engine/story/catalog.mjs storyCardIndex),
@@ -69,7 +70,7 @@ export default defineConfig(({ mode }) => {
     // The Pages path follows the repository name (scripts/pages-base.mjs); the service worker's scope, the manifest's
     // start_url and scope (relative), the route preloads and the sign-in redirect all follow the base.
     base: mode === "offline" ? "./" : pagesBase(),
-    plugins: [react(), sagaCards(), ...(mode === "offline" ? [] : [routePreload(), appShell(supabaseHost(env.VITE_SUPABASE_URL))])],
+    plugins: [react(), sagaCards(), layerOrderPlugin(), ...(mode === "offline" ? [] : [routePreload(), appShell(supabaseHost(env.VITE_SUPABASE_URL))])],
     build: {
       outDir: "dist",
       emptyOutDir: true,
