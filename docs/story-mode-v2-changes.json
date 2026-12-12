@@ -4,6 +4,7 @@
   "plan": "docs/story-mode-v2-framework.md",
   "supersedes": "version 1 (Dec 7, docs/story-mode-v2-plan.md, milestones M1a-M4)",
   "status": [
+    "Dec 12, story-v2-m3 (M4 under way): Auto-roll and Auto-steer play the board until something matters (Stop is one tap), Fast animations halves every Story duration, paper Foley and a guarded landing haptic on the board, 'Next on the docket' on the receipt and on Home's Story card (a run in progress is one tap from the die), and Ringside speeds Step/1x/2x/4x/Skip remembered per bout kind. Next: Take over and Hand back, the Night Shift, the Highlight Binder.",
     "Dec 12, story-v2-m3: the rest of M3's tools. World Changes add pre-bout banter (banter.add). Writers can deliver script.md (npm run story:script; story:check keeps it in step with script.json). Laps change the board: at least 3 spaces each new lap with 'New' tabs, including an optional Carbon challenge that never costs the run. Dice are build pieces: Third and Loaded dice join Slow, Sprint and the wheel, with a face picker and a dominance check in story:check. A dev-only spot picker places spaces on delivered board art. The Arc Ledger (#campaigns/story/ledger) shows every act, arc and chapter with Gold Stars paid and the best run.",
     "Dec 12, later: seasonal and special event sets (owner's ask) ship as data in events/sets/<id>.json, switched on in content or by a date window, layered on or replacing the general pool, with their own perks; fixed per run so replays match; validated and simulated by story:check; the writers' guide explains how to ship a season.",
     "Dec 12, story-v2-next: M3 under way. Bento's arc plays to the end (chapters 2-4 cut from his v1 campaign, generated boards, 18 draft events each marked 'Draft:'). World Changes fire once from data and reach the mat, the Job Board, the Corporate Ladder and Home through engine/world-flags.mjs; scenes show Crossed Paths notes and 'Lead in a later arc' tabs. Parry's chapter 1 is gentle (elite and boss at the lowest difficulty: a weak player wins it about four times in five, measured with real engine bouts). npm run audit:story checks six viewports in both themes and with all story art removed. M2a: all rows delivered except SM2-197 and SM2-210 (the owner's printing call). Open: banter gated on World Changes, the phone-landscape layout, and the app-wide bundle split the M2b budgets need (the front page loads 2.6 MB of card data for every page)."
@@ -532,11 +533,13 @@
       "baselineSource": "docs/story-mode-v2-performance.md",
       "target": "≤ 3 taps / ≤ 6 s",
       "milestone": "M4",
-      "verify": "npm run measure:story, row \"Story tab to first roll\"",
+      "verify": "tests/story-docket.test.mjs",
       "scorecard": [
         8,
         3
-      ]
+      ],
+      "status": "partial",
+      "statusNote": "Home's Story card links a run in progress straight to its board (one tap to the die). Left: the timed measure in measure:story."
     },
     {
       "id": "SM2-034",
@@ -2149,10 +2152,12 @@
       "baselineSource": "code: app/bout-reel-dialog.tsx line 183",
       "target": "5 (Step, 1×, 2×, 4×, Skip)",
       "milestone": "M4",
-      "verify": "tests/story-docket-ui.test.mjs (speed controls)",
+      "verify": "tests/story-autoplay.test.mjs (speeds); npm run audit:story",
       "scorecard": [
         5
-      ]
+      ],
+      "status": "delivered",
+      "statusNote": "Watched Story bouts offer Step, 1x, 2x, 4x and Skip."
     },
     {
       "id": "SM2-136",
@@ -2292,11 +2297,13 @@
       "baselineSource": "absent in v1: no such feature in app/story-*.ts(x)",
       "target": "3 per-kind defaults, in the prefs key",
       "milestone": "M4",
-      "verify": "tests/story-mode-migration.test.mjs (prefs key survives a v1 parse)",
+      "verify": "tests/story-autoplay.test.mjs",
       "scorecard": [
         5,
         8
-      ]
+      ],
+      "status": "partial",
+      "statusNote": "The rate is remembered per bout kind (fights and Carbons 2x, elites and the boss 1x by default). Left: banter and pause-on-big-moments defaults, with Testimonies."
     },
     {
       "id": "SM2-145",
@@ -2340,11 +2347,13 @@
       "baselineSource": "app/story-mode.ts",
       "target": "≥ 80%",
       "milestone": "M4",
-      "verify": "tests/saga-auto.test.mjs",
+      "verify": "tests/story-autoplay.test.mjs",
       "scorecard": [
         5,
         8
-      ]
+      ],
+      "status": "delivered",
+      "statusNote": "With Auto-roll and Auto-steer on, every demo chapter plays at least 80% of its rolls and keeps by itself (engine autoPlayStep); Stop is one tap."
     },
     {
       "id": "SM2-148",
@@ -2356,10 +2365,12 @@
       "baselineSource": "app/story-mode.ts",
       "target": "0",
       "milestone": "M4",
-      "verify": "tests/saga-auto.test.mjs",
+      "verify": "tests/story-autoplay.test.mjs",
       "scorecard": [
         5
-      ]
+      ],
+      "status": "delivered",
+      "statusNote": "autoPlayStep returns nothing at scenes, events, level-ups, shops, rewards, Keepsakes, branches, bouts, build-dice tray picks, pockets, nudges and rerolls."
     },
     {
       "id": "SM2-149",
@@ -2546,10 +2557,12 @@
       "baselineSource": "docs/story-mode-v2-scorecard.md, measure 1",
       "target": "100%",
       "milestone": "M4",
-      "verify": "npm run audit:story: every exit route shows the hook",
+      "verify": "tests/story-docket.test.mjs",
       "scorecard": [
         1
-      ]
+      ],
+      "status": "delivered",
+      "statusNote": "engine nextOnDocket: the receipt ends on 'Next on the docket' and Home's Story card shows the same line."
     },
     {
       "id": "SM2-161",
@@ -2767,10 +2780,12 @@
       "baselineSource": "absent in v1: no such feature in app/story-*.ts(x)",
       "target": "1 (halves every duration)",
       "milestone": "M4",
-      "verify": "tests/story-motion-twins.test.mjs (durations scale)",
+      "verify": "tests/story-autoplay.test.mjs (paced)",
       "scorecard": [
         9
-      ]
+      ],
+      "status": "delivered",
+      "statusNote": "Fast animations in the chapter menu halves the throw, hops, reveal, sheets, scene beats and the wheel."
     },
     {
       "id": "SM2-175",
@@ -2782,10 +2797,12 @@
       "baselineSource": "code: no foley import in app/story-*.ts(x)",
       "target": "≥ 6, following the site sound setting",
       "milestone": "M4",
-      "verify": "tests/foley-cues.test.mjs (Story cues registered)",
+      "verify": "tests/story-foley.test.mjs",
       "scorecard": [
         9
-      ]
+      ],
+      "status": "delivered",
+      "statusNote": "The board's log is heard as paper Foley in time with the animation (rattle, tick, stamp, bell, register, chime, tape, stapler, tear, jingle): at least six props a chapter, under the site's sound setting."
     },
     {
       "id": "SM2-176",
@@ -2797,10 +2814,12 @@
       "baselineSource": "absent in v1: no such feature in app/story-*.ts(x)",
       "target": "2, guarded, each with a visual and sound twin",
       "milestone": "M4",
-      "verify": "tests/story-motion-twins.test.mjs (haptic call sites guarded)",
+      "verify": "tests/story-foley.test.mjs",
       "scorecard": [
         9
-      ]
+      ],
+      "status": "partial",
+      "statusNote": "A landing has a guarded haptic (none under reduced motion, never the only feedback). Left: the take-over haptic, with Take over."
     },
     {
       "id": "SM2-177",
@@ -3067,11 +3086,13 @@
       "baselineSource": "absent in v1: no such feature in app/story-*.ts(x)",
       "target": "per beat at 1× / Step; per round at 2× / 4×",
       "milestone": "M4",
-      "verify": "tests/story-docket-ui.test.mjs (live region cadence)",
+      "verify": "npm run audit:story (Ringside at 2x and 4x); tests/story-autoplay.test.mjs",
       "scorecard": [
         5,
         11
-      ]
+      ],
+      "status": "partial",
+      "statusNote": "At 2x and 4x Ringside announces one line per round; each beat at 1x and Step. Left: the live Ringside of Take over."
     },
     {
       "id": "SM2-194",
