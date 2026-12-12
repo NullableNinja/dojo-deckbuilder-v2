@@ -16,8 +16,8 @@
         "boss"
       ],
       "difficulty": "student",
-      "opponentHp": 12,
-      "bossHpBonus": 4,
+      "opponentHp": 9,
+      "bossHpBonus": 3,
       "band": "early",
       "eliteTwists": "early",
       "boss": {
@@ -39,7 +39,7 @@
         "boss"
       ],
       "difficulty": "student",
-      "opponentHp": 15,
+      "opponentHp": 11,
       "bossHpBonus": 4,
       "band": "early",
       "eliteTwists": "early",
@@ -62,10 +62,10 @@
         "boss"
       ],
       "difficulty": "certified",
-      "opponentHp": 18,
+      "opponentHp": 16,
       "bossHpBonus": 9,
       "band": "mid",
-      "eliteTwists": "mid",
+      "eliteTwists": "early",
       "boss": {
         "title": "The Seating-Chart Czar"
       }
@@ -85,10 +85,10 @@
         "boss"
       ],
       "difficulty": "certified",
-      "opponentHp": 28,
-      "bossHpBonus": 10,
+      "opponentHp": 22,
+      "bossHpBonus": 6,
       "band": "mid",
-      "eliteTwists": "upper",
+      "eliteTwists": "mid",
       "boss": {
         "title": "The Fridge Monitor"
       }
@@ -109,8 +109,8 @@
         "boss"
       ],
       "difficulty": "master",
-      "opponentHp": 30,
-      "bossHpBonus": 11,
+      "opponentHp": 27,
+      "bossHpBonus": 9,
       "band": "mid",
       "eliteTwists": "upper",
       "boss": {
@@ -132,8 +132,8 @@
         "boss"
       ],
       "difficulty": "master",
-      "opponentHp": 31,
-      "bossHpBonus": 12,
+      "opponentHp": 36,
+      "bossHpBonus": 14,
       "band": "late",
       "eliteTwists": "late",
       "boss": {
@@ -156,8 +156,8 @@
         "boss"
       ],
       "difficulty": "master",
-      "opponentHp": 33,
-      "bossHpBonus": 14,
+      "opponentHp": 40,
+      "bossHpBonus": 20,
       "band": "late",
       "eliteTwists": "late",
       "boss": {
@@ -165,7 +165,7 @@
       }
     }
   ],
-  "startingHp": 25,
+  "startingHp": 28,
   "infirmaryHeal": 12,
   "offers": 3,
   "boons": [
@@ -396,7 +396,7 @@
   "rerollSummary": "At a lucky find or the Supply Closet, a reroll swaps all three offers for three new ones. Each run starts with rerollsPerRun free rerolls and can never hold or spend more than maxRerollsPerRun in total. To fund the reroll with a rewarded ad later, set rerollsPerRun to 0 and call grantReroll (app/field-test.ts) once the ad has played.",
   "maxRerollsPerRun": 1,
   "plan": 3,
-  "eliteHpBonus": 6,
+  "eliteHpBonus": 4,
   "vendingHpCost": 4,
   "events": [
     {
@@ -1676,7 +1676,7 @@
     ]
   },
   "eliteTwists": {
-    "summary": "Every elite carries one named twist, dealt from its floor's band (floors[].eliteTwists). Early twists are the fair ones, so the Floor 2 wall gets no taller; mid twists add a piece of Equipment (Floor 3), upper two (Floors 4-5) and late three (Floors 6-7), because Equipment is the pressure that still reaches a snowballed run. Seat fields only (you / them: hp, focus, equipment); prize effects on a win; rewardOffers adds Trophy Case offers; noReward drops the Locker Key; difficultyStep overrides the elite's step up.",
+    "summary": "Every elite carries one named twist, dealt from its floor's band (floors[].eliteTwists). Early twists are the fair ones (Floors 1-3), so the early walls get no taller; mid twists add a piece of Equipment (Floor 4), upper two (Floor 5) and late three (Floors 6-7), because Equipment is the pressure that still reaches a snowballed run (docs/ladder-balance.md). Seat fields only (you / them: hp, focus, equipment); prize effects on a win; rewardOffers adds Trophy Case offers; noReward drops the Locker Key; difficultyStep overrides the elite's step up.",
     "early": [
       {
         "id": "off-the-clock",
@@ -1979,7 +1979,6 @@
         "equipment": 4
       },
       "bands": [
-        "mid",
         "late"
       ],
       "prize": [
@@ -1992,16 +1991,15 @@
     {
       "id": "the-auditor",
       "name": "The Auditor",
-      "text": "Finds the discrepancy, which is you. You start 3 HP down and they carry three pieces of Equipment; win for +2 Max HP.",
+      "text": "Finds the discrepancy, which is you. You start 3 HP down and they carry two pieces of Equipment; win for +2 Max HP.",
       "bands": [
-        "mid",
-        "late"
+        "mid"
       ],
       "you": {
         "hp": -3
       },
       "them": {
-        "equipment": 3
+        "equipment": 2
       },
       "prize": [
         {
@@ -2013,17 +2011,16 @@
     {
       "id": "regional-rep",
       "name": "The Regional Rep",
-      "text": "Flew in for this. Has 5 more HP, a lanyard and three pieces of Equipment. You start with +1 Focus.",
+      "text": "Flew in for this. Has 5 more HP, a lanyard and two pieces of Equipment. You start with +1 Focus.",
       "bands": [
-        "mid",
-        "late"
+        "mid"
       ],
       "you": {
         "focus": 1
       },
       "them": {
         "hp": 5,
-        "equipment": 3
+        "equipment": 2
       },
       "prize": [
         {
@@ -2035,29 +2032,31 @@
     {
       "id": "founders-portrait",
       "name": "The Founder's Portrait",
-      "text": "The eyes follow you. So does the opponent, who starts with +1 Focus and three pieces of Equipment.",
+      "text": "The eyes follow you. So does the opponent, who starts with +1 Focus and four pieces of Equipment.",
       "them": {
         "focus": 1,
-        "equipment": 3
+        "equipment": 4
       },
       "prize": [
         {
           "kind": "maxHp",
           "amount": 2
         }
+      ],
+      "bands": [
+        "late"
       ]
     },
     {
       "id": "performance-bonus",
       "name": "Performance Bonus",
-      "text": "Ten minutes of overtime pay on the line. Opponent +3 HP and three pieces of Equipment; win for a Desk Item.",
+      "text": "Ten minutes of overtime pay on the line. Opponent +3 HP and two pieces of Equipment; win for a Desk Item.",
       "them": {
         "hp": 3,
-        "equipment": 3
+        "equipment": 2
       },
       "bands": [
-        "mid",
-        "late"
+        "mid"
       ],
       "prize": [
         {
