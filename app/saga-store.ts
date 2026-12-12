@@ -4,7 +4,7 @@
 // sent to the mat is remembered by its key until its result is filed, so a reload mid-bout loses nothing.
 // Framework-free (Storage is passed in), so Node tests run it. No rules here: replay, results and grants are the engine's.
 import {
-  ARCHIVE_KEY, SAGA_KEY, V1_KEY, applyRenames, carryFor, chooseKeepsake, emptyArchive, emptySaga, mergeArchive, migrateV1, parseSaga, pendingHandoff,
+  ARCHIVE_KEY, SAGA_KEY, V1_BACKUP_KEY, V1_KEY, applyRenames, carryChapterWins, carryFor, chooseKeepsake, emptyArchive, emptySaga, mergeArchive, migrateV1, parseSaga, pendingHandoff,
   reassignRun, recordChapterResult, takeHandoff,
 } from "../engine/story/saga.mjs";
 import { createChapterRun, replay, runReceipt } from "../engine/story/chapter-run.mjs";
@@ -21,7 +21,8 @@ export type BoutHow = "hand" | "watched";
 /** A bout handed to the mat: its key (the run's identity and the action it waits on) and how it is being played. */
 export type BoutOut = { key: string; how: BoutHow };
 /** What the Continue line shows without replaying the run. */
-export type RunSnapshot = { lap: number; hp: number; maxHp: number; level: number; peg: string };
+/** What Home shows of a run without replaying it (app/saga-status.ts); `fighterId` is absent in saves before the v1 boards retired. */
+export type RunSnapshot = { lap: number; hp: number; maxHp: number; level: number; peg: string; fighterId?: string };
 export type SagaRun = {
   arcId: string; chapterId: string; seed: number; actions: RunAction[];
   /** What the Saga carried in when the run began (createChapterRun `carry`), so a replay deals the same chapter. */
@@ -62,7 +63,7 @@ export function commitSaga(change: (saga: Saga) => Saga, store: SagaStore | null
   try { store?.setItem(SAGA_KEY, JSON.stringify(next)); return next; } catch { return null; }
 }
 
-const snapshotOf = (state: RunState): RunSnapshot => ({ lap: state.lapsDone + 1, hp: state.hp, maxHp: state.maxHp, level: state.level, peg: state.peg });
+const snapshotOf = (state: RunState): RunSnapshot => ({ lap: state.lapsDone + 1, hp: state.hp, maxHp: state.maxHp, level: state.level, peg: state.peg, fighterId: state.protagonistId });
 
 /**
  * Starts a chapter run: a fresh seed, the carry the Saga gives this chapter, no actions yet. `introScene` is the
@@ -236,18 +237,21 @@ function readJson(store: SagaStore | null, key: string): any {
 }
 
 /**
- * The v1 Story Mode save, carried in (SM2-197, SM2-249): on every load its permanent finds are union-merged into the
- * story archive (an old tab writing the v1 key never loses a v2 find), and the first time, a Saga that has never been
- * written takes v1's chapters won (by Living Dojo node), the Night Book's read scenes and a closed run's Desk Items.
+ * The retired Classic boards' (v1) save, carried in (SM2-197, SM2-249), on every load and idempotently: every chapter
+ * won in the Living Dojo (the Classic boards' and the Campaigns' wins) is won here too; v1's permanent finds are
+ * union-merged into the story archive (the Arc Ledger's Classic shelf); and the first time, a Saga that has never been
+ * written takes v1's read scenes and a closed run's Desk Items. The v1 save itself is never changed or removed.
  */
 export function absorbV1(env: RunEnv, saga: Saga, store: SagaStore | null = saveStorage): Saga {
   const v1 = readJson(store, V1_KEY);
-  if (!v1) return saga;
-  const archive = mergeArchive(readJson(store, ARCHIVE_KEY) ?? emptyArchive(), v1);
-  try { store?.setItem(ARCHIVE_KEY, JSON.stringify(archive)); } catch { /* storage blocked: merged again next load */ }
-  if (saga.migratedFromV1 || saga.revision > 0) return saga;
   const living = readJson(store, LIVING_DOJO_KEY);
   const wonNodes = Object.values((living?.campaigns ?? {}) as Record<string, { nodes?: string[] }>).flatMap((campaign) => campaign.nodes ?? []);
+  if (!v1) return carryChapterWins(env.pkg, saga, wonNodes) as Saga;
+  // The first time, the v1 record is copied aside untouched before anything reads it into the Saga.
+  try { if (!store?.getItem(V1_BACKUP_KEY)) store?.setItem(V1_BACKUP_KEY, store?.getItem(V1_KEY) ?? ""); } catch { /* storage blocked: copied next load */ }
+  const archive = mergeArchive(readJson(store, ARCHIVE_KEY) ?? emptyArchive(), v1);
+  try { store?.setItem(ARCHIVE_KEY, JSON.stringify(archive)); } catch { /* storage blocked: merged again next load */ }
+  if (saga.migratedFromV1 || saga.revision > 0) return carryChapterWins(env.pkg, saga, wonNodes) as Saga;
   const { saga: migrated } = migrateV1(env.pkg, v1, { wonNodes });
   return { ...(migrated as Saga), run: null };
 }

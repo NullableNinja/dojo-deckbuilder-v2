@@ -12,6 +12,8 @@ import { emptyWorld, fireWorldChanges, revealedBy, worldOf } from "./world.mjs";
 export const SAGA_KEY = "dojo-deckbuilder-v2:paper-fu-story-saga-v1";
 export const ARCHIVE_KEY = "dojo-deckbuilder-v2:paper-fu-story-archive-v1";
 export const V1_KEY = "dojo-deckbuilder-v2:paper-fu-story-mode-v1";
+/** A copy of the v1 record, taken once before it is first carried in (the record itself is kept, and still read). */
+export const V1_BACKUP_KEY = "dojo-deckbuilder-v2:paper-fu-story-mode-v1-backup";
 export const SAGA_VERSION = 2;
 /** Career reward kinds a chapter or arc may grant, through the career reward pipeline (app/career.ts Reward). */
 export const REWARD_KINDS = Object.freeze(["forgeMaterial", "booster-ticket", "unlock-character", "unlock-boss", "unlock-edition"]);
@@ -96,6 +98,28 @@ function scenesFromLegacy(pkg, seenLegacy) {
   const scenes = [];
   for (const chapter of pkg.chapters.values()) for (const [id, scene] of Object.entries(chapter.script?.scenes ?? {})) if ((scene.legacyIds ?? []).some((legacy) => seen.has(legacy))) scenes.push(id);
   return scenes;
+}
+
+/**
+ * Marks won every chapter whose Living Dojo node is in `wonNodes` (a chapter won on the retired Classic boards, or in
+ * the Campaigns before them), keeping everything else the chapter holds. Idempotent: run on every load, it returns the
+ * same save when there is nothing new. No Gold Stars retroactively (owner question Q3).
+ */
+export function carryChapterWins(pkg, saga, wonNodes) {
+  const won = new Set(wonNodes);
+  let arcs = saga.arcs;
+  for (const arc of pkg.arcs.values()) {
+    const fresh = arc.chapters.filter((chapterId) => {
+      const node = pkg.chapters.get(chapterId)?.livingDojoNode;
+      return node && won.has(node) && !arcs[arc.id]?.chapters?.[chapterId]?.won;
+    });
+    if (!fresh.length) continue;
+    const before = arcs[arc.id] ?? { chapters: {}, complete: false, keepsake: null, card: null, flags: [] };
+    const chapters = { ...before.chapters };
+    for (const chapterId of fresh) chapters[chapterId] = { bestReceipt: null, ...chapters[chapterId], won: true, fromV1: true };
+    arcs = { ...arcs, [arc.id]: { ...before, chapters, complete: before.complete || arc.chapters.every((id) => chapters[id]?.won) } };
+  }
+  return arcs === saga.arcs ? saga : { ...saga, arcs };
 }
 
 /**
@@ -189,7 +213,9 @@ export function recordChapterResult(pkg, saga, { arcId, chapterId, won, receipt 
   next.seen.scenes = union(next.seen.scenes, carry.scenes);
   const grants = [];
   const grant = (key, rewards) => { if (next.grants[key] || !rewards?.length) return; next.grants[key] = true; grants.push({ key, rewards: rewards.map((reward) => ({ ...reward, for: reward.for === "protagonist" ? arc.protagonistId : reward.for })) }); };
-  if (won) grant(chapterGrantKey(pkg, chapterId), chapter.rewards?.firstClear);
+  // A chapter won on the Classic boards already had its first finish there (decision 301): winning it here is a replay,
+  // which pays no first-clear Gold Stars.
+  if (won && !previous.fromV1) grant(chapterGrantKey(pkg, chapterId), chapter.rewards?.firstClear);
   else if (consolation) fileConsolation(pkg, next, arc, arcSave.chapters[chapterId], consolation, grant);
   const playable = arc.chapters.filter((id) => pkg.chapters.get(id)?.status !== "planned");
   const wasComplete = arcSave.complete;

@@ -78,7 +78,40 @@
       "difficulty": "student"
     },
     "elite": {
-      "opponentId": "DDB-CHR-CORE-005",
+      "opponentId": "DDB-BPR-CORE-009",
+      "bossProfileId": "DDB-BPR-CORE-009",
+      "stage": "rival",
+      "encounter": {
+        "id": "story-i-snack-fu",
+        "title": "Snack-Fu 5000",
+        "phases": [
+          {
+            "id": "change",
+            "name": "Change Swallowed",
+            "intents": [
+              {
+                "id": "press",
+                "name": "Pressing",
+                "telegraph": "Winds up."
+              }
+            ]
+          },
+          {
+            "id": "fees",
+            "name": "Instruction Fees",
+            "at": {
+              "hpFractionAtMost": 0.5
+            },
+            "intents": [
+              {
+                "id": "press",
+                "name": "Pressing",
+                "telegraph": "Winds up."
+              }
+            ]
+          }
+        ]
+      },
       "difficultySteps": 1
     },
     "boss": {
