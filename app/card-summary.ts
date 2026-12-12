@@ -54,8 +54,12 @@ export function phraseStep(step: ProgramStep): string | null {
   switch (step.action) {
     case "applyStatus": return `${theirs ? "give" : "gain"} ${n} ${step.status}`;
     case "removeStatus": return `${theirs ? "strip" : "remove"} ${n} ${step.status}`;
-    case "modifyAttackPower": return String(step.duration ?? "").startsWith("next") ? `next Attack +${n}` : `+${n} Power`;
+    case "modifyAttackPower": {
+      const signed = typeof n === "number" && n < 0 ? `−${-n}` : `+${n}`;
+      return String(step.duration ?? "").startsWith("next") ? `${theirs ? "their " : ""}next Attack ${signed}` : `${signed} Power`;
+    }
     case "modifyGuard": return `+${n} Guard`;
+    case "modifySpeed": return `+${n} Speed`;
     case "draw": return `draw ${n}`;
     case "discard": return `discard ${n}`;
     case "gainFocus": return `+${n} Focus`;
