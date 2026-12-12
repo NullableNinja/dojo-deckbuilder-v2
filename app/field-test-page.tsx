@@ -32,7 +32,6 @@ import { currentForgeFive } from "./forge-five";
 import { autoBattle, type Reel } from "./ladder-bout";
 import { BoutReelDialog } from "./bout-reel-dialog";
 import type { ArtCard } from "./card-art";
-import { OFFERS_AUTO, queueLaunch } from "./launch-queue";
 import { recordPersonnel } from "./personnel";
 import { navigate } from "./routing";
 import { DECK_LABEL, LadderMap, placeLine, stopLabel } from "./ladder-map";
@@ -48,6 +47,8 @@ import { saveStorage } from "./save-store.ts";
 import { TimesheetMeter } from "./timesheet-meter";
 import { useAutoContinue, type AutoContinue } from "./use-auto-continue";
 import { logBeforeReel } from "./auto-continue";
+import { ChainAfterSwitch, useChainAfter } from "./ladder-chain-after";
+import { fightBoutByHand } from "./ladder-launch";
 import { ChainTicker, handFloorNote, liveLine, OrdersLog, OrdersSheet, OrdersTally, StopCard } from "./ladder-orders-ui";
 import { currentWorldFlags } from "./world-state.ts";
 
@@ -350,6 +351,7 @@ export function FieldTestPage() {
   useEffect(() => watchRecord(FIELD_TEST_KEY, () => setSaved(readFieldTest())), []);
   const stop = run ? currentStop(run) : null;
   const chain: AutoContinue = useAutoContinue({ run, best: saved.best, save, table: TABLE, names: shortName });
+  const after = useChainAfter(chain.beginWith, () => setReport(null));
   const stageRef = useRef<HTMLElement>(null);
   /** The bout card's heading: where focus lands when a grudge match's sheet (opened on arrival) closes. */
   const boutHeading = useRef<HTMLHeadingElement>(null);
@@ -399,9 +401,7 @@ export function FieldTestPage() {
 
   // A new run takes a copy of the Forge Five (cut-over M7: a Second Printing table plays each as its effect program,
   // app/forge-five.ts).
-  const freshRun = (fighterId: string) => {
-    return newRun(fighterId, newRunSeed(), undefined, references(saved.best).bonusHp, currentForgeFive(), [...currentWorldFlags()]);
-  };
+  const freshRun = (fighterId: string) => newRun(fighterId, newRunSeed(), undefined, references(saved.best).bonusHp, currentForgeFive(), [...currentWorldFlags()]);
   // Run it back: after a run on orders, the same fighter straight onto orders again, while the Timesheet has room.
   const runItBack = run && run.status !== "active" && run.orderLog?.length && chain.handFloor >= 1 && !careerStore.timesheet()?.full
     ? () => { setCommendation(null); chain.runItBack(freshRun(run.fighterId)); }
@@ -414,12 +414,7 @@ export function FieldTestPage() {
       title.current?.focus({ preventScroll: true });
     });
   };
-  const fightYourself = () => {
-    if (!run) return;
-    const setup = boutSetup(run);
-    queueLaunch({ mode: "quick-duel", fighterId: setup.fighterId, opponentId: setup.opponentId, seed: setup.seed, table: TABLE(run), difficulty: setup.difficulty, event: setup.event, position: setup.position, auto: OFFERS_AUTO });
-    navigate({ page: "playtest" });
-  };
+  const fightYourself = () => { if (run) fightBoutByHand(run, TABLE(run)); };
   const auto = () => {
     if (!run || battling || !stop) return;
     setBattling(true);
@@ -442,7 +437,9 @@ export function FieldTestPage() {
         // A grudge match plays as a reel by default ("Watch the reel"), whatever the Watch switch says.
         const watched = watch || rival;
         setReel(watched ? bout.reel : null);
-        setReport({ session: bout.session, watched, won: bout.won, hpAfter: rival ? next.hp : bout.hpAfter, rounds: bout.rounds, rival, opponentId: bout.setup.opponentId, payroll, forge, outcome: next.status === "won" ? "over" : next.status === "lost" ? "lost" : bout.won ? "advanced" : "spare" });
+        const outcome = next.status === "won" ? "over" : next.status === "lost" ? "lost" : bout.won ? "advanced" : "spare";
+        if (after.filed(next, outcome, watched)) return;
+        setReport({ session: bout.session, watched, won: bout.won, hpAfter: rival ? next.hp : bout.hpAfter, rounds: bout.rounds, rival, opponentId: bout.setup.opponentId, payroll, forge, outcome });
         setAutoError(false);
       } catch (error) { console.error("Corporate Ladder auto-battle", error); setAutoError(true); }
       finally { setBattling(false); }
@@ -482,7 +479,8 @@ export function FieldTestPage() {
         {chain.failed && <p className="field-auto-error" role="alert">Auto-continue could not finish that step. Nothing more was filed: try again, or take it from here.</p>}
         {chain.reel && <BoutReelDialog beats={chain.reel.beats} start={chain.reel.start} place={chain.reel.place} cardName={cardName} fighters={[reelFighter(chain.reel, 0), reelFighter(chain.reel, 1)]} eyebrow={`Auto-continue · ${chain.reel.place}`} finishLabel="Carry on" fastStart closeAfterMs={1400} onClose={chain.reelDone}
           ticker={<ChainTicker compact entries={logBeforeReel(run.orderLog ?? [])} view={chain.view} handBack={chain.handBack} onStop={chain.stopNow} onHandBack={chain.toggleHandBack} />} />}
-        {reel && <><p className="field-flavor">The bout is under way…</p><BoutReelDialog beats={reel.beats} start={reel.start} place={reelPlace || reel.place} cardName={cardName} fighters={[reelFighter(reel, 0), reelFighter(reel, 1)]} onClose={() => setReel(null)} /></>}
+        {reel && <><p className="field-flavor">The bout is under way…</p><BoutReelDialog beats={reel.beats} start={reel.start} place={reelPlace || reel.place} cardName={cardName} fighters={[reelFighter(reel, 0), reelFighter(reel, 1)]} onClose={() => { setReel(null); after.handBack(); }} finishLabel={after.on ? "Carry on" : undefined} closeAfterMs={after.on ? 1400 : undefined} ticker={<ChainAfterSwitch on={after.on} onToggle={after.toggle} closed={chain.handFloor < (currentStop(after.run() ?? run)?.floor ?? 0) + 1 ? handFloorNote(shortName(run.fighterId), chain.handFloor) : null} />} /></>}
+        {report && !reel && run.status === "active" && !chain.running && <button type="button" className="button primary field-chain-from-report" onClick={() => { setReport(null); chain.beginWith(run); }}>Auto-continue from here <span aria-hidden="true">⇥</span></button>}
         {report && !reel && (report.rival ? <GrudgeReport report={report} onContinue={() => setReport(null)} /> : <BoutReport report={report} onContinue={() => setReport(null)} />)}
         {!report && run.status !== "active" && <RunReport compact={compact} run={run} best={saved.best} commendation={commendation} onNew={() => { setCommendation(null); save(null); }} onRunItBack={runItBack} />}
         {!report && !chain.running && run.status === "active" && stop && <>
@@ -516,7 +514,7 @@ export function FieldTestPage() {
               <div className="field-bout-controls pf-pinned-cta">
                 <button type="button" className="button primary" onClick={auto} disabled={battling}>{battling ? "Battling…" : rival ? "Watch the reel" : "Auto-battle"}</button>
                 <button type="button" className="button ghost" onClick={fightYourself} disabled={battling}>{rival ? "Take over" : "Fight it yourself"}</button>
-                <button type="button" className="button ghost field-chain-start" onClick={chain.press} disabled={battling || chain.handFloor < stop.floor + 1} aria-describedby="field-chain-note">Auto-continue <span aria-hidden="true">⇥</span></button>
+                <button type="button" className="button ghost field-chain-start" onClick={battling ? after.toggle : chain.press} aria-pressed={battling ? after.on : undefined} disabled={chain.handFloor < stop.floor + 1} aria-describedby="field-chain-note">{battling && after.on ? "Starts after this bout" : <>Auto-continue <span aria-hidden="true">⇥</span></>}</button>
               </div>
               <div className="field-actions">
                 {compact ? <details className="field-notes-fold"><summary>How auto-continue and pay work</summary>{notes}</details> : notes}

@@ -51,6 +51,15 @@ export const startChain = (run: FieldRun, orders: StandingOrders, unpaid = false
 /** The run with auto-continue switched off (its orders and log stay for the Run Report). */
 export const stopChain = (run: FieldRun): FieldRun => (run.autoContinue?.on ? { ...run, autoContinue: { on: false } } : run);
 
+/**
+ * After a bout the player auto-battled from the stop (owner, Dec 12: "I can literally never click on the auto
+ * continue"): when they switched Auto-continue on, before or during the bout, the run carries straight on into the
+ * chain at the hand-back point; otherwise the bout's report shows as before. Only a run that moved on carries on: a
+ * Spare Uniform retry or a finished run shows its report. Pure.
+ */
+export const afterAutoBattle = (next: Pick<FieldRun, "status">, wantsChain: boolean, outcome: "advanced" | "spare" | "over" | "lost"): "chain" | "report" =>
+  wantsChain && next.status === "active" && outcome === "advanced" ? "chain" : "report";
+
 /** Whether the next stop is a bout (Watch shows it in the reel). */
 export const nextIsFight = (run: FieldRun) => run.status === "active" && isFight(currentStop(run)?.kind);
 
