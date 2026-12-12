@@ -9,7 +9,9 @@ import { createEconomy } from "../engine/collection.mjs";
 const read = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"));
 const board = read("content/job-board.json");
 const cards = read("app/data/cards.json").cards;
-const ids = new Set(cards.map((card) => card.catalogId));
+// Contracts deal the Second Printing (cut-over M12): every card a twist or a field kit names is a Second Printing card that runs.
+const ids = new Set(read("content/editions/second-printing/runtime.json").cards.map((card) => card.catalogId));
+const SP_RUNS = ids;
 const fighters = new Set(cards.filter((card) => card.cardType === "Character").map((card) => card.catalogId));
 const day = (offset) => new Date(Date.UTC(2026, 11, 1) + offset * 86_400_000).toISOString().slice(0, 10);
 
@@ -121,6 +123,23 @@ test("dispatched contracts pay half the Merit; a filled punch card pays once", (
 
 import { awayFighters, backIn, fieldKits, planDispatch, synergyOf, teamFor } from "../app/job-dispatch.ts";
 import { EngineSession } from "../app/engine-session.ts";
+import { withEdition } from "../app/editions.ts";
+import { jobCardName } from "../app/job-cards.ts";
+import { twistLines } from "../app/job-board.ts";
+
+test("every contract deals the Second Printing: its twist's Equipment is dealt, and the card names come from the Second Printing", () => {
+  const spNames = new Map(read("content/editions/second-printing/runtime.json").cards.map((card) => [card.catalogId, card.name]));
+  for (const contract of board.contracts) {
+    const setup = contractSetup("2026-12-05", contract, contract.client === "DDB-CHR-CORE-001" ? "DDB-CHR-CORE-002" : "DDB-CHR-CORE-001");
+    const session = new EngineSession({ mode: "quick-duel", seed: setup.seed, fighters: [setup.fighterId, setup.opponentId], position: setup.position, humanSeats: [], rulesVersion: "test", difficulty: setup.difficulty, table: withEdition({ tempo: true, locations: false, balancedMarket: true, houseRules: [] }, "second-printing") });
+    assert.equal(session.game.constructor.name, "SecondPrintingGame", contract.id);
+    for (const id of [...(contract.twist?.opponentEquipment ?? []), ...(contract.twist?.yourEquipment ?? [])]) {
+      assert.equal(jobCardName(id), spNames.get(id), `${contract.id}: ${id} is named from the Second Printing`);
+      assert.ok(session.game.players.some((player) => player.equipment.some((card) => card.catalogId === id)), `${contract.id}: ${id} is in play`);
+    }
+    assert.ok(twistLines(contract, jobCardName).every((line) => !line.includes("DDB-")), `${contract.id}: every twist card has a name`);
+  }
+});
 
 test("dispatch: a crew of two brings the client; allies add Focus, rivals cost HP", () => {
   const contract = board.contracts.find((entry) => entry.id === "job-01");
@@ -135,14 +154,15 @@ test("dispatch: a crew of two brings the client; allies add Focus, rivals cost H
 test("dispatch: field kits are three seeded cards per fighter from one booster series", () => {
   const kits = fieldKits("2026-12-05/job-01", ["DDB-CHR-CORE-001", "DDB-CHR-CORE-002"]);
   assert.deepEqual(kits, fieldKits("2026-12-05/job-01", ["DDB-CHR-CORE-001", "DDB-CHR-CORE-002"]));
-  for (const ids of Object.values(kits.kits)) { assert.equal(ids.length, 3); for (const id of ids) assert.ok(ids.includes(id) && cards.some((card) => card.catalogId === id)); }
+  for (const ids of Object.values(kits.kits)) { assert.equal(ids.length, 3); for (const id of ids) assert.ok(SP_RUNS.has(id), `${id} is a Second Printing card that runs`); }
 });
 
 test("dispatch: a planned crew plays out to a winner on the engine, solo and as a Tag Team", () => {
   const contract = board.contracts.find((entry) => entry.tier === "hazardous");
   for (const crew of [["DDB-CHR-CORE-020"], ["DDB-CHR-CORE-020", "DDB-CHR-CORE-021"], ["DDB-CHR-CORE-020", "DDB-CHR-CORE-021", "DDB-CHR-CORE-022"]]) {
     const plan = planDispatch("2026-12-05", contract, crew, [{ a: "DDB-CHR-CORE-020", b: "DDB-CHR-CORE-021", type: "ally" }]);
-    const session = new EngineSession({ ...plan.setup, humanSeats: [], rulesVersion: "test", table: { tempo: true, locations: false, balancedMarket: true, houseRules: [] } });
+    const session = new EngineSession({ ...plan.setup, humanSeats: [], rulesVersion: "test", table: withEdition({ tempo: true, locations: false, balancedMarket: true, houseRules: [] }, "second-printing") });
+    assert.equal(session.game.constructor.name, "SecondPrintingGame", "a dispatch plays the Second Printing");
     for (let guard = 0; guard < 3000 && session.game.winner === null; guard += 1) session.stepBots(200);
     assert.notEqual(session.game.winner, null, `crew of ${crew.length} finishes`);
     assert.equal(plan.setup.mode, crew.length === 1 ? "quick-duel" : "tag-team");

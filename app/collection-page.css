@@ -137,6 +137,8 @@
 @layer components {
   .collection-earn-link { justify-self: start; min-height: 44px; padding: 0; font: 700 14px/1.2 var(--pf-sans); }
   .collection-earn-link:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
+  /* The page head's links: how Merit is earned, and (for a player whose cards were renamed) the quiet way back to the list. */
+  .collection-head-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 20px; }
   details.collection-earn { scroll-margin-top: 96px; }
   details.collection-earn > summary { display: grid; gap: 2px; min-height: 44px; cursor: pointer; list-style: none; }
   details.collection-earn > summary::-webkit-details-marker { display: none; }
@@ -151,7 +153,7 @@
    their own (data-pager-ignore), so each tab stays short; the Dojo Record's ring and wallet sit compactly. */
 @layer responsive {
   @media (max-width: 520px) {
-    .collection-heading .collection-earn-link { flex-basis: 100%; }
+    .collection-heading .collection-head-links { flex-basis: 100%; }
     .collection-hero { gap: 10px 12px; padding: 14px 12px; box-shadow: 4px 5px 0 var(--pf-brass); }
     .collection-ring { transform: scale(.6); margin: -26px -52px -26px -26px; }
     .collection-wallet { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 10px 12px; }

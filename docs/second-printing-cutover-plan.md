@@ -256,6 +256,34 @@ the owner's play reports first.
 an old career loads with every card, stamp and foil; the full suite passes.
 *Browser:* a fresh profile and an imported old profile, each through Home, Play (every mode), Story Mode, Daily Bout,
 Case Files, Library, Collection and Forge, both themes, phone and desktop.
+*Built (Dec 12, branch `sp-switch`):* the switch is on, the preview pick and every printing picker, banner and badge are
+gone, the migration runs once on load (the save before it is kept as `paper-fu-career-v1-before-one-collection`, carried
+in the save file), Story Mode v2 deals the Second Printing (`engine/story/catalog.mjs`), Kata lists the Second Printing
+set only, Second Printing series open at their original's level and pay its fighter and title, and a one-time "Your
+cards were reprinted" note lists the renamed cards a player owns (`content/editions/second-printing/reprints.json`). The
+Job Board still deals the First Printing (it moves at M12). The balance pass is still to do.
+
+**Gold Star card refinements are paused (M11).** The Workshop sells no new refinement and an improved card sits out of
+matches, because `app/workshop-table.ts` carries refinements only to First Printing tables
+(`REFINEMENTS_REACH_MATCHES` is false). What porting them to the Second Printing needs:
+- *Engine hook: already there.* `SecondPrintingGame.buy` ends in `Game.buy`, which calls `refineBought`
+  (`engine/core.mjs`): the bought copy gets `+amount` on `card.stats[stat]` (`refineInstance`,
+  `engine/seat-upgrades.mjs`), and Second Printing engine cards print the same stat names (`Attack Power`, `Guard`;
+  `engineCard` in `engine/second-printing-game.mjs`). The opening-row placement (`refinedOpeningRow`) and the table check
+  (`seatUpgradeCardProblems`: a Market card of the option's subtype with that stat) are printing-free too. To confirm
+  with a test: a seeded Second Printing duel with a refinement deals the card in the opening row, the bought copy shows
+  +1, strike damage and Guard read the refined stat (check `strikeDamage`/`attackPower` read `card.stats`, not the
+  program's printed value), and the save replays exactly.
+- *Data shape: unchanged.* The table option stays `seatUpgrades[].refinements: [{ catalogId, stat, amount }]` and the
+  Workshop record stays `{ catalogId, ... }` (`app/workshop.ts`), but `catalogId` must name a **Second Printing** card.
+- *What changes:* `refinableCards()` (`app/workshop.ts`) lists Second Printing Market Attacks and Defenses the player owns
+  (`SP:` keys) instead of `app/data/cards.json`; existing refinement records (made on First Printing cards) are re-checked
+  once: a record whose catalog ID is still a Market card of the same subtype with that stat in the Second Printing is
+  kept, any other is refunded (its Gold Star returned) and dropped; then `REFINEMENTS_REACH_MATCHES` goes away and
+  `playerSeatUpgrades` carries refinements on every table. No card-ID branching anywhere: eligibility is the rules file's
+  `cardRefinement.eligible` (Market decks, subtypes Attack and Defense).
+- *Tests to move:* the Workshop and seat-upgrade tests that build First Printing tables (`grep -l refinement tests/*.mjs`),
+  plus the golden digests of any seeded match that carries a refinement (none on the Second Printing today).
 
 ### Stage C: retire the First Printing
 

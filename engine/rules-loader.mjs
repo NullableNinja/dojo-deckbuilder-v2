@@ -34,3 +34,18 @@ export async function loadGameData() {
   const upgrades = await readJson("content/fighter-upgrades.json");
   return { definition, cards: catalog.cards, rules, cardEffects, cardEffectById, comboRequirements, byId, experiments, forge, upgrades };
 }
+
+/**
+ * The Second Printing's engine data, as the browser builds it (app/engine-session.ts secondPrintingData): the shared
+ * base above with the Second Printing pack laid over it (engine/second-printing-game.mjs createSecondPrintingData).
+ * `starters` is the starter rule ("second-printing", or "canonical" for older tables and the Kata Problems).
+ */
+export async function loadSecondPrintingGameData({ starters = "second-printing" } = {}) {
+  const { createSecondPrintingData } = await import("./second-printing-game.mjs");
+  const [base, pack, statuses] = await Promise.all([
+    loadGameData(),
+    readJson("content/editions/second-printing/runtime.json"),
+    readJson("content/editions/second-printing/statuses.json"),
+  ]);
+  return createSecondPrintingData(base, { cards: pack.cards, programs: pack.programs, statuses, learnedCombos: pack.learnedCombos, tempo: pack.tempo }, { starters });
+}
