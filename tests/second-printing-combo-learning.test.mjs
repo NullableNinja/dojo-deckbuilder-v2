@@ -6,7 +6,7 @@
 // Combos deterministically.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { loadGameData } from "../engine/rules-loader.mjs";
 import { createSecondPrintingData as createRewrittenData, SecondPrintingGame, CANONICAL_STARTERS } from "../engine/second-printing-game.mjs";
 // These cards' tests are built on the canonical starter deck (a Power 2 Jab with no effect, plain starter Defenses) as
@@ -336,27 +336,62 @@ test("The mat reads Combo learning from the engine: Momentum meter, known Combos
   assert.equal(momentumMeter(off, off.players[0]), null, "no meter at a table without Combo learning");
 });
 
-test("Ascend has no Combo step in the Second Printing: Combos come by Belt draft and Breakthrough, and the loadout lists them", async () => {
-  const { ascendStations, offersCombosAtAscend } = await import("../app/mat-view.ts");
+test("Ascend has no Combo step: Combos come by Belt draft and Breakthrough; the Combo station is gone from both mats", async () => {
+  const { ASCEND_STATIONS } = await import("../app/mat-view.ts");
+  assert.deepEqual([...ASCEND_STATIONS], ["market", "belt"], "the Ascend desk is Buy, then Belt");
   for (const table of [{}, { learnedCombos: "v1" }, { learnedCombos: "off" }]) {
     const game = newGame(13, table);
     game.slotLearnedCombo(0, data.byId.get(PERMIT_AND_ROUNDHOUSE));
-    assert.equal(offersCombosAtAscend(game), false, `no Combo Deck at a Second Printing table (${JSON.stringify(table)})`);
-    assert.deepEqual(ascendStations(game), ["market", "belt"], "the Ascend desk is Buy, then Belt");
+    assert.equal("comboDeck" in game, false, `no Combo Deck at a Second Printing table (${JSON.stringify(table)})`);
     const seat = toPhase(game, "Ascend");
     assert.equal(game.getLegalActions(seat.id).some((action) => ["learn-combo", "decline-combo"].includes(action.type)), false, "nothing to learn or pass on at Ascend");
   }
 
   const source = (file) => readFileSync(new URL(`../app/${file}`, import.meta.url), "utf8");
   const table = source("quick-duel-table.tsx");
-  assert.doesNotMatch(table, /STATION_ORDER/, "the desk's steps come from the table, not a fixed list of three");
-  assert.match(table, /onOpenCombo=\{offersCombosAtAscend\(game\) \?/, "the table's Combos button only where Ascend has a Combo step");
-  assert.doesNotMatch(table.slice(table.indexOf("function ComboStation")), /if \(game\.comboRules\) return/, "the Combo step has no Second Printing page left");
   const phone = source("phone-mat.tsx");
-  assert.match(phone, /const combosChip = comboDesk \? \{ open: \(\) => props\.open\.desk\("combo"\)[^\n]*\n[^\n]*game\.comboRules \? \{ open: \(\) => props\.open\.loadout\(me\.id\)/, "the phone strip's Combos chip opens the docket only where Ascend has one, else the loadout");
-  assert.match(phone, /\{comboDesk && <button[^\n]*desk\("combo"\)/, "the phone menu's Combos entry likewise");
+  for (const [name, text] of [["table", table], ["phone", phone]]) {
+    assert.doesNotMatch(text, /ComboStation|combo-station|"learn-combo"|"decline-combo"|comboOffered|offersCombosAtAscend/, `the ${name} mat has no Combo station`);
+    assert.doesNotMatch(text, /view === "combo"|desk\("combo"\)/, `the ${name} mat's Ascend desk has no Combo step`);
+  }
+  assert.doesNotMatch(source("mat-view.ts"), /offersCombosAtAscend|comboDeck|comboOffered/, "nothing reads the First Printing's Combo Deck");
+  assert.match(table, /stations = ASCEND_STATIONS/, "the desk's steps are Buy, then Belt");
+  assert.match(table, /<ComboChip game=\{game\} seat=\{seat\} onOpen=\{onOpenCombo\}/, "the table's fighter panel carries the Combos chip");
+  assert.match(table, /onOpenCombo=\{game\.comboRules \? \(\) => setCombosSeat\(HUMAN\)/, "it opens Known Combos where the table learns Combos");
+  assert.match(phone, /<ComboChip game=\{game\} seat=\{seat\} onOpen=\{onCombos\}/, "the phone strip carries the same chip");
+  assert.match(phone, /onCombos=\{\(\) => props\.open\.combos\(me\.id\)\}/, "the phone chip opens Known Combos");
+  assert.match(table, /<KnownCombosSheet game=\{game\} seat=\{game\.players\[combosSeat\]\}/, "Known Combos is one sheet for both mats");
   assert.match(phone, /stations\.map\(/, "the phone desk's tabs are the table's steps");
-  assert.match(source("loadout-panel.tsx"), /<KnownCombos game=\{game\} seat=\{seat\}/, "the loadout shows the Combos a fighter knows");
+  assert.match(source("loadout-panel.tsx"), /<KnownCombos game=\{game\} seat=\{seat\} onInspect=\{onInspect\} \/>/, "the loadout shows the Combos a fighter knows");
+  for (const css of ["playtest.css", "quick-duel-hand.css", "tablet-mat.css", "phone-mat.css"]) assert.doesNotMatch(source(css), /\.(combo-station|ascend-combo|combo-limit|fighter-combo-launch)\b/, `${css} keeps no Combo station selectors`);
+  assert.equal(existsSync(new URL("../app/combo-requirement-text.ts", import.meta.url)), false, "the station's requirement line went with it");
+});
+
+test("The Combos chip reads live from the engine: known Combos of the rules' slots, Momentum of the rules' cap", async () => {
+  const { comboChip, comboWindowText, promotionComboReward } = await import("../app/mat-view.ts");
+  const game = newGame(21);
+  const me = game.players[0];
+  const { known, momentum, draft } = game.comboRules;
+  assert.deepEqual(comboChip(game, me), { known: 0, slots: known.max, momentum: 0, cap: momentum.cap, text: `Combos 0/${known.max} · Momentum 0/${momentum.cap}`, label: `Known Combos: 0 of ${known.max} learned, Momentum 0 of ${momentum.cap}. Open the list.` });
+  game.slotLearnedCombo(me.id, data.byId.get(PERMIT_AND_ROUNDHOUSE));
+  game.gainMomentum(me, momentum.perHit * 2, "test");
+  assert.equal(comboChip(game, me).text, `Combos 1/${known.max} · Momentum ${momentum.perHit * 2}/${momentum.cap}`);
+  assert.equal(comboChip(game, me).text, "Combos 1/2 · Momentum 50/100", "the shipped rules: two slots, a meter of 100, 25 a Hit");
+  // The Momentum a seeded match's own Hits and Blocks filled is what the chip reads.
+  const played = newGame(22);
+  for (let step = 0; step < 400 && played.winner === null && !played.players.some((seat) => played.momentum(seat) > 0); step += 1) {
+    if (played.pendingChoice) played.resolveChoice(played.defaultChoice?.(played.pendingChoice) ?? { optionId: played.pendingChoice.options[0].id });
+    else played.applyAction(played.defaultAction(played.getLegalActions(played.activePlayer)));
+  }
+  const filled = played.players.find((seat) => played.momentum(seat) > 0);
+  assert.ok(filled, "a seeded match fills someone's Momentum");
+  assert.equal(comboChip(played, filled).text, `Combos ${played.knownCombos(filled).length}/${known.max} · Momentum ${played.momentum(filled)}/${momentum.cap}`);
+  // Known Combos names each one's window; a Belt Check names the draft as the promotion's reward.
+  assert.equal(comboWindowText(game.knownCombos(me)[0]), "Your Yell");
+  assert.equal(promotionComboReward(game), `Promotion: draft a Combo (choose 1 of ${draft.offers})`);
+  const off = newGame(11, { learnedCombos: "off" });
+  assert.equal(comboChip(off, off.players[0]), null, "no chip at a table without Combo learning");
+  assert.equal(promotionComboReward(off), null);
 });
 
 test("The Momentum meter keeps out of the life bar's way on both mats", () => {

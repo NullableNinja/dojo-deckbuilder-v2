@@ -2,9 +2,9 @@
 // index (app/card-index.ts). Fighters are shared by both printings and keep their names. Framework-free, so Node tests
 // read it.
 import seriesJson from "../content/editions/second-printing/series.json" with { type: "json" };
-import { FIRST_PRINTING_CHARACTERS, SECOND_PRINTING_COLLECTIBLE, SECOND_PRINTING_RUNTIME_CARDS } from "./card-index.ts";
+import { FIGHTER_CARDS, SECOND_PRINTING_COLLECTIBLE, SECOND_PRINTING_RUNTIME_CARDS } from "./card-index.ts";
 
-const NAMES = new Map<string, string>([...FIRST_PRINTING_CHARACTERS, ...SECOND_PRINTING_RUNTIME_CARDS].map((card) => [card.catalogId, card.name]));
+const NAMES = new Map<string, string>([...FIGHTER_CARDS, ...SECOND_PRINTING_RUNTIME_CARDS].map((card) => [card.catalogId, card.name]));
 const RUNS = new Set(SECOND_PRINTING_RUNTIME_CARDS.map((card) => card.catalogId));
 /** The decks a field kit draws from: the Market's (a kit never carries a Location, a Combo or a Boss piece). */
 const KIT_DECKS = new Set(["Technique Deck", "Item Deck"]);

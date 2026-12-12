@@ -4,7 +4,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { boardFor, contractSetup, parseContractEvent } from "../app/job-board.ts";
-import { createEconomy } from "../engine/collection.mjs";
+import { loadEconomy } from "../scripts/economy-inputs.mjs";
 
 const read = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"));
 const board = read("content/job-board.json");
@@ -64,7 +64,7 @@ test("a contract's bout is a seeded Quick Duel with its twist as an engine posit
 });
 
 test("a won contract pays its tier's fee once per contract per day", () => {
-  const economy = createEconomy(read("content/packs.json"), cards);
+  const economy = loadEconomy({ packs: read("content/packs.json"), stamps: null });
   let state = economy.newCareer({ profileId: "jobs", createdAt: "2026-12-05T09:00:00Z", rngSeed: 3 });
   const first = economy.applyJobBoard(state, { day: "2026-12-05", contractId: "job-10", tier: "hazardous" });
   assert.equal(first.payroll.eligible, true);
@@ -111,7 +111,7 @@ test("trust opens a fighter's confidential record, never the highly classified o
 
 test("dispatched contracts pay half the Merit; a filled punch card pays once", () => {
   const packs = read("content/packs.json");
-  const economy = createEconomy(packs, cards);
+  const economy = loadEconomy({ packs, stamps: null });
   const state = economy.newCareer({ profileId: "jobs", createdAt: "2026-12-05T09:00:00Z", rngSeed: 3 });
   const sent = economy.applyJobBoard(state, { day: "2026-12-05", contractId: "job-03", tier: "standard", dispatched: true });
   assert.equal(sent.payroll.merit, Math.round(packs.earnRules.jobBoard.fees.standard.merit * packs.earnRules.jobBoard.dispatchShare));

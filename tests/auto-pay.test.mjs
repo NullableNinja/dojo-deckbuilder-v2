@@ -5,7 +5,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { createEconomy } from "../engine/collection.mjs";
+import { loadEconomy } from "../scripts/economy-inputs.mjs";
 import { EngineSession } from "../app/engine-session.ts";
 import { matchReceipt, cardsPlayed } from "../app/career-match.ts";
 import { dailyResultOf, shareText } from "../app/daily-bout.ts";
@@ -13,7 +13,7 @@ import { dailyResultOf, shareText } from "../app/daily-bout.ts";
 const readJson = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
 const packs = readJson("../content/packs.json");
 const cards = readJson("../app/data/cards.json").cards;
-const economy = createEconomy(packs, cards);
+const economy = loadEconomy({ packs, stamps: null });
 const rule = packs.earnRules.autoPlay;
 const fresh = () => economy.newCareer({ profileId: "auto-pay", createdAt: "2026-12-11T09:00:00Z", rngSeed: 5 });
 const receipt = (control) => ({ matchId: `quick-duel:9:A+B:${JSON.stringify(control ?? null)}`, mode: "quick-duel", table: "vs-bots", result: "win", rounds: 6, difficulty: "certified", promotions: 1, opponents: 1, day: "2026-12-11", at: "2026-12-11T10:00:00Z", ...(control ? { control } : {}) });

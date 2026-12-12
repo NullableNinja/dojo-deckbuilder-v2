@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { chargeTimesheet, daysBetween, mergeTimesheets, openTimesheet, readTimesheet, sourceRoom, timesheetStatus, validateTimesheetRules } from "../engine/timesheet.mjs";
-import { createEconomy } from "../engine/collection.mjs";
+import { loadEconomy } from "../scripts/economy-inputs.mjs";
 import { Rng } from "../engine/rng.mjs";
 import { EngineSession } from "../app/engine-session.ts";
 import { matchReceipt } from "../app/career-match.ts";
@@ -15,7 +15,7 @@ const readJson = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url
 const packs = readJson("../content/packs.json");
 const cards = readJson("../app/data/cards.json").cards;
 const rules = packs.earnRules.timesheet;
-const economy = createEconomy(packs, cards);
+const economy = loadEconomy({ packs, stamps: null });
 const fresh = () => economy.newCareer({ profileId: "timesheet", createdAt: "2026-12-11T09:00:00Z", rngSeed: 7 });
 const DAY = "2026-12-11";
 const addDays = (day, count) => new Date(Date.UTC(Number(day.slice(0, 4)), Number(day.slice(5, 7)) - 1, Number(day.slice(8, 10)) + count)).toISOString().slice(0, 10);

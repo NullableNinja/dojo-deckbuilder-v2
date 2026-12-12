@@ -3,13 +3,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { createEconomy } from "../engine/collection.mjs";
+import { loadEconomy } from "../scripts/economy-inputs.mjs";
 import { mergeUsage, nextStamp, recordPlays, stampLadder, stampOf, usageKey } from "../engine/card-stamps.mjs";
 
 const read = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"));
 const stamps = read("content/card-stamps.json");
 const ladder = stampLadder(stamps);
-const economy = createEconomy(read("content/packs.json"), read("app/data/cards.json").cards, stamps);
+const economy = loadEconomy({ packs: read("content/packs.json"), stamps });
 const fresh = () => economy.newCareer({ profileId: "t", createdAt: "2026-12-04T00:00:00Z", rngSeed: 9 });
 
 test("the ladder runs Filed → Approved → Certified → Distinguished → Gold Seal, each harder than the last", () => {

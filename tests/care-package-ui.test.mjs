@@ -17,7 +17,7 @@ import { cardsPlayed, matchReceipt } from "../app/career-match.ts";
 import { decodeReplay, encodeReplay } from "../app/replay-code.ts";
 import { incidentReport } from "../app/incident-report.ts";
 import { nextKataProgress } from "../app/kata-progress.ts";
-import { createEconomy } from "../engine/collection.mjs";
+import { loadEconomy } from "../scripts/economy-inputs.mjs";
 import * as sm from "../app/story-mode.ts";
 import { STORY, campaignById } from "../app/story-mode-data.ts";
 import { parseStorySave } from "../app/story-mode-store.ts";
@@ -126,8 +126,7 @@ test("a Care Package match pays exactly like the same match without it, and its 
   assert.equal(receipt.assist, CARE_PACKAGE, "the receipt notes the assist");
   assert.equal(receipt.table, "vs-bots", "a career match, not Open Dojo");
   const packs = JSON.parse(readFileSync(new URL("../content/packs.json", import.meta.url), "utf8"));
-  const cards = JSON.parse(readFileSync(new URL("../app/data/cards.json", import.meta.url), "utf8")).cards;
-  const economy = createEconomy(packs, cards);
+  const economy = loadEconomy({ packs, stamps: null });
   const state = economy.newCareer({ profileId: "care", createdAt: "2026-12-06T09:00:00Z", rngSeed: 3 });
   const { assist: _assist, ...plain } = receipt;
   const paid = (entry) => economy.applyMatchResult(state, { ...entry, day: "2026-12-06", at: "2026-12-06T10:00:00Z" }).payroll;
