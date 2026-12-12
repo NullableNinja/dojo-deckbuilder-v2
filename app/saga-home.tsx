@@ -17,7 +17,7 @@ import { KeepsakePicker } from "./saga-keepsake";
 import { fileCampaignWin } from "./campaign-rewards";
 import { WorldBulletins, type Bulletin } from "./saga-world";
 import { sagaNames } from "./saga-assets";
-import { SAGA_KEY, arcGrantKey, arcHandoff, chapterStamp, sagaSpine } from "../engine/story/saga.mjs";
+import { SAGA_KEY, arcGrantKey, arcHandoff, chapterStamp, nextOnDocket, sagaSpine } from "../engine/story/saga.mjs";
 import { usePaperToast } from "./paper-toast-context";
 import { SagaChapterPlay, type BoutResult } from "./saga-play";
 import { boutContext, boutOnMat, launchSagaBout, resumeSagaBout, sagaBoutResult, type SagaBout } from "./saga-launch";
@@ -110,6 +110,15 @@ function afterReceipt(env: RunEnv, run: SagaRun, won: boolean): { label: string;
   return { label: `Play chapter ${chapters.indexOf(nextId) + 1}`, arcId: run.arcId, chapterId: nextId };
 }
 
+/** "Next on the docket" (SM2-160): the line a finished chapter leaves you with, the same one Home shows. */
+function DocketNote({ env, saga }: { env: RunEnv; saga: Saga }) {
+  const next = nextOnDocket(env.pkg, saga);
+  const arc = next.arcId ? env.pkg.arcs.get(next.arcId) : null;
+  const words = next.kind === "caught-up" ? "Every written chapter is filed. More are being written."
+    : `Ch ${(arc?.chapters ?? []).indexOf(next.chapterId) + 1} · ${env.pkg.chapters.get(next.chapterId)?.title ?? next.chapterId}${arc ? `, ${sagaNames.fighter(arc.protagonistId)}'s arc` : ""}`;
+  return <p className="saga-note saga-docket-note"><b>Next on the docket</b> {words}</p>;
+}
+
 export default function SagaHome({ board, ledger = false }: { board: boolean; ledger?: boolean }) {
   const env = sagaEnv();
   const [{ saga, finished }, setState] = useState(() => settle(env));
@@ -197,7 +206,7 @@ export default function SagaHome({ board, ledger = false }: { board: boolean; le
     return <div className="saga-page is-board">
       <SagaChapterPlay key={`${run.chapterId}:${run.seed}:${synced}`} env={env} arcId={run.arcId} chapterId={run.chapterId} seed={run.seed} actions={run.actions} carry={run.carry}
         still={still} granted={finished ? finished.granted : null} shardFiled={finished ? finished.shardFiled : null} onChange={onChange} onBout={onBout} onExit={toChapters}
-        stamp={run.carry?.introScene ? chapterStamp(saga, run.chapterId) : null} receiptExtra={<>{foilNote}<WorldBulletins bulletins={finished?.worldChanges ?? []} />{keepsake}</>}
+        stamp={run.carry?.introScene ? chapterStamp(saga, run.chapterId) : null} receiptExtra={<>{foilNote}<WorldBulletins bulletins={finished?.worldChanges ?? []} />{keepsake}{finished && <DocketNote env={env} saga={saga} />}</>}
         nextLabel={arcComplete ? "Arc complete" : after?.label} onNext={arcComplete ? () => setCelebrating(arcComplete) : after ? () => play(after.arcId, after.chapterId) : undefined}
         boutOnMat={Boolean(saga.run?.bout && boutOnMat(key))} onResumeBout={resumeSagaBout}
         />

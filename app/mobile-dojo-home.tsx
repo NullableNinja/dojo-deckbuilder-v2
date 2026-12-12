@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+import type { Docket } from "./saga-docket";
 import { facingProps, fighterIllustrationUrl } from "./card-art";
 import { fighterById, fighterName, todaysBout } from "./daily-launch";
 import { useDailyRecord } from "./daily-store";
@@ -69,6 +71,20 @@ function FighterArt({ fighterId, eager = false }: { fighterId: string; eager?: b
   return image ? <img src={image} alt="" {...facingProps(image)} loading={eager ? "eager" : "lazy"} decoding="async" /> : null;
 }
 
+/**
+ * The Saga's "Next on the docket" (app/saga-docket.ts), loaded after Home has painted so Home's own bundle carries none
+ * of the story files; until then the card shows the line below.
+ */
+function useSagaDocket(): Docket | null {
+  const [docket, setDocket] = useState<Docket | null>(null);
+  useEffect(() => {
+    let live = true;
+    import("./saga-docket").then((module) => { if (live) setDocket(module.sagaDocket()); }).catch(() => undefined);
+    return () => { live = false; };
+  }, []);
+  return docket;
+}
+
 /** Story Mode's card in Today: the run in progress, the hearing, else where the story stands. */
 function storyCaption(): string {
   const status = storyModeStatus();
@@ -81,6 +97,7 @@ function storyCaption(): string {
 /** Today: four even cards (owner's mockup; outside UX review, points 6 and 13), so Story Mode and the Job Board are
  * one tap from Home without a fifth tab in the bottom bar. */
 function Today({ storyUrl, storyFighterId }: { storyUrl: string; storyFighterId: string }) {
+  const docket = useSagaDocket();
   const bout = todaysBout();
   const daily = useDailyRecord();
   const review = readReview();
@@ -107,9 +124,9 @@ function Today({ storyUrl, storyFighterId }: { storyUrl: string; storyFighterId:
         <div className="mobile-dojo-today-art mobile-dojo-today-art--review" aria-hidden="true"><FighterArt fighterId={bossId} /></div>
         <span className="mobile-dojo-today-caption"><strong>{REVIEW.title}</strong><small>{sealed("review", left ? `${left} ${left === 1 ? "attempt" : "attempts"} left` : "Back tomorrow")}</small></span>
       </a>
-      <a className="mobile-dojo-today-card" href={storyUrl}>
-        <div className="mobile-dojo-today-art mobile-dojo-today-art--story" aria-hidden="true"><img className="mobile-dojo-today-venue" src={storyArt} alt="" loading="lazy" decoding="async" /><FighterArt fighterId={storyFighterId} /></div>
-        <span className="mobile-dojo-today-caption"><strong>Story Mode</strong><small>{storyCaption()}</small></span>
+      <a className="mobile-dojo-today-card" href={docket ? serializeRoute(docket.route) : storyUrl}>
+        <div className="mobile-dojo-today-art mobile-dojo-today-art--story" aria-hidden="true"><img className="mobile-dojo-today-venue" src={storyArt} alt="" loading="lazy" decoding="async" /><FighterArt fighterId={docket?.fighterId ?? storyFighterId} /></div>
+        <span className="mobile-dojo-today-caption"><strong>Story Mode</strong><small>{docket ? docket.line : storyCaption()}</small></span>
       </a>
       <a className={`mobile-dojo-today-card${lockedClass("jobs")}`} href={serializeRoute({ page: "jobs" })}>
         <div className="mobile-dojo-today-art mobile-dojo-today-art--jobs" aria-hidden="true"><FighterArt fighterId={(open[0] ?? board[0])?.client ?? bout.opponentId} /></div>

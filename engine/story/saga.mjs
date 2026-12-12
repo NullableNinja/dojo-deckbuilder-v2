@@ -367,3 +367,19 @@ export function reassignRun(saga) {
   const { arcId, chapterId, seed } = saga.run;
   return { ...saga, run: null, receipts: [...saga.receipts, { kind: "case-reassigned", arcId, chapterId, seed }].slice(-RECEIPTS_KEPT) };
 }
+
+/**
+ * "Next on the docket" (framework §6.5, SM2-160): what the Saga would have the player do next, the same line wherever it
+ * is shown (Home, the receipt). The run in progress (with its snapshot, so nothing is replayed); else the first open
+ * chapter not yet won, in the Saga's order; else, with every written chapter won, `caught-up`.
+ */
+export function nextOnDocket(pkg, saga) {
+  const run = saga?.run;
+  if (run?.arcId && run?.chapterId && pkg.chapters.has(run.chapterId)) return { kind: "run", arcId: run.arcId, chapterId: run.chapterId, snapshot: run.snapshot ?? null };
+  for (const arc of sagaSpine(pkg, saga)) {
+    if (!arc.open || arc.complete) continue;
+    const next = arc.chapters.find((chapter) => chapter.open && !chapter.won);
+    if (next) return { kind: "chapter", arcId: arc.id, chapterId: next.id, snapshot: null };
+  }
+  return { kind: "caught-up", arcId: null, chapterId: null, snapshot: null };
+}
