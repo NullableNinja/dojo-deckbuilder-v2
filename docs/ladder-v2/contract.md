@@ -83,3 +83,43 @@ text, choices: {label, summary, disabled?}[], onChoose })` (Coffee Break, Infirm
 name, text, kind: "twist"|"case" })`, `CashChip({ amount })`, and map pieces `HalfStep` / half-floor path support for
 `app/ladder-map.tsx`. Light and dark designed together, 360/390/430/tablet/desktop, keyboard, focus trap and restore,
 Escape, reduced motion, 44px targets, tokens from `app/globals.css`, no green as brand.
+
+## Phase 2 API (binding for both the model agent and the page-wiring agent)
+
+Phase 1 landed `engine/run/*`, the data, and `app/ladder-stops-ui.tsx` (API notes: `docs/ladder-v2/phase1-api.md`).
+`app/field-test.ts` exports, exact names (the model agent implements them; the wiring agent calls them):
+
+```ts
+export type StopKind = "bout" | "elite" | "boss" | "boon" | "supply" | "vending" | "event" | "infirmary" | "rival" | "shop" | "fork";
+export type Stop = { kind: StopKind; floor: number; segment: "floor" | "half"; index?: number; half?: number;
+  part?: "head" | "fork" | "lane" | "tail"; lane?: "a" | "b"; deck?: string; slot?: number; twist?: string; payoffs?: string };
+export const STOPS: Stop[];                         // skeleton, fixed length for every plan-3 run (lane kinds may differ per run)
+export function stopsFor(run: FieldRun): Stop[];    // this run's stops, lanes filled from run.layouts
+export function currentStop(run: FieldRun): Stop | null;   // uses stopsFor
+export function isFight(kind): boolean;            // bout | elite | boss | rival
+export type RouteCardData = { id: "a" | "b"; name: string; stamp: "fight" | "quiet" | "risk"; tags: string[]; prize: string;
+  stops: { kind: string; label: string; chip?: string; text?: string }[] };
+export function forkFor(run: FieldRun): { half: number; trade: string; lanes: RouteCardData[] } | null;
+export function chooseLane(run: FieldRun, lane: "a" | "b"): FieldRun;
+export function shopFor(run: FieldRun): { name: string; keeper: string; text: string; cash: number;
+  offers: { label: string; text: string; price: number; sold: boolean; affordable: boolean }[] } | null;
+export function buyOffer(run: FieldRun, index: number): FieldRun;   // stays on the shop stop
+export function leaveShop(run: FieldRun): FieldRun;
+export function rivalFor(run: FieldRun): { title: string; text: string; opponentId: string; stakes: string } | null;
+export function infirmaryFor(run: FieldRun): { title: string; text: string; choices: { label: string; summary: string }[] } | null;
+export function chooseInfirmary(run: FieldRun, index: number): FieldRun;
+export function twistFor(run: FieldRun, stopIndex: number): { name: string; text: string; kind: "twist" | "case" } | null;
+export function bossTitle(floorIndex: number): string | undefined;
+export function pettyCash(run: FieldRun): number;
+export function halfFloorFor(run: FieldRun, stopIndex?: number): { id: string; name: string; number: string; intro: string } | null;
+export function todaysNotice(date?: Date): { id: string; title: string; line: string };
+// FieldRun.buildingNotice?: { id; title; line } copied at newRun (newRun keeps its signature; it reads todaysNotice(new Date(now))).
+// incidentFor(run) keeps its shape and serves every event stop (office, landing, door, wager, errand, payoff, coffee-break),
+// adding `deck: string` and `beat?: 2`; chooseIncident(run, i) on a choice with a second beat stays on the stop
+// (run.beat set) and incidentFor then returns the second beat.
+// recordBout on a rival stop: 0 Merit, never on the Timesheet, a loss limps on at lossHpShare of Max HP (no Spare spent, run continues).
+// boutSetup(run) handles rival, elite twists, boss Cases, Building Notice twist, bout.next / bout.boss edges, Reputation.
+```
+`app/ladder-orders.ts`: `OrderStep` gains `{ kind: "lane"; lane: "a" | "b" }`, `{ kind: "buy"; index: number }`,
+`{ kind: "leave" }`, `{ kind: "infirmary"; index: number }`; `StopReason` gains `"fork"` and `"before-rival"`.
+`applyStep` routes them through the functions above; `stepWords` words them.
