@@ -14,7 +14,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
   _Fix:_ Give the board more height during a run: hide the global .shell-bar (and shrink the sticky .shell-top) while #campaigns/story/board is active, or collapse the run strip's facts row into one line on max-height:700px (app/saga.css .saga-strip-facts, the existing @media (max-height: 760px) block at line 345). Alternatively let story-board-gen space positions keep a minimum gap at render time by scaling the board's aspect to the available height.  
   _Where:_ se 375x667 (41 overlapping pairs, worst 48% of a button), w360 (35 pairs), w390 (19 pairs, slight); both themes; tablet and w430 fine  
   _Source:_ `app/saga.css:55 (.saga-board), app/saga.css:345 (max-height media block), app/saga-board.tsx:94`
-- **[bad] Phone landscape: board half hidden, scene cast cut off** `story-3`  
+- **[bad] Phone landscape: board half hidden, scene cast cut off** `story-3` **Fixed in mobile-fix-8 (partly: the board follows the peg; scene cast cut-off is open).**  
   Held sideways, the chapter board is drawn 560px tall inside a 270px window, so the peg, the start and the bottom row of spaces sit below the fold and you must scroll inside the board to see where you are or which spaces the dice light up. Story scenes clip the characters: only their name plates and the tops of their heads show above the bottom edge.  
   _Fix:_ app/saga.css:400 — in the landscape block drop the fixed `height: 560px` and size the board to the column (height: 100%; aspect from the board data), or auto-scroll .saga-board-wrap to keep the peg and lit spaces in view after each move. For scenes (app/saga.css:259 .saga-stage-set) add a max-height:500px landscape rule that shrinks .saga-actor images (e.g. max-height: 45dvh) and lets the caption sit beside the cast rather than over it.  
   _Where:_ land 844x390, light and dark  
@@ -58,12 +58,12 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Phone mat (during a match)
 
-- **[bad] Mat HUD text is 9-11px** `mat-3`  
+- **[bad] Mat HUD text is 9-11px** `mat-3` **Fixed in mobile-fix-7.**  
   Most of what you check every turn is printed at 9-11px: belt, HP and status ('/25 HP · Steady'), the status chips ('Tempo ready'), the Focus label, 'Round', the phase word over the dock (REACTION / YELL), the clash labels ('Their strike', '6 ATK − 6 DEF'), 'Incoming · Mid', the deck and discard counters, and the Read/Back labels by the standing card. It is hard to read on a phone, worst at 360.  
   _Fix:_ In app/phone-mat.css, raise the 9-10px rules to 12px (≥11px only for single-glyph badges): .pm-status (l.108), .pm-hp strong small (l.104), .pm-focus small (l.118, 9px), .pm-round small (l.66), .pm-location span (l.151), .pm-incoming span (l.153), .pm-result small (l.193), .pm-dock-status span (l.270), .pm-dock-buttons small (l.276), .pm-chips span (l.284), .pm-belt (l.91, 9px). Free the width by moving belt and status into a second HUD row instead of shrinking the type.  
   _Where:_ Every phone width and landscape, light and dark, fresh and veteran.  
   _Source:_ `app/phone-mat.css:91-118, 151-153, 183-193, 270-284`
-- **[bad] HUD status chips are cut mid-word or hidden** `mat-4`  
+- **[bad] HUD status chips are cut mid-word or hidden** `mat-4` **Fixed in mobile-fix-7.**  
   The row under each fighter's HP bar is one line with the overflow hidden. When a fighter has more than one effect, the extra chips are cut mid-word ('Tempo rea', 'Mo…') or vanish. At 360 the opponent's 'No Weapons · this game' can't be seen at all. Players lose rule information they need. The tablet desk shows the same thing ('MODIFY SPE').  
   _Fix:_ app/phone-mat.css:105 (.pm-hud-row: overflow hidden, chips nowrap): let the chips wrap onto a second line (flex-wrap: wrap, with the stat pips on their own line), or show the first chip plus a '+N' chip that opens the loadout sheet (which already lists Active effects). Never clip a chip partway.  
   _Where:_ 360-430 and landscape, light and dark, once any second status applies (most turns after round 1). Tablet desk table too.  
@@ -81,7 +81,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
   _Fix:_ In app/second-printing-page.css (max-width: 760px) collapse the .sp-head explainer to one line with a 'How prices work' disclosure (the Wear/Durability paragraph into a details element), move the Pack Counter link below the grid, and on search input focus scroll the .sp-filters block to the top (scrollIntoView block:start) so results appear under it.  
   _Where:_ w360, se, w390, w430 light+dark, veteran (fresh sees it closed)  
   _Source:_ `app/second-printing-page.tsx:137-142 ; app/second-printing-page.css:86-89`
-- **[bad] Library's sticky filter block covers a third of the phone screen** `collection-4`  
+- **[bad] Library's sticky filter block covers a third of the phone screen** `collection-4` **Fixed in mobile-fix-7.**  
   Once you scroll the Library on a phone, the search box, family chips, 'Playable in matches' and the All/Filed/Unfiled/Foil chips all stick under the top bar as one 232px block. With the top bar and bottom bar, more than half of a 667px screen is chrome, so only about one card row is visible at a time.  
   _Fix:_ In app/second-printing-page.css @media (max-width: 760px) keep only the search field + one sideways chip row sticky (move 'Playable in matches' and the ownership chips into that same horizontally scrolling row or behind a 'Filters' button), target <= 110px sticky height; or hide the sticky block on scroll down and show it on scroll up.  
   _Where:_ w360, se, w390, w430 light+dark, veteran  
@@ -102,7 +102,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Ascend Market sheet (in match)
 
-- **[bad] Landscape Market shows half a row of cards** `mat-7`  
+- **[bad] Landscape Market shows half a row of cards** `mat-7` **Fixed in mobile-fix-8.**  
   In landscape the Ascend sheet's header, tabs and 'Finish turn' footer leave a 184px window. You see the top half of three cards. Prices and Buy buttons are below it, and the stock is 7 windows of scrolling.  
   _Fix:_ Add a landscape block in app/phone-mat.css for .pm-desk (l.355-385): put the title, Focus, tabs and close on one 56px row, move 'Finish turn' into that row or a right-hand column, and show 4-5 smaller cards per row with the Buy button overlaid on the card's lower edge.  
   _Where:_ Landscape 844x390, light and dark. Portrait is fine (3 per row, Buy under each).  
@@ -126,7 +126,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Card Forge (guided tour)
 
-- **[bad] Forge tour asks you to tap + while + is hidden behind the Back/Next bar** `collection-1`  
+- **[bad] Forge tour asks you to tap + while + is hidden behind the Back/Next bar** `collection-1` **Fixed in mobile-fix-7.**  
   On a 375x667 phone, step 4 of the Forge how-to says "Tap + once", but the + button sits underneath the fixed Back / Next bar at the bottom of the screen. The highlighted box lands on part of the orange Next button, so the player sees the word NEXT lit up and no + anywhere. Tapping the lit box happens to press the hidden +, so a brave player gets through, but most will be confused or tap Next.  
   _Fix:_ Before lighting a control, scroll it so it ends above any fixed dock: give the Forge builder `scroll-padding-bottom` (and the target `scroll-margin-bottom`) equal to the dock height (.forge-dock.is-fixed, about 115px) and have the spotlight's scroll-to-target use it (app/tour/spotlight-overlay.tsx). Also tighten reachable(): treat a control as unreachable when the fixed dock covers its centre, so the tour scrolls first instead of lighting it in place.  
   _Where:_ se 375x667 light+dark (w360 780 tall: ring overlaps the dock by ~10px; w390 and up fine); veteran save, first Forge visit  
@@ -142,7 +142,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Card inspector (Library / pack reveal)
 
-- **[bad] Card inspector in phone landscape cuts off the card and the save star** `collection-5`  
+- **[bad] Card inspector in phone landscape cuts off the card and the save star** `collection-5` **Fixed in mobile-fix-8.**  
   Turned sideways, a phone gets the tablet two-column inspector squeezed into 390px of height. The card picture on the left is cut off at the bottom (its power and rules lines are hidden) and that column cannot scroll; the round 'save to Dojo Binder' star is half off the bottom of the screen. The right column scrolls, so the text is reachable, but the card itself is not.  
   _Fix:_ In app/card-inspector.css add `@media (max-height: 500px) and (orientation: landscape)`: either use the stacked single-scroll layout of the 720px rule (overflow-y:auto on .universal-card-inspector, .card-inspector-layout display:block) or make .card-inspector-card-stage overflow-y:auto with the card sized to `max-height: calc(100dvh - 120px)` and the save row beside the card.  
   _Where:_ land 844x390 light+dark, from the Library, Collection binder links and the pack reveal  
@@ -150,7 +150,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Card inspector, pack and foil reveals
 
-- **[bad] Full-screen card sheets ignore the notch and home bar in the installed app** `collection-7`  
+- **[bad] Full-screen card sheets ignore the notch and home bar in the installed app** `collection-7` **Fixed in mobile-fix-8.**  
   The site sets viewport-fit=cover and is installable (standalone), and the shell bars pad for the notch, but the phone card inspector is a full-screen sheet whose Prev/Next bar sits at top 0 and close button at 9px from the top, with no safe-area padding. In the installed app on a notched iPhone the status bar/notch sits on top of the close button and arrows. The pack ceremony and foil reveal dialogs are 8px from the screen edges, so their eyebrow and bottom buttons sit under the status bar and home indicator.  
   _Fix:_ app/card-inspector.css (max-width:720px): .card-inspector-nav padding-top: env(safe-area-inset-top); .card-inspector-close top: calc(9px + env(safe-area-inset-top)); details padding-bottom add env(safe-area-inset-bottom). app/pack-ceremony.css:78 and app/foil-draw.css: backdrop padding max(8px, env(safe-area-inset-*)) on all four sides.  
   _Where:_ all phone widths in installed (standalone) mode on notched phones; portrait top/bottom, landscape left/right. Simulated: real insets cannot be emulated in headless Chromium.  
@@ -182,7 +182,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Collection > Wardrobe
 
-- **[bad] Locked Wardrobe items: 'how to unlock' text is too faint (2.4-2.7:1)** `collection-9`  
+- **[bad] Locked Wardrobe items: 'how to unlock' text is too faint (2.4-2.7:1)** `collection-9` **Fixed in mobile-fix-7.**  
   Locked card backs, frames, tokens and titles are dimmed with 55% opacity. Their small grey line that says how to earn them ('Level 15', 'Complete the Iron Wall series') ends up at about 2.6:1 contrast in light mode and 3.5:1 in dark, too faint to read comfortably on a phone outdoors. It is the one piece of text on those tiles the player needs.  
   _Fix:_ app/cosmetics.css:30: drop the whole-tile opacity; instead dim only the swatch (.wardrobe-item.is-locked > :first-child { opacity:.5; filter: grayscale(1) }) and keep the name and requirement in --pf-muted / --pf-ink-soft at full opacity, plus a small lock glyph.  
   _Where:_ all widths, light (worse) and dark, veteran (fresh has the Collection closed)  
@@ -214,7 +214,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Corporate Ladder (#fieldtest), landscape
 
-- **[bad] Landscape: ladder fight buttons 2 screens down; bout reel hides HP** `modes-11`  
+- **[bad] Landscape: ladder fight buttons 2 screens down; bout reel hides HP** `modes-11` **Fixed in mobile-fix-8 (partly: one-row fight bar; the reel's HP in landscape is open).**  
   On a sideways phone the run page shows only the header and fighter strip; Auto-battle / Fight it yourself are about two screens down (they are not pinned in landscape). When the auto-battle reel opens, the dialog scrolls itself to the bottom, so the title and both HP bars are above the screen while the fight plays.  
   _Fix:_ globals.css .pf-pinned-cta: also pin in short landscape (max-height: 520px), or move the fight buttons above the floor map in landscape. bout-reel-dialog.css: add a landscape layout (max-height: 520px) that puts HP bars beside the stage and keeps the dialog at scrollTop 0 (do not scroll focus target into view, or focus the heading).  
   _Where:_ land (844x390), light + dark  
@@ -238,7 +238,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Corporate Ladder (bout stop, fighter pick)
 
-- **[bad] Landscape phone: pinned bout bar plus top and bottom bars leave ~170px of page** `ladder-3`  
+- **[bad] Landscape phone: pinned bout bar plus top and bottom bars leave ~170px of page** `ladder-3` **Fixed in mobile-fix-8.**  
   On a phone held sideways the bout buttons stay pinned as a 111px block (two rows, the second just the Auto-continue button, which is greyed out for most fighters), on top of the 59px top bar and the 52px bottom bar. Only about 170px of the 390px screen is left to read the fight. On the fighter pick the pinned Clock-in bar does the same and the Top button also appears beside it, because the rule that hides Top stops at 760px while the Ladder pins buttons up to 860px. In portrait at 390x844 the same block opens half under the bottom bar: its Auto-continue row starts at y=775 behind the bar (top 780).  
   _Fix:_ app/field-test.css:121 / app/ladder-orders.css:69: keep the three bout buttons on one row (grid-template-columns: repeat(3, 1fr)) or leave Auto-continue out of the pinned block and show it in .field-actions; under @media (orientation: landscape) and (max-height: 500px) unpin (.field-page .pf-pinned-cta { position: static }). app/globals.css:289-291: widen the back-to-top hiding rule to match the Ladder's 860px pin breakpoint (or key it on body:has(.pf-pinned-cta) with no width query).  
   _Where:_ land (844x390) light + dark, fresh + veteran; the portrait overlap at w390  
@@ -358,7 +358,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Pack opening
 
-- **[bad] Sealed pack in phone landscape: bag runs under the footer, 'Tap to tear' hint hidden** `collection-6`  
+- **[bad] Sealed pack in phone landscape: bag runs under the footer, 'Tap to tear' hint hidden** `collection-6` **Fixed in mobile-fix-8.**  
   Opening a pack with the phone sideways, the paper bag is drawn taller than the space, so its bottom half runs under the footer bar: the 'Tap to tear it open' hint is hidden and the footer note ('Already filed: leaving early loses nothing') is cut by the bag. The bag can still be tapped. The dealt and summary states fit fine.  
   _Fix:_ In app/pack-ceremony.css add a `@media (max-height: 500px)` rule: cap .paper-bag height at ~calc(100dvh - 190px) (keep aspect ratio), put the hint beside the bag, and make .pack-ceremony-stage overflow:auto so nothing slides under .pack-ceremony-actions.  
   _Where:_ land 844x390, light+dark, veteran with tickets  
@@ -406,7 +406,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Quick Start, Full Rules, Fundamentals, Personnel file, Kata, Cases
 
-- **[bad] Real copy set at 7-9px on reference pages** `reference-7`  
+- **[bad] Real copy set at 7-9px on reference pages** `reference-7` **Fixed in mobile-fix-7.**  
   Small labels that carry real information are set well under 12px. On Quick Start's mode cards, the status ('Start here · Live') is 7px, the player and character counts and 'Open mode brief →' are 8px, and the deck tiles' '4 cards' is 8px. The Quick Start kicker and '15 cards per player' are 9px. Full Rules has 'Chapter 01 · about 2 min read' at 9px and its archive stamp at 8px. The Fundamentals tab subtitles are 9px. In the Personnel file, 'Previous file / Next file' and ATK/DEF are 10px. Kata, Cases, Personnel and Replay eyebrows are 10px (the site-wide eyebrow size, see shell findings).  
   _Fix:_ app/globals.css:312 .pf-mode-status 7px → 11px; .pf-mode-meta / player count chips and 'Open mode brief' 8px → 11-12px; globals.css:370 .starter-tabs small 8px → 11px; the rules chapter meta (app/rules-reader.css) → 12px; fundamentals.css:92 → 11px. Set a 11px floor for mono uppercase labels as a token (e.g. --pf-label-min) and use it instead of literal 7-9px values.  
   _Where:_ all widths, light and dark, fresh and veteran  
@@ -446,7 +446,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Story Mode chapter picker (#campaigns/story)
 
-- **[bad] Phone landscape: bars cover almost half the chapter picker** `story-5`  
+- **[bad] Phone landscape: bars cover almost half the chapter picker** `story-5` **Fixed in mobile-fix-8 (partly: slimmer Play chapter bar).**  
   Sideways, the sticky top bar, the docked 'Play chapter' bar and the bottom navigation together take 184 of 390px, leaving a 206px slot to read the arc and chapters; the page is 3.7 screens long.  
   _Fix:_ app/saga.css:341 .saga-sheet-actions.is-docked — on (max-height: 500px) make it static at the end of the chapter list (or put the button inline next to the chosen chapter) and trim its padding; shell bars are shared, but this page should not add a third fixed bar in landscape.  
   _Where:_ land 844x390, light and dark (fresh and veteran)  
@@ -470,7 +470,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## The Fundamentals (#fundamentals) · folder tabs
 
-- **[bad] Dark mode: 9px 'Exhibit B · Sealed' is grey on brass (1.4:1)** `reference-6`  
+- **[bad] Dark mode: 9px 'Exhibit B · Sealed' is grey on brass (1.4:1)** `reference-6` **Fixed in mobile-fix-7.**  
   The folder tabs (The Dummy / Alice / Bob / Formless / Certificate) have a 9px subtitle ('Exhibit A · Open', 'Exhibit B · Sealed'). In dark mode it is light grey on the brass tab and almost invisible. In light mode it is readable but still small and low contrast.  
   _Fix:_ app/fundamentals.css:92 `.exam-file .page-tabs button small`: raise it to 11-12px and colour it from the tab's own ink (`color: currentColor; opacity: .75`, or a brass-surface ink token) instead of --pf-muted, which is tuned for the dark canvas and not the brass tab.  
   _Where:_ all phone widths, dark: 1.42:1. Light: 3.1-3.9:1. Tablet is the same.  
@@ -598,7 +598,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Desk sheet / toasts in landscape
 
-- **[polish] Desk and toast lane ignore left/right safe-area insets in landscape** `shell-12`  
+- **[polish] Desk and toast lane ignore left/right safe-area insets in landscape** `shell-12` **Fixed in mobile-fix-8.**  
   From the CSS: the top bar and bottom bar pad for the notch (env(safe-area-inset-left/right)) but the Desk sheet's content, the toast lane and page bodies wider than 600px do not. On a notched iPhone in landscape the Desk search box, tabs and left tiles start 28px from the edge, under the notch area. (Chromium cannot emulate the notch, so this is from reading the code.)  
   _Fix:_ app/shell.css:147 .desk-in: padding-inline max(var(--pf-shell-gutter), env(safe-area-inset-left/right)); app/shell.css:266 .paper-toast-stack left/right: max(8px, env(...)); app/mobile-pages.css:66 extend the safe-area page width rule to (max-height: 500px) landscape.  
   _Where:_ land, notched devices, both themes  
@@ -702,7 +702,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Phone mat: landscape
 
-- **[polish] Landscape: dead band over the mat, menu actions below the fold** `mat-13`  
+- **[polish] Landscape: dead band over the mat, menu actions below the fold** `mat-13` **Fixed in mobile-fix-8 (partly: menu actions on screen; the 27px band is open).**  
   In landscape the mat starts 27px down, leaving an empty grey band at the top. The Mat menu sheet scrolls, and 'Back to the fight' and 'Leave the mat' are below the fold (tapping outside or Escape still closes it). The rest of the landscape mat works: two columns, hand and dock on the right, everything reachable.  
   _Fix:_ app/phone-mat.css:324 (landscape grid): find what pushes .phone-mat down 27px (height 363 of 390) and pin it to the top. In the landscape block, lay the menu grid (.pm-menu-grid) out in 4 columns so the two buttons fit (l.293).  
   _Where:_ 844x390 light and dark.  
@@ -747,6 +747,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
   _Fix:_ In the tablet layout (quick-duel-hand.css / playtest.css .battle-versus-hud area), give the opponent-field strip its own full-width row under the clash area. Add line-clamp with an ellipsis to the registered-ability text. Make the qd-hand-card-inspect tab at least 44px tall, or drop it, since the face opens the card.  
   _Where:_ 820x1180 light and dark, veteran.  
   _Source:_ `app/quick-duel-hand.css; app/playtest.css`
+
 
 ## Handed to other teams
 
