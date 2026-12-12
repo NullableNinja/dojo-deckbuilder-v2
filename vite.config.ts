@@ -67,6 +67,19 @@ export default defineConfig(({ mode }) => {
                 test: /app[\\/]data[\\/]card-effects\.json$/,
                 priority: 20,
               },
+              // The save store (and its manifest) is tiny and read by every page: its own chunk, so a small lazy
+              // chunk that reads a save (Story's docket on Home) never pulls in the match runtime it would otherwise share.
+              {
+                name: "save-store",
+                test: /app[\\/]save-(store|manifest)\.ts$/,
+                priority: 30,
+              },
+              // The engine's seeded RNG: shared by the match runtime and the story engine, so it stands alone too.
+              {
+                name: "rng",
+                test: /engine[\\/]rng\.mjs$/,
+                priority: 30,
+              },
             ],
           },
         },

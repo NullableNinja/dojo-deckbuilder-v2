@@ -380,6 +380,15 @@
           }
         },
         "eventMeritMultipliers": { "type": "object", "description": "Special matches that pay more by event kind (the Field Test: HP carries between bouts). Never below 1.", "additionalProperties": { "type": "number", "minimum": 1 } },
+        "storyReplay": {
+          "type": "object", "description": "Replaying a finished story chapter: a chapter bout's Merit is paid at meritShares[the chapter's finishes so far], the last share beyond the list.",
+          "required": ["events", "meritShares"], "additionalProperties": false,
+          "properties": {
+            "summary": { "type": "string" },
+            "events": { "type": "array", "items": { "type": "string", "pattern": "^[a-z][a-z-]*$" }, "minItems": 1 },
+            "meritShares": { "type": "array", "items": { "type": "number", "minimum": 0, "maximum": 1 }, "minItems": 1 }
+          }
+        },
         "tables": {
           "type": "array",
           "items": {

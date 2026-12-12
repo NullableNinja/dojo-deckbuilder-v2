@@ -171,8 +171,10 @@ export function campaignOutro(dossier: Dossier): StoryScript[] {
  * chapter opponent HP, and the Care Package when the player took one for a retry after a loss.
  */
 export function launchChapter(fighterId: string, node: CampaignNode, { carePackage = false }: { carePackage?: boolean } = {}) {
+  // A chapter already won pays a replay's share of Merit (earnRules.storyReplay); the Living Dojo save knows it is won.
+  const won = Boolean(readLivingSave().campaigns[fighterId]?.nodes.includes(node.id));
   const { difficulty, position, houseRules } = chapterLaunchTerms(fighterId, { carePackage });
-  queueLaunch({ mode: "quick-duel", fighterId, opponentId: node.opponentId, seed: Math.floor(Math.random() * 2 ** 31) || 1, table: matchTable("story", { tempo: true, locations: true, balancedMarket: true, houseRules }), difficulty, position, event: { kind: "story", id: `${fighterId}/${node.id}` } });
+  queueLaunch({ mode: "quick-duel", fighterId, opponentId: node.opponentId, seed: Math.floor(Math.random() * 2 ** 31) || 1, table: matchTable("story", { tempo: true, locations: true, balancedMarket: true, houseRules }), difficulty, position, event: { kind: "story", id: `${fighterId}/${node.id}`, chapter: `${fighterId}/${node.id}`, finishes: true, ...(won ? { finishedBefore: 1 } : {}) } });
   navigate({ page: "playtest" });
 }
 

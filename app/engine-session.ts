@@ -88,7 +88,8 @@ export type SessionSetup = {
    * it. `carbon`: a Story Mode Carbon bout, where the copied fighter never speaks (app/match-events.ts matchBanterMode).
    * `context`: what the mode wants kept in view during the bout (a Story Mode run's strip), shown as plain text.
    */
-  event?: { kind: string; id?: string; day?: number; carbon?: boolean; context?: EventContext };
+  /** `chapter`: the story chapter a bout belongs to, and `finishes` when winning it finishes that chapter (earnRules.storyReplay). */
+  event?: { kind: string; id?: string; day?: number; carbon?: boolean; context?: EventContext; chapter?: string; finishes?: boolean; finishedBefore?: number };
   /** A career table (it pays and records card stamps), decided when the table is set up. Older saves: a table with a card pool. */
   career?: boolean;
   /** The printing of the game (app/editions.ts). Stamped on every session; older saves are inferred from their table. */
