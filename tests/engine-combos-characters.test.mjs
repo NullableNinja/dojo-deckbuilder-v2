@@ -1,5 +1,5 @@
 // Combos, Character abilities, status durations, Market prices and Belt rows of
-// docs/engine-parity-audit.md (E-CB2, E-CH1, E-CH2, E-S1, E-S3, E-S4, E-M1-E-M4, E-B2, E-B6).
+// the retired engine parity audit (git history: docs/engine-parity-audit.md) (E-CB2, E-CH1, E-CH2, E-S1, E-S3, E-S4, E-M1-E-M4, E-B2, E-B6).
 import assert from "node:assert/strict";
 import test from "node:test";
 import { loadGameData } from "../engine/rules-loader.mjs";

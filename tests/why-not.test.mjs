@@ -17,7 +17,7 @@ const fighters = base.cards.filter((card) => card.cardType === "Character");
 const read = (file) => JSON.parse(readFileSync(new URL(`../content/editions/second-printing/${file}`, import.meta.url), "utf8"));
 const currentPack = { cards: read("cards.json").cards, programs: read("effects.json").programs, statuses: read("statuses.json") };
 const frozenPack = JSON.parse(readFileSync(new URL("./fixtures/second-printing-programs-2026-12-05.json", import.meta.url), "utf8"));
-const rewrittenIds = new Set(JSON.parse(readFileSync(new URL("../redesign/shared-effects/cards.json", import.meta.url), "utf8")).filter((card) => !card.starterCopies).map((card) => card.catalogId));
+const rewrittenIds = new Set(JSON.parse(readFileSync(new URL("../content/editions/second-printing/source/shared-effects-cards.json", import.meta.url), "utf8")).filter((card) => !card.starterCopies).map((card) => card.catalogId));
 const frozenCards = new Map(frozenPack.cards.map((card) => [card.catalogId, card]));
 const pinnedPack = {
   ...currentPack,

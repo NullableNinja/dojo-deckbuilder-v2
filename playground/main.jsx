@@ -21,7 +21,7 @@ import comboRequirements from '../app/data/combo-requirements.json';
 import {TrainingGame,browserData,STATUS,NOT_WIRED,isAttack,isDefense,isFighter,isCombo,isLocation,isBoss,playable,addFixture,chooseDummyAction,chooseDummyChoice,supplyDummyAttack,supplyDummyDefense,cardZoneMatches} from './engine.mjs';
 import {DURABILITY_RULES,createDurabilityState,settleDurabilityUse,createDurabilityRng,equipDurabilityItem} from '../engine/paper-fu-durability.mjs';
 import dummyArt from './assets/training-dummy.png';
-import draftCatalog from '../redesign/combat-v3/baseline/models.json';
+import draftCatalog from './data/baseline-models.json';
 const DATA=browserData(definition,catalog,rules,cardEffects,comboRequirements);
 const fighters=DATA.cards.filter(c=>isFighter(c)&&c.subtype==='Fighter').sort((a,b)=>a.name.localeCompare(b.name));
 const attacks=DATA.cards.filter(c=>playable(c)&&isAttack(c));const defenses=DATA.cards.filter(c=>playable(c)&&isDefense(c));

@@ -2,7 +2,8 @@
 
 Shared vocabulary for the parallel build on branch `ladder-v2`. The design is `docs/ladder-v2/plan.md` (copied from
 `origin/ladder-design:docs/design/ladder/plan.md`; the rest of the bundle is readable with
-`git show origin/ladder-design:docs/design/ladder/<path>`). The owner's answers are `docs/ladder-v2/OWNER-ANSWERS.md`.
+`git show origin/ladder-design:docs/design/ladder/<path>`). The owner's answers are recorded in decision 303
+(`docs/owner-decisions.md`) and in the section below.
 
 ## Owner decisions that override the plan
 
@@ -86,7 +87,7 @@ Escape, reduced motion, 44px targets, tokens from `app/globals.css`, no green as
 
 ## Phase 2 API (binding for both the model agent and the page-wiring agent)
 
-Phase 1 landed `engine/run/*`, the data, and `app/ladder-stops-ui.tsx` (API notes: `docs/ladder-v2/phase1-api.md`).
+Phase 1 landed `engine/run/*`, the data, and `app/ladder-stops-ui.tsx`.
 `app/field-test.ts` exports, exact names (the model agent implements them; the wiring agent calls them):
 
 ```ts
