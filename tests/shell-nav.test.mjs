@@ -162,8 +162,9 @@ test("raised PLAY is never covered by the open Desk sheet (the bar stacks over i
 test("the phone's Back closes the Desk and the ID card instead of changing the page behind them (mobile audit shell-1)", () => {
   const hook = read("app/use-back-closes.ts");
   assert.match(hook, /window\.history\.pushState\(\{ \.\.\.\(window\.history\.state \?\? \{\}\), \[OVERLAY_STATE_KEY\]: id \}, "", window\.location\.href\)/, "an open overlay owns one entry at the same address");
-  assert.match(hook, /if \(runs\.current === run && marked\(\)\) window\.history\.back\(\)/, "closing in place drops that entry, StrictMode-safe");
-  assert.match(hook, /openOverlays === 0\) window\.history\.back\(\)/, "an entry left behind by a navigation is stepped over");
+  assert.match(hook, /if \(runs\.current === run && marked\(\)\) stepBack\(\)/, "closing in place drops that entry, StrictMode-safe");
+  assert.match(hook, /if \(popIsOwn\) \{ if \(!marked\(\)\) window\.history\.pushState/, "a late step back from the last close never closes an overlay opened since");
+  assert.match(hook, /openOverlays === 0\) stepBack\(\)/, "an entry left behind by a navigation is stepped over");
   assert.match(read("app/routing.ts"), /const \{ \[OVERLAY_STATE_KEY\]: _overlay, \.\.\.kept \}/, "a page reached from an open sheet does not inherit its mark");
   const app = read("app/companion-app.tsx");
   assert.match(app, /useBackCloses\("desk", deskOpen, closeDesk\);/);

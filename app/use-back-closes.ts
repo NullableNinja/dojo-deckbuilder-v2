@@ -3,6 +3,16 @@ import { OVERLAY_STATE_KEY } from "./routing";
 
 /** How many overlays hold a history entry right now. */
 let openOverlays = 0;
+/**
+ * Steps back this module asked for (closing an overlay in place) that the browser has not delivered yet, and whether the
+ * popstate being handled now is one of them. history.back() lands a moment later: an overlay opened in that moment (the
+ * Desk again from "/", the ID card) must not take the late step for the player's Back and close at once. Registered
+ * when the module loads, so it runs before every overlay's own listener.
+ */
+let ownBacks = 0;
+let popIsOwn = false;
+if (typeof window !== "undefined") window.addEventListener("popstate", () => { popIsOwn = ownBacks > 0; if (popIsOwn) ownBacks -= 1; });
+const stepBack = () => { ownBacks += 1; window.history.back(); };
 
 /**
  * The phone's Back gesture closes an open sheet instead of changing the page behind it (mobile audit shell-1).
@@ -23,6 +33,8 @@ export function useBackCloses(id: string, open: boolean, close: () => void) {
     if (!marked()) window.history.pushState({ ...(window.history.state ?? {}), [OVERLAY_STATE_KEY]: id }, "", window.location.href);
     let poppedByBack = false;
     const onPop = () => {
+      // Our own late step back from a close just before this open: mark a fresh entry for this overlay and stay open.
+      if (popIsOwn) { if (!marked()) window.history.pushState({ ...(window.history.state ?? {}), [OVERLAY_STATE_KEY]: id }, "", window.location.href); return; }
       if (marked()) return;
       poppedByBack = true;
       closeRef.current();
@@ -35,7 +47,7 @@ export function useBackCloses(id: string, open: boolean, close: () => void) {
       // Closed in place (not by Back, not by a navigation that pushed a new entry): drop the entry it pushed. A tick
       // later, and only if the effect has not run again meanwhile (StrictMode's mount, cleanup, mount in development).
       if (poppedByBack) return;
-      window.setTimeout(() => { if (runs.current === run && marked()) window.history.back(); }, 0);
+      window.setTimeout(() => { if (runs.current === run && marked()) stepBack(); }, 0);
     };
   }, [id, open]);
 }
@@ -44,7 +56,8 @@ export function useBackCloses(id: string, open: boolean, close: () => void) {
 export function skipStaleOverlayEntries() {
   if (typeof window === "undefined") return () => {};
   const onPop = () => {
-    if (window.history.state?.[OVERLAY_STATE_KEY] && openOverlays === 0) window.history.back();
+    if (popIsOwn) return;
+    if (window.history.state?.[OVERLAY_STATE_KEY] && openOverlays === 0) stepBack();
   };
   window.addEventListener("popstate", onPop);
   return () => window.removeEventListener("popstate", onPop);
