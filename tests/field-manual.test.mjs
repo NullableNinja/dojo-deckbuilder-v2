@@ -138,3 +138,35 @@ test("the Field Manual is one place in the Desk's Learn drawer, and a reference 
   assert.ok(!PLACES.some((place) => ["glossary", "rulings"].includes(place.page)), "the Glossary and Rulings pages are retired");
   for (const alias of ["glossary", "rulings", "house rules"]) assert.ok(manualPlace[0].aliases.includes(alias), alias);
 });
+
+test("a term slip sits below its word, or above it near the bottom, never under the bars or off the screen's sides", async () => {
+  const { placeSlip } = await import("../app/term-place.ts");
+  const view = { width: 360, height: 780, top: 56, bottom: 64 };
+  const below = placeSlip({ left: 40, top: 200, bottom: 220 }, { width: 320, height: 140 }, view);
+  assert.equal(below.above, false);
+  assert.equal(below.top, 228);
+  assert.ok(below.left + below.width <= 360 - 12, "inside the right edge");
+  const above = placeSlip({ left: 300, top: 640, bottom: 660 }, { width: 320, height: 140 }, view);
+  assert.equal(above.above, true, "near the bottom bar it opens upward");
+  assert.ok(above.top >= view.top);
+  assert.ok(above.left >= 12 && above.left + above.width <= 348);
+  const cramped = placeSlip({ left: 10, top: 60, bottom: 700 }, { width: 320, height: 200 }, view);
+  assert.ok(cramped.top >= view.top && cramped.top + 200 <= 780 - 64, "with no room either side it stays between the bars");
+});
+
+test("term slips sit where the plan puts them, never on the mat", () => {
+  const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
+  const uses = {
+    "app/second-printing-page.tsx": "durability", // the Card Library's Wear price
+    "app/collection-page.tsx": "clearance-level",
+    "app/level-meter.tsx": "merit", // Collection, the ID card and the Desk
+    "app/bulletin-board.tsx": "tempo-advantage", // Home's Bulletin, with the Field setting filed apart
+    "app/playtest.tsx": "care-package", // Play, step 3 (house rules)
+  };
+  for (const [file, id] of Object.entries(uses)) {
+    assert.match(read(file), new RegExp(`<Term id="${id}">`), `${file} carries the ${id} slip`);
+    assert.ok(manualEntry(id), `${id} is an entry`);
+  }
+  for (const file of ["app/phone-mat.tsx", "app/quick-duel-table.tsx", "app/mat-parts.tsx"]) assert.doesNotMatch(read(file), /<Term /, `${file}: no slips on the mat`);
+  assert.match(read("app/bulletin-board.tsx"), /a Field setting, not the <Term id="auto-style-tempo">Tempo<\/Term> Auto style/);
+});

@@ -13,6 +13,7 @@ import { createContext, useCallback, useContext, useEffect, useId, useLayoutEffe
 import { createPortal } from "react-dom";
 import { manualEntry, MANUAL_TABS } from "./field-manual";
 import { navigate } from "./routing";
+import { placeSlip, type SlipPlace as Place } from "./term-place.ts";
 import "./term.css";
 
 /** Which entries a scope has already underlined: the first word to claim an id keeps it while it is mounted. */
@@ -34,20 +35,6 @@ function useFirstUse(id: string) {
 }
 
 const HOVER_DELAY = 320;
-const GAP = 8;
-type Place = { left: number; top: number; above: boolean; width: number };
-
-/** Where the slip goes: below the word when it fits between the bars, else above; kept inside the screen's sides. */
-export function placeSlip(word: { left: number; top: number; bottom: number }, slip: { width: number; height: number }, view: { width: number; height: number; top: number; bottom: number }): Place {
-  const width = Math.min(slip.width, view.width - 2 * 12);
-  const left = Math.min(Math.max(12, word.left), view.width - 12 - width);
-  const fitsBelow = word.bottom + GAP + slip.height <= view.height - view.bottom;
-  const fitsAbove = word.top - GAP - slip.height >= view.top;
-  const above = !fitsBelow && fitsAbove;
-  const top = above ? word.top - GAP - slip.height : Math.min(word.bottom + GAP, Math.max(view.top, view.height - view.bottom - slip.height));
-  return { left, top, above, width };
-}
-
 const cssPixels = (name: string) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name)) || 0;
 
 /** A defined word. `id` is a Field Manual entry id; an unknown id is plain text. */
@@ -61,20 +48,28 @@ export function Term({ id, children }: { id: string; children: ReactNode }) {
   const hoverTimer = useRef<number | undefined>(undefined);
   const openedByHover = useRef(false);
   const slipId = useId();
+  // The slip lives in the page's top layer: the open dialog the word sits in (the ID card, a sheet), else the body.
+  const [host, setHost] = useState<HTMLElement | null>(null);
   const close = useCallback((returnFocus: boolean) => {
     setOpen(false);
     if (returnFocus) button.current?.focus({ preventScroll: true });
   }, []);
   const measure = useCallback(() => {
     const word = button.current?.getBoundingClientRect();
-    const box = slip.current?.getBoundingClientRect();
-    if (!word || !box) return;
-    setPlace(placeSlip(word, { width: 320, height: box.height }, { width: window.innerWidth, height: window.innerHeight, top: cssPixels("--pf-mobile-header-space") || 64, bottom: cssPixels("--pf-thumb-bar-space") || 0 }));
-  }, []);
+    const node = slip.current;
+    const box = node?.getBoundingClientRect();
+    if (!word || !node || !box) return;
+    // Inside a dialog that sets its own containing block (a transform), "fixed" counts from the dialog: find where the
+    // slip's 0,0 really is from where it sits now, and place it from there.
+    const origin = { x: box.left - (parseFloat(node.style.left) || 0), y: box.top - (parseFloat(node.style.top) || 0) };
+    const inDialog = Boolean(host?.closest("dialog"));
+    const next = placeSlip(word, { width: 320, height: box.height }, { width: window.innerWidth, height: window.innerHeight, top: inDialog ? 8 : cssPixels("--pf-mobile-header-space") || 64, bottom: inDialog ? 8 : cssPixels("--pf-thumb-bar-space") || 0 });
+    setPlace({ ...next, left: next.left - origin.x, top: next.top - origin.y });
+  }, [host]);
   useLayoutEffect(() => { if (open) measure(); }, [open, measure]);
   useEffect(() => {
     if (!open) return;
-    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") { event.stopPropagation(); close(true); } };
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); close(true); } };
     const onDown = (event: PointerEvent) => {
       const target = event.target as Node;
       if (!slip.current?.contains(target) && !button.current?.contains(target)) close(false);
@@ -91,19 +86,19 @@ export function Term({ id, children }: { id: string; children: ReactNode }) {
   const tab = MANUAL_TABS.find((candidate) => candidate.id === entry.tab)?.label ?? "";
   return <span className="term" onPointerEnter={() => {
     if (!canHover() || open) return;
-    hoverTimer.current = window.setTimeout(() => { openedByHover.current = true; setOpen(true); }, HOVER_DELAY);
+    hoverTimer.current = window.setTimeout(() => { openedByHover.current = true; setHost(button.current?.closest<HTMLElement>("dialog[open]") ?? document.body); setOpen(true); }, HOVER_DELAY);
   }} onPointerLeave={() => {
     window.clearTimeout(hoverTimer.current);
     if (open && openedByHover.current) setOpen(false);
   }}>
-    <button ref={button} type="button" className="term-word" aria-expanded={open} aria-controls={open ? slipId : undefined} onClick={() => { window.clearTimeout(hoverTimer.current); openedByHover.current = false; setOpen(!open); }}>{children}</button>
-    {open && createPortal(<div ref={slip} id={slipId} className={`term-slip${place?.above ? " is-above" : ""}`} role="dialog" aria-modal="false" aria-label={`${entry.term}: Field Manual`}
+    <button ref={button} type="button" className="term-word" aria-expanded={open} aria-controls={open ? slipId : undefined} onClick={() => { window.clearTimeout(hoverTimer.current); openedByHover.current = false; setHost(button.current?.closest<HTMLElement>("dialog[open]") ?? document.body); setOpen(!open); }}>{children}</button>
+    {open && host && createPortal(<div ref={slip} id={slipId} className={`term-slip${place?.above ? " is-above" : ""}`} role="dialog" aria-modal="false" aria-label={`${entry.term}: Field Manual`}
       style={place ? { left: place.left, top: place.top, width: place.width } : { visibility: "hidden", left: 0, top: 0 }}
       onPointerEnter={() => window.clearTimeout(hoverTimer.current)}>
       <span className="term-slip-where">Field Manual · {tab}{entry.draft && <i className="manual-draft-stamp">Draft</i>}</span>
       <b>{entry.term}</b>
       <span className="term-slip-gist">{entry.gist}</span>
       <button type="button" className="term-slip-open" onClick={() => { setOpen(false); navigate({ page: "manual", tab: entry.tab, entry: entry.id }); }}>Open <span aria-hidden="true">›</span></button>
-    </div>, document.body)}
+    </div>, host)}
   </span>;
 }
