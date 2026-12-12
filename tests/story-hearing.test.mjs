@@ -91,3 +91,38 @@ test("every act elite is the Boss fight of the chapter it stood before; a plain 
   const plain = boutSeating({ protagonistId: "A", opponentId: "B", seats: [{ hp: 3 }, { hp: 4 }] });
   assert.deepEqual(plain, { mode: "quick-duel", fighters: ["A", "B"], position: { seats: [{ hp: 3 }, { hp: 4 }] } });
 });
+
+test("a Boss fight's corner reaches the mat's launch and its run strip; its between-stage heals never raise the run's HP", async () => {
+  await import("./tsx-hooks.mjs"); // resolves the app's extensionless imports and virtual:saga-cards
+  const { boutContext } = await import("../app/saga-launch.ts");
+  const { fileBout } = await import("../engine/story/bouts.mjs");
+  const elite = STORY.acts[0].elites[0];
+  const chapter = [...ENV.pkg.chapters.values()].find((entry) => entry.livingDojoNode === elite.placement.node);
+  const arcId = ENV.pkg.arcOfChapter.get(chapter.id);
+  const state = createChapterRun(ENV, { arcId, chapterId: chapter.id, seed: 2 });
+  const pending = { kind: "bout", boutKind: "elite", tile: null, attempt: 0, opponentId: chapter.bouts.elite.opponentId };
+  state.queue.unshift(pending);
+  const { boutSetup } = await import("../engine/story/bouts.mjs");
+  const setup = boutSetup(ENV, state);
+  assert.equal(setup.bossFight.corner.length, 2);
+  // The mat seats one roster of three (protagonist first), the setup app/mat-session.ts turns into a Boss Blitz team.
+  const seating = boutSeating(setup);
+  assert.deepEqual(seating.rosters[0], [setup.protagonistId, ...setup.bossFight.corner]);
+  const strip = boutContext(ENV, state, setup).facts;
+  assert.ok(strip.some((fact) => fact.label === "Corner" && fact.value.split(" / ").length === 3), JSON.stringify(strip));
+  assert.match(strip[0].value, /Boss fight$/);
+  // Won on more HP than it started (the stage-clear heal): the run keeps what it brought in.
+  const before = state.hp - 5;
+  state.hp = before;
+  fileBout(ENV, state, state.queue.shift(), { won: true, hpAfter: before + 4, how: "hand" }, [], () => {});
+  assert.equal(state.bouts.at(-1).hpAfter, before, "the bout is filed at the HP the run brought in");
+});
+
+test("a Boss fight won without losing HP reads 'no HP lost', never 'about −0 HP'", async () => {
+  const { boutOdds } = await import("../engine/story/odds.mjs");
+  // Every seed won on more HP than it started (a Boss fight's stage heals): nothing lost.
+  const odds = boutOdds({ seats: [{ hp: 18 }] }, () => ({ won: true, hpAfter: 24 }), [1, 2, 3]);
+  assert.deepEqual(odds, { win: 1, hpLost: 0, runs: 3 });
+  const sheet = readFileSync("app/saga-sheet.tsx", "utf8");
+  assert.match(sheet, /odds\.hpLost > 0 \? ` · about −\$\{odds\.hpLost\} HP on a win` : " · no HP lost on a win"/);
+});

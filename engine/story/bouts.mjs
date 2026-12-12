@@ -158,13 +158,15 @@ function eliteReward(env, state) {
  * `opponentHpAfter` (optional; logs from before it have none) is the opponent's HP when the bout ended: a boss retry on
  * a Spare Uniform starts the boss there, so the boss keeps the damage dealt before the knockout.
  */
-export function fileBout(env, state, pending, { won, hpAfter, how = "hand", odds, opponentHpAfter }, log, settle) {
+export function fileBout(env, state, pending, { won, hpAfter: reported, how = "hand", odds, opponentHpAfter }, log, settle) {
   if (!BOUT_HOW.includes(how)) throw new Error(`Unknown bout result source ${how}`);
   if (how === "quick" && pending.boutKind !== "fight") throw new Error("Only routine fights may be quick-filed");
   if (how === "quick" && !(odds >= env.pkg.rules.quickFile.minOdds)) throw new Error(`A fight is quick-filed only at ${env.pkg.rules.quickFile.minOdds * 100}% odds or better`);
-  if (!Number.isInteger(hpAfter) || hpAfter < 0 || hpAfter > state.maxHp) throw new Error(`hpAfter must be a whole number from 0 to ${state.maxHp}`);
+  if (!Number.isInteger(reported) || reported < 0 || reported > state.maxHp) throw new Error(`hpAfter must be a whole number from 0 to ${state.maxHp}`);
   if (opponentHpAfter !== undefined && (!Number.isInteger(opponentHpAfter) || opponentHpAfter < 0)) throw new Error("opponentHpAfter must be a whole number, 0 or more");
   const hpBefore = state.hp;
+  // A Boss fight heals between its stages (Boss Blitz): what the run keeps is never more than it brought in.
+  const hpAfter = boutData(chapterOf(env, state), pending.boutKind).bossProfileId ? Math.min(reported, hpBefore) : reported;
   const kept = opponentHpAfter === undefined ? {} : { opponentHpAfter };
   state.bouts.push({ kind: pending.boutKind, opponentId: pending.opponentId, tile: pending.tile, attempt: pending.attempt, won: Boolean(won), hpAfter, how, ...kept });
   state.boutNext = emptyBoutNext();
