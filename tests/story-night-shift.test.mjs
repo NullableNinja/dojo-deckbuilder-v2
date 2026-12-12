@@ -77,7 +77,9 @@ function oneStepOn(run) {
 test("Continue on the parked arc chapter during a Night Shift resumes the arc run, even when tonight deals the same chapter", () => {
   let saga = startRun(ENV, emptySaga(ENV.pkg), "arc-parry", "parry-1", 21);
   const arcRun = saga.run;
-  saga = startNight(ENV, saga, "2026-12-12");
+  // A day whose Night Shift deals the arc run's own chapter (the rota covers every playable chapter, so one comes up).
+  const day = Array.from({ length: 2000 }, (_, at) => new Date(Date.UTC(2026, 11, 12 + at)).toISOString().slice(0, 10)).find((date) => nightShiftFor(ENV.pkg, date)?.chapterId === "parry-1");
+  saga = startNight(ENV, saga, day);
   assert.equal(saga.run.chapterId, "parry-1", "tonight deals the arc run's own chapter");
   const resumed = playChapter(ENV, saga, "arc-parry", "parry-1", 99);
   assert.deepEqual(resumed.run, arcRun, "the board plays the arc run, not the night");
