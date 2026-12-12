@@ -68,7 +68,7 @@ test("the open ID card sits over the auto-battle pop-up and under the Thumb Tabs
   const shell = read("app/shell.css");
   const z = (name) => Number(shell.match(new RegExp(`--pf-z-${name}: (\\d+);`))[1]);
   const dock = Number(read("app/live-bout.css").match(/\.live-dock \{[^}]*?z-index: (\d+);/)[1]);
-  assert.match(shell, /\.shell-top:has\(\.user-menu-panel\) \{ z-index: var\(--pf-z-top-open\); \}/);
+  assert.match(shell, /\.shell-top:has\(\.agent-card\[open\]\) \{ z-index: var\(--pf-z-top-open\); \}/);
   assert.ok(z("top-open") > dock && z("top-open") < z("bar"), `top bar while open ${z("top-open")}, pop-up ${dock}, bar ${z("bar")}`);
 });
 

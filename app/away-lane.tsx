@@ -92,10 +92,10 @@ function Sheet({ open, onClose, labelledBy, className, children }: { open: boole
     } else if (!open && shown.current) {
       shown.current = false;
       closeModal(dialog);
-      // Back where the sheet was opened from; if that control has gone (the Field Agent menu closed behind it), to the
-      // menu's own button.
+      // Back where the sheet was opened from; if that control has gone (the ID card closed behind it), to the
+      // Field Agent badge that opens the card.
       const from = returnTo.current;
-      const back = from && from !== document.body && from.isConnected ? from : document.querySelector<HTMLElement>("[data-user-menu] > button");
+      const back = from && from !== document.body && from.isConnected ? from : document.querySelector<HTMLElement>(".agent-badge");
       back?.focus?.();
     }
   }, [open]);
