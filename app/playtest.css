@@ -1320,9 +1320,9 @@
 .victory-stamp span { font-size: 9px; font-weight: 950; letter-spacing: .15em; }
 .victory-stamp b { font-family: var(--display); font-size: 16px; }
 .victory-fighter { display: grid; grid-template-columns: minmax(190px, 270px) minmax(0, 1fr); gap: clamp(20px, 4vw, 52px); align-items: center; padding-right: 105px; }
-.victory-art-frame { position: relative; height: 300px; display: grid; place-items: end center; overflow: hidden; border: 1px solid #a48f67; background: radial-gradient(circle at 50% 48%, #fff 0 35%, transparent 36%), #dce5d2; }
-.victory-art-frame img { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
-.victory-art-frame > span:last-child { position: absolute; right: 7px; bottom: 7px; padding: 4px 7px; color: #fff4da; background: var(--mat-green); font-size: 6px; font-weight: 950; letter-spacing: .1em; }
+/* The winner's character card (app/character-card.tsx) sizes the frame; its stamp says Official winner or problem. */
+.victory-art-frame { position: relative; padding: 12px; border: 1px solid var(--pf-line-strong); background: radial-gradient(circle at 50% 45%, var(--pf-surface-raised) 0 34%, transparent 35%), var(--pf-surface-dim); }
+.victory-art-frame > .pf-face { width: min(100%, 260px); margin: 0 auto; }
 .victory-copy h2 { margin: 5px 0 11px; color: #20382d; font-family: var(--display); font-size: clamp(37px, 4.5vw, 65px); line-height: .96; }
 .victory-copy p { margin: 0 0 17px; color: #526157; font-size: 13px; line-height: 1.6; }
 .victory-copy > strong { display: inline-block; border-bottom: 3px solid var(--mat-red); padding-bottom: 4px; color: var(--mat-red); font-size: 9px; letter-spacing: .13em; }
@@ -4214,7 +4214,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 .playtest-shell--live .victory-signature small { color: var(--mat-ink-soft) !important; }
 .playtest-shell--live .victory-signature b { color: var(--mat-ink) !important; }
 .playtest-shell--live .victory-art-frame { border-color: var(--mat-line-strong) !important; background: radial-gradient(circle at 50% 48%, color-mix(in srgb, var(--mat-raised) 90%, transparent) 0 35%, transparent 36%), var(--mat-dim) !important; }
-.playtest-shell--live .victory-art-frame > span:last-child { color: var(--pf-on-action) !important; background: var(--pf-action) !important; }
 
 .playtest-shell--live .playtest-vfx-cue--promotion { --vfx-ink: var(--pf-brass); }
 .playtest-shell--live .playtest-belt-promotion {
@@ -4268,7 +4267,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
   .playtest-shell--live .victory-certificate { padding: 22px 17px; }
   .playtest-shell--live .victory-stamp { position: relative; top: auto; right: auto; width: 82px; height: 82px; margin: -5px 0 12px auto; }
   .playtest-shell--live .victory-fighter { grid-template-columns: 1fr; gap: 15px; padding-right: 0; }
-  .playtest-shell--live .victory-art-frame { height: 220px; }
   .playtest-shell--live .victory-certificate-footer { align-items: stretch; flex-direction: column; }
   .playtest-shell--live .match-result-actions { justify-content: stretch; }
   .playtest-shell--live .match-result-actions .button { flex: 1 1 180px; min-width: 0; }

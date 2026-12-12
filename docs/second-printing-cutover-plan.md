@@ -169,7 +169,7 @@ the Daily Bout stays one table (recommended: yes, one printing now).
 *Acceptance:* a test plays every Incident and a week of Daily Bouts to a finish on the Second Printing with the switch
 on; the notices match the rules data.
 
-**M5. The Corporate Ladder.** *Done (Dec 12, branch `story-v2-next`; see backlog item 4; reconciled with a second build in decision 281, which made `field-test` rule "player").* The run records its printing when it starts; finds, Locker, elite rewards, shredder and
+**M5. The Corporate Ladder.** *Done (Dec 12, branch `story-v2-next`; see backlog item 4; reconciled with a second build in decision 284, which made `field-test` rule "player").* The run records its printing when it starts; finds, Locker, elite rewards, shredder and
 incidents draw from that printing's dealt cards by data rule (subtype, rarity, price), not by catalog ID; stories and
 the bout reel name cards from that printing. `field-test` becomes rule `"main"`.
 *Acceptance:* `tests/field-test.test.mjs` runs a whole seeded run on each printing; an old First Printing run in
@@ -201,7 +201,7 @@ fighters, 3-6 seats, "each player" effects in seat order (decision 226) and the 
 Likely two sittings (Tag Team, then Free-for-All). *Acceptance:* seeded matches in each mode finish clean and replay
 exactly. *Browser:* a Six-Fighter Brawl on desktop and a Tag Team match on a phone, both themes.
 
-**M10. One collection.** *Done (Dec 12, branch `story-v2-next`; extras from a second build in decision 281):* the eight Second Printing series are their own lists in
+**M10. One collection.** *Done (Dec 12, branch `story-v2-next`; extras from a second build in decision 284):* the eight Second Printing series are their own lists in
 `content/editions/second-printing/series.json` (same ids, keys and Clearance offsets as the mirrors they replace, cards
 named with their Second Printing names; seeded and checked by `scripts/build-second-printing-series.mjs`, edit by hand
 from now on); search reads each Second Printing card's rules text and tags (`app/search-second-printing.ts`, the fields

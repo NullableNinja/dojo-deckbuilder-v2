@@ -37,9 +37,9 @@ export function applyPosition(game, position = {}) {
       for (const zone of [player.deck, player.hand]) { const at = zone.findIndex((card) => card.catalogId === catalogId && !card.openingPack); if (at >= 0) { zone.splice(at, 1); break; } }
     }
     // deck: extra cards shuffled into the deck with the game's own seeded RNG (a Field Test run's purchases).
-    if (seat.deck?.length) { player.deck.push(...instances(game, seat.deck, `seat ${index} deck`)); game.rng.shuffle(player.deck); }
+    if (seat.deck?.length) { player.deck.push(...instances(game, seat.deck, `seat ${index} deck`)); game.rng.shuffle(player.deck); game.reportShuffle(player.id, "setup", player.deck.length); }
     // redeal: the opening hand goes back, the deck is shuffled, and a fresh hand is drawn.
-    if (seat.redeal) { player.deck.push(...player.hand.splice(0)); game.rng.shuffle(player.deck); game.draw(player, game.definition.turn.handSize); }
+    if (seat.redeal) { player.deck.push(...player.hand.splice(0)); game.rng.shuffle(player.deck); game.reportShuffle(player.id, "setup", player.deck.length); game.draw(player, game.definition.turn.handSize); }
     // deckTop lists the next draws in order: the first is drawn first, so it goes last.
     if (seat.deckTop) player.deck.push(...instances(game, seat.deckTop, `seat ${index} deck`).reverse());
     if (seat.discard) player.discard.push(...instances(game, seat.discard, `seat ${index} discard`));

@@ -8,6 +8,8 @@
 import { useEffect, useMemo, useState } from "react";
 import cardsJson from "./data/cards.json";
 import { fighterIllustrationUrl } from "./card-art";
+import { CharacterCard } from "./character-card";
+import { examinerCharacter } from "./character-card-model.ts";
 import { careerStore } from "./career";
 import { readCollection } from "./collection";
 import { matchEdition } from "./match-edition";
@@ -101,7 +103,7 @@ function Exhibit({ examiner, index, progress, fighterId, edition, justPassed }: 
   return <article className={`exhibit paper-stack is-${state}${justPassed ? " is-just-passed" : ""}`} aria-labelledby={titleId}>
     <figure className="exhibit-photo" aria-hidden="true">
       <span className="tape-strip exhibit-tape" />
-      {portrait && <img src={portrait} alt="" decoding="async" />}
+      <CharacterCard fighter={examinerCharacter(examiner)} art={portrait} lazy={false} decorative />
       {state === "passed" && <span className="exhibit-stamp is-certified">Certified</span>}
       {state === "sealed" && <span className="exhibit-stamp is-sealed">Sealed</span>}
     </figure>
