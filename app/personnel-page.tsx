@@ -207,8 +207,16 @@ function FileDetail({ fighter, record, save, facts, onClose, onOpen, onOpenCase,
   // Left/right between the file's sections: swipe the panel or the ‹ › counter (app/page-tabs.tsx usePager).
   const tabIndex = Math.max(0, TABS.findIndex((entry) => entry.id === tab));
   const pager = usePager({ labels: TAB_LABELS, at: tabIndex, onTurn: (index) => setTab(TABS[index].id) });
-  // The chosen tab stays in sight in the scrolling tab strip, however it was chosen.
-  useEffect(() => { document.getElementById(`personnel-tab-${tab}`)?.scrollIntoView({ inline: "nearest", block: "nearest" }); }, [tab]);
+  // The chosen tab stays in sight in the scrolling tab strip, however it was chosen. Only the strip scrolls, sideways:
+  // scrollIntoView also scrolled the whole file sheet down to its tab row as it opened (mobile audit reference-4).
+  useEffect(() => {
+    const chosen = document.getElementById(`personnel-tab-${tab}`);
+    const strip = chosen?.parentElement;
+    if (!chosen || !strip) return;
+    const box = chosen.getBoundingClientRect(), frame = strip.getBoundingClientRect();
+    if (box.left < frame.left) strip.scrollLeft -= frame.left - box.left;
+    else if (box.right > frame.right) strip.scrollLeft += box.right - frame.right;
+  }, [tab]);
   const seals = sealsFor(record);
   const title = sealTitle(fighter.name, seals);
   const entry = livingEntry(fighter.catalogId);

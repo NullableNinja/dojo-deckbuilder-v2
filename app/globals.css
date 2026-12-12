@@ -367,7 +367,7 @@
   .starter-tabs button { min-height: 72px; display: flex; align-items: center; gap: 10px; border: 1px solid rgba(247,240,223,.2); padding: 11px; color: #c6d0dc; background: rgba(255,255,255,.035); text-align: left; cursor: pointer; }
   .starter-tabs button:hover, .starter-tabs button.active { border-color: var(--pf-brass); color: #fffaf0; background: rgba(199,150,46,.16); }
   .starter-tabs button > span { width: 35px; height: 35px; display: grid; flex: 0 0 auto; place-items: center; color: var(--pf-blue-deep); background: var(--pf-brass); font-family: var(--pf-display); font-size: 17px; }
-  .starter-tabs small { display: block; color: var(--pf-muted); font-size: 12px; text-transform: uppercase; }
+  .starter-tabs small { display: block; color: inherit; opacity: .8; font-size: 12px; text-transform: uppercase; }
   .starter-tabs b { display: block; margin-top: 2px; font-family: var(--pf-display); font-size: 17px; }
   .starter-group-detail { min-height: 120px; display: grid; grid-template-columns: .72fr 1.28fr; align-items: center; gap: 28px; margin-top: 10px; border-left: 5px solid var(--pf-brass); padding: 19px 22px; background: rgba(255,255,255,.06); }
   .starter-group-detail h4 { margin: 0; color: #fffaf0; font-family: var(--pf-display); font-size: 23px; text-transform: uppercase; }
@@ -847,7 +847,10 @@
     .golden-stamp { justify-self: start; }
     .setup-list { grid-template-columns: 1fr; }
     .starter-lesson-heading { align-items: start; flex-direction: column; }
-    .starter-tabs { grid-template-columns: repeat(2, 1fr); }
+    /* The tiles shrink to their panel instead of spilling onto the paper beside it (mobile audit reference-1). */
+    .starter-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .starter-tabs button { min-width: 0; flex-direction: column; align-items: flex-start; gap: 6px; padding: 10px 8px; }
+    .starter-tabs button > span { width: 28px; height: 28px; font-size: 15px; }
     .starter-group-detail { grid-template-columns: 1fr; }
     .starter-card-pair { grid-template-columns: 1fr; }
     .quick-phases { grid-template-columns: 1fr; }

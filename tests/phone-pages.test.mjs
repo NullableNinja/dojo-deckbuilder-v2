@@ -203,3 +203,18 @@ test("mobile audit batch 8: phone landscape keeps actions in reach without stack
   assert.match(read("app/shell.css"), /padding: 12px max\(var\(--pf-shell-gutter\), env\(safe-area-inset-right, 0px\)\) 24px max\(var\(--pf-shell-gutter\), env\(safe-area-inset-left, 0px\)\)/, "the Desk clears the notch (shell-12)");
   assert.match(read("app/saga-board.tsx"), /frame\.scrollTo\(\{ top: Math\.max\(0, top\), behavior: hopMs \? "smooth" : "auto" \}\);/, "the board window follows the peg (story-3)");
 });
+
+test("mobile audit batch 9: focus comes back, files open at the top, tiles fit, Ladder labels at 12px", () => {
+  const file = read("app/personnel-page.tsx");
+  assert.doesNotMatch(file, /personnel-tab-\$\{tab\}`\)\?\.scrollIntoView/, "the file's tab is scrolled into its strip only (reference-4)");
+  assert.match(file, /strip\.scrollLeft [-+]= /);
+  const foil = read("app/foil-draw.tsx");
+  assert.match(foil, /onClose=\{closeReveal\}/, "closing the foil reveal hands focus back (collection-8)");
+  assert.match(foil, /actions\.current\?\.querySelector<HTMLButtonElement>\("button:not\(:disabled\)"\)\?\.focus/);
+  const ladder = read("app/field-test-page.tsx");
+  assert.match(ladder, /if \(report\) \{ hadReport\.current = true; return; \}/, "Continue on a report moves focus on (ladder-4)");
+  assert.match(read("app/globals.css"), /\.starter-tabs \{ grid-template-columns: repeat\(2, minmax\(0, 1fr\)\); \}/, "the starter tiles fit their panel (reference-1)");
+  assert.match(read("app/ladder-map.css"), /\.ladder-label \{[^}]*font: 800 12px/, "map stop names at 12px (ladder-6)");
+  assert.match(read("app/job-board.css"), /\.job-client small, \.job-target small \{[^}]*font: 800 12px/);
+  assert.match(read("app/phone-mat.css"), /--pm-stand-w: min\(60vw, 240px, 28dvh\);/, "the standing card is sized by the height too (mat-5)");
+});

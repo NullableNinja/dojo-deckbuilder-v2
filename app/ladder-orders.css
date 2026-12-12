@@ -37,7 +37,7 @@
 .orders-log__line { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 4px 10px; padding: 6px 10px; background: var(--pf-surface); border: 1px solid var(--pf-line); border-left: 3px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); }
 .orders-log__line.is-fight { border-left-color: var(--pf-auto-tape); }
 .orders-log__line.is-fight.is-lost { border-left-color: var(--pf-danger); }
-.orders-log__stop { color: var(--pf-muted); font: 800 11px/1.2 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.orders-log__stop { color: var(--pf-muted); font: 800 12px/1.2 var(--pf-label); letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; }
 .orders-log__pay { color: var(--pf-brass-text); font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
 @media (max-width: 560px) { .orders-log__line { grid-template-columns: 1fr auto; } .orders-log__stop { grid-column: 1 / -1; } }
 
@@ -57,7 +57,7 @@
 .chain-stop h2:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 3px; }
 .chain-stop p { margin: 0; line-height: 1.45; }
 /* Manila ink, not ember: ember text on manila falls to about 1.3:1 in dark. */
-.chain-stop__stamp { justify-self: start; padding: 2px 8px; color: var(--pf-manila-ink); border: 2px solid currentColor; border-radius: 2px; font: 800 11px/1.3 var(--pf-label); letter-spacing: .1em; text-transform: uppercase; transform: rotate(-2deg); }
+.chain-stop__stamp { justify-self: start; padding: 2px 8px; color: var(--pf-manila-ink); border: 2px solid currentColor; border-radius: 2px; font: 800 12px/1.3 var(--pf-label); letter-spacing: .03em; text-transform: uppercase; transform: rotate(-2deg); }
 .chain-stop__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
 .chain-stop__actions .button { min-height: 44px; }
 .chain-stop :is(.button.ghost) { color: var(--pf-ink); }

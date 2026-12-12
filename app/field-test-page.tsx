@@ -331,21 +331,32 @@ export function FieldTestPage() {
   // After each step taken by hand, focus moves to the new stop's heading, so a keyboard or screen reader user lands
   // on what just came up (never while auto-continue plays, and never on the first paint).
   const lastStop = useRef<string | null>(null);
+  const focusStageHeading = () => window.requestAnimationFrame(() => {
+    const heading = stageRef.current?.querySelector<HTMLElement>("h2");
+    if (!heading) return;
+    if (!heading.hasAttribute("tabindex")) heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+    heading.scrollIntoView({ block: "nearest" });
+  });
   useEffect(() => {
     const key = run ? `${run.id}:${run.stop}:${run.status}` : null;
     const moved = lastStop.current !== null && key !== lastStop.current;
     lastStop.current = key;
     // A grudge match opens its own sheet, which takes focus itself.
     if (!moved || !run || chain.running || report || currentStop(run)?.kind === "rival") return;
-    const frame = window.requestAnimationFrame(() => {
-      const heading = stageRef.current?.querySelector<HTMLElement>("h2");
-      if (!heading) return;
-      if (!heading.hasAttribute("tabindex")) heading.tabIndex = -1;
-      heading.focus({ preventScroll: true });
-      heading.scrollIntoView({ block: "nearest" });
-    });
+    const frame = focusStageHeading();
     return () => window.cancelAnimationFrame(frame);
   }, [run?.id, run?.stop, run?.status]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Continue on a bout report removes the button that had focus: focus goes on to the stop (or the run report) it
+  // reveals, not back to the page body (mobile audit ladder-4).
+  const hadReport = useRef(false);
+  useEffect(() => {
+    if (report) { hadReport.current = true; return; }
+    if (!hadReport.current) return;
+    hadReport.current = false;
+    const frame = focusStageHeading();
+    return () => window.cancelAnimationFrame(frame);
+  }, [report]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // A finished run files its commendation once, whether it ended here or on the mat. The ref keeps a re-run of the
   // effect (React's development double-run) from replacing the slip with "already paid".

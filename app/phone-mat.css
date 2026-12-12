@@ -243,7 +243,8 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
 .phone-mat .pm-slot.is-answer .pm-card-hint { color: var(--pf-ink-panel); background: var(--pf-brass-on-ink); box-shadow: 1px 2px 0 var(--pf-brass-text); }
 
 /* The card you picked stands up over the fan. */
-.phone-mat .pm-stand { --pm-stand-w: min(60vw, 240px); position: absolute; z-index: 20; bottom: calc(100% - 64px); left: 50%; display: grid; justify-items: center; gap: 6px; width: max-content; max-width: calc(100vw - 2 * var(--pm-gutter)); transform: translate(calc(-50% + var(--dx, 0px)), var(--dy, 0px)) rotate(var(--tilt, 0deg)); transition: transform .2s cubic-bezier(.2, .9, .3, 1.2); animation: pm-stand-up .22s cubic-bezier(.2, .9, .3, 1.2) both; }
+/* Sized by the height too, so on a short phone the standing card leaves the incoming attack in view (mobile audit mat-5). */
+.phone-mat .pm-stand { --pm-stand-w: min(60vw, 240px, 28dvh); position: absolute; z-index: 20; bottom: calc(100% - 64px); left: 50%; display: grid; justify-items: center; gap: 6px; width: max-content; max-width: calc(100vw - 2 * var(--pm-gutter)); transform: translate(calc(-50% + var(--dx, 0px)), var(--dy, 0px)) rotate(var(--tilt, 0deg)); transition: transform .2s cubic-bezier(.2, .9, .3, 1.2); animation: pm-stand-up .22s cubic-bezier(.2, .9, .3, 1.2) both; }
 .phone-mat .pm-stand:active { transition: none; }
 .phone-mat .pm-stand-row { display: flex; align-items: flex-start; gap: 6px; }
 .phone-mat .pm-stand-card { position: relative; flex: none; width: var(--pm-stand-w); padding: 0; background: var(--pf-surface-raised); border: 3px solid var(--pf-surface-raised); border-radius: 10px; box-shadow: 0 0 0 1.5px var(--pf-ink), 6px 8px 0 rgba(0, 0, 0, .3), 0 18px 40px rgba(0, 0, 0, .35); touch-action: none; cursor: grab; }

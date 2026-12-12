@@ -34,6 +34,13 @@ export function FoilDrawDesk() {
   const career = useCareer();
   const toast = usePaperToast();
   const [drawn, setDrawn] = useState<{ key: string; serial: number } | null>(null);
+  // The reveal is unmounted, not closed, so it cannot hand focus back itself: closing returns it to the desk's action
+  // (Draw a foil, or Earn sheets once they run out) instead of dropping it on the page (mobile audit collection-8).
+  const actions = useRef<HTMLDivElement>(null);
+  const closeReveal = () => {
+    setDrawn(null);
+    window.requestAnimationFrame(() => actions.current?.querySelector<HTMLButtonElement>("button:not(:disabled)")?.focus({ preventScroll: true }));
+  };
   const state = career.state;
   if (!state || !economy.foilRules?.draw) return null;
   const { sheets } = walletOf(state);
@@ -55,12 +62,12 @@ export function FoilDrawDesk() {
       <h2 id="foil-desk-title">{sheetsLabel(sheets)}</h2>
       <p>One sheet draws one foil from every card you do not hold in foil yet, in both printings. Cards you own or have played come up more often. Sheets come from your Clearance Level (a quarter of the way to each level and every level-up), finished series, events and the Supply Cabinet.</p>
     </div>
-    <div className="foil-desk-actions">
+    <div ref={actions} className="foil-desk-actions">
       {blocker === "no-sheet"
         ? <button type="button" className="button ghost" onClick={() => navigate({ page: "playtest" })}>Earn sheets: play a match <span aria-hidden="true">→</span></button>
         : <button type="button" className="button primary" disabled={Boolean(blocker)} onClick={draw}>Draw a foil <span aria-hidden="true">→</span></button>}
     </div>
-    {drawn && <FoilReveal key={drawn.serial} cardKey={drawn.key} sheetsLeft={walletOf(careerStore.get().state).sheets} onAgain={draw} onClose={() => setDrawn(null)} />}
+    {drawn && <FoilReveal key={drawn.serial} cardKey={drawn.key} sheetsLeft={walletOf(careerStore.get().state).sheets} onAgain={draw} onClose={closeReveal} />}
   </section>;
 }
 
