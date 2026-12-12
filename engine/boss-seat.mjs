@@ -140,6 +140,7 @@ export function withBossSeat(Base, printing) {
       // A fresh, fully shuffled Arsenal at the start of every stage.
       const everyArsenalCard = [...boss.arsenal];
       boss.deck = this.rng.shuffle(everyArsenalCard.slice()); boss.discard = []; boss.hand = []; boss.played = [];
+      this.reportShuffle(boss.id, "setup", boss.deck.length);
       this.stageIndex = index; this.pendingStage = null;
       this.startEncounter(index);
       if (index === this.stages.length - 1) this.styleVictoryEligible = this.players.some((player) => !player.isBoss && player.beltIndex === this.definition.progression.belts.length - 1);
@@ -156,7 +157,7 @@ export function withBossSeat(Base, printing) {
       this.encounterState = null;
       if (!encounter) return;
       // The encounter's own Arsenal families replace the shared Arsenal for this stage.
-      if (encounter.arsenal) { boss.deck = this.rng.shuffle(encounterArsenal(encounter, this.data.byId, []).map((card) => this.cardInstance(card))); boss.discard = []; }
+      if (encounter.arsenal) { boss.deck = this.rng.shuffle(encounterArsenal(encounter, this.data.byId, []).map((card) => this.cardInstance(card))); boss.discard = []; this.reportShuffle(boss.id, "setup", boss.deck.length); }
       this.encounterState = { phase: 0, turns: 0, base: { atk: boss.atk, def: boss.def, speed: boss.speed }, telegraphed: null, active: null };
       this.emit({ type: "boss-encounter", encounter: encounter.id, title: encounter.title ?? null });
       this.enterPhase(0);
@@ -166,7 +167,7 @@ export function withBossSeat(Base, printing) {
       const encounter = this.encounter(); const state = this.encounterState; const boss = this.boss; const phase = encounter.phases[index];
       state.phase = index; state.turns = 0;
       Object.assign(boss, { atk: state.base.atk + (phase.attackBonus ?? 0), def: state.base.def + (phase.defenseBonus ?? 0), speed: state.base.speed + (phase.speedBonus ?? 0) });
-      if (phase.arsenalAdd?.length) boss.deck = this.rng.shuffle([...boss.deck, ...phase.arsenalAdd.map((id) => this.cardInstance(this.data.byId.get(id)))]);
+      if (phase.arsenalAdd?.length) { boss.deck = this.rng.shuffle([...boss.deck, ...phase.arsenalAdd.map((id) => this.cardInstance(this.data.byId.get(id)))]); this.reportShuffle(boss.id, "effect", boss.deck.length); }
       // A telegraph from the phase before goes back on top of the deck; the new phase announces its own.
       if (state.telegraphed) { boss.deck.push(state.telegraphed.card); state.telegraphed = null; }
       this.emit({ type: "boss-phase", encounter: encounter.id, phase: phase.id, name: phase.name, transition: phase.transition ?? null, index });
@@ -180,7 +181,7 @@ export function withBossSeat(Base, printing) {
       const intent = intentAt(phase, state.turns);
       const fits = (card) => card.subtype === "Boss Attack" && (!intent.zone || card.zone === intent.zone);
       let at = boss.deck.findLastIndex(fits); // the deck draws from its end
-      if (at < 0 && boss.discard.length) { boss.deck = this.rng.shuffle([...boss.deck, ...boss.discard.splice(0)]); at = boss.deck.findLastIndex(fits); }
+      if (at < 0 && boss.discard.length) { boss.deck = this.rng.shuffle([...boss.deck, ...boss.discard.splice(0)]); this.reportShuffle(boss.id, "refill", boss.deck.length); at = boss.deck.findLastIndex(fits); }
       if (at < 0) { state.telegraphed = null; return; }
       const [card] = boss.deck.splice(at, 1);
       state.telegraphed = { intent, card };
@@ -256,7 +257,7 @@ export function withBossSeat(Base, printing) {
 
     drawArsenal() {
       const boss = this.boss;
-      if (!boss.deck.length && boss.discard.length) boss.deck = this.rng.shuffle(boss.discard.splice(0));
+      if (!boss.deck.length && boss.discard.length) { boss.deck = this.rng.shuffle(boss.discard.splice(0)); this.reportShuffle(boss.id, "refill", boss.deck.length); }
       return boss.deck.pop() ?? null;
     }
 

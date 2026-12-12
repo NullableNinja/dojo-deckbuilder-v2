@@ -92,8 +92,11 @@ export function autoNextCard(session: AutoCapableSession, seat: number): string 
     previewPolicy ??= controllerPolicies({ computer: null, styles: AUTO_STYLES }) as (controller: AutoController) => PolicyLike;
     const policy = previewPolicy({ kind: "auto", style: style.id });
     const copy = cloneGame(session.game) as EngineGame;
-    // The policy's coin flips read the event count; the copy starts with an empty log, so give it the same length.
+    // The policy's coin flips read the recorded event count (the log less its shuffle reports); the copy starts with an
+    // empty log and no shuffles counted, so give it the same log and the same count.
     (copy as { events: EngineEvent[] }).events = session.game.events.slice();
+    const counted = (session.game as { shuffleStats?: unknown }).shuffleStats;
+    if (counted) (copy as { shuffleStats?: unknown }).shuffleStats = structuredClone(counted);
     const hand = new Set(session.game.players[seat]?.hand.map((card) => card.instanceId));
     const pending = copy.pendingChoice;
     const picked = pending ? policy.chooseChoice(copy, pending).optionId : policy.chooseAction(copy, copy.getLegalActions(seat) as EngineAction[])?.cardId;
