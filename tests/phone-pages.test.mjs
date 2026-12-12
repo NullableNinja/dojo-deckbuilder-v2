@@ -81,3 +81,25 @@ test("Kata Problems is a folder per printing: a tab per Form plus Rewards, the n
   assert.match(sealed, /Back to Form/);
   assert.doesNotMatch(page, /Sealed until this Form opens/);
 });
+
+test("the Collection is one folder with the Pack Counter first, and how Merit is earned one tap from its head", () => {
+  const page = read("app/collection-page.tsx");
+  assert.match(page, /const COLLECTION_TAB_IDS: CollectionTab\[\] = \["packs", "supply", "record", "unlocks", "cards", "wardrobe"\]/);
+  // The Pack Counter is the first thing in the first tab (decision 255); the Supply Cabinet keeps its foil desk under it (257).
+  const packs = page.slice(page.indexOf('{tab === "packs" && <>'), page.indexOf('{tab === "supply" && <>'));
+  assert.ok(packs.indexOf("<PackCounter") < packs.indexOf("<StarterKitBanner"));
+  assert.match(page, /\{tab === "supply" && <>\s*\{!summary\.readOnly && <SupplyCabinet state=\{state\} \/>\}\s*<FoilDrawDesk \/>/);
+  // One tap from the page head: turn to the Dojo Record and unfold the table there.
+  assert.match(page, /className="text-link collection-earn-link" onClick=\{showEarning\}>How Merit is earned/);
+  assert.match(page, /const showEarning = \(\) => \{ chooseTab\("record"\); setEarnOpen\(true\);/);
+  assert.match(page, /<details className="collection-block collection-earn" id="merit-earned" open=\{earnOpen\}/);
+  // Sideways lists on phones never turn the folder.
+  assert.match(page, /id="level-track" data-pager-ignore=""/);
+  assert.match(page, /<ul className="unlock-grid" data-pager-ignore="">/);
+});
+
+test("Petty Cash is explained in one short line (owner: shorten its description)", () => {
+  const cabinet = read("app/supply-cabinet.tsx");
+  assert.match(cabinet, /Every Merit you are paid adds .* Spending it never lowers your level\.<\/p>/);
+  assert.doesNotMatch(cabinet, /your level counts every Merit you have ever earned/);
+});
