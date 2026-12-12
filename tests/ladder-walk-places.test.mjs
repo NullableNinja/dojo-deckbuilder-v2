@@ -6,9 +6,9 @@ import assert from "node:assert/strict";
 import { chooseIncident, chooseInfirmary, chooseLane, currentStop, FLOORS, floorReached, incidentFor, infirmaryFor, isFight, leaveShop, newRun, opponentFor, passStop, readFieldTest, recordBout, stopsFor, walkPlace, writeFieldTest } from "../app/field-test.ts";
 import { FIELD_TEST_KEY, fieldTestStatus } from "../app/field-test-status.ts";
 import { rungStates } from "../app/ladder-rungs.ts";
-import { logStopNumber, defaultOrders } from "../app/ladder-orders.ts";
+import { logStopLabel, logStopNumber, defaultOrders } from "../app/ladder-orders.ts";
 import { chainStep, startChain } from "../app/auto-continue.ts";
-import { boutSetup } from "../app/field-test.ts";
+import { boutSetup, floorPlace, placeWords } from "../app/field-test.ts";
 import { resetSaveBackends, setSaveBackend } from "../app/save-store.ts";
 
 const FIGHTER = "DDB-CHR-CORE-001";
@@ -125,4 +125,31 @@ test("the orders log numbers each stop as the stage does: Stop N of the stops th
   }
   assert.ok(checked > 40 && Object.keys(run.lanes ?? {}).length >= 2, "the chain crossed half floors");
   assert.equal(logStopNumber({ stop: 4, kind: "pass", text: "" }), 5, "a line logged before the fix keeps its old number");
+});
+
+test("the stage, the orders log and the ticker say a stop the same way: Floor 3 · Stop 3 of 7", () => {
+  const fakeDeps = { timesheetFull: () => false, fight: (run) => ({ won: true, hpAfter: run.hp, opponentId: boutSetup(run).opponentId, text: "bout", merit: null, unpaid: false }) };
+  const context = { handFloor: FLOORS.length, unpaid: false, ack: null };
+  let run = startChain({ ...newRun(FIGHTER, 77, AT), lanes: {} }, defaultOrders());
+  const firsts = new Set();
+  let halves = 0;
+  let checked = 0;
+  for (let step = 0; step < 300 && run.status === "active"; step += 1) {
+    const before = run;
+    const result = chainStep(run, { ...context, ack: run.stop }, fakeDeps);
+    if (!result.entry) { if (currentStop(run).kind === "fork") { run = chooseLane(run, "a"); continue; } break; }
+    const place = floorPlace(before);
+    const words = placeWords(before);
+    // The log line (and the ticker and the screen reader line, which read logStopLabel) says what the stage said.
+    assert.equal(logStopLabel(result.entry), words, `walk index ${before.stop}`);
+    assert.match(words, /^Floor \d½? · Stop \d+ of \d+$/);
+    assert.ok(place.at >= 1 && place.at <= place.of && place.of <= 12, words);
+    if (place.at === 1) firsts.add(`${place.floor}`);
+    if (place.half) halves += 1;
+    checked += 1;
+    run = result.run;
+  }
+  assert.ok(checked > 40, "a long stretch of the climb");
+  assert.ok(firsts.size >= 4 && halves > 0, "the count starts again on every floor and half floor");
+  assert.equal(logStopLabel({ stop: 22, place: 23, kind: "pass", text: "" }), "Stop 23", "a line logged before the floor form keeps its old text");
 });
