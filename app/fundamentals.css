@@ -123,3 +123,14 @@
 .exhibit-study > summary:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
 .exhibit-study > div { padding: 0 12px 12px; }
 @media (prefers-reduced-motion: reduce) { .exhibit-study > summary::after { transition: none; } }
+
+/* Phones: the examiner's card stands small beside the exhibit's label and name instead of above them, so "Take the
+   exam" is on the first screen (mobile scoreboard; the body's parts sit straight in the exhibit's grid). */
+@media (max-width: 600px) {
+  .exhibit { grid-template-columns: 92px minmax(0, 1fr); column-gap: 14px; row-gap: 10px; align-items: start; }
+  .exhibit > .exhibit-body { display: contents; }
+  .exhibit-body > * { grid-column: 1 / -1; }
+  .exhibit-photo { grid-column: 1; grid-row: 1 / span 2; justify-self: stretch; width: auto; margin: 0; }
+  .exhibit-body > :is(.exhibit-label, h2) { grid-column: 2; align-self: end; }
+  .exhibit-body > h2 { align-self: start; }
+}

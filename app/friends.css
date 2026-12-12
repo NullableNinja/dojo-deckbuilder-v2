@@ -48,7 +48,9 @@
   .friend-duel-status.is-their-move, .friend-duel-status.is-invited { color: var(--pf-ink-soft); }
   .friend-duel-status.is-finished { color: var(--pf-brass-text); }
 
-  @media (max-width: 860px) { .friend-columns, .friend-names { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 860px) { .friend-columns { grid-template-columns: minmax(0, 1fr); } .friend-names { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  /* Phones on the "Open an invite" tab: both columns are hidden, so their empty wrapper takes no row (or gap). */
+  .friend-columns:empty { display: none; }
   @media (max-width: 600px) {
     .friends-page { gap: 14px; }
     .friend-columns { gap: 14px; }
@@ -83,3 +85,12 @@
 }
 :root[data-theme="dark"] .friend-handoff-card .eyebrow, :root[data-theme="dark"] .friend-postcard-card .eyebrow { color: var(--pf-brass); }
 @media (prefers-reduced-motion: reduce) { .friend-postcard-stamp { transform: none; } }
+
+/* Phones: the three ways to play a friend are tabs (app/friends-page.tsx FriendWays), one panel at a time. */
+.friend-ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin: 0 0 12px; padding: 4px; border: 1px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); background: var(--pf-surface); }
+.friend-ways button { min-height: 44px; padding: 4px 6px; border: 0; border-radius: var(--pf-radius-small); color: var(--pf-ink-soft); background: transparent; font: 800 13px/1.15 var(--pf-sans); cursor: pointer; }
+.friend-ways button[aria-selected="true"] { color: var(--pf-canvas); background: var(--pf-ink); }
+.friend-ways button:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
+@media (max-width: 760px), (max-height: 500px) and (orientation: landscape) {
+  .friend-columns { gap: 0; }
+}

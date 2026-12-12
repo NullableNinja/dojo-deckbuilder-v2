@@ -130,7 +130,7 @@ export function ForgeHome(props: HomeProps) {
           <span className="eyebrow">Or start from a recipe</span>
           <h2 id="forge-recipes-title">Ready-made cards</h2>
           <p>Each one is a finished, fairly priced card. Change anything before you save.</p>
-          <ul className="forge-recipes">{recipes.slice(0, recipesShown).map((recipe) => <RecipeRow key={recipe.id} recipe={recipe} pictures={pictures} onPick={onRecipe} />)}</ul>
+          <ul className="forge-recipes" data-pager-ignore="">{recipes.slice(0, recipesShown).map((recipe) => <RecipeRow key={recipe.id} recipe={recipe} pictures={pictures} onPick={onRecipe} />)}</ul>
           {recipes.length > recipesShown && <button type="button" className="text-link forge-more-link" onClick={onAllRecipes}>All {recipes.length} recipes <span aria-hidden="true">›</span></button>}
         </section>
       </div>
