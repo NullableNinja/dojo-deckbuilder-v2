@@ -58,6 +58,8 @@ export const SAVE_RECORDS: readonly SaveRecordSpec[] = [
   ]),
   // Second Printing Combo offers: a Breakthrough waits as a quiet chip or opens its draft sheet at once.
   ...local("setting", ["combo-offers-open-v1"]),
+  // The sign-in reminder's snooze (app/signin-reminder.ts): how many times "Not now", until when, or "Don't ask again".
+  ...local("setting", ["signin-reminder-v1"]),
   // Auto battle (docs/auto-battle-plan.md): the watch speed, and the style each career profile used last (`auto-style:<profile>`).
   ...local("setting", ["auto-speed"]),
   ...local("setting", ["auto-style"], { family: true }),
@@ -75,6 +77,8 @@ export const SAVE_RECORDS: readonly SaveRecordSpec[] = [
     "dojo-backstory-chapter", "ddb-dev-service-worker-cleared", "save-rescue-toast", "live-bout-view",
     // The Desk drawer the player had open (app/desk.tsx), for the rest of the visit.
     "desk-drawer",
+    // The sign-in reminder has shown in this tab (it shows at most once per visit).
+    "signin-reminder-shown",
   ]),
   ...visit(["ddb-reloaded-"], { family: true }),
 ];

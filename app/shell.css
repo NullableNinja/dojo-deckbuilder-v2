@@ -277,6 +277,31 @@
   :root:has(.desk) .shell-tab[aria-current="page"]::before { display: none; }
   .shell-tab--desk[aria-expanded="true"] { color: var(--pf-on-blue); background: var(--pf-blue); border-color: var(--pf-blue); }
 
+  /* ---------- The sign-in memo: from the Badge Office, under the badge, at the top ---------- */
+  .signin-memo {
+    position: fixed; z-index: var(--pf-z-reminder);
+    top: calc(var(--pf-mobile-header-space) + 8px); right: 8px; left: 8px;
+    display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 8px 6px; align-items: start;
+    padding: 16px 8px 14px 16px; color: var(--pf-ink); background: var(--pf-surface-raised);
+    border: 1.5px solid var(--pf-ink); border-left: 6px solid var(--pf-brass); clip-path: var(--pf-shell-clip);
+    box-shadow: 4px 5px 0 var(--pf-shadow-ink-color);
+  }
+  .signin-memo[hidden] { display: none; }
+  .signin-memo-tape { position: absolute; top: -8px; left: 38%; width: 72px; height: 18px; background: color-mix(in srgb, var(--pf-manila) 78%, transparent); transform: rotate(-3deg); pointer-events: none; }
+  .signin-memo-copy { display: grid; gap: 4px; min-width: 0; }
+  .signin-memo-copy h2 { margin: 0; font: 400 22px/1 var(--pf-display); text-transform: uppercase; }
+  .signin-memo-copy p { margin: 0; color: var(--pf-ink-soft); font-size: 15px; line-height: 1.4; }
+  .signin-memo-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .signin-memo-actions .button { min-height: 44px; }
+  .signin-memo-never { min-height: 44px; padding: 0 6px; border: 0; color: var(--pf-ink-soft); background: transparent; font: 600 14px/1 var(--pf-sans); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .signin-memo-close { grid-column: 2; grid-row: 1; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; color: var(--pf-ink); background: transparent; cursor: pointer; }
+  .signin-memo :focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
+  @media (prefers-reduced-motion: no-preference) { :root:not([data-motion="reduced"]) .signin-memo { animation: pf-memo-in .22s ease-out both; } }
+  @keyframes pf-memo-in { from { opacity: 0; transform: translateY(-8px); } }
+  /* After "Not now" the badge pulses once (skipped under reduced motion: app/signin-reminder.tsx never adds the class). */
+  @media (prefers-reduced-motion: no-preference) { :root:not([data-motion="reduced"]) .agent-badge.is-pulse .agent-badge-photo::after { animation: pf-badge-pulse .5s ease-out 2; } }
+  @keyframes pf-badge-pulse { 50% { transform: scale(1.18); border-color: var(--pf-action); } }
+
   /* ---------- In a live match: one pull tab hanging from the top edge ---------- */
   .shell-top--match { min-height: 0; height: 10px; padding: 0; justify-content: center; background: var(--pf-stage); border-bottom: 0; }
   :root[data-theme="dark"] .shell-top--match { background: var(--pf-stage); }
@@ -296,6 +321,7 @@
     .shell-top { padding-inline: 16px; gap: 10px; }
     .agent-badge-name { display: block; max-width: 170px; overflow: hidden; color: var(--pf-ink); font: 700 14px/1 var(--pf-label); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; text-overflow: ellipsis; }
     .agent-badge-text { gap: 3px; }
+    .signin-memo { left: auto; right: 16px; width: 400px; }
     .shell-bar { padding-inline: max(8px, calc(50vw - 360px)); }
     .shell-tab b { font-size: 14px; }
     .shell-title b { font-size: 24px; }
