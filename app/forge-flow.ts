@@ -138,8 +138,8 @@ export type Destination = "market" | "binder";
 /**
  * What Save does with the destination chosen. `room`: the card takes an open Forge Five slot. `swap`: every slot is full,
  * so a starred card has to be picked to make room (`out` once one is). `stays`: it is already in the Forge Five.
- * `binder`: My cards only. `blocked`: it cannot join the Market (it is not ready, or the player's matches deal a
- * printing that leaves forged cards out), so it saves to My cards and says why.
+ * `binder`: My cards only. `blocked`: it cannot join the Market (it is not ready, or it is a
+ * design that needs reforging for the Second Printing), so it saves to My cards and says why.
  */
 export type FinishPlan =
   | { kind: "room"; slot: number }

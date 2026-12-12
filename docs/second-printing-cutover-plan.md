@@ -37,7 +37,7 @@ duels already deal the Second Printing, but only to players who pick "Second Pri
 switch.
 
 **What still only plays the First Printing.** Three things: the Corporate Ladder, the Job Board, and the Card Forge's
-test bench and sparring. Each names First Printing cards. (Tag Team and Free-for-All, the Six-Fighter Brawl included,
+test bench and sparring (the Forge moved on Dec 12: milestone 7). Each names First Printing cards. (Tag Team and Free-for-All, the Six-Fighter Brawl included,
 moved to the Second Printing engine on Dec 11: milestone 9.) Several smaller screens also still name First Printing cards after a Second Printing match (the
 Instant Replay, Incident Report, K.O. Comic Strip, Sensei's Review, the replay page and the Personnel favourites).
 
@@ -103,8 +103,8 @@ Verdicts: **Works** (plays the Second Printing today when the policy deals it, w
 | Job Board (fought) | `contract`: first-printing | **Depends on the First Printing** | Twists hand out Equipment by First Printing catalog ID; 7 contracts name cards the Second Printing does not deal at all. Backlog item 6. Milestone 6, after the Job Board rethink. |
 | Job Board (dispatched) | `dispatch`: first-printing | **Depends on the First Printing** | Field kits come from First Printing boosters (`app/job-dispatch.ts` reads `app/data/cards.json`). Milestone 6. |
 | Card Forge: design, binder, stamps | not a match | **Works** as a designer | The designer, binder, ledger, Commendation Stamps and showcase are printing-free. |
-| Card Forge: test bench and sparring | `forge`: first-printing | **Depends on the First Printing** | Forged cards are First Printing card shapes run by the canonical effect registry and the First Printing status layer (`engine/custom-cards.mjs`, `app/forge-sparring.ts` hard-codes `"first-printing"`). A Second Printing forged card must be an effect program (`engine/effect-program.mjs`). Backlog item 7. Milestone 7 (two sittings). |
-| Forge Five in the Market | follows the activity | **Depends on the First Printing** | The five go into First Printing tables only, until forged cards are Second Printing programs. Milestone 7. |
+| Card Forge: test bench and sparring | `forge`: player | **Works** (M7) | A forged card is an effect program on Second Printing tables (`engine/custom-cards.mjs` `buildCustomProgramCard`); the test bench and sparring deal the player's printing. |
+| Forge Five in the Market | follows the activity | **Works** (M7) | The five go into the Market of either printing; on the Second Printing each plays as its program. |
 | Career: Merit, Clearance Levels, belts, fighter records | printing-free | **Works** | Nothing names a printing except the First Printing's Clearance Level 5 unlock (`packs.json` `edition: "first-printing"`), which retirement removes. |
 | Card stamps | `SP:` keys for Second Printing sessions | **Works** | Keyed by printing (`engine/card-stamps.mjs` `usageKey`). Merging First Printing stamps into their Second Printing cards is milestone 10. |
 | Packs and boosters | mirror series | **Needs work** | Each Second Printing series mirrors a First Printing booster by catalog ID (`packs.json` `secondPrinting`). They must become their own lists (backlog item 10), and the rewritten starters must count as issued on day one (milestone 1). Milestone 10. |
@@ -180,7 +180,26 @@ progress finishes on the First Printing.
 the contract's printing by data rule; brief text matches. `contract` and `dispatch` become rule `"main"`. If the
 rethink retires dispatching, this milestone shrinks to the fought contracts.
 
-**M7. The Card Forge on the Second Printing (two sittings).**
+**M7. The Card Forge on the Second Printing (two sittings).** *Built (Dec 12, branch `sp-m7-forge`):*
+- *M7a:* every Forge menu kind and effect carries a `secondPrinting` form in `content/card-forge.json` (the kind's
+  trigger, label and timing; each effect's program operation and text). `engine/custom-cards.mjs` compiles a spec to one
+  ability on the kind's trigger doing the chosen effects in order (`customCardProgram`, `buildCustomProgramCard`), checks
+  it with `inspectCardProgram`, and `applyCustomCards` on Second Printing data (it carries `secondPrinting`) adds the
+  card and its program, never effect records. Three menu effects had no Second Printing operation, so the interpreter
+  learned two generic durations and one action from the closed lists: `modifyAttackPower` with duration `nextAttack`
+  (your, or the opponent's, next Attack whenever it comes: the Forge's "riposte" and "weaken"), and `modifySpeed` with
+  duration `thisRound` ("gainSpeed n": the Forge's Kata "speed"); the host holds them as core statuses. All 22 menu
+  entries compile at every amount and pass seeded card trials on the Second Printing (`tests/forge-second-printing.test.mjs`).
+- *M7b:* `forge` is rule `"player"` (not `"main"`: with the switch off, "main" would deal the First Printing while the
+  player's own matches, and so their Forge Five, are on the Second Printing preview; with the switch on both rules give
+  the main printing; the lead agreed, decision 290). The test bench, sparring (`app/forge-sparring.ts`, judged against an even match until Second
+  Printing field data exists) and the Forge Five in the Market deal the player's printing; the First Printing's
+  status-effects module is added on First Printing tables only. A design records its printing (`printing`); the Forge
+  page moves the desk and every binder design to the Forge's printing where its effects map one to one (all of today's
+  menu: a toast says how many moved) and marks the rest "needs reforging" (`reforgeReasons`). Card faces and rules text
+  follow the design's printing. Short share codes are format 2 (a printing byte); format-1 codes open as First Printing
+  cards.
+*Original brief:*
 - *M7a:* a forged card is a Second Printing effect program from the closed lists in `docs/card-writing-guidelines.md`
   (the same menu, written as triggers, conditions and effects); `SecondPrintingGame` accepts custom cards through the
   same loader seam as the starters; forged codes record their printing.

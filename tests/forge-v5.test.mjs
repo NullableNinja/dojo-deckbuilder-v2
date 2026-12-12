@@ -255,17 +255,17 @@ test("the change list names every change with its price, and its prices are the 
   assert.deepEqual(looks, ["Name: Renamed", "Flavor text changed", "Foil printing on"], "unpriced changes carry no price");
 });
 
-test("the Market line says what saving means: can join, the slot it holds, test bench only, or what to fix", () => {
+test("the Market line says what saving means: can join, the slot it holds, or what to fix (in either printing)", () => {
   const slots = { ...forgeSlots(null), open: 1 };
   let binder = binderWith([design("Starred")]);
   const starred = binder.designs[0];
-  assert.deepEqual(marketLine(design("New"), null, binder, slots, false), { text: "This card can join your Market (0 of 1 Forge slot used)", tone: "brass" });
+  assert.deepEqual(marketLine(design("New"), null, binder, slots), { text: "This card can join your Market (0 of 1 Forge slot used)", tone: "brass" });
   binder = toggleFive(binder, starred.uid, 1).binder;
-  assert.equal(marketLine(design("New"), null, binder, slots, false).text, "This card can join your Market in place of a starred card (1 of 1 Forge slot used)");
-  assert.equal(marketLine(starred.design, starred.uid, binder, slots, false).text, "In your Market: Forge Five slot 1");
-  assert.equal(marketLine(starred.design, starred.uid, { ...binder, fiveOn: false }, slots, false).text, "In your Market: Forge Five slot 1 (switched off in Play)");
-  assert.deepEqual(marketLine(design("New"), null, binder, { ...slots, open: 3 }, true), { text: "Test bench only: Second Printing matches leave forged cards out", tone: "ink" });
-  const fix = marketLine(design("Bare", { scene: { layers: [] } }), null, binder, slots, false);
+  assert.equal(marketLine(design("New"), null, binder, slots).text, "This card can join your Market in place of a starred card (1 of 1 Forge slot used)");
+  assert.equal(marketLine(starred.design, starred.uid, binder, slots).text, "In your Market: Forge Five slot 1");
+  assert.equal(marketLine(starred.design, starred.uid, { ...binder, fiveOn: false }, slots).text, "In your Market: Forge Five slot 1 (switched off in Play)");
+  assert.deepEqual(marketLine(design("New"), null, binder, { ...slots, open: 3 }), { text: "This card can join your Market (1 of 3 Forge slots used)", tone: "brass" }, "Second Printing matches deal forged cards too (cut-over M7)");
+  const fix = marketLine(design("Bare", { scene: { layers: [] } }), null, binder, slots);
   assert.equal(fix.tone, "fix");
   assert.match(fix.text, /^Fix this first: Add art/);
 });

@@ -1,5 +1,5 @@
 {
-  "description": "The Card Forge's menu: what a forged card may be, and how its Focus cost is set. A forged card is built from these pieces only, so the engine can play it (engine/custom-cards.mjs). Effects are the exact records printed cards (and, for statuses, the status-effects experiment's cards) already use with no conditions. Cost = power + the kind's baseCost + the zone's cost (Any adds 0.5: printed Any cards cost about that much more) + each effect's weight x amount, rounded up, at most maxCost; printed cards price the same way on average. Status effects need the status layer on the table (the status-effects experiment), which the Forge's test bench turns on. Presentation only, and never read by the engine: `help` (what an effect does, shown before you choose it; status effects use their status summary), `backdrops` (papers behind the art, drawn by the app from its colour tokens) and `stagePresets` (one-tap compositions of the cast and props). `market` is read by the engine when a table places its custom cards in the Market (customCardPlacement \"market\", the Forge Five): copiesEach copies of each card join the Market Deck, openingRow of them are guaranteed in the opening row, and a market table brings at most maxCards. `forgeFive` is read by the app (app/forge-five.ts): the activities whose matches add the player's Forge Five to the Market, and the shared or competitive ones that never do.",
+  "description": "The Card Forge's menu: what a forged card may be, and how its Focus cost is set. A forged card is built from these pieces only, so the engine can play it (engine/custom-cards.mjs). Effects are the exact records printed cards (and, for statuses, the status-effects experiment's cards) already use with no conditions. Cost = power + the kind's baseCost + the zone's cost (Any adds 0.5: printed Any cards cost about that much more) + each effect's weight x amount, rounded up, at most maxCost; printed cards price the same way on average. Status effects need the status layer on the table (the status-effects experiment), which the Forge's test bench turns on. Presentation only, and never read by the engine: `help` (what an effect does, shown before you choose it; status effects use their status summary), `backdrops` (papers behind the art, drawn by the app from its colour tokens) and `stagePresets` (one-tap compositions of the cast and props). `market` is read by the engine when a table places its custom cards in the Market (customCardPlacement \"market\", the Forge Five): copiesEach copies of each card join the Market Deck, openingRow of them are guaranteed in the opening row, and a market table brings at most maxCards. `forgeFive` is read by the app (app/forge-five.ts): the activities whose matches add the player's Forge Five to the Market, and the shared or competitive ones that never do. Each kind and effect also carries `secondPrinting`: the trigger and label a forged card prints in the Second Printing, and the effect-program operation and text each effect compiles to there (engine/custom-cards.mjs customCardProgram; cut-over M7), so a forged card plays the same menu in either printing.",
   "kinds": {
     "Attack": {
       "stat": "Attack Power",
@@ -10,7 +10,12 @@
       "trigger": "onHit",
       "triggerLabel": "ON HIT",
       "timing": "Turn",
-      "verb": "If this Hits"
+      "verb": "If this Hits",
+      "secondPrinting": {
+        "trigger": "onHit",
+        "label": "On Hit",
+        "timing": "Yell"
+      }
     },
     "Defense": {
       "stat": "Guard",
@@ -21,7 +26,12 @@
       "trigger": "onBlock",
       "triggerLabel": "IF THIS BLOCKS",
       "timing": "Reaction",
-      "verb": "If this Blocks"
+      "verb": "If this Blocks",
+      "secondPrinting": {
+        "trigger": "onBlock",
+        "label": "On Block",
+        "timing": "Reaction"
+      }
     },
     "Kata": {
       "stat": null,
@@ -33,7 +43,12 @@
       "trigger": "onPlay",
       "triggerLabel": "WHEN PLAYED",
       "timing": "Turn",
-      "verb": "When you play this"
+      "verb": "When you play this",
+      "secondPrinting": {
+        "trigger": "onPlay",
+        "label": "As you play this",
+        "timing": "Yell"
+      }
     }
   },
   "zones": [
@@ -65,7 +80,14 @@
         "effect": "core.draw",
         "action": "draw"
       },
-      "help": "Take cards from your deck into your hand."
+      "help": "Take cards from your deck into your hand.",
+      "secondPrinting": {
+        "op": {
+          "action": "draw",
+          "target": "self"
+        },
+        "text": "draw {n} {cards}"
+      }
     },
     {
       "id": "focus",
@@ -84,7 +106,14 @@
         "effect": "core.gainFocus",
         "action": "gainFocus"
       },
-      "help": "Gain Focus to spend this turn on cards and plays."
+      "help": "Gain Focus to spend this turn on cards and plays.",
+      "secondPrinting": {
+        "op": {
+          "action": "gainFocus",
+          "target": "self"
+        },
+        "text": "gain {n} Focus"
+      }
     },
     {
       "id": "weaken",
@@ -104,7 +133,15 @@
         "effect": "combat.modifyAttackPower",
         "action": "modifyAttackPower"
       },
-      "help": "Their next Attack this round lands softer, so it is easier to block or survive."
+      "help": "Their next Attack this round lands softer, so it is easier to block or survive.",
+      "secondPrinting": {
+        "op": {
+          "action": "modifyAttackPower",
+          "target": "opponent",
+          "duration": "nextAttack"
+        },
+        "text": "the opponent's next Attack gets −{n} Power"
+      }
     },
     {
       "id": "counter",
@@ -122,7 +159,14 @@
         "effect": "combat.dealDamage",
         "action": "dealDamage"
       },
-      "help": "Damage straight to the attacker; Guard and armor do not stop it."
+      "help": "Damage straight to the attacker; Guard and armor do not stop it.",
+      "secondPrinting": {
+        "op": {
+          "action": "loseHP",
+          "target": "opponent"
+        },
+        "text": "deal {n} direct damage to the opponent"
+      }
     },
     {
       "id": "riposte",
@@ -141,7 +185,15 @@
         "effect": "combat.modifyAttackPower",
         "action": "modifyAttackPower"
       },
-      "help": "Block, then hit back harder against the same fighter this round."
+      "help": "Block, then hit back harder against the same fighter this round.",
+      "secondPrinting": {
+        "op": {
+          "action": "modifyAttackPower",
+          "target": "self",
+          "duration": "nextAttack"
+        },
+        "text": "your next Attack gets +{n} Power"
+      }
     },
     {
       "id": "power",
@@ -158,7 +210,15 @@
         "duration": "nextAttack",
         "action": "modifyAttackPower"
       },
-      "help": "Your next Attack this turn hits harder."
+      "help": "Your next Attack this turn hits harder.",
+      "secondPrinting": {
+        "op": {
+          "action": "modifyAttackPower",
+          "target": "self",
+          "duration": "nextAttackThisTurnFirstStrike"
+        },
+        "text": "your next Attack this turn gets +{n} Power on its first strike"
+      }
     },
     {
       "id": "speed",
@@ -175,7 +235,15 @@
         "duration": "endOfRound",
         "action": "modifySpeed"
       },
-      "help": "Faster fighters act first in a clash until the round ends."
+      "help": "Faster fighters act first in a clash until the round ends.",
+      "secondPrinting": {
+        "op": {
+          "action": "modifySpeed",
+          "target": "self",
+          "duration": "thisRound"
+        },
+        "text": "gain +{n} Speed until the end of the round"
+      }
     },
     {
       "id": "inkblot",
@@ -196,6 +264,14 @@
         "target": "opponent",
         "action": "status.apply",
         "status": "poison"
+      },
+      "secondPrinting": {
+        "op": {
+          "action": "applyStatus",
+          "target": "opponent",
+          "status": "Ink Blot"
+        },
+        "text": "give the opponent {n} Ink Blot"
       }
     },
     {
@@ -213,6 +289,14 @@
         "target": "opponent",
         "action": "status.apply",
         "status": "burn"
+      },
+      "secondPrinting": {
+        "op": {
+          "action": "applyStatus",
+          "target": "opponent",
+          "status": "Scorch"
+        },
+        "text": "give the opponent {n} Scorch"
       }
     },
     {
@@ -234,6 +318,14 @@
         "target": "opponent",
         "action": "status.apply",
         "status": "papercut"
+      },
+      "secondPrinting": {
+        "op": {
+          "action": "applyStatus",
+          "target": "opponent",
+          "status": "Paper Cut"
+        },
+        "text": "give the opponent {n} Paper {cuts}"
       }
     },
     {
@@ -255,6 +347,14 @@
         "target": "opponent",
         "action": "status.apply",
         "status": "wetfloor"
+      },
+      "secondPrinting": {
+        "op": {
+          "action": "applyStatus",
+          "target": "opponent",
+          "status": "Wet Floor"
+        },
+        "text": "give the opponent {n} Wet Floor"
       }
     },
     {
@@ -272,6 +372,14 @@
         "target": "opponent",
         "action": "status.apply",
         "status": "brittle"
+      },
+      "secondPrinting": {
+        "op": {
+          "action": "applyStatus",
+          "target": "opponent",
+          "status": "Crumpled"
+        },
+        "text": "give the opponent {n} Crumpled"
       }
     },
     {
@@ -289,6 +397,14 @@
         "target": "opponent",
         "action": "status.apply",
         "status": "freeze"
+      },
+      "secondPrinting": {
+        "op": {
+          "action": "applyStatus",
+          "target": "opponent",
+          "status": "Laminate"
+        },
+        "text": "give the opponent {n} Laminate"
       }
     },
     {
@@ -307,6 +423,14 @@
         "target": "self",
         "action": "status.apply",
         "status": "barrier"
+      },
+      "secondPrinting": {
+        "op": {
+          "action": "applyStatus",
+          "target": "self",
+          "status": "Barrier"
+        },
+        "text": "gain {n} Barrier"
       }
     },
     {
@@ -324,6 +448,14 @@
         "target": "self",
         "action": "status.apply",
         "status": "haste"
+      },
+      "secondPrinting": {
+        "op": {
+          "action": "applyStatus",
+          "target": "self",
+          "status": "Rush Order"
+        },
+        "text": "gain {n} Rush Order"
       }
     }
   ],
