@@ -1,0 +1,109 @@
+/* Home's lower half on a phone (app/home-folder.tsx): the Dojo Record as one stamped line, then one small folder of
+   Bulletin · Card of the day · Forge Five on the shell's quiet page tabs. Light and dark come from the same tokens. */
+@layer components {
+  .home-record-stamp {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 10px;
+    width: calc(100% - 28px);
+    max-width: 650px;
+    min-height: 56px;
+    margin: 12px auto 0;
+    padding: 7px 12px 7px 8px;
+    color: var(--pf-ink);
+    background: var(--pf-surface-raised);
+    border: 1.5px solid var(--pf-line-strong);
+    border-radius: var(--pf-radius-small);
+    box-shadow: 3px 4px 0 var(--pf-shadow-ink-color);
+    text-decoration: none;
+  }
+
+  .home-record-stamp:hover { border-color: var(--pf-action); }
+  .home-record-stamp:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
+
+  /* The level as a brass seal: certification, never an action. */
+  .home-record-seal {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--pf-brass);
+    border-radius: 50%;
+    color: var(--pf-ink);
+    background: var(--pf-brass-soft);
+    box-shadow: inset 0 0 0 2px var(--pf-surface-raised);
+    font: 400 19px/1 var(--pf-display);
+  }
+
+  .home-record-words { display: grid; gap: 2px; min-width: 0; }
+  .home-record-words b { font: 700 13px/1.15 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; overflow-wrap: anywhere; }
+  .home-record-words span { color: var(--pf-ink-soft); font: 600 13px/1.25 var(--pf-sans); }
+
+  /* Tickets waiting ride on the same line as a small red ticket tab (an event to act on, so ember). */
+  .home-record-tickets b {
+    display: inline-grid;
+    place-items: center;
+    min-width: 36px;
+    padding: 4px 6px;
+    color: var(--pf-on-action);
+    background: var(--pf-action);
+    border-radius: 3px;
+    clip-path: polygon(0 0, 100% 0, 100% 35%, 92% 50%, 100% 65%, 100% 100%, 0 100%, 0 65%, 8% 50%, 0 35%);
+    font: 400 15px/1 var(--pf-display);
+  }
+
+  .home-record-go { color: var(--pf-action-text); font: 400 22px/1 var(--pf-display); }
+
+  .home-folder { width: calc(100% - 28px); max-width: 650px; margin-block: 4px 8px; }
+
+  /* Bulletin: the cork strip at every width, its notices one at a time. */
+  .bulletin.is-in-folder { margin: 0; }
+  .bulletin.is-in-folder .bulletin-cork { display: flex; gap: 10px; padding: 10px; border-width: 4px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: thin; }
+  .bulletin.is-in-folder .bulletin-notice { flex: 0 0 min(84%, 320px); gap: 5px; padding: 14px 12px 10px; scroll-snap-align: center; }
+  .bulletin.is-in-folder .bulletin-notice h3 { font-size: 19px; }
+  .bulletin.is-in-folder .bulletin-notice p { font-size: 13.5px; line-height: 1.4; }
+  .bulletin.is-in-folder .bulletin-notice img { max-height: 84px; }
+
+  /* Card of the day: the card prints small beside its words. */
+  .cotd.is-in-folder { display: grid; grid-template-columns: minmax(96px, 34%) minmax(0, 1fr); align-items: start; gap: 12px; padding: 10px; background: var(--pf-surface-raised); border-radius: var(--pf-radius-small); }
+  .cotd.is-in-folder .cotd-card { max-width: 150px; transform: rotate(-2deg); }
+  .cotd.is-in-folder .cotd-pin { top: -8px; width: 18px; height: 18px; border-width: 2px; }
+  .cotd.is-in-folder .cotd-print { box-shadow: 4px 5px 0 var(--pf-line-strong); }
+  .cotd.is-in-folder .cotd-copy { gap: 8px; }
+  .cotd.is-in-folder .cotd-copy h3 { margin: 0; color: var(--pf-ink); font: 400 21px/1 var(--pf-display); text-transform: uppercase; overflow-wrap: anywhere; }
+  .cotd.is-in-folder .cotd-copy > p { display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 14px; line-height: 1.4; }
+  .cotd.is-in-folder .cotd-type { color: var(--pf-muted); font: 700 10px/1.2 var(--pf-mono); letter-spacing: .1em; text-transform: uppercase; }
+  .cotd.is-in-folder .cotd-actions { gap: 8px; }
+  .cotd.is-in-folder .cotd-actions .button { min-height: 44px; padding-inline: 12px; font-size: 13px; }
+  .cotd.is-in-folder .cotd-skeleton i { height: 14px; }
+
+  @media (prefers-reduced-motion: reduce) { .cotd.is-in-folder .cotd-card { transform: none; } }
+}
+
+/* The folder's panel: in the responsive layer, after the shell's phone rules for every tab panel. The open sheet sits in
+   the folder on manila; the folder flavour stays subtle (a manila edge under the quiet tabs). */
+@layer responsive {
+  .home-folder-tabs .page-tabs { margin-bottom: 0; border-bottom-color: var(--pf-manila-deep); }
+  .home-folder-tabs .page-tabpanel { gap: 8px; padding: 6px; background: var(--pf-manila); border: 1px solid var(--pf-manila-deep); border-top: 0; border-radius: 0 0 var(--pf-radius-small) var(--pf-radius-small); }
+
+  /* A new agent's Orientation Day band, tightened on phones so the folder still starts on the second screen. */
+  @media (max-width: 600px) {
+    .orientation-band { gap: 10px; width: calc(100% - 28px); margin-block: 12px 0; padding: 12px 14px; border-left-width: 6px; }
+    .orientation-band h2 { margin: 2px 0 4px; font-size: 22px; }
+    .orientation-band p { font-size: 14px; line-height: 1.4; }
+    .orientation-band-actions { gap: 8px; }
+  }
+}
+
+/* Forge Five: a short fan above its words. Outside the layers, like app/forge-showcase.css it adjusts. */
+.home-forge.is-in-folder { display: grid; grid-template-columns: 1fr; gap: 8px; padding: 10px; background: var(--pf-surface-raised); border-radius: var(--pf-radius-small); }
+.home-forge.is-in-folder .forge-gallery { --card: 78px; padding-top: 6px; }
+.home-forge.is-in-folder .home-forge-copy { gap: 8px; }
+.home-forge.is-in-folder .home-forge-copy h3 { margin: 0; color: var(--pf-ink); font: 400 21px/1 var(--pf-display); text-transform: uppercase; }
+.home-forge.is-in-folder .home-forge-copy h3 em { display: block; margin-top: 2px; font-size: 16px; color: var(--pf-brass-text); font-style: normal; }
+.home-forge.is-in-folder .home-forge-copy > p { font-size: 14px; line-height: 1.4; }
+.home-forge.is-in-folder .home-forge-list { display: none; }
+.home-forge.is-in-folder .cotd-actions { gap: 8px; }
+.home-forge.is-in-folder .cotd-actions .button { min-height: 44px; padding-inline: 12px; font-size: 13px; }
+.home-forge.is-in-folder .forge-gallery.is-empty { font-size: 10px; }
