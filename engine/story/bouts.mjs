@@ -152,6 +152,8 @@ export function fileBout(env, state, pending, { won, hpAfter, how = "hand", odds
   if (won && pending.boutKind === "boss") { state.hp = Math.max(1, hpAfter); endChapter(env, state, true, log, settle); return; }
   if (won) { payWin(env, state, pending.boutKind, how, hpBefore, hpAfter, log); return; }
   const half = Math.ceil(state.maxHp / 2);
+  // A Carbon is optional (it never uses the docket): losing one costs half the HP the run had, never a Spare Uniform or the run.
+  if (pending.boutKind === "carbon") { state.hp = Math.max(1, Math.floor(hpBefore / 2)); log.push({ kind: "carbonLost", hp: state.hp }); return; }
   if (pending.boutKind === "boss" && state.tokens.spareUniform > 0) {
     enqueue(state, { kind: "choice", source: "bossLoss", title: "Knocked down", text: "A Spare Uniform lets the protagonist go again at half HP.", options: [
       { label: "Put on the Spare Uniform", internal: "retryBoss", attempt: pending.attempt + 1, opponentId: pending.opponentId, tile: pending.tile },

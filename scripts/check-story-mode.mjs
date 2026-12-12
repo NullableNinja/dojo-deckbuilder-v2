@@ -7,7 +7,7 @@ import { PACKAGES_DIR, loadCatalog, loadPackage, loadRefs, packageIds } from "./
 import { checkPackage, topologyReport } from "../engine/story/package-check.mjs";
 import { checkScriptMds } from "./story-script.mjs";
 import { indexPackage } from "../engine/story/package.mjs";
-import { bandFailures, simulateMany } from "../engine/story/sim.mjs";
+import { SIM_FLOORS, bandFailures, simulateMany } from "../engine/story/sim.mjs";
 
 const plural = (count, word) => `${count} ${word}${count === 1 ? "" : "s"}`;
 let failed = false;
@@ -43,7 +43,7 @@ for (const id of packageIds(".")) {
     const failures = bandFailures(summary);
     const median = (key) => summary[key].median;
     const percent = (value) => `${Math.round(value * 100)}%`;
-    console.log(`sim ${id}/${chapterId}: ${summary.runs} seeds, ${summary.reachedGate} reached the gate (${percent(summary.reachRate)}); median rolls ${median("rolls")}, laps ${median("laps")}, bouts ${median("bouts")}, level-ups ${median("levelUps")}, events ${median("events")} (${summary.events.min}-${summary.events.max}); top voice ${summary.voices.top} ${percent(summary.voices.topShare)}; ${summary.offers} perk offers, ${summary.perkRepeats} repeats, ${summary.unlockedOffered} with a stronger version; ${summary.lost} lost, ${summary.lost - summary.wasted} paid a consolation; win rate ${percent(summary.winRate)}; goal done ${percent(summary.objectiveRate)}; laps with nothing uncommon ${summary.plainLaps} of ${summary.lapsPlayed}.`);
+    console.log(`sim ${id}/${chapterId}: ${summary.runs} seeds, ${summary.reachedGate} reached the gate (${percent(summary.reachRate)}); median rolls ${median("rolls")}, laps ${median("laps")}, bouts ${median("bouts")}, level-ups ${median("levelUps")}, events ${median("events")} (${summary.events.min}-${summary.events.max}); top voice ${summary.voices.top} ${percent(summary.voices.topShare)}; ${summary.offers} perk offers, ${summary.perkRepeats} repeats, ${summary.unlockedOffered} with a stronger version; ${summary.lost} lost, ${summary.lost - summary.wasted} paid a consolation; win rate ${percent(summary.winRate)}; goal done ${percent(summary.objectiveRate)}; laps with nothing uncommon ${summary.plainLaps} of ${summary.lapsPlayed}; board changes a new lap ${summary.lapChanges.median} (under ${SIM_FLOORS.lapChanges}: ${summary.lapChanges.thin} of ${summary.lapChanges.laps}).`);
     for (const failure of failures) console.log(`error sim ${id}/${chapterId}: ${failure}.`);
     failed ||= failures.length > 0;
     // With every event set on (a season's pack layered in), the chapter must stay in band too.

@@ -13,7 +13,7 @@ import { QUIET_EVENT, voiceMix } from "./events.mjs";
 /** Simulator bands a demo chapter should land in (framework §2.7; events raised to 8-12 by the M1 review). */
 export const SIM_BANDS = Object.freeze({ rolls: [14, 20], laps: [2, 3], bouts: [3, 4], levelUps: [5, 7], events: [8, 12] });
 /** The floors the whole batch must meet: runs that reach the boss gate, and the largest share one event voice may take. */
-export const SIM_FLOORS = Object.freeze({ reachGate: 0.85, voiceShare: 0.4 });
+export const SIM_FLOORS = Object.freeze({ reachGate: 0.85, voiceShare: 0.4, lapChanges: 3, thinLapShare: 0.05 });
 const MAX_ACTIONS = 1500;
 const BOUT_BASE = { fight: 0.72, carbon: 0.7, elite: 0.55, boss: 0.5 };
 
@@ -24,7 +24,7 @@ function landingScore(env, state, id) {
   if (kind === "story") return 8;
   if (kind === "rest" && state.hp < state.maxHp / 2) return 7;
   if (kind === "bout" || kind === "elite") return state.hp > state.maxHp * 0.6 ? 6 : 1;
-  return { event: 5, treasure: 4, shop: state.receipts >= 5 ? 4 : 2, witness: 4, rest: 3, crossroads: 3, training: 2, key: 4, start: 3, door: 2, shortcut: 2, hazard: 0, "boss-gate": 3 }[kind] ?? 1;
+  return { event: 5, treasure: 4, shop: state.receipts >= 5 ? 4 : 2, carbon: state.hp > state.maxHp * 0.6 ? 4 : 1, witness: 4, rest: 3, crossroads: 3, training: 2, key: 4, start: 3, door: 2, shortcut: 2, hazard: 0, "boss-gate": 3 }[kind] ?? 1;
 }
 
 function keepScore(env, state, action) {
@@ -97,6 +97,8 @@ export function simulateChapter(env, options) {
   // Laps that dealt events but nothing uncommon or better and no chain's payoff (SM2-070): counted as each lap closes, and the last lap at the end.
   const lapRarity = { events: 0, rare: false };
   let plainLaps = 0;
+  // Board changes announced as each new lap began (§3.5, SM2-225): one count per lap after the first.
+  const lapChanges = [];
   const closeLap = () => { if (lapRarity.events && !lapRarity.rare) plainLaps += 1; lapRarity.events = 0; lapRarity.rare = false; };
   while (state.status === "active") {
     if (actions.length >= MAX_ACTIONS || !legalActions(env, state).length) { softLock = true; break; }
@@ -106,6 +108,7 @@ export function simulateChapter(env, options) {
     actions.push(action);
     const result = step(env, state, action);
     state = result.state;
+    if (result.log.some((entry) => entry.kind === "lap")) lapChanges.push(result.log.filter((entry) => entry.kind === "mutation").length);
     for (const entry of result.log) {
       if (entry.kind === "lap") closeLap();
       if (entry.kind === "event" && entry.event !== QUIET_EVENT.id) { lapRarity.events += 1; if (entry.rarity !== "common" || entry.chained) lapRarity.rare = true; }
@@ -122,7 +125,7 @@ export function simulateChapter(env, options) {
   const perkRepeats = state.perksOffered.length - new Set(state.perksOffered).size;
   const thinOffers = offers.filter((offer) => offer.boutRelevant < 2).length;
   const wasted = state.status === "lost" && !state.consolation;
-  return { start, state, actions, stats: { rolls: state.rolls, laps: state.lapsDone, bouts: docket, levelUps: state.levelUps, xp: state.xp, events: state.eventsSeen.length, repeats, softLock, badOpponents, reachedGate, won: state.status === "won", voices, perkRepeats, objectiveDone: state.objective.done, offers: offers.length, thinOffers, unlockedOffered: offers.filter((offer) => offer.perks.length > offer.regular).length, wasted, plainLaps, lapsPlayed: state.lapsDone + 1 } };
+  return { start, state, actions, stats: { rolls: state.rolls, laps: state.lapsDone, bouts: docket, levelUps: state.levelUps, xp: state.xp, events: state.eventsSeen.length, repeats, softLock, badOpponents, reachedGate, won: state.status === "won", voices, perkRepeats, objectiveDone: state.objective.done, offers: offers.length, thinOffers, unlockedOffered: offers.filter((offer) => offer.perks.length > offer.regular).length, wasted, plainLaps, lapsPlayed: state.lapsDone + 1, lapChanges } };
 }
 
 /**
@@ -144,7 +147,14 @@ export function simulateMany(env, options, count = 200) {
     perkRepeats: sum("perkRepeats"), offers: sum("offers"), thinOffers: sum("thinOffers"), unlockedOffered: sum("unlockedOffered"),
     lost: runs.filter((run) => !run.won).length, wasted: sum("wasted"), objectiveRate: sum("objectiveDone") / count,
     plainLaps: sum("plainLaps"), lapsPlayed: sum("lapsPlayed"),
+    lapChanges: lapChangeSummary(runs.flatMap((run) => run.lapChanges)),
   };
+}
+
+/** New laps, the median number of board changes each announced, and how many announced fewer than the floor. */
+function lapChangeSummary(counts, floor = SIM_FLOORS.lapChanges) {
+  const sorted = [...counts].sort((a, b) => a - b);
+  return { laps: sorted.length, median: sorted[Math.floor(sorted.length / 2)] ?? 0, thin: sorted.filter((count) => count < floor).length };
 }
 
 /** The bands and floors a summary misses (empty when the chapter is in band). */
@@ -159,6 +169,7 @@ export function bandFailures(summary, bands = SIM_BANDS, floors = SIM_FLOORS) {
   if (summary.thinOffers) failures.push(`${summary.thinOffers} level-up offer(s) with fewer than two perks that help in the fight`);
   if (summary.wasted) failures.push(`${summary.wasted} lost run(s) paid no consolation`);
   if (summary.plainLaps) failures.push(`${summary.plainLaps} of ${summary.lapsPlayed} laps dealt no uncommon or better event`);
+  if (summary.lapChanges.laps && summary.lapChanges.thin / summary.lapChanges.laps > floors.thinLapShare) failures.push(`${summary.lapChanges.thin} of ${summary.lapChanges.laps} new laps changed fewer than ${floors.lapChanges} spaces on the board`);
   if (summary.softLocks) failures.push(`${summary.softLocks} soft-lock(s)`);
   if (summary.badOpponents) failures.push(`${summary.badOpponents} bout(s) with no opponent, or the protagonist against themselves`);
   return failures;

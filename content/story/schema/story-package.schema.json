@@ -54,6 +54,8 @@
             "board.door",
             "board.state",
             "board.reveal",
+            "board.transform",
+            "board.restock",
             "bout.next",
             "bout.now",
             "iou",
@@ -122,7 +124,8 @@
                     "shortcut",
                     "witness",
                     "door",
-                    "key"
+                    "key",
+                    "carbon"
                   ]
                 }
               }
@@ -187,7 +190,36 @@
             "shortcut",
             "witness",
             "door",
-            "key"
+            "key",
+            "carbon"
+          ]
+        },
+        "from": {
+          "enum": [
+            "start",
+            "bout",
+            "elite",
+            "boss-gate",
+            "event",
+            "shop",
+            "rest",
+            "training",
+            "story",
+            "treasure",
+            "hazard",
+            "crossroads",
+            "shortcut",
+            "witness",
+            "door",
+            "key",
+            "carbon"
+          ]
+        },
+        "where": {
+          "enum": [
+            "any",
+            "visited",
+            "won"
           ]
         },
         "ahead": {},
@@ -214,7 +246,8 @@
             "shortcut",
             "witness",
             "door",
-            "key"
+            "key",
+            "carbon"
           ]
         },
         "all": {
@@ -774,7 +807,8 @@
             "shortcut",
             "witness",
             "door",
-            "key"
+            "key",
+            "carbon"
           ]
         },
         "x": {
@@ -1023,6 +1057,9 @@
             },
             "gateOpens": {
               "$ref": "#/$defs/condition"
+            },
+            "defaultMutations": {
+              "type": "boolean"
             },
             "mutations": {
               "type": "array",

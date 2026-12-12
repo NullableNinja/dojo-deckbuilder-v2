@@ -3,7 +3,7 @@
 // { errors, warnings } as plain sentences: the file, the path inside it, what is wrong, and a suggestion.
 import { CONDITION_KEYS, unknownConditionKeys } from "./conditions.mjs";
 import { CARD_DESTINATIONS, EFFECT_KINDS, FLAG_PREFIXES, IOU_DUE, MODIFIERS, NUMERIC_KINDS, TOKENS } from "./effects.mjs";
-import { SPACE_KINDS, TOPOLOGIES } from "./board.mjs";
+import { FIXED_KINDS, SPACE_KINDS, TOPOLOGIES, TRANSFORM_WHERE } from "./board.mjs";
 import { DELIVERIES, EVENT_KINDS, RARITIES, voiceMix } from "./events.mjs";
 import { PERK_RARITIES } from "./growth.mjs";
 import { REWARD_KINDS } from "./saga.mjs";
@@ -109,6 +109,10 @@ function checkEffects(report, context, file, path, effects, { allowWorld = false
     if (effect.kind === "bout.now" && effect.bout && !BOUT_KINDS.includes(effect.bout)) report.error(file, `${at}.bout`, suggest(effect.bout, BOUT_KINDS, "a bout kind"));
     if (effect.kind === "bout.now" && effect.bout === "boss") report.error(file, `${at}.bout`, "the boss is fought only at the boss gate; an event may start a fight, an elite or a carbon.");
     if (effect.kind === "bout.now" && effect.opponentId && !context.refs.fighters.has(effect.opponentId)) report.error(file, `${at}.opponentId`, `"${effect.opponentId}" is not a fighter's Catalog ID.`);
+    if (effect.kind === "board.transform") {
+      for (const key of ["from", "tileKind"]) if (!SPACE_KINDS.includes(effect[key]) || FIXED_KINDS.includes(effect[key])) report.error(file, `${at}.${key}`, `${suggest(effect[key], SPACE_KINDS.filter((kind) => !FIXED_KINDS.includes(kind)), "a space kind")} (the board's skeleton never changes).`);
+      if (!TRANSFORM_WHERE.includes(effect.where ?? "any")) report.error(file, `${at}.where`, suggest(effect.where, TRANSFORM_WHERE, "where a transform applies"));
+    }
     if (effect.kind === "board.plant" && !SPACE_KINDS.includes(effect.tileKind)) report.error(file, `${at}.tileKind`, suggest(effect.tileKind, SPACE_KINDS, "a space kind"));
     if (effect.kind === "move" && effect.to?.nearest && !SPACE_KINDS.includes(effect.to.nearest)) report.error(file, `${at}.to.nearest`, suggest(effect.to.nearest, SPACE_KINDS, "a space kind"));
     if (effect.kind === "iou") { if (!IOU_DUE.includes(effect.dueAt)) report.error(file, `${at}.dueAt`, suggest(effect.dueAt, IOU_DUE, "an IOU due time")); checkEffects(report, context, file, `${at}.effects`, effect.effects); }
@@ -474,6 +478,7 @@ export function checkPackage(raw, refs) {
   const playable = (raw.chapters ?? []).filter((entry) => entry.board).length;
   if (playable >= LIMITS.topologies && shapes.length < LIMITS.topologies) report.warn("chapters", "board.topology", `the playable chapters use ${shapes.length} board shape(s) (${shapes.join(", ")}); use at least ${LIMITS.topologies} so boards feel different (§3.1).`);
   for (const [index, outcome] of (meta.rules?.eventLandings ?? []).entries()) if (!QUIET_LANDINGS.includes(outcome)) report.error("package.json", `rules.eventLandings[${index}]`, suggest(outcome, QUIET_LANDINGS, "a quiet landing"));
+  for (const [index, mutation] of (meta.rules?.lapMutations ?? []).entries()) checkEffects(report, context, "package.json", `rules.lapMutations[${index}].effects`, mutation.effects);
   for (const [index, item] of (raw.deskItems ?? []).entries()) checkEffects(report, context, "deskItems.json", `[${index}].effects`, item.effects);
   for (const [index, die] of (raw.dice ?? []).entries()) {
     if (die.type === "wheel") { if (!(die.segments ?? []).length) report.error("dice.json", `[${index}].segments`, "a wheel needs segments."); }

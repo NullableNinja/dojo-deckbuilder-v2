@@ -209,7 +209,7 @@ export function describe(env, state) {
     objective: chapter.objective ? { label: chapter.objective.label, progress: state.objective.progress, count: chapter.objective.count, done: state.objective.done } : null,
     gate: { open: gateOpen(env, state), text: gateText(env, state), at: chapter.board.bossGate },
     peg: state.peg,
-    spaces: [...chapter.board.tiles.values()].map((tile) => ({ id: tile.id, x: tile.x, y: tile.y, kind: kindOf(env, state, tile.id), wing: tile.wing ?? null, label: tile.label ?? null, visited: state.visited[tile.id] ?? 0, passed: state.passed[tile.id] ?? 0, story: storyStopAt(env, state, tile.id), dealsOnPass: (tile.passing ?? []).some((effect) => effect.kind === "event.draw") })),
+    spaces: [...chapter.board.tiles.values()].map((tile) => ({ id: tile.id, x: tile.x, y: tile.y, kind: kindOf(env, state, tile.id), wing: tile.wing ?? null, label: state.tiles[tile.id]?.label ?? tile.label ?? null, fresh: state.tiles[tile.id]?.changedOnLap === state.lapsDone + 1, visited: state.visited[tile.id] ?? 0, passed: state.passed[tile.id] ?? 0, story: storyStopAt(env, state, tile.id), dealsOnPass: (tile.passing ?? []).some((effect) => effect.kind === "event.draw") })),
     pending: describePending(env, state, pending),
     bout: pending?.kind === "bout" ? { ...boutSetup(env, state), named: winPreview(env, state) } : null,
     thrown: state.thrown,

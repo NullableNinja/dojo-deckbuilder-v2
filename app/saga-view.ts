@@ -28,6 +28,7 @@ export const SPACE_WORDS: Record<string, { name: string; short: string }> = {
   rest: { name: "Rest stop", short: "Rest" }, training: { name: "Training", short: "Train" }, story: { name: "Story stop", short: "Story" },
   treasure: { name: "Supply Closet", short: "Closet" }, hazard: { name: "Hazard", short: "Hazard" }, crossroads: { name: "Crossroads", short: "Cross" },
   shortcut: { name: "Shortcut tube", short: "Tube" }, witness: { name: "Witness", short: "Witness" }, door: { name: "Door", short: "Door" }, key: { name: "Key", short: "Key" },
+  carbon: { name: "Carbon challenge", short: "Carbon" },
 };
 export const spaceName = (kind: string) => SPACE_WORDS[kind]?.name ?? kind.replace(/-/g, " ").replace(/^./, (letter) => letter.toUpperCase());
 
@@ -356,6 +357,7 @@ export function logNotes(log: LogEntry[]): string[] {
     else if (entry.kind === "levelUp") notes.push(`Level ${entry.level}!`);
     else if (entry.kind === "lap") notes.push(`Lap ${Number(entry.lapsDone) + 1} begins`);
     else if (entry.kind === "mutation") notes.push(String(entry.label));
+    else if (entry.kind === "carbonLost") notes.push(`Carbon lost: down to ${entry.hp} HP`);
     else if (entry.kind === "objective") notes.push(`Goal ${entry.progress}/${entry.of}`);
     else if (entry.kind === "gamble") notes.push(`It came up: ${entry.label}`);
     else if (entry.kind === "iouDue") notes.push(`IOU due: ${entry.label}`);
