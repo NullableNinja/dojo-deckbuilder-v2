@@ -3,7 +3,7 @@
 // and what the Timesheet says, so tests run whole runs in Node. The page paces the steps (Watch or Brief view) and
 // stops when the player leaves; the run is saved after every step, so the loop resumes from the saved run.
 import { applyStep, decide, stepWords, type OrderContext, type OrderLogEntry, type OrderStep, type StandingOrders, type StopReason } from "./ladder-orders.ts";
-import { currentStop, isFight, offTheClock, type FieldRun } from "./field-test.ts";
+import { currentStop, isFight, offTheClock, walkPlace, type FieldRun } from "./field-test.ts";
 import { matchIdFor, type MatchReceipt } from "./career.ts";
 import type { AutoBout } from "./ladder-bout.ts";
 
@@ -36,13 +36,13 @@ export function chainStep(run: FieldRun, context: Omit<OrderContext, "timesheetF
     const unpaid = timesheetFull && context.unpaid;
     const bout = deps.fight(run, { style: orders.style, unpaid });
     const next = applyStep(run, step, bout);
-    const entry: OrderLogEntry = { stop: run.stop, kind: "fight", text: bout.text, won: bout.won, merit: bout.merit, ...(unpaid ? { unpaid: true } : {}) };
+    const entry: OrderLogEntry = { stop: run.stop, place: walkPlace(run).at, kind: "fight", text: bout.text, won: bout.won, merit: bout.merit, ...(unpaid ? { unpaid: true } : {}) };
     // A lost bout that leaves the run on the same stop spent the Spare Uniform.
     const spareSpent = next.status === "active" && next.stop === run.stop && !bout.won;
     return { run: log(entry, next), step, entry, stop: spareSpent && orders.stops["spare-used"] ? "spare-used" : next.status !== "active" ? "run-over" : null, bout };
   }
   const next = applyStep(run, step);
-  const entry: OrderLogEntry = { stop: run.stop, kind: step.kind, text: stepWords(run, step), ...("index" in step ? { index: step.index } : {}), ...("lane" in step ? { lane: step.lane } : {}) };
+  const entry: OrderLogEntry = { stop: run.stop, place: walkPlace(run).at, kind: step.kind, text: stepWords(run, step), ...("index" in step ? { index: step.index } : {}), ...("lane" in step ? { lane: step.lane } : {}) };
   return { run: log(entry, next), step, entry, stop: next.status !== "active" ? "run-over" : null, bout: null };
 }
 

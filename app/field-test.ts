@@ -228,6 +228,12 @@ export const runForgeFive = (run: FieldRun): ForgeFiveHand => ({ specs: run.forg
 export const floorsCleared = (run: FieldRun) => { const stops = stopsFor(run); return run.status === "won" ? FLOORS.length : stops[Math.min(run.stop, stops.length - 1)]?.floor ?? 0; };
 /** The floor a run reached (1-based), for records. A half floor counts as the floor above it. */
 export const floorReached = (run: FieldRun) => run.status === "won" ? FLOORS.length : (stopsFor(run)[run.stop]?.floor ?? FLOORS.length - 1) + 1;
+/** Where the run stands on its walk: its stop's number among the stops this run visits, and how many it visits in all. */
+export function walkPlace(run: Pick<FieldRun, "layouts" | "seed" | "stop" | "lanes">) {
+  const stops = stopsFor(run);
+  const visited = (stop: Stop) => !stop.lane || (run.lanes?.[stop.half!] ?? "a") === stop.lane;
+  return { at: stops.slice(0, run.stop + 1).filter(visited).length, of: stops.filter(visited).length };
+}
 /** The closing line of a finished run, stable for that run. */
 export const endingFor = (run: FieldRun) => stepRng(run.seed, FLOOR_STOP_COUNT, 98).pick(config.endings[run.status === "won" ? "won" : "lost"]) ?? "";
 const FLOOR_FLAVOR = ((config as { floorFlavor?: { floors?: Record<string, Record<string, string[]>> } }).floorFlavor?.floors) ?? {};
@@ -287,13 +293,15 @@ export function grantReroll(run: FieldRun): FieldRun {
 }
 
 /**
- * Move to the next stop, skipping the route not taken. Entering a new floor restores full HP
+ * Move to the next stop, skipping the route not taken, with the after-stop `notice` (if any) filed on the stop it lands
+ * on, so it shows there even when the route not taken lies between. Entering a new floor restores full HP
  * (content/field-test.json newFloorFullHeal): a half floor is the start of the floor above, so the heal comes on
  * entering it, and HP spent on the half floor carries into the floor.
  */
-const advance = (run: FieldRun): FieldRun => {
-  const stops = stopsFor(run);
-  const next = nextStopIndex(stops, run.stop, run.lanes ?? {});
+const advance = (moved: FieldRun, notice?: Omit<NonNullable<FieldRun["notice"]>, "at">): FieldRun => {
+  const stops = stopsFor(moved);
+  const next = nextStopIndex(stops, moved.stop, moved.lanes ?? {});
+  const run = notice ? { ...moved, notice: { at: next, ...notice } } : moved;
   const { beat: _beat, stall: _stall, ...rest } = run;
   if (next >= stops.length) return { ...rest, stop: next, status: "won" };
   const newFloor = config.newFloorFullHeal && stops[next].floor !== stops[run.stop]?.floor;
@@ -490,15 +498,14 @@ export function recordBout(run: FieldRun, { stop, won, hpAfter, opponentId, auto
   const cleared = (kit: FieldRun) => takeEdge(kit, { boss: here.kind === "boss" }).kit as FieldRun;
   if (here.kind === "rival" && !won) {
     const limp = Math.max(1, Math.min(run.hp, Math.ceil(run.maxHp * RIVAL.lossHpShare)));
-    return advance({ ...cleared({ ...run, bouts }), hp: limp, notice: { at: run.stop + 1, title: "Grudge match lost", text: `Off the clock: no Merit lost and no Spare Uniform spent. You limp on at ${limp} HP.` } });
+    return advance({ ...cleared({ ...run, bouts }), hp: limp }, { title: "Grudge match lost", text: `Off the clock: no Merit lost and no Spare Uniform spent. You limp on at ${limp} HP.` });
   }
   const { kit, outcome } = afterBout({ ...run, bouts }, { won, hpAfter }, config);
   if (outcome === "spare") return kit;
   if (outcome === "out") return { ...cleared(kit), status: "lost" };
   const { run: paid, words } = spoils(cleared(kit), here);
   const title = here.kind === "elite" ? "Elite reward" : here.kind === "rival" ? "Grudge match won" : here.kind === "boss" ? "Floor boss beaten" : "";
-  const withNotice = title && words.length ? { ...paid, notice: { at: run.stop + 1, title, text: words.map(sentence).join(" ") } } : paid;
-  return advance(withNotice);
+  return advance(paid, title && words.length ? { title, text: words.map(sentence).join(" ") } : undefined);
 }
 
 // ---------- Event stops ----------
@@ -575,7 +582,7 @@ export function chooseIncident(run: FieldRun, index: number): FieldRun {
   const { run: next, outcome } = settleInto(run, choice.effects, incident.beat ? 15 : 7);
   if (choice.then && !incident.beat) return { ...next, beat: { stop: run.stop, event: incident.id, option: index } };
   const seen = { ...next, eventsSeen: [...(run.eventsSeen ?? []), incident.id] };
-  return advance({ ...seen, notice: { at: run.stop + 1, title: `${incident.title}: ${choice.label}`, text: sentence(outcome) } });
+  return advance(seen, { title: `${incident.title}: ${choice.label}`, text: sentence(outcome) });
 }
 
 // ---------- The fork ----------
@@ -665,7 +672,7 @@ export function infirmaryFor(run: FieldRun): { title: string; text: string; choi
 export function chooseInfirmary(run: FieldRun, index: number): FieldRun {
   const choice = infirmaryFor(run)?.choices[index];
   if (!choice) return run;
-  return advance({ ...applyPlain(run, settleRunGamble(choice.effects, false).effects), notice: { at: run.stop + 1, title: `Infirmary: ${choice.label}`, text: sentence(choice.summary) } });
+  return advance(applyPlain(run, settleRunGamble(choice.effects, false).effects), { title: `Infirmary: ${choice.label}`, text: sentence(choice.summary) });
 }
 
 /** A seat-only twist in words ("you +2 Focus, opponent −3 HP"). */
@@ -722,8 +729,17 @@ export function nextBest(best: FieldBest, previous: FieldRun | null, run: FieldR
   return { ...best, floors: Math.max(best.floors, reached), wins: Math.max(best.wins, wins), runsWon: best.runsWon + (finishedNow && run.status === "won" ? 1 : 0), byFighter: { ...best.byFighter, [run.fighterId]: record }, ...career };
 }
 
-export function writeFieldTest(run: FieldRun | null) {
+/** A run as the save reads it back, for comparing two copies. */
+const savedForm = (run: FieldRun | null) => JSON.stringify(run && secondPrintingKit(run));
+
+/**
+ * Save `run`. `base` is the run the page last read or wrote: when the save no longer holds it (another tab played on,
+ * or a cloud restore landed), nothing is written and the saved record comes back, so a page that fell behind can never
+ * undo a finished run, replay a stop or count a run twice. Without storage the run lasts the visit, unguarded.
+ */
+export function writeFieldTest(run: FieldRun | null, base?: FieldRun | null) {
   const saved = readFieldTest();
+  if (base !== undefined && saveStorage.available && savedForm(saved.run) !== savedForm(base)) return saved;
   const best = nextBest(saved.best, saved.run, run);
   try { saveStorage.setItem(KEY, JSON.stringify({ run, best })); } catch { /* storage blocked: the run lasts this visit */ }
   return { run, best };
