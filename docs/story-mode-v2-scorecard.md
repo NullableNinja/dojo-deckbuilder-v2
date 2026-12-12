@@ -19,9 +19,9 @@ measure's points are `score × weight / 10`; the total is out of 100.
 
 - Worktree `/home/user/dojo-v2-sm2`, branch `story-mode-v2` at `ff5e58a` (origin/main), unchanged.
   `npx vite build --outDir /tmp/sm2-dist --emptyOutDir` built cleanly; served with
-  `npx vite preview --outDir /tmp/sm2-dist --port 4800 --strictPort` (`http://localhost:4800/dojo-deckbuilder-v2/`).
+  `npx vite preview --outDir /tmp/sm2-dist --port 4800 --strictPort` (`http://localhost:4800/dojo-deckbuilder/`).
 - Chromium through Playwright 1.63 in four contexts: iPhone 13 portrait (390 × 664 CSS px, touch) and desktop
-  1440 × 900, each in light and dark (theme set through `localStorage["dojo-deckbuilder-v2:paper-fu-theme"]` plus
+  1440 × 900, each in light and dark (theme set through `localStorage["paper-fu:paper-fu-theme"]` plus
   `colorScheme`). One extra phone dark context with `reducedMotion: "reduce"`.
 - **Fresh profile:** empty storage. Story Mode home, the cold open, Begin Story Mode, the run fighter pick, Begin Act I,
   the act opener, then the board: the tease, the opening scene, spins, a fork, two event spaces, to Chapter 1.

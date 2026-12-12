@@ -2,7 +2,7 @@
 
 > **Owner's settings for this round** (the owner edits these two lines before pasting):
 > - Librarian Lin (request #1, item 4): **skip**. Write her only if this line says "Lin: yes".
-> - Repository: `NullableNinja/dojo-deckbuilder-v2`. If the owner says the repo has moved, use
+> - Repository: `NullableNinja/dojo-deckbuilder`. If the owner says the repo has moved, use
 >   `NullableNinja/dojo-deckbuilder` in every link instead; the `-v2` repo becomes a read-only archive.
 
 ## 1. Who you are on this team
@@ -26,27 +26,27 @@ The modes, each with one job (decided Dec 12; the Today page is being built and 
 ## 2. How to read the project
 
 The repository is public. Read any file at
-`https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/main/<path>`, or its raw text at
-`https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder-v2/main/<path>`.
+`https://github.com/NullableNinja/dojo-deckbuilder/blob/main/<path>`, or its raw text at
+`https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/main/<path>`.
 
 The new-feature prototypes live on another public branch, `ideas-10`:
-`https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/ideas-10/app/ideas-lab/<file>` (for example
+`https://github.com/NullableNinja/dojo-deckbuilder/blob/ideas-10/app/ideas-lab/<file>` (for example
 `pay-grades.tsx`). They are internal prototypes, not shipped screens: their wording and placeholders ("claim slip",
 "Perks", "Your memo") are not final.
 
 Read these first, in this order:
 1. The request list:
-   https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/main/docs/for-chatgpt/README.md
+   https://github.com/NullableNinja/dojo-deckbuilder/blob/main/docs/for-chatgpt/README.md
 2. Where every kind of file lives:
-   https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/main/docs/repo-map.md
-3. The project rules: https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/main/AGENTS.md
+   https://github.com/NullableNinja/dojo-deckbuilder/blob/main/docs/repo-map.md
+3. The project rules: https://github.com/NullableNinja/dojo-deckbuilder/blob/main/AGENTS.md
 4. Story canon, voice and reveal order:
-   https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/main/docs/story/BIBLE.md and
-   https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/main/docs/story/campaign-writing-guide.md
+   https://github.com/NullableNinja/dojo-deckbuilder/blob/main/docs/story/BIBLE.md and
+   https://github.com/NullableNinja/dojo-deckbuilder/blob/main/docs/story/campaign-writing-guide.md
 5. How to write a card:
-   https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/main/docs/card-writing-guidelines.md
+   https://github.com/NullableNinja/dojo-deckbuilder/blob/main/docs/card-writing-guidelines.md
 6. The current data of every card a request names (so you never open the card database):
-   https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/main/docs/for-chatgpt/card-data-round-2.md
+   https://github.com/NullableNinja/dojo-deckbuilder/blob/main/docs/for-chatgpt/card-data-round-2.md
 
 **Do not open** `content/editions/second-printing/cards.json` (1.7 MB on one line) or
 `content/living-dojo/source/personnel-v7/roster.json` (5.4 MB). They are too large to read. Each request links a
@@ -118,43 +118,43 @@ Work through these in order unless the owner tells you otherwise. Each has its o
 examples.
 
 1. **Story round 2, Batch 1: Act I** (request #9).
-   https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/main/docs/for-chatgpt/story-round-2.md
+   https://github.com/NullableNinja/dojo-deckbuilder/blob/main/docs/for-chatgpt/story-round-2.md
    **Our recommendation: yes, do the editing round now, act by act.** Start with Act I, which is stable: 145 chapter
    events, 60 general and 12 Act I events, 53 perks, 16 Desk Items and 5 dice in the `act-one-invoices` package.
    Start with sub-batch 1b, bento-2, bento-3 and bento-4 first (their 54 events are all `Draft:`), then 1a, then 1c.
    Polish the approved drafts; do not rewrite them.
 2. **Printing 2.5 errata** (#1). Three cards that cannot run. Librarian Lin only if the owner's settings above say
    "Lin: yes". One card per block.
-   https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/main/docs/for-chatgpt/printing-2.5-card-fixes.md
+   https://github.com/NullableNinja/dojo-deckbuilder/blob/main/docs/for-chatgpt/printing-2.5-card-fixes.md
 3. **Speed and Tempo tuning** (#8). Re-price the eleven Speed-4 fighters one at a time, and reword two cards. Do
    Disco Dojo Dan before Signature moves wave 1.
-   https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/main/docs/for-chatgpt/speed-tempo-tuning.md
+   https://github.com/NullableNinja/dojo-deckbuilder/blob/main/docs/for-chatgpt/speed-tempo-tuning.md
 4. **Signature moves, waves 0 and 1** (#6). Wave 0: the guard's rules name and the four school moves (a Guard and a
    Super for each of Hard Style, Iron Shell, Footwork and All-Round). Wave 1: the pilot four (Auntie Parry, Gramma
    Uppercut, Disco Dojo Dan, Ink Fist).
-   https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/main/docs/for-chatgpt/signature-moves.md
+   https://github.com/NullableNinja/dojo-deckbuilder/blob/main/docs/for-chatgpt/signature-moves.md
 5. **New-feature writing, items 2 to 7** (#10): Lost Property, Memo of the Day, Pay Grades, Hiring Round, Redo the
    Meeting, Lost & Found. Mostly YAML creative briefs; Claude converts them.
-   https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/main/docs/for-chatgpt/new-features-content.md
+   https://github.com/NullableNinja/dojo-deckbuilder/blob/main/docs/for-chatgpt/new-features-content.md
 6. **The four examiners as fighters** (#5): the Dummy, Alice, Bob and Formless, with Personnel Files and voice lines.
-   https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/main/docs/for-chatgpt/fundamentals-examiners-fighters.md
+   https://github.com/NullableNinja/dojo-deckbuilder/blob/main/docs/for-chatgpt/fundamentals-examiners-fighters.md
 7. **Story round 2, Batch 2:** the Act I copy sheet (Torn Pages, objectives, board labels, arc titles and the rest),
    in the same request file as item 1.
 8. **Seasonal event sets** (#7): winter party, spring clean, Halloween copier, summer picnic.
-   https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/main/docs/for-chatgpt/story-events-and-seasonal.md
+   https://github.com/NullableNinja/dojo-deckbuilder/blob/main/docs/for-chatgpt/story-events-and-seasonal.md
 9. **New-feature writing, items 8 to 15** (#10), one item per message.
 10. **Story art** (#2), Steve's sprite poses first.
-    https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/main/docs/story-mode-asset-requests.md
+    https://github.com/NullableNinja/dojo-deckbuilder/blob/main/docs/story-mode-asset-requests.md
 11. **Card frame art and 24 card backs** (#4), together with #10 item 16 (the optional Pay Grade stamp, department
     emblems and Lost Property sketch).
-    https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/main/docs/for-chatgpt/card-frame-and-backs.md
+    https://github.com/NullableNinja/dojo-deckbuilder/blob/main/docs/for-chatgpt/card-frame-and-backs.md
 
 **Later, when we send the inventory:** Story round 2 Batch 3 (the Classic arcs, one arc per message, act by act) and
 Batch 4 (the Renewal Hearing final arc, which keeps the Bible's Hearing lines word for word). Do not start these
 early: their ids do not exist yet.
 
 The story package format, for any Story work:
-https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/main/docs/story/story-package-guide.md
+https://github.com/NullableNinja/dojo-deckbuilder/blob/main/docs/story/story-package-guide.md
 
 ## 5. How to deliver
 
@@ -162,7 +162,7 @@ https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/main/docs/story/story-
    its **full repository path**: the folder it drops into plus the file name. The owner saves each file at that path,
    runs `npm run content:check`, and the game picks it up with no code change. The map of every folder, with a README,
    a schema and an example for each, is
-   https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/main/docs/content/README.md. Read the folder's README
+   https://github.com/NullableNinja/dojo-deckbuilder/blob/main/docs/content/README.md. Read the folder's README
    before your first file of that kind.
 
    | Work | What you send | Name it (heading = this path) |

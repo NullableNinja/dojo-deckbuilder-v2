@@ -123,7 +123,7 @@ test("writing the text a record already holds is not a change: no new change tim
 test("an older profile written again on the phone does not beat the name filed on the desktop", async () => {
   const cloud = { row: null };
   const backend = { async load() { return cloud.row && structuredClone(cloud.row); }, async store(save, expected) { if ((cloud.row?.revision ?? 0) !== expected) return { ok: false, reason: "conflict" }; cloud.row = { save: structuredClone(save), revision: expected + 1, updatedAt: "" }; return { ok: true, row: structuredClone(cloud.row) }; } };
-  const deviceOf = (storage) => ({ read: () => ({ records: Object.fromEntries([...storage.data].filter(([key]) => key.startsWith("dojo-deckbuilder-v2:")).map(([key, value]) => [key.slice("dojo-deckbuilder-v2:".length), value])), stamps: readStamps(storage) }), apply: (records, stamps) => applyRecords(records, stamps) });
+  const deviceOf = (storage) => ({ read: () => ({ records: Object.fromEntries([...storage.data].filter(([key]) => key.startsWith("paper-fu:")).map(([key, value]) => [key.slice("paper-fu:".length), value])), stamps: readStamps(storage) }), apply: (records, stamps) => applyRecords(records, stamps) });
   // The phone filed its generated profile long ago.
   const phone = withDevice();
   saveStorage.setItem(USER_PREFERENCES_STORAGE_KEY, JSON.stringify({ displayName: "Indigo Tonfa", nameSource: "generated", agentSeed: 9318, avatar: "honorable-trash-panda" }));

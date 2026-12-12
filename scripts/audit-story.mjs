@@ -20,7 +20,7 @@ const option = (name, fallback) => { const at = args.indexOf(name); return at >=
 const NO_ART = flag("--no-art");
 const OUT = resolve(option("--out", ".story-audit"));
 const PORT = Number(option("--port", 4830 + Math.floor(Math.random() * 15)));
-const BASE = `http://localhost:${PORT}/dojo-deckbuilder-v2/`;
+const BASE = `http://localhost:${PORT}/dojo-deckbuilder/`;
 
 /** The framework's viewports (§11): three phones, phone landscape, tablet portrait and desktop; light and dark each. */
 const VIEWPORTS = [

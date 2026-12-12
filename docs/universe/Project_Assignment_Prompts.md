@@ -3,7 +3,7 @@
 ## UNI-00 — Source reconciliation & canon approval
 
 You own UNI-00 — Source reconciliation & canon approval.
-Role: Tommy / ChatGPT. Repository: NullableNinja/dojo-deckbuilder-v2. Verify current HEAD and assigned branch; read AGENTS.md.
+Role: Tommy / ChatGPT. Repository: NullableNinja/dojo-deckbuilder. Verify current HEAD and assigned branch; read AGENTS.md.
 Read the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Confirm current main commit, prior approved decisions, Card Crew origin and conflict policy.
 Relevant files: source-briefing.txt; canon.json; prior/Continuity_Audit_v3.md
 Dependencies: None; verify baseline.
@@ -15,7 +15,7 @@ Constraints: Preserve stable catalog IDs, existing JSON schema and saves; one de
 ## UNI-01 — World backstory and terminology
 
 You own UNI-01 — World backstory and terminology.
-Role: ChatGPT. Repository: NullableNinja/dojo-deckbuilder-v2. Verify current HEAD and assigned branch; read AGENTS.md.
+Role: ChatGPT. Repository: NullableNinja/dojo-deckbuilder. Verify current HEAD and assigned branch; read AGENTS.md.
 Read the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Edit the eight-part backstory, distinguish Expo vs Carbon Copy, reconcile timeline and 17 activities.
 Relevant files: expansion.json; content/rules.json; app/companion-app.tsx
 Dependencies: UNI-00.
@@ -27,7 +27,7 @@ Constraints: Preserve stable catalog IDs, existing JSON schema and saves; one de
 ## UNI-02 — Dialogue editorial recovery
 
 You own UNI-02 — Dialogue editorial recovery.
-Role: ChatGPT. Repository: NullableNinja/dojo-deckbuilder-v2. Verify current HEAD and assigned branch; read AGENTS.md.
+Role: ChatGPT. Repository: NullableNinja/dojo-deckbuilder. Verify current HEAD and assigned branch; read AGENTS.md.
 Read the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Review Draft 7 ledger, all base/reactive lines, all campaign outcomes and banter; read each exchange as actual conversation.
 Relevant files: personnel/roster.json; personnel/Dialogue_Revision_Changes.json; personnel/Dialogue_Revision_Integration.md
 Dependencies: None; verify baseline.
@@ -39,7 +39,7 @@ Constraints: Preserve stable catalog IDs, existing JSON schema and saves; one de
 ## UNI-03 — Dialogue runtime repair
 
 You own UNI-03 — Dialogue runtime repair.
-Role: Claude. Repository: NullableNinja/dojo-deckbuilder-v2. Verify current HEAD and assigned branch; read AGENTS.md.
+Role: Claude. Repository: NullableNinja/dojo-deckbuilder. Verify current HEAD and assigned branch; read AGENTS.md.
 Read the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Apply approved text with conflict checks; project JSON; keep authored conversations atomic and independent taunts separate.
 Relevant files: app/banter.ts; app/banter-runtime.ts; app/face-off.tsx; scripts/project-living-dojo.mjs
 Dependencies: UNI-02.
@@ -51,7 +51,7 @@ Constraints: Preserve stable catalog IDs, existing JSON schema and saves; one de
 ## UNI-04 — Training curriculum and boss scripts
 
 You own UNI-04 — Training curriculum and boss scripts.
-Role: ChatGPT. Repository: NullableNinja/dojo-deckbuilder-v2. Verify current HEAD and assigned branch; read AGENTS.md.
+Role: ChatGPT. Repository: NullableNinja/dojo-deckbuilder. Verify current HEAD and assigned branch; read AGENTS.md.
 Read the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Complete Dummy/Alice/Bob/Formless dossiers and authored encounter/retry/certification beats; map current 18 kata IDs.
 Relevant files: expansion.json training and kata fields; content/kata-problems.json
 Dependencies: UNI-01.
@@ -64,7 +64,7 @@ Use the verified positionCards lists in kataLinks for card references. A puzzle 
 ## UNI-05 — Fundamentals and kata integration
 
 You own UNI-05 — Fundamentals and kata integration.
-Role: Claude. Repository: NullableNinja/dojo-deckbuilder-v2. Verify current HEAD and assigned branch; read AGENTS.md.
+Role: Claude. Repository: NullableNinja/dojo-deckbuilder. Verify current HEAD and assigned branch; read AGENTS.md.
 Read the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Implement optional practice links, reusable exam runner and earned/retry state using shared engine.
 Relevant files: app/kata-page.tsx; app/kata-progress.ts; app/story-runner.tsx; content/kata-problems.json; engine/positions.mjs
 Dependencies: UNI-04.
@@ -77,7 +77,7 @@ Preserve existing Form 1–3 unlock behavior. Use stable kata IDs to expose reco
 ## UNI-06 — Card Library, Collection, Forge and training links
 
 You own UNI-06 — Card Library, Collection, Forge and training links.
-Role: Claude. Repository: NullableNinja/dojo-deckbuilder-v2. Verify current HEAD and assigned branch; read AGENTS.md.
+Role: Claude. Repository: NullableNinja/dojo-deckbuilder. Verify current HEAD and assigned branch; read AGENTS.md.
 Read the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Make read-only library references and owned/loaned card views explicit; experimental Forge links use supported effects only.
 Relevant files: app/card-library.tsx; app/collection.ts; app/card-forge.ts; content/card-forge.json; content/packs.json
 Dependencies: UNI-01, UNI-05.
@@ -89,7 +89,7 @@ Constraints: Preserve stable catalog IDs, existing JSON schema and saves; one de
 ## UNI-07 — Card Crew recovery
 
 You own UNI-07 — Card Crew recovery.
-Role: ChatGPT / Tommy. Repository: NullableNinja/dojo-deckbuilder-v2. Verify current HEAD and assigned branch; read AGENTS.md.
+Role: ChatGPT / Tommy. Repository: NullableNinja/dojo-deckbuilder. Verify current HEAD and assigned branch; read AGENTS.md.
 Read the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Find original Card Crew script and approved history; inventory original bosses/art and consequences.
 Relevant files: prior archives; repo tree; source-briefing.txt
 Dependencies: UNI-00.
@@ -101,7 +101,7 @@ Constraints: Preserve stable catalog IDs, existing JSON schema and saves; one de
 ## UNI-08 — Five major campaign writing projects
 
 You own UNI-08 — Five major campaign writing projects.
-Role: ChatGPT. Repository: NullableNinja/dojo-deckbuilder-v2. Verify current HEAD and assigned branch; read AGENTS.md.
+Role: ChatGPT. Repository: NullableNinja/dojo-deckbuilder. Verify current HEAD and assigned branch; read AGENTS.md.
 Read the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Use one subproject per campaign; write four fights with real stakes, outcomes, callbacks, character cameos and distinct genres.
 Relevant files: expansion.json campaigns; existing fighter dossiers
 Dependencies: UNI-01, UNI-07.
@@ -113,7 +113,7 @@ Constraints: Preserve stable catalog IDs, existing JSON schema and saves; one de
 ## UNI-09 — Boss dossier and encounter design
 
 You own UNI-09 — Boss dossier and encounter design.
-Role: ChatGPT. Repository: NullableNinja/dojo-deckbuilder-v2. Verify current HEAD and assigned branch; read AGENTS.md.
+Role: ChatGPT. Repository: NullableNinja/dojo-deckbuilder. Verify current HEAD and assigned branch; read AGENTS.md.
 Read the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Expand ten existing profiles and proposed new antagonists into full dossiers, authored dialogue, unique phase hooks and Arsenal themes.
 Relevant files: content/cards.json; docs/boss-blitz-review.md (retired; in git history); expansion.json bosses
 Dependencies: UNI-04, UNI-08.
@@ -125,7 +125,7 @@ Constraints: Preserve stable catalog IDs, existing JSON schema and saves; one de
 ## UNI-10 — Generic boss encounter contract
 
 You own UNI-10 — Generic boss encounter contract.
-Role: Claude. Repository: NullableNinja/dojo-deckbuilder-v2. Verify current HEAD and assigned branch; read AGENTS.md.
+Role: Claude. Repository: NullableNinja/dojo-deckbuilder. Verify current HEAD and assigned branch; read AGENTS.md.
 Read the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Design data-driven boss encounter, phase/intention and personal Arsenal interfaces in one engine; separate printing behaviors.
 Relevant files: engine/boss-blitz.mjs; app/boss-runtime.ts; content/dojo-game.json; content/card-effects
 Dependencies: UNI-09.
@@ -137,7 +137,7 @@ Constraints: Preserve stable catalog IDs, existing JSON schema and saves; one de
 ## UNI-11 — Corporate Ladder narrative and guardians
 
 You own UNI-11 — Corporate Ladder narrative and guardians.
-Role: ChatGPT / Claude. Repository: NullableNinja/dojo-deckbuilder-v2. Verify current HEAD and assigned branch; read AGENTS.md.
+Role: ChatGPT / Claude. Repository: NullableNinja/dojo-deckbuilder. Verify current HEAD and assigned branch; read AGENTS.md.
 Read the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Keep seven floors; write floor-specific narrative and guardian variants using current run/event hooks.
 Relevant files: content/field-test.json; app/field-test.ts; app/field-test-story.ts
 Dependencies: UNI-01, UNI-10.
@@ -149,7 +149,7 @@ Constraints: Preserve stable catalog IDs, existing JSON schema and saves; one de
 ## UNI-12 — Legends roster and weekly event writing
 
 You own UNI-12 — Legends roster and weekly event writing.
-Role: ChatGPT / Tommy. Repository: NullableNinja/dojo-deckbuilder-v2. Verify current HEAD and assigned branch; read AGENTS.md.
+Role: ChatGPT / Tommy. Repository: NullableNinja/dojo-deckbuilder. Verify current HEAD and assigned branch; read AGENTS.md.
 Read the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Review 25 candidates, approve 5 original launch guests, write dossiers and weekly return dialogue; review rights risk.
 Relevant files: expansion.json legends; prior boss briefing
 Dependencies: UNI-09.
@@ -161,7 +161,7 @@ Constraints: Preserve stable catalog IDs, existing JSON schema and saves; one de
 ## UNI-13 — Legends Invitational / Hall of Legends
 
 You own UNI-13 — Legends Invitational / Hall of Legends.
-Role: Claude. Repository: NullableNinja/dojo-deckbuilder-v2. Verify current HEAD and assigned branch; read AGENTS.md.
+Role: Claude. Repository: NullableNinja/dojo-deckbuilder. Verify current HEAD and assigned branch; read AGENTS.md.
 Read the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Build shared boss runner scheduling/archive and trophy read model; do not duplicate career ownership.
 Relevant files: app/routing.ts; app/collection.ts; app/personnel.ts; new boss data
 Dependencies: UNI-10, UNI-12.
@@ -173,7 +173,7 @@ Constraints: Preserve stable catalog IDs, existing JSON schema and saves; one de
 ## UNI-14 — Canonical rules synchronization
 
 You own UNI-14 — Canonical rules synchronization.
-Role: Claude / ChatGPT. Repository: NullableNinja/dojo-deckbuilder-v2. Verify current HEAD and assigned branch; read AGENTS.md.
+Role: Claude / ChatGPT. Repository: NullableNinja/dojo-deckbuilder. Verify current HEAD and assigned branch; read AGENTS.md.
 Read the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Update canonical rule sources only for approved executable changes; project rules, tutorials, glossary and edition labels.
 Relevant files: content/rules.json; content/dojo-game.json; content/effects.json; app/rules-reader.tsx
 Dependencies: UNI-05, UNI-10.
@@ -185,7 +185,7 @@ Constraints: Preserve stable catalog IDs, existing JSON schema and saves; one de
 ## UNI-15 — JSON validation and regression automation
 
 You own UNI-15 — JSON validation and regression automation.
-Role: DeepSeek. Repository: NullableNinja/dojo-deckbuilder-v2. Verify current HEAD and assigned branch; read AGENTS.md.
+Role: DeepSeek. Repository: NullableNinja/dojo-deckbuilder. Verify current HEAD and assigned branch; read AGENTS.md.
 Read the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Write schema/ID/join/duplicate checks and fixtures; verify source-to-projection parity and all unlock references. No content design or engine architecture changes.
 Relevant files: personnel/schema/; expansion.schema.json; scripts/project-living-dojo.mjs; tests/
 Dependencies: None; verify baseline.
@@ -197,7 +197,7 @@ Constraints: Preserve stable catalog IDs, existing JSON schema and saves; one de
 ## UNI-16 — Published art reconciliation
 
 You own UNI-16 — Published art reconciliation.
-Role: ChatGPT. Repository: NullableNinja/dojo-deckbuilder-v2. Verify current HEAD and assigned branch; read AGENTS.md.
+Role: ChatGPT. Repository: NullableNinja/dojo-deckbuilder. Verify current HEAD and assigned branch; read AGENTS.md.
 Read the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Inventory published card/actor/sprite assets from main and prior chats; verify exact files and coverage before new image work.
 Relevant files: redesign/handoff/PUBLISHED-FOR-CODEX.md; app/assets; redesign/fighter-sprite-packs
 Dependencies: None; verify baseline.
@@ -209,7 +209,7 @@ Constraints: Preserve stable catalog IDs, existing JSON schema and saves; one de
 ## UNI-17 — Optional animation / artwork prompts
 
 You own UNI-17 — Optional animation / artwork prompts.
-Role: ChatGPT. Repository: NullableNinja/dojo-deckbuilder-v2. Verify current HEAD and assigned branch; read AGENTS.md.
+Role: ChatGPT. Repository: NullableNinja/dojo-deckbuilder. Verify current HEAD and assigned branch; read AGENTS.md.
 Read the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Produce optional image prompts and pose additions only after a selected character batch is approved.
 Relevant files: personnel/campaign-art-prompts.json; existing sprite manifests
 Dependencies: UNI-09, UNI-16.
@@ -221,7 +221,7 @@ Constraints: Preserve stable catalog IDs, existing JSON schema and saves; one de
 ## UNI-18 — Narrative UI and canon integration
 
 You own UNI-18 — Narrative UI and canon integration.
-Role: Claude. Repository: NullableNinja/dojo-deckbuilder-v2. Verify current HEAD and assigned branch; read AGENTS.md.
+Role: Claude. Repository: NullableNinja/dojo-deckbuilder. Verify current HEAD and assigned branch; read AGENTS.md.
 Read the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Build public Backstory, crosslinks, campaign access and classified records; keep dev hub out of public spoilers.
 Relevant files: app/companion-app.tsx; app/personnel-page.tsx; app/routing.ts
 Dependencies: UNI-01, UNI-03, UNI-06.
@@ -233,7 +233,7 @@ Constraints: Preserve stable catalog IDs, existing JSON schema and saves; one de
 ## UNI-19 — Release and acceptance
 
 You own UNI-19 — Release and acceptance.
-Role: Tommy / Claude. Repository: NullableNinja/dojo-deckbuilder-v2. Verify current HEAD and assigned branch; read AGENTS.md.
+Role: Tommy / Claude. Repository: NullableNinja/dojo-deckbuilder. Verify current HEAD and assigned branch; read AGENTS.md.
 Read the hub canon register, expansion.json, project record, source briefing and the listed files. Scope: Review actual build/test results, scope and approvals; release only approved vertical slices.
 Relevant files: AGENTS.md; current main; validation report
 Dependencies: UNI-03, UNI-05, UNI-14, UNI-15, UNI-18.

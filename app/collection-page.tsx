@@ -91,7 +91,7 @@ export default function CollectionPage({ routeTab }: { routeTab?: string }) {
   const unlocks = useUnlocks(roster);
   const series = useMemo(() => (state ? economy.seriesStatus(state) : []), [state]);
   const currentRef = useRef<HTMLLIElement>(null);
-  const [tab, setTab] = usePageTab(BLANK_TABS, "dojo-deckbuilder-v2:paper-fu-collection-tab", BLANK_TABS.find((entry) => entry.id === routeTab)?.id);
+  const [tab, setTab] = usePageTab(BLANK_TABS, "paper-fu-collection-tab", BLANK_TABS.find((entry) => entry.id === routeTab)?.id);
   const tabRoute = (next: CollectionTab) => ({ page: "collection" as const, tab: next });
   /** A turn from inside a tab (To the Pack Counter, How Merit is earned) also moves the address. */
   const chooseTab = (next: CollectionTab) => { setTab(next); replaceRoute(tabRoute(next)); };

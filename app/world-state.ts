@@ -3,8 +3,9 @@
 import { worldAllows, worldFlags, worldState, worldVariant } from "../engine/world-flags.mjs";
 import { saveStorage } from "./save-store.ts";
 
+import { saveKey } from "./save-manifest.ts";
 /** The Saga's save record (engine/story/saga.mjs SAGA_KEY). */
-const SAGA_RECORD = "dojo-deckbuilder-v2:paper-fu-story-saga-v1";
+const SAGA_RECORD = saveKey("paper-fu-story-saga-v1");
 
 const stored = () => saveStorage.getItem(SAGA_RECORD);
 

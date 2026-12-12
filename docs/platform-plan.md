@@ -59,7 +59,8 @@ the Google sign-in, and paste two public values into the GitHub repository setti
 
 ### Every place the site stores things (Dec 11, `origin/main` 6ba318c9)
 
-All durable records live in `localStorage` under the prefix `dojo-deckbuilder-v2:` (constant `PREFIX` in
+All durable records live in `localStorage` under the prefix `paper-fu:` (before the Dec 12 repository move:
+`dojo-deckbuilder-v2:`, copied over once at start, see `docs/repo-move.md`) (constant `PREFIX` in
 `app/profile-bundle.ts`). About 45 records, written by about 40 modules, each with its own `getItem`/`setItem`.
 
 | Kind | Records (after the prefix) | Modules |
@@ -81,7 +82,7 @@ backups exist; storage that is blocked is detected (`status: "unavailable"`) ins
 
 | # | Cause | Evidence | Severity |
 |---|---|---|---|
-| 1 | **Dec 3 key rename without migration.** Every record moved from a bare name to the `dojo-deckbuilder-v2:` prefix. | `git show 3957c16e` (career, cases, cosmetics, daily, experiments, postcards, kata, launch, orientation, sound, personnel, engine duel, binder, theme). No code reads the old names. Headless repro: old-name career with 4,321 Merit ignored; the page shows a new career. The outside review saw both `paper-fu-theme` and `dojo-deckbuilder-v2:paper-fu-theme` on the live site: the old records are still there. | Lost everything once, for every player |
+| 1 | **Dec 3 key rename without migration.** Every record moved from a bare name to the `dojo-deckbuilder-v2:` prefix (the prefix until the Dec 12 repository move). | `git show 3957c16e` (career, cases, cosmetics, daily, experiments, postcards, kata, launch, orientation, sound, personnel, engine duel, binder, theme). No code reads the old names. Headless repro: old-name career with 4,321 Merit ignored; the page shows a new career. The outside review saw both `paper-fu-theme` and `paper-fu:paper-fu-theme` on the live site: the old records are still there. | Lost everything once, for every player |
 | 2 | **"Leave the mat" deletes the match in progress.** | `app/quick-duel-table.tsx`: `onExit={() => { clearSaved(); onExit(); }}`, called from the desk's "Leave the mat" with no confirmation. | Loses the current match |
 | 3 | **Storage never marked persistent.** | No `navigator.storage.persist()` anywhere; measured `persisted: false`. Under disk pressure Chrome and Firefox may evict "best-effort" sites without asking. | Rare, total loss |
 | 4 | **Browser privacy settings and private windows.** | A fresh non-persistent context gets a new career id every time (reproduced). "Clear on exit" settings behave the same. | Total loss each time; only a file or the cloud survives it |
@@ -401,8 +402,8 @@ About 30-45 minutes, once, when you want sign-in turned on. Nothing breaks befor
    e-mail), then **Credentials, Create credentials, OAuth client ID, Web application**, and add the "Callback URL"
    Supabase shows on its Google provider page as an authorised redirect URI. Paste the Google client ID and secret
    into Supabase's Google provider (they stay in Supabase, never in the repository).
-4. **Authentication, URL Configuration**: Site URL `https://nullableninja.github.io/dojo-deckbuilder-v2/`; Redirect
-   URLs: the same, plus `http://localhost:5173/dojo-deckbuilder-v2/` and `http://localhost:4173/dojo-deckbuilder-v2/`
+4. **Authentication, URL Configuration**: Site URL `https://nullableninja.github.io/dojo-deckbuilder/`; Redirect
+   URLs: the same, plus `http://localhost:5173/dojo-deckbuilder/` and `http://localhost:4173/dojo-deckbuilder/`
    for testing.
 5. **Project Settings, API**: copy the **Project URL** and the **anon / publishable** key (never the service_role or
    secret key).
@@ -414,7 +415,7 @@ About 30-45 minutes, once, when you want sign-in turned on. Nothing breaks befor
    pause after about a week with no activity; any visit to the dashboard wakes them.
 8. To find your lost progress right now, before any of this ships: on the computer and browser you used before
    Dec 3, open the live site, press F12, **Application, Local storage**, and look for `paper-fu-career-v1` without
-   the `dojo-deckbuilder-v2:` prefix. If it is there, do not clear site data: step 1 of the build will offer to bring
+   the `paper-fu:` prefix (or the older `dojo-deckbuilder-v2:`). If it is there, do not clear site data: step 1 of the build will offer to bring
    it back. (Dec 12: the in-game rescue has been removed; recover such a save by hand from the
    Application tab, or skip this step.)
 

@@ -5,8 +5,9 @@
 // is checked and explained by `npm run content:check`; at run time the merge only skips what it cannot use (no id, a
 // repeated id), so one bad file never takes the game down. No branch here names a card, fighter or entry.
 
-/** The folder each kind lives in, under content/additions/, and what one entry is. */
-export const DROP_IN_KINDS = Object.freeze([
+/** The folder each kind lives in, under content/additions/, and what one entry is. Marked pure so a bundle that only
+ * merges (the Job Board, which the Home shell carries) leaves this table out. */
+export const DROP_IN_KINDS = /* @__PURE__ */ Object.freeze([
   { id: "ladder-events", title: "Corporate Ladder events", entry: "event", idField: "id", live: true },
   { id: "job-board", title: "Job Board contracts", entry: "contract", idField: "id", live: true },
   { id: "kata-problems", title: "Kata Problems", entry: "problem", idField: "id", live: true },

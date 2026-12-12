@@ -21,6 +21,7 @@ import { COLOPHON, DESK_DRAWERS, SHELL_RAIL_QUERY, placeIsHere, placeRoute, type
 import { serializeRoute, type SiteRoute } from "./routing";
 import { visitStorage } from "./save-store.ts";
 
+import { saveKey } from "./save-manifest.ts";
 /** The strip under the search: the player's own game to go back to, if there is one. */
 export type DeskLive = { eyebrow: string; title: string; artUrl?: string; route: SiteRoute } | null;
 
@@ -36,7 +37,7 @@ type Props = {
   onSignIn?: () => void;
 };
 
-const DRAWER_KEY = "dojo-deckbuilder-v2:desk-drawer";
+const DRAWER_KEY = saveKey("desk-drawer");
 const readDrawer = (): DeskDrawer => {
   try { const saved = visitStorage.getItem(DRAWER_KEY); if (DESK_DRAWERS.some((drawer) => drawer.id === saved)) return saved as DeskDrawer; } catch { /* storage blocked */ }
   return "play";

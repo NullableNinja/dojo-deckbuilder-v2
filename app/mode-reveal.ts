@@ -5,9 +5,10 @@
 // is never flooded, and the one-line welcome on a revealed mode's first visit.
 import type { ModeAccess } from "./mode-unlocks.ts";
 
+import { saveKey } from "./save-manifest.ts";
 /** The save record (app/save-manifest.ts): progress, so it travels with saves and the cloud and never replays. */
 export const REVEAL_RECORD = "paper-fu-mode-reveals-v1";
-export const REVEAL_KEY = `dojo-deckbuilder-v2:${REVEAL_RECORD}`;
+export const REVEAL_KEY = saveKey(REVEAL_RECORD);
 
 /** `revealed`: modes whose reveal has played or was never owed. `greet`: revealed modes not yet visited. */
 export type RevealRecord = { revealed: string[]; greet: string[] };

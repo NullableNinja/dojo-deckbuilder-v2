@@ -17,7 +17,7 @@ and fun half is `docs/story-mode-v2-scorecard.md` (baseline 32.3 / 100).
 npm run measure:story                       # build to a temp folder, serve it, 5 runs, print the table
 npm run measure:story -- --runs 3           # fewer runs while iterating
 npm run measure:story -- --no-build --dist /tmp/story-dist   # reuse a build (built when the folder is empty)
-npm run measure:story -- --base http://localhost:4800/dojo-deckbuilder-v2/   # an already running server
+npm run measure:story -- --base http://localhost:4800/dojo-deckbuilder/   # an already running server
 npm run measure:story -- --out results.json --verbose        # every run's raw numbers, and every tap as it happens
 ```
 
