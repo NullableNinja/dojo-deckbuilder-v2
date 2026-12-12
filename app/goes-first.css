@@ -17,23 +17,23 @@
 }
 .goes-first.is-you { border-left-color: var(--pf-blue); }
 .goes-first > span {
-  overflow: hidden;
   color: var(--pf-muted);
   font: 800 10px/1.2 var(--pf-mono);
   letter-spacing: .08em;
   text-transform: uppercase;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  text-wrap: balance;
 }
 .goes-first > b {
-  overflow: hidden;
   font: 800 12px/1.2 var(--pf-sans);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  text-wrap: balance;
 }
+
+/* Both lines wrap rather than truncate: the reason is the point. */
 
 /* Phone: the arena rail's right-hand slot (the incoming strike takes it while one is declared). */
 .phone-mat .pm-arena-rail > .goes-first--phone { grid-column: 2; grid-row: 1; justify-self: end; max-width: 100%; pointer-events: none; }
+/* While the opponent thinks, its indicator sits under the note, so the reason stays on screen during their turn. */
+.phone-mat .pm-arena-rail:has(> .goes-first--phone) > .pm-thinking { grid-row: 2; }
 
 /* Desk: a line under the scene plaque and the round seal. */
 .combat-stage-heading > .goes-first--desk { grid-column: 1 / -1; justify-self: start; max-width: 100%; }

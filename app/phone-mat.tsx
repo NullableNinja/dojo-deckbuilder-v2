@@ -219,7 +219,7 @@ function PhoneArena({ game, me, them, incoming, exchange, latest, takeTheHit, th
       {location && <button type="button" className="pm-location" onClick={() => onInspect(location)} aria-label={`Scene: ${location.name}. Read its rule`}><span>Scene</span><b>{location.name}</b></button>}
       {incoming && <IncomingStrike card={incoming} zone={game.pendingChoice?.zone ?? incoming.zone} attackTotal={takeTheHit?.attackTotal} onInspect={onInspect} />}
       {thinking && <span className="pm-thinking"><i /><i /><i /> {thinking}</span>}
-      {!incoming && !thinking && <GoesFirstNote game={game} me={me.id} them={them.id} variant="phone" />}
+      {!incoming && <GoesFirstNote game={game} me={me.id} them={them.id} variant="phone" />}
     </div>
     <div className="pm-zones" aria-hidden="true">{ZONES.map((zone) => <span key={zone} className={hotZone?.includes(zone) || hotZone === "Any" ? "is-hot" : ""}><b>{zone}</b></span>)}</div>
     <PhoneFighter game={game} seat={me} side="player" vfx={vfx} still={still} onInspect={onInspect} />
