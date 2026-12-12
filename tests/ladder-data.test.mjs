@@ -72,7 +72,7 @@ test("plan 3: half floors count as the floor above, owner decisions in data, tod
   assert.equal(config.halfFloors.length, 6);
   assert.deepEqual(config.halfFloors.map((half) => half.after), [0, 1, 2, 3, 4, 5]);
   assert.deepEqual(config.halfFloors.map((half) => half.number), ["1½", "2½", "3½", "4½", "5½", "6½"]);
-  assert.equal(config.floors[0].opponentHp, 12, "Floor 1 opponents −2 HP");
+  assert.equal(config.floors[0].opponentHp, 9, "Floor 1 opponents: 9 HP (docs/ladder-balance.md)");
   assert.equal(config.reputation.opponentHpPerMaxHpGained, 0, "Reputation is off by default (easier band)");
   assert.ok(config.floors.every((floor) => floor.band && floor.boss?.title && config.eliteTwists[floor.eliteTwists]?.length));
   assert.deepEqual(config.infirmary.choices.map((choice) => choice.effects), [

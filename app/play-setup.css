@@ -258,3 +258,8 @@
   }
   @keyframes play-dossier-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 }
+
+/* Outside the layers on purpose: in production the cascade layers can rank components below reset (whose
+   "button { color: inherit }" then wins), which left the selected tab ink on ink. The selected tab's paper-on-ink pair
+   holds whatever the layer order (the order itself is the lead's call; mobile-fix-19). */
+.play-tabs__list button[aria-selected="true"] { color: var(--pf-canvas); }

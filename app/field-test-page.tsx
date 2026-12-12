@@ -268,9 +268,13 @@ function RunLines({ run }: { run: FieldRun }) {
 }
 
 /** Where the stop stands on the walk: its number among the stops this run visits, and how many it visits in all. */
+/** Where the run stands on the floor (or half floor) it is on: "Stop 3 of 7 on this floor", counting only the lane taken. */
 function walkPlace(run: FieldRun, stops: readonly Stop[]) {
+  const here = stops[Math.min(run.stop, stops.length - 1)];
   const visited = (stop: Stop) => !stop.lane || (run.lanes?.[stop.half!] ?? "a") === stop.lane;
-  return { at: stops.slice(0, run.stop + 1).filter(visited).length, of: stops.filter(visited).length };
+  const sameStretch = (stop: Stop) => Boolean(here) && stop.segment === here.segment && (here.segment === "half" ? stop.half === here.half : stop.floor === here.floor);
+  const stretch = stops.map((stop, index) => ({ stop, index })).filter(({ stop }) => visited(stop) && sameStretch(stop));
+  return { at: stretch.filter(({ index }) => index <= run.stop).length, of: stretch.length, half: here?.segment === "half" };
 }
 
 /** A finished run: its ending, what it achieved, the fighter's record, and the commendation it filed. */
@@ -421,7 +425,7 @@ export function FieldTestPage() {
   };
 
   const stops = run ? stopsFor(run) : [];
-  const walk = run ? walkPlace(run, stops) : { at: 0, of: 0 };
+  const walk = run ? walkPlace(run, stops) : { at: 0, of: 0, half: false };
   const fork = run && stop?.kind === "fork" ? forkFor(run) : null;
   const shop = run && stop?.kind === "shop" ? shopFor(run) : null;
   const grudgeKey = run ? `${run.id}:${run.stop}` : "";
@@ -461,7 +465,7 @@ export function FieldTestPage() {
         {!report && !chain.running && run.status === "active" && stop && <>
           {run.stop === 0 && run.bouts.length === 0 && run.buildingNotice && <NoticeSlip title={run.buildingNotice.title} line={run.buildingNotice.line} />}
           <StopHeader run={run} stop={stop} compact={compact} />
-          <span className="field-stop-label">Stop {walk.at} of {walk.of} · {stopLabel(stop)}</span>
+          <span className="field-stop-label">Stop {walk.at} of {walk.of} on this {walk.half ? "half floor" : "floor"} · {stopLabel(stop)}</span>
           {run.notice?.at === run.stop && <p className="field-notice" role="status"><b>{run.notice.title}.</b> {run.notice.text}</p>}
           {stop.kind !== "event" && flavorFor(run) && <p className="field-flavor">{flavorFor(run)}</p>}
           {isFight(stop.kind) && (() => {
