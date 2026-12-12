@@ -4,7 +4,7 @@
 import type { MouseEvent as ReactMouseEvent, ReactNode } from "react";
 import type { CareerSummary } from "./career-summary";
 import { serializeRoute, topLevelRoute, type SiteRoute } from "./routing";
-import { SHELL_TABS, tabCurrent, type ShellTab } from "./site-navigation";
+import { barCurrent, barTabs, type PlacePage } from "./site-navigation";
 import { ShellIcon } from "./shell-icons";
 
 export const DESK_ID = "shell-desk";
@@ -24,27 +24,24 @@ type Props = {
   onNavigate: (route: SiteRoute) => void;
   onDesk: (event: ReactMouseEvent<HTMLButtonElement>) => void;
   onSearch: (event: ReactMouseEvent<HTMLButtonElement>) => void;
-  /** The Clearance Level that opens a tab's page, while it is still sealed for this player (Cards opens at Level 2). */
-  sealedAt?: (page: string) => number | null;
+  /** Whether a tab's page is still closed for this player. A closed tab is never drawn: its stand-in holds the slot. */
+  sealed?: (page: PlacePage) => boolean;
 };
 
-const TAB_ICON: Record<ShellTab, "home" | "story" | "play" | "cards" | "desk"> = { home: "home", story: "story", play: "play", cards: "cards", desk: "desk" };
-
-export function ShellBar({ route, deskOpen, brand, summary, onNavigate, onDesk, onSearch, sealedAt = () => null }: Props) {
+export function ShellBar({ route, deskOpen, brand, summary, onNavigate, onDesk, onSearch, sealed = () => false }: Props) {
+  const tabs = barTabs(sealed);
   return <nav className="shell-bar" aria-label="Main">
     <a className="shell-rail-brand" href={serializeRoute({ page: "home" })} aria-label="Dojo Deckbuilder, Home" onClick={(event) => routeClick(event, () => onNavigate({ page: "home" }))}>{brand}<span><b>DOJO</b><em>DECKBUILDER</em></span></a>
     <button type="button" className="shell-rail-search" onClick={onSearch} aria-keyshortcuts="/ Control+K Meta+K" aria-haspopup="dialog"><ShellIcon name="search" size={18} /><span>Search modes, cards, rules…</span><kbd aria-hidden="true">/</kbd></button>
     <div className="shell-tabs">
-      {SHELL_TABS.map((tab) => {
-        const inner = <><ShellIcon name={TAB_ICON[tab.id]} /><b>{tab.label}</b></>;
+      {tabs.map((tab) => {
+        const inner = <><ShellIcon name={tab.icon} /><b>{tab.label}</b></>;
         if (!tab.page) {
-          const current = tabCurrent(tab.id, route);
+          const current = barCurrent(tabs, tab.id, route);
           return <button type="button" key={tab.id} className={`shell-tab shell-tab--${tab.id}`} onClick={onDesk} aria-haspopup="dialog" aria-expanded={deskOpen} aria-controls={DESK_ID} aria-current={deskOpen ? undefined : current}>{inner}</button>;
         }
         const target = topLevelRoute(tab.page);
-        const seal = sealedAt(tab.page);
-        // A sealed tab still opens: its page explains what unlocks it and how far away that is.
-        return <a key={tab.id} className={`shell-tab shell-tab--${tab.id}`} href={serializeRoute(target)} aria-current={tabCurrent(tab.id, route)} aria-label={seal ? `${tab.label}, sealed until Clearance Level ${seal}` : undefined} onClick={(event) => routeClick(event, () => onNavigate(target))}>{inner}{seal && <span className="shell-tab-seal" aria-hidden="true">LV {seal}</span>}</a>;
+        return <a key={tab.id} className={`shell-tab shell-tab--${tab.id}`} data-tab-page={tab.page} href={serializeRoute(target)} aria-current={barCurrent(tabs, tab.id, route)} onClick={(event) => routeClick(event, () => onNavigate(target))}>{inner}</a>;
       })}
     </div>
     {summary && <ClearanceFoot summary={summary} />}

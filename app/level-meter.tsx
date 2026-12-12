@@ -3,7 +3,7 @@
 // the payroll, with Merit only (paid, not counted toward the level) noted under the bar. Presentation only: the numbers
 // come from engine/collection.mjs progressOf and upcomingMilestones.
 import { economy, type CareerState, type Milestone } from "./career";
-import { rewardLabel } from "./career-labels";
+import { rewardLabel, surpriseLabels } from "./career-labels";
 import { meritOnlyNote } from "./clearance-words";
 import "./level-meter.css";
 import { Term } from "./term";
@@ -13,10 +13,11 @@ const QUARTER_WORDS: Record<number, string> = { 25: "A quarter of the way", 50: 
 /** Where a quarter milestone of `level` sits, in words: "Halfway to Level 8". */
 export const quarterWhere = (level: number, quarter: number) => `${QUARTER_WORDS[quarter] ?? `${quarter}% of the way`} to Level ${level + 1}`;
 
-/** "Halfway to Level 8: 1 Booster Ticket" or "Level 8: The Card Forge opens, ...", in words. */
+/** "Halfway to Level 8: 1 Booster Ticket" or "Level 8: Something new opens, ...", in words. A mode is never named
+ *  before it opens (app/career-labels.ts surpriseLabels). */
 export function milestoneLine(milestone: Milestone) {
   const where = milestone.quarter === null ? `Level ${milestone.level}` : quarterWhere(milestone.level, milestone.quarter);
-  const rewards = milestone.rewards.filter((reward) => !(reward.kind === "unlock-character" && reward.comingSoon)).slice(0, 3).map(rewardLabel);
+  const rewards = surpriseLabels(milestone.rewards.filter((reward) => !(reward.kind === "unlock-character" && reward.comingSoon))).slice(0, 3);
   return `${where}: ${rewards.join(", ")}`;
 }
 
