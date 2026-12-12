@@ -12,7 +12,8 @@
 /** Entitlements this build knows. Anything else in app_metadata is ignored. */
 export const KNOWN_ENTITLEMENTS = ["founder"] as const;
 export type Entitlement = (typeof KNOWN_ENTITLEMENTS)[number];
-export const ENTITLEMENT_KEY = "paper_fu_entitlements";
+/** The app_metadata field (not a storage key) that lists the account's entitlements. */
+export const ENTITLEMENT_FIELD = "paper_fu_entitlements";
 
 /** Image hosts a sign-in photo may come from (Google's profile photos, Discord's avatars). The page's
  *  Content-Security-Policy allows exactly these for images (scripts/app-shell.mjs PICTURE_HOSTS). */
@@ -36,7 +37,7 @@ export function photoFromUser(user: { user_metadata?: Record<string, unknown> } 
 
 /** The entitlements on a user object's app_metadata, limited to the ones this build knows. */
 export function entitlementsFromUser(user: { app_metadata?: Record<string, unknown> } | undefined): Entitlement[] {
-  const listed = user?.app_metadata?.[ENTITLEMENT_KEY];
+  const listed = user?.app_metadata?.[ENTITLEMENT_FIELD];
   if (!Array.isArray(listed)) return [];
   return KNOWN_ENTITLEMENTS.filter((name) => listed.includes(name));
 }

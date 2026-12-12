@@ -4,7 +4,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { ENTITLEMENT_KEY, entitlements, entitlementsFromUser, hasEntitlement, photoFromUser, safePhotoUrl } from "../app/account-identity.ts";
+import { ENTITLEMENT_FIELD, entitlements, entitlementsFromUser, hasEntitlement, photoFromUser, safePhotoUrl } from "../app/account-identity.ts";
 import { COSMETICS, isUnlocked, listedFor, worn } from "../app/cosmetics.ts";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
@@ -22,9 +22,9 @@ test("a sign-in photo is kept only when it is https on a known image host", () =
 });
 
 test("entitlements come only from app_metadata, and only names this build knows", () => {
-  assert.deepEqual(entitlementsFromUser({ app_metadata: { [ENTITLEMENT_KEY]: ["founder", "god-mode"] } }), ["founder"]);
-  assert.deepEqual(entitlementsFromUser({ app_metadata: { [ENTITLEMENT_KEY]: "founder" } }), [], "a string is not a list");
-  assert.deepEqual(entitlementsFromUser({ app_metadata: {}, user_metadata: { [ENTITLEMENT_KEY]: ["founder"] } }), [], "user_metadata is the player's own: never read for this");
+  assert.deepEqual(entitlementsFromUser({ app_metadata: { [ENTITLEMENT_FIELD]: ["founder", "god-mode"] } }), ["founder"]);
+  assert.deepEqual(entitlementsFromUser({ app_metadata: { [ENTITLEMENT_FIELD]: "founder" } }), [], "a string is not a list");
+  assert.deepEqual(entitlementsFromUser({ app_metadata: {}, user_metadata: { [ENTITLEMENT_FIELD]: ["founder"] } }), [], "user_metadata is the player's own: never read for this");
   assert.deepEqual(entitlementsFromUser(undefined), []);
 });
 
