@@ -3,6 +3,11 @@ import secondPrintingCollectible from "../content/editions/second-printing/colle
 import { CANONICAL_RULES } from "./canonical-presentation";
 import { topLevelRoute, type SitePage, type SiteRoute } from "./routing";
 import { SITE_NAVIGATION } from "./site-navigation";
+import { normalizeSearchQuery, SEARCH_GROUP_ORDER, type SearchResult } from "./search-text";
+
+// The light half (normalising a query, result groups) lives in app/search-text.ts, so the shell can use it without
+// this module's card and rule data.
+export { groupSearchResults, normalizeSearchQuery, SEARCH_GROUP_LABELS, SEARCH_GROUP_NOTES, SEARCH_GROUP_ORDER, type SearchResult, type SearchResultType } from "./search-text";
 
 export type CardEntry = {
   id: string;
@@ -51,35 +56,6 @@ type SearchRulesData = {
   houseRules: HouseRule[];
 };
 
-export type SearchResultType = "place" | "card" | "rule" | "glossary" | "ruling" | "house-rule";
-
-export type SearchResult = {
-  type: SearchResultType;
-  title: string;
-  detail: string;
-  body: string;
-  identifier?: string;
-  route: SiteRoute;
-};
-
-export const SEARCH_GROUP_ORDER: SearchResultType[] = ["place", "card", "rule", "glossary", "ruling", "house-rule"];
-export const SEARCH_GROUP_LABELS: Record<SearchResultType, string> = {
-  place: "Places",
-  card: "Cards",
-  rule: "Rules",
-  glossary: "Glossary",
-  ruling: "Official Rulings",
-  "house-rule": "House Rules",
-};
-export const SEARCH_GROUP_NOTES: Record<SearchResultType, string> = {
-  place: "Rooms of the dojo you can open",
-  card: "Fighters, techniques, gear, locations & more",
-  rule: "Canonical chapters and sections from the rulebook",
-  glossary: "Game terms and plain-language definitions",
-  ruling: "Official rulings, clarifications and errata",
-  "house-rule": "Optional variants for extra dojo chaos",
-};
-
 const cardData = cardsJson as unknown as { cards: CardEntry[] };
 const rulesData = CANONICAL_RULES as unknown as SearchRulesData;
 const ruleChapters = rulesData.chapters.filter((chapter) => chapter.number >= 1 && chapter.number <= 16);
@@ -89,9 +65,6 @@ export const ALL_GLOSSARY_ENTRIES = Array.from(
   new Map(rulesData.glossary.map((entry) => [normalizeSearchQuery(entry.term), entry])).values(),
 ).sort((a, b) => a.term.localeCompare(b.term));
 
-export function normalizeSearchQuery(value: string) {
-  return value.normalize("NFKC").trim().replace(/\s+/g, " ").toLocaleLowerCase();
-}
 
 const valueLabel = (value: string | number | null | undefined) => value === null || value === undefined || value === "" ? "—" : String(value);
 
@@ -275,7 +248,4 @@ export function searchDojo(query: string): SearchResult[] {
       || a.title.localeCompare(b.title));
 }
 
-export const groupSearchResults = (results: SearchResult[]) => SEARCH_GROUP_ORDER
-  .map((type) => ({ type, results: results.filter((result) => result.type === type) }))
-  .filter((group) => group.results.length > 0);
 

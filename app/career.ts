@@ -11,8 +11,7 @@
 //   - A corrupt primary is restored from the backup. A record from a newer schema is never overwritten:
 //     the career opens read-only so it can still be exported.
 import packsJson from "../content/packs.json" with { type: "json" };
-import cardsJson from "./data/cards.json" with { type: "json" };
-import secondPrintingCollectible from "../content/editions/second-printing/collectible.json" with { type: "json" };
+import { FIRST_PRINTING_CARDS, SECOND_PRINTING_COLLECTIBLE } from "./card-index.ts";
 import cardStamps from "../content/card-stamps.json" with { type: "json" };
 import { CAREER_SCHEMA, createEconomy } from "../engine/collection.mjs";
 import { readTimesheet } from "../engine/timesheet.mjs";
@@ -213,9 +212,9 @@ export type Economy = {
 /** A finished Corporate Ladder run's commendation. `timesheetSource`: who played its auto bouts (default the one-tap auto-battle); `unpaid`: Keep going unpaid. */
 export type FieldRunFiling = { runId: string; floorsCleared: number; passed: boolean; firstPassWithFighter?: boolean; foughtShare?: number; timesheetSource?: TimesheetSource; unpaid?: boolean };
 
-type CatalogCard = { catalogId: string; deck: string; subtype?: string; zone?: string; name: string };
+type CatalogCard = { catalogId: string; deck: string; subtype?: string; zone?: string; name?: string };
 // The Second Printing is collected too: its cards (keys "SP:" + catalog ID) fill the mirror booster series.
-export const economy = createEconomy(packsJson, [...(cardsJson as unknown as { cards: CatalogCard[] }).cards, ...(secondPrintingCollectible as unknown as { cards: CatalogCard[] }).cards], cardStamps) as Economy;
+export const economy = createEconomy(packsJson, [...FIRST_PRINTING_CARDS, ...SECOND_PRINTING_COLLECTIBLE] as CatalogCard[], cardStamps) as Economy;
 export const TICKET = "booster-ticket";
 export const STUB = "ticket-stub";
 
