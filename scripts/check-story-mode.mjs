@@ -22,6 +22,12 @@ failed ||= v1.errors.length > 0;
 const refs = loadRefs(".");
 const simAt = process.argv.indexOf("--sim");
 const simRuns = simAt >= 0 ? Number(process.argv[simAt + 1]) || 200 : 0;
+/**
+ * A chapter cut from the Classic boards (`"source": "classic"`, scripts/story-classic-plan.mjs: its board and invented
+ * copy first drafts) is held to the same bands from fewer seeds, so a full check stays minutes long; the dice are
+ * measured on the authored chapters.
+ */
+const CLASSIC_SEEDS = 24;
 for (const id of packageIds(".")) {
   const raw = loadPackage(id, ".");
   const checked = checkPackage(raw, refs);
@@ -39,9 +45,12 @@ for (const id of packageIds(".")) {
   const env = { pkg: indexPackage(raw), catalog: loadCatalog(".") };
   const playable = [];
   for (const arc of env.pkg.arcs.values()) for (const chapterId of arc.chapters) {
-    if (!env.pkg.chapters.get(chapterId)?.board) continue;
-    playable.push({ arcId: arc.id, chapterId });
-    const summary = simulateMany(env, { arcId: arc.id, chapterId }, simRuns);
+    const chapter = env.pkg.chapters.get(chapterId);
+    if (!chapter?.board) continue;
+    const classic = chapter.source === "classic";
+    const runs = classic ? Math.min(simRuns, CLASSIC_SEEDS) : simRuns;
+    if (!classic) playable.push({ arcId: arc.id, chapterId });
+    const summary = simulateMany(env, { arcId: arc.id, chapterId }, runs);
     const failures = bandFailures(summary);
     const median = (key) => summary[key].median;
     const percent = (value) => `${Math.round(value * 100)}%`;
@@ -51,7 +60,7 @@ for (const id of packageIds(".")) {
     // With every event set on (a season's pack layered in), the chapter must stay in band too.
     const sets = [...(env.pkg.eventSets?.keys() ?? [])];
     if (sets.length) {
-      const seasonal = bandFailures(simulateMany(env, { arcId: arc.id, chapterId, carry: { eventSets: sets } }, simRuns));
+      const seasonal = bandFailures(simulateMany(env, { arcId: arc.id, chapterId, carry: { eventSets: sets } }, runs));
       for (const failure of seasonal) console.log(`error sim ${id}/${chapterId} with event sets ${sets.join(", ")}: ${failure}.`);
       failed ||= seasonal.length > 0;
     }

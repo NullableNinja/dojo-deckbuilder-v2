@@ -5,7 +5,8 @@
 //     device's layout, bookkeeping and sign-in tokens never leave the device. Heavy records (replays, postcards) stay
 //     in the save file so the cloud copy stays small.
 //   - The career is merged with the career merge: the larger of each counter, the union of cards, foils and stamps.
-//     The cloud copy is the base, so every device ends up with the same career id.
+//     The cloud copy is the base, so every device ends up with the same career id. The wallet merges by its ledger,
+//     booked to this device's ledger source, which never travels in the record.
 //   - Every other record: the copy changed most recently wins (each record has its own change time); a tie goes to
 //     the cloud's copy.
 //   - Nothing is removed by a sync. A record this build does not know (a newer build's) travels on untouched.
@@ -13,7 +14,7 @@
 //   - Writes say which revision they last saw; if another device wrote in between, download, merge and try again.
 //   - Before anything is sent, the save is checked against the database's own rules (app/cloud-save-rules.ts). A
 //     record whose name the database refuses stays on the device instead of blocking the whole save.
-import { CAREER_KEY, crc32, economy, parseStoredRecord } from "./career.ts";
+import { CAREER_KEY, crc32, economy, parseStoredRecord, type CareerState } from "./career.ts";
 import { CAREER_SCHEMA } from "../engine/collection.mjs";
 import { isHeavy, isSynced, recordName, recordSpec } from "./save-manifest.ts";
 import { stampOf, type SaveStamps } from "./save-store.ts";
@@ -55,7 +56,8 @@ export function isCloudSave(value: unknown): value is CloudSave {
   return typeof stamps === "object" && !Array.isArray(stamps) && Object.values(stamps).every((entry) => typeof entry === "string");
 }
 
-const careerRecord = (state: object) => JSON.stringify({ checksum: crc32(JSON.stringify(state)), data: state });
+/** A career as a stored record, without the device's ledger source (each device stamps its own). */
+const careerRecord = ({ ledgerSource: _device, ...state }: CareerState) => JSON.stringify({ checksum: crc32(JSON.stringify(state)), data: state });
 const later = (left: string, right: string) => (Date.parse(left) >= Date.parse(right) ? left : right);
 
 /** True for an intact career record whose schema is newer than this build reads. */
@@ -66,22 +68,25 @@ export function isNewerCareer(text: string | undefined): boolean {
   } catch { return false; }
 }
 
-/** Merge two career records. Either may be missing or unreadable; the readable one wins then. A newer build's career always stays. */
-export function mergeCareerRecords(local: string | undefined, remote: string | undefined): string | undefined {
+/**
+ * Merge two career records. Either may be missing or unreadable; the readable one wins then. A newer build's career
+ * always stays. `ledgerSource`: this device's wallet ledger source, which anything the merge itself pays is booked to.
+ */
+export function mergeCareerRecords(local: string | undefined, remote: string | undefined, ledgerSource?: string): string | undefined {
   if (isNewerCareer(remote)) return remote;
   if (isNewerCareer(local)) return local;
   const mine = parseStoredRecord(local), theirs = parseStoredRecord(remote);
   if (!mine || !theirs) return theirs ? remote : mine ? local : remote ?? local;
-  const merged = economy.mergeCareers(theirs, mine);
+  const merged = careerRecord(economy.mergeCareers(theirs, mine, { source: ledgerSource }));
   // Nothing new on this device: keep the cloud's record exactly, so an unchanged career is never uploaded again.
-  return JSON.stringify(merged) === JSON.stringify(theirs) ? remote : careerRecord(merged);
+  return merged === careerRecord(theirs) ? remote : merged;
 }
 
 /** A record name this build has never heard of (a newer build's record). */
 const unknownRecord = (name: string) => recordSpec(name) === null;
 
 /** Merge this device's save with the cloud's, record by record. Nothing is removed. */
-export function mergeSaves(local: CloudSave, remote: CloudSave | null, now = new Date()): CloudSave {
+export function mergeSaves(local: CloudSave, remote: CloudSave | null, now = new Date(), ledgerSource?: string): CloudSave {
   if (!remote) return { ...local, savedAt: now.toISOString() };
   const keys: Record<string, string> = {}, stamps: SaveStamps = {};
   for (const name of Object.keys(remote.keys).filter(unknownRecord)) {
@@ -92,7 +97,7 @@ export function mergeSaves(local: CloudSave, remote: CloudSave | null, now = new
   for (const name of names) {
     const mine = local.keys[name], theirs = remote.keys[name];
     const mineAt = stampOf(local.stamps, name), theirsAt = stampOf(remote.stamps, name);
-    if (name === CAREER) keys[name] = mergeCareerRecords(mine, theirs)!;
+    if (name === CAREER) keys[name] = mergeCareerRecords(mine, theirs, ledgerSource)!;
     else if (mine === undefined) keys[name] = theirs;
     else if (theirs === undefined) keys[name] = mine;
     // A tie (two copies with no change time) goes to the cloud's copy, so every device settles on the same one
@@ -122,6 +127,8 @@ export type SyncDevice = {
   read(): { records: Record<string, string>; stamps: SaveStamps };
   /** Write merged records on this device (the career through the career store). */
   apply(records: Record<string, string>, stamps: SaveStamps): void;
+  /** This device's wallet ledger source (the career store's), so what a merge pays is booked to this device. */
+  ledgerSource?(): string;
 };
 
 /** One sync: download, merge, write here, upload; on a conflict, start again (up to `attempts` times). */
@@ -133,7 +140,7 @@ export async function syncOnce(backend: CloudBackend, device: SyncDevice, { atte
     const remoteSave = remote && isCloudSave(remote.save) ? remote.save : null;
     const { records, stamps } = device.read();
     if (isNewerCareer(records[CAREER]) || isNewerCareer(remoteSave?.keys[CAREER])) return { status: "outdated", applied: [...applied] };
-    const merged = mergeSaves(cloudSaveOf(records, stamps, now()), remoteSave, now());
+    const merged = mergeSaves(cloudSaveOf(records, stamps, now()), remoteSave, now(), device.ledgerSource?.());
     const changes = recordsToApply(records, merged);
     if (Object.keys(changes).length) {
       device.apply(changes, merged.stamps);

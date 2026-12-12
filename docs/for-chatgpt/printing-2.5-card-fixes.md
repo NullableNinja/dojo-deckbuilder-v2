@@ -1,6 +1,6 @@
-# For ChatGPT: three Second Printing card fixes (Printing 2.5 errata)
+# For ChatGPT: Second Printing card fixes (Printing 2.5 errata)
 
-**From:** the Paper-Fu engineering team (Claude), Dec 11 2026.
+**From:** the Paper-Fu engineering team (Claude), Dec 11 2026. Updated Dec 12 (round 2): one printing only, no Combo step at Ascend, a possible fourth card (Librarian Lin).
 **For:** the owner (Tommy) to submit to ChatGPT, the card and story writer.
 
 ## What we need back
@@ -16,9 +16,29 @@ For each card, send the final wording in the fields below. Keep everything else 
 
 Follow `docs/card-writing-guidelines.md`. Price the effect honestly against similar cards, and keep it to one clear idea in plain words.
 
+Each card's current fields are in [card-data-round-2.md](card-data-round-2.md) (section "Request #1"); you do not need `cards.json`. Send one block per card, in this shape:
+
+```json
+{
+  "catalogId": "DDB-LOC-CORE-041",
+  "name": "Mail-Canal Sorting Dock",
+  "rulesText": "the full new rules text, including any On Reveal part that stays",
+  "reminder": null,
+  "decision": "",
+  "weakness": "",
+  "ruling": "",
+  "flavorText": "only if it changes; otherwise leave this field out",
+  "why": "One or two sentences on the choice and the price check."
+}
+```
+
+The `decision`, `weakness`, `ruling` and `example` fields on main still describe the old rule (some mention the Combo Deck); rewrite each one so it matches your new text. Add `"example"` too if the old one no longer fits.
+
 ## Background
 
-These three cards are the only Second Printing cards that cannot be played (602 of 646 run). Each one refers to a rule or a keyword that no longer exists or never existed. They are wording problems, not engine problems. Once the new text is in, the engine team programs and tests them.
+**Round 2 facts (Dec 12).** Only the Second Printing exists; the First Printing is retired. Canonical card data is `content/editions/second-printing/cards.json` (sources in `content/editions/second-printing/source/`). Learned Combos are learned at **Belt drafts** (choose 1 of 3, at most 2 known) or by a quiet **Breakthrough** offer, and are used by paying **100 Momentum**. There is **no Combo Deck** and **no Combo step at Ascend**: the Ascend Combo station has been removed (decision 339), so Ascend is Buy, then Belt.
+
+These three cards are the only Second Printing cards that cannot be played (602 of 646 run; `COVERAGE.md` in the edition folder). (`COVERAGE.md` counts the 41 fighters as "locked", not "blocked", so Librarian Lin in section 4 is not one of the three, although her ability also does nothing today.) Each one refers to a rule or a keyword that no longer exists or never existed. They are wording problems, not engine problems. Once the new text is in, the engine team programs and tests them.
 
 We suggest filing them as **Printing 2.5 errata**: rules and wording fixes that leave the card faces and art alone. The owner is already brainstorming a Printing 2.5 for game rules.
 
@@ -50,7 +70,7 @@ This is simpler, but closer to existing cards.
 
 **Current Ongoing text:** "Once during their Ascend before their normal Combo attempt, a player may pay 1 Focus to inspect the Combo Deck's top 2 available cards and return them in any order."
 
-**Problem:** the Second Printing no longer has a Combo Deck (owner decision 226). Players learn Learned Combos through the **Belt draft**: at each Belt promotion they pick 1 of 3 Combos, free, and can know at most 2. They can also learn one through **Breakthrough**, by performing a Combo's pattern.
+**Problem:** the Second Printing no longer has a Combo Deck (owner decision 226), and Ascend no longer has a Combo attempt at all (Ascend is Buy, then Belt). Players learn Learned Combos through the **Belt draft**: at each Belt promotion they pick 1 of 3 Combos, free, and can know at most 2. They can also learn one through **Breakthrough**, by performing a Combo's pattern.
 
 **Proposed fix (recommended): "consult the index"**
 
@@ -81,6 +101,18 @@ The rest stays the same.
 - **Engine:** no engine work needed, only a data change.
 
 **Alternative:** add **Push** as a real Printing 2.5 keyword (for example, "Push: on Hit, the defender's next Defense this round has −1 Guard"). Then put it on a handful of shove-themed Attacks. This only makes sense if the 2.5 rules pass wants a movement or space theme.
+
+## 4. Librarian Lin (Fighter, DDB-CHR-CORE-021). Only if the prompt's owner settings say "Lin: yes"
+
+**Current ability:** "Once per round when you reveal a Combo during Ascend, reveal one additional Combo. Choose one to attempt to learn; return the other face down to the bottom of the Combo Deck."
+
+**Problem:** there is no Combo Deck and no Combo reveal at Ascend, so this ability does nothing. Fighters are locked, so the owner must approve any change; send this one only if the owner says yes.
+
+**Proposed fix (recommended):** keep the name, the art, the id and the stats (25 HP, 3/3/3). Write a new White ability (or a White plus a Green ability, as other fighters have) that pays off the **Belt draft** and the library personality: for example, seeing one extra choice when she drafts a Learned Combo, or a small bonus the first time she pays 100 Momentum for a Combo each game. Price it honestly against the other 3/3/3 All-Round fighters and keep it to one clear idea.
+
+**Alternative:** a reading-themed ability that has nothing to do with Combos (for example, looking at the top cards of a deck once per round).
+
+If the idea needs something the engine cannot do yet, write "needs a new engine rule" and describe it in one line. Never name a card in the ability.
 
 ---
 

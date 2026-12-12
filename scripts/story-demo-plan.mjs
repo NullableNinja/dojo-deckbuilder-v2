@@ -200,7 +200,7 @@ const bento = {
 
 export const DEMO = {
   package: {
-    id: "act-one-invoices", title: "Act One: The Invoices", version: "0.1.0", schemaVersion: 1,
+    id: "act-one-invoices", title: "Every Fighter's Testimony", version: "0.1.0", schemaVersion: 1,
     saga: { acts: ["I"], arcs: ["arc-parry", "arc-bento"] },
     credits: "Cut from the Act I campaign scripts (content/story/campaigns). Events, perks and Desk Items: first drafts for the owner.",
     aliases: { PARRY: "DDB-CHR-CORE-001", GRAMMA: "DDB-CHR-CORE-014", BENTO: "DDB-CHR-CORE-023", STEVE: "DDB-CHR-CORE-033" },

@@ -68,13 +68,27 @@ export function queueLaunch(request: LaunchRequest) {
   window.dispatchEvent(new Event(LAUNCH_EVENT));
 }
 
-/** The queued request without taking it (safe in a React state initializer, which may run twice). */
+const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);
+
+/** Whether a stored request has the shape #play starts from (a damaged or hand-edited record does not). */
+export function isLaunchRequest(value: unknown): value is LaunchRequest {
+  return isRecord(value) && typeof value.fighterId === "string" && typeof value.opponentId === "string" && Number.isFinite(value.seed)
+    && isRecord(value.table) && typeof value.difficulty === "string" && isRecord(value.event) && typeof value.event.kind === "string";
+}
+
+/**
+ * The queued request without taking it (safe in a React state initializer, which may run twice). A request this build
+ * cannot read is dropped and cleared, so #play opens as usual and a reload does not meet it again.
+ */
 export function peekLaunch(): LaunchRequest | null {
-  try {
-    const raw = visitStorage.getItem(KEY);
-    if (raw) return JSON.parse(raw) as LaunchRequest;
-  } catch { /* storage blocked: fall back to memory */ }
-  return memory;
+  let raw: string | null = null;
+  try { raw = visitStorage.getItem(KEY); } catch { /* storage blocked: fall back to memory */ }
+  if (!raw) return memory;
+  let parsed: unknown = null;
+  try { parsed = JSON.parse(raw); } catch { /* unreadable: dropped below */ }
+  if (isLaunchRequest(parsed)) return parsed;
+  clearLaunch();
+  return null;
 }
 
 /** Forget the queued request once it has started. */

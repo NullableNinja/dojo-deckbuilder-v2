@@ -1812,7 +1812,6 @@
 .playtest-shell--live .fighter-panel.is-enemy .fighter-xp-meter { grid-area: xp; height: 42px; min-height: 42px; align-self: stretch; }
 .playtest-shell--live .fighter-xp-meter { width: 62%; justify-self: start; }
 .playtest-shell--live .fighter-panel.is-enemy .fighter-xp-meter { width: 100%; justify-self: stretch; }
-.playtest-shell--live .fighter-combo-launch { grid-area: xp; z-index: var(--layer-card); width: 35%; min-width: 0; height: 42px; min-height: 42px; align-self: stretch; justify-self: end; overflow: hidden; }
 .playtest-shell--live .fighter-ability,
 .playtest-shell--live .fighter-panel.is-enemy .fighter-ability { grid-area: ability; min-width: 0; min-height: 0; max-height: 100%; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 
@@ -1971,13 +1970,10 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 .playtest-shell--live .ascend-guide li small { font-size: 8px; }
 .playtest-shell--live .ascend-desk-body { width: 100%; min-width: 0; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 14px 16px 18px; scrollbar-width: thin; background: linear-gradient(rgba(255,255,255,.018), rgba(255,255,255,.018)), repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 6px); }
 .playtest-shell--live .ascend-market,
-.playtest-shell--live .ascend-combo,
 .playtest-shell--live .ascend-belt { width: 100%; min-width: 0; min-height: 100%; }
-.playtest-shell--live .ascend-market > header,
-.playtest-shell--live .ascend-combo > header { min-width: 0; min-height: 54px; display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 10px; }
+.playtest-shell--live .ascend-market > header { min-width: 0; min-height: 54px; display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 10px; }
 .playtest-shell--live .ascend-market > header > * { min-width: 0; }
 .playtest-shell--live .ascend-market > header h3,
-.playtest-shell--live .ascend-combo > header h3,
 .playtest-shell--live .ascend-belt > h3 { margin: 2px 0 0; color: #fff; font-size: 24px; }
 .playtest-shell--live .ascend-market > header p,
 .playtest-shell--live .ascend-belt > p { color: #c8d7cc; font-size: 11.5px; line-height: 1.35; }
@@ -1988,10 +1984,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 .playtest-shell--live .ascend-market-grid .play-card-fallback small { font-size: 11px; line-height: 1.3; -webkit-line-clamp: 5; }
 .playtest-shell--live .ascend-market-grid .play-card-meta b,
 .playtest-shell--live .ascend-market-grid .play-card-meta strong { font-size: 12px; }
-.playtest-shell--live .ascend-combo .combo-offer { min-height: 360px; display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 18px; align-items: stretch; }
-.playtest-shell--live .ascend-combo .combo-offer > div h3 { font-size: 27px; }
-.playtest-shell--live .ascend-combo .combo-offer > div p { font-size: 13px; line-height: 1.45; -webkit-line-clamp: 8; }
-.playtest-shell--live .ascend-combo .learned-combos { margin-top: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .playtest-shell--live .ascend-belt .belt-track { margin: 14px 0; }
 .playtest-shell--live .ascend-belt .belt-track span { width: 30px; height: 30px; font-size: 10px; }
 .playtest-shell--live .ascend-belt .belt-ledger-list { max-height: 360px; overflow: auto; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding-right: 5px; }
@@ -2059,10 +2051,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 }
 
 /* Final hand/Combo/footer invariants --------------------------------------- */
-.playtest-shell--live .fighter-combo-launch { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 1fr; align-items: center; gap: 7px; padding: 0 8px; overflow: hidden; border: 1px solid rgba(230, 205, 143, .54); border-radius: 6px 2px 7px 3px; color: #f7efd7; background: linear-gradient(160deg, rgba(38, 82, 63, .98), rgba(18, 49, 37, .98)); box-shadow: inset 0 0 0 1px rgba(7, 24, 17, .35); line-height: 1; }
-.playtest-shell--live .fighter-combo-launch > span { min-width: 0; overflow: hidden; color: #f0d36d; font-size: 8px; font-weight: 950; letter-spacing: .045em; text-overflow: ellipsis; white-space: nowrap; }
-.playtest-shell--live .fighter-combo-launch > b { margin: 0; color: #fff8df; font-size: 14px; line-height: 1; white-space: nowrap; }
-.playtest-shell--live .fighter-combo-launch > small { display: none; }
 .playtest-shell--live .ascend-desk-footer .ascend-guide-actions { margin-left: auto; display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
 .playtest-shell--live .ascend-desk-footer .ascend-guide-actions > div { min-height: 42px; height: 42px; display: flex; flex-direction: row; align-items: center; gap: 0; }
 .playtest-shell--live .ascend-desk-footer .ascend-guide-actions > div > small { display: none; }
@@ -2083,12 +2071,10 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
   .playtest-shell--live .ascend-desk-balance { display: none; }
   .playtest-shell--live .ascend-guide ol { grid-template-columns: 1fr; height: auto; }
   .playtest-shell--live .ascend-guide li:not(.is-current) { display: none; }
-  .playtest-shell--live .ascend-combo .combo-offer { grid-template-columns: 1fr; }
   .playtest-shell--live .ascend-belt .belt-ledger-list { grid-template-columns: 1fr; }
 }
 
 /* Card taxonomy in dark mode uses the semantic tokens (guard / violet / brass), never ad-hoc greens. */
-:root[data-theme="dark"] .combo-limit,
 :root[data-theme="dark"] .playtest-vfx-banner--combo { background: color-mix(in srgb, var(--pf-violet) 45%, var(--pf-board-charcoal)); }
 :root[data-theme="dark"] .ascend-market-grid .play-card--defense { --market-type-accent: var(--pf-guard); }
 :root[data-theme="dark"] .ascend-market-grid .play-card--kata,
@@ -2241,10 +2227,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 }
 .playtest-shell--live .contextual-coach-slip > span { color: var(--mat-green); }
 .playtest-shell--live .live-mat-play--stage .mat-lane { border-color: rgba(64,91,176,.36); background: rgba(255,253,247,.55); }
-.playtest-shell--live .fighter-combo-launch {
-  border-color: rgba(156,174,255,.55);
-  background: linear-gradient(160deg, #405bb0, #2f4385);
-}
 
 :root[data-theme="dark"] .site-frame:has(.playtest-shell--live) {
   background:
@@ -2305,7 +2287,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 :root[data-theme="dark"] .playtest-shell--live .play-card { border-color: #596783; background: #1b2130; }
 :root[data-theme="dark"] .playtest-shell--live .play-card-main { color: #edf0f8; background: #252b3b; }
 :root[data-theme="dark"] .playtest-shell--live .play-card-meta { color: #edf0f8; border-color: #596783; background: #303747; }
-:root[data-theme="dark"] .playtest-shell--live .fighter-combo-launch { background: linear-gradient(160deg, #405bb0, #2f4385); }
 
 /* HUD and inspector remnants caught by the final cascade audit. */
 .playtest-shell--live .playtest-topbar.battle-versus-hud {
@@ -2418,7 +2399,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 .playtest-shell--live .play-card--attack .play-card-kind { background: var(--pf-action); }
 .playtest-shell--live .play-card--defense .play-card-kind { background: var(--pf-guard); }
 .playtest-shell--live .play-card--combo .play-card-kind { background: var(--pf-violet); }
-.playtest-shell--live .fighter-combo-launch { color: var(--pf-surface-raised); border-color: var(--pf-brass); background: var(--mat-plate); }
 
 /* Equipment dockets are closed until invited open. The tab and its paper slips
    travel as one object so the loadout feels like a physical pull-out file. */
@@ -2524,7 +2504,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 :root[data-theme="dark"] .playtest-shell--live .play-card { color: var(--pf-ink); border-color: var(--pf-line-strong); background: var(--pf-surface-raised); }
 :root[data-theme="dark"] .playtest-shell--live .play-card-main { color: var(--pf-ink); background: var(--pf-surface-raised); }
 :root[data-theme="dark"] .playtest-shell--live .play-card-meta { color: var(--pf-ink); border-color: var(--pf-line); background: var(--pf-surface-dim); }
-:root[data-theme="dark"] .playtest-shell--live .fighter-combo-launch { color: var(--pf-surface-raised); background: var(--mat-plate); }
 
 /* ========================================================================
    PAPER-FU PLAYMAT / ASCEND AUTHORITY
@@ -2542,15 +2521,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 .playtest-shell--live .fighter-focus-seal svg { stroke: var(--pf-brass) !important; }
 .playtest-shell--live .fighter-focus-seal small { color: var(--pf-ink-soft) !important; }
 
-.playtest-shell--live .fighter-combo-launch {
-  color: var(--pf-ink) !important;
-  border: 1px solid var(--pf-violet) !important;
-  border-left-width: 5px !important;
-  background: color-mix(in srgb, var(--pf-violet) 13%, var(--pf-surface-raised)) !important;
-  box-shadow: 3px 4px 0 color-mix(in srgb, var(--pf-violet) 42%, transparent) !important;
-}
-.playtest-shell--live .fighter-combo-launch > span { color: var(--pf-violet) !important; }
-.playtest-shell--live .fighter-combo-launch > b { color: var(--pf-ink) !important; }
 
 /* A docket is a real pull-out surface. The old prototype hid its contents
    with display:none and then kept the parent at a 40px fixed height. */
@@ -2579,7 +2549,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 .playtest-shell--live .ascend-desk-header { border-bottom-color: var(--pf-line); }
 .playtest-shell--live .ascend-desk-header h2,
 .playtest-shell--live .ascend-market > header h3,
-.playtest-shell--live .ascend-combo > header h3,
 .playtest-shell--live .ascend-belt > h3 { color: var(--pf-ink); }
 .playtest-shell--live .ascend-desk-header p,
 .playtest-shell--live .ascend-market > header p,
@@ -2648,7 +2617,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 }
 
 :root[data-theme="dark"] .playtest-shell--live .fighter-focus-seal,
-:root[data-theme="dark"] .playtest-shell--live .fighter-combo-launch,
 :root[data-theme="dark"] .playtest-shell--live .ascend-desk,
 :root[data-theme="dark"] .playtest-shell--live .ascend-desk-header,
 :root[data-theme="dark"] .playtest-shell--live .ascend-guide,
@@ -2892,14 +2860,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 }
 .playtest-shell--live .fighter-panel.is-enemy .fighter-ability { border-right-color: var(--pf-brass) !important; border-left-color: transparent !important; }
 .playtest-shell--live .fighter-ability b { color: var(--pf-brass) !important; }
-.playtest-shell--live .fighter-combo-launch {
-  color: var(--mat-ink) !important;
-  border-color: var(--pf-violet) !important;
-  background: color-mix(in srgb, var(--pf-violet) 13%, var(--mat-raised)) !important;
-  box-shadow: 3px 4px 0 color-mix(in srgb, var(--pf-violet) 42%, transparent) !important;
-}
-.playtest-shell--live .fighter-combo-launch > span { color: var(--pf-violet) !important; }
-.playtest-shell--live .fighter-combo-launch > b { color: var(--mat-ink) !important; }
 
 /* Combat stage: paper lanes inside an ash board, with only the active zone
    allowed to shout. */
@@ -2950,7 +2910,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 .playtest-shell--live .ascend-guide li { color: var(--mat-ink-soft) !important; border-color: var(--mat-line) !important; background: var(--mat-raised) !important; }
 .playtest-shell--live .ascend-guide li.is-current { color: var(--mat-ink) !important; border-color: var(--pf-brass) !important; background: color-mix(in srgb, var(--pf-brass) 12%, var(--mat-raised)) !important; box-shadow: inset 0 -3px 0 var(--pf-brass) !important; }
 .playtest-shell--live .ascend-market > header h3,
-.playtest-shell--live .ascend-combo > header h3,
 .playtest-shell--live .ascend-belt > h3,
 .playtest-shell--live .ascend-desk-header h2 { color: var(--mat-ink) !important; }
 .playtest-shell--live .ascend-market > header p,
@@ -3156,9 +3115,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
    reference the viewport instead of an unscrolled overflow wrapper. */
 .site-frame:has(.playtest-shell--live) { overflow: visible !important; }
 
-.playtest-shell--live .fighter-combo-launch.is-pulsing {
-  animation: ddb-local-filing-pulse 620ms cubic-bezier(.18,.84,.28,1) both;
-}
 
 .playtest-shell--live .mat-lane-cards > p { color: var(--mat-ink-soft) !important; }
 
@@ -3638,7 +3594,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .playtest-shell--live .fighter-combo-launch.is-pulsing,
   .playtest-shell--live .playtest-belt-promotion { animation: none !important; }
 }
 
@@ -4043,11 +3998,10 @@ body:has(> .scene-reveal) .playtest-shell--live > .playtest-vfx-layer { display:
 /* Info slips under the standee: paper on the stage. */
 .playtest-shell.mat-v3 .fighter-stats.fighter-stats--combat > b,
 .playtest-shell.mat-v3 .fighter-focus-seal,
-.playtest-shell.mat-v3 .fighter-xp-meter,
-.playtest-shell.mat-v3 .fighter-combo-launch {
+.playtest-shell.mat-v3 .fighter-xp-meter {
   border: 2px solid var(--stage-ink-deep) !important; color: #17263a !important; background: var(--stage-cream) !important; box-shadow: 3px 3px 0 var(--stage-ink-deep) !important;
 }
-.playtest-shell.mat-v3 .fighter-stats.fighter-stats--combat > b * , .playtest-shell.mat-v3 .fighter-focus-seal *, .playtest-shell.mat-v3 .fighter-xp-meter *, .playtest-shell.mat-v3 .fighter-combo-launch * { color: inherit !important; }
+.playtest-shell.mat-v3 .fighter-stats.fighter-stats--combat > b * , .playtest-shell.mat-v3 .fighter-focus-seal *, .playtest-shell.mat-v3 .fighter-xp-meter * { color: inherit !important; }
 .playtest-shell.mat-v3 .fighter-focus-seal { background: #f0dca9 !important; }
 .playtest-shell.mat-v3 .fighter-status-tray span { border: 2px solid var(--stage-ink-deep) !important; color: var(--stage-cream) !important; background: rgba(5, 13, 23, .6) !important; }
 .playtest-shell.mat-v3 .fighter-ability { border: 0 !important; border-left: 4px solid var(--pf-action) !important; border-radius: 4px !important; color: var(--stage-cream) !important; background: rgba(5, 13, 23, .6) !important; backdrop-filter: blur(3px); }
@@ -4171,7 +4125,6 @@ body:has(> .scene-reveal) .playtest-shell--live > .playtest-vfx-layer { display:
   .playtest-shell.mat-v3 .fighter-stats.fighter-stats--combat > b small { display: none !important; }
   .playtest-shell.mat-v3 .fighter-resource-strip { grid-template-columns: minmax(0, 1fr) auto !important; gap: 4px !important; }
   .playtest-shell.mat-v3 .fighter-xp-meter small { display: none !important; }
-  .playtest-shell.mat-v3 .fighter-combo-launch { display: none !important; }
   .mat-stage-floor { top: 205px; bottom: auto; height: 72px; }
   .mat-stage-curtain { bottom: auto; height: 250px; width: 12px; }
 
@@ -4497,10 +4450,8 @@ body:has(> .scene-reveal) .playtest-shell--live > .playtest-vfx-layer { display:
 /* The shop floor */
 .playtest-shell.mat-v3 .ascend-desk-body { background: transparent !important; }
 .playtest-shell.mat-v3 .ascend-market > header .eyebrow,
-.playtest-shell.mat-v3 .ascend-belt > .eyebrow,
-.playtest-shell.mat-v3 .ascend-combo .eyebrow { color: color-mix(in srgb, var(--pf-action) 70%, #fffaf0) !important; }
+.playtest-shell.mat-v3 .ascend-belt > .eyebrow { color: color-mix(in srgb, var(--pf-action) 70%, #fffaf0) !important; }
 .playtest-shell.mat-v3 .ascend-market > header h3,
-.playtest-shell.mat-v3 .ascend-combo > header h3,
 .playtest-shell.mat-v3 .ascend-belt > h3 {
   color: var(--shop-cream) !important;
   font-family: var(--pf-display) !important;

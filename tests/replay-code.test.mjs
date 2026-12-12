@@ -37,7 +37,8 @@ test("a finished match round-trips through a replay code to the same result", as
 });
 
 test("a career card pool is carried through the code", async () => {
-  const pool = (await import("../app/data/cards.json", { with: { type: "json" } })).default.cards.filter((card) => ["Technique Deck", "Item Deck"].includes(card.deck)).slice(0, 160).map((card) => card.catalogId).sort();
+  const pool = (await import("../content/editions/second-printing/runtime.json", { with: { type: "json" } })).default.cards.filter((card) => ["Technique", "Item"].includes(card.cardType)).slice(0, 160).map((card) => card.catalogId).sort();
+  assert.equal(pool.length, 160);
   // A Second Printing table deals every card that runs, so the pool rides on the save as data: the code still packs it.
   const session = playOut(12);
   const saved = session.save();

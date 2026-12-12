@@ -5,21 +5,22 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { createEconomy } from "../engine/collection.mjs";
+import { loadEconomyInputs } from "../scripts/economy-inputs.mjs";
 import { CAREER_BACKUP_KEY, CAREER_KEY, createCareerStore, crc32, decodeCardSet, encodeCardSet, exportCode, parseCode } from "../app/career.ts";
 
-const readJson = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
-const packs = readJson("../content/packs.json");
-const cards = readJson("../app/data/cards.json").cards;
-const economy = createEconomy(packs, cards);
+// The economy as the app builds it: the fighters, the Second Printing's Boss Profiles and collectible cards, the series.
+const { packs, cards, options } = loadEconomyInputs();
+const economy = createEconomy(packs, cards, null, options);
 const earn = packs.earnRules;
 const TICKET = "booster-ticket";
 const STUB = "ticket-stub";
 const fresh = (rngSeed = 7) => economy.newCareer({ profileId: `profile-${rngSeed}`, createdAt: "2026-11-27T09:00:00Z", rngSeed });
 const level = (n) => packs.levelTrack.levels.find((entry) => entry.level === n);
 const ticketsAt = (n) => level(n).rewards.filter((reward) => reward.kind === TICKET).reduce((sum, reward) => sum + (reward.count ?? 1), 0);
-const firstBooster = packs.packs.find((pack) => pack.kind === "booster" && economy.seriesStatus(fresh()).find((series) => series.id === pack.id).unlocked);
-const lockedBooster = packs.packs.find((pack) => pack.kind === "booster" && !economy.seriesStatus(fresh()).find((series) => series.id === pack.id).unlocked);
-const kit = packs.packs.find((pack) => pack.grant === "retired");
+const firstBooster = economy.boosters.find((pack) => economy.seriesStatus(fresh()).find((series) => series.id === pack.id).unlocked);
+const lockedBooster = economy.boosters.find((pack) => !economy.seriesStatus(fresh()).find((series) => series.id === pack.id).unlocked);
+/** A retired Starter Kit: migration data now (content/editions/second-printing/migration.json), plain catalog IDs. */
+const kit = options.migration.retiredKits[0];
 /** The fighter a series pays on completion (its completionRewards list). */
 const seriesFighter = (pack) => pack.completionRewards.find((reward) => reward.kind === "unlock-character");
 const withTickets = (state, count) => ({ ...state, wallet: { ...state.wallet, [TICKET]: count } });
@@ -46,12 +47,12 @@ test("Starter Kits are retired: none is offered, and a kit an older career chose
   assert.equal("pendingKitChoices" in economy, false);
   const chose = { ...fresh(), starterKits: [kit.id] };
   assert.deepEqual(economy.ownedCards(chose), economy.ownedCards(fresh()), "the kit's list is read by the migration only");
-  assert.equal(economy.unlockSource(kit.cards[0].catalogId).kind, "standard", "a retired kit is nobody's source");
+  assert.equal(economy.unlockSource(kit.cards[0]).kind, "standard", "a retired kit is nobody's source");
   for (const series of economy.seriesStatus(chose)) assert.ok(!series.id.startsWith("kit-"), series.id);
 });
 
 test("unlockEverything owns every card, Character and Boss and pays nothing", () => {
-  const open = createEconomy({ ...packs, unlockEverything: true }, cards);
+  const open = createEconomy({ ...packs, unlockEverything: true }, cards, null, options);
   const state = open.newCareer({ profileId: "x", createdAt: "x", rngSeed: 1 });
   assert.equal(open.ownedCards(state).size, cards.filter((card) => packs.collection.collectibleDecks.includes(card.deck)).length);
   assert.equal(open.unlockedRoster(state).characters.size, cards.filter((card) => card.deck === packs.unlockables.characters.deck).length);
@@ -111,7 +112,7 @@ test("a booster needs a ticket and an unlocked, unfinished series", () => {
 });
 
 test("once every booster card is owned, tickets turn into Merit (foils come from Foil Sheets, never tickets)", () => {
-  const boosterIds = packs.packs.filter((pack) => pack.kind === "booster").flatMap((pack) => pack.cards.map((card) => card.catalogId));
+  const boosterIds = economy.boosters.flatMap((pack) => pack.cards.map((card) => card.catalogId));
   const settled = economy.settle({ ...fresh(), opened: boosterIds, wallet: { [TICKET]: 2, [STUB]: 0 } });
   assert.equal(settled.state.wallet[TICKET], 0);
   assert.ok(settled.report.ticketsConverted >= 2);
@@ -235,7 +236,7 @@ test("importing merges and never loses progress", () => {
   const merged = economy.mergeCareers(local, other);
   for (const id of [...economy.ownedCards(local), ...economy.ownedCards(other)]) assert.ok(economy.ownedCards(merged).has(id));
   assert.equal(merged.merit, Math.max(local.merit, other.merit));
-  assert.equal(merged.wallet[TICKET], local.wallet[TICKET] + other.wallet[TICKET], "different profiles add wallets");
+  assert.equal(merged.wallet[TICKET], local.wallet[TICKET] + other.wallet[TICKET] - ticketsAt(1), "different profiles add wallets; the starter grant they share counts once");
   const self = economy.mergeCareers(local, local);
   assert.deepEqual(self.wallet, local.wallet, "the same profile keeps the larger of each currency");
   assert.deepEqual(self.opened, local.opened);
@@ -432,7 +433,7 @@ test("only collectible cards can be claimed", () => {
 // ---- Foils --------------------------------------------------------------------------------
 
 test("booster cards can arrive foil, from the pack's own seed, without changing which cards are in it", () => {
-  const booster = packs.packs.find((pack) => pack.kind === "booster" && economy.seriesStatus(fresh()).find((series) => series.id === pack.id)?.unlocked);
+  const booster = economy.boosters.find((pack) => economy.seriesStatus(fresh()).find((series) => series.id === pack.id)?.unlocked);
   let state = withTickets(fresh(), 40);
   let foils = 0, cards = 0;
   for (let pack = 0; pack < 8 && !economy.boosterBlocker(state, booster.id); pack += 1) {
@@ -450,9 +451,9 @@ test("booster cards can arrive foil, from the pack's own seed, without changing 
 
 test("ticket use: packs while a series is open, wait once they are all finished, Merit when every card is owned", () => {
   assert.equal(economy.ticketUse(fresh()), "packs");
-  const boosterIds = packs.packs.filter((pack) => pack.kind === "booster").flatMap((pack) => pack.cards.map((card) => card.catalogId));
+  const boosterIds = economy.boosters.flatMap((pack) => pack.cards.map((card) => card.catalogId));
   const firstSeries = economy.seriesStatus(fresh()).filter((entry) => entry.unlocked).map((entry) => entry.id);
-  const openIds = packs.packs.filter((pack) => firstSeries.includes(pack.id)).flatMap((pack) => pack.cards.map((card) => card.catalogId));
+  const openIds = economy.boosters.filter((pack) => firstSeries.includes(pack.id)).flatMap((pack) => pack.cards.map((card) => card.catalogId));
   assert.equal(economy.ticketUse({ ...fresh(), opened: openIds }), "wait");
   assert.equal(economy.ticketUse({ ...fresh(), opened: boosterIds }), "merit");
   const tally = economy.foilTally({ ...fresh(), opened: boosterIds, foils: boosterIds });
@@ -523,25 +524,27 @@ test("finishing a fighter's campaign awards that fighter's foil once, cosmetic o
   assert.equal(store.get().state.merit, before.merit, "no Merit, tickets or stats come with it");
 });
 
-test("each booster series has a Second Printing mirror: the same cards redesigned, opening at its original's level (the switch is on)", async () => {
-  const collectible = JSON.parse(readFileSync(new URL("../content/editions/second-printing/collectible.json", import.meta.url), "utf8")).cards;
-  const both = createEconomy(packs, [...cards, ...collectible]);
-  const mirror = both.boosters.find((pack) => pack.id === "iron-wall-second-printing");
-  const original = both.boosters.find((pack) => pack.id === "iron-wall");
-  assert.ok(mirror && mirror.edition === "second-printing");
-  assert.deepEqual(mirror.cards.map((entry) => entry.catalogId), original.cards.map((entry) => `SP:${entry.catalogId}`).filter((key) => collectible.some((card) => card.catalogId === key)));
-  const fresh = both.newCareer({ profileId: "sp", createdAt: "2026-12-04T00:00:00Z", rngSeed: 9 });
-  const status = (state) => both.seriesStatus(state).find((series) => series.id === mirror.id);
-  assert.equal(status(fresh).unlockLevel, both.seriesStatus(fresh).find((series) => series.id === "iron-wall").unlockLevel + packs.secondPrinting.unlockLevelOffset);
-  const laterMirror = both.seriesStatus(fresh).find((series) => series.id.endsWith("-second-printing") && series.unlockLevel > 1);
-  assert.ok(laterMirror, "some mirror opens above Level 1");
-  assert.equal(both.openBooster(withTickets(fresh, 1), laterMirror.id).error, "locked", "closed until its level");
-  const later = { ...withTickets(fresh, 1), merit: level(status(fresh).unlockLevel).meritTotal };
-  const opened = both.openBooster(later, mirror.id);
+test("each booster series is its own list of collectible cards, opening at its own level, which the track announces", () => {
+  const listed = options.secondPrintingSeries.series.find((entry) => entry.id === "iron-wall-second-printing");
+  const series = economy.boosters.find((pack) => pack.id === listed.id);
+  assert.ok(series && series.edition === "second-printing");
+  assert.deepEqual(series.cards.map((entry) => entry.catalogId), listed.cards.map((entry) => entry.catalogId));
+  const start = economy.newCareer({ profileId: "sp", createdAt: "2026-12-04T00:00:00Z", rngSeed: 9 });
+  const status = (state, id) => economy.seriesStatus(state).find((entry) => entry.id === id);
+  // Every series opens at its own unlockLevel; a level-track reward that names it names that same level.
+  for (const entry of options.secondPrintingSeries.series) {
+    assert.equal(status(start, entry.id).unlockLevel, entry.unlockLevel, entry.id);
+    const announced = packs.levelTrack.levels.find((row) => row.rewards.some((reward) => reward.kind === "unlock-booster" && reward.pack === entry.id));
+    if (announced) assert.equal(announced.level, entry.unlockLevel, entry.id);
+  }
+  const later = economy.seriesStatus(start).find((entry) => entry.unlockLevel > 1);
+  assert.ok(later, "some series opens above Level 1");
+  assert.equal(economy.openBooster(withTickets(start, 1), later.id).error, "locked", "closed until its level");
+  const opened = economy.openBooster({ ...withTickets(start, 1), merit: level(listed.unlockLevel).meritTotal }, series.id);
   assert.equal(opened.error, null);
   assert.ok(opened.cards.length > 0 && opened.cards.every((key) => key.startsWith("SP:")));
-  assert.ok(opened.cards.every((key) => both.ownedCards(opened.state).has(key)), "collected under their own keys");
-  assert.ok(!both.ownedCards(opened.state).has(opened.cards[0].slice(3)), "the First Printing card is a separate collectible");
+  assert.ok(opened.cards.every((key) => economy.ownedCards(opened.state).has(key)), "collected under their own keys");
+  assert.ok(!economy.ownedCards(opened.state).has(opened.cards[0].slice(3)), "a bare catalog ID is no collectible");
 });
 
 test("a finished Field Test run files one commendation: floors, the pass, and a first pass with a fighter", () => {

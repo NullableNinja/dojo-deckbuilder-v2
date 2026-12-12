@@ -46,7 +46,10 @@ test("a v1 save carries over: chapters won, the archive shelf, scenes read, and 
   assert.deepEqual(archive.finale.presented, { "claim-deferrals": 3 });
   const shelf = Object.fromEntries(saga.archiveShelf.map((entry) => [entry.act, entry]));
   assert.ok(shelf.II.filed);
-  assert.ok(shelf.III.chaptersWon.includes("013-chapter-1"), "a v1 player deep in Act III sees their progress on day one");
+  // Every fighter's chapters are Saga arcs now (scripts/story-classic-plan.mjs): a v1 player deep in Act III sees their
+  // progress on day one, on the arc itself rather than on the shelf.
+  assert.ok(saga.arcs["arc-013"].chapters["ch-013-1"].won);
+  assert.ok(!(shelf.III?.chaptersWon ?? []).includes("013-chapter-1"));
   assert.ok(saga.seen.scenes.includes("parry-1.open"), "a scene read in v1 stays read");
   assert.equal(saga.receipts[0].kind, "case-closed-early");
   assert.deepEqual(saga.keepsakeOffer, ["desk-orange-lid", "desk-borrowed-pen"]);

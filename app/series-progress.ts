@@ -5,9 +5,12 @@ import { careerStore, economy, type CareerSnapshot, type SeriesStatus } from "./
 export type SeriesTally = { complete: ReadonlySet<string>; printings: ReadonlySet<string> };
 export const NO_SERIES: SeriesTally = { complete: new Set(), printings: new Set() };
 
-/** The completed series and the printings whose every series is complete. */
+/**
+ * The completed series and the printings whose every series is complete. A retired First Printing booster a career
+ * completed counts as the series it became too (its `successor`), so what that series earns (its title) stays earned.
+ */
 export function tallySeries(series: SeriesStatus[]): SeriesTally {
-  const complete = new Set(series.filter((entry) => entry.complete).map((entry) => entry.id));
+  const complete = new Set(series.filter((entry) => entry.complete).flatMap((entry) => entry.successor ? [entry.id, entry.successor] : [entry.id]));
   const editions = new Set(series.map((entry) => entry.edition));
   const printings = new Set([...editions].filter((edition) => series.every((entry) => entry.edition !== edition || entry.complete)));
   return { complete, printings };

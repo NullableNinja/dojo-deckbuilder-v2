@@ -10,7 +10,7 @@ const DAY = /^\d{4}-\d{2}-\d{2}$/;
 /** The package's playable chapters in the Saga's order (the Night Shift's rota). */
 export function nightRota(pkg) {
   const arcs = (pkg.meta.saga?.arcs ?? [...pkg.arcs.keys()]).map((id) => pkg.arcs.get(id)).filter(Boolean);
-  return arcs.flatMap((arc) => arc.chapters.filter((id) => pkg.chapters.get(id)?.board).map((chapterId) => ({ arcId: arc.id, chapterId })));
+  return arcs.flatMap((arc) => arc.chapters.filter((id) => pkg.chapters.get(id)?.playable).map((chapterId) => ({ arcId: arc.id, chapterId })));
 }
 
 /** The night's chapter and seed for a day: the same for every player, drawn from the day alone. */

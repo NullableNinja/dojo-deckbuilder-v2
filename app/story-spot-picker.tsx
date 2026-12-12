@@ -4,7 +4,7 @@
 // and export board.json. The board's paths are drawn so a crossing or a cramped spot shows at once.
 import { StrictMode, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import { createRoot } from "react-dom/client";
-import { sagaEnv } from "./saga-package";
+import { loadSagaChapters, sagaEnv } from "./saga-package";
 import { SpaceGlyph } from "./saga-board";
 import { spaceName } from "./saga-view.ts";
 import { boardFile, crowded, nudge, percentAt, type Spot } from "./spot-picker-model.ts";
@@ -121,4 +121,5 @@ function Picker() {
   </main>;
 }
 
-createRoot(document.getElementById("spot-picker")!).render(<StrictMode><Picker /></StrictMode>);
+// Every chapter, loaded before the first render (app/saga-package.ts loads chapters on demand).
+loadSagaChapters("all").then(() => createRoot(document.getElementById("spot-picker")!).render(<StrictMode><Picker /></StrictMode>));
