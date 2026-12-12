@@ -9,7 +9,7 @@ import { watchRecord } from "./watched-record.ts";
 const listeners = new Set<() => void>();
 let cached: ForgeLedger | null = null;
 
-const storage = () => { try { return window.localStorage; } catch { return null; } };
+const storage = () => { try { return window.localStorage; } catch { /* storage blocked or the record unreadable: use the fallback */ return null; } };
 const notify = () => { for (const listener of listeners) listener(); };
 // A cloud merge, a loaded save or another tab may replace the ledger: drop the cached copy and read it again.
 watchRecord(saveKey(LEDGER_KEY), () => { cached = null; notify(); });

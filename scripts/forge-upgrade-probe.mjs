@@ -16,7 +16,7 @@ import { difficultyPolicy } from "../engine/difficulty.mjs";
 import { Rng } from "../engine/rng.mjs";
 
 const matches = Math.max(1, Number.parseInt(process.argv[2] ?? "400", 10) || 400);
-// The First Printing is retired (cut-over M12): only the Second Printing is measured.
+// Only the Second Printing is measured.
 if ((process.argv[3] ?? "second") !== "second") throw new Error(`Unknown printing ${process.argv[3]}: only "second" is measured`);
 const printings = ["second"];
 const policy = difficultyPolicy(process.argv[4] ?? "certified");

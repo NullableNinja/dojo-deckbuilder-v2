@@ -523,7 +523,7 @@ export function createCareerStore({ storage, now = () => new Date(), random = Ma
    */
   const withModeHistory = (state: CareerState): CareerState => {
     if ((state.curveRevision ?? 1) >= economy.curveRevision) return state;
-    const hasRecord = (name: string) => { try { return storage()?.getItem(`${SAVE_PREFIX}${name}`) != null; } catch { return false; } };
+    const hasRecord = (name: string) => { try { return storage()?.getItem(`${SAVE_PREFIX}${name}`) != null; } catch { /* storage blocked or the record unreadable: use the fallback */ return false; } };
     const played = modesEvidenced(state, hasRecord);
     return { ...state, modesUsed: [...new Set([...(state.modesUsed ?? []), ...played])].sort() };
   };
@@ -561,7 +561,7 @@ export function createCareerStore({ storage, now = () => new Date(), random = Ma
     if (primary.future) return { status: "read-only", state: primary.state, restoredFromBackup: false };
     if (primary.state) return { status: "career", state: settleStored(primary.state, primary.older), restoredFromBackup: false };
     if (!storageWorks()) return { status: "unavailable", state: null, restoredFromBackup: false };
-    const hadPrimary = (() => { try { return Boolean(storage()?.getItem(CAREER_KEY)); } catch { return false; } })();
+    const hadPrimary = (() => { try { return Boolean(storage()?.getItem(CAREER_KEY)); } catch { /* storage blocked or the record unreadable: use the fallback */ return false; } })();
     const backup = readRecord(CAREER_BACKUP_KEY);
     if (hadPrimary && backup.state && !backup.future) {
       const restored = settleStored(backup.state);

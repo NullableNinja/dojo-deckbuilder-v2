@@ -8,6 +8,7 @@ import { eventLabel, eventReturn } from "./match-events";
 import { artistUrl, locationVariant, facingProps, fighterIllustrationUrl, hasLocationBackdrop, locationBackdropUrl, locationTheme, presentationSlug } from "./card-art";
 import { cardMotionDisabled } from "./card-motion";
 import { SceneReveal } from "./scene-reveal";
+import { useSheetTabTrap } from "./sheet-tab-trap";
 import { useCardMotion } from "./use-card-motion";
 import type { EngineCard } from "./clash-engine.ts";
 import { sessionCardName, tableCardName, type CardNameSource } from "./session-card-name.ts";
@@ -80,6 +81,7 @@ import { FightLogDialog } from "./fight-log-dialog";
 import { DeckRiffle, ShuffleAnnouncer } from "./deck-shuffle";
 import { ShellHold } from "./shell-busy-hooks";
 import { currentWorldVariant } from "./world-state.ts";
+import { softFailure } from "./soft-failure.ts";
 
 const CardInspector = lazyWithRetry(() => import("./card-inspector").then((module) => ({ default: module.CardInspector })));
 /**
@@ -88,7 +90,7 @@ const CardInspector = lazyWithRetry(() => import("./card-inspector").then((modul
  */
 function usePreloadInspector() {
   useEffect(() => {
-    const load = () => { void import("./card-inspector").catch(() => undefined); };
+    const load = () => { void import("./card-inspector").catch((error) => softFailure("card-inspector-preload", error)); };
     const idle = (window as Window & { requestIdleCallback?: (run: () => void) => number }).requestIdleCallback;
     if (idle) { idle(load); return; }
     const timer = window.setTimeout(load, 1200);
@@ -347,6 +349,8 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
   /** The seat whose Known Combos sheet is open (from the Combos chip). */
   const [combosSeat, setCombosSeat] = useState<number | null>(null);
   const [equipChoices, setEquipChoices] = useState<EngineAction[] | null>(null);
+  const equipSheet = useRef<HTMLElement>(null);
+  useSheetTabTrap(equipSheet, Boolean(equipChoices));
   // A quiet Breakthrough offer's sheet, opened from its chip (or at once, for a player who asked for that in Settings).
   const [offerOpen, setOfferOpen] = useState(false);
   const [vfx, setVfx] = useState<Vfx | null>(null);
@@ -433,7 +437,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
   // A save left to Auto opens here finished: Auto plays it to its end at once and the card waits (§3.7).
   useEffect(() => {
     if (!finishedAway || session.over) return;
-    try { session.runToEnd(); } catch { /* an engine fault: the bout stays open on Auto, and the player can take over */ }
+    try { session.runToEnd(); } catch (error) { softFailure("finished-away-run-to-end", error); /* an engine fault: the bout stays open on Auto, and the player can take over */ }
     afterMove();
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   // Take over from the start: once the first bell's face-off is over, focus goes to the mat's heading (§3.11).
@@ -779,7 +783,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
 
     {deskView && phone && <PhoneDesk {...phoneDeskProps(deskView)} />}
     {deskView && !phone && <AscendDesk game={game} view={deskView} legal={legal} onView={setDeskView} onAct={deskAct} onInspect={setInspected} onClose={() => setDeskView(null)} onFinish={pass && phase === "player-ascend" ? () => act(pass) : null} />}
-    {equipChoices && <div className="qd-choice" role="presentation"><section className="qd-choice__sheet tone-action" role="dialog" aria-modal="true" aria-labelledby="equip-choice-title" aria-describedby="equip-choice-prompt">
+    {equipChoices && <div className="qd-choice" role="presentation"><section ref={equipSheet} className="qd-choice__sheet tone-action" role="dialog" aria-modal="true" aria-labelledby="equip-choice-title" aria-describedby="equip-choice-prompt">
       <header className="qd-choice__head"><div><span className="qd-choice__eyebrow">Two Hands, no more</span><h2 id="equip-choice-title">Make room for {findInstance(game, equipChoices[0].cardId!)?.name}</h2><p id="equip-choice-prompt">Your Hands are full. Equipping this Weapon discards {equipChoices.length > 1 ? "the Weapon you choose" : "the Weapon below"} first.</p></div></header>
       <div className="qd-choice__options has-cards">{equipChoices.map((action, index) => { const replaced = (action.replaceCardIds ?? []).map((id) => findInstance(game, id)).filter(Boolean) as MatCard[]; return <button type="button" className="is-card" autoFocus={index === 0} key={(action.replaceCardIds ?? []).join("+") || index} onClick={() => { setEquipChoices(null); act(action); }}>
         {replaced[0] && <span className="qd-choice__art"><CardPicture card={replaced[0]} lazy={false} /></span>}
@@ -1286,17 +1290,12 @@ function ChoiceDialog({ game, pending, zones, onChoose }: { game: EngineGame; pe
     sheet?.querySelector<HTMLButtonElement>("button")?.focus();
     const onKey = (event: KeyboardEvent) => {
       const index = Number(event.key) - 1;
-      if (Number.isInteger(index) && index >= 0 && index < pending.options.length && !event.metaKey && !event.ctrlKey && !event.altKey) { event.preventDefault(); onChoose([...primary, ...secondary][index].id); return; }
-      if (event.key !== "Tab" || !sheet) return;
-      const buttons = [...sheet.querySelectorAll<HTMLButtonElement>("button")];
-      if (!buttons.length) return;
-      const first = buttons[0]; const last = buttons[buttons.length - 1];
-      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      if (Number.isInteger(index) && index >= 0 && index < pending.options.length && !event.metaKey && !event.ctrlKey && !event.altKey) { event.preventDefault(); onChoose([...primary, ...secondary][index].id); }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [pending]); // eslint-disable-line react-hooks/exhaustive-deps
+  useSheetTabTrap(sheetRef);
   const key = (option: EnginePending["options"][number]) => [...primary, ...secondary].indexOf(option) + 1;
   return <div className="qd-choice" role="presentation">
     <section ref={sheetRef} className={`qd-choice__sheet tone-${tone}`} data-tour={`choice-${pending.kind}`} role="dialog" aria-modal="true" aria-labelledby="qd-choice-title" aria-describedby="qd-choice-prompt">

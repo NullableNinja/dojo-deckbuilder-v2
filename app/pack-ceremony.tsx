@@ -17,7 +17,8 @@ import { Suspense, useEffect, useLayoutEffect, useRef, useState, type ReactNode 
 import type { RevealPlan, Teaser } from "./career";
 import type { UnlockSource } from "./collection";
 import { lazyWithRetry } from "./lazy-with-retry";
-import { closeReading, readingNeighbours, readTarget, tapRevealCard } from "./pack-reading";
+import { returnFocusTarget } from "./focus-return";
+import { ceremonyKey, closeReading, readingNeighbours, readTarget, tapRevealCard } from "./pack-reading";
 import type { SeriesCompletion } from "./pack-reveal";
 import { prefersReducedMotion } from "./paper-toast-context";
 import type { CardEntry } from "./search";
@@ -48,6 +49,8 @@ type PackCeremonyProps = {
   faceFor?: (card: CardEntry) => ReactNode | null;
   onKeepGoing: () => void;
   onDone: () => void;
+  /** Where focus goes on close when the opener is gone or disabled (the claim it opened swapped it out, say). */
+  returnFocus?: () => HTMLElement | null;
   /** One special card from the Card of the Day: no ticket, no "open another". */
   daily?: boolean;
   /** Cards in this pack that arrived foil. */
@@ -85,7 +88,7 @@ function eyebrowFor({ mode, daily, packNumber }: Pick<PackCeremonyProps, "mode" 
 
 const catalogKey = (card: CardEntry) => card.catalogId;
 
-export function PackCeremony({ source, cards, packNumber, remaining, mode, tickets = 0, imageUrlFor, faceFor, onKeepGoing, onDone, daily = false, foils = [], still = false, plan, completion = null, progress, cardKeyOf = catalogKey }: PackCeremonyProps) {
+export function PackCeremony({ source, cards, packNumber, remaining, mode, tickets = 0, imageUrlFor, faceFor, onKeepGoing, onDone, returnFocus, daily = false, foils = [], still = false, plan, completion = null, progress, cardKeyOf = catalogKey }: PackCeremonyProps) {
   useShellHold("pack");
   const career = mode === "career";
   const loan = mode === "loan";
@@ -93,6 +96,8 @@ export function PackCeremony({ source, cards, packNumber, remaining, mode, ticke
   const dialogRef = useRef<HTMLDivElement>(null);
   const onDoneRef = useRef(onDone);
   onDoneRef.current = onDone;
+  const returnFocusRef = useRef(returnFocus);
+  returnFocusRef.current = returnFocus;
   const reduced = still || prefersReducedMotion();
   const ms = { ...DEFAULT_MS, ...plan?.flipMs };
   const slots = slotsFor(cards, plan, foils);
@@ -104,6 +109,8 @@ export function PackCeremony({ source, cards, packNumber, remaining, mode, ticke
   const [reading, setReading] = useState<number | null>(null);
   const readingRef = useRef<number | null>(null);
   readingRef.current = reading;
+  // Whether the Dossier is actually on screen: until it is, the ceremony keeps Escape and its focus trap.
+  const dossierShown = useRef(false);
   const timers = useRef<number[]>([]);
   // Flips overlap (a quick tapper never has a tap swallowed), so the cards started and turned live in refs, not in a
   // closure that a later timer would read stale.
@@ -126,9 +133,11 @@ export function PackCeremony({ source, cards, packNumber, remaining, mode, ticke
     const overflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKeyDown = (event: KeyboardEvent) => {
-      if (readingRef.current !== null) return; // the Dossier is open: its Escape closes it, its trap holds focus
-      if (event.key === "Escape") { event.preventDefault(); onDoneRef.current(); return; }
-      if (event.key !== "Tab") return;
+      // The Dossier on screen owns Escape and its own trap; while its card data loads, Escape cancels the read.
+      const owner = ceremonyKey(event.key, readingRef.current, dossierShown.current);
+      if (owner === "dossier" || owner === "none") return;
+      if (owner === "cancel-read") { event.preventDefault(); stopReadingRef.current(); return; }
+      if (owner === "close") { event.preventDefault(); onDoneRef.current(); return; }
       const controls = Array.from(dialogRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? []);
       if (!controls.length) return;
       const first = controls[0];
@@ -142,7 +151,7 @@ export function PackCeremony({ source, cards, packNumber, remaining, mode, ticke
       window.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = overflow;
       pending.forEach((timer) => window.clearTimeout(timer));
-      if (opener?.isConnected) opener.focus({ preventScroll: true });
+      returnFocusTarget(opener, () => returnFocusRef.current?.() ?? null)?.focus({ preventScroll: true });
     };
   }, []);
 
@@ -222,6 +231,9 @@ export function PackCeremony({ source, cards, packNumber, remaining, mode, ticke
     if (summaryWaiting.current) { summaryWaiting.current = false; showSummary(); return; }
     if (focus !== null) focusSoon(`.pack-card-button[data-index="${focus}"]`);
   };
+
+  const stopReadingRef = useRef(stopReading);
+  stopReadingRef.current = stopReading;
 
   const revealAll = () => {
     timers.current.forEach((timer) => window.clearTimeout(timer));
@@ -310,6 +322,6 @@ export function PackCeremony({ source, cards, packNumber, remaining, mode, ticke
       nextName={neighbours.next !== null ? slots[neighbours.next].card.name : undefined}
       onPrevious={neighbours.previous !== null ? () => setReading(neighbours.previous) : undefined}
       onNext={neighbours.next !== null ? () => setReading(neighbours.next) : undefined}
-      onClose={stopReading} still={reduced} /></Suspense>}
+      onClose={stopReading} onShown={(shown) => { dossierShown.current = shown; }} still={reduced} /></Suspense>}
   </div></TopLayer>;
 }

@@ -13,14 +13,15 @@
 // (app/forge-code.ts) and a postcard image (app/forge-postcard.ts). Forged cards are unofficial and for fun.
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import cardsJson from "./data/cards.json";
-import { BINDER_MATCH, blankDesign, cleanDesign, costOf, rulesOf, specOf, type ForgeDesign } from "./card-forge";
+import { BINDER_MATCH, cleanDesign, costOf, rulesOf, specOf, type ForgeDesign } from "./card-forge";
 import { decodeShared } from "./forge-code";
 import { activeFive, binderFileName, clearNotice, exportBinder, fiveEntries, importBinder, importMessage, isPictureRef, MAX_FILE_BYTES, moveFive, pictureRef, removeDesign, restoreDesign, saveDesign, serialLabel, setPicture, swapFive, toggleFive, type Binder, type BinderEntry, type Removal } from "./forge-binder";
 import { binderNow, commitBinder, useForgeBinder } from "./forge-binder-store";
 import { forgetForgedCard, useForgeLedger } from "./forge-ledger-store";
+import { discardLater } from "./forge-removals";
 import { deleteDraftPicture, deletePicture, getDraftPicture, getPicture, putDraftPicture, putPicture } from "./forge-pictures";
 import { forgeSlots, slotsLine } from "./forge-five";
-import { clearDraftFrom, draftOffer, draftRecord, draftWorthKeeping, DRAFT_WRITE_MS, readDraftFrom, readLegacyVisitFrom, VISIT_KEY, writeDraftTo, type Desk, type DraftRecord } from "./forge-draft";
+import { clearDraftFrom, draftRecord, draftToOffer, draftWorthKeeping, DRAFT_WRITE_MS, openingDesk, writeDraftTo, writeVisitDesk, type Desk, type DraftRecord } from "./forge-draft";
 import { ALL_AUTO, FORGE_STEPS, finishPlan, freshName, newDesign, NO_AUTO, RECIPES, recipeDesign, withChange, type AutoParts, type Destination, type ForgeRecipe, type ForgeStep } from "./forge-flow";
 import { changeList, changeText } from "./forge-changes";
 import { forgeReadiness } from "./forge-readiness";
@@ -108,31 +109,10 @@ const forgeTestTable = (specs: ReturnType<typeof specOf>[]) => matchTable("forge
 
 /** The adapter's device or visit store (app/save-store.ts), or null where browser storage is blocked. */
 const storageOf = (kind: "local" | "session") => { const store = kind === "local" ? saveStorage : visitStorage; return store.available ? store : null; };
-const blankDesk = (): Desk => { const design = blankDesign(); return { design, original: design, openUid: null, fromShare: false }; };
-const readOnePage = () => { try { return saveStorage.getItem(LAYOUT_KEY) === "page"; } catch { return false; } };
+const readOnePage = () => { try { return saveStorage.getItem(LAYOUT_KEY) === "page"; } catch { /* storage blocked or the record unreadable: use the fallback */ return false; } };
 const writeOnePage = (on: boolean) => { try { saveStorage.setItem(LAYOUT_KEY, on ? "page" : "steps"); } catch { /* storage blocked: the choice lasts this visit */ } };
 const stepAt = (step: ForgeStep | undefined) => Math.max(0, FORGE_STEPS.indexOf(step ?? "type"));
 const LAST_STEP = FORGE_STEPS.length - 1;
-
-/**
- * What the desk opens with: a shared design from the link, else this visit's desk (a trip to the Card Library and back
- * opens straight onto it), else the blank design. `visitPicture`: this visit's desk had an uploaded picture, kept in
- * IndexedDB, to put back once loaded.
- */
-function openingDesk(code?: string): { desk: Desk; fromVisit: boolean; visitPicture: boolean } {
-  const shared = code ? decodeShared(code) : null;
-  if (shared) return { desk: { design: shared, original: shared, openUid: null, fromShare: true, origin: "share", step: "finish" }, fromVisit: false, visitPicture: false };
-  const session = storageOf("session");
-  const visit = readDraftFrom(session, VISIT_KEY) ?? readLegacyVisitFrom(session);
-  return visit ? { desk: visit.desk, fromVisit: true, visitPicture: visit.picture } : { desk: blankDesk(), fromVisit: false, visitPicture: false };
-}
-
-/** The draft to offer back on opening: none when this visit already has its desk open. */
-function draftToOffer(fromVisit: boolean): DraftRecord | null {
-  if (fromVisit) return null;
-  const record = readDraftFrom(storageOf("local"));
-  return record && draftOffer(record, binderNow()) ? record : null;
-}
 
 /** A crypto-backed number in [0, 1) for new uids (app/forge-binder.ts takes the generator, so tests can seed it). */
 const cryptoRandom = () => crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32;
@@ -232,11 +212,11 @@ export function CardForgePage({ route }: { route: ForgeRoute }) {
     say(spoken(input));
     pushToast({ eyebrow: "Card Forge", group: "forge", ...input });
   };
-  const [opening] = useState(() => openingDesk(route.code));
+  const [opening] = useState(() => openingDesk(route.code, storageOf("session"), decodeShared));
   const [desk, setDesk] = useState<Desk>(opening.desk);
   const { design, openUid, fromShare } = desk;
   /** The draft left on this device by an earlier visit, offered back on the home; while it waits, the desk does not overwrite it. */
-  const [pending, setPending] = useState<DraftRecord | null>(() => draftToOffer(opening.fromVisit));
+  const [pending, setPending] = useState<DraftRecord | null>(() => draftToOffer(opening.fromVisit, storageOf("local"), binderNow()));
   const binder = useForgeBinder();
   const ledger = useForgeLedger();
   const slots = forgeSlots(useCareer().state);
@@ -283,7 +263,7 @@ export function CardForgePage({ route }: { route: ForgeRoute }) {
     if (!route.code || route.code === openedCode.current) return;
     const first = openedCode.current === undefined;
     openedCode.current = route.code;
-    const shared = first ? (desk.fromShare ? desk.design : null) : decodeShared(route.code);
+    const shared = first ? opening.shared : decodeShared(route.code);
     if (!shared) { say("That link does not hold a card the Forge can open."); replaceRoute({ page: "forge" }); return; }
     if (!first) load(shared, { openUid: null, fromShare: true, origin: "share" }, `Opened ${shared.name}, a shared card. Save it to keep it.`);
     else say(`Opened ${shared.name}, a shared card. Save it to keep it.`);
@@ -312,7 +292,7 @@ export function CardForgePage({ route }: { route: ForgeRoute }) {
   const writeDraft = useRef<() => void>(() => undefined);
   writeDraft.current = () => {
     const record = draftRecord(desk, new Date().toISOString());
-    writeDraftTo(storageOf("session"), record, VISIT_KEY);
+    writeVisitDesk(storageOf("session"), record, Boolean(pending), binderNow());
     if (pending || draftPicture.current === undefined) return;
     void keepDraftPicture(desk.design.picture, draftPicture as { current: string | null });
     if (!draftWorthKeeping(record, binderNow())) { clearDraftFrom(storageOf("local")); return; }
@@ -357,17 +337,17 @@ export function CardForgePage({ route }: { route: ForgeRoute }) {
   // The builder opened straight from an address while an earlier draft waits: that draft is the one to carry on.
   useEffect(() => { if (screen === "build" && pending && !route.code) void resumeDraft(pending); }, [screen]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // A removed design waits UNDO_MS for Undo (here or on its toast); then its stored picture and its record go too.
+  // A removed design waits UNDO_MS for Undo (here or on its toast); then its stored picture and its record go too,
+  // even when a later removal or leaving the Forge has taken its Undo strip away.
   useEffect(() => {
     if (!removal) return;
-    const timer = window.setTimeout(() => {
-      setRemoval(null);
-      if (binderNow().designs.some((entry) => entry.uid === removal.entry.uid)) return;
-      if (isPictureRef(removal.entry.design.picture)) void deletePicture(removal.entry.uid);
-      forgetForgedCard(removal.entry.uid);
-    }, UNDO_MS);
+    const timer = window.setTimeout(() => setRemoval((current) => (current === removal ? null : current)), UNDO_MS);
     return () => window.clearTimeout(timer);
   }, [removal]);
+  const discardRemoved = (entry: BinderEntry) => {
+    if (isPictureRef(entry.design.picture)) void deletePicture(entry.uid);
+    forgetForgedCard(entry.uid);
+  };
 
   const changeScene = (scene: Scene, mergeKey?: string) => {
     setHistory((past) => recordEdit(past, design.scene, mergeKey));
@@ -479,6 +459,7 @@ export function CardForgePage({ route }: { route: ForgeRoute }) {
     const { binder: next, removal: removed } = removeDesign(binder, entry.uid);
     if (!removed || !persist(next)) return;
     setRemoval(removed);
+    discardLater(removed, { wait: UNDO_MS, binderNow, discard: discardRemoved });
     setBinderFocus({ uid: nextUid, at: Date.now() });
     say(`${entry.design.name} removed. Undo puts it back, Forge Five slot and all.`);
   };

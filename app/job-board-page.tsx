@@ -13,6 +13,7 @@ import { PUNCHES_PER_CARD, tallyJobs, TRUST_JOBS } from "./job-progress";
 import { COSMETICS, requirementLabel } from "./cosmetics";
 import { OFFERS_AUTO, queueLaunch } from "./launch-queue";
 import { awayFighters } from "./job-dispatch";
+import { earlierDispatches } from "./job-dispatch-earlier";
 import { DispatchPanel } from "./job-dispatch-panel";
 import { jobCardName } from "./job-cards";
 import { navigate } from "./routing";
@@ -95,6 +96,20 @@ function JobRecords() {
   </section>;
 }
 
+/** Crews sent on an earlier day: their contract is off today's board, so their report is read here. */
+function EarlierCrews({ day, onChange }: { day: string; onChange: () => void }) {
+  // Kept for the visit, so a report stays on screen after it is read.
+  const [crews] = useState(() => earlierDispatches(day).flatMap((dispatch) => { const contract = (BOARD.contracts as Contract[]).find((entry) => entry.id === dispatch.contractId); return contract ? [{ dispatch, contract }] : []; }));
+  if (!crews.length) return null;
+  return <section className="jobs-earlier" aria-labelledby="jobs-earlier-title">
+    <h2 id="jobs-earlier-title" className="eyebrow">Crews back from earlier jobs</h2>
+    <ul>{crews.map(({ dispatch, contract }) => <li key={dispatch.id} className="paper-stack">
+      <b>{contract.title}</b>
+      <DispatchPanel contract={contract} day={dispatch.day} roster={[]} away={new Map()} done onChange={onChange} />
+    </li>)}</ul>
+  </section>;
+}
+
 export default function JobBoardPage() {
   const day = boardDay();
   const board = boardFor(day, currentWorldFlags());
@@ -119,7 +134,8 @@ export default function JobBoardPage() {
     <label className="jobs-fighter"><span>Taking jobs as</span>
       <select value={fighterId} onChange={(event) => setFighterId(event.target.value)}>{roster.map((card) => <option key={card.catalogId} value={card.catalogId}>{card.name}</option>)}</select>
     </label>
-    <ul className="jobs-board" aria-label="Today's contracts">{board.map((contract) => <li key={contract.id}>
+    <EarlierCrews day={day} onChange={() => refresh((value) => value + 1)} />
+    <ul className="jobs-board" aria-label="Today's contracts" data-pager-ignore="">{board.map((contract) => <li key={contract.id}>
       <ContractCard contract={contract} day={day} fighterId={fighterId} done={done.has(contract.id)} roster={owned.map((card) => card.catalogId)} away={away} onChange={() => refresh((value) => value + 1)} />
     </li>)}</ul>
     <details className="reference-disclosure jobs-record-drawer"><summary>Contract records</summary><JobRecords /></details>

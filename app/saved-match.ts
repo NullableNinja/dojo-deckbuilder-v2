@@ -69,7 +69,7 @@ export function duelSaveToResume(raw: string | null): boolean {
 
 /** Whether the duel saved on this device is one Play should resume (see duelSaveToResume). */
 export function storedDuelToResume(): boolean {
-  try { return duelSaveToResume(saveStorage.getItem(saveKey(SAVED_MATCH_RECORD))); } catch { return false; }
+  try { return duelSaveToResume(saveStorage.getItem(saveKey(SAVED_MATCH_RECORD))); } catch { /* storage blocked or the record unreadable: use the fallback */ return false; }
 }
 
 /** The match kept on this device, if the mat would resume it. */

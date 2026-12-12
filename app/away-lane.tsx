@@ -26,6 +26,7 @@ import { sourceShareWords } from "./clearance-words";
 import { saveStorage } from "./save-store.ts";
 import "./auto-finished.css";
 import "./away-lane.css";
+import { softFailure } from "./soft-failure.ts";
 
 const AutoReel = lazy(() => import("./auto-reel"));
 
@@ -234,7 +235,7 @@ function AwayLane({ quiet = false }: { quiet?: boolean }): ReactElement | null {
       // How long the sheet took, from the first report to filed: read by the performance check (docs/offline-play.md).
       document.documentElement.dataset.awaySheetMs = String(Math.round(performance.now() - started));
       setSlip(filed);
-    }).catch(() => { run.cancel(); /* a worker failed: the sheet waits and is played again next time */ })
+    }).catch((error) => { softFailure("away-sheet-worker", error); run.cancel(); /* a worker failed: the sheet waits and is played again next time */ })
       .finally(() => { playing.current = null; setProgress(null); });
   }, []);
 

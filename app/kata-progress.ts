@@ -9,7 +9,7 @@ export type KataProgress = Record<string, KataEntry>;
 export type KataTally = { solved: number; clean: number };
 
 export function readKataProgress(): KataProgress {
-  try { const parsed = JSON.parse(saveStorage.getItem(KEY) ?? "{}"); return parsed && typeof parsed === "object" ? parsed : {}; } catch { return {}; }
+  try { const parsed = JSON.parse(saveStorage.getItem(KEY) ?? "{}"); return parsed && typeof parsed === "object" ? parsed : {}; } catch { /* storage blocked or the record unreadable: use the fallback */ return {}; }
 }
 
 /** Counts solves and clean solves. An entry from before clean solves were recorded counts if it took one attempt. */

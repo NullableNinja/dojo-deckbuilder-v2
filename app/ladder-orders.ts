@@ -30,8 +30,13 @@ export type StopReason = "run-over" | "new-ground" | "timesheet-full" | "ask" | 
  * the merchant or leave it, make the Infirmary's choice, or stop.
  */
 export type OrderStep = { kind: "fight" } | { kind: "take"; index: number } | { kind: "pass" } | { kind: "incident"; index: number } | { kind: "reroll" } | { kind: "lane"; lane: "a" | "b" } | { kind: "buy"; index: number } | { kind: "leave" } | { kind: "infirmary"; index: number } | { kind: "stop"; reason: StopReason };
-/** One line of the orders log: the stop it happened at, what was done (with the choice's index) and a bout's Merit. */
-export type OrderLogEntry = { stop: number; kind: OrderStep["kind"]; text: string; index?: number; lane?: "a" | "b"; won?: boolean; merit?: number | null; unpaid?: boolean };
+/**
+ * One line of the orders log: the stop it happened at (`stop`, the walk index; `place`, its number among the stops the
+ * run visits, as the stage counts them), what was done (with the choice's index) and a bout's Merit.
+ */
+export type OrderLogEntry = { stop: number; place?: number; kind: OrderStep["kind"]; text: string; index?: number; lane?: "a" | "b"; won?: boolean; merit?: number | null; unpaid?: boolean };
+/** The stop number a log line shows: the stage's "Stop N" (a line logged before `place` keeps its walk number). */
+export const logStopNumber = (entry: OrderLogEntry) => entry.place ?? entry.stop + 1;
 /**
  * What a decision needs besides the run: the floors this fighter reached by hand, whether the Timesheet is full and the
  * player chose to keep going unpaid, and `ack`: the stop the player told auto-continue to carry on through (pressing
@@ -360,7 +365,7 @@ export function readOrdersPreference(storage: Store | null): { orders: StandingO
   try {
     const saved = JSON.parse(storage?.getItem(ORDERS_KEY) ?? "null");
     return { orders: readOrders(saved?.orders), view: saved?.view === "brief" ? "brief" : "watch" };
-  } catch { return { orders: defaultOrders(), view: "watch" }; }
+  } catch { /* storage blocked or the record unreadable: use the fallback */ return { orders: defaultOrders(), view: "watch" }; }
 }
 
 export function writeOrdersPreference(storage: Store | null, value: { orders: StandingOrders; view: OrdersView }) {

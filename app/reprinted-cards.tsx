@@ -25,7 +25,7 @@ import { useCareer } from "./use-career";
 import "./reprinted-cards.css";
 
 // The record as this device holds it, shared by the Home note and the Collection link (read on first use).
-const readRecord = () => { try { return parseReprintRecord(saveStorage.getItem(REPRINTS_SEEN_KEY)); } catch { return null; } };
+const readRecord = () => { try { return parseReprintRecord(saveStorage.getItem(REPRINTS_SEEN_KEY)); } catch { /* storage blocked or the record unreadable: use the fallback */ return null; } };
 let current: ReprintRecord | null | undefined;
 const listeners = new Set<() => void>();
 const setRecord = (next: ReprintRecord | null) => { current = next; for (const listener of [...listeners]) listener(); };

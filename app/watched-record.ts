@@ -25,7 +25,7 @@ export function writeWatched(key: string, value: string) {
   try {
     saveStorage.setItem(key, value);
     held.delete(key);
-  } catch {
+  } catch { /* storage blocked or the record unreadable: use the fallback */
     held.set(key, value);
     tellHeld(key);
   }
