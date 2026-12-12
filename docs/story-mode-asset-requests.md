@@ -11,6 +11,12 @@ Every image must read on both the light paper and the dark paper theme: no baked
 sprites or frames, and no thin dark-on-transparent lines that vanish on the dark theme (use an ink line with a 2 px
 paper-coloured halo). No other game's names, characters, art or look.
 
+**Round 2 notes (Dec 12).** Story Mode v2 is now the only Story. The 41 fighters' Classic chapters are being turned
+into v2 arcs, and the Renewal Hearing becomes the final arc (§9). Story's `treasure` space is renamed **Lost
+Property** (it was the Supply Closet; the Corporate Ladder keeps that name). Story-only art (Desk Items, Receipts,
+dice) is never reused for the Ladder. Before sending this list, re-run `node scripts/story-asset-inventory.mjs
+--write` so the sprite table in §1 is current.
+
 ## 0. What to send, and what we do ourselves
 
 Image generators cannot reliably hit exact pixel sizes, `currentColor` SVG or 9-slice insets, so the contract is
@@ -18,7 +24,7 @@ deliberately loose on the writer's side and strict on ours:
 
 - **Send:** transparent **PNG at 2x** the listed size (or larger, any aspect close to the one listed). Opaque scenes
   (backdrops, boards, title cards, event art) may be PNG or JPEG at 2x.
-- **We do:** `npm run story:art` (M2a) converts every delivered file to webp at the listed sizes, makes the phone
+- **We do:** a conversion script (`npm run story:art`, being built) converts every delivered file to webp at the listed sizes, makes the phone
   derivatives (540w and 1080w, plus a ~30 KB thumbnail for scene cards), trims transparent margins, measures 9-slice
   insets, and reports anything that does not fit, in plain sentences.
 - **We draw:** all 24 x 24 SVG icons (space kinds, tokens, dice pips) and the wheel segments. The writer's icon art,
@@ -85,7 +91,7 @@ Kwon, Auntie Parry, Sensei Ducktape) need **no new art**: we convert them.
 ## 3. Space-type icons (reference only)
 
 - 13 kinds: start (Front Desk), bout, elite, boss-gate, event (?), shop (vending machine), rest (teacup), story (ink
-  star), treasure (supply box), hazard, crossroads, shortcut (pneumatic tube), witness (eye); plus board-objective
+  star), treasure (Lost Property: a lost-property box or shelf), hazard, crossroads, shortcut (pneumatic tube), witness (eye); plus board-objective
   marks: door (locked/open), key space, exact-landing star.
 - **We draw the shipped SVGs** (24 x 24, `currentColor`, 2 px strokes) and the tile chips (`ahead`, `passed`,
   `landed`). The writer may send a reference sheet of the 16 symbols as one 2x PNG so the board art and the icons agree.
@@ -122,11 +128,11 @@ Kwon, Auntie Parry, Sensei Ducktape) need **no new art**: we convert them.
 - **Size:** 1080 x 720 (send 2x); a small scene with props only or with generic silhouettes; no text in the image. We
   convert to `app/assets/story/events/<event-id>.webp` (+ 540w, ≤ 120 KB / ≤ 45 KB).
 - **First 20:** the laminator, the vending machine giving change, the stapler, the fire drill, the blank WX-19 form,
-  Thursday leftovers, the lost-and-found box, the coupon, the wobbly chair, the practice dummy, the elevator, the
+  Thursday leftovers, the lost-property box, the coupon, the wobbly chair, the practice dummy, the elevator, the
   suggestion box, the copier carbon, the receipt roll, the wet-floor sign, the breakroom microwave, the shredder, the
   staff party spinner, the courier with an invoice, the Kata Problem whiteboard.
-- **Space vignettes** (shown when landing on the kind): vending machine, Thursday dinner table, practice dummy, supply
-  closet, pneumatic tube, boss gate, a locked door, a key on a lanyard. Same rule: `app/assets/story/vignettes/<kind>.webp`.
+- **Space vignettes** (shown when landing on the kind): vending machine, Thursday dinner table, practice dummy, the Lost
+  Property shelf (`treasure`), pneumatic tube, boss gate, a locked door, a key on a lanyard. Same rule: `app/assets/story/vignettes/<kind>.webp`.
 
 ## 7. (moved) Asset weight
 
@@ -167,11 +173,14 @@ See the generated table in §1 (the "none" row). Steve is delivery order 1; the 
 - **Arc cover:** 720 x 1080 portrait (send 2x): the protagonist in a signature pose on a manila case-file cover, the
   arc title space left blank (we set the type). We convert to `app/assets/story/covers/<arc-id>.webp` and make the
   locked silhouette ourselves.
-- **Chapter title cards:** the existing chapter illustrations are used for chapters 1-3. Each demo arc's **4th chapter**
+- **Chapter title cards:** the existing chapter illustrations are used for chapters 1-3. Each arc's **4th chapter**
   (cut from the campaign's ending and post-credits, framework §0) needs one new illustration: 1920 x 1080 (send 2x) in
-  the same style, for `parry-4` ("One More Chair": Thursday dinner, one empty chair), `bento-4` ("Three Staff": the
-  kitchen with three cooks and the FREE receipt framed over the hatch), `carl-4` ("Priceless": the envelope marked
-  PRICELESS in the front-desk drawer). We convert to `app/assets/story/campaigns/<NNN>/<NNN>-chapter-4.webp`.
+  the same style. Today that is `parry-4` ("One More Chair": Thursday dinner, one empty chair) and `bento-4` ("Three
+  Staff": the kitchen with three cooks and the FREE receipt framed over the hatch). When the 41 Classic arcs land, the
+  classic plan lists each arc's new final chapter that needs one; we will send that list. We convert to
+  `app/assets/story/campaigns/<NNN>/<NNN>-chapter-4.webp`.
+- **The Renewal Hearing (final arc):** one arc cover and a title card for each of its chapters, once its chapter list
+  exists.
 
 ## 10. UI frames
 

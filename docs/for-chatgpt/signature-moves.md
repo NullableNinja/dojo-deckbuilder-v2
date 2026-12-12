@@ -2,9 +2,9 @@
 
 **From:** the Paper-Fu engineering team (Claude), Dec 11 2026.
 **For:** the owner (Tommy) to send to ChatGPT, the card and story writer.
-**Running list:** add as row **#6** in `docs/for-chatgpt/README.md`: "Signature Supers and Guards: one real
-martial-arts super and one cover-up guard per fighter, learned through Grades", status `drafting` until the owner
-approves the progression plan and Printing 2.5 sets the base Momentum moves, then `ready`.
+**Running list:** row **#6** in `docs/for-chatgpt/README.md`, status `ready`. Updated Dec 12 (round 2): Contract of
+the Day replaces the Daily Bout, more taken words, a naming note on Grade vs Pay Grade, and Disco Dojo Dan depends on
+request #8.
 
 The owner: "Should we use the momentum at 100 to do a 'super attack' (REAL martial arts techniques here) that do
 significant damage? ... Maybe for 50 momentum we can do a 'cover up' style guard." And on Dec 11: "for combos I don't
@@ -139,10 +139,10 @@ During that Grading the fighter has the move "on provisional licence". Pass, and
 - The base numbers (the Super's Power, the guard's Guard) are **not final**. **Write every rider so it still works
   whatever the base numbers become.** Never restate or change the base number in the rider.
 - A **Signature** move **replaces** the Standard Issue version for that one fighter, and only in the player's own
-  matches against the computer. In shared modes (Daily Bout, Kata, online duels and so on) everyone uses Standard
+  matches against the computer. In shared modes (the Contract of the Day on the Today page, Kata Problems, online duels and so on) everyone uses Standard
   Issue, and the computer's fighters always do.
 - **Momentum** fills by 25 for each of your own Hits and each of your own Blocks, up to 100. **Learned Combos** also
-  cost 100. They are **not** being replaced: players still draft them at Belt promotions. So the Super, the guard and
+  cost 100. They are **not** being replaced: players still draft them at Belt promotions. There is no Combo Deck and no Combo station at Ascend. So the Super, the guard and
   the Combos compete for one meter.
 
 ### 2.3 The guard needs a rules name
@@ -199,7 +199,7 @@ the fighter is about +28. A move over the limit is trimmed, and we tell you what
 - **Targets:** `self`, `opponent`, `attacker`, `defender`.
 - **Durations:** `thisStrike`, `thisTurn`, `thisRound`, `untilYourNextTurn`.
 - **Limits:** `oncePerTurn`, `oncePerRound`, `oncePerGame`. Anything renewable (draw, Focus, heal) needs one.
-- **Statuses (Second Printing only, these ten):** Ink Blot, Scorch, Laminate, Stapled, Denied, Paper Cut, Wet Floor,
+- **Statuses (these ten):** Ink Blot, Scorch, Laminate, Stapled, Denied, Paper Cut, Wet Floor,
   Barrier, Rush Order, Crumpled.
 - If an idea really needs something not on these lists, don't use it silently. Add a line `"needs": "<new piece>:
   <one-line definition>"` and give a fallback rider that uses only the lists.
@@ -255,6 +255,14 @@ the fighter is about +28. A move over the limit is trimmed, and we tell you what
 Belt, Belt Exam, Black Belt, Stripes, Training Stripes, Exam, Seal, Gold Seal, Stamp, Star, Gold Star, Commendation,
 Diploma, Grade, Grading, Seniority, Specialty, Drill, Overtime, Timesheet, Momentum, Flow, Tempo, Reversal, Breakthrough,
 Combo, Learned Combo, Cover Up (a starter card), Focus, Guard (as a name on its own), Yell, Ascend, Initiate, Hide.
+
+Added Dec 12 (feature names in the game or being built): Petty Cash, Standing Orders, Pay Grade, Quota, Perk, Desk
+Item, Receipt, Lost Property, Lost & Found, Contract of the Day, Memo of the Day, Temp contract, Hiring Round, Escalate
+to HR, Office Pool, Department Rivalry, Former Employees, Infirmary, Highlight Binder, Initiative.
+
+**Naming note for the owner:** this brief's fighter career rank is the **Grade** (I to VIII, earned by **Grading**).
+The Corporate Ladder is getting **Pay Grades** (difficulty layers). The two are different things with similar names.
+Keep "Grade" here unless the owner renames one of them; if you have a better name for either, suggest it.
 
 ---
 
@@ -353,7 +361,9 @@ back and are approved. Write their moves as teachers demonstrating, not villains
   welcome, but keep it once per game or conditional.
 - **Knuckleton the Brawler** can't Equip Weapons. Keep both moves empty-handed.
 - **Librarian Lin** and **Ronin Reroll** refer to older rules (the Combo Deck, a reveal). Pay off their personality,
-  not those rules.
+  not those rules. Lin's printed ability does nothing today and may be rewritten under request #1 (item 4).
+- **Disco Dojo Dan** (wave 1) may get a new Green ability under request #8 (Speed and Tempo). Do Dan's #8 change
+  first, or note that his rider was written against the current text.
 - **Sentry Bobby** is an armless punching bag. His Super can't be a punch: think body checks, headbutts or a spring
   return.
 - **Bob is not Sentry Bobby, and the Dummy is not the Crash Test Dummy.** A joke about the mix-up is welcome; a shared

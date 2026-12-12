@@ -1,6 +1,8 @@
 # For ChatGPT: the running list
 
-This is the owner's running list of requests for ChatGPT, the card and story writer and the artist. Claude keeps it current. The owner sends a batch before ChatGPT's usage resets on Monday mornings, or sooner if Claude's weekly usage is about to run out.
+This is the owner's running list of requests for ChatGPT, the card writer, story writer and artist. Claude keeps it
+current. ChatGPT is free to work now, so the owner sends requests in the priority order below rather than in weekly
+batches. The message to paste into ChatGPT is [PROMPT-round-2.md](PROMPT-round-2.md).
 
 Status values:
 - `ready` means the request can be sent.
@@ -10,14 +12,42 @@ Status values:
 
 | # | Request | File | Status | Added |
 |---|---|---|---|---|
-| 1 | Printing 2.5 errata: fixes for the three Second Printing cards that cannot run | [printing-2.5-card-fixes.md](printing-2.5-card-fixes.md) | ready | Dec 11 |
+| 1 | Printing 2.5 errata: fixes for the three Second Printing cards that cannot run (4th candidate: Librarian Lin, owner to confirm) | [printing-2.5-card-fixes.md](printing-2.5-card-fixes.md) | ready | Dec 11 |
 | 2 | Story Mode v2 asset list: backgrounds, board art, space icons, dice and wheel, peg, event art, title cards, extra sprite poses (first: Some Guy Named Steve's sprites) | [../story-mode-asset-requests.md](../story-mode-asset-requests.md) | ready | Dec 11 |
 | 3 | Story Mode v2 story package format: how to deliver the script, arcs, chapters, events and world changes so they drop in without code (an example package is in tests/fixtures/story-packages/late-shift/) | [../story/story-package-guide.md](../story/story-package-guide.md) | ready | Dec 11 |
-| 4 | Card frame art for the new shape-language card faces (type icons, badge silhouettes, spine edges, textures, tape, stamp) plus 20 card backs (8 repainted, 12 new) | [card-frame-and-backs.md](card-frame-and-backs.md) | ready | Dec 11 |
-| 5 | The four Fundamentals examiners (the Dummy, Alice, Bob, the Formless) as playable level-30 fighters: Personnel Files, Second Printing fighter cards, voice lines, banter, poses | [fundamentals-examiners-fighters.md](fundamentals-examiners-fighters.md) | ready | Dec 11 |
+| 4 | Card frame art for the new shape-language card faces (type icons, badge silhouettes, spine edges, textures, tape, stamp; now including Location, Fighter, Reaction and Junk pieces) plus 24 card backs (12 existing repainted, 12 new) | [card-frame-and-backs.md](card-frame-and-backs.md) | ready | Dec 11 |
+| 5 | The four Fundamentals examiners (the Dummy, Alice, Bob, the Formless) as playable level-30 fighters (ids DDB-CHR-CORE-042..045 reserved at level 30): Personnel Files, Second Printing fighter cards, voice lines, banter, poses | [fundamentals-examiners-fighters.md](fundamentals-examiners-fighters.md) | ready | Dec 11 |
 | 6 | Signature moves: each fighter's own Signature Guard (50 Momentum) and Signature Super (100 Momentum, a real martial-arts technique), in waves; also a rules name for the guard ("Cover Up" is taken) | [signature-moves.md](signature-moves.md) | ready | Dec 11 |
-| 7 | Story Mode v2 copy: rewrite pass on the 47 chapter events, 31 perks and 5 Torn Pages (ids and numbers unchanged), plus four seasonal event packs (winter party, spring clean, Halloween copier, summer picnic) | [story-events-and-seasonal.md](story-events-and-seasonal.md) | ready | Dec 11 |
+| 7 | Story Mode v2: four seasonal event sets (winter party, spring clean, Halloween copier, summer picnic) as `events/sets/<id>.json`. Its rewrite pass (part 1) moved to #9 with today's counts | [story-events-and-seasonal.md](story-events-and-seasonal.md) | ready | Dec 11 |
 | 8 | Speed and Tempo tuning: re-price the eleven Second Printing Speed-4 fighters one card at a time, and fix two cards' Tempo wording (Skylight Pitch Terrace, Disco Dojo Dan) | [speed-tempo-tuning.md](speed-tempo-tuning.md) | ready | Dec 12 |
+| 9 | Story round 2: the editing pass on Story Mode v2, act by act. Now: Act I (145 chapter events, 60 global and 12 Act I events, 53 perks, 16 Desk Items, 5 dice, 8 Torn Pages and the other chapter strings; 62 `Draft:` lines). Later: the 41 Classic arcs as they are generated, then the Renewal Hearing final arc | [story-round-2.md](story-round-2.md) | ready | Dec 12 |
+| 10 | New-feature writing for the Great Cleanup: Lost Property, Memo of the Day, Pay Grades, Hiring Round, Redo the Meeting, Lost & Found, Today and the Contract of the Day, Job Board contracts, Former Employees, Hit Your Numbers, Escalate to HR, Office Pool, Department Rivalry, and optional stamp and emblem art | [new-features-content.md](new-features-content.md) | ready | Dec 12 |
+
+## Round 2 (Dec 12)
+
+Every request above was checked against main on Dec 12 and corrected:
+- **One printing.** The First Printing is retired. Canonical card data is `content/editions/second-printing/`
+  (sources in its `source/` folder). The ten Second Printing statuses are allowed everywhere.
+- **Combos** are learned at Belt drafts (1 of 3, at most 2 known) or by a Breakthrough offer, and cost 100 Momentum.
+  There is no Combo Deck and no Combo station at Ascend (Ascend is Buy, then Belt).
+- **Repo cleanup.** `redesign/`, `review/`, `qr/` and `playground/` were deleted. [../repo-map.md](../repo-map.md) says
+  where every kind of file goes.
+- **Story v2 is the only Story.** The Classic chapters become v2 arcs (generator being built; invented copy is marked
+  `Draft:`); the Renewal Hearing is the final arc; Night Book replays fold into the Highlight Binder; Story's Supply
+  Closet becomes Lost Property.
+- **Vocabulary.** Story-only: Desk Items, levels and perks, dice, World Changes, Gold Stars, Receipts, Lost Property.
+  Ladder-only: Petty Cash, Standing Orders, Timesheet, forks, grudge matches, Pay Grades, Infirmary, Supply Closet.
+  Today: the Contract of the Day (formerly the Daily Bout) and the Memo of the Day (formerly the Building Notice).
+- **Links for ChatGPT.** The repository is public. Use
+  `https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/main/<path>` to read a file and
+  `https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder-v2/main/<path>` for its raw text.
+
+**Suggested send order:** #9 Batch 1 (Story, Act I) → #1 → #8 → #6 waves 0-1 → #10 items 2-7 → #5 → #9 Batch 2 →
+#7 → #10 items 8-15 → #2 → #4. #9 Batches 3-4 follow as each Classic act and the Hearing land.
+
+**Open questions for the owner before sending:**
+- #1 item 4: may Librarian Lin's ability be rewritten? (It refers to the Combo Deck and does nothing today.)
+- #6 and #10: the fighter career "Grade" vs the Ladder's "Pay Grades"; the Ladder's Quota "Perks" vs Story's perks.
 
 ## How to add to this list
 

@@ -21,7 +21,7 @@ We will measure each change in thousands of seeded matches and send back the num
 
 ## The numbers (Certified bot both seats, Quick Duel)
 
-Speed-4 fighters vs Speed-3 fighters (50% is fair): First Printing 51.9% (fair), Second Printing 30.2% (too weak; it was 24.4% before the new rule). One ATK or DEF point is worth about +33 to +37 points of win rate in the Second Printing, so giving each fighter a full point back probably overshoots.
+Speed-4 fighters win **30.2%** against Speed-3 fighters (50% is fair; it was 24.4% before the new rule). One ATK or DEF point is worth about +33 to +37 points of win rate, so giving each fighter a full point back probably overshoots. (Only the Second Printing exists now; the First Printing is retired, so ignore any older comparison with it.)
 
 | Fighter | ATK | DEF | SPD | Win % vs Speed 3 | Gap to 50 |
 |---|---|---|---|---|---|
@@ -38,6 +38,10 @@ Speed-4 fighters vs Speed-3 fighters (50% is fair): First Printing 51.9% (fair),
 | Coupon Carl, Black Belt in Fine Print | 2 | 3 | 4 | 38 | −13 |
 
 Each row is 56 matches (about ±12); the tier total is the reliable number. Full study: `docs/design/speed-tempo/` (findings, options, explainer) and `speed-4-fighters.md`.
+
+## Order with request #6 (Signature moves)
+
+Disco Dojo Dan is also in the first wave of Signature moves (#6), whose rider is written against his current Green ability. So do Dan in this request before #6 wave 1, or say in your #6 answer that his ability may still change.
 
 ## Our recommendation
 

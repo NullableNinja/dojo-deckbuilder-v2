@@ -28,6 +28,24 @@ ones, written only in JSON. The tests load it, validate it, play it to the end a
 A chapter that is not written yet can be listed with `{ "id", "title", "status": "planned", "tease" }`: it counts toward
 the arc's 4-6 chapters and shows as "coming soon".
 
+### Round 2 notes (Dec 12)
+
+- **Story v2 is the only Story.** The 41 fighters' Classic chapters are being turned into v2 arcs by a generator
+  (`scripts/story-classic-plan.mjs`, being built, not on main yet). The Renewal Hearing becomes the final arc. Night
+  Book replays fold into the Highlight Binder; the NIGHT BOOK caption voice stays.
+- **Generated files.** In `act-one-invoices`, `package.json`, `arcs/*.json`, `chapter.json`, `script.json`,
+  `board.json` and the generated entries in `events/act-I.json` are built by `npm run story:import`; a hand edit to
+  them fails `npm test`. Writers deliver their strings as a copy sheet instead (see
+  `docs/for-chatgpt/story-round-2.md`). The hand-authored files are `chapters/<id>/events.json`, `events/global.json`,
+  the `"source": "writer"` entries of `events/act-I.json`, `perks.json`, `deskItems.json` and `dice.json`.
+- **"Draft:" convention.** Placeholder copy invented by the engine team starts with `Draft:`. The writer's pass
+  replaces it and removes the prefix. Nothing that starts with `Draft:` ships.
+- **Story words only.** Story packages use Story words: Desk Items, Receipts, levels and perks, dice, World Changes,
+  Gold Stars, Lost Property (the `treasure` space, formerly the Supply Closet). Never use the Corporate Ladder's words
+  (Petty Cash, Standing Orders, Timesheet, forks, grudge matches, Pay Grades, Infirmary, Supply Closet) or game-wide
+  feature names (Contract of the Day, Memo of the Day, Office Pool, Lost & Found) as Story labels. Ladder content that a
+  World Change adds uses Ladder words (Petty Cash, not Receipts).
+
 The JSON Schema for every file is `content/story/schema/story-package.schema.json`.
 
 ## Scripts in Markdown
@@ -58,7 +76,7 @@ VARIANT: parry-3.printer-plain
 ```
 
 - `# <scene id> @ <backdrop>` starts a scene. `CAST:` lists who is on stage (`(left)` or `(right)`); `LEGACY:` lists the
-  v1 scene keys it replaces.
+  v1 scene keys it replaces (only to migrate old v1 saves; new arcs leave it out).
 - `NAME: text` is a spoken line. `[pose, expression]` after the name sets the stage. Names are the package's aliases
   (`PARRY`), a speaker's aliases or name in `content/story/speakers.json`, or a fighter's full name (`Auntie Parry`); an
   unknown name is an error that suggests the closest one.
@@ -108,7 +126,7 @@ VARIANT: parry-3.printer-plain
   landings that give progress (`"exact": { "effects": [{ "kind": "objective.progress" }] }`, on the Front Desk for "land
   exactly on the Front Desk").
 - A fight space can pin its own bout: `"bout": { "opponentId": "<Catalog ID>" }` on a `bout` space (give it a `label`,
-  such as "Grudge match at the hatch"). Each bout kind can name its scenes: `scene` (before), `onWin`, `onLoss`.
+  such as "Rematch at the hatch"). Each bout kind can name its scenes: `scene` (before), `onWin`, `onLoss`.
 - An arc hands over to the next lead with `next`: `{ "arcId", "when": { "arcComplete": "<this arc>" }, "chapterId",
   "scene", "stamp", "tease" }`. The `scene` is written in that chapter's `script.json`; it plays before the first roll
   when the player meets the new lead from the arc complete screen (not when the chapter is replayed), and the chapter
@@ -169,9 +187,9 @@ Saga screen keeps "World changes so far".
 | `flag.set` | Nothing by itself: story conditions (`worldFlag`) and other modes' content read it | a `world.` flag |
 | `location.variant` | Quick Duel and the mat: that place shows its variant backdrop and a taped note | optional art `app/assets/locations/backdrops/<location>--<variant>.webp`; `location` is a backdrop's file name |
 | `jobBoard.add` | Job Board: the contract is posted every day, for this player only | the contract in `content/job-board.json` with `"requires": { "worldFlag": "<the flag>" }` |
-| `ladder.eventAdd` | Corporate Ladder: a new event stop in runs begun after it | the event in `content/field-test.json` with the same `requires` |
+| `ladder.eventAdd` | Corporate Ladder: a new event stop in runs begun after it | the event in `content/ladder-events.json` (`id`, `deck`, `bands`, `rarity`, `requires`, `title`, `text`, `options[].effects` as `{ kind, amount }`) with the same `requires` |
 | `banter.add` | Any non-story bout: the speaker may open with the line before the bell (after a line aimed at this opponent, before first-meeting and general lines), until it has been said recently | the line in `content/world-banter.json` (`id`, `speakerId`, `text` of 140 characters or fewer, `audience`) with the same `requires`; the speaker needs a voice file |
-| `home.pin` | Home: the Bulletin is pinned on the Department Bulletin until read | nothing |
+| `home.pin` | Home: the Bulletin is pinned on the Department Bulletin until read (Home is gaining a Today page and a Memo of the Day; this effect is unchanged for now) | nothing |
 | `eventPool.add` | Story boards: new events | events in the package with `"requires": { "worldFlag": "<the flag>" }` |
 | `careerReward` | A career reward, once | `{ "reward": { "kind": ..., ... } }` |
 

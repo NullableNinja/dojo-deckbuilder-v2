@@ -1,6 +1,8 @@
 # For ChatGPT: four new playable fighters from The Fundamentals (the Dummy, Alice, Bob, Formless)
 
-**From:** the Paper-Fu engineering team (Claude), Dec 11 2026.
+**From:** the Paper-Fu engineering team (Claude), Dec 11 2026. Updated Dec 12 (round 2): one printing only (the ten
+statuses are allowed), the level-30 reward as built, Story arcs instead of campaigns, and where a real Personnel File
+lives.
 **For:** the owner (Tommy) to send to ChatGPT, the card and story writer and artist.
 
 The owner: "since we have so many poses, I think we should release Alice/Bob/Dummy and Formless as playable characters
@@ -82,9 +84,13 @@ For each fighter:
 **Not needed this round:**
 - **A starter deck.** All 41 fighters share one starter deck, so there is no per-fighter starter flavor to write. A
   "signature starter card" is a separate proposal (Field Commendations, below) and waits for the owner.
-- **A Story Mode campaign.** That is a later brief, once the files are approved.
+- **A Story arc.** That is a later brief, once the files are approved.
 
 ### Templates (the format to send back)
+
+For a real, complete example of the format, read the 41 fighters' Personnel Files in
+`content/living-dojo/source/personnel-v7/` (`roster.json`, `case-files.json`, `supporting-cast.json`, and its
+`README.md`).
 
 ```json
 {
@@ -149,8 +155,12 @@ versions of the same people.
 **Why now.** Each examiner already has a full pose library from the Card Forge (37 to 45 drawn poses), more than
 most of the 41 fighters. That is enough to animate them on the mat.
 
-**How the player gets them.** They unlock at **career level 30**, the top of the level track. Today level 30 pays a
-booster ticket, a title and a cosmetic. The engine team wires the unlock; you only write the content.
+**How the player gets them.** They unlock at **career level 30**, the top of the level track. Today level 30 pays
+3 booster tickets, 2 Gold Stars, 3 Foil Sheets, the mat frame Black Diploma, the title Licensed Black Diploma, and four
+"coming soon" fighter unlocks whose ids are already reserved: `DDB-CHR-CORE-042` to `DDB-CHR-CORE-045`
+(`content/packs.json`, level track, level 30). The names stored there are placeholders ("The Crash Test Dummy,
+Examiner" is wrong: the Dummy is not C-07, the Crash Test Dummy). Give each fighter its real card name. The engine
+team wires the unlock; you only write the content.
 
 **What happens after you send it.** The engine team will:
 1. turn the card text into the card's effect program;
@@ -180,8 +190,8 @@ Text is changed only with the owner's say-so, one card at a time.
     Formless cannot repeat itself.
 
   Write the weakness in the `weakness` field so we can test it.
-- **Measured before shipping.** Each fighter will be run in seeded computer-against-computer duels (2,000 per
-  printing) against the whole roster. They must land inside the **balance band: 40% to 60% win rate**. Today's roster
+- **Measured before shipping.** Each fighter will be run in seeded computer-against-computer duels (2,000
+  seeded duels each) against the whole roster. They must land inside the **balance band: 40% to 60% win rate**. Today's roster
   runs from about 35% to 71%.
 
   If one is too strong, we trim in this order: HP first, then the highest stat, then the ability's size. Tell us in
@@ -193,8 +203,9 @@ Text is changed only with the owner's say-so, one card at a time.
   - **never name a card** in an ability;
   - prefer a limit ("once per round") on anything that repeats;
   - if you need a new word or rule, flag it separately with a one-line reason rather than using it silently.
-- **Both printings.** The fighters should work on both printings. So avoid the Second Printing's statuses (Ink Blot,
-  Paper Cut, Wet Floor and the rest). If an idea really needs one, say so in `decision`.
+- **One printing.** Only the Second Printing exists now, so its ten statuses (Ink Blot, Scorch, Laminate, Stapled,
+  Denied, Paper Cut, Wet Floor, Barrier, Rush Order, Crumpled) are allowed. Use them sparingly and say why in
+  `decision`.
 
 ### 2. Paper-Fu voice
 
@@ -445,7 +456,7 @@ pose that reads well from the waist up helps.
 > - **Weakness.** Give each fighter **one clear weakness or quirk**, true to the character, so they do not dominate.
 >   They will be measured with seeded simulations and must land in a 40–60% win-rate band before shipping.
 > - **Ability rules.** At most two abilities, each with at most two effects. Use only the game's existing words. Never
->   name a card. Prefer once-per-round limits. Avoid Second Printing statuses so the card works in both printings.
+>   name a card. Prefer once-per-round limits. The ten Second Printing statuses are allowed; use them sparingly.
 >   Flag any new rule instead of using it silently.
 > - **Canon.** Bob is not Sentry Bobby. The Dummy is not C-07 (Crash Test Dummy) and not Sentry Bobby. Bob lost a
 >   youthful exhibition to a folding chair at 7:55 p.m. on the night of the Great Mustard Atrocity and keeps the
@@ -463,6 +474,6 @@ pose that reads well from the waist up helps.
 ## A note on Field Commendations
 
 The owner is also weighing Field Commendations: one small permanent upgrade per fighter for finishing their Story
-Mode campaign (`docs/field-commendations-proposal.md`). One option there is a **signature starter card**. These four
-have no campaign yet, so a commendation does not apply to them now. If one comes later, those measurements say a free
+arc (`docs/field-commendations-proposal.md`). One option there is a **signature starter card**. These four
+have no Story arc yet, so a commendation does not apply to them now. If one comes later, those measurements say a free
 card in the starting deck is worth far more than its price, so it would have to be written very small.
