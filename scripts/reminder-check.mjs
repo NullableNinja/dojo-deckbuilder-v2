@@ -5,7 +5,8 @@
 //   - nothing before 30 seconds; the memo after 30 seconds of visible time plus a calm moment;
 //   - it never takes focus and is announced once, politely;
 //   - opening the Desk makes it step aside; it comes back 5 seconds after the Desk closes;
-//   - Escape inside it snoozes it (3 days, said in a toast) and hands focus to the Field Agent badge.
+//   - Escape inside it snoozes it (3 days, said in a toast) and hands focus to the Field Agent badge;
+//   - its Sign in opens the ID card on its back (the Badge Office); closing the card unfinished counts as Not now.
 //
 //   npm run reminder:check
 import { execFileSync, spawn } from "node:child_process";
@@ -54,6 +55,22 @@ try {
     const after = await page.evaluate(() => ({ memo: Boolean(document.querySelector(".signin-memo")), badge: document.activeElement?.classList.contains("agent-badge"), toast: document.querySelector(".paper-toast p")?.textContent ?? "" }));
     if (after.memo || !after.badge || !/3 days/.test(after.toast)) failures.push(`${where}: Escape left ${JSON.stringify(after)}`);
     await context.close();
+    // Sign in from the memo: the ID card opens at the Badge Office; closed unfinished, it counts as a quiet Not now.
+    const second = await browser.newContext({ viewport: { width, height }, colorScheme: theme, serviceWorkers: "block" });
+    const tab = await second.newPage();
+    await tab.clock.install();
+    await tab.goto(base + "#home");
+    await tab.waitForSelector(".shell-top");
+    await tab.clock.runFor(36_000);
+    await tab.locator(".signin-memo .button.primary").click();
+    await tab.clock.runFor(500);
+    const back = await tab.evaluate(() => ({ open: Boolean(document.querySelector("dialog.agent-card[open] .agent-card-face.is-back")), title: document.querySelector("#office-title")?.textContent ?? "" }));
+    if (!back.open || !/on file/i.test(back.title)) failures.push(`${where}: Sign in did not open the Badge Office (${JSON.stringify(back)})`);
+    await tab.keyboard.press("Escape");
+    await tab.clock.runFor(500);
+    const record = await tab.evaluate(() => JSON.parse(localStorage.getItem("dojo-deckbuilder-v2:signin-reminder-v1") ?? "null"));
+    if (record?.notNow !== 1) failures.push(`${where}: closing the card unfinished did not count as Not now (${JSON.stringify(record)})`);
+    await second.close();
   }
 } finally {
   await browser.close();
@@ -61,4 +78,4 @@ try {
   rmSync(dist, { recursive: true, force: true });
 }
 if (failures.length) { console.error(failures.join("\n")); process.exit(1); }
-console.log("reminder check: 4 runs, all clear");
+console.log("reminder check: 8 runs, all clear");

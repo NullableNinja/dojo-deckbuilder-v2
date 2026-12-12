@@ -7,9 +7,9 @@ import { careerStore, currencyName, economy } from "./career";
 import { summarizeCareer, type CareerSummary } from "./career-summary";
 import { useCareer } from "./use-career";
 import "./career-ui.css";
-import { plural, rewardLabel, ticketActionLabel } from "./career-labels";
+import { plural, ticketActionLabel } from "./career-labels";
 import { LevelMeter, milestoneLine } from "./level-meter";
-import { LockSeal, packsLockedAt, useModeAccess } from "./mode-gate";
+import { packsLockedAt } from "./mode-gate";
 
 export function useCareerSummary(): CareerSummary | null {
   const snapshot = useCareer();
@@ -38,22 +38,6 @@ export function meritText(summary: CareerSummary) {
 export function holdingsText(summary: CareerSummary) {
   const tickets = `${summary.tickets} Booster Ticket${summary.tickets === 1 ? "" : "s"}`;
   return `${tickets} · ${summary.stubs}/${summary.stubRate} stubs`;
-}
-
-/** The career card inside the Field Agent menu: level, Merit, what is next, tickets, and the way to the Collection. */
-export function CareerPanel({ summary, onGo }: { summary: CareerSummary; onGo: (page: "collection" | "cards") => void }) {
-  const next = summary.nextLevel;
-  const state = careerStore.get().state;
-  const collection = useModeAccess().forMode("collection");
-  return <section className="user-menu-career" aria-label="Clearance Level">
-    <div className="user-menu-career-head"><b>Clearance Level {summary.level}</b><span>{summary.diploma}</span></div>
-    {state ? <LevelMeter state={state} compact underHeading /> : <p>{meritText(summary)}{next && <> · Level {next.level} pays {next.rewards.map((reward) => rewardLabel(reward)).slice(0, 2).join(", ")}{next.rewards.length > 2 ? "…" : ""}</>}</p>}
-    <p className="user-menu-career-wallet"><b>{summary.tickets}</b> Booster {summary.tickets === 1 ? "Ticket" : "Tickets"} · {summary.stubs}/{summary.stubRate} stubs · {summary.sheets} {currencyName("foil-sheet", summary.sheets)} · {summary.owned}/{summary.total} cards · Collection {summary.collectionScore.toLocaleString()}</p>
-    <div className="user-menu-career-actions">
-      <button type="button" onClick={() => onGo("collection")}>Collection<LockSeal access={collection} /> <span aria-hidden="true">→</span></button>
-      {summary.tickets > 0 && packsLockedAt() === null && <button type="button" className="is-ticket" onClick={() => onGo("collection")}>{ticketActionLabel(careerStore.get().state, summary.tickets)} <span aria-hidden="true">→</span></button>}
-    </div>
-  </section>;
 }
 
 /** Home: the career as a call to action: where you stand, the next three levels, tickets ready to open. */
