@@ -202,7 +202,7 @@ export function SagaChapterPlay({ env, arcId, chapterId, seed, actions: savedAct
       onDone={(picks: ScenePick[]) => act({ type: "sceneDone", picks })} />}
     {wheel && !busy && <GambleWheel draw={wheel} still={still} fast={prefs.fast} onDone={() => setWheel(null)} />}
     {peek && !busy && <SpaceSheet info={spaceInfo(env, run.state, peek)} wingLabel={wingLabel(peek)} onClose={() => { const at = peek; setPeek(null); window.requestAnimationFrame(() => document.querySelector<HTMLElement>(`[data-space="${CSS.escape(at)}"]`)?.focus()); }} />}
-    {menu && <MenuSheet chapterTitle={chapter?.title ?? chapterId} onResume={() => setMenu(false)} onExit={onExit} fast={prefs.fast} onFast={(fast) => savePrefs({ ...prefs, fast })} />}
+    {menu && <MenuSheet chapterTitle={chapter?.title ?? chapterId} onResume={() => { setMenu(false); window.requestAnimationFrame(() => document.querySelector<HTMLElement>(".saga-strip .saga-icon-button")?.focus()); }} onExit={onExit} fast={prefs.fast} onFast={(fast) => savePrefs({ ...prefs, fast })} />}
   </main>;
 }
 
