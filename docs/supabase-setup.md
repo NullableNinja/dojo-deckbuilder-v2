@@ -254,8 +254,8 @@ begin
          'paedophile', 'tranny', 'kkk', 'jizz', 'pussy', 'piss', 'suicide', 'terrorist',
          'dickhead', 'blowjob', 'handjob', 'orgasm', 'masturbat', 'ejaculat', 'erection',
          'genital', 'testicle', 'scrotum', 'boner'])
-       or word ~ any (array['^admin', '^moderator', '^official', '^nullableninja', '^anthropic', 'admin$',
-         'moderator$', 'official$', 'nullableninja$', 'anthropic$']))
+       or word ~ any (array['^admin', '^moderator', '^official', '^anthropic', 'admin$',
+         'moderator$', 'official$', 'anthropic$']))
      or array_to_string(name_words, '') = any (array['paperfu', 'paperfuagent', 'fieldagent', 'dojoagent', 'agent', 'player', 'player1',
          'player2', 'guest', 'anonymous', 'unknown', 'deleted', 'deleteduser', 'everyone',
          'here', 'you', 'me', 'department', 'thedepartment', 'sensei', 'dojodeckbuilder'])
