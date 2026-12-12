@@ -48,10 +48,8 @@ deliberately loose on the writer's side and strict on ours:
 | Sprite pack (32-pose contract) | Folders | Count |
 |---|---|---:|
 | complete (webp) | blurred-monk, boo-fu, coach-karen, doodle-bopper, el-pollo-rojo, flaming-monk-dude-broski, glitterpunch, gramma-uppercut, honorable-trash-panda, ink-fist, janitor-joe, karatesaurus, knuckleton-the-brawler, late-bell-lee, librarian-lin, margo-two-forms, master-bento-blitz, master-mimen, miss-direction, mr-clip, paper-crane, punchline-pete, ronin-reroll, sentry-bobby, sir-kixalot | 25 |
-| partial (webp 25, png 0) | coupon-carl-black-belt-in-fine-print | 1 |
-| PNG complete (we convert) | baron-von-backflip, coupon-carl, crash-test-dummy, custodian-kwon, disco-dojo-dan | 5 |
-| PNG complete, webp 25/32 (we convert) | auntie-parry, sensei-ducktape | 2 |
-| none | archive-of-practical-fighting-wisdom-now-upright, captain-cone-prophet-of-the-double-parked-path, chairman-foldwell-supreme-director-of-seating, chief-inspector-buffer-keeper-of-the-wet-floor, director-clipwell-and-the-three-staplers-of-doom, dummy, lord-leasehold-parking-lot-dragon-and-commercial-landlord, madam-misdemeanor-leaseholder-of-the-unlicensed-trolley, sister-cinder-court-appointed-counsel-for-the-flaming-monks, snack-fu-5000-vending-machine-of-refund-denial, some-guy-named-steve, the-belt-collector, the-nerfhammer, the-rebooter, the-warranty-void-combat-robot-sold-some-assembly-required, three-squirrels-in-one-gi, tia-three-gates, venue-val, wavey-davey, whirlwind-wynn | 20 |
+| PNG complete (we convert) | auntie-parry, baron-von-backflip, coupon-carl, crash-test-dummy, custodian-kwon, disco-dojo-dan, sensei-ducktape | 7 |
+| none | archive-of-practical-fighting-wisdom-now-upright, captain-cone-prophet-of-the-double-parked-path, chairman-foldwell-supreme-director-of-seating, chief-inspector-buffer-keeper-of-the-wet-floor, coupon-carl-black-belt-in-fine-print, director-clipwell-and-the-three-staplers-of-doom, lord-leasehold-parking-lot-dragon-and-commercial-landlord, madam-misdemeanor-leaseholder-of-the-unlicensed-trolley, sister-cinder-court-appointed-counsel-for-the-flaming-monks, snack-fu-5000-vending-machine-of-refund-denial, some-guy-named-steve, the-belt-collector, the-nerfhammer, the-rebooter, the-warranty-void-combat-robot-sold-some-assembly-required, three-squirrels-in-one-gi, tia-three-gates, venue-val, wavey-davey, whirlwind-wynn | 20 |
 
 <!-- sprite-inventory:end -->
 

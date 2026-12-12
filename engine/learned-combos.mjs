@@ -102,7 +102,7 @@ export function draftOffers(supply, count, rng) {
   return rng.shuffle([...supply]).slice(0, count);
 }
 
-/** The Breakthrough patterns: each running Combo's canonical requirement list (content/combo-requirements.json), the
+/** The Breakthrough patterns: each running Combo's canonical requirement list (app/data/combo-requirements.json), the
  * pattern its First Printing card prints ("Jump Attack → Kick in a different Zone"). A Combo with none is only drafted. */
 export function breakthroughPatterns(comboRequirements, comboIds) {
   const patterns = {};

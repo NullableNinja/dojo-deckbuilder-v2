@@ -3,7 +3,6 @@
   "cards": [
     {
       "id": "core-character-auntie-parry",
-      "image": "/cards/characters/auntie-parry.webp",
       "lineage": "Dojo Original",
       "chiCost": null,
       "details": {
@@ -70,7 +69,6 @@
       "stats": {
         "Power / Guard": "—"
       },
-      "image": "/cards/starters/ddb-sta-core-001_bad-habit.webp",
       "sourceSheet": "Starter Pool",
       "details": {
         "Catalog ID": "DDB-STA-CORE-001",
@@ -133,7 +131,6 @@
         "DEF": 3,
         "Speed": 4
       },
-      "image": "/cards/characters/baron-von-backflip.webp",
       "sourceSheet": "Characters",
       "details": {
         "Card Name": "Baron von Backflip",
@@ -174,7 +171,6 @@
       "stats": {
         "Attack Power": "2"
       },
-      "image": "/cards/starters/ddb-sta-core-002_basic-body-kick.webp",
       "sourceSheet": "Starter Pool",
       "details": {
         "Catalog ID": "DDB-STA-CORE-002",
@@ -234,7 +230,6 @@
       "stats": {
         "Attack Power": "2"
       },
-      "image": "/cards/starters/ddb-sta-core-003_basic-jab.webp",
       "sourceSheet": "Starter Pool",
       "details": {
         "Catalog ID": "DDB-STA-CORE-003",
@@ -294,7 +289,6 @@
       "stats": {
         "Attack Power": "2"
       },
-      "image": "/cards/starters/ddb-sta-core-004_basic-shin-kick.webp",
       "sourceSheet": "Starter Pool",
       "details": {
         "Catalog ID": "DDB-STA-CORE-004",
@@ -357,7 +351,6 @@
         "DEF": 4,
         "Speed": 3
       },
-      "image": "/cards/characters/blurred-monk.webp",
       "sourceSheet": "Characters",
       "details": {
         "Card Name": "Blurred Monk",
@@ -400,7 +393,6 @@
         "DEF": 3,
         "Speed": 3
       },
-      "image": "/cards/characters/boo-fu.webp",
       "sourceSheet": "Characters",
       "details": {
         "Card Name": "Boo-Fu",
@@ -441,7 +433,6 @@
       "stats": {
         "Power / Guard": "—"
       },
-      "image": "/cards/starters/ddb-sta-core-005_breathing-drill.webp",
       "sourceSheet": "Starter Pool",
       "details": {
         "Catalog ID": "DDB-STA-CORE-005",
@@ -500,7 +491,6 @@
       "stats": {
         "Guard": "2"
       },
-      "image": "/cards/starters/ddb-sta-core-006_center-guard.webp",
       "sourceSheet": "Starter Pool",
       "details": {
         "Catalog ID": "DDB-STA-CORE-006",
@@ -563,7 +553,6 @@
         "DEF": 3,
         "Speed": 3
       },
-      "image": "/cards/characters/coach-karen.webp",
       "sourceSheet": "Characters",
       "details": {
         "Card Name": "Coach Karen",
@@ -580,7 +569,6 @@
     },
     {
       "id": "core-character-coupon-carl-black-belt-in-fine-print",
-      "image": "/cards/characters/coupon-carl-black-belt-in-fine-print.webp",
       "lineage": "Dojo Original",
       "chiCost": null,
       "details": {
@@ -646,7 +634,6 @@
       "stats": {
         "Guard": "1"
       },
-      "image": "/cards/starters/ddb-sta-core-007_cover-up.webp",
       "sourceSheet": "Starter Pool",
       "details": {
         "Catalog ID": "DDB-STA-CORE-007",
@@ -708,7 +695,6 @@
         "DEF": 4,
         "Speed": 3
       },
-      "image": "/cards/characters/crash-test-dummy.webp",
       "sourceSheet": "Characters",
       "details": {
         "Card Name": "Crash Test Dummy",
@@ -725,7 +711,6 @@
     },
     {
       "id": "core-character-custodian-kwon",
-      "image": "/cards/characters/custodian-kwon.webp",
       "lineage": "Dojo Original",
       "chiCost": null,
       "details": {
@@ -795,7 +780,6 @@
         "DEF": 2,
         "Speed": 4
       },
-      "image": "/cards/characters/disco-dojo-dan.webp",
       "sourceSheet": "Characters",
       "details": {
         "Card Name": "Disco Dojo Dan",
@@ -839,7 +823,6 @@
         "DEF": 3,
         "Speed": 3
       },
-      "image": "/cards/characters/doodle-bopper.webp",
       "sourceSheet": "Characters",
       "details": {
         "Card Name": "Doodle Bopper",
@@ -880,7 +863,6 @@
         "DEF": "3",
         "Speed": "4"
       },
-      "image": "/cards/characters/el-pollo-rojo.webp",
       "sourceSheet": "Characters",
       "details": {
         "Card Name": "El Pollo Rojo",
@@ -923,7 +905,6 @@
         "DEF": 2,
         "Speed": 3
       },
-      "image": "/cards/characters/flaming-monk-dude-broski.webp",
       "sourceSheet": "Characters",
       "details": {
         "Card Name": "Flaming Monk Dude Broski",
@@ -964,7 +945,6 @@
       "stats": {
         "Power / Guard": "—"
       },
-      "image": "/cards/starters/ddb-sta-core-008_footwork-drill.webp",
       "sourceSheet": "Starter Pool",
       "details": {
         "Catalog ID": "DDB-STA-CORE-008",
@@ -1027,7 +1007,6 @@
         "DEF": 2,
         "Speed": 4
       },
-      "image": "/cards/characters/glitterpunch.webp",
       "sourceSheet": "Characters",
       "details": {
         "Card Name": "Glitterpunch",
@@ -1067,7 +1046,6 @@
         "DEF": "3",
         "Speed": "2"
       },
-      "image": "/cards/characters/gramma-uppercut.webp",
       "sourceSheet": "Characters",
       "details": {
         "Card Name": "Gramma Uppercut",
@@ -1107,7 +1085,6 @@
       "stats": {
         "Guard": "2"
       },
-      "image": "/cards/starters/ddb-sta-core-009_high-guard.webp",
       "sourceSheet": "Starter Pool",
       "details": {
         "Catalog ID": "DDB-STA-CORE-009",
@@ -1170,7 +1147,6 @@
         "DEF": 4,
         "Speed": 3
       },
-      "image": "/cards/characters/honorable-trash-panda.webp",
       "sourceSheet": "Characters",
       "details": {
         "Card Name": "Honorable Trash Panda",
@@ -1213,7 +1189,6 @@
         "DEF": 3,
         "Speed": 3
       },
-      "image": "/cards/characters/ink-fist.webp",
       "sourceSheet": "Characters",
       "details": {
         "Card Name": "Ink Fist",
@@ -1258,7 +1233,6 @@
         "DEF": 3,
         "Speed": 3
       },
-      "image": "/cards/characters/janitor-joe.webp",
       "sourceSheet": "Characters",
       "details": {
         "Card Name": "Janitor Joe",
@@ -1302,7 +1276,6 @@
         "DEF": 2,
         "Speed": 3
       },
-      "image": "/cards/characters/karatesaurus.webp",
       "sourceSheet": "Characters",
       "details": {
         "Card Name": "Karatesaurus",
@@ -1343,7 +1316,6 @@
         "DEF": "2",
         "Speed": "3"
       },
-      "image": "/cards/characters/knuckleton-the-brawler.webp",
       "sourceSheet": "Characters",
       "details": {
         "Card Name": "Knuckleton the Brawler",
@@ -1360,7 +1332,6 @@
     },
     {
       "id": "core-character-late-bell-lee",
-      "image": "/cards/characters/late-bell-lee.webp",
       "lineage": "Dojo Original",
       "chiCost": null,
       "details": {
@@ -1405,7 +1376,6 @@
     },
     {
       "id": "core-character-librarian-lin",
-      "image": "/cards/characters/librarian-lin.webp",
       "lineage": "Dojo Original",
       "chiCost": null,
       "details": {
@@ -1471,7 +1441,6 @@
       "stats": {
         "Guard": "2"
       },
-      "image": "/cards/starters/ddb-sta-core-010_low-guard.webp",
       "sourceSheet": "Starter Pool",
       "details": {
         "Catalog ID": "DDB-STA-CORE-010",
@@ -1507,7 +1476,6 @@
     },
     {
       "id": "core-character-margo-two-forms",
-      "image": "/cards/characters/margo-two-forms.webp",
       "lineage": "Dojo Original",
       "chiCost": null,
       "details": {
@@ -1575,7 +1543,6 @@
         "DEF": "2",
         "Speed": "4"
       },
-      "image": "/cards/characters/master-bento-blitz.webp",
       "sourceSheet": "Characters",
       "details": {
         "Card Name": "Master Bento Blitz",
@@ -1620,7 +1587,6 @@
         "DEF": 4,
         "Speed": 3
       },
-      "image": "/cards/characters/master-mimen.webp",
       "sourceSheet": "Characters",
       "details": {
         "Card Name": "Master Mimen",
@@ -1664,7 +1630,6 @@
         "DEF": 3,
         "Speed": 3
       },
-      "image": "/cards/characters/miss-direction.webp",
       "sourceSheet": "Characters",
       "details": {
         "Card Name": "Miss Direction",
@@ -1717,7 +1682,6 @@
         "DEF": 4,
         "Speed": 3
       },
-      "image": "/cards/characters/mr-clip.webp",
       "sourceSheet": "Characters",
       "details": {
         "Card Name": "Mr. Clip",
@@ -1757,7 +1721,6 @@
         "DEF": 3,
         "Speed": 4
       },
-      "image": "/cards/characters/paper-crane.webp",
       "sourceSheet": "Characters",
       "details": {
         "Card Name": "Paper Crane",
@@ -1802,7 +1765,6 @@
         "DEF": 3,
         "Speed": 3
       },
-      "image": "/cards/characters/punchline-pete.webp",
       "sourceSheet": "Characters",
       "details": {
         "Card Name": "Punchline Pete",
@@ -1843,7 +1805,6 @@
         "DEF": "3",
         "Speed": "3"
       },
-      "image": "/cards/characters/ronin-reroll.webp",
       "sourceSheet": "Characters",
       "details": {
         "Card Name": "Ronin Reroll",
@@ -1883,7 +1844,6 @@
         "DEF": "4",
         "Speed": "3"
       },
-      "image": "/cards/characters/sensei-ducktape.webp",
       "sourceSheet": "Characters",
       "details": {
         "Card Name": "Sensei Ducktape",
@@ -1926,7 +1886,6 @@
         "DEF": 4,
         "Speed": 3
       },
-      "image": "/cards/characters/sentry-bobby.webp",
       "sourceSheet": "Characters",
       "details": {
         "Card Name": "Sentry Bobby",
@@ -1967,7 +1926,6 @@
         "DEF": "2",
         "Speed": "4"
       },
-      "image": "/cards/characters/sir-kixalot.webp",
       "sourceSheet": "Characters",
       "details": {
         "Card Name": "Sir Kixalot",
@@ -2008,7 +1966,6 @@
         "DEF": "2",
         "Speed": "3"
       },
-      "image": "/cards/characters/some-guy-named-steve.webp",
       "sourceSheet": "Characters",
       "details": {
         "Card Name": "Some guy named Steve",
@@ -2053,7 +2010,6 @@
         "DEF": 3,
         "Speed": 3
       },
-      "image": "/cards/characters/the-belt-collector.webp",
       "sourceSheet": "Characters",
       "details": {
         "Card Name": "The Belt Collector",
@@ -2096,7 +2052,6 @@
         "DEF": 3,
         "Speed": 2
       },
-      "image": "/cards/characters/the-nerfhammer.webp",
       "sourceSheet": "Characters",
       "details": {
         "Card Name": "The Nerfhammer",
@@ -2141,7 +2096,6 @@
         "DEF": 3,
         "Speed": 3
       },
-      "image": "/cards/characters/the-rebooter.webp",
       "sourceSheet": "Characters",
       "details": {
         "Card Name": "The Rebooter",
@@ -2158,7 +2112,6 @@
     },
     {
       "id": "core-character-three-squirrels-in-one-gi",
-      "image": "/cards/characters/three-squirrels-in-one-gi.webp",
       "lineage": "Dojo Original",
       "chiCost": null,
       "details": {
@@ -2202,7 +2155,6 @@
     },
     {
       "id": "core-character-tia-three-gates",
-      "image": "/cards/characters/tia-three-gates.webp",
       "lineage": "Dojo Original",
       "chiCost": null,
       "details": {
@@ -2245,7 +2197,6 @@
     },
     {
       "id": "core-character-venue-val",
-      "image": "/cards/characters/venue-val.webp",
       "lineage": "Dojo Original",
       "chiCost": null,
       "details": {
@@ -2324,7 +2275,6 @@
         "DEF": 4,
         "Speed": 3
       },
-      "image": "/cards/characters/wavey-davey.webp",
       "sourceSheet": "Characters",
       "details": {
         "Card Name": "Wavey Davey",
@@ -2360,7 +2310,6 @@
         "DEF": "2",
         "Speed": "4"
       },
-      "image": "/cards/characters/whirlwind-wynn.webp",
       "sourceSheet": "Characters",
       "details": {
         "Card Name": "Whirlwind Wynn",
@@ -2399,7 +2348,6 @@
       "stats": {
         "Attack Power": "1"
       },
-      "image": "/cards/starters/ddb-sta-core-011_wild-swing.webp",
       "sourceSheet": "Starter Pool",
       "details": {
         "Catalog ID": "DDB-STA-CORE-011",
