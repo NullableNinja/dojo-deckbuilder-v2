@@ -177,7 +177,7 @@ Timesheet charged and paid.
   out-levelling hand play). Watching at 2x or 4x plays a bout in half or a quarter of the time, so a flat weight let
   watching out-level playing (4x counted about 1,040 an hour against 646). Each Auto decision now records the speed it
   was watched at (the mat and the floating pop-up share the device's auto-speed setting; `EngineSession.watchSpeed`),
-  the turn ledger keeps `watchedSpeeds` ({ [speed]: turns }, each turn at its fastest) on the receipt, and each turn
+  the turn ledger keeps `watchedSpeeds` ({ [speed]: turns }, each turn at its fastest) on the receipt, the saved match keeps each Auto decision's speed (and whether it was unwatched) so a reload replays it as it was seen, not at the speed set now, and each turn
   counts at its speed's weight (a speed between listed ones counts as the slower one). Measured, a Quick Duel wholly on
   Auto counts 295, 273 and 255 an hour at 1x, 2x and 4x: under half of playing it, at every speed. Merit paid is
   unchanged.
