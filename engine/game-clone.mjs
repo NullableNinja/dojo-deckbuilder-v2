@@ -11,6 +11,8 @@ export function cloneGame(game) {
   for (const [key, value] of Object.entries(game)) if (!SHARED_KEYS.has(key) && typeof value !== "function") mutable[key] = value;
   const copy = Object.assign(Object.create(Object.getPrototypeOf(game)), structuredClone(mutable));
   Object.assign(copy, { data: game.data, definition: game.definition, effects: game.effects, mode: game.mode, events: [], decisions: [], lastPresentedChoice: null, cardStats: new Map() });
+  // The copy reports shuffles into its own (empty) event log, so it counts them from zero too.
+  if (game.shuffleStats) copy.shuffleStats = game.constructor.emptyShuffleStats();
   for (const key of ["marketDeck", "comboDeck", "locationDeck"]) copy[key] = Array.isArray(game[key]) ? game[key].slice() : game[key];
   copy.rng = Object.assign(Object.create(Object.getPrototypeOf(game.rng)), game.rng);
   return copy;

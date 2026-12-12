@@ -886,6 +886,14 @@ const ACTION_RULES = {
     if (op.amount !== "all" && (!Number.isInteger(op.amount) || op.amount < 1)) reasons.push("removeStatus amount");
     if (!FIGHTER_TARGETS.has(op.target ?? "self")) reasons.push(`removeStatus target ${op.target}`);
   },
+  // "Shuffle your deck" / "shuffle your discard pile into your deck" (core.shuffle): includeDiscard puts that seat's
+  // discard pile into its deck first. The host shuffles with the game's seeded RNG and reports it (docs/deck-shuffle.md).
+  shuffleDeck: (op, reasons) => {
+    const extra = only(op.options, ["includeDiscard"]); if (extra.length) reasons.push(`shuffleDeck option ${extra.join(", ")}`);
+    if (op.options?.includeDiscard !== undefined && typeof op.options.includeDiscard !== "boolean") reasons.push("shuffleDeck includeDiscard");
+    if (op.amount !== undefined) reasons.push("shuffleDeck amount");
+    if (!FIGHTER_TARGETS.has(op.target ?? "self")) reasons.push(`shuffleDeck target ${op.target}`);
+  },
   draw: (op, reasons) => { const extra = only(op.options, ["actualDraw", "normalReshuffle"]); if (extra.length) reasons.push(`draw option ${extra.join(", ")}`); if (!Number.isInteger(op.amount) || op.amount < 0) reasons.push("draw amount"); if ((op.target ?? "self") !== "self") reasons.push(`draw target ${op.target}`); },
   gainFocus: (op, reasons) => {
     // A negative gain marked as a payment ("spend 1 Focus") needs that Focus available.
@@ -2537,6 +2545,7 @@ function step(run, task, queue) {
       if (op.then && (had > 0 || bound)) after([].concat(op.then).map((child) => ({ t: "op", op: child })));
       break;
     }
+    case "shuffleDeck": host.shuffleDeck(targetId(run, op.target), { includeDiscard: op.options?.includeDiscard === true }); break;
     case "draw": if (op.duration === "afterCombat" && run.ctx.attackCard) host.afterStrike(run, () => host.draw(run.actorId, amount)); else host.draw(run.actorId, amount); break;
     case "gainFocus": if (amount > 0 && op.duration === "afterCombat" && run.ctx.attackCard) host.afterStrike(run, () => host.gainFocus(run, amount, { printed: false })); else if (amount < 0) { if (!host.spendFocus(run.actorId, -amount)) return null; } else host.gainFocus(run, amount, { printed: Boolean(op.options?.printed) }); break;
     case "heal": {
