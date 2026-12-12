@@ -12,6 +12,9 @@ import { readPersonnel, sealsFor } from "./personnel.ts";
 import { saveStorage } from "./save-store.ts";
 import { allowedByWorld, currentWorldFlags } from "./world-state.ts";
 import worldBanter from "../content/world-banter.json";
+import banterDropIns from "#drop-ins/banter";
+import voiceLineDropIns from "#drop-ins/voice-lines";
+import { mergeById, withVoiceLines } from "../engine/content/drop-ins.mjs";
 
 const voiceFiles = import.meta.glob<{ default: Voice }>("./data/living-dojo/voices/*.json");
 const TRIGGERS = (index as unknown as { triggers: Trigger[] }).triggers ?? [];
@@ -20,7 +23,7 @@ const cache = new Map<string, Promise<Voice | null>>();
 export function loadVoice(id: string): Promise<Voice | null> {
   if (!cache.has(id)) {
     const load = voiceFiles[`./data/living-dojo/voices/${id}.json`];
-    cache.set(id, load ? load().then((module) => module.default.schemaVersion === 6 ? module.default : null).catch(() => null) : Promise.resolve(null));
+    cache.set(id, load ? load().then((module) => module.default.schemaVersion === 6 ? withVoiceLines(module.default, voiceLineDropIns) : null).catch(() => null) : Promise.resolve(null));
   }
   return cache.get(id)!;
 }
@@ -42,7 +45,8 @@ function writeBanterMemory(next: BanterMemory) {
 
 const mastered = (id: string): boolean | undefined => { const record = readPersonnel().fighters[id]; return record ? Boolean(sealsFor(record).find((seal) => seal.id === "gold")?.earned) : undefined; };
 
-const WORLD_LINES = (worldBanter as { lines: WorldLine[] }).lines;
+/** The World Change lines, with every line dropped in content/additions/banter/. */
+const WORLD_LINES = mergeById((worldBanter as { lines: WorldLine[] }).lines, banterDropIns) as WorldLine[];
 
 /** The selection context; the voices carry the lines World Changes have added so far on this device. */
 function context(matchId: string, mode: string, voices: Record<string, Voice | undefined>, a: string, b: string, memory: BanterMemory): BanterContext {

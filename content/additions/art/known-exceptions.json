@@ -1,0 +1,6 @@
+{
+  "$comment": "Art files content:check knows about and lets through although their names break the folder's rule. Each needs a reason; add to this list only for a file that is not a game picture (a review sheet), never to silence a real problem.",
+  "files": {
+    "app/assets/fighters/custodian-kwon/sprites/review-sheet.png": "the sprite review sheet that came with Custodian Kwon's pack; not a pose, never shown in a match"
+  }
+}
