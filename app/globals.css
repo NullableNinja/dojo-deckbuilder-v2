@@ -120,6 +120,8 @@
     --pf-type-item: #dcc48e; --pf-type-item-on: #3b2f17;
     --pf-type-combo: #c7962e; --pf-type-combo-on: #17263a;
     --pf-type-plain: #405064; --pf-type-plain-on: #fffaf0;
+    /* Character (fighter) cards: a wine of their own, apart from the six types under every colour-vision simulation. */
+    --pf-type-character: #861332; --pf-type-character-on: #fffaf0;
     --pf-type-belt: #17263a;
     --pf-type-edge: #17263a;
     --pf-type-wash: 11%;
@@ -172,6 +174,7 @@
     --pf-type-item: #ead9ad; --pf-type-item-on: #1e180c;
     --pf-type-combo: #a67a22; --pf-type-combo-on: #16181b;
     --pf-type-plain: #c9ccd0; --pf-type-plain-on: #16181b;
+    --pf-type-character: #a3284f; --pf-type-character-on: #fffaf0;
     --pf-type-belt: #0d0f12;
     --pf-type-edge: rgba(243, 241, 236, .5);
     --pf-type-wash: 13%;

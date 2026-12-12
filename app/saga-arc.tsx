@@ -66,7 +66,7 @@ export function SagaArcPicker({ env, progress, shelf, onPlay, initialArc }: { en
       </div>
     </div>
     <WorldSoFar bulletins={shelf.world ?? []} />
-    {!locked && <LeadFile leadId={arc.protagonistId} starterDeck={starterDeckOf(env)} rows={(deck) => deckRows(deck)} />}
+    {!locked && <LeadFile leadId={arc.protagonistId} starterDeck={starterDeckOf(env)} rows={(deck) => deckRows(deck)} stamps={["Story loan"]} />}
     <ol className="saga-chapters" aria-label="Chapters">
       {chapters.map((chapter) => {
         const art = sagaChapterArt(env.pkg.chapters.get(chapter.id)?.titleCard);
