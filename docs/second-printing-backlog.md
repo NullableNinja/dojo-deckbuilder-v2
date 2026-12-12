@@ -86,7 +86,8 @@ Each item lists where it lives, what it depends on, and what "done" looks like.
 <a id="collection"></a>
 ## 10. Collection, packs and the Card of the Day
 
-- **Where:** `content/packs.json` (`secondPrinting` mirror series: each First Printing booster mirrored by catalog ID), `content/editions/second-printing/collectible.json` (generated), `engine/collection.mjs`, `app/home-card-of-the-day.tsx` (Home's Card of the Day is drawn from the Second Printing and claimed as `SP:<id>`), `app/daily-claim.tsx`, the First Printing tab's own Card of the Day (`app/card-library.tsx`).
+- **Status (Dec 12): built (cut-over M10).** The Second Printing series are lists of their own (`content/packs.json` `secondPrinting.series`), search reads the Second Printing rules text (`content/editions/second-printing/search.json`), and the one-collection migration is written and tested (`engine/collection.mjs` `migrateToSecondPrinting`), to run at the switch.
+- **Where:** `content/packs.json` (`secondPrinting.series`: each Second Printing series an explicit list with its First Printing counterpart), `content/editions/second-printing/collectible.json` (generated), `engine/collection.mjs`, `app/home-card-of-the-day.tsx` (Home's Card of the Day is drawn from the Second Printing and claimed as `SP:<id>`), `app/daily-claim.tsx`, the First Printing tab's own Card of the Day (`app/card-library.tsx`).
 - **Depends on:** the rewritten card list. Mirror series follow First Printing booster membership by ID, so a rewrite that changes IDs or families changes which pack holds what.
 - **Done looks like:** Second Printing series are defined by the rewritten set (their own list, not mirrors by ID, if the IDs stop lining up). Cards already claimed as `SP:<id>` keep a home through `app/data/catalog-migrations.json` or an equivalent, so no collection loses cards. Search (`app/search.ts`) reads the rewritten card list, including rules text, not only names.
 

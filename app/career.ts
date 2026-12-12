@@ -62,6 +62,8 @@ export type CareerState = {
   keptRoster?: string[];
   /** Modes this career has played: they stay open whatever the table says (content/modes.json, app/mode-unlocks.ts). */
   modesUsed?: string[];
+  /** The one-printing collection migration this career has had (engine/collection.mjs migrateToSecondPrinting); absent: none. */
+  printingMigration?: number;
   bonusRewards: number;
   streak: { current: number; best: number; lastWinDay: string | null };
   stats: { wins: number; losses: number; byMode: Record<string, { wins: number; losses: number }> };
@@ -289,6 +291,7 @@ export async function exportCode(state: CareerState) {
     ...(state.claimedSeries?.length ? { cs: state.claimedSeries } : {}), ...(state.purchases?.length ? { pu: state.purchases } : {}),
     ...(state.claimedQuarters?.length ? { q: state.claimedQuarters } : {}), ...(state.curveRevision ? { cv: state.curveRevision } : {}),
     ...(state.levelFloor ? { lf: state.levelFloor } : {}), ...(state.keptRoster?.length ? { kr: state.keptRoster } : {}), ...(state.modesUsed?.length ? { mu: state.modesUsed } : {}),
+    ...(state.printingMigration ? { pm: state.printingMigration } : {}),
   });
   const bytes = new TextEncoder().encode(payload);
   const [mode, body] = canCompress() ? ["z", await pipeBytes(bytes, new CompressionStream("deflate-raw"))] : ["j", bytes];
@@ -335,7 +338,7 @@ export async function parseCode(code: string): Promise<CareerState> {
     starterKits: data.k, opened: decodeCardSet((data.o ?? {}) as { bits?: Record<string, string>; loose?: string[] }), wallet: data.w,
     merit: data.m, meritOnly: data.mo, claimedLevels: data.l, bonusRewards: data.b, streak: data.st, stats: data.x, foils: data.f, usage: data.u,
     claimedSeries: data.cs, purchases: data.pu,
-    claimedQuarters: data.q, curveRevision: data.cv, levelFloor: data.lf, keptRoster: data.kr, modesUsed: data.mu,
+    claimedQuarters: data.q, curveRevision: data.cv, levelFloor: data.lf, keptRoster: data.kr, modesUsed: data.mu, printingMigration: data.pm,
   });
 }
 
@@ -368,6 +371,7 @@ export function normalizeState(raw: Record<string, unknown>): CareerState {
     levelFloor: Math.max(1, Math.floor(asNumber(raw.levelFloor, 1))),
     keptRoster: [...new Set(asStrings(raw.keptRoster))],
     modesUsed: [...new Set(asStrings(raw.modesUsed))],
+    ...(asNumber(raw.printingMigration) > 0 ? { printingMigration: Math.floor(asNumber(raw.printingMigration)) } : {}),
     bonusRewards: Math.max(0, Math.floor(asNumber(raw.bonusRewards))),
     streak: { current: Math.max(0, asNumber(streak.current)), best: Math.max(0, asNumber(streak.best)), lastWinDay: typeof streak.lastWinDay === "string" ? streak.lastWinDay : null },
     stats: { wins: Math.max(0, asNumber(stats.wins)), losses: Math.max(0, asNumber(stats.losses)), byMode: Object.fromEntries(Object.entries(byMode).map(([mode, entry]) => [mode, { wins: asNumber(entry?.wins), losses: asNumber(entry?.losses) }])) },
