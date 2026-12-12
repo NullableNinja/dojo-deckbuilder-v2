@@ -180,7 +180,7 @@ const PLACE_ALIASES: Partial<Record<SitePage, string[]>> = {
   fieldtest: ["roguelike", "roguelite", "run", "ladder", "field test"],
   fundamentals: ["exam", "exams", "examiners", "tutorial", "training"],
   quickstart: ["setup", "first round", "learn to play"],
-  forge: ["forge", "custom card", "make a card", "create a card", "forge five", "binder", "forged cards"],
+  forge: ["forge", "custom card", "make a card", "create a card", "forge five", "binder", "forged cards", "recipes", "gold stars", "improve a card", "upgrade a fighter"],
   kata: ["puzzle", "puzzles", "kata"],
   duel: ["friend", "friends", "pass and play", "postcard", "two player"],
   cases: ["boss", "bosses", "boss fight"],

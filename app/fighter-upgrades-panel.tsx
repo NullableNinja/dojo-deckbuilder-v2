@@ -1,7 +1,7 @@
 // The Fighter Upgrades screen for one fighter (docs/card-forge-v5-plan.md B1): their Field Commendation, opened with
 // one Gold Star, and the option it carries as a radio group (Conditioning, and Fast-tracked or Second Wind,
 // whichever the fighter's printed data allows). Changing the option later is free; a Gold Star spent in this visit can be
-// returned. Shown on the Forge's Workshop page and linked from the fighter's Personnel File.
+// returned. Shown on the Forge's Upgrade a fighter screen and linked from the fighter's Personnel File.
 import { useId, useState } from "react";
 import { chooseCommendation, commendationOpen, commendationOptions, fighterCommendation, openCommendation, returnable, returnSpend, UPGRADE_RULES, type StampWallet, type Workshop, type WorkshopResult } from "./workshop";
 import { WORKSHOP_VISIT } from "./workshop-store";

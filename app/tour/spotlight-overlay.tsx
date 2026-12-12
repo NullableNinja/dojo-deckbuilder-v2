@@ -1,7 +1,8 @@
 // The spotlight overlay (docs/spotlight-tutorial-plan.md, Part 4): the page dims and blurs except around the lit
-// controls, a brass ring stands around each, and Coach Karen's paper note says what to do. Only the lit controls and
+// controls, a brass ring stands around each, and the guide's paper note (portrait and name) says what to do. Only the lit controls and
 // the note can be reached (the rest of the page is made inert), focus moves to the lit control, and each step is
 // announced. Presentation only: it reads a TourView (app/tour/tour-runner.ts) and never touches the game.
+import { focusDropped } from "../focus-landing";
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import type { StepView, TourView } from "./tour-runner.ts";
@@ -11,7 +12,7 @@ import "./spotlight.css";
 
 export type SpotlightProps = {
   view: TourView;
-  /** The tour's title (the note's eyebrow) and its guide. */
+  /** The tour's title (the note's eyebrow) and this run's guide (`art`: the portrait's URL). */
   title: string;
   guide: { name: string; art?: string };
   /** The surface is busy with a moment of its own (a face-off, a hit): the overlay waits until it has played out. */
@@ -23,6 +24,11 @@ export type SpotlightProps = {
   onResume: () => void;
   onSkip: () => void;
   onFinish: () => void;
+  /**
+   * Where the paused and waiting chip sits: "top" (the mat's corner) or "bottom" (fixed above the surface's bottom bars,
+   * which set --pf-tour-chip-lift), for a surface whose top corner holds a control the paused player needs.
+   */
+  chipPlace?: "top" | "bottom";
   /** Where focus goes when the tour lets go and the control focused before is gone (the mat's main button). */
   returnFocus?: () => HTMLElement | null;
 };
@@ -47,7 +53,8 @@ function useFocusReturn(active: boolean, fallback?: () => HTMLElement | null) {
     if (!active) return;
     before.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     return () => {
-      const target = before.current?.isConnected && !before.current.closest("[inert]") ? before.current : fallback?.() ?? null;
+      // <body> is no place to return to (the control that had focus was removed): the page's own heading is.
+      const target = before.current?.isConnected && !focusDropped(before.current, document.body) && !before.current.closest("[inert]") ? before.current : fallback?.() ?? null;
       window.requestAnimationFrame(() => target?.focus({ preventScroll: true }));
     };
   }, [active]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -60,16 +67,17 @@ export function SpotlightTour(props: SpotlightProps) {
   // Focus goes back only when the tour lets go (pause, skip, the end), not while it waits out a moment of the match.
   useFocusReturn(view.status === "running" || view.status === "outro", props.returnFocus);
   if (!host || !showing) return null;
-  if (view.status === "paused") return createPortal(<TourChip label="Tour paused" action="Resume tour" onAction={props.onResume} />, host);
+  const place = props.chipPlace ?? "top";
+  if (view.status === "paused") return createPortal(<TourChip label="Tour paused" action="Resume tour" onAction={props.onResume} place={place} />, host);
   if (view.status === "outro") return createPortal(<SpotlightStep {...props} step={null} outro={view.text} />, host);
   if (view.status !== "running") return null;
-  if (view.step.waiting) return createPortal(<TourChip label={view.step.waiting} action="Skip tour" onAction={props.onSkip} live />, host);
+  if (view.step.waiting) return createPortal(<TourChip label={view.step.waiting} action="Skip tour" onAction={props.onSkip} live place={place} />, host);
   return createPortal(<SpotlightStep key={view.step.id} {...props} step={view.step} outro={null} />, host);
 }
 
 /** The small chip while the tour waits for the match, or while it is paused. 44px tall; the page stays live. */
-function TourChip({ label, action, onAction, live = false }: { label: string; action: string; onAction: () => void; live?: boolean }) {
-  return <div className={`tour-chip${live ? " is-waiting" : ""}`} role={live ? "status" : undefined}>
+function TourChip({ label, action, onAction, live = false, place }: { label: string; action: string; onAction: () => void; live?: boolean; place: "top" | "bottom" }) {
+  return <div className={`tour-chip${live ? " is-waiting" : ""}${place === "bottom" ? " is-bottom" : ""}`} role={live ? "status" : undefined}>
     <span className="tour-chip-label">{label}</span>
     <button type="button" className="tour-chip-action" onClick={onAction}>{action}</button>
   </div>;
@@ -151,6 +159,8 @@ function SpotlightStep({ step, outro, title, guide, still, onNext, onPause, onSk
   const fullSize = useRef<Size | null>(null);
   const [geometry, setGeometry] = useState<Geometry | null>(null);
   const [live, setLive] = useState<Element[]>([]);
+  /** Every element the step lights, live or to read, as last measured. */
+  const lit = useRef<Element[]>([]);
   const [expanded, setExpanded] = useState(false);
   const [announcement, setAnnouncement] = useState("");
   const strip = geometry?.place.side === "strip-top" || geometry?.place.side === "strip-bottom";
@@ -173,6 +183,7 @@ function SpotlightStep({ step, outro, title, guide, still, onNext, onPause, onSk
       const origin = layer.getBoundingClientRect();
       const current = latest.current.step;
       const found = current ? findTargets(current) : [];
+      lit.current = found.map((entry) => entry.element);
       const boxes = found.map(({ element }) => { const box = element.getBoundingClientRect(); return padBox({ left: box.left - origin.left, top: box.top - origin.top, width: box.width, height: box.height }, RING_PAD); });
       const size = note.getBoundingClientRect();
       // The note's full size is read only while it is shown whole: not folded to a strip, not narrowed beside a target.
@@ -240,7 +251,14 @@ function SpotlightStep({ step, outro, title, guide, still, onNext, onPause, onSk
     if (control) {
       control.scrollIntoView({ block: "nearest", inline: "nearest", behavior: still ? "auto" : "smooth" });
       control.focus({ preventScroll: true });
-    } else headingRef.current?.focus({ preventScroll: true });
+    } else {
+      // Something lit only to read (the Forge's Play button on its Done screen) may start below the fold: it is brought
+      // to the middle of the screen, clear of fixed bars, so the ring and the note both fit.
+      const [first] = lit.current;
+      const box = first?.getBoundingClientRect();
+      if (first && box && (box.top < 0 || box.bottom > window.innerHeight)) first.scrollIntoView({ block: "center", inline: "nearest", behavior: still ? "auto" : "smooth" });
+      headingRef.current?.focus({ preventScroll: true });
+    }
   }, [geometry, live, still]);
 
   // Each step is announced once: "Step 3 of 13. Your hand. Tap Basic Shin Kick once…".
@@ -272,7 +290,10 @@ function SpotlightStep({ step, outro, title, guide, still, onNext, onPause, onSk
     {geometry?.boxes.map((box, index) => <Ring key={index} box={box} />)}
     <section ref={noteRef} className={`tour-note is-${place?.side ?? "centre"}${folded ? " is-folded" : ""}`} data-tour-step={id} style={noteStyle} aria-labelledby={titleId}>
       <span className="tour-note-tape" aria-hidden="true" />
-      <span className="tour-guide" aria-hidden="true">{guide.art ? <img src={guide.art} alt="" /> : <b>{guide.name.slice(0, 1)}</b>}</span>
+      <span className="tour-guide-wrap" aria-hidden="true">
+        <span className="tour-guide">{guide.art ? <img src={guide.art} alt="" /> : <b>{guide.name.slice(0, 1)}</b>}</span>
+        <b className="tour-guide-name">{guide.name}</b>
+      </span>
       <div className="tour-note-copy">
         <span className="tour-eyebrow">{title}{step ? ` · Step ${step.number} of ${step.total}` : ""}</span>
         <h2 id={titleId} ref={headingRef} tabIndex={-1}>{step?.title ?? "All yours"}</h2>
@@ -281,7 +302,7 @@ function SpotlightStep({ step, outro, title, guide, still, onNext, onPause, onSk
         {step && <ol className="tour-dots" aria-hidden="true">{Array.from({ length: step.total }, (_, index) => <li key={index} className={index + 1 < step.number ? "is-done" : index + 1 === step.number ? "is-current" : undefined} />)}</ol>}
         <div className="tour-actions">
           {!step && <button type="button" className="tour-next" onClick={onFinish}>Finish tour</button>}
-          {step?.kind === "explain" && <button type="button" className="tour-next" onClick={onNext}>Next</button>}
+          {step?.kind === "explain" && <button type="button" className="tour-next" onClick={onNext}>{step.nextLabel}</button>}
           {step?.kind === "do" && !(folded && step.brief) && <span className="tour-do-hint">{live.length ? "Use the lit control" : "Getting it ready…"}</span>}
           {strip && <button type="button" className="tour-quiet" aria-expanded={expanded} aria-controls={textId} onClick={() => setExpanded((open) => !open)}>{expanded ? "Less" : "More"}</button>}
           {step && <button type="button" className="tour-quiet" onClick={onPause} aria-keyshortcuts="Escape">Pause</button>}

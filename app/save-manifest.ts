@@ -61,6 +61,8 @@ export const SAVE_RECORDS: readonly SaveRecordSpec[] = [
   ]),
   // Second Printing Combo offers: a Breakthrough waits as a quiet chip or opens its draft sheet at once.
   ...local("setting", ["combo-offers-open-v1"]),
+  // The Card Forge builder's layout: the five steps one at a time, or all on one page (docs/card-forge-v6-plan.md).
+  ...local("setting", ["paper-fu-forge-layout-v1"]),
   // Auto battle (docs/auto-battle-plan.md): the watch speed, and the style each career profile used last (`auto-style:<profile>`).
   ...local("setting", ["auto-speed"]),
   ...local("setting", ["auto-style"], { family: true }),
@@ -75,7 +77,7 @@ export const SAVE_RECORDS: readonly SaveRecordSpec[] = [
   ...visit([
     "paper-fu-launch-v1", "ddb-stale-build-retry-at", "ddb-ticket-toast", "fundamentals-file-seen",
     "paper-fu-quickstart-setup", "paper-fu-quickstart-step", "paper-fu-library-tab", "paper-fu-settings-tab",
-    "paper-fu-collection-printing", "paper-fu-collection-tab", "paper-fu-forge-tab", "paper-fu-forge-draft",
+    "paper-fu-collection-printing", "paper-fu-collection-tab", "paper-fu-forge-draft",
     "paper-fu-forge-desk-v2", "paper-fu-collection-filter", "paper-fu-pack-counter-series",
     "dojo-backstory-chapter", "ddb-dev-service-worker-cleared", "save-rescue-toast", "live-bout-view",
   ]),

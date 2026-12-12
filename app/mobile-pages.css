@@ -90,8 +90,8 @@
     .search-palette :is(.global-results, .search-palette-empty) { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
     .search-palette .global-results { max-height: none; }
     .search-palette .global-results button { min-height: 52px; }
-    .site-frame:not(:has(.playtest-shell--live, .forge-page)) .paper-toast-stack { top: auto; bottom: calc(var(--pf-thumb-bar-space) + 12px + var(--pf-dock-space)); }
-    .site-frame:has(.pf-pinned-cta, .play-ready):not(:has(.playtest-shell--live, .forge-page)) .paper-toast-stack { bottom: calc(var(--pf-thumb-bar-space) + 80px + var(--pf-dock-space)); }
+    .site-frame:not(:has(.playtest-shell--live, .forge-builder)) .paper-toast-stack { top: auto; bottom: calc(var(--pf-thumb-bar-space) + 12px + var(--pf-dock-space)); }
+    .site-frame:has(.pf-pinned-cta, .play-ready):not(:has(.playtest-shell--live, .forge-builder)) .paper-toast-stack { bottom: calc(var(--pf-thumb-bar-space) + 80px + var(--pf-dock-space)); }
   }
 
   @media (max-width: 860px) and (min-height: 640px) {

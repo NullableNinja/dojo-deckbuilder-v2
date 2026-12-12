@@ -96,7 +96,7 @@ export type SiteRoute =
   /** Kata Problems. `edition` picks the printing's set (a tab); without it the page opens on the printing matches deal. */
   | { page: "kata"; edition?: Edition }
   | { page: "fieldtest" }
-  | { page: "forge"; code?: string; tab?: "binder" | "workshop"; fighterId?: string }
+  | { page: "forge"; code?: string; screen?: ForgeRouteScreen; step?: ForgeRouteStep; uid?: string; fighterId?: string }
   | { page: "save"; code?: string }
   | { page: "duel"; code?: string }
   | { page: "replay"; code?: string }
@@ -147,6 +147,30 @@ const safeDecode = (value = "") => {
 
 const encodePart = (value: string) => encodeURIComponent(value);
 const nonEmpty = (value: string | undefined) => value?.trim() || undefined;
+
+// The Card Forge's screens (app/card-forge-page.tsx): #forge is its home; #forge/build[/<step>] the five-step builder;
+// #forge/card/<uid> a saved card; #forge/binder My cards; #forge/recipes the recipes; #forge/improve and
+// #forge/fighter[/<fighter>] the two Gold Star doors. #forge/c/<code> is a short share link, #forge/<code> a full one.
+export type ForgeRouteScreen = "build" | "card" | "binder" | "recipes" | "improve" | "fighter";
+export type ForgeRouteStep = "type" | "power" | "effect" | "look" | "finish";
+const FORGE_ROUTE_STEPS: readonly string[] = ["type", "power", "effect", "look", "finish"];
+type ForgeRoute = Extract<SiteRoute, { page: "forge" }>;
+function forgeRoute(parts: string[]): ForgeRoute {
+  const [first, second] = [parts[0], nonEmpty(parts[1] ?? "")];
+  if (first === "build") return second && FORGE_ROUTE_STEPS.includes(second) ? { page: "forge", screen: "build", step: second as ForgeRouteStep } : { page: "forge", screen: "build" };
+  if (first === "card") return second ? { page: "forge", screen: "card", uid: second } : { page: "forge" };
+  if (first === "binder" || first === "recipes" || first === "improve") return { page: "forge", screen: first };
+  if (first === "fighter") return second ? { page: "forge", screen: "fighter", fighterId: second } : { page: "forge", screen: "fighter" };
+  const code = nonEmpty(parts.join("/"));
+  return code ? { page: "forge", code } : { page: "forge" };
+}
+function forgeHash(route: ForgeRoute): string {
+  if (route.code) return `#forge/${route.code.split("/").map(encodePart).join("/")}`;
+  if (route.screen === "build") return `#forge/build${route.step ? `/${route.step}` : ""}`;
+  if (route.screen === "card") return route.uid ? `#forge/card/${encodePart(route.uid)}` : "#forge";
+  if (route.screen === "fighter") return `#forge/fighter${route.fighterId ? `/${encodePart(route.fighterId)}` : ""}`;
+  return route.screen ? `#forge/${route.screen}` : "#forge";
+}
 
 const fallbackRoute = (): SiteRoute => ({ page: "home" });
 const isEdition = (value: string | undefined): value is Edition => value === "first-printing" || value === "second-printing";
@@ -231,9 +255,7 @@ export function parseRoute(location: string): SiteRoute {
     case "campaigns": return { page: "campaigns", story: campaignsRoute(parts) };
     case "kata": return isEdition(parts[0]) ? { page: "kata", edition: parts[0] } : { page: "kata" };
     case "fieldtest": return { page: "fieldtest" };
-    // #forge/binder opens the binder; #forge/workshop[/<fighter>] the Workshop (Gold Stars and Fighter
-    // Upgrades); #forge/c/<code> is a short share link, #forge/<code> a full one.
-    case "forge": { if (parts[0] === "binder") return { page: "forge", tab: "binder" }; if (parts[0] === "workshop") { const fighterId = nonEmpty(parts[1] ?? ""); return fighterId ? { page: "forge", tab: "workshop", fighterId } : { page: "forge", tab: "workshop" }; } const code = nonEmpty(parts.join("/")); return code ? { page: "forge", code } : { page: "forge" }; }
+    case "forge": return forgeRoute(parts);
     case "save": { const code = nonEmpty(parts.join("/")); return code ? { page: "save", code } : { page: "save" }; }
     case "duel": { const code = nonEmpty(parts.join("/")); return code ? { page: "duel", code } : { page: "duel" }; }
     case "replay": { const code = nonEmpty(parts.join("/")); return code ? { page: "replay", code } : { page: "replay" }; }
@@ -273,7 +295,7 @@ export function serializeRoute(route: SiteRoute): string {
     case "campaigns": return `#campaigns/story${storyPath(route.story)}`;
     case "kata": return `#kata${route.edition ? `/${route.edition}` : ""}`;
     case "fieldtest": return "#ladder";
-    case "forge": return route.tab ? `#forge/${route.tab}${route.tab === "workshop" && route.fighterId ? `/${encodePart(route.fighterId)}` : ""}` : `#forge${route.code ? `/${route.code.split("/").map(encodePart).join("/")}` : ""}`;
+    case "forge": return forgeHash(route);
     case "save": return `#save${route.code ? `/${encodePart(route.code)}` : ""}`;
     case "duel": return `#duel${route.code ? `/${encodePart(route.code)}` : ""}`;
     case "replay": return `#replay${route.code ? `/${encodePart(route.code)}` : ""}`;

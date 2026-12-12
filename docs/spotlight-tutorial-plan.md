@@ -396,6 +396,16 @@ The Forge layout study will supply `content/tours/forge-first-card.json` with `"
 No overlay, progress, Settings or save code changes. The same test helpers check its schema and hooks. The tour engine
 deliberately has no mat-specific code outside `mat-tour-facts.ts` and the `match` block.
 
+**As built (Dec 11, branch `forge-layout`):** the Forge's tour is `content/tours/forge-first-card.json` with
+`app/tour/forge-tour-facts.ts`, wired by `app/forge-how-to.tsx`; docs/card-forge-v6-plan.md has the details. It needed a
+few generic engine additions, each tested in `tests/tour-script.test.mjs`: targets narrowed by `value`
+(`data-tour-value`), `nextLabel` on an explain step, Next on the last step (or the last of its ending's branch)
+completing the tour, `guide` as a list of guides who take turns one per run (`guideFor`, the run count `runs` in
+`paper-fu-tours-v1`, `startTour`), a guide's own words per step (`say`) and outro, an `offer` block for a surface's
+one-time offer, `useTour`'s `run` (a restart while the surface is open) and facts that may read whether the run is
+going, the chip's `chipPlace="bottom"`, the guide's name under the portrait, and a read-only target below the fold
+scrolled into view. The first-match tour is unchanged (Coach Karen stays its one guide).
+
 ---
 
 ## Part 7. Files and build stages

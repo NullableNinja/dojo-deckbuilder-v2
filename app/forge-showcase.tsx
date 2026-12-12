@@ -15,7 +15,7 @@ import "./forge-showcase.css";
 
 const GALLERY_SIZE = 5;
 const NO_PICTURES: Record<string, string> = {};
-const openBinder = () => navigate({ page: "forge", tab: "binder" });
+const openBinder = () => navigate({ page: "forge", screen: "binder" });
 const makeCard = () => navigate({ page: "forge" });
 
 /** The player's forged cards to show off: the Forge Five in slot order, then the newest designs. */
