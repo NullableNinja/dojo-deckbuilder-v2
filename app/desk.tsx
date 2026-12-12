@@ -19,7 +19,7 @@ import { PageTabs } from "./page-tabs";
 import { routeClick, DESK_ID } from "./shell-bar";
 import { ShellIcon } from "./shell-icons";
 import { SEARCH_GROUP_LABELS, groupSearchResults, searchDojo, type SearchResult } from "./search";
-import { DESK_DRAWERS, PLACES, placeRoute, type DeskDrawer, type Place } from "./site-navigation";
+import { COLOPHON, DESK_DRAWERS, PLACES, SHELL_RAIL_QUERY, placeRoute, type DeskDrawer, type Place } from "./site-navigation";
 import { serializeRoute, topLevelRoute, type SiteRoute } from "./routing";
 import { visitStorage } from "./save-store.ts";
 
@@ -51,7 +51,7 @@ const SIGN_IN_WORDS = /^(sign|log)[ -]?in|account|sync|on file|login/i;
 const BEHIND = ".view-stage, .site-footer, .back-to-top, .live-dock";
 
 export function Desk({ route, focusSearch, live, summary, sealOf, onNavigate, onClose, onSignIn }: Props) {
-  const wide = useMediaQuery("(min-width: 1100px)");
+  const wide = useMediaQuery(SHELL_RAIL_QUERY);
   const [drawer, setDrawer] = useState<DeskDrawer>(readDrawer);
   const [query, setQuery] = useState("");
   const [selection, setSelection] = useState(-1);
@@ -100,12 +100,20 @@ export function Desk({ route, focusSearch, live, summary, sealOf, onNavigate, on
     if (words.length >= 2) go({ page: "search", query: words });
   };
 
-  const onKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
-    if (event.key !== "Escape" || event.defaultPrevented || sealedPlace) return;
+  // Escape clears the search, then closes the Desk, wherever focus is: inside it, on the bar or rail that stays live
+  // beside it, or not placed yet (just after "/"). A sheet or dialog open above it handles its own Escape first.
+  const escape = useRef<(event: KeyboardEvent) => void>(() => undefined);
+  escape.current = (event: KeyboardEvent) => {
+    if (event.key !== "Escape" || event.defaultPrevented || sealedPlace || document.querySelector("dialog[open]")) return;
     event.preventDefault();
     if (query) { setQuery(""); searchRef.current?.focus(); return; }
     onClose(true);
   };
+  useEffect(() => {
+    const listen = (event: KeyboardEvent) => escape.current(event);
+    window.addEventListener("keydown", listen);
+    return () => window.removeEventListener("keydown", listen);
+  }, []);
   const onSearchKey = (event: ReactKeyboardEvent<HTMLInputElement>) => {
     if ((event.key === "ArrowDown" || event.key === "ArrowUp") && ordered.length) {
       event.preventDefault();
@@ -153,7 +161,7 @@ export function Desk({ route, focusSearch, live, summary, sealOf, onNavigate, on
   const searching = query.trim().length > 0;
   const tabs = DESK_DRAWERS.map((entry) => ({ id: entry.id, label: entry.label, hint: drawerHint(entry.id, contents[entry.id]) }));
 
-  return <div ref={deskRef} id={DESK_ID} className="desk" role="dialog" aria-modal="false" aria-labelledby="desk-title" onKeyDown={onKeyDown}>
+  return <div ref={deskRef} id={DESK_ID} className="desk" role="dialog" aria-modal="false" aria-labelledby="desk-title">
     <div className="desk-in">
       <div className="desk-head">
         <div><span className="eyebrow">The Desk</span><h2 id="desk-title" ref={titleRef} tabIndex={-1}>Where to, Agent?</h2></div>
@@ -199,6 +207,8 @@ export function Desk({ route, focusSearch, live, summary, sealOf, onNavigate, on
           <small>{summary.merit.toLocaleString()} Merit{summary.progress.next !== null ? ` · ${Math.max(0, summary.progress.next - summary.merit).toLocaleString()} to Level ${summary.level + 1}` : ""}</small>
         </span>
       </div>}
+      {/* Below the rail there is no site footer: its lines close the Desk instead. */}
+      {!searching && !wide && <p className="desk-colophon"><b>DOJO · Paper-Fu // Deckbuilder</b><span>{COLOPHON.motto}</span><small>{COLOPHON.filing}</small></p>}
     </div>
     <SealedEnvelope place={sealedPlace} onClose={() => setSealedPlace(null)} onGo={go} />
   </div>;
