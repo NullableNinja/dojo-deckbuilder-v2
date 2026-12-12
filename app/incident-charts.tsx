@@ -4,10 +4,10 @@
 // chart; bars have 4px rounded ends at the data end, square at the baseline, and a 2px gap between neighbours.
 // Every chart has a hover tooltip and a table view, so nothing is colour-only or pointer-only.
 import { useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { clashCardByCatalogId } from "./clash-engine.ts";
 import type { IncidentReport } from "./incident-report.ts";
 
-const nameOf = (catalogId: string) => clashCardByCatalogId(catalogId)?.name ?? "A card";
+/** A card the report mentions, as the match's own printing named it. */
+const nameOf = (report: IncidentReport, catalogId: string) => report.cardNames[catalogId] ?? "A card";
 type Series = { seat: number; label: string; className: "is-you" | "is-them" };
 
 /** A tooltip that follows the pointer inside a chart. */
@@ -104,7 +104,7 @@ export function DamageByCard({ report, you }: { report: IncidentReport; you: Ser
   const { box, show, hide, layer } = useTip();
   const top = report.cardDamage.slice(0, 5);
   const rest = report.cardDamage.slice(5).reduce((sum, entry) => sum + entry.damage, 0);
-  const rows = [...top.map((entry) => ({ name: nameOf(entry.card), damage: entry.damage })), ...(rest ? [{ name: `Other cards (${report.cardDamage.length - 5})`, damage: rest }] : [])];
+  const rows = [...top.map((entry) => ({ name: nameOf(report, entry.card), damage: entry.damage })), ...(rest ? [{ name: `Other cards (${report.cardDamage.length - 5})`, damage: rest }] : [])];
   const max = Math.max(1, ...rows.map((row) => row.damage));
   const total = Math.max(1, report.totals[you.seat].dealt);
   return <figure className="incident-chart">

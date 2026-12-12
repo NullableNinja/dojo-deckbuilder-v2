@@ -40,7 +40,7 @@ const gateAt = (attacks) => (op) => ({ ...op, conditions: op.conditions.map((con
 /** The pack with the gated Kata needing one Attack this turn instead of two. */
 const oneAttackData = createSecondPrintingData(base, { ...pack, programs: { ...pack.programs, [GATED_KATA]: pack.programs[GATED_KATA].map(gateAt(1)) } });
 
-/** A seeded table at the active seat's Yell, holding exactly `hand`; the defender has no cards to answer with. No
+/** A seeded table at the active seat's Yell, holding exactly `hand` and no deck; the defender has no cards to answer with. No
  * Locations: a scene's own rules or actions would change what the bot plays, and the play order is under test. */
 function yellWith(data, hand) {
   const game = new SecondPrintingGame(data, { seed: 7, characters: [fighters[0], fighters[1]], table: { locations: false } });
@@ -52,6 +52,8 @@ function yellWith(data, hand) {
   assert.equal(game.phase, "Yell");
   const me = game.players[game.activePlayer];
   me.focus = 0;
+  // Nothing to draw, so an On Hit draw (the rewritten starter Jab's) adds no card to the play order under test.
+  me.deck.length = 0;
   game.opponentOf(me).def = 0;
   for (const catalogId of hand) me.hand.push(game.cardInstance(data.byId.get(catalogId)));
   return { game, me };

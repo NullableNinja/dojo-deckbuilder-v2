@@ -25,7 +25,10 @@ export type Binder = { savedIds: Set<string>; toggle: (key: string) => void };
 // The same dossier as the First Printing (app/card-inspector.tsx), loaded when a card is opened.
 const CardInspector = lazyWithRetry(() => import("./card-inspector").then((module) => ({ default: module.CardInspector })));
 
-const FAMILIES: [string, string][] = [["all", "All"], ["attack", "Attacks"], ["defense", "Defenses"], ["kata", "Katas"], ["consumable", "Consumables"], ["weapon", "Weapons"], ["armor", "Armor"], ["gear", "Gear"], ["reaction", "Reactions"], ["combo", "Combos"], ["location", "Locations"], ["boss", "Bosses"]];
+const STARTER_FILTER = "starter";
+/** A card of the fixed starter deck: issued to every player on day one, never found in a pack (its printed rarity). */
+const isStarterCard = (card: { rarity?: string | null }) => card.rarity === "Starter";
+const FAMILIES: [string, string][] = [["all", "All"], [STARTER_FILTER, "Starter deck"], ["attack", "Attacks"], ["defense", "Defenses"], ["kata", "Katas"], ["consumable", "Consumables"], ["weapon", "Weapons"], ["armor", "Armor"], ["gear", "Gear"], ["reaction", "Reactions"], ["combo", "Combos"], ["location", "Locations"], ["boss", "Bosses"]];
 const PAGE = 24;
 
 function useProofs() {
@@ -121,7 +124,7 @@ export function SecondPrintingPage({ embedded = false, cardId, binder }: { embed
   const runs = (card: ProofCard) => running ? running.has(card.catalogId) : null;
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
-    return (cards ?? []).filter((card) => (family === "all" || familyOf(card.designType) === family)
+    return (cards ?? []).filter((card) => (family === "all" || (family === STARTER_FILTER ? isStarterCard(card) : familyOf(card.designType) === family))
       && (!playableOnly || running?.has(card.catalogId))
       && passesFilter(ownershipFilter, collection.look(KEY(card.catalogId)), Boolean(foils?.has(KEY(card.catalogId))))
       && (!needle || `${card.name} ${card.rulesText} ${(card.tags ?? []).join(" ")}`.toLowerCase().includes(needle)));
@@ -157,8 +160,8 @@ export function SecondPrintingPage({ embedded = false, cardId, binder }: { embed
       </li>; })}
     </ul>
     {filtered.length > shown && <div className="sp-more"><button type="button" className="button ghost" onClick={() => setShown(shown + PAGE)}>Show {Math.min(PAGE, filtered.length - shown)} more</button></div>}
-    {open && <Dossier card={open} cards={filtered.some((card) => card.catalogId === open.catalogId) ? filtered : cards ?? [open]} runs={runs(open)} series={seriesOf.get(KEY(open.catalogId))}
-      owned={owned ? owned.has(KEY(open.catalogId)) : null} foil={Boolean(foils?.has(KEY(open.catalogId)))} binder={binder} onOpen={setOpen} onClose={() => setOpen(null)} />}
+    {open && <Dossier card={open} cards={filtered.some((card) => card.catalogId === open.catalogId) ? filtered : cards ?? [open]} runs={runs(open)} series={seriesOf.get(KEY(open.catalogId))} starter={isStarterCard(open)}
+      owned={owned ? owned.has(KEY(open.catalogId)) || collection.look(KEY(open.catalogId)) === "issued" : null} foil={Boolean(foils?.has(KEY(open.catalogId)))} binder={binder} onOpen={setOpen} onClose={() => setOpen(null)} />}
   </section>;
 }
 
@@ -167,7 +170,7 @@ export default SecondPrintingPage;
 /** A Second Printing card in the full dossier: its digital face, specs, printed rules, the Technique Breakdown from its
  *  effect program, tags and archetypes, its notes, collecting status and style picker, paging through the list on show,
  *  the Dojo Binder star and its own address (#cards/second-printing/<id>). */
-function Dossier({ card, cards, runs, series, owned, foil, binder, onOpen, onClose }: { card: ProofCard; cards: ProofCard[]; runs: boolean | null; series?: string; owned: boolean | null; foil: boolean; binder?: Binder; onOpen: (card: ProofCard) => void; onClose: () => void }) {
+function Dossier({ card, cards, runs, series, starter, owned, foil, binder, onOpen, onClose }: { card: ProofCard; cards: ProofCard[]; runs: boolean | null; series?: string; starter: boolean; owned: boolean | null; foil: boolean; binder?: Binder; onOpen: (card: ProofCard) => void; onClose: () => void }) {
   const programs = usePrograms(true);
   const at = cards.findIndex((entry) => entry.catalogId === card.catalogId);
   const previous = at > 0 ? cards[at - 1] : undefined;
@@ -191,7 +194,7 @@ function Dossier({ card, cards, runs, series, owned, foil, binder, onOpen, onClo
     onPrevious={() => previous && onOpen(previous)} onNext={() => next && onOpen(next)}
     onClose={onClose}
     reveal
-    provenance={<div className={`dossier-provenance${owned === false ? " is-sealed" : ""}`}><p><b>{series ? `Found in ${series} packs (Second Printing).` : "Second Printing."}</b> {status}{runs === false ? " Not in play yet." : ""}</p>
+    provenance={<div className={`dossier-provenance${owned === false ? " is-sealed" : ""}`}><p><b>{starter ? "Starter deck (Second Printing): issued to every player on day one." : series ? `Found in ${series} packs (Second Printing).` : "Second Printing."}</b> {status}{runs === false ? " Not in play yet." : ""}</p>
       {owned !== null && <FoilStatus cardKey={key} />}</div>}
     related={<><PriceExplainer card={card} /><ProofNotes card={card} runs={runs} /><CardStylePicker stampKey={stampKeyOf(card)} /></>}
   /></Suspense>;

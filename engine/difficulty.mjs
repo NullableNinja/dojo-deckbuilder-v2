@@ -3,8 +3,8 @@
  *
  * A policy is `{ chooseAction(game, legalActions), chooseChoice(game, pendingChoice) }`.
  * It only ever picks one of the actions or choice options the engine offers, and it never
- * mutates the game. Card knowledge comes from card data (stats, tags, subtypes, zones and
- * structured effects), never from a card ID or name.
+ * mutates the game. Card knowledge comes from card data (stats, tags, subtypes, zones,
+ * structured effects and, for a Second Printing card, its effect program), never from a card ID or name.
  *
  * - Student learns the mat: it attacks in a shuffled order, sometimes forgets to defend,
  *   defends with its biggest card, buys whatever looks expensive and rarely uses Reactions.
@@ -69,9 +69,9 @@ function printedAmount(game, card, { triggers, actions, targets = ["self", "sour
     .filter((effect) => triggers.includes(effect.trigger) && actions.includes(effectAction(effect)) && targets.includes(effect.target ?? "self") && unconditional(effect))
     .map((effect) => num(effect.amount)));
 }
-const printedAttackBonus = (game, card) => printedAmount(game, card, { triggers: ["passive", "onAttackDeclared"], actions: ["modifyAttackPower"] });
+const printedAttackBonus = (game, card) => printedAmount(game, card, { triggers: ["passive", "onAttackDeclared"], actions: ["modifyAttackPower"] }) + programAmount(game, card, { triggers: ["passive", "onAttackDeclared"], actions: ["modifyAttackPower"] });
 const printedPiercing = (game, card) => printedAmount(game, card, { triggers: ["passive", "onAttackDeclared"], actions: ["piercing"] });
-const printedGuardBonus = (game, card) => printedAmount(game, card, { triggers: ["onDefenseDeclared"], actions: ["modifyGuard", "modifyDefense", "preventDamage"] });
+const printedGuardBonus = (game, card) => printedAmount(game, card, { triggers: ["onDefenseDeclared"], actions: ["modifyGuard", "modifyDefense", "preventDamage"] }) + programAmount(game, card, { triggers: ["onDefenseDeclared"], actions: ["modifyGuard"] });
 const selfDamageAtHide = (game, card) => printedAmount(game, card, { triggers: ["onHide"], actions: ["dealDamage"], targets: ["self"] });
 // Cards that lock your own attacks or hide you from targeting are played once attacking is done.
 const locksOwnAttacks = (game, card) => allEffects(game, card).some((effect) => effect.trigger === "onPlay" && ["restrictAttack", "untargetable"].includes(effectAction(effect)));
@@ -79,16 +79,82 @@ const DEFENSE_CONTRIBUTIONS = new Set(["equipment.modifyDefenseContribution", "m
 const effectZones = (effect) => { const zones = (effect.conditions ?? []).find((condition) => condition.kind === "incomingZones")?.value; return Array.isArray(zones) && zones.length ? zones : ZONES; };
 /** Permanent DEF an Equipment card grants while equipped, per zone it covers. */
 const zoneDefenseEffects = (game, card) => allEffects(game, card).filter((effect) => effect.trigger === "passive" && DEFENSE_CONTRIBUTIONS.has(effectAction(effect)) && (effect.conditions ?? []).every((condition) => condition.kind === "incomingZones"));
-const equipmentDefense = (game, player, zone) => sum(player.equipment.flatMap((card) => zoneDefenseEffects(game, card)).filter((effect) => effectZones(effect).includes(zone)).map((effect) => num(effect.amount)));
+/** Equipment DEF in a zone: structured passives (First Printing) and a Second Printing Armor's lasting DEF, unless
+ * `armor` is false. */
+const equipmentDefense = (game, player, zone, { armor = true } = {}) => sum(player.equipment.flatMap((card) => zoneDefenseEffects(game, card)).filter((effect) => effectZones(effect).includes(zone)).map((effect) => num(effect.amount)))
+  + (armor ? sum(player.equipment.map((card) => lastingDefense(game, card, zone))) : 0);
 /** Zone-points of permanent DEF, capped per zone: +1 everywhere beats +4 in one zone. */
-const permanentDefensePoints = (game, card) => sum(zoneDefenseEffects(game, card).map((effect) => Math.min(2, num(effect.amount)) * effectZones(effect).length));
-const drawsCards = (game, card) => allEffects(game, card).some((effect) => effect.trigger === "onPlay" && effectAction(effect) === "draw");
+const permanentDefensePoints = (game, card) => sum(zoneDefenseEffects(game, card).map((effect) => Math.min(2, num(effect.amount)) * effectZones(effect).length))
+  + sum(ZONES.map((zone) => Math.min(2, lastingDefense(game, card, zone))));
+const drawsCards = (game, card) => allEffects(game, card).some((effect) => effect.trigger === "onPlay" && effectAction(effect) === "draw") || programDraws(game, card);
+
+// ---- Effect programs (Second Printing) ----------------------------------------------------
+// A Second Printing card carries its rules as an effect program (engine/effect-program.mjs) instead of structured
+// effects, and its game hands it out plain (game.program). A First Printing game has no programs, so nothing here
+// changes how its bots play. Programs are read generically: by trigger, action, target and amount.
+
+/** What one unit of each action is worth to the card's owner, on the owner's side ("self"/"source"). */
+const PROGRAM_ACTION_VALUE = Object.freeze({ draw: 1.5, gainFocus: 1, heal: 0.7, applyStatus: 0.8, modifyAttackPower: 1, modifyGuard: 0.8, piercing: 0.8, grantFlow: 0.6, modifySpeed: 0.4, destroyJunk: 0.8, removeStatus: 0.4, loseHP: 1.5 });
+/** Actions that hurt whoever they target: worth their value against an opponent, the opposite against yourself. */
+const HARMFUL_ACTIONS = new Set(["loseHP"]);
+/** Applying or removing a status helps the side that does it, whoever it lands on. */
+const STATUS_ACTIONS = new Set(["applyStatus", "removeStatus"]);
+/** How sure a trigger is to pay off: a Hit or a Block has to happen first. */
+const TRIGGER_ODDS = Object.freeze({ onHit: 0.7, onBlock: 0.6, afterResolve: 0.8, activate: 0.8, onHide: 0.8 });
+/** A condition that may not hold, and the branch a player does not take. */
+const CONDITIONAL_ODDS = 0.6;
+const OPPONENTS = new Set(["opponent", "allOpponents"]);
+const programOf = (game, card) => (card && typeof game.program === "function" ? game.program(card) ?? [] : []);
+const optionsOf = (op) => (Array.isArray(op.options) ? op.options : Array.isArray(op.options?.options) ? op.options.options : []);
+
+/** One operation's worth to its card's owner. Statuses a program applies help their side (its authors put the
+ * harmful ones on opponents and Barrier or Rush Order on themselves); a `costs` list is paid, so it counts against. */
+function operationValue(op) {
+  if (!op || typeof op !== "object") return 0;
+  const costs = sum((op.costs ?? []).map(operationValue));
+  if (op.action === "choice") return Math.max(0, ...optionsOf(op).map((option) => sum((option.effects ?? []).map(operationValue)) - sum((option.costs ?? []).map(operationValue)))) - costs;
+  if (op.action === "conditional") return ((op.conditions ?? []).length ? CONDITIONAL_ODDS : 1) * sum((op.then ?? []).map(operationValue)) + CONDITIONAL_ODDS * 0.5 * sum((op.else ?? []).map(operationValue)) - costs;
+  const unit = PROGRAM_ACTION_VALUE[op.action];
+  if (!unit) return -costs;
+  const amount = Math.max(1, num(op.amount ?? op.stacks ?? 1));
+  const againstOpponent = OPPONENTS.has(op.target);
+  // A harmful action is good against an opponent; a status helps its side either way; any other gift to an opponent hurts.
+  const sign = HARMFUL_ACTIONS.has(op.action) ? (againstOpponent ? 1 : -1) : STATUS_ACTIONS.has(op.action) || !againstOpponent ? 1 : -1;
+  return sign * unit * amount * ((op.conditions ?? []).length ? CONDITIONAL_ODDS : 1) - costs;
+}
+
+const programWorthCache = new WeakMap();
+/** What a card's program adds to owning it (0 without one), weighted by how likely each trigger is to pay off. */
+function programWorth(game, card) {
+  const program = programOf(game, card);
+  if (!program.length) return 0;
+  if (!programWorthCache.has(program)) programWorthCache.set(program, sum(program.map((op) => (TRIGGER_ODDS[op.trigger] ?? 1) * operationValue(op))) + lastingAttack(game, card) * 1.5);
+  return programWorthCache.get(program);
+}
+
+/** What an Equipment card lends while equipped (a passive contribution scoped "whileEquipped"): its component (the
+ * Weapon's ATK, the Armor's DEF), amount and zones. */
+const lastingContributions = (game, card) => programOf(game, card).filter((op) => op.trigger === "passive" && op.options && !Array.isArray(op.options) && op.options.scope === "whileEquipped").map((op) => op.options);
+/** Lasting ATK an equipped card adds to every Attack. */
+const lastingAttack = (game, card) => sum(lastingContributions(game, card).filter((lent) => /ATK/.test(lent.component ?? "")).map((lent) => num(lent.amount)));
+/** Lasting DEF an equipped card adds against a strike in this zone (every zone when it names none). */
+const lastingDefense = (game, card, zone) => sum(lastingContributions(game, card).filter((lent) => /DEF/.test(lent.component ?? "") && (!lent.zones?.length || lent.zones.includes(zone))).map((lent) => num(lent.amount)));
+
+/** A printed amount the program grants without a condition or a choice, at these triggers (self or source). */
+function programAmount(game, card, { triggers, actions }) {
+  return sum(programOf(game, card)
+    .filter((op) => triggers.includes(op.trigger) && actions.includes(op.action) && !OPPONENTS.has(op.target) && !(op.conditions ?? []).length && !(op.costs ?? []).length)
+    .map((op) => num(op.amount)));
+}
+/** Every operation a program can reach: branches, options and their costs. */
+const operationsWithin = (op) => !op || typeof op !== "object" ? [] : [op, ...[op.then, op.else, op.costs, ...optionsOf(op).flatMap((option) => [option.effects, option.costs])].flatMap((ops) => (ops ?? []).flatMap(operationsWithin))];
+const programDraws = (game, card) => programOf(game, card).some((op) => op.trigger === "onPlay" && operationsWithin(op).some((step) => step.action === "draw" && !OPPONENTS.has(step.target)));
 
 /** How much a card is worth to own, independent of the moment. */
 function cardWorth(game, card) {
   if (!card) return 0;
   if (isJunk(card)) return -3;
-  let worth = focus(card) + cost(card) * 0.6 + allEffects(game, card).length * 0.6;
+  let worth = focus(card) + cost(card) * 0.6 + allEffects(game, card).length * 0.6 + programWorth(game, card);
   if (isAttackCard(card)) worth += attackPower(card) * 1.5 + (isAnyZone(card) ? 1 : 0);
   else if (isDefenseCard(card)) worth += guard(card) * 1.2 + (isAnyZone(card) ? 1 : 0);
   else if (isEquipment(card)) worth += 3;
@@ -120,14 +186,15 @@ const pickAtRandom = (game, items, salt) => items[Math.floor(chance(game, salt) 
 
 function attackEstimate(game, attacker, card, modifier = 0) {
   const tempo = attacker.tempo ? num(game.definition.turn.tempoAttackPower) : 0;
-  return attackPower(card) + attacker.atk + tempo + attacker.nextAttackPower + game.statusValue(attacker, "modifyAttackPower") + printedAttackBonus(game, card) + modifier;
+  const equipped = sum((attacker.equipment ?? []).map((item) => lastingAttack(game, item)));
+  return attackPower(card) + attacker.atk + tempo + attacker.nextAttackPower + game.statusValue(attacker, "modifyAttackPower") + printedAttackBonus(game, card) + equipped + modifier;
 }
 
-function blockEstimate(game, defender, defenseCard, attacker, attackCard, zone, extraDefense = 0) {
+function blockEstimate(game, defender, defenseCard, attacker, attackCard, zone, extraDefense = 0, { armor = true } = {}) {
   const piercing = game.statusValue(attacker, "piercing") + printedPiercing(game, attackCard);
   const printed = defenseCard ? guard(defenseCard) + printedGuardBonus(game, defenseCard) : 0;
   const guardCard = defender.guardCard && coversZone(defender.guardCard, zone) ? guard(defender.guardCard) : 0;
-  return Math.max(0, defender.def + printed + guardCard + equipmentDefense(game, defender, zone) + game.statusValue(defender, "modifyGuard") + game.statusValue(defender, "modifyDefense") + extraDefense - piercing);
+  return Math.max(0, defender.def + printed + guardCard + equipmentDefense(game, defender, zone, { armor }) + game.statusValue(defender, "modifyGuard") + game.statusValue(defender, "modifyDefense") + extraDefense - piercing);
 }
 
 // Whether the policy making the current decision may look at an opponent's hidden hand. Only Master
@@ -215,7 +282,7 @@ const printedSpeed = (game, card) => printedAmount(game, card, { triggers: ["pas
 
 /** What a weighted Market (an Auto style, content/auto-styles.json) reads off a card: printed data only. */
 export const MARKET_FEATURES = Object.freeze({
-  attack: (game, card) => attackPower(card) + printedAttackBonus(game, card),
+  attack: (game, card) => attackPower(card) + printedAttackBonus(game, card) + lastingAttack(game, card),
   guard: (game, card) => guard(card) + printedGuardBonus(game, card) + permanentDefensePoints(game, card),
   focus: (game, card) => focus(card),
   speed: (game, card) => printedSpeed(game, card),
@@ -518,7 +585,8 @@ function defenseChoice(game, pending, profile) {
   const combo = pending.options.find((option) => String(option.id).startsWith("combo:"));
   if (combo && (!profile.lookahead || profile.useCombos === "always")) return combo.id;
   if (chance(game, `skip-defense:${pending.cardId}`) < profile.skipDefenseChance) return "pass";
-  // `defendFrom`: below this expected damage the card is kept; at or above it a Defense is always played.
+  // `defendFrom`: below this expected damage the card is kept; at or above it a Defense is always played. The damage is
+  // read before a Second Printing Armor soaks it: a style that defends from a threshold blocks everything it can.
   const mustDefend = profile.defendFrom !== undefined;
   if (mustDefend && expectedDamage(game, pending, defender, attacker, attackCard) < profile.defendFrom) return "pass";
   if (profile.defenseStyle === "biggest") return maxBy(defenses, (card) => guard(card)).instanceId;
@@ -530,11 +598,12 @@ function defenseChoice(game, pending, profile) {
   return efficientDefense(game, pending, defender, attacker, attackCard, defenses);
 }
 
-/** The damage an Attack would deal if the defender played no card: the bot's own estimate, from the table only. */
+/** The damage an Attack would deal if the defender played no card (before a Second Printing Armor's DEF): the bot's own
+ * estimate, from the table only. */
 function expectedDamage(game, pending, defender, attacker, attackCard) {
   const attack = attackEstimate(game, attacker, attackCard, pending.reactionAttackModifier ?? 0);
   const prevention = game.statusValue(defender, "preventDamage") + (pending.reactionPrevention ?? 0);
-  return attack - blockEstimate(game, defender, null, attacker, attackCard, pending.zone, pending.reactionDefense ?? 0) - prevention;
+  return attack - blockEstimate(game, defender, null, attacker, attackCard, pending.zone, pending.reactionDefense ?? 0, { armor: false }) - prevention;
 }
 
 /** The mat's rule: the smallest Defense that fully blocks, otherwise the biggest one. */
@@ -684,6 +753,48 @@ function structuredChoice(game, pending) {
   return ids.find((id) => id !== "skip") ?? ids[0];
 }
 
+// ---- Program choices (Second Printing) ------------------------------------------------------
+
+/** Program steps that give up the cards they pick (to the discard, the deck, aside or destroyed): pick the least worth. */
+const GIVING_UP = new Set(["discard", "bottomDeck", "destroyJunk", "exhaustSource"]);
+const givesUpCards = (op) => GIVING_UP.has(op?.action) || ["deckBottom", "deckTop", "sourceEscrow", "discard"].includes(op?.options?.to);
+/** The branches a labelled program choice offers, each valued from its own operations (effects less costs). */
+function branchValues(op) {
+  if (op?.action === "choice") return optionsOf(op).map((option) => sum((option.effects ?? []).map(operationValue)) - sum((option.costs ?? []).map(operationValue)));
+  if (op?.options?.operation === "chooseMode") return op.options.modes.map((mode) => sum((mode.effects ?? []).map(operationValue)));
+  return null;
+}
+/** The offered option ("option:<index>" or "<index>") whose branch is worth the most; null when the step has no branches. */
+function bestBranch(pending, op, idOf) {
+  const values = branchValues(op);
+  if (!values) return null;
+  return maxBy(pending.options.filter((option) => Number.isFinite(values[idOf(option)])), (option) => values[idOf(option)] - idOf(option) * 1e-6)?.id ?? null;
+}
+
+/** A choice a program asks after a play or a strike: a branch by its worth, or cards by what the step does with them. */
+function programChoice(game, pending) {
+  const step = pending.continuation?.queue?.[0]?.op;
+  const request = pending.continuation?.request;
+  if (request?.kind === "option") return bestBranch(pending, step, (option) => Number(String(option.id).replace("option:", "")));
+  const player = game.players[pending.playerId];
+  const cards = pending.options.filter((option) => option.id !== "done").map((option) => ({ id: option.id, card: game.choiceCard?.(player, option.id) })).filter((entry) => entry.card);
+  if (!cards.length) return null;
+  const mine = (entry) => typeof game.ownZoneOf !== "function" || Boolean(game.ownZoneOf(player, entry.id));
+  const worth = (entry) => (mine(entry) ? handWorth(game, player, entry.card) : -cardWorth(game, entry.card));
+  if (!givesUpCards(step)) return maxBy(cards, worth).id;
+  const least = minBy(cards, worth);
+  const optional = pending.options.some((option) => option.id === "done");
+  return optional && !isJunk(least.card) && worth(least) >= 1 ? "done" : least.id;
+}
+
+/** A labelled choice on a card as it is played or declared (Wild Swing's Focus or Power, Cover Up's Guard or draw). */
+function precommitChoice(game, pending) {
+  const player = game.players[pending.playerId];
+  const card = player.hand.find((entry) => entry.instanceId === pending.cardId) ?? game.choiceCard?.(player, pending.cardId);
+  const step = programOf(game, card).find((op) => ["onPlay", "onAttackDeclared", "onDefenseDeclared"].includes(op.trigger) && op.action === "choice" && optionsOf(op).length);
+  return bestBranch(pending, step, (option) => Number(option.id));
+}
+
 const CHOICE_HANDLERS = {
   defense: defenseChoice,
   reaction: reactionChoice,
@@ -697,6 +808,8 @@ const CHOICE_HANDLERS = {
   "deck-look": deckLookChoice,
   "cycle-discard-draw": cycleChoice,
   structured: structuredChoice,
+  "sp-program": programChoice,
+  "sp-precommit": precommitChoice,
 };
 // Student plays the combat windows (with its own slips) but leaves card upkeep to chance.
 const STUDENT_RANDOM_KINDS = new Set(["card-movement", "zone-choice", "hit-choice", "incoming-attack-choice", "equipment-toggle", "discard-or-destroy", "deck-look", "cycle-discard-draw", "structured"]);

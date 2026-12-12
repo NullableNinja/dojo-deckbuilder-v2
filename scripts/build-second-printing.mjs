@@ -187,7 +187,9 @@ write("coverage.json", { schemaVersion: 1, totals, byType, nextMostWanted, unloc
 // hand). Boss pieces are dealt only to a Boss fight's pools (engine/second-printing-boss.mjs), never to the Market. A
 // Combo's long authoring policy (combo.comboMode) stays out of the pack: no rule reads it.
 const DEALT_TYPES = new Set(["Attack", "Defense", "Kata", "Consumable", "Weapon", "Armor", "Gear", "Reaction Item", "Location", "Learned Combo", "Boss Profile", "Boss Stage", "Boss Attack", "Boss Defense", "Boss Technique"]);
-const running = perCard.filter((card) => card.status === "runs" && DEALT_TYPES.has(card.type)).map((card) => card.catalogId);
+// A retained starter whose whole text is a core rule (Bad Habit) travels with the dealt starters, so the starter deck
+// shows its Second Printing face (engine/second-printing-game.mjs starterOverlay).
+const running = perCard.filter((card) => card.status === "runs" && (DEALT_TYPES.has(card.type) || card.coreRule)).map((card) => card.catalogId);
 const runtimeCard = (card) => card.combo ? { ...card, combo: Object.fromEntries(Object.entries(card.combo).filter(([key]) => key !== "comboMode")) } : card;
 const learnedCombos = JSON.parse(readFileSync(`${OUT}/learned-combos.json`, "utf8"));
 write("runtime.json", { schemaVersion: 1, edition: "second-printing", source: sha256, cards: cards.filter((card) => running.includes(card.catalogId)).map(runtimeCard), programs: Object.fromEntries(running.map((id) => [id, effects[id]])), learnedCombos });

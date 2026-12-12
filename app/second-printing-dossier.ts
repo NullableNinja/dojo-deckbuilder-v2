@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import type { FaceCard } from "./card-face";
 import { hasTwoPrices, priceLine } from "./durability";
 
-export type ProofCard = FaceCard & { cardType?: string; subtype?: string; timing?: string | null; stats?: Record<string, string | number>; decision?: string | null; weakness?: string | null; ruling?: string | null; example?: string | null; reminder?: string | null; archetypes?: string[]; triggerLabel?: string | null; limitLabel?: string | null };
+export type ProofCard = FaceCard & { rarity?: string | null; cardType?: string; subtype?: string; timing?: string | null; stats?: Record<string, string | number>; decision?: string | null; weakness?: string | null; ruling?: string | null; example?: string | null; reminder?: string | null; archetypes?: string[]; triggerLabel?: string | null; limitLabel?: string | null };
 type Program = Record<string, unknown> & { trigger?: string; action?: string };
 
 /** The Second Printing's effect programs (content/editions/second-printing/effects.json), loaded with the dossier. */

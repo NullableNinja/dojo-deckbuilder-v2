@@ -4,7 +4,7 @@
 import { createModeGame, createSecondPrintingModeGame } from "../engine/game-factory.mjs";
 import { clashData, type EngineCard } from "./clash-engine.ts";
 import { difficultyPolicy } from "../engine/difficulty.mjs";
-import { createSecondPrintingData } from "../engine/second-printing-game.mjs";
+import { CANONICAL_STARTERS, createSecondPrintingData } from "../engine/second-printing-game.mjs";
 import secondPrintingPack from "../content/editions/second-printing/runtime.json" with { type: "json" };
 import secondPrintingStatuses from "../content/editions/second-printing/statuses.json" with { type: "json" };
 import { applyPosition } from "../engine/positions.mjs";
@@ -109,7 +109,8 @@ export type SessionSetup = {
 /** `balancedMarketCaps`: "fixed" keeps a balanced Market's older fixed price caps (set only by currentSetup). */
 /** `learnedCombos`: "off" keeps an older Second Printing table without Combo learning or Momentum, and "v1" one with the
  * first learning rules (set only by currentSetup). */
-export type TableOptions = { tempo?: boolean; locations?: boolean; balancedMarket?: boolean; balancedMarketCaps?: "fixed"; learnedCombos?: "off" | "v1"; houseRules?: string[]; cardPool?: string[] | null; experiments?: { modules: string[]; exclude?: string[] }; customCards?: unknown[]; customCardPlacement?: "deck" | "market"; seatUpgrades?: unknown[]; printing?: "combat-v3" };
+/** `starters`: "canonical" keeps an older Second Printing table's canonical starter deck (set only by currentSetup). */
+export type TableOptions = { starters?: "canonical"; tempo?: boolean; locations?: boolean; balancedMarket?: boolean; balancedMarketCaps?: "fixed"; learnedCombos?: "off" | "v1"; houseRules?: string[]; cardPool?: string[] | null; experiments?: { modules: string[]; exclude?: string[] }; customCards?: unknown[]; customCardPlacement?: "deck" | "market"; seatUpgrades?: unknown[]; printing?: "combat-v3" };
 export type Decision = { kind: "action"; action: EngineAction } | { kind: "choice"; optionId: string };
 /** Who is making a seat's decisions (engine/seat-control.mjs): a person, an Auto style, or the computer opponent. */
 export type Controller = { kind: "person" } | { kind: "auto"; style: string } | { kind: "computer" };
@@ -154,9 +155,11 @@ export const playsSecondPrinting = (setup: SessionSetup) => playsSecondPrintingP
  * Printing players learn Learned Combos at Belt promotions and by Breakthrough, and fill Momentum with Hits and Blocks
  * (engine/learned-combos.mjs); a Second Printing table made before it had none of that. 5 (Dec 2026): Combo offers
  * calm down (one draft sheet per promotion, a Combo offered to a player once a match, at most one quiet Breakthrough a
- * match); a Second Printing table made at revision 4 keeps the first learning rules ("v1").
+ * match); a Second Printing table made at revision 4 keeps the first learning rules ("v1"). 6 (Dec 2026): the Second
+ * Printing deals its rewritten starter deck (Basic Jab draws on a Hit, High Guard counters on a Block; engine/
+ * second-printing-game.mjs starterOverlay); a Second Printing table made before it keeps the canonical starters.
  */
-export const TABLE_REVISION = 5;
+export const TABLE_REVISION = 6;
 
 type TableUpgrade = { revision: number; applies: (setup: SessionSetup) => boolean; upgrade: (table: TableOptions) => TableOptions };
 
@@ -167,6 +170,7 @@ const TABLE_UPGRADES: TableUpgrade[] = [
   { revision: 3, applies: (setup) => setup.table?.balancedMarket === true, upgrade: (table) => ({ ...table, balancedMarketCaps: "fixed" }) },
   { revision: 4, applies: playsSecondPrinting, upgrade: (table) => ({ ...table, learnedCombos: "off" }) },
   { revision: 5, applies: playsSecondPrinting, upgrade: (table) => table.learnedCombos === "off" ? table : { ...table, learnedCombos: "v1" } },
+  { revision: 6, applies: playsSecondPrinting, upgrade: (table) => ({ ...table, starters: CANONICAL_STARTERS }) },
 ];
 
 /**
@@ -193,10 +197,12 @@ function withCardPool(setup: SessionSetup, source: () => string[] | null): Sessi
   return cardPool ? { ...setup, table: { ...setup.table, cardPool } } : setup;
 }
 
-let spData: unknown = null;
-/** The Second Printing game data, built once from the runtime pack. */
-function secondPrintingData() {
-  return spData ??= createSecondPrintingData(clashData(), { cards: (secondPrintingPack as unknown as { cards: unknown[] }).cards, programs: (secondPrintingPack as unknown as { programs: Record<string, unknown> }).programs, statuses: secondPrintingStatuses, learnedCombos: (secondPrintingPack as unknown as { learnedCombos: unknown }).learnedCombos });
+type StarterRule = "second-printing" | typeof CANONICAL_STARTERS;
+const spData = new Map<StarterRule, unknown>();
+/** The Second Printing game data, built once per starter rule from the runtime pack (an older table's canonical starters). */
+function secondPrintingData(starters: StarterRule = "second-printing") {
+  if (!spData.has(starters)) spData.set(starters, createSecondPrintingData(clashData(), { cards: (secondPrintingPack as unknown as { cards: unknown[] }).cards, programs: (secondPrintingPack as unknown as { programs: Record<string, unknown> }).programs, statuses: secondPrintingStatuses, learnedCombos: (secondPrintingPack as unknown as { learnedCombos: unknown }).learnedCombos }, { starters }));
+  return spData.get(starters);
 }
 
 /** Who sits at the table, as both engines read it: each seat's roster, or one fighter per seat. */
@@ -232,8 +238,8 @@ function firstPrintingGame(setup: SessionSetup) {
 
 /** The Second Printing game for a setup, in any mode its engine plays (engine/second-printing-modes.mjs). */
 function secondPrintingGame(setup: SessionSetup) {
-  const { experiments: _modules, printing: _printing, ...table } = setup.table ?? {};
-  return createSecondPrintingModeGame(EngineSession.secondPrintingData(), { ...seatsConfig(setup), table, ...bossConfig(setup) });
+  const { experiments: _modules, printing: _printing, starters, ...table } = setup.table ?? {};
+  return createSecondPrintingModeGame(EngineSession.secondPrintingData(starters ?? "second-printing"), { ...seatsConfig(setup), table, ...bossConfig(setup) });
 }
 
 /**
@@ -269,7 +275,7 @@ export class EngineSession {
   /** Whether a new table is a career table (the player keeps records and is not in Open Dojo). */
   static careerSource: () => boolean = () => collectionActive();
   /** The Second Printing game data (the runtime pack). Node tests may hand in other Second Printing data. */
-  static secondPrintingData: () => unknown = secondPrintingData;
+  static secondPrintingData: (starters?: StarterRule) => unknown = secondPrintingData;
 
   constructor(setup: SessionSetup, policy?: BotPolicy) {
     // A setup without a revision is a new table; one stamped with an older revision plays the game it was set up for.

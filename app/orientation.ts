@@ -1,7 +1,7 @@
 // Orientation Day: the guided first match. The match is the first-match tour's table (content/tours/first-match.json,
 // app/tour/first-match.ts) and the spotlight tour (app/tour) teaches it step by step; this file names the match the
 // way the rest of the site launches special matches. Pure.
-import { FIRST_MATCH, firstMatchPosition, orientationDummy } from "./tour/first-match.ts";
+import { FIRST_MATCH, firstMatchPosition, orientationDummy, type FirstMatch } from "./tour/first-match.ts";
 
 export const ORIENTATION = {
   fighterId: FIRST_MATCH.fighterId, // Sensei Ducktape: steady stats, and the fighter with a full pose set
@@ -13,4 +13,4 @@ export const ORIENTATION = {
 } as const;
 
 /** The parts of the setup that make the tutorial table: the plain Dummy (not in the catalog) and the stacked draws. */
-export const orientationSetup = () => ({ characterCards: [orientationDummy()], position: firstMatchPosition() });
+export const orientationSetup = (match: FirstMatch = FIRST_MATCH) => ({ characterCards: [orientationDummy(match)], position: firstMatchPosition(match) });
