@@ -84,6 +84,19 @@ import { ShellHold } from "./shell-busy-hooks";
 import { currentWorldVariant } from "./world-state.ts";
 
 const CardInspector = lazyWithRetry(() => import("./card-inspector").then((module) => ({ default: module.CardInspector })));
+/**
+ * Fetches the card inspector's chunk once the mat is idle, so the first Inspect of a match opens at once instead of after
+ * up to 0.9s of nothing on a phone (mobile audit mat-14). Harmless if it fails: the lazy component loads it on demand.
+ */
+function usePreloadInspector() {
+  useEffect(() => {
+    const load = () => { void import("./card-inspector").catch(() => undefined); };
+    const idle = (window as Window & { requestIdleCallback?: (run: () => void) => number }).requestIdleCallback;
+    if (idle) { idle(load); return; }
+    const timer = window.setTimeout(load, 1200);
+    return () => window.clearTimeout(timer);
+  }, []);
+}
 
 
 type TableProps = {
@@ -295,6 +308,7 @@ const matHeading = (kind: string | undefined, round: number) => `${eventLabel(ki
 
 /** The engine-driven game mat. Exported for the experimental status-effects feature, which hosts it with the arena rule variant. */
 export function QuickDuelTable({ session, sessionKey, agentName, guided, motion, onSave, onExit, onRematch, seatOverlay, seatDecor: hostDecor, nudge, sprites, viewSeat = 0, opponentTitle, friendly, autoChoice, resultless, briefing: hostBriefing, onRestartBout, onUnattended, onHandOff, onKeep, finishedAway, restarted, returned, arrivedFinished = false }: TableProps) {
+  usePreloadInspector();
   // A mode's run context (a Story Mode run strip) rides on the match's event, so it survives a reload mid-bout.
   const eventContext = session.setup.event?.context;
   const briefing = hostBriefing ?? (eventContext ? <EventContextStrip context={eventContext} /> : undefined);

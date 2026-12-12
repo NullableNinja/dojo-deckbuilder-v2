@@ -42,7 +42,7 @@ export function SeriesBinder({ series, state, preview = false }: { series: Serie
   const refinable = keys.filter((key) => REFINABLE.has(key) && owned.has(key) && !refined.has(cardId(key))).length;
   const improved = keys.filter((key) => refined.has(cardId(key))).length;
   return <section className="series-binder" aria-labelledby={titleId}>
-    <header className="series-binder-head">
+    <header className={`series-binder-head${preview ? "" : " is-in-sheet"}`}>
       <div>
         <span className="eyebrow">Binder page</span>
         <h2 id={titleId}>{name}</h2>

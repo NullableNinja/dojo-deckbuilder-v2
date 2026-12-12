@@ -58,7 +58,7 @@
     /* Text placed on always-ink surfaces (header, footer, ink cards, stamps). Never a fill. */
     --pf-brass-on-ink: #f0dca9;
     /* Brass for small text on paper. --pf-brass is a fill/accent and is too light for 8-10px type on cream. */
-    --pf-brass-text: #8a6214;
+    --pf-brass-text: #7a5610; /* 4.6:1 on the dimmest paper (was #8a6214, 3.8:1; mobile audit collection-13, story-11) */
     /* Keyboard focus ring. Ink-blue on paper by day (7:1 or better on every paper surface; brass was 1.9-2.6:1),
        brass at night. Surfaces that stay ink or stage in both themes switch to --pf-focus-on-stage (see @layer base). */
     --pf-focus: var(--pf-blue); --pf-focus-on-stage: var(--pf-brass-on-ink);
@@ -1894,7 +1894,13 @@
   @media (max-width: 620px) {
     .bulletin-cork { display: flex; gap: 14px; padding: 16px 14px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: thin; }
     .bulletin-notice { flex: 0 0 82%; scroll-snap-align: center; }
+    .bulletin .bulletin-steps { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 8px; }
   }
+  .bulletin-steps { display: none; }
+  .bulletin-steps button { min-width: 44px; min-height: 44px; border: 1.5px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); color: var(--pf-ink); background: var(--pf-surface); font: 700 22px/1 var(--pf-sans); cursor: pointer; }
+  .bulletin-steps button:disabled { opacity: .45; cursor: default; }
+  .bulletin-steps button:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
+  .bulletin-steps span { color: var(--pf-ink-soft); font: 700 13px/1 var(--pf-mono); }
   @media (prefers-reduced-motion: reduce) { .bulletin-notice, .bulletin-notice:nth-child(n) { transform: none; } }
 }
 

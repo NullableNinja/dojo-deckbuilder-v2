@@ -32,7 +32,9 @@ function PoseSheet({ member, current, onPick, onClose }: SheetProps) {
   useEffect(() => {
     const cell = cells.current[at];
     cell?.focus({ preventScroll: true });
-    cell?.scrollIntoView({ block: "nearest" });
+    // The first pose is already in view: scrolling to it only pushed the sheet's close button off the top (mobile audit
+    // collection-16). A later pose is brought into view.
+    if (at > 0) cell?.scrollIntoView({ block: "nearest" });
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const move = (index: number) => { setActive(index); cells.current[index]?.focus(); };

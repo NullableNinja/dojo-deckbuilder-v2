@@ -18,6 +18,18 @@ export const NARROW_NOTE = 280;
 
 export const padBox = (box: Box, pad: number): Box => ({ left: box.left - pad, top: box.top - pad, width: box.width + 2 * pad, height: box.height + 2 * pad });
 
+/**
+ * Keeps a ring on screen (4px in from every edge): a target taller than a short screen (a phone held sideways) is ringed
+ * where it can be seen instead of the ring running off the bottom (mobile audit shell-11). A box wholly off screen is
+ * left alone; the overlay scrolls it into view first.
+ */
+export function clampBox(box: Box, layer: Size, inset = 4): Box {
+  const left = Math.max(inset, box.left), top = Math.max(inset, box.top);
+  const right = Math.min(layer.width - inset, box.left + box.width), bottom = Math.min(layer.height - inset, box.top + box.height);
+  if (right <= left || bottom <= top) return box;
+  return { left, top, width: right - left, height: bottom - top };
+}
+
 /** The smallest box around all of them, or null for none. */
 export function unionBox(boxes: readonly Box[]): Box | null {
   if (!boxes.length) return null;
