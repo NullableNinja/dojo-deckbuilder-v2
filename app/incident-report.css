@@ -16,7 +16,7 @@
   .hp-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
   .hp-chart svg:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 4px; border-radius: 4px; }
   .hp-chart-grid line { stroke: var(--pf-line); stroke-width: 1; }
-  .hp-chart-grid text, .hp-chart-x { fill: var(--pf-ink-soft); font: 600 11px/1 var(--pf-mono); }
+  .hp-chart-grid text, .hp-chart-x { fill: var(--pf-ink-soft); font: 600 12px/1 var(--pf-mono); }
   .hp-chart-series polyline { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
   .hp-chart-series circle { stroke: var(--pf-surface-raised); stroke-width: 2; }
   .hp-chart-series.is-you polyline { stroke: var(--pf-chart-you); }
@@ -25,22 +25,22 @@
   .hp-chart-series.is-them circle { fill: var(--pf-chart-them); }
   .hp-chart-label { fill: var(--pf-ink); font: 700 12px/1 var(--pf-sans); }
   .hp-chart-turn line { stroke: var(--pf-brass); stroke-width: 1.5; stroke-dasharray: 4 4; }
-  .hp-chart-turn text { fill: var(--pf-brass-text); font: 700 11px/1 var(--pf-mono); }
+  .hp-chart-turn text { fill: var(--pf-brass-text); font: 700 12px/1 var(--pf-mono); }
   :root[data-theme="dark"] .hp-chart-turn text { fill: var(--pf-brass); }
   .hp-chart-crosshair { stroke: var(--pf-ink-soft); stroke-width: 1; }
   .hp-chart-hit { fill: transparent; cursor: crosshair; }
   .hp-chart-tooltip { position: absolute; top: 0; z-index: 2; display: grid; gap: 2px; min-width: 130px; padding: 8px 10px; border: 1.5px solid var(--pf-line-strong); border-radius: 4px; color: var(--pf-ink); background: var(--pf-surface); box-shadow: var(--pf-shadow-paper); font: 500 12px/1.3 var(--pf-sans); transform: translateX(-50%); pointer-events: none; }
-  .hp-chart-tooltip > span:first-child { color: var(--pf-ink-soft); font: 700 10px/1.2 var(--pf-mono); text-transform: uppercase; }
+  .hp-chart-tooltip > span:first-child { color: var(--pf-ink-soft); font: 700 12px/1.2 var(--pf-mono); text-transform: uppercase; }
   .hp-chart-tooltip b { font-size: 15px; }
   .hp-chart-table summary { min-height: 44px; display: inline-flex; align-items: center; color: var(--pf-ink-soft); font: 700 12px/1 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
   .hp-chart-table table { width: 100%; border-collapse: collapse; font: 500 13px/1.3 var(--pf-sans); }
   .hp-chart-table th, .hp-chart-table td { padding: 5px 8px; border-bottom: 1px solid var(--pf-line); text-align: right; }
   .hp-chart-table th:first-child { text-align: left; }
-  .hp-chart-table thead th { color: var(--pf-ink-soft); font: 700 11px/1.2 var(--pf-mono); text-transform: uppercase; }
+  .hp-chart-table thead th { color: var(--pf-ink-soft); font: 700 12px/1.2 var(--pf-mono); text-transform: uppercase; }
 
   .incident-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; }
   .incident-facts div { border-left: 4px solid var(--pf-brass); padding: 6px 12px; background: var(--pf-surface); }
-  .incident-facts dt { color: var(--pf-ink-soft); font: 700 10px/1.2 var(--pf-mono); letter-spacing: .08em; text-transform: uppercase; }
+  .incident-facts dt { color: var(--pf-ink-soft); font: 700 12px/1.2 var(--pf-mono); letter-spacing: .08em; text-transform: uppercase; }
   .incident-facts dd { margin: 4px 0 0; font-size: 14px; line-height: 1.35; }
   .incident-facts dd b { display: block; font: 400 26px/1 var(--pf-display); }
   .incident-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
@@ -61,21 +61,25 @@
   .chart-hit { fill: transparent; }
   .chart-hit:hover { fill: color-mix(in srgb, var(--pf-ink) 6%, transparent); }
   .chart-tip { position: absolute; z-index: 3; display: grid; gap: 2px; min-width: 140px; padding: 8px 10px; border: 1.5px solid var(--pf-line-strong); border-radius: 4px; color: var(--pf-ink); background: var(--pf-surface-raised); box-shadow: 3px 3px 0 var(--pf-line-strong); font: 500 12px/1.35 var(--pf-sans); pointer-events: none; transform: translate(12px, -110%); white-space: nowrap; }
-  .chart-tip > span:first-child { color: var(--pf-ink-soft); font: 700 10px/1.2 var(--pf-mono); text-transform: uppercase; }
+  .chart-tip > span:first-child { color: var(--pf-ink-soft); font: 700 12px/1.2 var(--pf-mono); text-transform: uppercase; }
   .chart-tip b { font-size: 14px; }
   .chart-empty { margin: 0; color: var(--pf-ink-soft); font-size: 13px; }
 
   /* Tale of the tape: one split bar per total, the two shares meeting in the middle. */
   .tape { display: grid; gap: 7px; }
   .tape-row { display: grid; grid-template-columns: 30px minmax(0, 1fr) 30px; grid-template-areas: "name name name" "a track b"; align-items: center; column-gap: 8px; row-gap: 3px; }
-  .tape-name { grid-area: name; color: var(--pf-ink-soft); font: 700 10px/1.2 var(--pf-mono); letter-spacing: .08em; text-transform: uppercase; text-align: center; }
+  .tape-name { grid-area: name; color: var(--pf-ink-soft); font: 700 12px/1.2 var(--pf-mono); letter-spacing: .08em; text-transform: uppercase; text-align: center; }
   .tape-value { font: 700 14px/1 var(--pf-sans); color: var(--pf-ink); text-align: right; }
   .tape-row .tape-value:last-child { text-align: left; }
-  .tape-track { grid-area: track; display: flex; gap: 2px; height: 16px; }
-  .tape-seg { display: block; min-width: 0; height: 100%; }
-  .tape-seg.is-you { background: var(--pf-chart-you); border-radius: 4px 0 0 4px; }
-  .tape-seg.is-them { background: var(--pf-chart-them); border-radius: 0 4px 4px 0; }
-  .tape-seg.is-none { flex: 1; border: 1px dashed var(--pf-line-strong); border-radius: 4px; }
+  /* Two bars from the middle, each scaled to the row's larger number (app/incident-report.ts tapeRows). */
+  .tape-track { grid-area: track; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; height: 14px; }
+  .tape-half { position: relative; display: block; background: var(--pf-surface-dim); }
+  .tape-seg { position: absolute; top: 0; bottom: 0; display: block; }
+  .tape-half.is-left .tape-seg { right: 0; border-radius: 4px 0 0 4px; }
+  .tape-half.is-right .tape-seg { left: 0; border-radius: 0 4px 4px 0; }
+  .tape-seg.is-you { background: var(--pf-chart-you); }
+  .tape-seg.is-them { background: repeating-linear-gradient(45deg, var(--pf-chart-them) 0 3px, color-mix(in srgb, var(--pf-chart-them) 45%, transparent) 3px 6px); }
+  .tape-value:not(.is-lead) { color: var(--pf-ink-soft); }
 
   /* Horizontal bars: rounded at the data end, square at the baseline. */
   .hbars { display: grid; gap: 8px; }
@@ -113,7 +117,7 @@
   .replay-seat--right .replay-portrait img { transform: scaleX(-1); }
   .replay-seat > div { display: grid; gap: 4px; width: 100%; }
   .replay-seat b { font: 400 20px/1 var(--pf-display); text-transform: uppercase; }
-  .replay-seat small { color: rgba(255, 250, 240, .78); font: 600 11px/1.3 var(--pf-mono); }
+  .replay-seat small { color: rgba(255, 250, 240, .78); font: 600 12px/1.3 var(--pf-mono); }
   .replay-seat.is-active b::after { content: " ◆"; color: var(--pf-brass); }
   .replay-hp { display: block; height: 10px; overflow: hidden; border: 1.5px solid #fffaf0; border-radius: 999px; background: rgba(0, 0, 0, .35); }
   .replay-hp i { display: block; height: 100%; background: linear-gradient(90deg, #ffd23f, #f0a81c); transition: width .35s ease; }
@@ -132,7 +136,7 @@
   .replay-desk { display: grid; gap: 4px; min-height: 64px; padding: 10px 14px; border-left: 6px solid var(--pf-brass); background: var(--pf-surface-raised); }
   .replay-desk p { margin: 0; line-height: 1.4; }
   .replay-desk p.is-color { color: var(--pf-ink-soft); font-style: italic; }
-  .replay-desk b { margin-right: 6px; color: var(--pf-brass-text); font: 700 10px/1.2 var(--pf-mono); font-style: normal; letter-spacing: .08em; text-transform: uppercase; }
+  .replay-desk b { margin-right: 6px; color: var(--pf-brass-text); font: 700 12px/1.2 var(--pf-mono); font-style: normal; letter-spacing: .08em; text-transform: uppercase; }
   :root[data-theme="dark"] .replay-desk b { color: var(--pf-brass); }
   .replay-transport { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
   .replay-transport button { min-width: 44px; min-height: 44px; padding: 0 12px; border: 2px solid var(--pf-line-strong); border-radius: 6px; color: var(--pf-ink); background: var(--pf-surface-raised); font: 700 14px/1 var(--pf-label); cursor: pointer; }
@@ -179,6 +183,38 @@
 .replay-steps > summary::before { content: "▸"; color: var(--pf-action); font-size: 14px; }
 .replay-steps[open] > summary::before { content: "▾"; }
 .replay-steps[open] > summary { margin-bottom: 12px; }
-.replay-steps > summary small { color: var(--pf-ink-soft); font: 600 11px/1.2 var(--pf-mono); letter-spacing: .06em; text-transform: uppercase; }
+.replay-steps > summary small { color: var(--pf-ink-soft); font: 600 12px/1.2 var(--pf-mono); letter-spacing: .06em; text-transform: uppercase; }
 .replay-steps > summary:hover { border-color: var(--pf-action); }
 .replay-steps > summary:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
+
+@layer components {
+  /* The case file on the match result (IncidentCaseFile): sections, turning points, one tables switch. */
+  .incident-case { display: grid; gap: 18px; min-width: 0; }
+  .incident-case > section { display: grid; gap: 8px; min-width: 0; }
+  .ic-h { margin: 0; font: 700 14px/1.1 var(--pf-label); letter-spacing: .1em; text-transform: uppercase; color: var(--pf-ink); }
+  .ic-lede { margin: 0; padding: 12px 14px; background: var(--pf-surface-raised); border-left: 4px solid var(--pf-brass); box-shadow: 3px 3px 0 var(--pf-line); font-size: 17px; line-height: 1.4; }
+  .ic-turns { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .ic-turns li { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 10px; border: 1.5px solid var(--pf-line); background: var(--pf-surface-raised); font-size: 14px; line-height: 1.3; }
+  .ic-turns li.is-key { border: 2px solid var(--pf-ink); }
+  .ic-round { display: grid; place-items: center; width: 40px; height: 40px; border: 1.5px solid var(--pf-line-strong); border-radius: 50%; font: 700 15px/1 var(--pf-label); }
+  .ic-turns li.is-key .ic-round { color: var(--pf-surface); background: var(--pf-ink); border-color: var(--pf-ink); }
+  .ic-key { display: block; margin-bottom: 2px; color: var(--pf-action-text); font: 700 12px/1 var(--pf-label); letter-spacing: .1em; text-transform: uppercase; }
+  .ic-delta { color: var(--pf-ink-soft); font: 700 13px/1 var(--pf-label); letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .ic-switch { display: flex; align-items: center; gap: 8px; min-height: 44px; font: 700 13px/1 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; color: var(--pf-ink); cursor: pointer; }
+  .ic-switch input { width: 20px; height: 20px; accent-color: var(--pf-blue); }
+  .incident-case[data-tables] .chart-box, .incident-case[data-tables] .chart-legend { display: none; }
+  .ic-best { display: grid; gap: 2px; margin: 0; }
+  .ic-best b { font: 400 20px/1.1 var(--pf-display); }
+  .ic-best span { color: var(--pf-ink-soft); font-size: 14px; }
+  .ic-more details { border: 1.5px solid var(--pf-line-strong); background: var(--pf-surface-raised); }
+  .ic-more summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 14px; cursor: pointer; list-style: none; font: 700 15px/1.1 var(--pf-label); letter-spacing: .07em; text-transform: uppercase; }
+  .ic-more summary::-webkit-details-marker { display: none; }
+  .ic-more summary::after { content: "›"; font-size: 22px; }
+  .ic-more details[open] summary::after { rotate: 90deg; }
+  .ic-more details > :not(summary) { margin: 0 14px 14px; }
+  .ic-record { margin: 0; padding: 10px 12px; border-left: 3px solid var(--pf-brass); font-style: italic; }
+  .ic-record cite { display: block; margin-top: 4px; color: var(--pf-ink-soft); font: 700 12px/1 var(--pf-label); font-style: normal; letter-spacing: .08em; text-transform: uppercase; }
+  /* The HP chart drawn at phone width: its labels print at their real size. */
+  .hp-chart.is-compact .hp-chart-grid text, .hp-chart.is-compact .hp-chart-x, .hp-chart.is-compact .hp-chart-turn text { font-size: 12px; }
+  .hp-chart.is-compact .hp-chart-label { display: inline; font-size: 13px; }
+}

@@ -17,7 +17,7 @@ import { PayrollReceipt, PayrollSlip, refusalWords } from "./career-payroll";
 import { deliveryNote, usePostMatchBanter } from "./banter-runtime";
 import { oweCeremony } from "./deferred-ceremony.ts";
 import { decidedItWords, incidentReport } from "./incident-report.ts";
-import { IncidentReportPanel, useReplayArchive } from "./incident-report-ui";
+import { IncidentCaseFile, replayLink, useReplayArchive } from "./incident-report-ui";
 import { KoBeat } from "./ko-beat";
 import { KoComic } from "./ko-comic";
 import type { KoStory } from "./ko-story.ts";
@@ -223,9 +223,11 @@ function ResultSheetPage({ game, session, human, saved, filed, friendly = false,
         <PayrollReceipt payroll={payroll(filed, kind)} motion={motion} startDelay={still ? 0 : 200} ceremony={false} />
       </> : <PayrollSlip session={session} filed={filed} motion={motion} startDelay={still ? 0 : 200} ceremony={false} />}
     </ResultSheet>}
-    {sheet === "ir" && saved && <ResultSheet kind="ir" eyebrow={`Form IR-7 · Case ${caseNumber(matchId)} · ${game.round} rounds`} title="Incident Report" onClose={close}>
-      {decided && <p className="mr-sheet-lede">{decided}</p>}
-      <IncidentReportPanel saved={saved} labels={game.players.map((seat) => seat.character.name)} report={report} code={code} />
+    {sheet === "ir" && report && <ResultSheet kind="ir" eyebrow={`Form IR-7 · Case ${caseNumber(matchId)} · ${game.round} rounds`} title="Incident Report" onClose={close}
+      foot={(onWatch || code) && <ReplayFoot code={code} onWatch={onWatch} />}>
+      <IncidentCaseFile report={report} labels={game.players.map((seat) => seat.character.name)} human={human} decided={decided}
+        review={allAuto ? <p className="mr-sheet-note">Auto played every turn, so Sensei has nothing to say about your play this time.</p> : hasReview && saved ? <SenseiReviewPanel saved={saved} /> : null}
+        onRecord={winnerLine ? { text: winnerLine, by: game.players[game.winner ?? 0].character.name } : null} />
     </ResultSheet>}
     {sheet === "sensei" && saved && <ResultSheet kind="sensei" eyebrow="Sensei's Review" title="Notes on your play" onClose={close}>
       <SenseiReviewPanel saved={saved} />
@@ -309,7 +311,21 @@ function LevelLine({ pay }: { pay: Payroll }) {
 }
 
 /** A sheet over the result: a bottom sheet on a phone, a right-hand drawer on a wide screen. Escape and "‹ Result" close it. */
-function ResultSheet({ kind, eyebrow, title, onClose, children }: { kind: ResultSheet; eyebrow: string; title: string; onClose: () => void; children: ReactNode }) {
+/** The Incident Report's pinned foot: watch the bout back (the one primary in the sheet) and copy its replay link. */
+function ReplayFoot({ code, onWatch }: { code: string | null; onWatch?: () => void }) {
+  const [copied, setCopied] = useState("");
+  const copy = async () => {
+    if (!code) return;
+    try { await navigator.clipboard.writeText(replayLink(code)); setCopied("Replay link copied."); } catch { setCopied("Copying was blocked by the browser."); }
+  };
+  return <>
+    {code && <button type="button" className="mr-btn mr-btn-secondary" onClick={copy}>Copy link</button>}
+    <button type="button" className="mr-btn mr-btn-primary" onClick={() => (onWatch ? onWatch() : code && navigate({ page: "replay", code }))}>Watch the replay <span aria-hidden="true">▶</span></button>
+    <span className="sr-only" role="status">{copied}</span>
+  </>;
+}
+
+function ResultSheet({ kind, eyebrow, title, onClose, foot, children }: { kind: ResultSheet; eyebrow: string; title: string; onClose: () => void; foot?: ReactNode; children: ReactNode }) {
   const backRef = useRef<HTMLButtonElement>(null);
   const done = useRef(onClose);
   done.current = onClose;
@@ -327,6 +343,7 @@ function ResultSheet({ kind, eyebrow, title, onClose, children }: { kind: Result
         <div><p className="mr-sheet-eyebrow">{eyebrow}</p><h2 id={`mr-sheet-${kind}`}>{title}</h2></div>
       </header>
       <div className="mr-sheet-body"><TermScope>{children}</TermScope></div>
+      {foot && <footer className="mr-sheet-foot">{foot}</footer>}
     </section>
   </TopLayer>;
 }

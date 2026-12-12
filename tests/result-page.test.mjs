@@ -7,7 +7,7 @@ import { readFileSync } from "node:fs";
 import { resultView, withClaimedPrimary, caseNumber } from "../app/result-view-model.ts";
 import { initialFlow, resultFlow, skipsBeat, KO_BEAT_MS } from "../app/result-flow.ts";
 import { ceremonyOf, mergeCeremonies, oweCeremony, owedCeremony, settleCeremony, resetCeremonyMemory } from "../app/deferred-ceremony.ts";
-import { decidedItWords, turningPoint } from "../app/incident-report.ts";
+import { decidedItWords, tapeRows, turningPoint, turningPointRows } from "../app/incident-report.ts";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 const base = { won: true, round: 7, opponent: "Blurred Monk", caseNo: "0413", comic: true, sensei: true, replay: true };
@@ -169,4 +169,25 @@ test("Orientation Day's welcome bonus is data, paid once per career, and filed w
   const { FILED_WITHOUT_ID, KIND_FILERS } = await import("../app/match-kind-filers.ts");
   assert.ok(FILED_WITHOUT_ID.has("orientation"));
   assert.equal(typeof KIND_FILERS.orientation, "function");
+});
+
+test("the tale of the tape scales each row to its own larger number and always prints both", () => {
+  const totals = [{ dealt: 0, hits: 4, blocks: 0, purchases: 3, promotions: 1, combos: 0 }, { dealt: 28, hits: 4, blocks: 0, purchases: 6, promotions: 0, combos: 0 }];
+  const rows = tapeRows(totals, 0, [["Damage dealt", "dealt"], ["Hits landed", "hits"], ["Blocks", "blocks"], ["Cards bought", "purchases"]]);
+  assert.deepEqual(rows[0], { label: "Damage dealt", you: 0, them: 28, youPct: 0, themPct: 100 }, "0 against 28: no bar against a full bar");
+  assert.deepEqual([rows[1].youPct, rows[1].themPct], [100, 100]);
+  assert.deepEqual([rows[2].youPct, rows[2].themPct], [0, 0], "0 against 0 never divides by zero");
+  assert.equal(rows[3].youPct, 50);
+});
+
+test("turning points: the loser's hardest round, the turning point (marked) and the knockout, in order", () => {
+  const timeline = hp([[30, 30], [26, 28], [24, 20], [20, 12], [18, 0]]);
+  const damageByRound = [{ round: 1, dealt: [2, 4] }, { round: 2, dealt: [8, 2] }, { round: 3, dealt: [8, 4] }, { round: 4, dealt: [12, 2] }];
+  const rows = turningPointRows({ winner: 0, seats: [{ id: 0 }, { id: 1 }], timeline, turningPoint: turningPoint(timeline, 0, 0), damageByRound, rounds: 4 }, 0, "Blurred Monk");
+  assert.deepEqual(rows.map((row) => row.round), [1, 2, 4]);
+  assert.equal(rows.find((row) => row.key).round, 2);
+  assert.equal(rows.at(-1).delta, "K.O.");
+  assert.match(rows[0].text, /You dealt 2, Blurred Monk dealt 4\./);
+  assert.deepEqual(turningPointRows({ winner: null, seats: [{ id: 0 }, { id: 1 }], timeline: [], turningPoint: null, damageByRound: [], rounds: 0 }, 0, "X"), [], "an empty log has no rows");
+  for (const row of rows) assert.doesNotMatch(row.text, /DDB-|\bundefined\b/);
 });
