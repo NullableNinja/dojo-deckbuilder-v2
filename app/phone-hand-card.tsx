@@ -86,6 +86,8 @@ export function PhoneHandCard({ card, index, count, slot, playable, why, answeri
       <CarePackageMark card={card} />
       <RefinedMark card={card} />
       {!badged && action && <span className="pm-card-hint" aria-hidden="true">{action}</span>}
+      {/* Behind the upright card only an edge shows: the card's name runs down that edge, so a full hand reads at a glance. */}
+      {slot.behind && <span className={`pm-card-name is-${slot.behind < 0 ? "left" : "right"}`} aria-hidden="true">{card.name}</span>}
     </button>
   </li>;
 }
