@@ -7,7 +7,7 @@
   :root[data-theme="dark"] .ownership { --ownership-stamp: var(--pf-action); }
 
   .ownership.is-unfiled { box-shadow: none; outline: 2px dashed var(--pf-line-strong); outline-offset: 3px; }
-  .ownership.is-unfiled :is(.pf-face-art, .sf-art, .tf-art, .library-card-print > img, .collection-binder-art) { filter: saturate(.15) contrast(.92); }
+  .ownership.is-unfiled :is(.pf-face-art, .sf-art, .tf-art, .library-card-print > img, .cf-art, .collection-binder-art) { filter: saturate(.15) contrast(.92); }
   .ownership.is-unfiled .pf-face { box-shadow: none; }
 
   .ownership-stamp {

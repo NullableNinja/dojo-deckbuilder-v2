@@ -233,7 +233,7 @@
   .pf-open-spread { display: grid; grid-template-columns: var(--pf-left-w) minmax(0, 1fr); min-height: 0; border-radius: 6px; box-shadow: var(--pf-shadow-lifted); }
   .pf-open-left { display: grid; align-content: start; gap: 14px; padding: 26px 22px; overflow-y: auto; color: var(--pf-manila-ink); background: linear-gradient(90deg, transparent 92%, rgba(0, 0, 0, .12)), var(--pf-manila); border: 1px solid color-mix(in srgb, var(--pf-manila-ink) 35%, transparent); border-right: 0; border-radius: 6px 0 0 6px; }
   .pf-photo { position: relative; margin: 0 auto; width: min(100%, 300px); padding: 12px 12px 8px; background: var(--pf-surface-raised); border: 1px solid var(--pf-line); box-shadow: 3px 4px 0 color-mix(in srgb, var(--pf-manila-ink) 25%, transparent); transform: rotate(-1.5deg); }
-  .pf-photo img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; }
+  .pf-photo > .pf-face { width: 100%; }
   .pf-photo figcaption { margin-top: 6px; color: var(--pf-muted); font: 700 11px/1.3 var(--pf-mono); letter-spacing: .08em; text-align: center; text-transform: uppercase; }
   .pf-open-left .personnel-seals { justify-content: center; }
   .pf-file-number { margin: 0; text-align: center; font: 700 12px/1.3 var(--pf-mono); letter-spacing: .08em; }
