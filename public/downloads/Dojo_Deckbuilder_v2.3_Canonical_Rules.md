@@ -215,7 +215,7 @@ Register your delegation, unpack the approved curriculum, and give the safety co
 
 2. Shuffle the shared Market Deck, separate face-down Combo Deck, and Location Deck. Reveal seven random Market cards; Combos never occupy Market slots.
 
-3. Begin Honor once for the whole round: Scene Change, give each surviving player +1 XP, refresh Tempo, and order turns by current Speed.
+3. Begin Honor once for the whole round: Scene Change, give each surviving player +1 XP, order turns by current Speed, and give Tempo to whoever goes first.
 
 4. Each player then takes their own H.I.Y.A.H. turn after the global Honor Phase: Initiate, Yell, Ascend, Hide.
 
@@ -265,18 +265,22 @@ XP is permanent and player-wide. It unlocks Belt promotions and does not decreas
 | --- | --- |
 | ATK | Added to each legal Attack you make, along with the Attack card and eligible Weapon bonuses. |
 | DEF | Added to every incoming Attack against your active fighter, along with matching Armor and any Defense card. |
-| Speed | Determines turn order at the start of each round. It also enables Tempo Advantage against slower opponents (see below). Speed does not alter card timing unless an effect says so. |
+| Speed | Decides who goes first at the start of each round, and whoever goes first holds Tempo (see below). Speed does not alter card timing unless an effect says so. |
 
 ### Tempo Advantage
 
-Once per round, when your active fighter is faster than the opposing active fighter involved in a combat, you may use Tempo for one of these benefits:
+Whoever goes first this round holds Tempo. Once that round, when their active fighter is in a combat against an opposing active fighter who goes later, they may use Tempo for one of these benefits:
 
 | Timing | Tempo benefit |
 | --- | --- |
-| Your Attack | +1 Attack Power to that Attack. |
-| Your Defense | +1 Guard to that Defense card. |
+| Your Attack | +1 Attack Power to that Attack, or +2 if you were 2 or more Speed ahead at Honor. |
+| Your Defense | +1 Guard to that Defense card, or +2 if you were 2 or more Speed ahead at Honor. |
 
-- Check current Speed when the Attack or Defense is legally played. A tie grants no Tempo Advantage.
+- Speed is read once, at Honor. A Speed change later in the round changes neither who goes first nor the size of Tempo until the next Honor.
+
+- On a Speed tie, the seat nearest the referee marker goes first. The marker passes every round, so the first seat alternates and somebody holds Tempo every round.
+
+- A card or Location that improves Tempo adds on top: a Location that makes Tempo +2 instead of +1 makes a +2 Tempo +3.
 
 - Tempo belongs to the player, refreshes during Honor, and does not refresh when tagging.
 
@@ -284,7 +288,7 @@ Once per round, when your active fighter is faster than the opposing active figh
 
 - If the card is later canceled or prevented, Tempo remains used.
 
-- Bosses do not use Tempo, but a faster player may use Tempo against a Boss.
+- Bosses never hold Tempo. A player who goes before a Boss may use Tempo against it.
 
 ### Your Personal Play Area
 
@@ -308,7 +312,7 @@ A round begins with one global Honor Phase. Then, in Speed order, each player ta
 
 | Phase | When | What Happens |
 | --- | --- | --- |
-| H — Honor | Once per round | Scene Change, On Reveal, survival XP, refresh Tempo, determine initiative. |
+| H — Honor | Once per round | Scene Change, On Reveal, survival XP, order turns, give Tempo to whoever goes first. |
 | I — Initiate | Start of each turn | Ready cards, optional tag, Equip permanents, start effects. |
 | Y — Yell | Main phase | Play cards, play any number of legal Attacks from hand, trigger learned Combos, use abilities. |
 | A — Ascend | Buy and promote | Spend Focus, attempt one Combo, promote one Belt. |
@@ -322,9 +326,9 @@ A round begins with one global Honor Phase. Then, in Speed order, each player ta
 
 3. Each non-eliminated player gains +1 XP for surviving long enough to learn something.
 
-4. Refresh each player's Tempo (see Section 5).
+4. Determine turn order from highest Speed to lowest. Break ties with the referee marker, then clockwise from that player. Write down each fighter's Speed: it sizes Tempo for the whole round.
 
-5. Determine turn order from highest Speed to lowest. Break ties with the referee marker, then clockwise from that player.
+5. Give Tempo to whoever goes first (see Section 5). In a game with more than two players, every player who goes before an opponent holds Tempo against that opponent.
 
 ### Initiate Phase — Start of Your Turn
 
@@ -474,7 +478,7 @@ Attack Power = printed Attack Power + Character ATK + eligible Weapons + modifie
 
 ### Tempo in Combat
 
-When your active fighter is faster than the opposing active fighter involved in a combat, you may spend your once-per-round Tempo for +1 Attack Power on your Attack or +1 Guard on your Defense card. Check current Speed when the card is legally played. See Section 5 for edge cases.
+If you went first this round and still hold Tempo, you may spend it in a combat against a fighter who goes later: +1 Attack Power on your Attack or +1 Guard on your Defense card, or +2 if you were 2 or more Speed ahead at Honor. See Section 5 for edge cases.
 
 ### Multiple Attacks & Flow
 
@@ -859,7 +863,7 @@ While the solo Final Boss has 30 HP or less, it makes two Boss Attacks during ea
 
 ### Boss Turn
 
-The Boss acts once per round according to Speed. It does not buy cards, earn XP, hold a hand, spend Focus, learn Combos, Equip cards, tag, or use Tempo. However, a player may use Tempo Advantage against a Boss if the player's active Character has higher current Speed than the Boss's printed Speed.
+The Boss acts once per round according to Speed. It does not buy cards, earn XP, hold a hand, spend Focus, learn Combos, Equip cards, tag, or use Tempo. A player wins a Speed tie against a Boss, and a player who goes before the Boss may use Tempo against it.
 
 1. Reveal Boss Arsenal cards until an Attack is revealed. Resolve each Boss Technique immediately, then continue revealing. Place each revealed Boss Defense face up in the Boss Guard area. If another Boss Defense is already there, discard the old one before placing the new Guard.
 
@@ -1065,7 +1069,7 @@ One-use Equipment returned to the box or supply after resolving.
 
 ### Current Speed
 
-Printed Speed plus active modifiers. Used for initiative, Tempo, Boss comparisons, and card effects unless text says printed Speed.
+Printed Speed plus active modifiers. Honor reads it to decide who goes first and the size of Tempo; Boss comparisons and card effects use it unless the text says printed Speed.
 
 ### Damage
 
@@ -1213,7 +1217,7 @@ Restore a KO'd Character to the printed HP amount without restoring discarded Eq
 
 ### Round
 
-One Honor Phase plus every eligible player and Boss turn in the initiative order locked during Honor.
+One Honor Phase plus every eligible player and Boss turn in the turn order locked during Honor.
 
 ### Scene Change
 
@@ -1229,11 +1233,11 @@ A named temporary condition created by a card or scenario, such as Disarmed or U
 
 ### Tag
 
-During Initiate in a roster mode, replace the active Character with a conscious benched Character. Tagging does not change the locked initiative order or refresh Tempo.
+During Initiate in a roster mode, replace the active Character with a conscious benched Character. Tagging does not change the locked turn order or refresh Tempo.
 
 ### Tempo Advantage
 
-Once per round, a faster active fighter may give their Attack +1 Attack Power or their Defense card +1 Guard against a slower opposing active fighter.
+Once per round, whoever goes first may give one Attack +1 Attack Power or one Defense card +1 Guard against an opposing fighter who goes later; +2 instead when 2 or more Speed ahead at Honor. A Speed tie alternates the first seat round by round. Bosses never use it.
 
 ### Unblockable
 
@@ -1261,17 +1265,17 @@ DDB-RUL-002 · Filed Aug 27, 2026 · Boss Blitz
 
 If the KO occurs during a player turn, that player may complete Ascend and Hide. Otherwise, transition immediately.
 
-### Speed comparisons use current Speed
+### Speed comparisons use current Speed; Tempo reads Honor
 
 DDB-RUL-003 · Filed Aug 27, 2026 · Tempo
 
-Tempo and other Speed comparisons use current Speed after active modifiers. Printed Speed is the base value.
+Speed comparisons in card text use current Speed after active modifiers. Printed Speed is the base value. Who goes first, and the size of Tempo, are read once at Honor.
 
-### Initiative is locked for the round
+### Turn order is locked for the round
 
 DDB-RUL-004 · Filed Aug 27, 2026 · Timing
 
-Honor determines initiative. Later Speed changes and tagging do not reorder turns until the next Honor Phase.
+Honor decides who goes first and who holds Tempo. Later Speed changes and tagging do not reorder turns or move Tempo until the next Honor Phase.
 
 ### Player wins a Speed tie with a Boss
 
@@ -1295,7 +1299,7 @@ After a Boss stage victory in two-player co-op, each player heals their active f
 
 DDB-RUL-008 · Filed Aug 27, 2026 · Team Variant
 
-Teammates share XP, Belt, promotion tasks, and rewards. Each player keeps normal individual initiative.
+Teammates share XP, Belt, promotion tasks, and rewards. Each player keeps their own place in the turn order.
 
 ### Which opponent does “an opponent” mean?
 

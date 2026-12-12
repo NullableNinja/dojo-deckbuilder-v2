@@ -1,12 +1,10 @@
-// Orientation Day's launch hand-off and its "done" flag, kept light so Home and Quick Start can import it. Every launch
+// Orientation Day's launch hand-off and its "done" flag, kept light so Home and Quick Start can import it (the match
+// set-up, app/orientation.ts, and the spotlight tour load at the tap). Every launch
 // is the guided first match: it starts the first-match spotlight tour from its first step (app/tour/tour-progress.ts).
-import { ORIENTATION, orientationSetup } from "./orientation.ts";
 import { NEEDS_THE_PLAYER, queueLaunch } from "./launch-queue.ts";
-import { matchTable } from "./match-edition";
+import { withMatchTable } from "./match-tables";
 import { navigate } from "./routing";
 import { saveStorage } from "./save-store.ts";
-import { startTour } from "./tour/tour-progress.ts";
-import { FIRST_MATCH_TOUR } from "./tour/tours.ts";
 
 const KEY = "dojo-deckbuilder-v2:paper-fu-orientation-v1";
 export type OrientationStatus = { completed: boolean; won: boolean };
@@ -28,9 +26,11 @@ export function completeOrientation(won: boolean) {
 
 /** Orientation Day: the seeded first match, with Auto hidden (decision 249) and the spotlight tour from its first step. */
 export function launchOrientation() {
-  startTour(FIRST_MATCH_TOUR);
-  queueLaunch({ mode: "quick-duel", fighterId: ORIENTATION.fighterId, opponentId: ORIENTATION.opponentId, seed: ORIENTATION.seed, table: matchTable("orientation", { ...ORIENTATION.table, houseRules: [] }), difficulty: ORIENTATION.difficulty, event: { kind: "orientation" }, auto: NEEDS_THE_PLAYER, ...orientationSetup() });
-  navigate({ page: "playtest" });
+  withMatchTable((matchTable, [{ ORIENTATION, orientationSetup }, { startTour }, { FIRST_MATCH_TOUR }]) => {
+    startTour(FIRST_MATCH_TOUR);
+    queueLaunch({ mode: "quick-duel", fighterId: ORIENTATION.fighterId, opponentId: ORIENTATION.opponentId, seed: ORIENTATION.seed, table: matchTable("orientation", { ...ORIENTATION.table, houseRules: [] }), difficulty: ORIENTATION.difficulty, event: { kind: "orientation" }, auto: NEEDS_THE_PLAYER, ...orientationSetup() });
+    navigate({ page: "playtest" });
+  }, () => Promise.all([import("./orientation.ts"), import("./tour/tour-progress.ts"), import("./tour/tours.ts")]));
 }
 
 /** "I know the drill": Home stops inviting; Orientation Day stays one button away in Quick Start. */
