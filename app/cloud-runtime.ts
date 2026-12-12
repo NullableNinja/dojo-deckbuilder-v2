@@ -12,12 +12,15 @@ import type { ToastInput } from "./paper-toast-context.ts";
 import { entitlements, KNOWN_ENTITLEMENTS, safePhotoUrl, type Entitlement } from "./account-identity.ts";
 
 export type CloudState = "off" | "signed-out" | "working" | "synced" | "offline" | "attention";
-/** `photo`: the sign-in photo, for "Use my sign-in photo" (app/account-identity.ts). */
-export type CloudStatus = { state: CloudState; email: string | null; provider: string | null; photo: string | null; lastSynced: string | null; message: string | null };
+/** `photo`: the sign-in photo, for "Use my sign-in photo" (app/account-identity.ts). `offerWaiting`: the account waits on
+    "Bring this device's progress into this account?" and nothing syncs until the player answers (app/account-slots.ts). */
+export type CloudStatus = { state: CloudState; email: string | null; provider: string | null; photo: string | null; lastSynced: string | null; message: string | null; offerWaiting?: boolean };
 
 const CAREER = recordName(CAREER_KEY)!;
 const SYNC_RECORD = saveKey("cloud-sync-v1");
 const SIGN_IN_UNFINISHED = "The sign-in could not be finished. Check your connection and try again.";
+const OFFER_WAITING = "Choose whether this device's progress joins your account. Nothing syncs until you do.";
+const SLOTS_FULL = "This browser's storage is too full to keep this account's save apart from the one in use, so nothing was synced. Free some space (a save file keeps a copy) and try again.";
 const AFTER_CHANGE_MS = 20_000;
 const ON_RETURN_MS = 60_000;
 
@@ -42,6 +45,13 @@ const subscribe = (listener: () => void) => { listeners.add(listener); return ()
 export const useCloudStatus = () => useSyncExternalStore(subscribe, () => status, () => status);
 
 // ---------- The service, loaded on demand ----------
+
+/** Who the records in use belong to (app/account-slots.ts): loaded with the sign-in paths, never with the shell. */
+const accountSlots = () => import("./account-slots.ts");
+/** A slot switch replaced the records in use: every page must read them again (the next reload point reloads). */
+let reloadOwed = false;
+/** A sign-in is being finished: a device with no slot record holds a guest's progress, to offer once. */
+let signingIn = false;
 
 let service: Promise<SupabaseCloud> | null = null;
 function cloud(): Promise<SupabaseCloud> {
@@ -82,14 +92,19 @@ export function syncNow(): Promise<SyncResult | null> {
       const session = identityRead ? await api.session() : await api.identity();
       identityRead = true;
       if (epoch !== sessionEpoch) return null;
-      if (!session) { forgetAccountHere(); return null; }
+      if (!session) { await letGo(null, null); return null; }
+      // Only this account's own records may meet its cloud save: switch to its slot first, or wait on the guest offer.
+      let entry: Awaited<ReturnType<typeof enterSlot>>;
+      try { entry = await enterSlot(session.userId); } catch { setStatus({ state: "attention", email: session.email, provider: session.provider, message: SLOTS_FULL }); return null; }
+      if (epoch !== sessionEpoch) return null;
+      if (entry === "offer") { setStatus({ state: "attention", email: session.email, provider: session.provider, message: OFFER_WAITING, offerWaiting: true }); if (signingIn) arrive("offer"); return null; }
       // Checked again here, whatever the session says: only known entitlements, only a photo on the named hosts.
       entitlements.set(KNOWN_ENTITLEMENTS.filter((name) => (session.entitlements ?? []).includes(name)));
       setStatus({ email: session.email, provider: session.provider, photo: safePhotoUrl(session.photo) });
       const result = await syncOnce(api.backend, device);
       if (epoch !== sessionEpoch) return null;
       lastRun = Date.now();
-      if (result.status === "signed-out") { await api.signOut(); forgetAccountHere(syncMessage(result)); return result; }
+      if (result.status === "signed-out") { await api.signOut(); await letGo(syncMessage(result), session.userId); return result; }
       if (result.status === "synced" || result.status === "up-to-date") {
         const at = new Date().toISOString();
         try { saveStorage.setItem(SYNC_RECORD, JSON.stringify({ at, revision: result.revision })); } catch { /* storage full */ }
@@ -115,8 +130,17 @@ function schedule(delay: number) {
   timer = window.setTimeout(() => { timer = null; void syncNow().then(announce); }, delay);
 }
 
+/** Make `account`'s records the ones in use (app/account-slots.ts). A switch leaves the page holding another player's
+    records in memory: the career store reads again at once, and the page reloads at the next reload point. */
+async function enterSlot(account: string) {
+  const entry = (await accountSlots()).enterAccount(account, { signingIn });
+  if (entry === "switched") { careerStore.reload(); reloadOwed = true; }
+  return entry;
+}
+
 /** Progress that arrived from another device shows after a refresh (every page reads its records once). */
 function announce(result: SyncResult | null) {
+  if (reloadOwed) { window.location.reload(); return; }
   if (!result?.applied.length) return;
   toast({ kind: "stamp", eyebrow: "Your saves", title: "Progress arrived from your other device", message: "Refresh to see it everywhere.", action: { label: "Refresh", onAct: () => window.location.reload() }, duration: 8000 });
 }
@@ -145,8 +169,11 @@ function startVisit() { if (hasSession()) void syncNow().then(announce); else se
 // ---------- Arrivals: how a sign-in link ended, for the ID card's Badge Office (docs/design/nav-shell/plan.md, M6) ----------
 
 /** "merged": the first sync merged this device with the account (the page reloads first); "welcome": a new file;
-    "failed": the link did not work. The ID card opens on the matching step, once. */
-type CloudArrival = "merged" | "welcome" | "failed";
+    "failed": the link did not work; "offer": the guest's progress waits on the player's answer; "shredded": the account
+    was deleted (the page reloads first). The ID card opens on the matching step, once. */
+type CloudArrival = "merged" | "welcome" | "failed" | "offer" | "shredded";
+/** Arrivals that land after a reload, carried in this tab's visit storage. */
+const CARRIED_ARRIVALS: readonly CloudArrival[] = ["merged", "welcome", "shredded"];
 const ARRIVAL_KEY = saveKey("cloud-arrival");
 const arrivalListeners = new Set<(arrival: CloudArrival) => void>();
 let pendingArrival: CloudArrival | null = null;
@@ -159,7 +186,10 @@ export function onCloudArrival(listener: (arrival: CloudArrival) => void) {
   arrivalListeners.add(listener);
   let carried: CloudArrival | null = pendingArrival;
   pendingArrival = null;
-  try { const saved = visitStorage.getItem(ARRIVAL_KEY); if (saved === "merged") { carried = "merged"; visitStorage.removeItem(ARRIVAL_KEY); } } catch { /* storage blocked */ }
+  try {
+    const saved = visitStorage.getItem(ARRIVAL_KEY) as CloudArrival | null;
+    if (saved && CARRIED_ARRIVALS.includes(saved)) { carried = saved; visitStorage.removeItem(ARRIVAL_KEY); }
+  } catch { /* storage blocked */ }
   if (carried) listener(carried);
   return () => { arrivalListeners.delete(listener); };
 }
@@ -182,14 +212,14 @@ async function finishSignIn() {
       arrive("failed");
       return;
     }
-    const result = await syncNow();
+    signingIn = true;
+    const result = await syncNow().finally(() => { signingIn = false; });
     const arrival = arrivalAfterSignIn(result);
-    // The first sync merges this device's save with the account's; reload so every page reads the merged records, and
-    // open the ID card on "Welcome back" after the reload (a one-shot flag for this tab). A failed sync shows its own
-    // message on the card instead.
-    if (result?.applied.length) {
-      if (arrival === "merged") try { visitStorage.setItem(ARRIVAL_KEY, "merged"); } catch { /* storage blocked: the reload simply shows the page */ }
-      window.location.reload();
+    // The first sync brings the account's save here (into its own slot, or merged with the guest's progress the player
+    // chose to bring); reload so every page reads the records, and open the ID card on "Welcome back" after the reload
+    // (a one-shot flag for this tab). A failed sync shows its own message on the card instead.
+    if (result?.applied.length || reloadOwed) {
+      reloadAfter(arrival === "merged" ? "merged" : null);
       return;
     }
     if (arrival) arrive(arrival);
@@ -197,6 +227,12 @@ async function finishSignIn() {
     setStatus({ state: "signed-out", message: SIGN_IN_UNFINISHED });
     arrive("failed");
   }
+}
+
+/** Reload the page, opening the ID card on `arrival` afterwards (a one-shot flag for this tab). */
+function reloadAfter(arrival: CloudArrival | null) {
+  if (arrival) try { visitStorage.setItem(ARRIVAL_KEY, arrival); } catch { /* storage blocked: the reload simply shows the page */ }
+  window.location.reload();
 }
 
 // ---------- Account actions (the panel in Your saves) ----------
@@ -213,16 +249,47 @@ export function forgetAccountHere(message: string | null = null) {
   try { saveStorage.removeItem(SYNC_RECORD); } catch { /* storage blocked */ }
   applyRecords(Object.fromEntries(ACCOUNT_ONLY_RECORDS.map((name) => [name, null])));
   entitlements.set([]);
-  setStatus({ state: "signed-out", email: null, provider: null, photo: null, lastSynced: null, message });
+  setStatus({ state: "signed-out", email: null, provider: null, photo: null, lastSynced: null, message, offerWaiting: false });
+}
+/**
+ * Forget the account here, then put its records away in its slot and bring the guest's back (app/account-slots.ts):
+ * the page reloads in guest state. `account`: the session's account, for a device that never recorded an owner. When
+ * the slot cannot be written (storage full) the records stay in use, still marked as the account's, so they never
+ * merge into another account; the next sign-in tries the switch again.
+ */
+async function letGo(message: string | null, account: string | null) {
+  forgetAccountHere(message);
+  try {
+    if ((await accountSlots()).leaveAccount(account)) { careerStore.reload(); window.location.reload(); }
+  } catch { /* storage full: see above */ }
 }
 export async function signOut() {
+  const account = (await accountSlots()).keptAccountId();
   await (await cloud()).signOut();
-  forgetAccountHere();
+  await letGo(null, account);
 }
 export async function downloadCloudData() { return (await cloud()).downloadMyData(); }
+/** Delete the account: its records and its slot leave this device too, and the page reloads on "Account deleted". */
 export async function deleteCloudAccount() {
+  const slots = await accountSlots();
+  const account = slots.keptAccountId();
   await (await cloud()).deleteAccount();
   forgetAccountHere();
+  try { if (slots.dropAccount(account)) { careerStore.reload(); reloadAfter("shredded"); } } catch { /* storage blocked: the account's records stay, marked as its own */ }
+}
+/**
+ * The player's answer to "Bring this device's progress into this account?": Yes merges the guest's progress into the
+ * account on the first sync, No keeps it apart as the guest's. The page reloads either way.
+ */
+export async function answerGuestOffer(bring: boolean) {
+  const [api, slots] = await Promise.all([cloud(), accountSlots()]);
+  const session = await api.session();
+  if (!session) { await letGo(null, null); return; }
+  slots.answerGuestOffer(session.userId, bring);
+  careerStore.reload();
+  setStatus({ offerWaiting: false, message: null });
+  const arrival = arrivalAfterSignIn(await syncNow());
+  reloadAfter(arrival && !bring ? "welcome" : arrival);
 }
 /** Whether a session is kept on this device (the panel shows the account view at once, before any request). */
 export const signedInHere = () => Boolean(cloudConfig) && hasSession();

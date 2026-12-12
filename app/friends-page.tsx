@@ -17,6 +17,8 @@ import rulesData from "./data/rules.json";
 import "./friends.css";
 import "./paste-field.css";
 import { HeroIntro } from "./hero-intro";
+import { useMediaQuery } from "./use-media-query";
+import type { KeyboardEvent as ReactKeyboardEvent } from "react";
 
 type Fighter = { catalogId: string; name: string; cardType: string; stats?: Record<string, string | number>; image?: string | null };
 const FIGHTERS = (cardsJson as unknown as { cards: Fighter[] }).cards.filter((card) => card.cardType === "Character").sort((a, b) => a.name.localeCompare(b.name));
@@ -63,6 +65,26 @@ async function shareLink(link: string, text: string) {
   }
 }
 
+type FriendWay = "table" | "link" | "open";
+const FRIEND_WAYS: { id: FriendWay; label: string }[] = [{ id: "table", label: "Pass and play" }, { id: "link", label: "By link" }, { id: "open", label: "Open an invite" }];
+const wayPanel = (phone: boolean, id: FriendWay) => (phone ? { role: "tabpanel", id: `friend-way-${id}`, "aria-labelledby": `friend-way-tab-${id}` } : {});
+
+/** Phones: the three ways to play a friend as tabs, one shown at a time (arrow keys move between them). */
+function FriendWays({ value, onChange }: { value: FriendWay; onChange: (way: FriendWay) => void }) {
+  const move = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+    if (!step) return;
+    event.preventDefault();
+    const at = FRIEND_WAYS.findIndex((way) => way.id === value);
+    const next = FRIEND_WAYS[(at + step + FRIEND_WAYS.length) % FRIEND_WAYS.length];
+    onChange(next.id);
+    (event.currentTarget.querySelector(`#friend-way-tab-${next.id}`) as HTMLButtonElement | null)?.focus();
+  };
+  return <div className="friend-ways" role="tablist" aria-label="Ways to play a friend" onKeyDown={move}>
+    {FRIEND_WAYS.map((way) => <button type="button" role="tab" key={way.id} id={`friend-way-tab-${way.id}`} aria-selected={way.id === value} aria-controls={`friend-way-${way.id}`} tabIndex={way.id === value ? 0 : -1} onClick={() => onChange(way.id)}>{way.label}</button>)}
+  </div>;
+}
+
 const linkFor = (code: string) => `${window.location.origin}${window.location.pathname}${serializeRoute({ page: "duel", code })}`;
 
 function Desk() {
@@ -92,9 +114,14 @@ function Desk() {
   const pasted = paste.trim();
   const pastedCode = pasted.includes("#duel/") ? decodeURIComponent(pasted.split("#duel/")[1] ?? "") : pasted;
   const pasteOk = pastedCode.startsWith(`${INVITE_PREFIX}.`) || pastedCode.startsWith(`${POSTCARD_PREFIX}.`);
+  // Phones show one way to play at a time under three tabs (owner call LP-8): Pass and play, By link, Open an invite.
+  const phone = useMediaQuery("(max-width: 760px), (max-height: 500px) and (orientation: landscape)");
+  const [way, setWay] = useState<FriendWay>("table");
+  const shows = (id: FriendWay) => !phone || way === id;
   return <>
+    {phone && <FriendWays value={way} onChange={setWay} />}
     <div className="friend-columns">
-      <section className="friend-panel" aria-labelledby="hotseat-title">
+      {shows("table") && <section className="friend-panel" aria-labelledby="hotseat-title" {...wayPanel(phone, "table")}>
         <span className="eyebrow">One device</span>
         <h2 id="hotseat-title">Pass and play</h2>
         <p>Two friends, one screen. When it is the other player's move, a cover goes over the mat until they take the device, so nobody sees the other hand.</p>
@@ -102,9 +129,9 @@ function Desk() {
         <FighterPicker label="Player 1 fights as" value={p1} onChange={setP1} idPrefix="p1" />
         <FighterPicker label="Player 2 fights as" value={p2} onChange={setP2} idPrefix="p2" />
         <button type="button" className="bout-fight" onClick={startHotseat}>Start the friendly <span aria-hidden="true">→</span></button>
-      </section>
+      </section>}
 
-      <section className="friend-panel" aria-labelledby="postcard-title">
+      {shows("link") && <section className="friend-panel" aria-labelledby="postcard-title" {...wayPanel(phone, "link")}>
         <span className="eyebrow">Any distance · no account</span>
         <h2 id="postcard-title">Postcard duel</h2>
         <p>Play by link, over minutes or days. Send an invite in any chat; after that, each move comes back as a postcard link that holds the whole match.</p>
@@ -118,13 +145,13 @@ function Desk() {
             <label className="friend-postcard-link"><span>Or copy the link</span><input readOnly value={linkFor(invite)} onFocus={(event) => event.currentTarget.select()} /></label>
             <p role="status" aria-live="polite">{status}</p>
           </div>}
-      </section>
+      </section>}
     </div>
 
-    <form className="replay-paste" onSubmit={(event) => { event.preventDefault(); if (pasteOk) navigate({ page: "duel", code: pastedCode }); }}>
+    {shows("open") && <form className="replay-paste" {...wayPanel(phone, "open")} onSubmit={(event) => { event.preventDefault(); if (pasteOk) navigate({ page: "duel", code: pastedCode }); }}>
       <label htmlFor="duel-paste">Open an invite or a postcard</label>
       <div><input id="duel-paste" value={paste} onChange={(event) => setPaste(event.target.value)} placeholder="Paste a link or a PFI1 / PFP1 code" /><button type="submit" className="button primary" disabled={!pasteOk}>Open</button></div>
-    </form>
+    </form>}
 
     {duels.length > 0 && <section className="friend-duels" aria-labelledby="duels-title">
       <h2 id="duels-title">Your postcard duels</h2>

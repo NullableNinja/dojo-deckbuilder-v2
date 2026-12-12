@@ -636,3 +636,19 @@ body:has(main.forge-page) { --pf-tour-chip-lift: calc(var(--pf-thumb-bar-space, 
   .forge-builder-main > :not(.forge-bench) { grid-column: 2; min-width: 0; }
   .forge-builder-main .forge-step h2 { font-size: 24px; }
 }
+
+/* Phones: the Forge home is a short hub (mobile scoreboard: 3.2 screens at 360x740). The hero is one short block, the
+   five steps are one row of small chips, and the recipes are one sideways row, so "Start a new card" is on the first
+   screen and Forge Five and Gold Stars follow. */
+@media (max-width: 600px) {
+  .forge-hero { gap: 4px; padding: 14px 14px 12px; }
+  .forge-hero h1 { font-size: 34px; }
+  .forge-hero p { font-size: 15px; line-height: 1.4; }
+  .forge-hero-stamp { scale: .8; transform-origin: top right; }
+  .forge-step-chips { flex-wrap: nowrap; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+  .forge-step-chips::-webkit-scrollbar { display: none; }
+  .forge-step-chips li { flex: none; gap: 6px; padding: 2px 10px 2px 2px; font-size: 13px; }
+  .forge-step-chips b { width: 24px; height: 24px; font-size: 12px; }
+  .forge-recipes { grid-auto-flow: column; grid-auto-columns: min(82%, 300px); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+  .forge-recipes > li { scroll-snap-align: start; min-width: 0; }
+}

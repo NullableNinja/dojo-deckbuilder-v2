@@ -3,7 +3,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { REVIEW, reviewCardName, reviewFor, reviewSetup, weekKey } from "../app/quarterly-review.ts";
+import { REVIEW, fightersIn, reviewCardName, reviewFor, reviewSetup, weekKey } from "../app/quarterly-review.ts";
+import { FIGHTER_CARDS } from "../app/card-index.ts";
 import { EngineSession } from "../app/engine-session.ts";
 import { withEdition } from "../app/editions.ts";
 import { loadEconomy } from "../scripts/economy-inputs.mjs";
@@ -136,4 +137,19 @@ test("a coached review plays to a finish on the Second Printing at Master diffic
   assert.equal(bout.session.setup.difficulty, REVIEW.difficulty);
   assert.equal(stretches.at(-1).beats.at(-1).kind, "finish");
   assert.equal(damage, REVIEW.bossHp - bout.session.game.players[1].hp);
+});
+
+test("a fighter dropped in later never changes a past week's Manager, and can be drawn from its added week on", () => {
+  // As content:check --assign records it (content/additions/fighter-ids.json addedWeek) and game:generate files it.
+  const added = "2027-W10";
+  const grown = [...FIGHTER_CARDS, { catalogId: "DDB-CHR-CORE-099", name: "Temp Examiner", cardType: "Character", deck: "Character Deck", addedWeek: added }];
+  const weeks = [...Array.from({ length: 52 }, (_, index) => `2026-W${String(index + 1).padStart(2, "0")}`), ...Array.from({ length: 9 }, (_, index) => `2027-W0${index + 1}`)];
+  for (const week of weeks) {
+    assert.equal(fightersIn(week, grown).includes("DDB-CHR-CORE-099"), false, week);
+    assert.deepEqual(reviewFor(week, "second-printing", grown), reviewFor(week), `${week} keeps its Manager, Equipment and seed`);
+  }
+  assert.ok(fightersIn(added, grown).includes("DDB-CHR-CORE-099"), "present from its added week");
+  const later = Array.from({ length: 400 }, (_, index) => weekKey(new Date(Date.UTC(2027, 2, 8 + index * 7))));
+  assert.ok(later.every((week) => week >= added));
+  assert.ok(later.some((week) => reviewFor(week, "second-printing", grown).bossId === "DDB-CHR-CORE-099"), "drawn in some week from then on");
 });
