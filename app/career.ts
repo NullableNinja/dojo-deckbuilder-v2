@@ -78,7 +78,7 @@ export type CareerState = {
 };
 export type Purchase = { id: string; item: string; kind: string; price: number; count: number; at: string | null };
 /** Who played a match: its turns, those Auto played, and those Auto finished while nobody watched (Skip, away). */
-export type TurnControl = { turns: number; autoTurns: number; unwatchedTurns?: number };
+export type TurnControl = { turns: number; autoTurns: number; unwatchedTurns?: number; watchedSpeeds?: Record<string, number> };
 /** Where unattended Merit came from (content/packs.json earnRules.timesheet.sources). */
 export type TimesheetSource = "ladder-auto" | "auto-continue" | "offline" | "unwatched";
 export type TimesheetLedger = { day: string | null; used: number; carried: number; bySource: Partial<Record<TimesheetSource, number>> };
@@ -98,7 +98,7 @@ export type QuarterMark = { quarter: number; merit: number; claimed: boolean; re
  * "timesheet" line, what was charged to the Timesheet, what did not fit, and the meter after it. `bank`: the
  * "paid-time-off" line, what Paid Time Off is left after this match drew its bonus.
  */
-export type PayrollLine = { id: string; merit: number; counted?: number; tickets: number; stubs: number; times?: number; cap?: number; tier?: string; dispatched?: boolean; multiplier?: { kind: "difficulty" | "stage" | "effort"; key: string; value: number } | null; turns?: number; autoTurns?: number; unwatchedTurns?: number; rate?: number; source?: TimesheetSource; charged?: number; asked?: number; short?: number; unpaid?: boolean; used?: number; allowance?: number; carried?: number; bank?: number; wins?: number };
+export type PayrollLine = { id: string; merit: number; counted?: number; tickets: number; stubs: number; times?: number; cap?: number; tier?: string; dispatched?: boolean; multiplier?: { kind: "difficulty" | "stage" | "effort"; key: string; value: number } | null; turns?: number; autoTurns?: number; unwatchedTurns?: number; watchedSpeeds?: Record<string, number>; rate?: number; source?: TimesheetSource; charged?: number; asked?: number; short?: number; unpaid?: boolean; used?: number; allowance?: number; carried?: number; bank?: number; wins?: number };
 export type StampEarned = { key: string; stamp: string; unlocks: string };
 export type StampRung = { id: string; name: string; plays: number; wins: number; unlocks: string };
 export type Payroll = {

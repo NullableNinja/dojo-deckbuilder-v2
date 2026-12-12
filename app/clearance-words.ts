@@ -6,11 +6,18 @@ import packsJson from "../content/packs.json" with { type: "json" };
 import type { CareerState, Payroll, PayrollLine } from "./career.ts";
 import { sourceLabel } from "./timesheet-words.ts";
 
-type ClearanceRules = { weights: Record<string, number>; handOffFullCreditShare?: number };
+type ClearanceRules = { weights: Record<string, number>; watchedBySpeed?: Record<string, number>; handOffFullCreditShare?: number };
 const RULES = (packsJson.earnRules as { clearance?: ClearanceRules }).clearance ?? null;
 
 /** The share of a source's Merit that counts toward the level, as a whole per cent (100 without rules). */
 export const countsPercent = (source: string) => Math.round((RULES?.weights[source] ?? 1) * 100);
+
+/** The share of watched Auto's Merit that counts at `speed`, as a whole per cent: the listed speed at or below it. */
+export function watchedPercent(speed: number) {
+  const table = RULES?.watchedBySpeed ?? {};
+  const listed = Object.keys(table).map(Number).filter((entry) => entry <= speed).sort((a, b) => b - a)[0];
+  return Math.round((listed !== undefined ? table[String(listed)] : RULES?.weights.watched ?? 1) * 100);
+}
 
 const list = (items: string[]) => (items.length <= 1 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`);
 
@@ -23,7 +30,11 @@ export function meritOnlyReasons(lines: PayrollLine[]): string[] {
     const turns = split.turns ?? 0;
     const unwatched = split.unwatchedTurns ?? 0;
     const handTurns = turns - (split.autoTurns ?? 0);
-    if ((split.autoTurns ?? 0) - unwatched > 0) add("Auto turns you watched", "watched");
+    const watched = (split.autoTurns ?? 0) - unwatched;
+    const fast = Object.entries(split.watchedSpeeds ?? {}).map(([speed, count]) => [Number(speed), count] as const).sort((a, b) => a[0] - b[0]);
+    const atOne = watched - fast.reduce((sum, [, count]) => sum + count, 0);
+    if (atOne > 0 && watchedPercent(1) < 100) reasons.push(`Auto turns you watched (${watchedPercent(1)}%)`);
+    for (const [speed] of fast) if (watchedPercent(speed) < 100) reasons.push(`Auto turns you watched at ${speed}× (${watchedPercent(speed)}%)`);
     if (unwatched > 0 && handTurns > 0 && turns > 0 && handTurns / turns < (RULES?.handOffFullCreditShare ?? 0)) add("a bout handed to Auto before you played half of it", "unwatched");
   }
   for (const line of lines) {

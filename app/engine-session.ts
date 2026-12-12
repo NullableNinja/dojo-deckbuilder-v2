@@ -17,6 +17,7 @@ import { assistHouseRules } from "../engine/table-options.mjs";
 import { PERSON, autoController, controllerAt, controllerPolicies, isAuto, isPerson, sameController, turnSplit, validEntry } from "../engine/seat-control.mjs";
 import { AUTO_STYLES, autoStyleById } from "./auto-styles.ts";
 import { eventAllowsAuto } from "./match-events.ts";
+import { readAutoSpeed } from "./auto-battle-controls.ts";
 
 /** `cardId` and `forgetId`: the card an option uses (a Combo draft names the Combo learned and the one it replaces). */
 export type EngineOption = { id: string; label: string; cardId?: string; forgetId?: string };
@@ -119,7 +120,8 @@ export type ControlEntry = { at: number; seat: number; controller: Controller };
 /** Who made one decision, kept beside it: the seat, whether it was the seat's own turn (`turn`: the engine's turn
  * counter), the window it answered, and whether Auto made it. Rebuilt on restore from the decisions and the control log. */
 /** `unwatched`: Auto made it while nobody watched (Skip to result, or a bout finished while its player was away). */
-export type DecisionMark = { seat: number; own: boolean; turn: number; window: string | null; auto: boolean; unwatched?: boolean };
+/** `speed`: Auto made it while watched faster than 1x (the shared auto-speed setting of the mat and the pop-up). */
+export type DecisionMark = { seat: number; own: boolean; turn: number; window: string | null; auto: boolean; unwatched?: boolean; speed?: number };
 /**
  * A saved match: setup + decisions is the whole game. `control` (left out when a person played every decision, as in
  * every save made before Auto) says who played each owned seat when. `unattended`: Auto had the seat when the player
@@ -366,7 +368,7 @@ export class EngineSession {
    * How many of an owned seat's turns it played, in how many Auto made a decision (the Merit split, §3.8), and in how
    * many Auto finished unattended (`unwatchedTurns`, only when there are any: their Merit goes on the Timesheet).
    */
-  turnSplit(seat = this.setup.humanSeats[0] ?? 0): { turns: number; autoTurns: number; unwatchedTurns?: number } {
+  turnSplit(seat = this.setup.humanSeats[0] ?? 0): { turns: number; autoTurns: number; unwatchedTurns?: number; watchedSpeeds?: Record<string, number> } {
     return turnSplit(this.marks, seat);
   }
 
@@ -444,6 +446,12 @@ export class EngineSession {
   /** Set while runToEnd plays on with nobody watching. */
   private unwatched = false;
 
+  /**
+   * The speed Auto's turns are being watched at: the mat and the floating pop-up share the device's auto-speed setting
+   * (app/auto-battle-controls.ts), so it is read as each Auto decision is made. Replaceable for tests.
+   */
+  watchSpeed: () => number = () => readAutoSpeed();
+
   /** One decision by a seat's policy. If the policy picks something the engine refuses, try the other options. */
   private botMove(seat: number, policy: BotPolicy) {
     const { game } = this;
@@ -496,7 +504,8 @@ export class EngineSession {
     const pending = game.pendingChoice;
     const seat = decision.kind === "choice" ? pending?.playerId ?? game.activePlayer : decision.action.playerId;
     const auto = isAuto(this.controllerOf(seat));
-    return { seat, own: !pending && game.activePlayer === seat, turn: (game as unknown as { turns?: number }).turns ?? 0, window: pending?.kind ?? null, auto, ...(auto && this.unwatched ? { unwatched: true } : {}) };
+    const speed = auto && !this.unwatched ? this.watchSpeed() : 1;
+    return { seat, own: !pending && game.activePlayer === seat, turn: (game as unknown as { turns?: number }).turns ?? 0, window: pending?.kind ?? null, auto, ...(auto && this.unwatched ? { unwatched: true } : {}), ...(speed > 1 ? { speed } : {}) };
   }
 }
 

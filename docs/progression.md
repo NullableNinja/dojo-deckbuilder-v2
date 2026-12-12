@@ -19,7 +19,7 @@ constant. Rerun the numbers with `node scripts/progression-measure.mjs`.
   after 40 and Level 30 after 100 hours of typical play, time away included (before: Level 30 in about 17 hours,
   Level 8 in under 2).
 - **Playing yourself drives the level** (Dec 12). Every Merit is paid and kept, but only hand play counts in full
-  toward the Clearance Level; Auto you watch counts 60%, and time away, Auto you skip, the Ladder's auto-battle and
+  toward the Clearance Level; Auto you watch counts 60% at 1x, 30% at 2x and 15% at 4x, and time away, Auto you skip, the Ladder's auto-battle and
   auto-continue and the Paid Time Off bonus count 10%. The rest is "Merit only": still yours, still in Petty Cash.
   The payroll says which is which. See "What counts toward your level".
 - **Every level pays four times**: a Foil Sheet a quarter of the way there, something decent halfway (a Booster
@@ -90,28 +90,29 @@ Merit per hour, one mode only (first win of the day included), paid and counted 
 | Mode | Merit paid an hour | Toward the level an hour |
 |---|---|---|
 | Quick Duel, played yourself | 646 | 646 |
-| Quick Duel, a quarter of the turns on Auto | 686 | 626 |
-| Quick Duel, every turn on Auto, watched at 2x | 917 | 553 |
-| Quick Duel, every turn on Auto, watched at 4x | 1,720 | 1,037 (see "Open") |
-| Story Mode bouts | 576 | 526 |
-| Corporate Ladder (bouts and run commendations) | 1,023 | 923 |
+| Quick Duel, a quarter of the turns on Auto (watched at 2x) | 686 | 593 |
+| Quick Duel, every turn on Auto, watched at 1x | 488 | 295 |
+| Quick Duel, every turn on Auto, watched at 2x | 917 | 273 |
+| Quick Duel, every turn on Auto, watched at 4x | 1,720 | 255 |
+| Story Mode bouts | 576 | 498 |
+| Corporate Ladder (bouts and run commendations) | 1,023 | 878 |
 | Quick Duel handed to Auto at once, finishing in the background | 7,781 before the Timesheet; 1,000 now | 104 |
 
-A typical player with time away earns about 540 Merit toward the level in the first hour and 840 an hour by 100 hours
+A typical player with time away earns about 510 Merit toward the level in the first hour and 800 an hour by 100 hours
 (the daily modes add up).
 
 The new totals were fitted to those targets (`node scripts/progression-measure.mjs --fit`), smoothed so each level
 costs at least as much as the one before, and Level 2 set to 175 so the median new player reaches it on their second
 match (about 17 minutes; the fit's 200 needed a third match for half the players).
 
-| Anchor | Target | Before (Merit total, typical time) | Now (Merit total, typical time) |
-|---|---|---|---|
-| Level 2 | about 20 min | 150, 6 min | 175, 17 min |
-| Level 5 | 2 to 3 h | 750, 0.8 h | 1,550, 2.6 h |
-| Level 8 | (owner: "15 minutes if I try hard") | 1,575, 1.7 h | 3,950, 6.1 h |
-| Level 10 | 8 to 10 h | 2,250, 2.5 h | 6,450, 9.3 h |
-| Level 20 | about 40 h | 7,125, 8.2 h | 32,100, 40.0 h |
-| Level 30 | about 100 h | 14,500, 17.4 h | 84,000, 99.8 h |
+| Anchor | Target | Before Dec 11 (Merit total, typical time) | Dec 11, revision 2 | Dec 12, revision 3 (with time away) |
+|---|---|---|---|---|
+| Level 2 | about 20 min | 150, 6 min | 175, 17 min | 150, 18 min |
+| Level 5 | 2 to 3 h | 750, 0.8 h | 1,550, 2.6 h | 1,400, 2.4 h |
+| Level 8 | (owner: "15 minutes if I try hard") | 1,575, 1.7 h | 3,950, 6.1 h | 3,700, 5.9 h |
+| Level 10 | 8 to 10 h | 2,250, 2.5 h | 6,450, 9.3 h | 6,000, 9.3 h |
+| Level 20 | about 40 h | 7,125, 8.2 h | 32,100, 40.0 h | 30,600, 39.8 h |
+| Level 30 | about 100 h | 14,500, 17.4 h | 84,000, 99.8 h | 80,400, 100.3 h |
 
 After Level 30, every 6,500 Merit pays a Booster Ticket and a Foil Sheet (before: a ticket every 2,000).
 
@@ -157,7 +158,9 @@ a new way to earn without the player cannot pay until it says how much it counts
 | Source | Counts toward the level |
 |---|---|
 | Hand-played turns (`hand`) | 100% |
-| Auto turns you watched (`watched`) | 60% |
+| Auto turns you watched at 1x (`watched`, `watchedBySpeed` 1) | 60% |
+| Auto turns you watched at 2x (`watchedBySpeed` 2) | 30% |
+| Auto turns you watched at 4x (`watchedBySpeed` 4) | 15% |
 | Auto turns you skipped, a hidden tab, a relaunch (`unwatched`) | 10% |
 | The Ladder's auto-battle (`ladder-auto`), auto-continue (`auto-continue`) | 10% |
 | Sparring reports while away (`offline`) | 10% |
@@ -170,10 +173,14 @@ Timesheet charged and paid.
 
 **Why these weights (measured, `node scripts/progression-measure.mjs --away`).**
 
-- *Watched Auto 60%.* At the 2x speed the measure assumes, a Quick Duel watched wholly on Auto pays 917 Merit an hour
-  against 646 played by hand, so "nearly in full" (90%) would have made watching out-level playing (825 an hour). At 60%
-  it counts 553 an hour, below hand play, while a quarter of turns on Auto (the typical player) still counts 97% of hand
-  play's rate.
+- *Watched Auto by speed: 60% at 1x, 30% at 2x, 15% at 4x* (the lead's call, Dec 12, after the first build left 4x
+  out-levelling hand play). Watching at 2x or 4x plays a bout in half or a quarter of the time, so a flat weight let
+  watching out-level playing (4x counted about 1,040 an hour against 646). Each Auto decision now records the speed it
+  was watched at (the mat and the floating pop-up share the device's auto-speed setting; `EngineSession.watchSpeed`),
+  the turn ledger keeps `watchedSpeeds` ({ [speed]: turns }, each turn at its fastest) on the receipt, and each turn
+  counts at its speed's weight (a speed between listed ones counts as the slower one). Measured, a Quick Duel wholly on
+  Auto counts 295, 273 and 255 an hour at 1x, 2x and 4x: under half of playing it, at every speed. Merit paid is
+  unchanged.
 - *Unattended 10%.* The Timesheet pays at most 750 Merit a day without the player, so at 10% it adds at most 75 a day
   toward the level: less per minute than hand play for any day of 10 minutes or more (tested at 10 to 180). At 20% a
   10-minute day of hand-offs would out-level playing. With 10% for sparring and Paid Time Off, the fitted totals put the
@@ -182,47 +189,48 @@ Timesheet charged and paid.
   turns were played by hand counts and charges those hand turns as unwatched. Tapping one turn and skipping the rest now
   counts 104 Merit an hour toward the level (it was the full hand share before) and its Merit goes on the Timesheet.
 
-**The curve, refit with time away.** `fitCurve` now fits over the typical player with Paid Time Off and sparring reports
-on (`FIT_AWAY`). The refit returns the current totals within 0.5% (Level 30 at 83,700 against 84,000), so the track is
-kept exactly: the same Merit totals, quarter milestones, mode unlocks and reward tables, `curveRevision` stays 2, and no
-career moves. Measured, the median of eight simulated players, hours of their own play:
+**The curve, refit with time away (revision 3).** `fitCurve` now fits over the typical player with Paid Time Off and
+sparring reports on (`FIT_AWAY`), who hands a quarter of their turns to Auto watched at 2x. With the speed weights that
+player counts about 5% less than before, so the track is refit as `curveRevision` 3: Level 2 at 150 (the median new
+player's second match), 5 at 1,400, 10 at 6,000, 20 at 30,600 and 30 at 80,400 (before 175, 1,550, 6,450, 32,100 and
+84,000). The rewards at every level, the quarter milestones and the mode unlock levels are unchanged. Measured, the
+median of eight simulated players, hours of their own play at 45 minutes a day:
 
 | Level | Before (Dec 12 morning): no time away | Before: with both | Now: no time away | Now: Paid Time Off | Now: sparring | **Now: with both (fitted)** | Now: all on Auto, never away |
 |---|---|---|---|---|---|---|---|
-| 5 | 2.6 h | 1.8 h | 2.7 h | 2.7 h | 2.6 h | **2.6 h** | 12.4 h |
-| 10 | 9.3 h | 5.4 h | 10.0 h | 9.6 h | 9.7 h | **9.4 h** | 41.3 h |
-| 20 | 40.0 h | 24.0 h | 42.7 h | 41.3 h | 41.2 h | **40.1 h** | 123.1 h |
-| 30 | 99.8 h | 60.9 h | 107.0 h | 102.8 h | 102.5 h | **99.9 h** | 277.8 h |
+| 5 | 2.6 h | 1.8 h | 2.6 h | 2.6 h | 2.6 h | **2.4 h** | 11.5 h |
+| 10 | 9.3 h | 5.4 h | 9.9 h | 9.7 h | 9.4 h | **9.3 h** | 38.8 h |
+| 20 | 40.0 h | 24.0 h | 42.2 h | 41.2 h | 41.0 h | **39.8 h** | 118.3 h |
+| 30 | 99.8 h | 60.9 h | 106.5 h | 103.9 h | 102.7 h | **100.3 h** | 266.7 h |
 
-So a 45-minutes-a-day player with time away reaches Level 30 in about 100 hours of play again (it was 61), one who
-never leaves the app is about 7 hours slower, and one who stays in the app handing every bout to Auto still climbs
-(the daily contracts and the Quarterly Review count in full) but about 2.8 times slower per hour than playing.
+So a 45-minutes-a-day player with time away reaches Level 30 in about 100 hours of play again (it was 61), one with no
+time away about 6 hours later, and one who stays in the app handing every bout to Auto still climbs (the daily
+contracts and the Quarterly Review count in full) but about 2.7 times slower per hour than playing.
 
-**Saves.** A career saved before this has no `meritOnly`: it reads as 0, so every Merit it earned stays counted and its
-level, floor and progress do not change (nobody is demoted, `tests/clearance.test.mjs`). Save codes carry it as `mo`;
-merging two devices keeps the larger `merit` and the larger `meritOnly`, so a merge never mints either.
+**Saves.** A career saved before this has no `meritOnly`: it reads as 0. A career on revision 2 moves once to
+revision 3 (see "Nobody is demoted"): the same level and the same share of the way to the next, and the Merit the new
+totals do not need is kept as Merit only, so its lifetime Merit and Petty Cash do not change and no level ever drops
+(`tests/clearance.test.mjs`). Save codes carry `meritOnly` as `mo`; merging two devices keeps the larger `merit` and the
+larger `meritOnly`, so a merge never mints either.
 
 **What the player sees.** The payroll slip lists each line as "+90 Merit (68 toward level)" when part of it did not
 count, then a strip (brass: toward the level; hatched: Merit only) headed "113 toward your level · 73 Merit only" and the
-reason in plain words: "Counted for less than playing yourself: Auto turns you watched (60%), the Paid Time Off bonus
-(10%) and Auto turns you skipped (10%). Merit only is still yours (it fills Petty Cash); it just does not move your
+reason in plain words: "Counted for less than playing yourself: Auto turns you watched at 2× (30%), the Paid Time Off
+bonus (10%) and Auto turns you skipped (10%). Merit only is still yours (it fills Petty Cash); it just does not move your
 Clearance Level." A hand-played match says "All 240 Merit counts toward your level". The slip's meter moves by the
 counted Merit. The level meter reads "7,027 / 8,050 Merit toward level" and, under the bar, "+203 Merit only: yours to
 spend, not counted toward your level" (shorter on the compact meter). The "While you were out" sheet adds "Sparring
 reports count 10% toward your level; the rest is Merit only, still yours to spend." Words: `app/clearance-words.ts`.
 
-**Open.** Watching Auto at 4x counts about 1,040 Merit an hour toward the level, more than playing (646): a bout's
-receipt does not record the speed it was watched at. Recording it (a mark per Auto turn, like `unwatched`) and counting
-turns watched faster than 2x as unwatched would close it.
-
 ## Nobody is demoted: moving an older career
 
-`levelTrack.curveRevision` is 2; a career saved without it (revision 1) moves once, the first time it loads or is
-imported (`engine/collection.mjs migrateCurve`), and is written back so the move happens once:
+`levelTrack.curveRevision` is 3 (Dec 12; 2 was the Dec 11 track); a career saved on an earlier revision (none: revision
+1) moves once, the first time it loads or is imported (`engine/collection.mjs migrateCurve`), and is written back so
+the move happens once:
 
 - **Same level, same share of the way to the next.** A career halfway from old Level 8 to 9 is halfway from Level 8
-  to 9 on the new track (its Merit is scaled up, never down). Past old Level 30, the Merit past it is scaled by the
-  new bonus spacing.
+  to 9 on the new track. Past old Level 30, the Merit past it is scaled by the new bonus spacing. Where the new track
+  needs less Merit for that (revision 2 to 3), the rest is kept as Merit only: lifetime Merit never drops.
 - **A floor.** `levelFloor` remembers the highest level ever held; the level shown and used anywhere is never below
   it, whatever the Merit says, and merging two copies keeps the higher floor.
 - **Fighters and Bosses kept.** Everyone the old track had unlocked for the career stays unlocked (`keptRoster`),
@@ -257,35 +265,35 @@ three quarters of the way to 8), and unlock by the career's track position.
 | Level | Merit | Typical time | Level-up | 25% | 50% | 75% |
 |---|---|---|---|---|---|---|
 | 1 | 0 | start | **Quick Duel**, **Story Mode**, **The Corporate Ladder**, **The Fundamentals**, a Starter Kit, series Iron Wall, series Pressure Point, series Flow State, series Back-Room Armory, 1 Booster Ticket | 1 Foil Sheet | 1 Booster Ticket | title "New Hire" |
-| 2 | 175 | 18 min | **Card Library**, **Collection**, 1 Booster Ticket, fighter Some guy named Steve, 1 Foil Sheet | 1 Foil Sheet | 1 Booster Ticket | title "Filed in Triplicate" |
-| 3 | 525 | 1.0 h | **Personnel Files**, 1 Booster Ticket, fighter Coach Karen, 1 Foil Sheet, card back "Carbon Copy" | 1 Foil Sheet | 1 Booster Ticket | mat frame "Gold Diploma Frame" |
-| 4 | 1,000 | 1.8 h | **Daily Bout**, series Counter Culture, 1 Booster Ticket, fighter Three Squirrels in One Gi, 1 Foil Sheet | 1 Foil Sheet | 2 Booster Tickets | title "Mailroom Regular" |
-| 5 | 1,550 | 2.6 h | **Instant Replay**, The First Printing opens, a Starter Kit, 1 Booster Ticket, fighter Flaming Monk Dude Broski, 2 Foil Sheets, board token "Push Pin" | 1 Foil Sheet | 1 Booster Ticket | card back "Interoffice Envelope" |
-| 6 | 2,300 | 3.7 h | **Kata Problems**, series Stockroom Hustle, 1 Booster Ticket, fighter Knuckleton the Brawler, 1 Foil Sheet | 1 Foil Sheet | 1 Booster Ticket | title "Desk Warrior" |
-| 7 | 3,050 | 4.9 h | **The Card Forge**, 1 Booster Ticket, Forge slot 1, 1 Gold Star, 1 Foil Sheet, mat frame "Orange Diploma Frame" | 1 Foil Sheet | 1 Booster Ticket | title "Break Room Legend" |
-| 8 | 3,950 | 6.2 h | **The Job Board**, series Combo Theory, 1 Booster Ticket, fighter Disco Dojo Dan, 1 Foil Sheet | 1 Foil Sheet | 1 Booster Ticket | title "Copy Room Contender" |
-| 9 | 5,200 | 7.6 h | a Starter Kit, 1 Booster Ticket, fighter Baron von Backflip, 1 Foil Sheet | 1 Foil Sheet | 1 Gold Star | mat frame "Green Diploma Frame" |
-| 10 | 6,450 | 9.4 h | **Case Files**, **Boss Blitz**, **Fight a Friend**, series Red Tape Riot, 2 Booster Tickets, fighter Glitterpunch, Boss Director Clipwell and the Three Staplers of Doom, 2 Foil Sheets, title "Certified Field Agent" | 1 Foil Sheet | 1 Booster Ticket | title "Expense Report Survivor" |
-| 11 | 8,050 | 11.1 h | 1 Booster Ticket, fighter Venue Val, 1 Foil Sheet, board token "Fountain Pen" | 1 Foil Sheet | 1 Booster Ticket | card back "Graph Paper" |
-| 12 | 10,000 | 13.5 h | 1 Booster Ticket, fighter Master Mimen, Forge slot 2, 1 Gold Star, 1 Foil Sheet | 1 Foil Sheet | 1 Booster Ticket | mat frame "Purple Diploma Frame" |
-| 13 | 12,000 | 16.3 h | 1 Booster Ticket, fighter Miss Direction, Boss Chief Inspector Buffer, 1 Foil Sheet | 1 Foil Sheet | 1 Booster Ticket | title "Middle Management Material" |
-| 14 | 14,100 | 19.1 h | 1 Booster Ticket, fighter Honorable Trash Panda, 1 Foil Sheet | 1 Foil Sheet | 1 Gold Star | title "Stapler Sensei" |
-| 15 | 16,400 | 21.9 h | **The Quarterly Review**, 2 Booster Tickets, 2 Foil Sheets, card back "Red Tape" | 1 Foil Sheet | 1 Booster Ticket | mat frame "Blue Diploma Frame" |
-| 16 | 19,300 | 24.7 h | 1 Booster Ticket, fighter Sir Kixalot, Boss Chairman Foldwell, 1 Foil Sheet | 1 Foil Sheet | 1 Booster Ticket | title "Red Pen Ronin" |
-| 17 | 22,200 | 28.4 h | 1 Booster Ticket, fighter El Pollo Rojo, Forge slot 3, 1 Gold Star, 1 Foil Sheet, board token "Hole Punch" | 1 Foil Sheet | 1 Booster Ticket | card back "Legal Pad" |
-| 18 | 25,300 | 32.1 h | 1 Booster Ticket, fighter Ronin Reroll, 1 Foil Sheet | 1 Foil Sheet | 1 Booster Ticket | title "Water Cooler Champion" |
-| 19 | 28,700 | 36.2 h | 1 Booster Ticket, fighter Librarian Lin, Boss Madam Misdemeanor, 1 Foil Sheet | 1 Foil Sheet | 1 Gold Star | mat frame "Red Diploma Frame" |
-| 20 | 32,100 | 40.1 h | 2 Booster Tickets, fighter Boo-Fu, 2 Foil Sheets, card back "Brass Seal" | 1 Foil Sheet | 1 Booster Ticket | title "Quarterly Overachiever" |
-| 21 | 36,500 | 44.5 h | 1 Booster Ticket, fighter Blurred Monk, 1 Foil Sheet | 1 Foil Sheet | 1 Booster Ticket | title "Senior Associate of Pain" |
-| 22 | 40,900 | 49.6 h | 1 Booster Ticket, fighter Ink Fist, Forge slot 4, 1 Gold Star, 1 Foil Sheet | 1 Foil Sheet | 1 Booster Ticket | title "Notarised Menace" |
-| 23 | 45,400 | 55.0 h | 1 Booster Ticket, fighter Margo Two-Forms, 1 Foil Sheet | 1 Foil Sheet | 1 Booster Ticket | mat frame "Brown Diploma Frame" |
-| 24 | 50,300 | 60.5 h | 1 Booster Ticket, fighter Doodle Bopper, Boss Archive of Practical Fighting Wisdom, 1 Foil Sheet, board token "Gilt Crane" | 1 Foil Sheet | 1 Gold Star | title "Keeper of the Good Stapler" |
-| 25 | 55,500 | 66.3 h | 2 Booster Tickets, 2 Foil Sheets, card back "Classified" | 1 Foil Sheet | 1 Booster Ticket | title "Regional Hero" |
-| 26 | 60,700 | 72.2 h | 1 Booster Ticket, fighter Custodian Kwon, 1 Foil Sheet | 1 Foil Sheet | 1 Booster Ticket | title "Department Legend" |
-| 27 | 66,200 | 78.8 h | 1 Booster Ticket, fighter Late Bell Lee, Forge slot 5, 1 Gold Star, 1 Foil Sheet | 1 Foil Sheet | 1 Booster Ticket | card back "Gilt Ledger" |
-| 28 | 71,800 | 85.4 h | 1 Booster Ticket, fighter Janitor Joe, 1 Foil Sheet | 1 Foil Sheet | 1 Booster Ticket | title "Chairman of the Bored" |
-| 29 | 77,700 | 92.8 h | 1 Booster Ticket, fighter Sensei Ducktape, 1 Foil Sheet | 1 Foil Sheet | 2 Booster Tickets | title "One Signature from Black" |
-| 30 | 84,000 | 99.9 h | 3 Booster Tickets, fighter The Crash Test Dummy, Examiner (coming soon), fighter Alice, Examiner (coming soon), fighter Bob, Examiner (coming soon), fighter Formless, Examiner (coming soon), 2 Gold Stars, 3 Foil Sheets, mat frame "Black Diploma Frame", title "Licensed Black Diploma" | - | - | - |
+| 2 | 150 | 18 min | **Card Library**, **Collection**, 1 Booster Ticket, fighter Some guy named Steve, 1 Foil Sheet | 1 Foil Sheet | 1 Booster Ticket | title "Filed in Triplicate" |
+| 3 | 450 | 54 min | **Personnel Files**, 1 Booster Ticket, fighter Coach Karen, 1 Foil Sheet, card back "Carbon Copy" | 1 Foil Sheet | 1 Booster Ticket | mat frame "Gold Diploma Frame" |
+| 4 | 900 | 1.7 h | **Daily Bout**, series Counter Culture, 1 Booster Ticket, fighter Three Squirrels in One Gi, 1 Foil Sheet | 1 Foil Sheet | 2 Booster Tickets | title "Mailroom Regular" |
+| 5 | 1,400 | 2.4 h | **Instant Replay**, The First Printing opens, a Starter Kit, 1 Booster Ticket, fighter Flaming Monk Dude Broski, 2 Foil Sheets, board token "Push Pin" | 1 Foil Sheet | 1 Booster Ticket | card back "Interoffice Envelope" |
+| 6 | 2,150 | 3.5 h | **Kata Problems**, series Stockroom Hustle, 1 Booster Ticket, fighter Knuckleton the Brawler, 1 Foil Sheet | 1 Foil Sheet | 1 Booster Ticket | title "Desk Warrior" |
+| 7 | 2,900 | 4.9 h | **The Card Forge**, 1 Booster Ticket, Forge slot 1, 1 Gold Star, 1 Foil Sheet, mat frame "Orange Diploma Frame" | 1 Foil Sheet | 1 Booster Ticket | title "Break Room Legend" |
+| 8 | 3,700 | 5.9 h | **The Job Board**, series Combo Theory, 1 Booster Ticket, fighter Disco Dojo Dan, 1 Foil Sheet | 1 Foil Sheet | 1 Booster Ticket | title "Copy Room Contender" |
+| 9 | 4,850 | 7.5 h | a Starter Kit, 1 Booster Ticket, fighter Baron von Backflip, 1 Foil Sheet | 1 Foil Sheet | 1 Gold Star | mat frame "Green Diploma Frame" |
+| 10 | 6,000 | 9.3 h | **Case Files**, **Boss Blitz**, **Fight a Friend**, series Red Tape Riot, 2 Booster Tickets, fighter Glitterpunch, Boss Director Clipwell and the Three Staplers of Doom, 2 Foil Sheets, title "Certified Field Agent" | 1 Foil Sheet | 1 Booster Ticket | title "Expense Report Survivor" |
+| 11 | 7,550 | 11.1 h | 1 Booster Ticket, fighter Venue Val, 1 Foil Sheet, board token "Fountain Pen" | 1 Foil Sheet | 1 Booster Ticket | card back "Graph Paper" |
+| 12 | 9,400 | 13.4 h | 1 Booster Ticket, fighter Master Mimen, Forge slot 2, 1 Gold Star, 1 Foil Sheet | 1 Foil Sheet | 1 Booster Ticket | mat frame "Purple Diploma Frame" |
+| 13 | 11,300 | 15.9 h | 1 Booster Ticket, fighter Miss Direction, Boss Chief Inspector Buffer, 1 Foil Sheet | 1 Foil Sheet | 1 Booster Ticket | title "Middle Management Material" |
+| 14 | 13,300 | 18.9 h | 1 Booster Ticket, fighter Honorable Trash Panda, 1 Foil Sheet | 1 Foil Sheet | 1 Gold Star | title "Stapler Sensei" |
+| 15 | 15,600 | 21.9 h | **The Quarterly Review**, 2 Booster Tickets, 2 Foil Sheets, card back "Red Tape" | 1 Foil Sheet | 1 Booster Ticket | mat frame "Blue Diploma Frame" |
+| 16 | 18,400 | 24.7 h | 1 Booster Ticket, fighter Sir Kixalot, Boss Chairman Foldwell, 1 Foil Sheet | 1 Foil Sheet | 1 Booster Ticket | title "Red Pen Ronin" |
+| 17 | 21,200 | 28.3 h | 1 Booster Ticket, fighter El Pollo Rojo, Forge slot 3, 1 Gold Star, 1 Foil Sheet, board token "Hole Punch" | 1 Foil Sheet | 1 Booster Ticket | card back "Legal Pad" |
+| 18 | 24,200 | 31.9 h | 1 Booster Ticket, fighter Ronin Reroll, 1 Foil Sheet | 1 Foil Sheet | 1 Booster Ticket | title "Water Cooler Champion" |
+| 19 | 27,400 | 35.9 h | 1 Booster Ticket, fighter Librarian Lin, Boss Madam Misdemeanor, 1 Foil Sheet | 1 Foil Sheet | 1 Gold Star | mat frame "Red Diploma Frame" |
+| 20 | 30,600 | 39.8 h | 2 Booster Tickets, fighter Boo-Fu, 2 Foil Sheets, card back "Brass Seal" | 1 Foil Sheet | 1 Booster Ticket | title "Quarterly Overachiever" |
+| 21 | 34,700 | 44.6 h | 1 Booster Ticket, fighter Blurred Monk, 1 Foil Sheet | 1 Foil Sheet | 1 Booster Ticket | title "Senior Associate of Pain" |
+| 22 | 38,900 | 49.8 h | 1 Booster Ticket, fighter Ink Fist, Forge slot 4, 1 Gold Star, 1 Foil Sheet | 1 Foil Sheet | 1 Booster Ticket | title "Notarised Menace" |
+| 23 | 43,200 | 54.9 h | 1 Booster Ticket, fighter Margo Two-Forms, 1 Foil Sheet | 1 Foil Sheet | 1 Booster Ticket | mat frame "Brown Diploma Frame" |
+| 24 | 47,900 | 60.4 h | 1 Booster Ticket, fighter Doodle Bopper, Boss Archive of Practical Fighting Wisdom, 1 Foil Sheet, board token "Gilt Crane" | 1 Foil Sheet | 1 Gold Star | title "Keeper of the Good Stapler" |
+| 25 | 52,800 | 65.7 h | 2 Booster Tickets, 2 Foil Sheets, card back "Classified" | 1 Foil Sheet | 1 Booster Ticket | title "Regional Hero" |
+| 26 | 57,700 | 71.8 h | 1 Booster Ticket, fighter Custodian Kwon, 1 Foil Sheet | 1 Foil Sheet | 1 Booster Ticket | title "Department Legend" |
+| 27 | 63,000 | 79.3 h | 1 Booster Ticket, fighter Late Bell Lee, Forge slot 5, 1 Gold Star, 1 Foil Sheet | 1 Foil Sheet | 1 Booster Ticket | card back "Gilt Ledger" |
+| 28 | 68,400 | 85.3 h | 1 Booster Ticket, fighter Janitor Joe, 1 Foil Sheet | 1 Foil Sheet | 1 Booster Ticket | title "Chairman of the Bored" |
+| 29 | 74,300 | 93.0 h | 1 Booster Ticket, fighter Sensei Ducktape, 1 Foil Sheet | 1 Foil Sheet | 2 Booster Tickets | title "One Signature from Black" |
+| 30 | 80,400 | 100.3 h | 3 Booster Tickets, fighter The Crash Test Dummy, Examiner (coming soon), fighter Alice, Examiner (coming soon), fighter Bob, Examiner (coming soon), fighter Formless, Examiner (coming soon), 2 Gold Stars, 3 Foil Sheets, mat frame "Black Diploma Frame", title "Licensed Black Diploma" | - | - | - |
 
 ## What players care about (the lead's view, asked by the owner)
 
@@ -300,7 +308,7 @@ packs and foil treatments are the next visible collectibles to add when their ar
 
 | Reward | Before (origin/main, Dec 11) | Now |
 |---|---|---|
-| Clearance Levels | 30; Level 30 at 14,500 Merit | 30; Level 30 at 84,000 Merit |
+| Clearance Levels | 30; Level 30 at 14,500 Merit | 30; Level 30 at 80,400 Merit (84,000 on Dec 11) |
 | Milestones | 30 level-ups | 30 level-ups and 87 quarter milestones |
 | Mode unlocks | none (every mode open) | 16 modes: 4 from the start, 12 by level |
 | Fighters (41) | 12 starting, 21 by level (2 to 22), 8 by finishing a series | 8 starting, 25 by level (2 to 29), 8 by series; 4 examiners reserved at 30 |

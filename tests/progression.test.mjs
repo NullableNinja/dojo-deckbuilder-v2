@@ -29,10 +29,13 @@ function memoryStorage() {
 const storeOn = (storage) => createCareerStore({ storage: () => storage, now: () => new Date("2026-12-11T12:00:00Z"), random: () => 0.42 });
 const saveCareer = (storage, data) => storage.setItem(CAREER_KEY, JSON.stringify({ checksum: crc32(JSON.stringify(data)), data }));
 
+/** The Dec 11 rewrite's starting point: the first track (revision 1), whatever revisions came after it. */
+const revisionOne = track.previousRevisions.find((entry) => entry.revision === 1);
+
 /** A career as an older build saved it: no track revision, no quarters, no floor (the fields this change added). */
 function revisionOneCareer(merit, extra = {}) {
   const { claimedQuarters, curveRevision, levelFloor, keptRoster, modesUsed, ...old } = fresh(5);
-  const totals = track.previousRevisions[0].meritTotals;
+  const totals = revisionOne.meritTotals;
   const claimedLevels = totals.map((total, index) => (merit >= total ? index + 1 : null)).filter(Boolean);
   return { ...old, merit, claimedLevels, ...extra };
 }
@@ -123,7 +126,7 @@ test("opening a mode notes it as played, so a later, steeper table never takes i
 // ---- No demotion and the curve migration --------------------------------------------------------
 
 test("nobody is demoted: an older career keeps its level and its share of the way to the next", () => {
-  const old = track.previousRevisions[0];
+  const old = revisionOne;
   for (const oldLevel of [2, 8, 15, 22, 29]) {
     const halfway = Math.round((old.meritTotals[oldLevel - 1] + old.meritTotals[oldLevel]) / 2);
     const moved = economy.settle(revisionOneCareer(halfway)).state;
@@ -148,7 +151,7 @@ test("the level floor holds whatever the Merit says, and merges keep the higher 
 });
 
 test("an older career keeps every fighter and Boss it had unlocked, even ones the new table moved later", () => {
-  const old = track.previousRevisions[0];
+  const old = revisionOne;
   const moved = economy.settle(revisionOneCareer(old.meritTotals[9])).state; // old Level 10
   const roster = economy.unlockedRoster(moved);
   const earlier = [...old.startingCharacters, ...Object.entries(old.characterLevels).filter(([, level]) => level <= 10).map(([id]) => id)];
@@ -168,7 +171,7 @@ test("the move to the new track happens once: a reload or a second settle pays n
 });
 
 test("unspent foil-order progress converts to Foil Sheets: one per three stamped, non-foil cards of finished series", () => {
-  const conversion = track.previousRevisions[0].foilOrderConversion;
+  const conversion = revisionOne.foilOrderConversion;
   const series = economy.boosters.find((pack) => pack.kind === "booster" && !pack.edition);
   const ids = series.cards.map((card) => card.catalogId);
   const usage = Object.fromEntries(ids.slice(0, 7).map((id) => [id, { plays: 3, wins: 1 }]));
