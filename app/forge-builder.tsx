@@ -36,10 +36,13 @@ type BuilderProps = {
   say: (message: string) => void;
 };
 
-/** The price, always on screen: the coin, "Costs 4 to buy", the fair-price tag and a meter up to the Forge's top price. */
+/**
+ * The price, always on screen: the coin, "Costs 4 to buy", the fair-price tag and a meter up to the Forge's top price.
+ * One shows at a time (the dock's on a phone, the live card's from 861 px), so it carries the how-to's price hook.
+ */
 export function CostMeter({ design, compact = false }: { design: ForgeDesign; compact?: boolean }) {
   const cost = costOf(design);
-  return <div className={`forge-meter${compact ? " is-compact" : ""}`} aria-label={`Costs ${cost} Focus to buy: a fair price. The Forge's top price is ${FORGE_MENU.maxCost}.`} role="group">
+  return <div className={`forge-meter${compact ? " is-compact" : ""}`} data-tour="forge-price" aria-label={`Costs ${cost} Focus to buy: a fair price. The Forge's top price is ${FORGE_MENU.maxCost}.`} role="group">
     <span className="forge-coin" aria-hidden="true">{cost}</span>
     <span className="forge-meter-words" aria-hidden="true"><b>Costs {cost} to buy</b><span className="forge-fair">Fair price</span></span>
     <span className="forge-meter-pips" aria-hidden="true">{Array.from({ length: FORGE_MENU.maxCost }, (_, index) => <i key={index} data-on={index < cost || undefined} />)}</span>

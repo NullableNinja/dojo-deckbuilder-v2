@@ -36,6 +36,11 @@ type HomeProps = {
   onFighter: () => void;
 };
 
+/** A returning player has a card or a draft: the home then says "+ New card" in place of "Start my first card". */
+export const isReturning = (binder: Binder, draft: DraftOffer | null) => binder.designs.length > 0 || draft !== null;
+/** The home's button that starts a card. */
+export const startLabel = (returning: boolean) => (returning ? "+ New card" : "Start my first card");
+
 /** One recipe as a row: its card, name, one line and price. Tapping it starts the builder at Finish. */
 export function RecipeRow({ recipe, pictures, onPick }: { recipe: ForgeRecipe; pictures: Record<string, string>; onPick: (recipe: ForgeRecipe) => void }) {
   const { design } = recipe;
@@ -91,7 +96,7 @@ function GoldStarsPanel({ onImprove, onFighter }: Pick<HomeProps, "onImprove" | 
 
 export function ForgeHome(props: HomeProps) {
   const { binder, slots, pictures, draft, recipes, recipesShown, showMeHow, onNew, onContinue, onRecipe, onAllRecipes, onCards, onCard } = props;
-  const returning = binder.designs.length > 0 || draft !== null;
+  const returning = isReturning(binder, draft);
   const filled = fiveEntries(binder, slots.open).length;
   return <div className="forge-home">
     <header className="forge-hero">
@@ -109,7 +114,7 @@ export function ForgeHome(props: HomeProps) {
           <p>{returning ? "Five steps. Start blank or from a recipe below." : "Five short steps, one choice each. The Forge keeps the price fair and writes the rules for you."}</p>
           {!returning && <ol className="forge-step-chips" aria-label="The five steps">{FORGE_STEPS.map((step, index) => <li key={step}><b>{index + 1}</b>{STEP_TITLES[step]}</li>)}</ol>}
           <div className="forge-start-actions">
-            <button type="button" className="button primary forge-start-button" data-tour="forge-start" onClick={onNew}>{returning ? "+ New card" : "Start my first card"}</button>
+            <button type="button" className="button primary forge-start-button" data-tour="forge-start" onClick={onNew}>{startLabel(returning)}</button>
             {returning && <button type="button" className="button ghost" onClick={onCards}>My cards ({binder.designs.length})</button>}
           </div>
           {draft && <DraftRow draft={draft} pictures={pictures} onContinue={onContinue} />}

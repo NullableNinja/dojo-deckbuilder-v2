@@ -1,4 +1,4 @@
-/* Spotlight tours (docs/spotlight-tutorial-plan.md, Part 4). The scrim, the brass ring, Coach Karen's note and the
+/* Spotlight tours (docs/spotlight-tutorial-plan.md, Part 4). The scrim, the brass ring, the guide's note and the
    chips belong to the overlay and move with it. Light and dark are both set by the --pf-tour-* tokens in globals.css;
    nothing here is green. Every control is at least 44px tall. */
 
@@ -12,7 +12,7 @@
 .tour-ring { position: absolute; overflow: visible; filter: drop-shadow(3px 4px 0 var(--pf-tour-ring-shadow)); }
 .tour-ring polygon { fill: none; stroke: var(--pf-tour-ring); stroke-width: 3; stroke-linejoin: miter; }
 
-/* Coach Karen's note: a paper card with tape, owned by the overlay. */
+/* The guide's note: a paper card with tape, owned by the overlay. */
 .tour-note {
   position: absolute; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; align-items: start; box-sizing: border-box;
   max-width: calc(100% - 32px); padding: 14px 14px 10px 12px; pointer-events: auto;
@@ -21,6 +21,9 @@
 }
 .tour-note.is-above, .tour-note.is-below, .tour-note.is-between, .tour-note.is-centre { width: min(440px, calc(100% - 32px)); }
 .tour-note-tape { position: absolute; top: -10px; left: 50%; width: 82px; height: 18px; margin-left: -41px; background: color-mix(in srgb, var(--pf-brass) 50%, transparent); transform: rotate(-3deg); }
+.tour-guide-wrap { display: grid; justify-items: center; gap: 4px; min-width: 0; }
+/* Who is talking: the guide's name under the portrait (the Forge's guides take turns, one per run). */
+.tour-guide-name { max-width: 100%; color: var(--pf-ink-soft); font: 700 9px/1.1 var(--pf-mono); letter-spacing: .02em; text-align: center; text-transform: uppercase; overflow-wrap: anywhere; }
 .tour-guide { display: grid; place-items: center; width: 56px; height: 56px; overflow: hidden; border: 2px solid var(--pf-stage-edge); border-radius: 50%; color: var(--pf-on-blue); background: var(--pf-stage); font: 400 24px/1 var(--pf-display); }
 .tour-guide img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%; }
 .tour-note-copy { display: grid; gap: 6px; min-width: 0; }
@@ -54,6 +57,7 @@
 /* A note that cannot fit beside its target folds to a strip at the far edge; "More" opens the words. */
 .tour-note.is-strip-top, .tour-note.is-strip-bottom { grid-template-columns: 40px minmax(0, 1fr); padding: 8px 10px; }
 .tour-note.is-strip-top .tour-guide, .tour-note.is-strip-bottom .tour-guide { width: 40px; height: 40px; }
+.tour-note.is-folded .tour-guide-name { display: none; }
 .tour-note.is-folded .tour-dots { display: none; }
 /* Folded, the note keeps the step's action in one line (its brief) and puts its buttons on one row. */
 .tour-note p.tour-brief { font-weight: 600; line-height: 1.3; }
@@ -68,6 +72,8 @@
 /* A wait shorter than a beat (the Dummy's answer to a counter) shows no chip at all; it appears without motion. */
 .tour-chip.is-waiting { animation: tour-chip-late 0s .8s both; }
 @keyframes tour-chip-late { from { visibility: hidden; } }
+/* At the bottom, fixed above the surface's own bottom bars (it sets --pf-tour-chip-lift), clear of its header controls. */
+.tour-chip.is-bottom { position: fixed; top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + var(--pf-tour-chip-lift, 16px)); }
 .tour-chip-label { font: 700 13px/1.25 var(--pf-label); letter-spacing: .03em; }
 .tour-chip-action { min-width: 0; padding: 0 14px; font-size: 15px; }
 
@@ -84,5 +90,5 @@
   .tour-guide { width: 44px; height: 44px; font-size: 20px; }
   .tour-note h2 { font-size: 19px; }
   .tour-note p { font-size: 14px; }
-  .tour-chip { top: calc(env(safe-area-inset-top, 0px) + 60px); }
+  .tour-chip:not(.is-bottom) { top: calc(env(safe-area-inset-top, 0px) + 60px); }
 }

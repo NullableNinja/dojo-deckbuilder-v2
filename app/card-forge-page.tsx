@@ -42,12 +42,13 @@ import { useMediaQuery } from "./use-media-query";
 import { useForgeSharing } from "./forge-sharing";
 import { ForgeSparring } from "./forge-sparring-panel";
 import { ForgeFighterScreen, ForgeImproveScreen, goldStars, useGoldStars } from "./forge-gold-stars";
-import { ForgeHome, RecipeRow, type DraftOffer } from "./forge-home";
+import { ForgeHome, isReturning, RecipeRow, startLabel, type DraftOffer } from "./forge-home";
 import { ForgeBuilder, type SaveAction } from "./forge-builder";
 import { EffectStep, FinishStep, LookStep, PowerStep, TypeStep } from "./forge-steps";
 import { ForgeCardScreen } from "./forge-card-screen";
 import { TOURS } from "./tour/tours";
-import { TOUR_STARTERS } from "./tour/tour-starters";
+import { TourOffer } from "./tour/guided-tours";
+import { ForgeHowToOverlay, useForgeHowTo } from "./forge-how-to";
 import "./card-forge.css";
 
 type ForgeRoute = Extract<SiteRoute, { page: "forge" }>;
@@ -58,9 +59,8 @@ const NARROW_MEDIA = "(max-width: 860px), (max-width: 1000px) and (max-height: 5
 const LAYOUT_KEY = saveKey("paper-fu-forge-layout-v1");
 /** How many recipes the home lists before "All recipes". */
 const HOME_RECIPES = 3;
-/** The Forge's how-to, once a tour file for the Forge ships (content/tours, app/tour/tours.ts), and how it starts. */
-const FORGE_TOUR = TOURS.find((tour) => tour.surface === "forge") ?? null;
-const startForgeTour = FORGE_TOUR ? TOUR_STARTERS[FORGE_TOUR.id] ?? null : null;
+/** The Forge's how-to (content/tours/forge-first-card.json): the tour file for the Forge's surface. */
+const FORGE_TOUR = TOURS.find((tour) => tour.surface === "forge")!;
 
 /** Shrink an uploaded picture to the art box (640x480, cover) as a small data URL. */
 function pictureFrom(file: File): Promise<string> {
@@ -242,6 +242,8 @@ export function CardForgePage({ route }: { route: ForgeRoute }) {
   const [swapOut, setSwapOut] = useState<string | null>(null);
   const [onePage, setOnePage] = useState(readOnePage);
   const [justSaved, setJustSaved] = useState<string | null>(null);
+  /** The card this visit saved last: the how-to ends once it is saved (and says whether it is in the Market). */
+  const [made, setMade] = useState<string | null>(null);
   const [history, setHistory] = useState<History<Scene>>(emptyHistory);
   const [selected, setSelected] = useState<number | null>(null);
   const [removal, setRemoval] = useState<Removal | null>(null);
@@ -417,7 +419,7 @@ export function CardForgePage({ route }: { route: ForgeRoute }) {
    * The card's own screen then says where it went.
    */
   const save = async (asCopy = false) => {
-    if (!asCopy && unchanged && savedEntry && plan.kind !== "room" && plan.kind !== "swap") { openCard(savedEntry.uid); return; }
+    if (!asCopy && unchanged && savedEntry && plan.kind !== "room" && plan.kind !== "swap") { setMade(savedEntry.uid); openCard(savedEntry.uid); return; }
     const keepsPicture = !asCopy && savedEntry && design.picture === pictureRef(savedEntry.uid);
     const { binder: filed, entry, created } = saveDesign(binder, { ...design, picture: keepsPicture ? design.picture : null }, { openUid, asCopy, origin: desk.origin, now: new Date().toISOString(), random: cryptoRandom });
     let next = filed;
@@ -435,6 +437,7 @@ export function CardForgePage({ route }: { route: ForgeRoute }) {
     if (pictureResult === "lost") toast({ kind: "warning", title: `${design.name} saved`, message: "This browser would not store the picture, so the card was saved without it. Your scene shows instead.", duration: 5200 });
     else say(words);
     setJustSaved(entry.uid);
+    setMade(entry.uid);
     openCard(entry.uid);
   };
 
@@ -546,7 +549,6 @@ export function CardForgePage({ route }: { route: ForgeRoute }) {
 
   const draft: DraftOffer | null = pending ? { design: pending.desk.design, step: pending.desk.step ?? "type" }
     : draftWorthKeeping(draftRecord(desk, ""), binder) ? { design: desk.design, step: desk.step ?? "type" } : null;
-  const showMeHow = startForgeTour ? <button type="button" className="text-link forge-show-me-how" data-tour="forge-show-me-how" onClick={startForgeTour}>Show me how{draft ? " (the how-to tour)" : ""}</button> : null;
   const back = <button type="button" className="text-link forge-back" onClick={goHome}><span aria-hidden="true">‹ </span>Forge</button>;
   const goldHeader = (title: string, crumbs: string[], at: number) => <header className="forge-screen-head">
     <div className="forge-screen-bar">{back}<span className="forge-gold-chip"><span aria-hidden="true">★ </span>{goldStars(wallet.balance)}</span></div>
@@ -564,6 +566,13 @@ export function CardForgePage({ route }: { route: ForgeRoute }) {
     blocked: plan.kind === "swap" && !plan.out ? "Pick a card to swap out first, or just save it to My cards." : null,
     onSave: () => void save(),
   };
+  const madeEntry = made ? binder.designs.find((entry) => entry.uid === made) ?? null : null;
+  const howTo = useForgeHowTo(FORGE_TOUR, {
+    screen, step: screen === "build" ? routeStep : null, onePage, design, dest, plan, marketOpen: !blockedBy,
+    startLabel: startLabel(isReturning(binder, draft)), saveLabel: saveAction.label,
+    made: madeEntry ? { name: madeEntry.design.name, inMarket: activeFive(binder, slots.open).includes(madeEntry.uid) } : null,
+  });
+  const showMeHow = <button type="button" className="text-link forge-show-me-how" data-tour="forge-show-me-how" onClick={howTo.start}>Show me how{draft ? " (the how-to tour)" : ""}</button>;
   const artDesk = <ForgeArtDesk design={design} onScene={changeScene} onField={(key, value) => update({ [key]: value }, key === "picture" ? { ...auto, art: false } : auto)} onUpload={upload} selected={selected} onSelect={setSelected}
     undo={{ can: history.past.length > 0, run: () => stepHistory(undoEdit) }} redo={{ can: history.future.length > 0, run: () => stepHistory(redoEdit) }} />;
   const stepBodies: Record<ForgeStep, ReactNode> = {
@@ -577,7 +586,7 @@ export function CardForgePage({ route }: { route: ForgeRoute }) {
 
   const body = (() => {
     switch (screen) {
-      case "build": return <ForgeBuilder design={design} pictures={pictures} step={routeStep} reached={reached} onePage={onePage} narrow={narrow} title={savedEntry ? savedEntry.design.name : "New card"}
+      case "build": return <ForgeBuilder design={design} pictures={pictures} step={routeStep} reached={reached} onePage={howTo.onePage} narrow={narrow} title={savedEntry ? savedEntry.design.name : "New card"}
         steps={stepBodies} save={saveAction} pulse={pulse} fresh={fresh} say={say}
         onStep={(step) => goStep(step)} onOnePage={(on) => { setOnePage(on); writeOnePage(on); if (on) setReached(LAST_STEP); }} onClose={goHome} />;
       case "card": {
@@ -615,6 +624,8 @@ export function CardForgePage({ route }: { route: ForgeRoute }) {
   return <main className="page-shell shell forge-page" data-screen={screen} aria-label="Card Forge">
     {body}
     {swapFor && <ForgeFiveSwapSheet binder={binder} slots={slots} incoming={swapFor} onSwap={swapIn} onClose={() => setSwapFor(null)} />}
+    {screen === "home" && howTo.controls.view.status === "ended" && <TourOffer tour={FORGE_TOUR} onAccept={howTo.start} />}
+    <ForgeHowToOverlay tour={FORGE_TOUR} howTo={howTo} />
     <p className="sr-only" aria-live="polite">{announcement}</p>
     <p className="sr-only" role="status">{message}</p>
   </main>;

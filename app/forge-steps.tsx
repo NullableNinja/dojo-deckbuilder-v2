@@ -90,7 +90,7 @@ export function PowerStep({ design, onChange }: { design: ForgeDesign; onChange:
       </div>
       <small>{range.min} to {range.max}</small>
     </div>}
-    <PriceSlip design={design} tour="forge-price" />
+    <PriceSlip design={design} />
   </div>;
 }
 

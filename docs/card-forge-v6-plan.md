@@ -79,7 +79,7 @@ The same on phone and desktop. `tests/forge-flow.test.mjs` checks that the Forge
 | `forge-type` + `data-tour-value` Attack / Defense / Kata | The type choices |
 | `forge-zone` + value High / Mid / Low / Any | The zone choices |
 | `forge-power-plus`, `forge-power-minus` | The power stepper |
-| `forge-price` | The price slip on the Power step |
+| `forge-price` | The price meter, always on screen (the dock on a phone, under the live card from 861 px) |
 | `forge-effect` + value (effect id) | Each effect |
 | `forge-card` | The live card (the bench on a phone, the right-hand column on desktop) |
 | `forge-name` | The name field |
@@ -90,9 +90,41 @@ The same on phone and desktop. `tests/forge-flow.test.mjs` checks that the Forge
 | `forge-play` | Play a Quick Duel with it, on the saved card's screen |
 | `forge-recipe` + value (recipe id) | Each recipe row |
 
-## Next
+## The how-to: "How to build a card" (built Dec 11)
 
-- The tour itself: `content/tours/forge-first-card.json` from the study's script, a `forge` facts provider
-  (`screen`, `step` and the draft's facts, read from this page), its starter in `app/tour/tour-starters.ts` (which makes
-  Show me how appear), the `forge-resume` "Pick up the how-to" row, and the guide rotating between Alice, Bob, Dummy
-  and Formless as data (owner answer 4).
+The study's tour script (`forge-tour.md`) as data on the shared spotlight engine (docs/spotlight-tutorial-plan.md):
+
+- **The tour:** `content/tours/forge-first-card.json`. Ten steps from the Forge's home to a saved card in the Market:
+  Start my first card (or New card), what kind of card, Low then Next, + once, the price, Wet Floor then Next, your
+  card, the name then Next, Save and add to my Market, and "… is in the Market of your next Quick Duel" with Finish.
+  Optional steps appear only when needed: "Where it goes" (the player picked Just save it), "Make room" (every Forge
+  Five slot is full). When the Market cannot take the card (not ready, or the matches deal the Second Printing), the
+  tour saves it to My cards and its ending says so. Each do step moves on when the player does the real thing.
+- **The guide** is Alice, Bob, the Dummy or Formless, one per run in that order (owner answer 4): the tour file's
+  `guide` is a list, the engine's `guideFor` picks by the run count kept in `paper-fu-tours-v1` (`runs`), and each
+  guide's own words for the first and last steps and the outro are in the file (`say`, `outro`). Their portraits are
+  the Fundamentals examiners' (the actor packs). No code names a guide.
+- **Facts:** `app/tour/forge-tour-facts.ts` (pure): `screen`, `step`, `stepNumber`, `kind`, `zone`, `power`, `cost`
+  (the engine's price), `effects`, `offered`, `plan`, `dest`, `needSwap`, `marketOpen`, `startLabel`, `saveLabel`,
+  `saved`, `inMarket`, `name`. The page hands them in (`app/forge-how-to.tsx`); the overlay is the engine's.
+- **Where it starts:** the one-time offer on a first Forge visit (words in the tour file's `offer`; "I'll look around"
+  and Escape are remembered), Show me how on the Forge's home, and Settings → Play → Guided tours → Show me again.
+- **Skip, pause, resume:** Skip ends it and keeps the draft; Pause and Escape give the page back with a Resume chip at
+  the bottom (above the dock on a phone, clear of the builder's header); a player who wanders to another step or the
+  home sees "Go to step 3, Effect" and the tour carries on when they get there (Continue reopens the draft at its step).
+  While a step is up the builder shows its steps one at a time; One page comes back when the tour pauses or ends.
+- **Hook change:** `forge-price` is now the always-visible price meter (the dock on a phone, under the live card from
+  861 px), not the slip under the stepper, which a phone's dock covers.
+- **Engine additions (generic, tested in `tests/tour-script.test.mjs`):** a target's `value` (`data-tour-value`), a
+  step's `nextLabel`, a list of guides with their own words, the run count, Next on the last step completing the tour,
+  `useTour`'s `run` (Show me how restarts while the page is open), facts that may read whether the run is going, a
+  bottom place for the chip, and a read-only target below the fold scrolled into view.
+- **Tests:** `tests/forge-tour.test.mjs` plays the tour on a model of the Forge page built from its own pure modules:
+  the intended line (a Low, power 3 Attack with Wet Floor, 5 Focus, in the Forge Five and playable), the next run's
+  guide, and off-script lines (Just save it, a full Market, a Kata, a closed Market, a recipe, wandering home, pause at
+  every step, Skip at five steps with the draft kept, a reload). Every hook it lights is rendered by the Forge and every
+  value it names is on offer.
+- **Browser walk (Dec 11):** the built app in Playwright at 390 × 844 light and dark (and a dark, reduced-motion second
+  run with Bob), 360 × 780 dark, 820 × 1180 light and 1440 × 900 light: every step lit and ringed, the note never over
+  a lit control and inside the screen, no control under 44 px, no sideways scroll, no page errors, ending `completed`
+  with the card in the Market.

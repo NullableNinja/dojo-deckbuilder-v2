@@ -11,11 +11,11 @@ import { serializeRoute } from "./routing";
 /** A cost part as the slip says it: the type's own part reads "Every Attack adds". */
 const partLabel = (design: ForgeDesign, label: string) => (label === design.kind ? `Every ${design.kind} adds` : label);
 
-export function PriceSlip({ design, tour }: { design: ForgeDesign; tour?: string }) {
+export function PriceSlip({ design }: { design: ForgeDesign }) {
   const parts = costPartsOf(design);
   const cost = costOf(design);
   const alike = useMemo(() => pricedLike(design).filter((card) => card.fpCost === cost), [design, cost]);
-  return <figure className="forge-slip" data-tour={tour} aria-label={`Price to buy: ${cost} Focus, part by part`}>
+  return <figure className="forge-slip" aria-label={`Price to buy: ${cost} Focus, part by part`}>
     <figcaption className="forge-slip-head"><span>Price to buy: {cost} Focus</span><span className="forge-fair">Fair price</span></figcaption>
     <ol className="forge-slip-lines">{parts.map((part, index) => <li key={part.label}>
       <span>{partLabel(design, part.label)}</span><b>{formatFocus(part.value, index > 0)}</b>
