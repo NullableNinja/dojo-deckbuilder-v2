@@ -9,7 +9,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { DEMO as HAND_PLAN } from "./story-demo-plan.mjs";
-import { classicArcs } from "./story-classic-plan.mjs";
+import { classicArcs, hearingArc } from "./story-classic-plan.mjs";
 import { splitLine } from "../engine/story/lines.mjs";
 export { splitLine };
 
@@ -28,11 +28,17 @@ const CLASSIC = classicArcs(STORY, {
   backdrops: readdirSync(join(ROOT, "app/assets/locations/backdrops")).filter((name) => name.endsWith(".webp")).map((name) => name.replace(/\.webp$/, "")).sort(),
   titleCardFor: (number, node) => (existsSync(join(ROOT, "app/assets/story/campaigns", number, `${node}.webp`)) ? `campaigns/${number}/${node}` : null),
 });
+const HEARING = hearingArc(STORY, {
+  planned: new Map(HAND_PLAN.arcs.map((arc) => [arc.file.protagonistId, arc.id])),
+  backdrops: readdirSync(join(ROOT, "app/assets/locations/backdrops")).filter((name) => name.endsWith(".webp")).map((name) => name.replace(/\.webp$/, "")).sort(),
+  splitLine,
+});
+const ARCS = [...HAND_PLAN.arcs, ...CLASSIC, ...(HEARING ? [HEARING] : [])];
 const DEMO = {
   ...HAND_PLAN,
-  package: { ...HAND_PLAN.package, saga: { acts: STORY.acts.map((act) => act.id), arcs: [...HAND_PLAN.package.saga.arcs, ...CLASSIC.map((arc) => arc.id)] } },
+  package: { ...HAND_PLAN.package, saga: { acts: STORY.acts.map((act) => act.id), arcs: ARCS.map((arc) => arc.id) } },
   acts: STORY.acts.map((act) => act.id),
-  arcs: [...HAND_PLAN.arcs, ...CLASSIC],
+  arcs: ARCS,
 };
 
 // ---------- Script: v1 boxes into beats ----------
@@ -233,8 +239,8 @@ function chapterFile(spec, arc) {
     storyStops: stops,
     bouts: {
       fights: { count: 2, opponents: spec.fights, difficulty: arc.difficulty },
-      elite: { opponentId: spec.elite, ...(spec.eliteDifficulty ? { difficulty: spec.eliteDifficulty } : { difficultySteps: 1 }) },
-      boss: { opponentId: spec.boss, ...(spec.bossDifficulty ? { difficulty: spec.bossDifficulty } : {}), scene: `${spec.id}.vs`, onWin: `${spec.id}.won`, onLoss: `${spec.id}.lost` },
+      elite: { opponentId: spec.elite, ...(spec.eliteBoss ?? {}), ...(spec.eliteDifficulty ? { difficulty: spec.eliteDifficulty } : { difficultySteps: 1 }) },
+      boss: { opponentId: spec.boss, ...(spec.bossBoss ?? {}), ...(spec.bossDifficulty ? { difficulty: spec.bossDifficulty } : {}), scene: `${spec.id}.vs`, onWin: `${spec.id}.won`, onLoss: `${spec.id}.lost` },
       carbons: spec.fights,
     },
     // A chapter cut from the Classic boards has no events of its own yet: it draws from its act's pool and the global one.
@@ -310,7 +316,8 @@ function files() {
     for (const spec of arc.chapters) {
       put(`chapters/${spec.id}/chapter.json`, chapterFile(spec, arc));
       if (spec.status === "planned") continue;
-      put(`chapters/${spec.id}/script.json`, chapterScript(spec, sourceFor(spec)));
+      // A chapter the plan writes in full (the hearing) brings its own scenes; the others are cut from a Classic script.
+      put(`chapters/${spec.id}/script.json`, spec.script ? { scenes: spec.script } : chapterScript(spec, sourceFor(spec)));
       // A hand-authored board (`topology: "hand"`) is the designer's file: never generated, never overwritten.
       if (spec.board.topology !== "hand") put(`chapters/${spec.id}/board.json`, boardFor(spec));
     }

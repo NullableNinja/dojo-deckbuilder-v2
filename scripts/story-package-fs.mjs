@@ -88,6 +88,8 @@ export function loadRefs(root = ".") {
     fighters: new Set(cards.filter((card) => card.cardType === "Character").map((card) => card.catalogId)),
     speakers: new Set([...(archive.supportingCast ?? []).map((entry) => entry.id), ...readJson(join(root, "content/story/speakers.json")).speakers.map((entry) => entry.id)]),
     cards: new Set(loadSecondPrintingData(root).cards.map((card) => card.catalogId)),
+    // The Boss profiles a Boss fight may name (an act elite, the hearing's final bout): the ones the Second Printing deals.
+    bossProfiles: new Set(loadSecondPrintingData(root).cards.filter((card) => card.subtype === "Boss Profile").map((card) => card.catalogId)),
     canonEvents: new Map((canon.events ?? []).map((event) => [event.id, new Set([...(event.participants ?? []), ...(event.knownBy ?? [])])])),
     art: artIds(root),
     cardPools: new Set(Object.keys(loadCatalog(root).pools)),

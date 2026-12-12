@@ -16,8 +16,6 @@ const { loadBundle } = await import("../app/profile-bundle.ts");
 const { mergeSaves, syncOnce } = await import("../app/cloud-sync.ts");
 const { fileDailyResult, readDailyRecord } = await import("../app/daily-store.ts");
 const { duelEntries } = await import("../app/friend-store.ts");
-const { readStorySave, parseStorySave } = await import("../app/story-mode-store.ts");
-const { emptyStory, emptyStorySave } = await import("../app/story-mode.ts");
 const { workshopNow } = await import("../app/workshop-store.ts");
 const { emptyWorkshop } = await import("../app/workshop.ts");
 const { binderNow } = await import("../app/forge-binder-store.ts");
@@ -80,9 +78,10 @@ test("a Daily result that arrived from another device is not filed over by a sta
 
 test("every cached store reads the record a cloud merge just wrote", () => {
   fresh();
+  // The retired Classic boards' record (paper-fu-story-mode-v1) has no cached store any more: Story Mode reads it fresh
+  // each time it carries it in (app/saga-store.ts absorbV1).
   const stores = [
     { name: "paper-fu-postcards-v1", read: duelEntries, value: [{ id: "d1", names: ["A", "B"], fighters: ["a", "b"], mySeat: 0, code: "x", status: "your-move", winner: null, updatedAt: "2026-12-10T00:00:00Z" }] },
-    { name: "paper-fu-story-mode-v1", read: readStorySave, value: { ...emptyStorySave(), settings: { ...emptyStorySave().settings, length: "long" }, story: { ...emptyStory(), gratitude: ["w1"] } }, parse: (text) => parseStorySave(text) },
     { name: "paper-fu-forge-workshop-v1", read: workshopNow, value: { ...emptyWorkshop(), upgradesOn: false } },
     { name: "paper-fu-forge-v3", read: binderNow, value: { ...emptyBinder(), fiveOn: false } },
     { name: "paper-fu-forge-field-v1", read: ledgerNow, value: { v: 1, cards: {}, recorded: ["match-1"] } },

@@ -1,5 +1,5 @@
 // The Spare Uniform retry (owner decision, Dec 12): a knockout with a Spare Uniform packed puts the player back in at
-// half HP and the opponent keeps the damage dealt before the knockout, in the Corporate Ladder and Story Mode v1 (Story
+// half HP and the opponent keeps the damage dealt before the knockout, in the Corporate Ladder (Story
 // Mode v2's boss retry is tested with its engine in tests/story-engine.test.mjs). The retry bout starts the opponent on
 // the HP they had at the knockout, through the engine's seat positions; replays stay deterministic.
 import test from "node:test";
@@ -14,8 +14,6 @@ import { FIELD_TEST_KEY } from "../app/field-test-status.ts";
 import { resetSaveBackends, saveStorage, setSaveBackend } from "../app/save-store.ts";
 import { withEdition } from "../app/editions.ts";
 import { EngineSession } from "../app/engine-session.ts";
-import * as sm from "../app/story-mode.ts";
-import { CAMPAIGNS, STORY, campaignById } from "../app/story-mode-data.ts";
 
 const FIGHTER = "DDB-CHR-CORE-001";
 const AT = "2026-12-12T08:00:00Z";
@@ -94,73 +92,4 @@ test("Ladder on the mat: the filer reads the opponent's HP from the finished mat
     assert.equal(saved.bouts.at(-1).opponentHpAfter, 8);
     assert.equal(boutSetup(saved).position.seats[1].hp, 8);
   } finally { resetSaveBackends(); }
-});
-
-// ---------- Story Mode v1 ----------
-
-const RUN_FIGHTER = "DDB-CHR-CORE-005";
-const ACTS = ["I", "II", "III", "IV", "V", "VI"];
-function factsFrom(nodes = []) {
-  const won = new Set(nodes);
-  return {
-    won: (node) => won.has(node),
-    complete: (id) => { const campaign = campaignById(id); return Boolean(campaign) && campaign.chapters.every((chapter) => won.has(chapter.nodeId)); },
-    fundamentalsPassed: true,
-    junior: (id) => id === STORY.carbons.neverFighters[0],
-  };
-}
-const actsBefore = (act) => CAMPAIGNS.filter((campaign) => ACTS.indexOf(campaign.act) < ACTS.indexOf(act)).flatMap((campaign) => campaign.chapters.map((chapter) => chapter.nodeId));
-const chaptersOf = (...ids) => ids.flatMap((id) => campaignById(id).chapters.map((chapter) => chapter.nodeId));
-
-function storyAt(kind, facts, { page } = {}) {
-  const run = sm.newStoryRun({ act: "I", fighterId: RUN_FIGHTER, seed: 42, page }, sm.emptyStorySave(), facts);
-  const space = sm.allSpaces(run.board).find((entry) => entry.kind === kind);
-  return { ...sm.placePeg(run, space.id, sm.emptyStory(), facts), spares: 1 };
-}
-
-test("Story Mode v1: a Spare Uniform retry starts the Carbon on its HP at the knockout", () => {
-  const facts = factsFrom([...actsBefore("I"), ...chaptersOf("DDB-CHR-CORE-001")]);
-  const run = storyAt("elite", facts);
-  const first = sm.encounterSetup(run, facts);
-  const full = first.position.seats[1].maxHp;
-  assert.equal(first.position.seats[1].hp, full);
-  const filed = sm.recordStoryBout(run, sm.emptyStory(), facts, { key: first.event.id, attempt: 0, won: false, hpAfter: 0, opponentHpAfter: 5 });
-  assert.equal(filed.run.pending.attempt, 1);
-  assert.equal(filed.run.hp, Math.ceil(run.maxHp / 2));
-  assert.match(filed.run.notice.text, /still hurt/);
-  const retry = sm.encounterSetup(filed.run, facts);
-  assert.deepEqual(retry.position.seats[1], { maxHp: full, hp: 5 }, "the retry's opponent HP is their HP at the knockout");
-  assert.notEqual(retry.seed, first.seed, "each attempt keeps its own seed, as before");
-  // Filed from the mat's note: the opponent's seat is read from the finished game.
-  const noted = sm.fileNotedBout(run, sm.emptyStory(), facts, (key) => (key === first.event.id ? { winner: 1, human: 0, seats: [{ hp: 0 }, { hp: 3 }] } : null));
-  assert.equal(sm.encounterSetup(noted.run, facts).position.seats[1].hp, 3);
-});
-
-test("Story Mode v1: the Care Package rules for a retry still hold alongside the carried HP (decision 230)", () => {
-  const facts = factsFrom([...actsBefore("I"), ...chaptersOf("DDB-CHR-CORE-001")]);
-  const run = storyAt("elite", facts);
-  assert.equal(sm.carePackageOffered(run), false, "the first try of a fresh run is not offered one");
-  const setup = sm.encounterSetup(run, facts);
-  const retry = sm.recordStoryBout(run, sm.emptyStory(), facts, { key: setup.event.id, attempt: 0, won: false, hpAfter: 0, opponentHpAfter: 6 });
-  assert.equal(sm.carePackageOffered(retry.run), true, "the Spare Uniform retry offers it");
-  assert.equal(sm.carePackageAccepted(retry.run), false, "default no");
-  assert.equal(sm.encounterSetup(retry.run, facts).position.seats[1].hp, 6);
-  const taken = sm.encounterSetup(sm.acceptCarePackage(retry.run), facts);
-  assert.equal(taken.carePackage, true, "one tap packs it for the retry");
-  assert.equal(taken.position.seats[1].hp, 6, "and the opponent still keeps the damage");
-});
-
-test("Story Mode v1: an act elite's Boss Blitz retry starts the Boss on its HP at the knockout", () => {
-  const facts = factsFrom([...actsBefore("I"), ...chaptersOf("DDB-CHR-CORE-001"), "006-chapter-1", "006-chapter-2"]);
-  const run = storyAt("act-elite", facts, { page: "DDB-CHR-CORE-006" });
-  const corner = sm.cornerFor(run, facts);
-  const first = sm.eliteSetup(run, corner);
-  assert.equal(first.position.seats.length, 1, "a first try leaves the Boss at its stage's HP");
-  const filed = sm.recordStoryBout(run, sm.emptyStory(), facts, { key: first.event.id, attempt: 0, won: false, hpAfter: 0, opponentHpAfter: 11 });
-  const retry = sm.eliteSetup(filed.run, corner);
-  assert.deepEqual(retry.position.seats[1], { hp: 11 });
-  const session = new EngineSession({ mode: "dojo-drama", seed: retry.seed, fighters: [corner[0]], rosters: [corner], humanSeats: [0], bossProfiles: retry.bossProfiles, bossStages: retry.bossStages, encounters: retry.encounters, position: retry.position, table: { cardPool: null } });
-  const boss = session.game.players.find((seat) => seat.isBoss);
-  assert.equal(boss.hp, 11, "the engine seats the Boss on the carried HP");
-  assert.ok(boss.maxHp > 11);
 });

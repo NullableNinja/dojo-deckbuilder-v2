@@ -78,7 +78,40 @@
       "difficulty": "master"
     },
     "elite": {
-      "opponentId": "DDB-CHR-CORE-003",
+      "opponentId": "DDB-BPR-CORE-001",
+      "bossProfileId": "DDB-BPR-CORE-001",
+      "stage": "mini-boss",
+      "encounter": {
+        "id": "story-v-archive",
+        "title": "The Archive, Now Upright",
+        "phases": [
+          {
+            "id": "withheld",
+            "name": "Records Withheld",
+            "intents": [
+              {
+                "id": "press",
+                "name": "Pressing",
+                "telegraph": "Winds up."
+              }
+            ]
+          },
+          {
+            "id": "burn-panic",
+            "name": "Burn Panic",
+            "at": {
+              "hpFractionAtMost": 0.5
+            },
+            "intents": [
+              {
+                "id": "press",
+                "name": "Pressing",
+                "telegraph": "Winds up."
+              }
+            ]
+          }
+        ]
+      },
       "difficultySteps": 1
     },
     "boss": {

@@ -78,7 +78,40 @@
       "difficulty": "student"
     },
     "elite": {
-      "opponentId": "DDB-CHR-CORE-037",
+      "opponentId": "DDB-BPR-CORE-008",
+      "bossProfileId": "DDB-BPR-CORE-008",
+      "stage": "mini-boss",
+      "encounter": {
+        "id": "story-ii-sister-cinder",
+        "title": "Sister Cinder",
+        "phases": [
+          {
+            "id": "objection",
+            "name": "Objection",
+            "intents": [
+              {
+                "id": "press",
+                "name": "Pressing",
+                "telegraph": "Winds up."
+              }
+            ]
+          },
+          {
+            "id": "on-fire",
+            "name": "On Fire",
+            "at": {
+              "hpFractionAtMost": 0.5
+            },
+            "intents": [
+              {
+                "id": "press",
+                "name": "Pressing",
+                "telegraph": "Winds up."
+              }
+            ]
+          }
+        ]
+      },
       "difficultySteps": 1
     },
     "boss": {
