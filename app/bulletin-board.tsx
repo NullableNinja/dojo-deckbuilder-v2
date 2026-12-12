@@ -11,6 +11,7 @@ import { launchKata } from "./kata-launch.ts";
 import { OFFERS_AUTO, queueLaunch } from "./launch-queue.ts";
 import { matchTable } from "./match-edition";
 import { navigate } from "./routing";
+import { useModeAccess } from "./mode-gate";
 import { useState } from "react";
 import { markBulletinRead, pinnedBulletins } from "./world-state.ts";
 
@@ -27,7 +28,10 @@ export function BulletinBoard() {
   const you = FIGHTERS[board.fighterIndex];
   const them = FIGHTERS[board.opponentIndex];
   const featured = FIGHTERS[(board.fighterIndex + board.problemIndex + 7) % FIGHTERS.length];
-  const problem = KATA_POOL[board.problemIndex];
+  // A notice that leads into a mode the player has not opened yet is left off the board (app/mode-reveal.tsx).
+  const access = useModeAccess();
+  const problem = access.forMode("kata")?.open === false ? undefined : KATA_POOL[board.problemIndex];
+  const filesOpen = access.forMode("personnel")?.open !== false;
   const rivalry = rivalries[board.rivalryIndex];
   // A Story Mode World Change pins its Bulletin here until it is read (framework §1.3, home.pin).
   const [pinned, setPinned] = useState(() => pinnedBulletins() as { id: string; headline: string; body: string }[]);
@@ -70,7 +74,7 @@ export function BulletinBoard() {
         <img src={fighterIllustrationUrl(featured)} alt="" loading="lazy" />
         <h3>{featured.name}</h3>
         {featured.flavorText && <p>“{featured.flavorText}”</p>}
-        <button type="button" className="button ghost" onClick={() => navigate({ page: "personnel", fighterId: featured.catalogId })}>Read their file</button>
+        {filesOpen && <button type="button" className="button ghost" onClick={() => navigate({ page: "personnel", fighterId: featured.catalogId })}>Read their file</button>}
       </article>}
       {rivalry && <article className="bulletin-notice bulletin-notice--rivalry">
         <i className="bulletin-pin" aria-hidden="true" />

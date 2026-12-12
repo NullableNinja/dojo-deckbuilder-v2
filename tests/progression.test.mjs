@@ -344,16 +344,16 @@ test("the curve: typical play with time away reaches each anchor level near the 
 test("a player below a mode's level is never offered a plain link into it after a match, in the Field Agent menu or on Home", () => {
   const source = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
   assert.match(source("../app/career-payroll.tsx"), /modeIsOpen\("collection"\) && <button[^>]*>[^]*?See your Collection/, "the payroll slip hides a sealed Collection");
-  // The Field Agent menu became the ID card (docs/design/nav-shell/plan.md, M5): its Packs button wears the Collection's
-  // seal instead of linking to a sealed page.
-  assert.match(source("../app/agent-card.tsx"), /packs\.sealedAt !== null\s*\? <button type="button" className="is-sealed"/, "the ID card seals Packs");
-  assert.match(source("../app/companion-app.tsx"), /packsSealedAt=\{packsLockedAt\(\)\}/, "from the Collection's lock");
+  // The Field Agent menu became the ID card (docs/design/nav-shell/plan.md, M5): while the Collection is closed it has
+  // no Packs button at all (the owner, Dec 12: closed modes are never shown; they arrive with the unlock reveal).
+  assert.match(source("../app/agent-card.tsx"), /\{packs && <button type="button" onClick=\{props\.onPacks\}>/, "the ID card shows Packs only when open");
+  assert.match(source("../app/companion-app.tsx"), /packsOpen=\{packsLockedAt\(\) === null\}/, "from the Collection's lock");
   const shell = source("../app/companion-app.tsx");
   // Replays and Personnel Files moved from the Field Agent menu to the Desk (docs/design/nav-shell/plan.md, M4): the
-  // menu no longer links to them, and the Desk shows a sealed mode as a sealed tile or chip, never a plain link.
+  // menu no longer links to them, and the Desk leaves a closed mode out altogether.
   for (const page of ["replay", "personnel"]) assert.doesNotMatch(shell, new RegExp(`goTo\\("${page}"\\)`), `the Field Agent menu has no plain link to ${page}`);
   assert.match(shell, /const sealOf = useCallback\(\(place: Place\) => \{ const lock = place\.mode \? modeAccessNow\.forMode\(place\.mode\) : null; return lock && !lock\.open/, "the Desk reads each place's seal");
-  assert.match(source("../app/desk.tsx"), /content\.open\.map\(\(place\) => tile\(/, "the Desk links only to open places; sealed ones are tiles that open the envelope");
-  assert.match(shell, /Fight a friend<LockSeal access=\{access\.forPage\("duel"\)\} \/>/, "Home's Fight a friend wears its seal");
-  assert.match(source("../app/home-card-of-the-day.tsx"), /Browse the Card Library<LockSeal access=\{library\} \/>/, "the Card of the Day's Library link wears its seal");
+  assert.match(source("../app/desk.tsx"), /content\.open\.map\(\(place\) => tile\(/, "the Desk links only to open places");
+  assert.match(shell, /\{access\.forPage\("duel"\)\?\.open !== false && <button type="button" className="button ghost" onClick=\{\(\) => navigate\(\{ page: "duel" \}\)\}>Fight a friend<\/button>\}/, "Home's Fight a friend appears only once it is open");
+  assert.match(source("../app/home-card-of-the-day.tsx"), /\{libraryOpen && <button type="button" className="button ghost" onClick=\{onBrowse\}>Browse the Card Library<\/button>\}/, "the Card of the Day's Library link appears only once it is open");
 });

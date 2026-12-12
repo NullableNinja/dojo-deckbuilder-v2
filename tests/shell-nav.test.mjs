@@ -148,6 +148,6 @@ test("closing the Desk puts focus back on a control at once, on the rail as on t
 test("Escape closes the Desk wherever focus is, but never under a sheet or dialog open above it", () => {
   const desk = read("app/desk.tsx");
   assert.match(desk, /window\.addEventListener\("keydown", listen\)/, "listens on the window, not only inside the Desk");
-  assert.match(desk, /sealedPlace \|\| document\.querySelector\("dialog\[open\]"\)\) return;/, "a sealed envelope or another dialog handles its own Escape");
+  assert.match(desk, /event\.defaultPrevented \|\| document\.querySelector\("dialog\[open\]"\)\) return;/, "a sheet or dialog above it handles its own Escape");
   assert.doesNotMatch(desk, /onKeyDown=\{onKeyDown\}/);
 });
