@@ -140,6 +140,10 @@ body:has(main.forge-page) { --pf-tour-chip-lift: calc(var(--pf-thumb-bar-space, 
 .forge-gold-label { color: var(--pf-muted); font: 800 11px/1.2 var(--pf-mono); letter-spacing: .1em; text-transform: uppercase; }
 [data-improved] .forge-gold-label { color: var(--pf-brass-text); }
 .forge-gold-arrow { color: var(--pf-brass-text); font: 400 28px/1 var(--pf-display); }
+/* The printed and improved faces of the card (app/forge-gold-stars.tsx RefineFaces): side by side on every width. */
+.forge-gold-faces { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px; max-width: 400px; }
+.forge-gold-faces .pf-face { width: 100%; }
+.forge-gold-faces .forge-gold-arrow { rotate: none; }
 .forge-gold-actions { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; }
 .forge-gold-spend { gap: 10px; min-height: 52px; color: var(--pf-ink); background: var(--pf-brass-soft); border: 2px solid var(--pf-brass); box-shadow: 4px 5px 0 var(--pf-brass); font: 400 19px/1.1 var(--pf-display); text-transform: uppercase; }
 .forge-gold-spend small { font: 800 11px/1.2 var(--pf-mono); }
@@ -440,6 +444,11 @@ body:has(main.forge-page) { --pf-tour-chip-lift: calc(var(--pf-thumb-bar-space, 
 .forge-props { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
 .forge-props button { display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; min-height: 44px; padding: 2px; background: var(--pf-surface); border: 1.5px solid var(--pf-line); border-radius: var(--pf-radius-small); cursor: pointer; }
 .forge-props button:hover:not(:disabled) { border-color: var(--pf-action); }
+/* Each prop is named under its picture: the name was a hover tooltip only, which a phone never shows (mobile audit
+   collection-14). */
+.forge-props button { aspect-ratio: auto; gap: 2px; padding: 4px 2px; }
+.forge-props button img { width: 100%; height: 40px; object-fit: contain; }
+.forge-props button small { max-width: 100%; overflow: hidden; color: var(--pf-ink-soft); font: 600 12px/1.2 var(--pf-sans); text-overflow: ellipsis; white-space: nowrap; }
 .forge-props button:disabled { opacity: .45; cursor: not-allowed; }
 .forge-props img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
 .forge-page .forge-check { display: flex; align-items: center; gap: 10px; min-height: 44px; }

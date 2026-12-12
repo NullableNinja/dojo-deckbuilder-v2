@@ -23,7 +23,8 @@
 .sp-count { margin: 8px 0 16px; color: var(--pf-muted); font-size: 13px; }
 .sp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 28px 24px; margin: 0; padding: 16px 0 0; list-style: none; }
 .sp-tile { display: block; width: 100%; padding: 0; color: inherit; background: none; border: 0; border-radius: 12px; cursor: pointer; text-align: left; transition: transform .18s ease; }
-.sp-tile:hover { transform: translateY(-4px) rotate(-.4deg); }
+/* The lift is for a pointer that hovers: on a touch screen it stuck after a tap (mobile audit collection-14). */
+@media (hover: hover) { .sp-tile:hover { transform: translateY(-4px) rotate(-.4deg); } }
 .sp-more { display: flex; justify-content: center; margin-top: 28px; }
 
 .sp-detail-note { color: var(--pf-muted); font-size: 13px; }
