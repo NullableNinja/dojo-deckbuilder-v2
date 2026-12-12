@@ -72,6 +72,8 @@ export function matchReceipt(session: EngineSession, { auto = false }: { auto?: 
     table: isTestBench(setup.table) ? "open-dojo" : auto ? "auto-battle" : setup.career || setup.table?.cardPool || eventPays(setup.event?.kind) ? "vs-bots" : "open-dojo",
     played: auto ? {} : cardsPlayed(session, humans[0] ?? 0),
     ...(setup.event?.kind ? { event: setup.event.kind } : {}),
+    // A story chapter's bout names its chapter, and whether winning it finishes the chapter (earnRules.storyReplay).
+    ...(setup.event?.chapter ? { chapter: setup.event.chapter, ...(setup.event.finishes ? { finishes: true } : {}), ...(setup.event.finishedBefore ? { finishedBefore: setup.event.finishedBefore } : {}) } : {}),
     // A Care Package match pays like any other; the receipt only notes it, so it never counts as a clean win.
     ...(carePackageUsed(setup) ? { assist: CARE_PACKAGE } : {}),
     ...(control ? { control } : {}),

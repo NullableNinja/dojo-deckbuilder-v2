@@ -27,6 +27,7 @@ import {
 } from "./saga-store";
 import type { RunAction, RunEnv, RunState } from "./saga-view.ts";
 import { NightShift } from "./saga-night";
+import { replayMeritLine } from "./replay-merit";
 import "./saga.css";
 
 const SagaWatch = lazyWithRetry(() => import("./saga-watch"));
@@ -96,6 +97,8 @@ function shelfOf(env: RunEnv, saga: Saga): SagaShelf {
     keepsake: (arcId) => ({ deskItem: arcs[arcId]?.keepsake ?? null, card: arcs[arcId]?.card ?? null }),
     stamp: (chapterId) => chapterStamp(saga, chapterId),
     world: ((saga as { world?: { bulletins?: Bulletin[] } }).world?.bulletins ?? []),
+    // A won chapter's bouts pay a replay's share of Merit (earnRules.storyReplay); the card says so.
+    replay: (chapterId) => replayMeritLine("saga", chapterId, 1),
   };
 }
 

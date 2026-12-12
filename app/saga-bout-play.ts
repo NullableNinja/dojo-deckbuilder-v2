@@ -6,10 +6,12 @@
 import { difficultyPolicy } from "../engine/difficulty.mjs";
 import { EngineSession, type BotPolicy, type EngineGame, type TableOptions } from "./engine-session.ts";
 import type { ReelEvent } from "./bout-reel";
+import { boutChapter } from "./saga-chapter.ts";
+export { boutChapter };
 import type { MatchReceipt } from "./career.ts";
 
 /** The engine's bout setup, as far as playing it reads it. */
-export type BoutToPlay = { protagonistId: string; opponentId: string; difficulty: string; seed: number; seats: Record<string, unknown>[] };
+export type BoutToPlay = { protagonistId: string; opponentId: string; difficulty: string; seed: number; seats: Record<string, unknown>[]; kind?: string; chapterId?: string; chapterWon?: boolean };
 /** `opponentHpAfter`: the opponent's HP at the end (a boss retry on a Spare Uniform starts the boss there). */
 export type BoutOutcome = { won: boolean; hpAfter: number; opponentHpAfter: number };
 
@@ -26,7 +28,7 @@ function seatPolicy(mine: BotPolicy, theirs: BotPolicy): BotPolicy {
 }
 
 /** A bout ready to play: the session with the computer on both seats, and its game. */
-export function sagaBoutSession(bout: BoutToPlay, table: TableOptions, event?: { kind: string; id: string }) {
+export function sagaBoutSession(bout: BoutToPlay, table: TableOptions, event?: { kind: string; id: string; chapter?: string; finishes?: boolean; finishedBefore?: number }) {
   const policy = seatPolicy(difficultyPolicy("master") as BotPolicy, difficultyPolicy(bout.difficulty) as BotPolicy);
   const session = new EngineSession({
     mode: "quick-duel", seed: bout.seed, fighters: [bout.protagonistId, bout.opponentId], humanSeats: [], rulesVersion: "saga-bout",
@@ -63,15 +65,36 @@ export type AutoReceipt = Omit<MatchReceipt, "day" | "at">;
  * how it was played. Story Mode's event kind is exempt from the Timesheet (earnRules.timesheet.exempt), so nothing is
  * charged. Its id is the mat's (career.ts matchIdFor), so one bout never pays twice. No career code: it runs in a worker.
  */
-export function autoReceipt(session: EngineSession, game: EngineGame, how: AutoHow): AutoReceipt | null {
+export function autoReceipt(session: EngineSession, game: EngineGame, how: AutoHow, watch: WatchRecord = {}): AutoReceipt | null {
   if (game.winner === null) return null;
   const { setup } = session;
   const turns = Math.max(1, session.turnSplit(0).turns);
+  // The story chapter it belongs to (earnRules.storyReplay), as the session's event names it.
+  const chapter = setup.event?.chapter ? { chapter: setup.event.chapter, ...(setup.event.finishes ? { finishes: true } : {}), ...(setup.event.finishedBefore ? { finishedBefore: setup.event.finishedBefore } : {}) } : {};
+  return { ...receiptOf(setup, game), ...chapter, control: controlFor(turns, how, watch) };
+}
+
+/**
+ * How a watched bout was watched (SM2-135 meets decision 268): the fastest Ringside speed it ran at, and the share of
+ * its beats skipped past. Step and 1x count as 1x.
+ */
+export type WatchRecord = { speed?: number; skippedShare?: number };
+
+/** The receipt's turn split: Quick-file is every turn unwatched; Watch is watched at its speed, a skipped share unwatched. */
+export function controlFor(turns: number, how: AutoHow, { speed = 1, skippedShare = 0 }: WatchRecord = {}) {
+  if (how === "quick") return { turns, autoTurns: turns, unwatchedTurns: turns };
+  const unwatchedTurns = Math.min(turns, Math.round(turns * Math.max(0, skippedShare)));
+  const watched = turns - unwatchedTurns;
+  const rate = Math.floor(speed);
+  return { turns, autoTurns: turns, ...(unwatchedTurns ? { unwatchedTurns } : {}), ...(rate > 1 && watched ? { watchedSpeeds: { [rate]: watched } } : {}) };
+}
+
+/** The receipt's facts about the bout itself. */
+function receiptOf(setup: EngineSession["setup"], game: EngineGame) {
   return {
     matchId: `${setup.mode}:${setup.seed}:${setup.fighters.join("+")}`,
     mode: setup.mode, table: "vs-bots", played: {}, event: SAGA_EVENT,
-    control: { turns, autoTurns: turns, ...(how === "quick" ? { unwatchedTurns: turns } : {}) },
-    result: game.winner === 0 ? "win" : "loss", rounds: game.round, difficulty: setup.difficulty,
+    result: (game.winner === 0 ? "win" : "loss") as "win" | "loss", rounds: game.round, difficulty: setup.difficulty,
     promotions: game.events.filter((event) => event.type === "promotion" && Number(event.player) === 0).length,
     opponents: 1,
   };
@@ -79,7 +102,7 @@ export function autoReceipt(session: EngineSession, game: EngineGame, how: AutoH
 
 /** Quick-file: the bout played from its own seed, its result, and its receipt (unwatched). */
 export function quickFileSagaBout(bout: BoutToPlay, table: TableOptions): BoutOutcome & { receipt: AutoReceipt | null } {
-  const { session, game } = sagaBoutSession(bout, table);
+  const { session, game } = sagaBoutSession(bout, table, { kind: SAGA_EVENT, id: `quick:${bout.seed}`, ...boutChapter(bout) });
   playToEnd(session, game);
   return { ...outcomeOf(game), receipt: autoReceipt(session, game, "quick") };
 }
