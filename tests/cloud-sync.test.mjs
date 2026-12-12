@@ -7,7 +7,7 @@ import { readFileSync } from "node:fs";
 import { crc32, economy, parseStoredRecord } from "../app/career.ts";
 import { CLOUD_SAVE_LIMIT, cloudSaveOf, isCloudSave, mergeSaves, syncOnce } from "../app/cloud-sync.ts";
 import { readCloudConfig, withoutTokenFragment } from "../app/cloud-config.ts";
-import { createSupabaseCloud } from "../app/cloud-supabase.ts";
+import { createSupabaseCloud, failureOf } from "../app/cloud-supabase.ts";
 import { exportableRecords, saveKey } from "../app/save-store.ts";
 import { databaseRefusal } from "./fixtures/cloud-database.mjs";
 
@@ -332,4 +332,44 @@ test("a failed or mismatched account read keeps the session as it was, and says 
   storage.set(saveKey("cloud-session-v1"), JSON.stringify({ accessToken: "access", refreshToken: "refresh", expiresAt: 1_000_000 + 3_600_000, userId: USER, email: null, provider: "google" }));
   await cloud.identity();
   assert.deepEqual(warnings, [], "a good read says nothing");
+});
+
+// ---------- Bug hunt 7: what a sync says when the account, not the network, is the problem ----------
+
+const keptSession = (storage) => storage.set(saveKey("cloud-session-v1"), JSON.stringify({ accessToken: "access", refreshToken: "refresh", expiresAt: 1_000_000 + 3_600_000, userId: USER, email: null, provider: "google" }));
+
+test("a rejected token or a session gone during sync reads as signed out, never as 'No connection'", async () => {
+  const { cloud, storage } = client({ "/rest/v1/player_saves": () => ({ status: 401, body: { message: "JWT expired" } }) });
+  keptSession(storage);
+  const phone = device({ "paper-fu-theme": "dark" });
+  assert.equal((await syncOnce(cloud.backend, phone)).status, "signed-out", "a 401 on the download");
+  storage.delete(saveKey("cloud-session-v1"));
+  assert.equal((await syncOnce(cloud.backend, phone)).status, "signed-out", "no session left to sync with");
+  const noNetwork = client({});
+  keptSession(noNetwork.storage);
+  const unreachable = { load: async () => { throw new TypeError("Failed to fetch"); }, store: async () => assert.fail("no upload") };
+  assert.equal((await syncOnce(unreachable, phone)).status, "offline", "a plain network failure is still offline");
+});
+
+test("a cloud row this build cannot read is overwritten at its revision, not inserted again and again", async () => {
+  const methods = [];
+  const unreadable = { format: "paper-fu-profile", version: 1, keys: {} }; // no savedAt: the database allows it
+  const { cloud, storage } = client({ "/rest/v1/player_saves": (url, init) => {
+    methods.push(init.method);
+    if (init.method === "GET") return { status: 200, body: [{ save: unreadable, revision: 7, updated_at: "then" }] };
+    if (init.method === "POST") return { status: 409, body: { code: "23505", message: "duplicate key value violates unique constraint" } };
+    assert.match(url, /revision=eq\.7/);
+    return { status: 200, body: [{ save: JSON.parse(init.body).save, revision: 8, updated_at: "now" }] };
+  } });
+  keptSession(storage);
+  const result = await syncOnce(cloud.backend, device({ "paper-fu-theme": "dark" }));
+  assert.equal(result.status, "synced");
+  assert.equal(result.revision, 8);
+  assert.deepEqual(methods, ["GET", "PATCH"]);
+});
+
+test("an insert refused because the account is gone reads as signed out; only a duplicate row is a conflict", () => {
+  const deleted = JSON.stringify({ code: "23503", message: "insert or update on table \"player_saves\" violates foreign key constraint \"player_saves_user_id_fkey\"" });
+  assert.deepEqual(failureOf(409, deleted), { ok: false, reason: "signed-out" });
+  assert.deepEqual(failureOf(409, JSON.stringify({ code: "23505", message: "duplicate key value violates unique constraint" })), { ok: false, reason: "conflict" });
 });

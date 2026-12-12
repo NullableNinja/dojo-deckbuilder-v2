@@ -79,3 +79,12 @@ test("a merged sign-in opens the card on Welcome back after the reload, once", (
   assert.match(source("app/companion-app.tsx"), /onCloudArrival\(\(arrival\) => openCard\("back", arrival\)\)/);
   assert.match(source("app/save-manifest.ts"), /"cloud-arrival"/);
 });
+
+test("'Load this save?' takes focus when it opens and hands it back on Cancel", () => {
+  const saves = source("app/profile-save.tsx");
+  assert.match(saves, /<div ref=\{confirm\} tabIndex=\{-1\} className="save-confirm" role="alertdialog"/, "the dialog can hold focus");
+  assert.match(saves, /useEffect\(\(\) => \{\n\s+if \(!pending\) return;\n\s+opener\.current = document\.activeElement as HTMLElement \| null;\n\s+confirm\.current\?\.focus\(\);/, "focused when a save is waiting");
+  assert.match(saves, /const cancel = \(\) => \{ setPending\(null\); opener\.current\?\.focus\(\); \};/);
+  assert.match(saves, /onClick=\{cancel\}/);
+  assert.match(source("app/profile-save.css"), /\.save-confirm:focus-visible/);
+});

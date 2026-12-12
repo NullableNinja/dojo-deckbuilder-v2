@@ -147,6 +147,8 @@ export function isExported(name: string) {
   if (spec) return EXPORTED.has(spec.policy);
   return recordSpec(name, "visit") === null; // a visit record written to the device by an older build stays behind
 }
+/** Records that belong to the signed-in account: they leave the device when the account signs out. */
+export const ACCOUNT_ONLY_RECORDS = SAVE_RECORDS.filter((spec) => spec.policy === "account").map((spec) => spec.name);
 export const isHeavy = (name: string) => Boolean(recordSpec(name)?.heavy);
 
 /**
