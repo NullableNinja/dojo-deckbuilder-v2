@@ -122,7 +122,8 @@ function ResultSheetPage({ game, session, human, saved, filed, friendly = false,
   const returnTo = eventReturn(kind);
   const view = resultView({
     kind, eventName: eventLabel(kind), returnTo, won, friendly, allAuto,
-    comic: Boolean(story), sensei: hasReview, replay: Boolean(onWatch || code), round: game.round, opponent: them.character.name, caseNo: caseNumber(matchId),
+    // The K.O. Poster is drawn for two fighters (app/ko-comic.tsx): a Free-for-All has no poster tile.
+    comic: Boolean(story) && game.players.length === 2, sensei: hasReview, replay: Boolean(onWatch || code), round: game.round, opponent: them.character.name, caseNo: caseNumber(matchId),
   });
   const [claimed, setClaimed] = useState<ClaimedPrimary | null>(null);
   // A verdict's own pay (a Job Board fee, a Quarterly Review milestone), folded into the one receipt.
@@ -253,7 +254,7 @@ function ResultSheetPage({ game, session, human, saved, filed, friendly = false,
     {sheet === "sensei" && saved && <ResultSheet kind="sensei" eyebrow="Sensei's Review" title="Notes on your play" onClose={close}>
       <SenseiReviewPanel saved={saved} />
     </ResultSheet>}
-    {sheet === "comic" && story && <TopLayer rank={LAYER.sheet}><KoComic game={game} story={story} still={still} onDone={close} saved={saved} human={human} mode={eventLabel(kind) ?? "Quick Duel"} auto={split.autoTurns > 0} onWatch={onWatch ? () => { close(); onWatch(); } : undefined} /></TopLayer>}
+    {sheet === "comic" && story && game.players.length === 2 && <TopLayer rank={LAYER.sheet}><KoComic game={game} story={story} still={still} onDone={close} saved={saved} human={human} mode={eventLabel(kind) ?? "Quick Duel"} auto={split.autoTurns > 0} onWatch={onWatch ? () => { close(); onWatch(); } : undefined} /></TopLayer>}
   </TopLayer>;
 }
 

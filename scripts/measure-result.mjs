@@ -151,7 +151,7 @@ try {
         await page.waitForSelector(".mr-paper", { timeout: 20000 });
         await page.waitForTimeout(900);
         const key = `${name}-${width}-${theme}`;
-        const facts = { ...seed, ...(await measure(page)), errors };
+        const facts = { ...seed, ...(await measure(page)), errors: [...errors] };
         report[key] = facts;
         await page.screenshot({ path: join(OUT, `${key}.png`) });
         if (width === 390) await page.screenshot({ path: join(OUT, `${key}-full.png`), fullPage: true });
@@ -174,6 +174,7 @@ try {
           const back = await page.evaluate(() => Boolean(document.querySelector(".mr-paper")) && !document.querySelector(".mr-sheet, .ko-comic"));
           if (!back) failures.push(`${key}: Escape left the ${sheet} sheet open`);
         }
+        if (errors.length > facts.errors.length) failures.push(`${key}: page errors after the sheets ${errors.slice(facts.errors.length).join("; ")}`);
       } catch (error) {
         failures.push(`${name}-${width}-${theme}: ${String(error).slice(0, 160)}`);
       }

@@ -220,3 +220,9 @@ test("the Instant Replay opened from a result leads back to it", () => {
   assert.match(replay, /openFinishedResult\(backTo\)/, "the way back reopens the finished save, as the Auto card does: no beat, nothing paid twice");
   assert.match(read("app/match-result.tsx"), /<CardPicture card=\{bestCard/, "the best card wears the face the mat gives it");
 });
+
+test("the K.O. Poster tile is offered only for two fighters (a Free-for-All knockout can name a third seat)", () => {
+  const result = read("app/match-result.tsx");
+  assert.match(result, /comic: Boolean\(story\) && game\.players\.length === 2/);
+  assert.match(result, /sheet === "comic" && story && game\.players\.length === 2/);
+});
