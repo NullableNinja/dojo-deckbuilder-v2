@@ -305,3 +305,44 @@ test("every Phase 2 stop kind is cleared by a step, and a fight stop is still a 
   assert.ok(isFight("rival"));
   assert.equal(currentStop({ ...run, stop: stopsFor(run).length }), null);
 });
+
+test("the Run Report can tell an errand that paid off from one turned down, and an Off the Clock elite drops no key", async () => {
+  const { errandOutcome, eliteDrops } = await import("../app/field-test.ts");
+  /** Walk on default orders, taking a route with an errand at each fork and answering the errand with `pick`. */
+  const walk = (seed, pick) => {
+    let run = newRun(FIGHTER, seed, AT);
+    let ack = null;
+    for (let guard = 0; guard < 800 && run.status === "active"; guard += 1) {
+      const stop = currentStop(run);
+      if (stop.kind === "fork") {
+        const lanes = stopsFor(run).filter((item) => item.half === stop.half && item.lane);
+        const errandLane = lanes.find((item) => item.deck === "errand")?.lane;
+        run = chooseLane(run, errandLane ?? "a");
+        continue;
+      }
+      if (stop.deck === "errand" && incidentFor(run)) { run = chooseIncident(run, pick); continue; }
+      const step = decide(run, defaultOrders(), { ...CONTEXT, ack });
+      if (step.kind === "stop") { ack = run.stop; continue; }
+      run = applyStep(run, step, step.kind === "fight" ? { won: true, hpAfter: run.hp, opponentId: opponentFor(run) } : undefined);
+    }
+    return run;
+  };
+  const errandStops = (run) => stopsFor(run).flatMap((stop, at) => (stop.deck === "errand" && (!stop.lane || run.lanes?.[stop.half] === stop.lane) ? [at] : []));
+  const taken = walk(5, 0);
+  const outcomes = errandStops(taken).map((at) => errandOutcome(taken, at));
+  assert.ok(outcomes.length > 0, "the walk met an errand");
+  assert.ok(outcomes.includes("paid"), `a taken errand pays off by its door (${outcomes})`);
+  const declined = walk(5, 1);
+  assert.deepEqual([...new Set(errandStops(declined).map((at) => errandOutcome(declined, at)))], ["declined"]);
+  // Off the Clock: the elite's line and spoils carry no Locker Key.
+  for (let seed = 1; seed < 400; seed += 1) {
+    const run = newRun(FIGHTER, seed, AT);
+    const at = stopsFor(run).findIndex((stop, index) => stop.kind === "elite" && twistFor(run, index)?.noReward);
+    if (at < 0) continue;
+    assert.deepEqual(eliteDrops(run, at), []);
+    const won = recordBout({ ...run, stop: at }, { stop: at, won: true, hpAfter: run.hp, opponentId: "x", auto: true });
+    assert.equal(won.equipment.length, run.equipment.length);
+    return;
+  }
+  assert.fail("no seed dealt Off the Clock");
+});
