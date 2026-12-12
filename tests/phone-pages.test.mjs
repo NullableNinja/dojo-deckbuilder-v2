@@ -291,3 +291,10 @@ test("mobile audit batch 16: owner calls LP-2, LP-3 and LP-5 (compact Library, f
   assert.match(read("app/reference-pages.tsx"), /<span className="quickstart-hero-more">/, "Quick Start hero keeps one line on phones (LP-5)");
   assert.match(read("app/mobile-pages.css"), /\.quickstart-v2 \.quickstart-hero-visual, \.quickstart-v2 \.quickstart-hero-more, \.quickstart-v2 \.quickstart-rules-link/);
 });
+
+test("mobile audit batch 17: notes wait behind any open aria-modal sheet, not only registry holds", () => {
+  const hooks = read("app/shell-busy-hooks.tsx");
+  assert.match(hooks, /const domModal = useSyncExternalStore\(subscribeDomModal, readDomModal, \(\) => false\);\n  return shellOverlayHeld\(\) \|\| domModal;/, "the mat's Your decision sheet holds the toast lane");
+  assert.match(hooks, /attributeFilter: \["aria-modal", "open"\]/);
+  assert.match(hooks, /window\.requestAnimationFrame\(\(\) => \{ frame = 0; listener\(\); \}\)/, "mutations are coalesced to one check a frame");
+});
