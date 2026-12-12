@@ -31,6 +31,7 @@ import { CarePackageMark, CarePackageStamp } from "./care-package-parts";
 import { DeckRiffle } from "./deck-shuffle";
 import { RefinedMark, refinedCardWords } from "./refined-mark";
 import { AutoButton, AutoTakeOverBar, type AutoSeat } from "./auto-battle-ui";
+import { fanSlots, handCardWidth, handLayoutFrom, spotlightSlots, uprightIndex, wideSlots } from "./hand-layouts";
 import { liftedWhy, PhoneHandCard, playStateOf, useBadgedFace, useHandCardSpeech } from "./phone-hand-card";
 import { handReasons, marketWhy, type HandWhy, type WhyReason } from "./why-chip.ts";
 import "./phone-mat.css";
@@ -305,63 +306,9 @@ function useWidth<T extends HTMLElement>() {
   return [ref, width] as const;
 }
 
-/** Where each card of a fan of `count` sits: overlapping more as the hand grows, on a shallow arc. */
-function fanSlots(count: number, width: number, cardWidth: number) {
-  const middle = (count - 1) / 2;
-  // The tilt swings a card's corners outwards, so the end cards keep a margin for it.
-  // A shallow tilt keeps every card's top-left strip (badge, number, word, zone) at least a badge wide.
-  const tilt = Math.min(3, 8.4 / Math.max(1, count - 1));
-  const swing = cardWidth * 1.4 * Math.sin(tilt * middle * Math.PI / 180);
-  const step = count > 1 ? Math.min(cardWidth * .74, Math.max(12, (width - cardWidth - 2 * swing - 8) / (count - 1))) : 0;
-  return Array.from({ length: count }, (_, index) => {
-    const offset = index - middle;
-    return { x: offset * step, rotate: offset * tilt, drop: offset * offset * 1.4 };
-  });
-}
-
-/**
- * Hand layout prototypes for the owner to compare (docs/design/phone-hand/): `?hand=wide|spotlight|rail` on the address.
- * Not a setting and not in any menu; without the parameter the hand is today's fan.
- *   wide       bigger cards fanned from a low pivot, so each card's top and a wedge of its art show
- *   spotlight  one card upright and large in the hand, the rest fanned small behind it (the Design Lab treatment)
- *   rail       no overlap: one sideways row of full cards that scrolls
- */
-type HandLayout = "fan" | "wide" | "spotlight" | "rail";
-function handLayout(): HandLayout {
-  try { const pick = new URLSearchParams(window.location.search).get("hand"); return pick === "wide" || pick === "spotlight" || pick === "rail" ? pick : "fan"; } catch { return "fan"; }
-}
-
-/** Wide fan: every card turns about a pivot well below the hand, so the tops spread apart and their art shows. */
-function wideSlots(count: number, width: number, cardWidth: number) {
-  const middle = (count - 1) / 2;
-  const tilt = count > 1 ? Math.min(11, 52 / (count - 1)) : 0;
-  const step = count > 1 ? Math.min(cardWidth * .5, Math.max(10, (width - cardWidth - 28) / (count - 1))) : 0;
-  return Array.from({ length: count }, (_, index) => { const offset = index - middle; return { x: offset * step, rotate: offset * tilt, drop: offset * offset * 2.4 }; });
-}
-
-/** Spotlight: the card at `at` stands upright in the middle; the others fan out behind it, smaller, on both sides. */
-function spotlightSlots(count: number, at: number, width: number, cardWidth: number) {
-  const left = at, right = count - 1 - at;
-  const room = width / 2 - cardWidth * .48 - cardWidth * .34;
-  return Array.from({ length: count }, (_, index) => {
-    const k = index - at;
-    if (k === 0) return { x: 0, rotate: 0, drop: -10, scale: 1, z: count + 2 };
-    const side = Math.sign(k), depth = Math.abs(k), many = side < 0 ? left : right;
-    const step = many > 1 ? Math.min(30, Math.max(8, room / (many - 1))) : 0;
-    return { x: side * (cardWidth * .5 + (depth - 1) * step), rotate: side * (5 + depth * 2.5), drop: 18 + depth * 5, scale: .7, z: count - depth };
-  });
-}
-
 const SWIPE_PLAY = 72;
 const LONG_PRESS_MS = 480;
 const SWIPE_BROWSE = 44;
-
-/** Hand cards are a fixed width, so the badge and its word keep their size: 100 px, 92 px on a narrow phone or an
- * 8-card hand, and a shelf-size card where the phone mat is wider than a phone. */
-const handCardWidth = (width: number, count: number) => width >= 560 ? 150 : width < 360 || count >= 8 ? 92 : 100;
-/** The prototypes' card sizes: bigger, so the art reads (the wide fan shrinks a little for a full hand). */
-const layoutCardWidth = (layout: HandLayout, width: number, count: number) =>
-  layout === "fan" ? handCardWidth(width, count) : width >= 560 ? 160 : layout === "spotlight" ? (width < 380 ? 128 : 140) : layout === "rail" ? (width < 380 ? 112 : 120) : count >= 8 ? 112 : 124;
 
 function PhoneHandFan({ hand, why, still, deck, discard, riffle, onInspect, auto }: { hand: PhoneHand; why: HandWhy; still: boolean; deck: number; discard: number; riffle?: ReactNode; onInspect: (card: MatCard) => void; auto: { pickId: string | null } | null }) {
   const { cards, hint, preview, play } = hand;
@@ -371,22 +318,19 @@ function PhoneHandFan({ hand, why, still, deck, discard, riffle, onInspect, auto
   const select = auto ? () => undefined : hand.select;
   const enabled = auto ? () => false : hand.enabled;
   const [fanRef, width] = useWidth<HTMLOListElement>();
-  const [layout] = useState(handLayout);
-  const cardWidth = layoutCardWidth(layout, width, cards.length);
+  const [layout] = useState(() => { try { return handLayoutFrom(window.location.search); } catch { return "spotlight" as const; } });
+  const cardWidth = handCardWidth(layout, width, cards.length);
   const selectedIndex = cards.findIndex((card) => card.instanceId === selectedId);
   const selected = selectedIndex >= 0 ? cards[selectedIndex] : null;
-  // Spotlight: which card stands upright in the hand (not yet picked): the picked card, else the first playable one.
+  // The spotlight's upright card: the picked one, Auto's next play, the one last brought up, else the first playable.
   const [peekId, setPeekId] = useState<string | null>(null);
-  const peeked = cards.findIndex((card) => card.instanceId === peekId);
-  const firstPlayable = cards.findIndex((card) => enabled(card));
-  const peekIndex = layout !== "spotlight" ? -1
-    : selectedIndex >= 0 ? selectedIndex : peeked >= 0 ? peeked : firstPlayable >= 0 ? firstPlayable : Math.floor((cards.length - 1) / 2);
+  const peekIndex = layout !== "spotlight" ? -1 : uprightIndex(cards.map((card) => ({ id: card.instanceId!, playable: enabled(card), junk: card.subtype === "Junk" })), { picked: selectedId, autoPick: auto?.pickId ?? null, peek: peekId });
   const slots = layout === "wide" ? wideSlots(cards.length, width, cardWidth) : layout === "spotlight" ? spotlightSlots(cards.length, peekIndex, width, cardWidth) : fanSlots(cards.length, width, cardWidth);
   const pickAt = (index: number) => {
     if (auto) return;
     const card = cards[Math.max(0, Math.min(cards.length - 1, index))];
     if (!card) return;
-    // In the spotlight a swipe or an arrow brings a card upright; a tap on it then picks it.
+    // In the spotlight a swipe or an arrow brings a card upright; a tap picks it.
     if (layout === "spotlight" && !selected) { if (card.instanceId !== peekId) { setPeekId(card.instanceId!); buzz(still, 4); } return; }
     if (card.instanceId !== selectedId) { select(card.instanceId!); buzz(still, 4); }
   };
@@ -412,7 +356,9 @@ function PhoneHandFan({ hand, why, still, deck, discard, riffle, onInspect, auto
   const onUp = () => { scrub.current = null; };
 
   const onKey = (event: ReactKeyboardEvent<HTMLOListElement>) => {
-    const from = Math.max(0, selectedIndex);
+    // Arrows move on from the card in focus (in the spotlight, the upright one), else the picked card.
+    const focused = [...(fanRef.current?.querySelectorAll<HTMLButtonElement>(".pm-card") ?? [])].findIndex((button) => button === document.activeElement);
+    const from = Math.max(0, focused >= 0 ? focused : layout === "spotlight" && selectedIndex < 0 ? peekIndex : selectedIndex);
     const to = ({ ArrowRight: from + 1, ArrowLeft: from - 1, Home: 0, End: cards.length - 1 } as Record<string, number>)[event.key];
     if (to === undefined) return;
     event.preventDefault();
@@ -428,7 +374,7 @@ function PhoneHandFan({ hand, why, still, deck, discard, riffle, onInspect, auto
         const isSelected = card.instanceId === selectedId;
         return <PhoneHandCard key={card.instanceId} card={card} index={index} count={cards.length} slot={slots[index]} playable={playable} why={why(card.instanceId)} answering={Boolean(hand.answering)} selected={isSelected}
           action={playable ? hint(card) : undefined} preview={playable ? preview(card) : null} auto={auto ? { pick: auto.pickId === card.instanceId } : null}
-          onPress={() => { if (auto) onInspect(card as MatCard); else if (layout === "spotlight" && !selected && index !== peekIndex) pickAt(index); else if (isSelected && playable) play(card); else select(isSelected ? null : card.instanceId!); }} />;
+          onPress={() => { if (auto) onInspect(card as MatCard); else if (isSelected && playable) play(card); else select(isSelected ? null : card.instanceId!); }} />;
       })}
     </ol>
     {selected && <StandingCard key={selected.instanceId} card={selected} playable={enabled(selected)} why={why(selected.instanceId)} action={hint(selected)} preview={enabled(selected) ? preview(selected) : null} answering={Boolean(hand.answering)} still={still}

@@ -436,7 +436,8 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
 .phone-mat .auto-speed button { font: 800 13px/1 var(--pf-mono); }
 .phone-mat .auto-skip { font: 800 13px/1.1 var(--pf-label); }
 
-/* ---------- Hand layout prototypes (?hand=wide|spotlight|rail; docs/design/phone-hand/) ---------- */
+/* ---------- Hand layouts (app/hand-layouts.ts; docs/design/phone-hand/) ----------
+   The spotlight is the phone hand. ?hand=fan|wide|rail on the address keeps the other layouts for comparison. */
 /* Wide fan: the cards turn about a pivot below the hand, so their tops (badge, name, art) spread apart. */
 .phone-mat .pm-hand[data-hand="wide"] .pm-fan { height: calc(var(--pm-card-w) * 1.4 + 44px); }
 .phone-mat .pm-hand[data-hand="wide"] .pm-slot { transform-origin: 50% 210%; }
@@ -444,12 +445,13 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
 .phone-mat .pm-hand[data-hand="wide"] .pm-slot.is-digital.is-unplayable { transform: translateX(calc(-50% + var(--x))) translateY(calc(var(--drop) + 18px)) rotate(var(--r)); }
 .phone-mat .pm-hand[data-hand="wide"] .pm-slot.is-playable { transform: translateX(calc(-50% + var(--x))) translateY(calc(var(--drop) + 4px)) rotate(var(--r)); }
 
-/* Spotlight: one card upright and full size in the middle of the hand; the rest small and fanned behind it. */
+/* Spotlight: one card upright and full size in the hand; the rest small and fanned behind it, in hand order. */
 .phone-mat .pm-hand[data-hand="spotlight"] .pm-fan { height: calc(var(--pm-card-w) * 1.4 + 20px); }
 .phone-mat .pm-hand[data-hand="spotlight"] .pm-slot,
 .phone-mat .pm-hand[data-hand="spotlight"] .pm-slot.is-playable,
 .phone-mat .pm-hand[data-hand="spotlight"] .pm-slot.is-digital.is-unplayable { transform-origin: 50% 100%; transform: translateX(calc(-50% + var(--x))) translateY(calc(var(--drop) + 4px)) rotate(var(--r)) scale(var(--s)); }
-.phone-mat .pm-hand[data-hand="spotlight"] .pm-slot:not([style*="--s: 1;"]) .sf-why { visibility: hidden; }
+/* The cards behind wait their turn: their why-chips and hints show when they stand up. */
+.phone-mat .pm-hand[data-hand="spotlight"] .pm-slot.is-behind :is(.sf-why, .pm-card-hint) { visibility: hidden; }
 .phone-mat.has-stand .pm-hand[data-hand="spotlight"] .pm-slot { transform: translateX(calc(-50% + var(--x))) translateY(calc(var(--drop) + 18px)) rotate(var(--r)) scale(var(--s)); }
 
 /* Rail: no overlap; one row of full cards that scrolls sideways (snap), the whole face of each card in view. */
