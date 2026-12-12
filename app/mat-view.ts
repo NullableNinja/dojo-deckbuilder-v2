@@ -250,6 +250,8 @@ export function fightLogEntries(game: EngineGame, human: number, limit = 32): Fi
       case "training-stripe-awarded": return `${name(event.player)} ${verb(event.player, "earn", "earns")} a Training Stripe.`;
       case "training-stripe-spent": return `${name(event.player)} ${verb(event.player, "spend", "spends")} a Training Stripe to heal.`;
       case "victory": return `${name(event.player)} ${verb(event.player, "win", "wins")}.`;
+      // A deck shuffle (docs/deck-shuffle.md): the opening deal stays quiet; a refill or an effect gets a line.
+      case "shuffle": return shuffleLine(event, name(event.player), possessive(event.player), event.player === human);
       case "card-boxed": return `${possessive(event.player).replace(/^./, (letter) => letter.toUpperCase())} ${cardName(event.card)} is used up and returns to the box.`;
       case "reaction": return `${name(event.player)} ${verb(event.player, "react", "reacts")} with ${cardName(event.card)}.`;
       case "attack-spent": return `${possessive(event.attacker).replace(/^./, (letter) => letter.toUpperCase())} ${cardName(event.card)} finds nobody there: ${name(event.defender)} ${verb(event.defender, "are", "is")} untargetable.`;
@@ -278,8 +280,19 @@ export function fightLogEntries(game: EngineGame, human: number, limit = 32): Fi
 
 /** The seats whose choices a logged event records: an attack's striker, and its defender when they played a Defense. */
 function choosersOf(event: EngineEvent): number[] {
+  // A shuffle is something the table does to a deck, never a choice Auto made.
+  if (event.type === "shuffle") return [];
   const seats = event.type === "attack" ? [event.attacker, event.defense ? event.defender : null] : [event.player];
   return seats.filter((seat): seat is number => typeof seat === "number");
+}
+
+/** A deck shuffle as the log says it: "Parry shuffles the discard pile back into the deck (18 cards)." */
+export function shuffleLine(event: EngineEvent, who: string, whose: string, isYou: boolean): string | null {
+  const count = Number(event.cards) || 0;
+  const cards = `${count} card${count === 1 ? "" : "s"}`;
+  if (event.reason === "refill") return isYou ? `You shuffle your discard pile back into your deck (${cards}).` : `${who} shuffles the discard pile back into the deck (${cards}).`;
+  if (event.reason === "effect") return `${whose.replace(/^./, (letter) => letter.toUpperCase())} deck is shuffled (${cards}).`;
+  return null;
 }
 
 /** What a restriction on one fighter stops, as the log says it (engine restrictFighter actions). */

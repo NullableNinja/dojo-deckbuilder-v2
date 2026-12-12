@@ -35,6 +35,10 @@ in the report draws a die. A shuffle is presentation news, not a match fact, so:
 - `result()` (what `run()` returns: the recorded match that replays, Sparring Reports, the fingerprint script and the
   golden digests hash) leaves shuffle events out of `events`.
 
+- the bots' replay-safe randomness (`chance` in `engine/difficulty.mjs`) keys on `game.recordedEventCount()` (the log
+  less its shuffle reports), not the raw log length, so a Student bot or an Auto style plays the same moves; the Auto
+  preview (`autoNextCard`) copies the shuffle count onto its clone for the same reason.
+
 Recorded matches, replay codes and every golden digest read exactly as before shuffles were reported
 (`tests/deck-shuffle.test.mjs` plays matches with reporting switched off and compares the whole record).
 
