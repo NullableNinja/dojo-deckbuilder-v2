@@ -32,7 +32,7 @@ const SCENARIOS = {
   win: { want: "win" },
   loss: { want: "loss" },
   auto: { want: "any", auto: true },
-  orientation: { want: "win", orientation: true },
+  orientation: { want: "any", orientation: true },
   story: { want: "win", event: { kind: "saga", id: "measure" } },
   ladder: { want: "win", event: { kind: "field-test", id: "measure" } },
 };
@@ -59,7 +59,7 @@ async function openResult(page, scenario, { trim = 0 } = {}) {
     const rulesVersion = (def.default ?? def).rulesRevision;
     for (let seed = 11; seed < 400; seed += 1) {
       const start = scenario.orientation
-        ? { mode: "quick-duel", fighterId: orientation.ORIENTATION.fighterId, opponentId: orientation.ORIENTATION.opponentId, seed: orientation.ORIENTATION.seed + seed - 11, table: orientation.ORIENTATION.table, difficulty: orientation.ORIENTATION.difficulty, event: { kind: "orientation" } }
+        ? { mode: "quick-duel", fighterId: orientation.ORIENTATION.fighterId, opponentId: orientation.ORIENTATION.opponentId, seed: orientation.ORIENTATION.seed, table: orientation.ORIENTATION.table, difficulty: orientation.ORIENTATION.difficulty, event: { kind: "orientation" }, ...orientation.orientationSetup() }
         : { mode: "quick-duel", fighterId: "DDB-CHR-CORE-014", opponentId: "DDB-CHR-CORE-031", seed, table: {}, difficulty: "certified", ...(scenario.event ? { event: scenario.event } : {}) };
       const session = newMatSession(start, { rulesVersion, table: {}, difficulty: "certified", player: "" });
       if (scenario.auto) controls.handToAuto(session, 0, "balanced");
@@ -69,7 +69,7 @@ async function openResult(page, scenario, { trim = 0 } = {}) {
         if (session.over) break;
         if (session.personToAct()) session.botMove(session.waitingOn(), session.policyFor(opponent));
       }
-      if (!session.over || session.game.round < 3) continue;
+      if (!session.over || (session.game.round < 3 && !scenario.orientation)) continue;
       const won = session.game.winner === 0;
       if (scenario.want === "win" && !won) continue;
       if (scenario.want === "loss" && won) continue;
@@ -179,7 +179,12 @@ try {
     const context = await browser.newContext({ viewport: { width, height }, colorScheme: theme, serviceWorkers: "block" });
     const page = await context.newPage();
     try {
-      await openResult(page, { want: "loss" }, { trim: 1 });
+      // Open the match a few decisions short of its end, then hand the seat to Auto and play it out on the mat.
+      await openResult(page, { want: "loss" }, { trim: 4 });
+      await page.waitForFunction(() => window.__ddbSession, null, { timeout: 30000 });
+      await page.evaluate(() => { const s = window.__ddbSession; s.setController(0, { kind: "auto", style: "balanced" }); s.runToEnd(); });
+      await page.getByRole("button", { name: /Fight log/ }).first().click({ timeout: 3000 }).catch(() => {});
+      await page.keyboard.press("Escape").catch(() => {});
       await page.waitForSelector(".ko-beat", { timeout: 30000 });
       await page.waitForTimeout(700);
       await page.screenshot({ path: join(OUT, `beat-${width}-${theme}.png`) });
