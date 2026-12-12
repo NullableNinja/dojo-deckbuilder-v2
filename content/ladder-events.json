@@ -2742,7 +2742,7 @@
    ]
   },
   {
-   "id": "lift-music",
+   "id": "lift-music-door",
    "deck": "door",
    "title": "Elevator Music",
    "text": "It is a pan-pipe cover of a song about fighting.",
@@ -3148,7 +3148,7 @@
    ]
   },
   {
-   "id": "birthday-card",
+   "id": "birthday-card-errand",
    "deck": "errand",
    "sets": "card",
    "payoff": "door",
@@ -3819,7 +3819,7 @@
    ]
   },
   {
-   "id": "fire-drill",
+   "id": "fire-drill-notice",
    "deck": "notice",
    "title": "Fire Drill",
    "line": "Today: Fire Drill - you start every bout 2 HP down.",
