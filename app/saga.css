@@ -330,7 +330,7 @@
 .saga-cover { display: grid; flex: 0 0 auto; justify-items: center; gap: 4px; width: 92px; min-height: 44px; padding: 6px; color: var(--pf-ink); background: var(--pf-surface); border: 1.5px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); }
 .saga-cover img, .saga-cover .saga-silhouette { width: 64px; height: 64px; object-fit: cover; object-position: 50% 15%; border-radius: 4px; background: var(--pf-stage); }
 .saga-cover b { font: 800 11px/1.2 var(--pf-label); letter-spacing: .04em; text-align: center; text-transform: uppercase; }
-.saga-cover[aria-selected="true"] { background: var(--pf-surface-raised); border: 2px solid var(--pf-action); box-shadow: 2px 3px 0 var(--pf-action-deep); }
+.saga-cover[aria-pressed="true"] { background: var(--pf-surface-raised); border: 2px solid var(--pf-action); box-shadow: 2px 3px 0 var(--pf-action-deep); }
 .saga-lead { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: end; gap: 12px; padding: 12px; background: radial-gradient(ellipse at 30% 80%, var(--pf-stage-glow), var(--pf-stage) 70%); color: var(--saga-on-ink); border-radius: var(--pf-radius-small); }
 .saga-lead img, .saga-lead .saga-silhouette { width: 112px; height: 150px; object-fit: contain; object-position: 50% 100%; }
 .saga-lead h1 { margin: 0 0 4px; font: 400 24px/1.05 var(--pf-display); }
