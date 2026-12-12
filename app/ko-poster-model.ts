@@ -1,4 +1,4 @@
-// The K.O. poster's content as plain data (docs/design/ko-comic-v2/gallery.html, "Fight Card"): what the poster on
+// The K.O. poster's content as plain data (docs/design/ko-comic-v2/audit.md, "Fight Card"): what the poster on
 // screen (app/ko-poster.tsx) and its shared picture (app/ko-poster-image.ts) both print, so the two never disagree.
 // Built from the match's highlights (app/match-highlights.ts); pure and framework-free. Every number carries its word.
 import type { Highlights } from "./match-highlights.ts";

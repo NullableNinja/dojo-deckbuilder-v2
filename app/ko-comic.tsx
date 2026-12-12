@@ -1,4 +1,4 @@
-// The K.O. comic, now a poster (decision 297; docs/design/ko-comic-v2/gallery.html): a sheet the player opens from the
+// The K.O. comic, now a poster (decision 297; docs/design/ko-comic-v2/audit.md): a sheet the player opens from the
 // result, never on a timer. On it: the K.O. poster (app/ko-poster.tsx), Share (the poster as one picture,
 // app/ko-poster-image.ts), Watch the replay, "How it happened" (three moments that mattered, as stills with both HP)
 // and the box score. The story is read from Instant Replay's reel of the saved match (app/match-highlights.ts); with no

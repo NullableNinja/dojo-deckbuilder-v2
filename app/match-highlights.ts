@@ -1,4 +1,4 @@
-// The match's highlights, for the K.O. poster (app/ko-comic.tsx; docs/design/ko-comic-v2/gallery.html). Read from the Instant
+// The match's highlights, for the K.O. poster (app/ko-comic.tsx; docs/design/ko-comic-v2/audit.md). Read from the Instant
 // Replay reel (app/replay-reel.ts: the engine's own events with both fighters' HP after each one), so every number is
 // what happened. Pure and deterministic; presentation only. No card ID or name is ever branched on.
 import type { ReelBeat } from "./bout-reel.ts";

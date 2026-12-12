@@ -31,4 +31,4 @@ hand and Auto, wins and losses, on a phone (390×844) and a desktop (1440×900),
     Story v2 hides it behind a button; it needs a K.O. by an Attack.
 12. **Three buttons named "See the result"** in a row on the Auto path (result-page audit §1).
 
-Screenshots: the gallery's "Today" section (`docs/design/ko-comic-v2/gallery.html`).
+Screenshots and the three prototypes are in the gallery published for the owner (not kept in the repo); the dev-only lab `ko-comic-lab.html` rebuilds them from real matches.
