@@ -22,7 +22,7 @@ import { KoBeat } from "./ko-beat";
 import { KoComic } from "./ko-comic";
 import type { KoStory } from "./ko-story.ts";
 import { levelMeritOf } from "./payroll-reveal";
-import { eventLabel, eventReturn, eventReturnHash } from "./match-events";
+import { eventLabel, eventReturn } from "./match-events";
 import { plainModeName } from "./play-stepper";
 import type { EngineGame, EngineSession, SavedSession } from "./engine-session";
 import type { FiledMatch } from "./match-filing";
@@ -37,7 +37,6 @@ import { navigate } from "./routing";
 import { senseiReview } from "./sensei-review.ts";
 import { SenseiReviewPanel } from "./sensei-review-ui";
 import { fighterIllustrationUrl } from "./card-art";
-import { storyModeStatus } from "./story-mode-status";
 import { Term, TermScope } from "./term";
 import { LAYER, TopLayer } from "./top-layer";
 import "./match-result.css";
@@ -155,7 +154,7 @@ function ResultSheetPage({ game, session, human, saved, filed, friendly = false,
     else if (id === "setup") onExit();
     else if (id === "fundamentals") navigate({ page: "fundamentals" });
     else if (id === "cards") navigate({ page: "cards" });
-    else if (id === "return" && view.primary.id === "return") window.location.hash = returnTo ? eventReturnHash(returnTo, storyModeStatus().active?.act ?? null) : view.primary.hash;
+    else if (id === "return" && view.primary.id === "return") window.location.hash = returnTo ? returnTo.hash : view.primary.hash;
   };
   const tile = (which: ResultTile, from: HTMLElement) => {
     if (which === "comic") open("comic", from);

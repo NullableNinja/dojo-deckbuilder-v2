@@ -83,7 +83,8 @@ export function indexPackage(raw) {
   for (const entry of raw.chapters ?? []) {
     const { chapter } = entry;
     if (chapters.has(chapter.id)) throw new Error(`Duplicate chapter ${chapter.id}`);
-    chapters.set(chapter.id, { ...chapter, script: scriptWithContinuations(entry.script ?? { scenes: {} }), board: entry.board ? indexBoard(entry.board) : null, ownEvents: (entry.events ?? []).map((event) => event.id) });
+    // `playable`: the chapter has a board, loaded here or (`boardLater`, an app loading chapters on demand) not yet.
+    chapters.set(chapter.id, { ...chapter, script: scriptWithContinuations(entry.script ?? { scenes: {} }), board: entry.board ? indexBoard(entry.board) : null, playable: Boolean(entry.board || entry.boardLater), ownEvents: (entry.events ?? []).map((event) => event.id) });
   }
   const events = new Map();
   const pools = new Map();

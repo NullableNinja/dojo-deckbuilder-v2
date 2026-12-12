@@ -7,7 +7,6 @@ import { ARCHIVE_KEY, SAGA_KEY, SAGA_VERSION, V1_KEY, arcGrantKey, canWrite, car
 import { createChapterRun } from "../engine/story/chapter-run.mjs";
 import { consolationFor } from "../engine/story/consolation.mjs";
 import { indexPackage } from "../engine/story/package.mjs";
-import { STORY_MODE_KEY } from "../app/story-mode-status.ts";
 import { loadV1Campaigns } from "../scripts/story-package-fs.mjs";
 import { demoEnv, demoRaw } from "./story-fixtures.mjs";
 
@@ -28,7 +27,7 @@ const V1_SAVE = {
 const WON = ["001-chapter-1", "001-chapter-2", "001-chapter-3", "023-chapter-1", "013-chapter-1"];
 
 test("the v2 keys sit beside v1's, which v2 only reads", () => {
-  assert.equal(V1_KEY, STORY_MODE_KEY);
+  assert.equal(V1_KEY, "dojo-deckbuilder-v2:paper-fu-story-mode-v1", "the retired Classic boards' save, read once to migrate");
   assert.notEqual(SAGA_KEY, V1_KEY);
   assert.notEqual(ARCHIVE_KEY, V1_KEY);
 });
@@ -46,7 +45,10 @@ test("a v1 save carries over: chapters won, the archive shelf, scenes read, and 
   assert.deepEqual(archive.finale.presented, { "claim-deferrals": 3 });
   const shelf = Object.fromEntries(saga.archiveShelf.map((entry) => [entry.act, entry]));
   assert.ok(shelf.II.filed);
-  assert.ok(shelf.III.chaptersWon.includes("013-chapter-1"), "a v1 player deep in Act III sees their progress on day one");
+  // Every fighter's chapters are Saga arcs now (scripts/story-classic-plan.mjs): a v1 player deep in Act III sees their
+  // progress on day one, on the arc itself rather than on the shelf.
+  assert.ok(saga.arcs["arc-013"].chapters["ch-013-1"].won);
+  assert.ok(!(shelf.III?.chaptersWon ?? []).includes("013-chapter-1"));
   assert.ok(saga.seen.scenes.includes("parry-1.open"), "a scene read in v1 stays read");
   assert.equal(saga.receipts[0].kind, "case-closed-early");
   assert.deepEqual(saga.keepsakeOffer, ["desk-orange-lid", "desk-borrowed-pen"]);

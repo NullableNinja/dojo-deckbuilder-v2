@@ -4,6 +4,8 @@
 import type { EventContext, SavedSession, SessionMode, SessionSetup, TableOptions } from "./engine-session.ts";
 import type { FriendMeta } from "./friend-duel.ts";
 import { saveStorage, visitStorage } from "./save-store.ts";
+import { FIGHTER_CARDS } from "./card-index.ts";
+import { DIFFICULTIES } from "../engine/difficulty-levels.mjs";
 
 /**
  * A launch's say over Auto battle (docs/auto-battle-plan.md §3.9). `offer: false` hides Auto for this bout (a mode that
@@ -68,13 +70,41 @@ export function queueLaunch(request: LaunchRequest) {
   window.dispatchEvent(new Event(LAUNCH_EVENT));
 }
 
-/** The queued request without taking it (safe in a React state initializer, which may run twice). */
+const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);
+
+const CATALOG_FIGHTERS = new Set(FIGHTER_CARDS.map((card) => card.catalogId));
+
+/** The fighters a request may name: the catalog's, and any it carries itself (The Fundamentals' examiners). */
+function knownFighters(value: Record<string, unknown>): (id: unknown) => boolean {
+  const carried = Array.isArray(value.characterCards) ? value.characterCards.filter(isRecord).flatMap((card) => [card.catalogId, card.id]) : [];
+  return (id) => typeof id === "string" && (CATALOG_FIGHTERS.has(id) || carried.includes(id));
+}
+
+/**
+ * Whether a stored request is one #play can start: the right shape, and fighters and a difficulty this build knows (a
+ * damaged or hand-edited record, or one an older build queued, may not be).
+ */
+export function isLaunchRequest(value: unknown): value is LaunchRequest {
+  if (!isRecord(value) || !Number.isFinite(value.seed) || !isRecord(value.table) || !isRecord(value.event) || typeof value.event.kind !== "string") return false;
+  const known = knownFighters(value);
+  const teams = [value.team, value.opponentTeam].filter((team) => team !== undefined);
+  return known(value.fighterId) && known(value.opponentId) && teams.every((team) => Array.isArray(team) && team.every(known))
+    && typeof value.difficulty === "string" && DIFFICULTIES.includes(value.difficulty);
+}
+
+/**
+ * The queued request without taking it (safe in a React state initializer, which may run twice). A request this build
+ * cannot read is dropped and cleared, so #play opens as usual and a reload does not meet it again.
+ */
 export function peekLaunch(): LaunchRequest | null {
-  try {
-    const raw = visitStorage.getItem(KEY);
-    if (raw) return JSON.parse(raw) as LaunchRequest;
-  } catch { /* storage blocked: fall back to memory */ }
-  return memory;
+  let raw: string | null = null;
+  try { raw = visitStorage.getItem(KEY); } catch { /* storage blocked: fall back to memory */ }
+  if (!raw) return memory;
+  let parsed: unknown = null;
+  try { parsed = JSON.parse(raw); } catch { /* unreadable: dropped below */ }
+  if (isLaunchRequest(parsed)) return parsed;
+  clearLaunch();
+  return null;
 }
 
 /** Forget the queued request once it has started. */

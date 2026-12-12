@@ -368,9 +368,15 @@ function checkChapter(report, context, entry) {
   if (chapter.status === "planned") { report.warn(file, "", "planned: listed on the arc, not playable until its board and script arrive."); return; }
   const fighter = (id, path) => { if (!context.refs.fighters.has(id)) report.error(file, path, `"${id}" is not a fighter's Catalog ID.`); };
   if (!chapter.bouts?.boss?.opponentId) report.error(file, "bouts.boss", "every chapter needs a boss with an opponentId.");
-  else fighter(chapter.bouts.boss.opponentId, "bouts.boss.opponentId");
   for (const [index, id] of (chapter.bouts?.fights?.opponents ?? []).entries()) fighter(id, `bouts.fights.opponents[${index}]`);
-  if (chapter.bouts?.elite) fighter(chapter.bouts.elite.opponentId, "bouts.elite.opponentId");
+  // A Boss fight (`bossProfileId`) faces that Boss profile: its opponentId is the profile, which the screens name and show.
+  const opponent = (bout, path) => {
+    if (!bout.bossProfileId) { fighter(bout.opponentId, `${path}.opponentId`); return; }
+    if (bout.opponentId !== bout.bossProfileId) report.error(file, `${path}.opponentId`, "a Boss fight's opponentId is its bossProfileId.");
+    if (!context.refs.bossProfiles?.has(bout.bossProfileId)) report.error(file, `${path}.bossProfileId`, `"${bout.bossProfileId}" is not a Boss profile the Second Printing deals.`);
+  };
+  if (chapter.bouts?.elite) opponent(chapter.bouts.elite, "bouts.elite");
+  if (chapter.bouts?.boss?.opponentId) opponent(chapter.bouts.boss, "bouts.boss");
   const arc = context.arcOfChapter.get(chapter.id);
   if (arc && [chapter.bouts?.boss?.opponentId, chapter.bouts?.elite?.opponentId, ...(chapter.bouts?.fights?.opponents ?? [])].includes(arc.protagonistId)) report.error(file, "bouts", "the protagonist cannot fight themselves; pick another opponent.");
   checkCondition(report, file, "laps.gateOpens", chapter.laps?.gateOpens);

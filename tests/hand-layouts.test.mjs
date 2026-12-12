@@ -3,7 +3,7 @@
 // the whole hand on screen at every phone width and hand size.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { BEHIND_SCALE, HAND_LAYOUT_WORDS, HAND_LAYOUTS, handCardWidth, spotlightSlots, uprightIndex } from "../app/hand-layouts.ts";
+import { BEHIND_SCALE, pressMoved, HAND_LAYOUT_WORDS, HAND_LAYOUTS, handCardWidth, spotlightSlots, uprightIndex } from "../app/hand-layouts.ts";
 
 test("the hand layouts: the spotlight first (the default), then the player's other choices, each named and described", () => {
   assert.deepEqual([...HAND_LAYOUTS], ["spotlight", "wide", "rail", "fan"]);
@@ -100,4 +100,15 @@ test("the chosen hand layout survives page changes: the app keeps no copy of the
   const pick = source("app/user-preferences.ts").match(/export const presentationOf = [^;]+;/)[0];
   assert.match(pick, /\(\{ density, reducedMotion, toastDuration, effectIntensity, displayFace \}\)/);
   assert.doesNotMatch(pick, /handLayout/);
+});
+
+test("the standing card's long press is a drag once the finger moves in any direction, and a cancelled press never opens the inspector", () => {
+  assert.equal(pressMoved(0, 40), true, "a downward drag is a drag");
+  assert.equal(pressMoved(0, -40), true);
+  assert.equal(pressMoved(-20, 0), true);
+  assert.equal(pressMoved(3, -4), false, "a steady finger is still a long press");
+  const mat = source("app/phone-mat.tsx");
+  assert.match(mat, /if \(pressMoved\(event\.clientX - from\.x, event\.clientY - from\.y\)\)/);
+  assert.match(mat, /const onCancel = \(\) => \{ window\.clearTimeout\(press\.current\);/, "a cancelled pointer drops the long-press timer");
+  assert.match(mat, /onPointerCancel=\{onCancel\}/);
 });

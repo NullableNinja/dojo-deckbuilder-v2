@@ -1,4 +1,5 @@
-// Story Mode's data (content/story/story-mode.json, checked by scripts/story-mode-check.mjs), typed. Pure and
+// The retired Classic boards' (Story Mode v1) data (content/story/story-mode.json, checked by
+// scripts/story-mode-check.mjs), typed: read now for the Arc Ledger's Classic shelf (the acts) and by tests. Pure and
 // framework-free. Every condition in the data is evaluated here, by conditionMet(), and nowhere else: no Story Mode
 // code branches on a fighter, card, boss or campaign ID.
 import storyJson from "../content/story/story-mode.json" with { type: "json" };
@@ -36,7 +37,7 @@ export type ActElite = { bossProfileId: string; stage: "rival" | "mini-boss" | "
 export type Act = {
   id: ActId; title: string; question: string; board: string; opener: Box; doorOpen: boolean;
   bouts: { difficulty: string; opponentHp: number };
-  /** The act's chapters: the computer's difficulty and the opponent's HP (app/story-mode-status.ts keeps a copy). */
+  /** The act's chapters: the computer's difficulty and the opponent's HP. */
   chapters: { difficulty: string; opponentHp: number };
   elites: ActElite[];
   keyObject: { corkId: string; campaign: string; at: Placement; confirmed?: boolean };
