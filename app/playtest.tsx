@@ -80,10 +80,9 @@ import { fieldTestPitch } from "./field-test-pitch";
 import { fieldTestStatus } from "./field-test-status";
 import { storyModeStatus } from "./story-mode-status";
 import { attemptsLeft, readReview, REVIEW } from "./quarterly-review";
-import { EDITIONS, withEdition, type Edition } from "./editions";
+import { withEdition, type Edition } from "./editions";
 import { useMatchEdition } from "./match-edition";
-import { defaultMatchEdition, editionForMode } from "./edition-policy";
-import { PrintingField } from "./printing-choice";
+import { editionForMode } from "./edition-policy";
 import { ForgeFiveRow, forgeBadge, forgeKicker } from "./forge-five-row";
 import { UpgradesRow } from "./workshop-row";
 import { currentForgeFive, forgeSlots, withForgeFiveOnMat } from "./forge-five";
@@ -3035,8 +3034,7 @@ function SetupView({ selectedId, setSelectedId, settings, setSettings, begin, mo
   const classicTable = !clashMode && settings.rulesEngine === "classic";
   const activeHouseRuleIds = classicTable ? classicMatHouseRules(settings.houseRuleIds) : houseRulesForEdition(settings.houseRuleIds, edition);
   const houseNames = QUICK_DUEL_HOUSE_RULES.filter((rule) => activeHouseRuleIds.includes(rule.id)).map((rule) => rule.name);
-  const printingNames = (editions: string[]) => editions.map((id) => EDITIONS[id as keyof typeof EDITIONS]?.name ?? id).join(" and ");
-  const onlyIn = (rule: { id: string; editions?: string[] }) => `Only the ${printingNames(rule.editions ?? [])} has this rule${settings.houseRuleIds.includes(rule.id) ? "; it stays switched on for those matches" : ""}.`;
+  const onlyIn = (rule: { id: string; editions?: string[] }) => `This format's cards do not use this rule${settings.houseRuleIds.includes(rule.id) ? "; it stays switched on for the matches that do" : ""}.`;
   const resetSettings = () => { setSettings({ ...settings, tempo: true, locations: true, balancedMarket: true, guided: true, difficulty: "certified", motion: "full", houseRuleIds: [], rulesEngine: "shared" }); saveExperimentSettings({ modules: [], exclude: [], visuals: [] }); };
   const tableDescription = (id: string) => ((gameDefinition as unknown as { tableOptions?: { id: string; description: string }[] }).tableOptions ?? []).find((option) => option.id === id)?.description.replace(/ Off:.*$/, "") ?? "";
   const formatBrief = clashMode ? <>A free-for-all for {opponents + 1} fighters: you and {opponents} computer opponents, each with one Character and the same starter deck. Attack anyone; they will attack you and each other. Win by being the last fighter standing or by certifying Black Belt.</> : bossMode ? <>Your three-fighter team climbs a Boss ladder: Rival (30 HP), Mini-Boss (45 HP, +1 Attack) and Final Boss (60 HP, +2 Attack, two Attacks once Enraged at 30 HP). Bosses act from a 32-card Arsenal: Techniques fire, Defenses become Boss Guard, Attacks come at your active fighter. Clear a stage for +5 XP and 8 HP. Lose all three fighters and the file closes.{clearedBosses ? ` Bosses are drawn from the ${clearedBosses.size} Boss Profiles cleared in My Collection.` : ""}</> : tagMode ? <>Three fighters each, one on the mat at a time. Tag once during Initiate before equipping; Equipment and injuries stay with each fighter. A knockout sends in your next fighter; lose all three and the file closes. Reach Black Belt to win outright.</> : <>One fighter. One tactical opponent. A complete {starterIds.length}-card curriculum, persistent Market, Locations, Reversals, Combos, and Belt progression.</>;
@@ -3068,12 +3066,9 @@ function SetupView({ selectedId, setSelectedId, settings, setSettings, begin, mo
     !settings.tempo && "Tempo off", !settings.locations && "Locations off", !settings.balancedMarket && "Random Market",
     ...houseNames, !settings.guided && "Coach off", settings.motion !== "full" && (settings.motion === "reduced" ? "Reduced motion" : "Motion off"),
   ].filter(Boolean) as string[];
-  // The summary names the printing only when it is not the one every match deals by default.
-  const matchDefault = defaultMatchEdition();
-  const editionLabel = edition === matchDefault ? "" : `${EDITIONS[edition].name} · `;
-  const settingsSummary = `${editionLabel}${changed.length ? `Custom: ${changed.join(" · ")}` : "Standard rules · Coach on"}`;
+  const settingsSummary = `${changed.length ? `Custom: ${changed.join(" · ")}` : "Standard rules · Coach on"}`;
   const modeName = plainModeName(mode, selectedMode.title);
-  const readySummary = `${modeName} · ${fighterSummary}${edition === matchDefault ? "" : ` · ${EDITIONS[edition].name}`}`;
+  const readySummary = `${modeName} · ${fighterSummary}`;
   return <main className="playtest-shell playtest-shell--setup shell play-desk play-desk--steps">
     <FirstMatchOffer />
     <header className="play-desk__bar">
@@ -3109,9 +3104,6 @@ function SetupView({ selectedId, setSelectedId, settings, setSettings, begin, mo
     </SetupStep>
     <SetupStep id="play-step-settings" number={3} title="Rules & difficulty" optional summary={settingsSummary} open={step === 3} onOpen={() => setStep(3)}>
       <p className="play-step-settings__lede">Optional. Everything is set to the standard rules; change only what you want.</p>
-      <div className="play-edition">
-        <PrintingField mode={sessionMode} modeName={plainModeName(mode, selectedMode.title)} />
-      </div>
       <div className="play-step-settings">
         <div className="play-step-settings__tabs">
           <SettingsTabs key={mode} tabs={[
@@ -3137,7 +3129,7 @@ function SetupView({ selectedId, setSelectedId, settings, setSettings, begin, mo
           { id: "house", label: "House rules", badge: activeHouseRuleIds.length, content: <>
             <h3 className="play-panel-title">Optional house rules</h3>
             <p className="play-field-hint">Only variants the engine can enforce for every fighter appear here. Each one in full, in the Field Manual: <Term id="durability">Durability</Term>, <Term id="care-package">Care Package</Term> or <button type="button" className="text-link" onClick={() => navigate({ page: "manual", tab: "house" })}>every house rule</button>.</p>
-            <div className="play-switch-list">{QUICK_DUEL_HOUSE_RULES.map((rule) => { const fits = houseRuleFitsEdition(rule, edition); const classicSkips = classicTable && rule.quickDuel.classicMat === false; const plays = fits && !classicSkips; const summary = rule.summary || rule.rule; return <Switch key={rule.id} label={rule.name} badge={rule.editions && fits ? printingNames(rule.editions) : rule.assist ? "Assist" : undefined} description={!fits ? `${summary} ${onlyIn(rule)}` : classicSkips ? `${summary} The classic mat does not run it: choose the Shared engine under Table.` : summary} checked={plays && settings.houseRuleIds.includes(rule.id)} disabled={!plays} onChange={() => toggleHouseRule(rule.id)} />; })}</div>
+            <div className="play-switch-list">{QUICK_DUEL_HOUSE_RULES.map((rule) => { const fits = houseRuleFitsEdition(rule, edition); const classicSkips = classicTable && rule.quickDuel.classicMat === false; const plays = fits && !classicSkips; const summary = rule.summary || rule.rule; return <Switch key={rule.id} label={rule.name} badge={rule.assist ? "Assist" : undefined} description={!fits ? `${summary} ${onlyIn(rule)}` : classicSkips ? `${summary} The classic mat does not run it: choose the Shared engine under Table.` : summary} checked={plays && settings.houseRuleIds.includes(rule.id)} disabled={!plays} onChange={() => toggleHouseRule(rule.id)} />; })}</div>
           </> },
           { id: "about", label: "About", content: <>
             <h3 className="play-panel-title">{selectedMode.title}</h3>

@@ -16,7 +16,6 @@ import { PERSONAL_STORAGE_KEYS, readStoredList, writeStoredList } from "./person
 import { navigate, replaceRoute } from "./routing";
 import { EDITION_POLICY } from "./edition-policy";
 import type { Edition } from "./editions";
-import { PrintingBadge, PrintingBanner } from "./printing-choice";
 import { cardSearchText, type CardEntry } from "./search";
 import { SectionHeader } from "./section-header";
 import { useCareer } from "./use-career";
@@ -88,8 +87,8 @@ function CardTile({ card, art, saved, look, index, onOpen, foil = false, stamp =
   const unfiled = look === "unfiled";
   const style = { "--deal": index % PAGE_SIZE } as CSSProperties;
   const classes = `library-card paper-stack interactive-paper ${typeClassFor(card)} ${ownershipClass(look)}${foil && !unfiled ? " is-foil" : ""}`;
-  const savedStar = <><PrintingBadge edition="first-printing" onCard />{saved && <span className="binder-star" aria-hidden="true" title="Saved in Dojo Binder">★</span>}{foil && !unfiled && <span className="foil-badge library-foil-badge" aria-hidden="true">Foil</span>}</>;
-  const label = `${card.name}, ${card.cardType}, First Printing, ${source?.name ?? "Standard issue"}.${saved ? " Saved in Dojo Binder." : ""}${foil && !unfiled ? " Foil." : ""}${stamp ? ` ${stamp.name} stamp.` : ""} ${ownershipLabel(look, source?.kind === "booster" ? source.name : undefined)} Open card details.`;
+  const savedStar = <>{saved && <span className="binder-star" aria-hidden="true" title="Saved in Dojo Binder">★</span>}{foil && !unfiled && <span className="foil-badge library-foil-badge" aria-hidden="true">Foil</span>}</>;
+  const label = `${card.name}, ${card.cardType}, ${source?.name ?? "Standard issue"}.${saved ? " Saved in Dojo Binder." : ""}${foil && !unfiled ? " Foil." : ""}${stamp ? ` ${stamp.name} stamp.` : ""} ${ownershipLabel(look, source?.kind === "booster" ? source.name : undefined)} Open card details.`;
   const foot = <span className="library-card-foot"><OriginTag card={card} compact /><span className="open-card" aria-hidden="true">View →</span></span>;
   if (art.hasArt(card)) {
     return <button type="button" className={`${classes} library-card--printed`} style={style} onClick={onOpen} aria-label={label}>
@@ -137,24 +136,14 @@ function RelatedFilings({ cards, art, onOpen }: { cards: CardEntry[]; art: CardA
   </section>;
 }
 
-/** The Card Library's two printings: the Second Printing (the main catalog) first, then the First Printing. */
-const PRINTING_TABS: [Edition, string, string][] = [["second-printing", "Second Printing", "The main catalog: redesigned digital cards"], ["first-printing", "First Printing", "The original printed catalog"]];
-function PrintingSwitch({ edition }: { edition: Edition }) {
-  const tabs = [...PRINTING_TABS].sort(([a], [b]) => Number(b === EDITION_POLICY.libraryEdition) - Number(a === EDITION_POLICY.libraryEdition));
-  return <nav className="library-printings" aria-label="Printing">
-    {tabs.map(([id, label, note]) =>
-      <button type="button" key={id} aria-pressed={edition === id} onClick={() => navigate({ page: "cards", edition: id })}><b>{label}</b><small>{note}</small></button>)}
-  </nav>;
-}
-
 function LibraryHeading({ edition, artwork }: { edition: Edition; artwork: string }) {
   const compact = useMediaQuery("(max-width: 860px), (max-width: 1000px) and (max-height: 500px) and (orientation: landscape)");
   if (compact) return <header className="library-heading">
     <h1>Card Library</h1>
     <button type="button" className="button ghost" onClick={() => navigate({ page: "collection" })}>Collection <span aria-hidden="true">→</span></button>
   </header>;
-  if (edition === "second-printing") return <SectionHeader eyebrow="Card Library · Second Printing" title="The Second Printing. Same dojo, new paperwork." intro={`Every redesigned card as a digital card, collected in its own booster series with the same Booster Tickets. ${EDITION_POLICY.secondPrintingPlayable ? "Quick Duel deals every card that runs on the engine." : "Matches deal the First Printing until the rewritten cards are cleared for play."}`} art={artwork} />;
-  return <SectionHeader eyebrow="Card Library · First Printing" title={`${cardData.total} cards. One awkward curriculum.`} intro="Search the complete Core catalog by ID, deck, type, rules text, or Focus Cost. The 500-card main pool excludes Starter, Character, and Boss-module cards." art={artwork} />;
+  if (edition === "second-printing") return <SectionHeader eyebrow="Card Library" title="Every card. Same dojo, new paperwork." intro="Every card in the game, collected in booster series with Booster Tickets. Open one for its full dossier." art={artwork} />;
+  return <SectionHeader eyebrow="Card Library" title={`${cardData.total} cards. One awkward curriculum.`} intro="Search the complete Core catalog by ID, deck, type, rules text, or Focus Cost. The 500-card main pool excludes Starter, Character, and Boss-module cards." art={artwork} />;
 }
 
 export function CardLibrary({ cardId = "", headerArt, imageUrlFor, hasArt, edition = EDITION_POLICY.libraryEdition }: { cardId?: string; headerArt: string; edition?: Edition } & CardArt) {
@@ -217,7 +206,7 @@ export function CardLibrary({ cardId = "", headerArt, imageUrlFor, hasArt, editi
   const filtersActive = Boolean(query || binderOnly || ownershipFilter !== "all") || [type, deck, subtype, timing, focusCost].some((value) => value !== ALL);
   const openCard = (card: CardEntry) => navigate({ page: "cards", cardId: card.catalogId });
   const stepCard = (card: CardEntry | null) => { if (card) replaceRoute({ page: "cards", cardId: card.catalogId }); };
-  const closeCard = () => replaceRoute({ page: "cards", edition: "first-printing" });
+  const closeCard = () => replaceRoute({ page: "cards" });
   const toggleSaved = (card: CardEntry) => {
     const wasSaved = savedIds.has(card.catalogId);
     toggle(card.catalogId);
@@ -225,14 +214,10 @@ export function CardLibrary({ cardId = "", headerArt, imageUrlFor, hasArt, editi
     pushToast({ kind: wasSaved ? "note" : "stamp", eyebrow: "Dojo Binder", title: wasSaved ? "Card withdrawn" : "Card filed", message: card.name, duration: 2600 });
   };
   if (edition === "second-printing") return <main className="page-shell shell card-library-page is-second-printing"><LibraryHeading edition={edition} artwork={headerArt} />
-    <PrintingSwitch edition={edition} />
-    <PrintingBanner />
     <PackCounterLink />
-    <Suspense fallback={<p className="sp-loading" aria-live="polite">Loading the Second Printing…</p>}><SecondPrintingPage embedded cardId={cardId || undefined} binder={{ savedIds, toggle }} /></Suspense>
+    <Suspense fallback={<p className="sp-loading" aria-live="polite">Loading the cards…</p>}><SecondPrintingPage embedded cardId={cardId || undefined} binder={{ savedIds, toggle }} /></Suspense>
   </main>;
   return <main className="page-shell shell card-library-page"><LibraryHeading edition={edition} artwork={headerArt} />
-    <PrintingSwitch edition={edition} />
-    <PrintingBanner />
     <PackCounterLink />
     <section className={`library-controls${moreFilters ? " is-expanded" : ""}`} aria-label="Search and filter cards">
       <div className="library-control library-search-control"><label htmlFor="card-library-search">Search</label><div className="search-box"><span aria-hidden="true">⌕</span><input id="card-library-search" value={query} onChange={(event) => { setQuery(event.target.value); restartPaging(); }} placeholder="ID, name, rules, tag…" />{query && <button type="button" onClick={() => setQuery("")} aria-label="Clear card search">×</button>}</div></div>

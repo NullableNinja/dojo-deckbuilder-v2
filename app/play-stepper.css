@@ -100,9 +100,3 @@
   }
   @media (prefers-reduced-motion: reduce) { .play-format-card { transition: none; } .play-format-card:hover { transform: none; } }
 }
-@layer components {
-  /* Step 3: the printing of the game sits above the rule tabs. */
-  .play-edition { margin: 0 0 16px; }
-  .play-printing-fixed { margin: 0; color: var(--pf-muted); font-size: 13px; line-height: 1.45; }
-  .play-printing-fixed b { color: var(--pf-ink); font-family: var(--pf-display); font-size: 17px; font-weight: 400; text-transform: uppercase; }
-}

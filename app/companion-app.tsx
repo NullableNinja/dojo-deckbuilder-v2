@@ -419,7 +419,7 @@ function deskLiveStrip(): DeskLive {
 }
 
 function heroCopy(hero: HomeHero, goTo: (view: ViewId) => void): HeroCopy {
-  const onFile = `${HOME_FIGHTERS.length} fighters on file · two printings · 4 formats · one very tired clipboard`;
+  const onFile = `${HOME_FIGHTERS.length} fighters on file · 4 formats · one very tired clipboard`;
   if (hero.kind === "match") return {
     status: "Match on hold", title: "Your match is waiting.", subtitle: `${hero.match.label} · ${homeFighterName(hero.match.fighterId)}${hero.match.opponentId ? ` vs ${homeFighterName(hero.match.opponentId)}` : ""}`,
     action: "Resume the match", note: `Kept on this device · ${movesFiled(hero.match.moves)}`,

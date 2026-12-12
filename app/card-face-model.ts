@@ -66,7 +66,7 @@ export function faceModel(card: FaceCard, program?: readonly ProgramStep[] | nul
     key: keyStatOf(card, frame),
     zone: zoneWordOf(card),
     focus: typeof card.focusValue === "number" ? card.focusValue : null,
-    series: (card.series ?? `${card.cardType ?? "Second Printing"} · ${card.designType}`).toUpperCase(),
+    series: (card.series ?? `${card.cardType ?? "Paper-Fu"} · ${card.designType}`).toUpperCase(),
     summary: summarize(card.program ?? program, frame.family),
     trigger: card.triggerLabel || null,
     limit: limitOf(card.limitLabel),

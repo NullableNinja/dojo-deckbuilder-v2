@@ -10,7 +10,6 @@ import { useEffect, useRef, useState } from "react";
 import { careerStore, currencyName, economy, walletOf } from "./career";
 import { CardFace } from "./card-face";
 import { cardName, cardPrinting, cardId, imageFor, useCollectionFaces } from "./collection-shelf";
-import { collectionPrintingLabel } from "./collection-shelf";
 import { useModalDialog } from "./modal-dialog";
 import { playFoley } from "./paper-foley";
 import { usePaperToast } from "./paper-toast-context";
@@ -24,7 +23,7 @@ const sheetsLabel = (count: number) => `${count} ${currencyName(SHEET, count)}`;
 
 const DRAW_REFUSALS: Record<string, string> = {
   "no-sheet": `You have no ${currencyName(SHEET, 2)} right now. Each Clearance Level pays some on the way.`,
-  "all-foil": "Every card in both printings is already yours in foil.",
+  "all-foil": "Every card is already yours in foil.",
   "no-career": "This browser is not keeping your Dojo Record.",
   "no-foils": "Foils are not part of this build.",
 };
@@ -53,7 +52,7 @@ export function FoilDrawDesk() {
     <div className="foil-desk-copy">
       <span className="eyebrow">Foils · {tally.held.toLocaleString()} held · {left.toLocaleString()} still to find</span>
       <h2 id="foil-desk-title">{sheetsLabel(sheets)}</h2>
-      <p>One sheet draws one foil from every card you do not hold in foil yet, in both printings. Cards you own or have played come up more often. Sheets come from your Clearance Level (a quarter of the way to each level and every level-up), finished series, events and the Supply Cabinet.</p>
+      <p>One sheet draws one foil from every card you do not hold in foil yet. Cards you own or have played come up more often. Sheets come from your Clearance Level (a quarter of the way to each level and every level-up), finished series, events and the Supply Cabinet.</p>
     </div>
     <div className="foil-desk-actions">
       {blocker === "no-sheet"
@@ -79,13 +78,13 @@ function FoilReveal({ cardKey, sheetsLeft, onAgain, onClose }: { cardKey: string
   const name = cardName(cardKey);
   return <dialog ref={ref} className="foil-reveal" aria-labelledby="foil-reveal-title" onCancel={(event) => { event.preventDefault(); onClose(); }} onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}>
     <div className="foil-reveal-paper">
-      <span className="eyebrow">Foil printing filed</span>
+      <span className="eyebrow">Foil filed</span>
       <div className={`foil-reveal-card${turned ? " is-turned" : ""}`} aria-hidden="true">
         <span className="foil-reveal-back pack-card-back"><b>PF</b></span>
         <span className="foil-reveal-front">{face ? <CardFace card={face} finish="foil" stampKey={cardKey} /> : <><img src={imageFor(cardKey)} alt="" decoding="async" /><span className="foil-sheen" /></>}</span>
       </div>
       <h2 id="foil-reveal-title">{name}</h2>
-      <p role="status">{collectionPrintingLabel(cardPrinting(cardKey))} · now in foil everywhere you see it.</p>
+      <p role="status">Now in foil everywhere you see it.</p>
       <div className="foil-reveal-actions">
         {sheetsLeft > 0 && <button type="button" className="button primary" onClick={onAgain}>Draw another · {sheetsLabel(sheetsLeft)} left</button>}
         <button type="button" className={`button ${sheetsLeft > 0 ? "ghost" : "primary"}`} autoFocus={sheetsLeft === 0} onClick={onClose}>Done</button>
@@ -99,7 +98,7 @@ export function FoilStatus({ cardKey }: { cardKey: string }) {
   const career = useCareer();
   const state = career.state;
   if (!state || !economy.foilRules?.draw || !economy.isCollectible(cardKey)) return null;
-  if (economy.ownedFoils(state).has(cardKey)) return <div className="foil-status is-held"><b className="foil-badge" aria-hidden="true">Foil</b><p>The foil printing is on file.</p></div>;
+  if (economy.ownedFoils(state).has(cardKey)) return <div className="foil-status is-held"><b className="foil-badge" aria-hidden="true">Foil</b><p>The foil is on file.</p></div>;
   const gold = economy.stampLadder.at(-1);
   return <div className="foil-status">
     <p>Not in foil yet. A {currencyName(SHEET)} draws a foil from every card you do not hold in foil, more often one you own or have played{gold ? `; ${gold.name} (${gold.plays} plays and ${gold.wins} wins with this card) files this one for free` : ""}.</p>

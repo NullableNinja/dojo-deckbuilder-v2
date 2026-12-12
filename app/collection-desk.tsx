@@ -92,7 +92,7 @@ export function StarterKitBanner({ state, art }: { state: CareerState; art: Card
   };
   const browse = (kitId: string) => {
     const first = economy.kits.find((entry) => entry.id === kitId)?.cards[0];
-    if (first) navigate({ page: "cards", edition: "first-printing", cardId: first.catalogId });
+    if (first) navigate({ page: "cards", cardId: first.catalogId });
   };
   return <StarterKitRequisition career={state} art={art} onChoose={choose} onBrowse={browse} onLater={() => setDeferred(true)} />;
 }

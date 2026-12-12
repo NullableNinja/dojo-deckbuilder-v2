@@ -11,7 +11,7 @@ import { useCareer } from "./use-career";
 import { navigate, replaceRoute } from "./routing";
 import { EDITION_POLICY } from "./edition-policy";
 import type { Edition } from "./editions";
-import { COLLECTION_PRINTINGS, collectionPrintingLabel, collectionSeriesName, RecentCards, seriesForPrinting, useCollectionFaces } from "./collection-shelf";
+import { collectionSeriesName, RecentCards, seriesForPrinting, useCollectionFaces } from "./collection-shelf";
 import type { CardArt } from "./card-library";
 import { StarterKitBanner, TodaysFiling } from "./collection-desk";
 import { PackCounter } from "./pack-counter";
@@ -21,7 +21,6 @@ import "./collection-page.css";
 import { DiplomaWall, Wardrobe } from "./wardrobe";
 import { PageTabs, usePageTab, type PageTab } from "./page-tabs";
 import { CollectionForgeTile } from "./forge-showcase";
-import { PrintingBanner } from "./printing-choice";
 import { FoilDrawDesk } from "./foil-draw";
 import { LevelMeter } from "./level-meter";
 import { cashLabel, shop } from "./shop";
@@ -38,7 +37,6 @@ const LEVEL_PREVIEW = 3;
 const COLLECTION_TAB_IDS: CollectionTab[] = ["packs", "supply", "record", "unlocks", "cards", "wardrobe"];
 const COLLECTION_TAB_LABELS: Record<CollectionTab, string> = { packs: "Packs", supply: "Supply", record: "Record", unlocks: "Unlocks", cards: "Series", wardrobe: "Wardrobe" };
 const BLANK_TABS: PageTab<CollectionTab>[] = COLLECTION_TAB_IDS.map((id) => ({ id, label: COLLECTION_TAB_LABELS[id] }));
-const PRINTING_TABS: PageTab<Edition>[] = COLLECTION_PRINTINGS.map((id) => ({ id, label: collectionPrintingLabel(id) }));
 
 type CatalogCard = { catalogId: string; name: string; image?: string };
 const CARDS = new Map((cardsJson as unknown as { cards: CatalogCard[] }).cards.map((card) => [card.catalogId, card]));
@@ -91,10 +89,10 @@ export default function CollectionPage({ art, routeTab }: { art: CardArt; routeT
   const roster = useMemo(() => (state ? economy.unlockedRoster(state) : null), [state]);
   const unlocks = useUnlocks(roster);
   const series = useMemo(() => (state ? economy.seriesStatus(state) : []), [state]);
+  // One collection, no printing pick (cut-over M11): the Library's series, or the original series while none of those
+  // is open yet on this career, so a new recruit always has packs to open.
   const preferred = EDITION_POLICY.libraryEdition;
-  const initialEdition = seriesForPrinting(series, preferred).some((entry) => entry.unlocked) ? preferred : "first-printing";
-  const printingOrder = initialEdition === PRINTING_TABS[0].id ? PRINTING_TABS : [...PRINTING_TABS].reverse();
-  const [edition, chooseEdition] = usePageTab(printingOrder, "dojo-deckbuilder-v2:paper-fu-collection-printing");
+  const edition: Edition = seriesForPrinting(series, preferred).some((entry) => entry.unlocked) ? preferred : "first-printing";
   const currentRef = useRef<HTMLLIElement>(null);
   const [tab, setTab] = usePageTab(BLANK_TABS, "dojo-deckbuilder-v2:paper-fu-collection-tab", BLANK_TABS.find((entry) => entry.id === routeTab)?.id);
   const tabRoute = (next: CollectionTab) => ({ page: "collection" as const, tab: next });
@@ -156,17 +154,13 @@ export default function CollectionPage({ art, routeTab }: { art: CardArt; routeT
       <span><Term id="clearance-level">Clearance Level</Term> {summary.level} · <b className="collection-score" title="Your collection score: every card, foil, finished series and fighter adds to it">Collection {score.toLocaleString()}</b></span>
       <button type="button" className="text-link collection-earn-link" onClick={showEarning}>How Merit is earned <span aria-hidden="true">›</span></button>
     </header>
-    <div className="collection-printings" role="group" aria-label="Collection printing">
-      {COLLECTION_PRINTINGS.map((printing) => <button key={printing} type="button" aria-pressed={printing === edition} onClick={() => chooseEdition(printing)}>{collectionPrintingLabel(printing)}</button>)}
-    </div>
-    <PrintingBanner compact />
     <PageTabs id="collection" label="Collection" tabs={tabs} value={tab} onChange={setTab} route={tabRoute} sticky className="collection-folder">
       {tab === "packs" && <>
         {state.openDojo && <aside className="collection-note" role="note"><p><b>Open Dojo is on.</b> The full catalog is on loan and matches pay nothing. Your record is safe.</p><button type="button" className="button ghost" onClick={() => careerStore.setOpenDojo(false)}>Back to My Collection</button></aside>}
         <PackCounter edition={edition} series={editionSeries} state={state} readOnly={summary.readOnly} />
         <StarterKitBanner state={state} art={art} />
         <RecentCards edition={edition} opened={state.opened} faces={faces} />
-        <button type="button" className="button ghost collection-browse" onClick={() => navigate({ page: "cards", edition })}>Browse all cards <span aria-hidden="true">→</span></button>
+        <button type="button" className="button ghost collection-browse" onClick={() => navigate({ page: "cards" })}>Browse all cards <span aria-hidden="true">→</span></button>
         <TodaysFiling art={art} />
       </>}
       {tab === "supply" && <>
@@ -248,7 +242,7 @@ export default function CollectionPage({ art, routeTab }: { art: CardArt; routeT
       </>}
       {tab === "cards" && <>
         <section className="collection-block" aria-labelledby="series-title">
-          <header><span className="eyebrow">{collectionPrintingLabel(edition)} · {filed} of {inSeries} series cards filed</span><h2 id="series-title">Card series</h2><p>Booster packs hold up to five cards you have not filed yet. Finishing a series pays every time: its rewards, and confetti. Choose a series to open its binder page.</p></header>
+          <header><span className="eyebrow">{filed} of {inSeries} series cards filed</span><h2 id="series-title">Card series</h2><p>Booster packs hold up to five cards you have not filed yet. Finishing a series pays every time: its rewards, and confetti. Choose a series to open its binder page.</p></header>
           <div className="series-grid" data-pager-ignore="">
             {editionSeries.map((entry) => <button type="button" key={entry.id} aria-pressed={entry.id === binderSeries?.id} onClick={() => setBinderId(entry.id)} className={`series-card${entry.unlocked ? "" : " is-locked"}${entry.complete ? " is-complete" : ""}${entry.look ? " has-look" : ""}`} style={entry.look ? ({ "--series-tape": entry.look.tape } as CSSProperties) : undefined}>
               <h3>{collectionSeriesName(entry.name)}</h3>

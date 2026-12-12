@@ -2,9 +2,9 @@
 // fed to app/edition-policy.ts. Every page that starts a match asks here which printing to deal; none decides itself.
 // The same call adds the player's Forge Five to the Market where the activity takes them (app/forge-five.ts), and the
 // upgrades their Gold Stars bought for their own seat (app/workshop-table.ts).
-import { careerStore, economy, editionCleared, type CareerSnapshot } from "./career";
-import { EDITION_POLICY, editionFor, printingLock, type Activity, type PlayerPrinting } from "./edition-policy.ts";
-import { EDITION_IDS, readEditionPick, useEditionPick, withEdition, type Edition } from "./editions.ts";
+import { careerStore, editionCleared, type CareerSnapshot } from "./career";
+import { EDITION_POLICY, editionFor, type Activity, type PlayerPrinting } from "./edition-policy.ts";
+import { readEditionPick, useEditionPick, withEdition, type Edition } from "./editions.ts";
 import { useCareer } from "./use-career";
 import { currentForgeFive, withForgeFive, type ForgeFiveHand } from "./forge-five";
 import { withUpgrades, type UpgradeProfile } from "./workshop-table";
@@ -36,15 +36,4 @@ export function useMatchEdition(activity: Activity): Edition {
   const pick = useEditionPick();
   const career = useCareer();
   return editionFor(activity, playerPrinting(pick, career));
-}
-
-export type PrintingOption = { edition: Edition; lock: "not-playable" | "retired" | null; unlockLevel: number | null };
-
-/** Each printing as the player may pick it for their own matches (open, waiting to be playable, or waiting for a level),
- * and whether the First Printing is cleared on this career. */
-export function usePrintingOptions(): { options: PrintingOption[]; firstPrintingCleared: boolean } {
-  const pick = useEditionPick();
-  const career = useCareer();
-  const player = playerPrinting(pick, career);
-  return { options: EDITION_IDS.map((edition) => ({ edition, lock: printingLock(edition, player), unlockLevel: economy.editionUnlockLevel(edition) })), firstPrintingCleared: player.firstPrintingCleared };
 }

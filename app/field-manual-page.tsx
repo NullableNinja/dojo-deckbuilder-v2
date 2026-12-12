@@ -129,7 +129,7 @@ function RewardsTab({ onOpen }: Opens) {
 
 function MatTab({ onOpen }: Opens) {
   return <>
-    <p className="manual-lede">The words on the Second Printing mat and the auto battle. The Auto styles are how the bot plays for you.</p>
+    <p className="manual-lede">The words on the mat and the auto battle. The Auto styles are how the bot plays for you.</p>
     {tabTopics("mat").map((group) => <section key={group.topic} className="manual-topic" aria-label={group.topic}>
       <h2 className="manual-section-label">{group.topic}</h2>
       <div className="manual-rows">{group.entries.map((entry) => <EntryRow key={entry.id} entry={entry} line={entry.source === "style" ? `Auto style · ${entry.gist}` : undefined} onOpen={onOpen} />)}</div>

@@ -50,9 +50,10 @@ test("every glossary term is filed under one of the Terms tab's five topics", ()
   assert.deepEqual(tabTopics("terms").map((group) => group.topic), topics);
 });
 
-test("the 26 new entries are one list of drafts, each stamped until the owner approves it", () => {
-  assert.equal(manual.entries.length, 26);
-  assert.equal(draftEntries().length, 26);
+// 25: the "First Printing / Second Printing" entry left with the printings (cut-over M11).
+test("the 25 new entries are one list of drafts, each stamped until the owner approves it", () => {
+  assert.equal(manual.entries.length, 25);
+  assert.equal(draftEntries().length, 25);
   for (const entry of manual.entries) {
     assert.notEqual(entry.draft, false, `${entry.id} waits for approval`);
     for (const id of entry.related ?? []) assert.ok(manualEntry(id), `${entry.id} relates to ${id}, an entry`);

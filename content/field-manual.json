@@ -224,7 +224,7 @@
       "tab": "terms",
       "topic": "Combos",
       "gist": "A Combo you know, not a card in your hand",
-      "meaning": "A Combo you know. It is not a card in your hand: in the Second Printing you learn it at a Belt promotion or by Breakthrough, and spend Momentum to use it.",
+      "meaning": "A Combo you know. It is not a card in your hand: you learn it at a Belt promotion or by Breakthrough, and spend Momentum to use it.",
       "alias": [
         "learned combos"
       ],
@@ -417,8 +417,8 @@
       "term": "Foil",
       "tab": "rewards",
       "topic": "Packs",
-      "gist": "Shiny printing, same rules",
-      "meaning": "A shiny printing of a card. It plays exactly like the plain card.",
+      "gist": "Shiny copy, same rules",
+      "meaning": "A shiny copy of a card. It plays exactly like the plain card.",
       "alias": [
         "foils",
         "shiny"
@@ -446,26 +446,6 @@
       ],
       "related": [
         "foil"
-      ],
-      "draft": true
-    },
-    {
-      "id": "printings",
-      "term": "First Printing / Second Printing",
-      "tab": "rewards",
-      "topic": "Packs",
-      "gist": "The two editions of the game",
-      "meaning": "The two editions of the game. A match deals one printing at a time; your collection keeps both.",
-      "alias": [
-        "first printing",
-        "second printing",
-        "edition",
-        "printing"
-      ],
-      "seen": [
-        "cards",
-        "collection",
-        "kata"
       ],
       "draft": true
     },
@@ -593,7 +573,7 @@
       "tab": "mat",
       "topic": "Momentum",
       "gist": "Hits and Blocks fill it; Combos spend it",
-      "meaning": "A meter on the Second Printing mat. Your own Hits and Blocks fill it; a Learned Combo spends it.",
+      "meaning": "A meter on the mat. Your own Hits and Blocks fill it; a Learned Combo spends it.",
       "alias": [
         "meter"
       ],

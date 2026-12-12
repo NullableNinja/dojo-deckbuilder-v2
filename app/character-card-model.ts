@@ -62,7 +62,7 @@ export function characterModel(card: CharacterCardData): CharacterModel {
     tagline: shown(card.flavorText) ? String(card.flavorText) : null,
     powers,
     summary: characterSummary(powers),
-    series: (card.series ?? `${card.edition === "second-printing" ? "Second Printing" : "First Printing"} · Fighter`).toUpperCase(),
+    series: (card.series ?? "Paper-Fu · Fighter").toUpperCase(),
   };
 }
 

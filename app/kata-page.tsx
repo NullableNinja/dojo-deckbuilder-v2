@@ -1,29 +1,24 @@
-// Kata Problems (#kata, #kata/<printing>): one set of puzzles per printing, picked by a switch in the page head. Each set
+// Kata Problems (#kata; older #kata/<printing> addresses still land here): one set of puzzles. The set
 // is a folder with a tab per Form (docs/design/pages/pages-plan.md, M8): the next problem to solve first, then the Form's
 // problems as short rows; a sealed Form is one card that says what opens it. The last tab is the reward ladder, which
-// counts solves from both sets and pays card backs, a mat frame and titles from the Wardrobe. Each problem is a
+// counts every solve and pays card backs, a mat frame and titles from the Wardrobe. Each problem is a
 // position on the real engine with one goal, a difficulty and a stamp once solved on this device (CLEAN for a
 // first-try solve without the hint).
 import { useState } from "react";
-import { formNumeral, formOpen, KATA_SETS, kataSet, type KataForm, type KataSet } from "./kata-catalog.ts";
+import { formNumeral, formOpen, kataSet, type KataForm, type KataSet } from "./kata-catalog.ts";
 import { readKataProgress, tallyFor, tallyKata, type KataProgress } from "./kata-progress.ts";
 import { KATA_REWARDS, SLOT_NAME, isUnlocked, requirementLabel } from "./cosmetics";
 import { CosmeticSwatch } from "./wardrobe";
 import { launchKata } from "./kata-launch.ts";
 import { navigate, replaceRoute } from "./routing";
 import { defaultMatchEdition } from "./edition-policy.ts";
-import { EDITIONS, type Edition } from "./editions.ts";
+import type { Edition } from "./editions.ts";
 import { PageTabs, usePageTab, type PageTab } from "./page-tabs";
 import "./kata.css";
 import { HeroIntro } from "./hero-intro";
 
 const stars = (count: number) => "★".repeat(count) + "☆".repeat(3 - count);
 
-/** What each printing's set is, in a line at the top of its tab. */
-const SET_BLURB: Record<Edition, string> = {
-  "first-printing": "The original puzzles, on the original cards. Always dealt in the First Printing.",
-  "second-printing": "New puzzles on the redesigned cards: statuses, Gear riders and Katas with conditions. Always dealt in the Second Printing, whichever printing your matches use.",
-};
 
 const solvedIn = (progress: KataProgress) => (id: string) => Boolean(progress[id]?.solvedAt);
 const setTally = (set: KataSet, progress: KataProgress) => tallyFor(progress, set.problems.map((problem) => problem.id));
@@ -32,7 +27,7 @@ function RewardLadder({ progress }: { progress: KataProgress }) {
   const tally = tallyKata(progress);
   const next = KATA_REWARDS.find(({ item }) => !isUnlocked(item, 0, tally));
   return <section className="kata-ladder" aria-labelledby="kata-ladder-title">
-    <header><span className="eyebrow">Unlockables · both printings count</span><h2 id="kata-ladder-title">The reward ladder</h2><p>{next ? <>Next: <b>{next.item.name}</b> ({SLOT_NAME[next.slot].toLowerCase()}), {requirementLabel(next.item).replace(/^S/, "s")}.</> : "Every Kata reward is yours."} Solves in either printing's set count. Wear what you earn from the Wardrobe.</p></header>
+    <header><span className="eyebrow">Unlockables</span><h2 id="kata-ladder-title">The reward ladder</h2><p>{next ? <>Next: <b>{next.item.name}</b> ({SLOT_NAME[next.slot].toLowerCase()}), {requirementLabel(next.item).replace(/^S/, "s")}.</> : "Every Kata reward is yours."} Wear what you earn from the Wardrobe.</p></header>
     <ol>{KATA_REWARDS.map(({ slot, item }) => {
       const earned = isUnlocked(item, 0, tally);
       const need = item.kata ?? item.clean ?? 0;
@@ -107,26 +102,18 @@ function SetFolder({ set, progress, routeTab }: { set: KataSet; progress: KataPr
   const [tab, setTab] = usePageTab<FolderTab>(tabs, undefined, tabs.find((entry) => entry.id === routeTab)?.id ?? `form-${firstWithWork.number}`);
   const address = (next: FolderTab) => ({ page: "kata" as const, edition: set.edition, tab: next });
   const form = set.forms.find((entry) => `form-${entry.number}` === tab);
-  return <PageTabs id={`kata-${set.edition}`} label={`${EDITIONS[set.edition].name} Kata Problems`} tabs={tabs} value={tab} onChange={setTab} route={address} sticky className="kata-folder">
+  return <PageTabs id={`kata-${set.edition}`} label="Kata Problems" tabs={tabs} value={tab} onChange={setTab} route={address} sticky className="kata-folder">
     {form ? <FormPanel set={set} form={form} progress={progress} onBack={(number) => { setTab(`form-${number}`); replaceRoute(address(`form-${number}`)); }} /> : <RewardLadder progress={progress} />}
   </PageTabs>;
 }
 
-/** `edition` is the set the address names; without one the page opens on the printing new matches deal. */
+/** `edition` is the set the address names (older #kata/<printing> links); without one, the set new matches deal. */
 export default function KataPage({ edition, routeTab }: { edition?: Edition; routeTab?: string }) {
   const [progress] = useState(readKataProgress);
   const shown = kataSet(edition ?? defaultMatchEdition());
-  const total = KATA_SETS.reduce((count, set) => count + set.problems.length, 0);
-  const tally = tallyKata(progress);
-  const setTallyShown = setTally(shown, progress);
+  const tally = setTally(shown, progress);
   return <main className="page-shell shell kata-page" aria-labelledby="kata-title">
-    <header className="page-hero"><div><span className="eyebrow">Department of Competitive Safety · practice forms</span><h1 id="kata-title">Kata Problems</h1><HeroIntro>Short puzzles on the real engine, in two sets: one for each printing. Each one drops you into the middle of a fight at the start of your Yell with one goal: the knockout, this turn. The defender's HP is exactly the most damage the position can deal, so only the best order wins. Solve on your first try without the hint for a clean stamp.</HeroIntro></div><div className="page-hero-tally"><b>{tally.solved}</b><span>of {total} solved · {tally.clean} clean</span></div></header>
-
-    {/* The printing is a switch in the page head; each printing's set is its own folder of Forms. */}
-    <div className="kata-printing">
-      <div className="kata-printing-switch" role="group" aria-label="Printing">{KATA_SETS.map((set) => <button key={set.edition} type="button" aria-pressed={set.edition === shown.edition} onClick={() => replaceRoute({ page: "kata", edition: set.edition })}>{EDITIONS[set.edition].name}<small>{setTally(set, progress).solved} of {set.problems.length}</small></button>)}</div>
-      <p>{SET_BLURB[shown.edition]} <b>{setTallyShown.solved} of {shown.problems.length} solved · {setTallyShown.clean} clean.</b></p>
-    </div>
+    <header className="page-hero"><div><span className="eyebrow">Department of Competitive Safety · practice forms</span><h1 id="kata-title">Kata Problems</h1><HeroIntro>Short puzzles on the real engine. Each one drops you into the middle of a fight at the start of your Yell with one goal: the knockout, this turn. The defender's HP is exactly the most damage the position can deal, so only the best order wins. Solve on your first try without the hint for a clean stamp.</HeroIntro></div><div className="page-hero-tally"><b>{tally.solved}</b><span>of {shown.problems.length} solved · {tally.clean} clean</span></div></header>
 
     <SetFolder key={shown.edition} set={shown} progress={progress} routeTab={routeTab} />
   </main>;

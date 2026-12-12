@@ -5,7 +5,6 @@ import { fighterIllustrationUrl } from "./card-art";
 import { bulletinFor } from "./bulletin.ts";
 import { dayLabel, utcDay } from "./daily-bout.ts";
 import { KATA_POOL } from "./kata-catalog.ts";
-import { EDITIONS } from "./editions.ts";
 import { allRivalries } from "./fighter-voices.ts";
 import { launchKata } from "./kata-launch.ts";
 import { OFFERS_AUTO, queueLaunch } from "./launch-queue.ts";
@@ -80,7 +79,7 @@ export function BulletinBoard({ inFolder = false }: { inFolder?: boolean }) {
       </article>
       {problem && <article className="bulletin-notice bulletin-notice--kata">
         <i className="bulletin-pin" aria-hidden="true" />
-        <span className="bulletin-kicker">Practice form of the week <span className="bulletin-kicker-printing">{EDITIONS[problem.edition].name}</span></span>
+        <span className="bulletin-kicker">Practice form of the week</span>
         <h3>No. {problem.number}: {problem.title}</h3>
         <p>{problem.brief}</p>
         <button type="button" className="button ghost" onClick={() => launchKata(problem)}>Solve it</button>

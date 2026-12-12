@@ -113,26 +113,12 @@ test("the Card Library is the Second Printing; older #cards/<id> links open the 
   assert.equal(serializeRoute({ page: "cards", edition: "first-printing", cardId: "DDB-ATK-CORE-001" }), "#cards/DDB-ATK-CORE-001");
 });
 
-test("Clearance Level 5 clears the First Printing for play, and a career already past it has it at once", () => {
+test("no Clearance Level clears the retired First Printing for play (cut-over M11)", () => {
   const packs = JSON.parse(read("content/packs.json"));
   const cards = JSON.parse(read("app/data/cards.json")).cards;
   const economy = createEconomy(packs, cards);
-  assert.equal(economy.editionUnlockLevel("first-printing"), 5);
-  assert.equal(economy.editionUnlockLevel("second-printing"), null, "the main printing needs no clearing");
-  const fresh = economy.newCareer({ profileId: "p", createdAt: "2026-12-06T00:00:00Z", rngSeed: 3 });
-  assert.equal(economy.editionUnlocked(fresh, "first-printing"), false);
-  assert.equal(economy.editionUnlocked(fresh, "second-printing"), true);
-  const level5 = packs.levelTrack.levels.find((entry) => entry.level === 5);
-  assert.ok(level5.rewards.some((reward) => reward.kind === "unlock-edition" && reward.edition === "first-printing"));
-  assert.equal(economy.editionUnlocked({ ...fresh, merit: level5.meritTotal - 1 }, "first-printing"), false);
-  const settled = economy.settle({ ...fresh, merit: level5.meritTotal }).state;
-  assert.equal(economy.editionUnlocked(settled, "first-printing"), true);
-  // An older career saved before the reward existed: it never claimed it, but its Merit is past the level.
-  assert.equal(economy.editionUnlocked({ ...fresh, merit: 5000, claimedLevels: [1, 2, 3, 4, 5, 6] }, "first-printing"), true);
-  const open = createEconomy({ ...packs, unlockEverything: true }, cards);
-  assert.equal(open.editionUnlocked(fresh, "first-printing"), true);
-  const payroll = economy.settle({ ...fresh, merit: level5.meritTotal }).report.levels.find((entry) => entry.level === 5);
-  assert.ok(payroll.rewards.some((reward) => reward.kind === "unlock-edition"), "the payroll lists it with the level's rewards");
+  assert.equal(economy.editionUnlockLevel("first-printing"), null);
+  assert.ok(packs.levelTrack.levels.every((entry) => entry.rewards.every((reward) => reward.kind !== "unlock-edition")));
 });
 
 test("a saved session replays in the printing it was stamped with, whatever the switch says now", () => {

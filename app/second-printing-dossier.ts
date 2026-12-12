@@ -24,11 +24,11 @@ export function usePrograms(wanted: boolean) {
 export function dossierEntry(card: ProofCard, runs: boolean | null, series: string | undefined) {
   return {
     id: `sp-${card.catalogId}`, name: card.name, cardType: card.cardType ?? card.designType, subtype: card.subtype ?? card.designType, category: card.designType,
-    catalogId: card.catalogId, catalogOrder: 0, deck: "Second Printing", lineage: series ? `${series} series` : null,
+    catalogId: card.catalogId, catalogOrder: 0, deck: "Paper-Fu", lineage: series ? `${series} series` : null,
     availability: runs === null ? null : runs ? "Runs on the engine" : "Not in play yet",
     fpCost: hasTwoPrices(card) ? priceLine(card) : card.fpCost ?? null, focusValue: card.focusValue ?? null, zone: card.zone ?? null, timing: card.timing ?? null,
     rulesText: card.rulesText ?? null, flavorText: card.flavorText ?? null, tags: card.tags ?? [], buildPaths: card.archetypes ?? [],
-    stats: (card.stats ?? {}) as Record<string, string | number>, image: null, sourceSheet: "Second Printing proofs", sourceRulesVersion: card.limitLabel ? `${card.triggerLabel ?? ""} · ${card.limitLabel}`.replace(/^ · /, "") : null,
+    stats: (card.stats ?? {}) as Record<string, string | number>, image: null, sourceSheet: "Card proofs", sourceRulesVersion: card.limitLabel ? `${card.triggerLabel ?? ""} · ${card.limitLabel}`.replace(/^ · /, "") : null,
     details: { ...(card.decision ? { "Design Purpose": card.decision } : {}), ...(card.weakness ? { "Playtest Focus": card.weakness } : {}) },
   };
 }
