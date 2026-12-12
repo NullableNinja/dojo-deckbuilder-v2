@@ -1,0 +1,157 @@
+// The Field Agent ID card: the user menu (docs/design/nav-shell/plan.md, M5). The badge at the top right opens it as a
+// modal dialog (focus kept inside, Escape closes, focus back on the badge). Its front has the agent's identity with
+// the account state stamped on the photo, the Clearance Level and the next unlock, the account strip, Settings ·
+// Packs · Saves one tap away, and Lighting (Device / Light / Dark).
+//
+// Three designs exist (A, B, C). The content is one model (app/agent-card-model.ts) and the design is one renderer
+// per variant in FRONTS, so a pick is a one-line change of CARD_VARIANT. The owner picked C (Dec 12). The card flips:
+// its back is the Badge Office (sign-in and the account, app/badge-office-view.tsx), under a mini photo whose stamp
+// changes as the player goes. Only the face in view is drawn, so the hidden one is never in the tab order; under
+// reduced motion the faces swap without the turn.
+import { useEffect, useId, useRef, type ReactNode } from "react";
+import { formatDiscriminator, discriminatorFor } from "./agent-name";
+import type { AgentIdentity } from "./agent-identity";
+import { accountStrip, LIGHTING_CHOICES, nextUnlockLine, packsButton, photoStamp, type CardVariant } from "./agent-card-model";
+import type { BadgeAccount } from "./agent-badge";
+import type { CareerState } from "./career";
+import type { CareerSummary } from "./career-summary";
+import type { CloudState } from "./cloud-runtime";
+import { trapTab } from "./focus-trap";
+import { LevelMeter } from "./level-meter";
+import { useModalDialog } from "./modal-dialog";
+import { ShellIcon } from "./shell-icons";
+import type { ThemeChoice } from "./user-preferences";
+import "./agent-card.css";
+
+export type AgentCardProps = {
+  open: boolean;
+  variant: CardVariant;
+  agent: AgentIdentity;
+  avatarSrc: string;
+  quip?: string;
+  summary: CareerSummary | null;
+  /** The career itself, for the shared Clearance meter (app/level-meter.tsx): Merit toward the level, the rest Merit only. */
+  career: CareerState | null;
+  nextUnlock: { level: number; names: string[] } | null;
+  packsSealedAt: number | null;
+  account: BadgeAccount;
+  cloudState: CloudState;
+  lastSynced: string | null;
+  themeChoice: ThemeChoice;
+  onThemeChoice: (choice: ThemeChoice) => void;
+  onSettings: () => void;
+  onPacks: () => void;
+  onSaves: () => void;
+  onAccount: (to: "sign-in" | "account") => void;
+  onSealedPacks: () => void;
+  onClose: () => void;
+  /** The change-name form (app/agent-name-form.tsx): roll a new handle or file your own. */
+  nameForm?: ReactNode;
+  /** More of the Field Agent's own things: the Timesheet, Before you go, While you were out (decision 263). */
+  extras?: ReactNode;
+  /** Which face is up, and the back's content (the Badge Office) with the word stamped on its mini photo. */
+  face: "front" | "back";
+  back: ReactNode;
+  backStamp: string;
+  onFront: () => void;
+};
+
+export function AgentCard(props: AgentCardProps) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  useModalDialog(ref, props.open);
+  // The card opens on its title, so a screen reader hears whose card it is and Tab moves through it from the top.
+  useEffect(() => { if (props.open && props.face === "front") window.requestAnimationFrame(() => titleRef.current?.focus({ preventScroll: true })); }, [props.open, props.face]);
+  const Front = FRONTS[props.variant] ?? FRONTS.c;
+  return <dialog ref={ref} id="agent-card" className={`agent-card agent-card--${props.variant}`} aria-labelledby={props.face === "front" ? "agent-card-title" : "office-title"}
+    onClose={props.onClose} onCancel={(event) => { event.preventDefault(); props.onClose(); }} onClick={(event) => { if (event.target === event.currentTarget) props.onClose(); }} onKeyDown={(event) => trapTab(event, ref.current)}>
+    {props.open && <>
+      <span className="agent-card-clip" aria-hidden="true" />
+      <button type="button" className="agent-card-close" onClick={props.onClose} aria-label="Close your ID card"><ShellIcon name="close" size={18} /></button>
+      {props.face === "front"
+        ? <section key="front" className="agent-card-face is-front"><Front {...props} titleRef={titleRef} /></section>
+        : <section key="back" className="agent-card-face is-back" aria-labelledby="office-title">
+          <div className="agent-card-band" aria-hidden="true"><span>Back of badge · Badge Office</span></div>
+          <div className="agent-card-backhead">
+            <button type="button" className="office-quiet" onClick={props.onFront}><span aria-hidden="true">↺</span> Front of card</button>
+            <span className="agent-card-mini" aria-hidden="true"><img src={props.avatarSrc} alt="" /><span className="agent-card-stamp">{props.backStamp}</span></span>
+          </div>
+          <div className="badge-office">{props.back}</div>
+        </section>}
+    </>}
+  </dialog>;
+}
+
+type FrontProps = AgentCardProps & { titleRef: React.RefObject<HTMLHeadingElement | null> };
+
+/** C: Thumb Tabs' face (the stamp on the photo, the next unlock) on Case File's object (clip slot, number, barcode). */
+function FrontC(props: FrontProps) {
+  const { agent, summary } = props;
+  const stamp = photoStamp(props.account, props.cloudState);
+  return <>
+    <i className="agent-card-tape" aria-hidden="true" />
+    <div className="agent-card-band" aria-hidden="true"><span>Dept. of Competitive Safety · Field Agent</span></div>
+    <div className="agent-card-id">
+      <div className="agent-card-photo"><img src={props.avatarSrc} alt="" /><span className={`agent-card-stamp agent-card-stamp--${stamp.kind}`}>{stamp.word}</span></div>
+      <div className="agent-card-copy">
+        <h2 id="agent-card-title" ref={props.titleRef} tabIndex={-1}>{agent.displayName}</h2>
+        <span className="agent-card-no">Agent #{formatDiscriminator(discriminatorFor(agent.agentSeed))}</span>
+        {summary && <>
+          <p>Clearance Level <b>{summary.level}</b> · {summary.diploma}</p>
+          {/* The same meter as the Desk, Home and the Collection: Merit toward the level, with what counted as Merit only. */}
+          {props.career && <LevelMeter state={props.career} compact underHeading />}
+          <p className="agent-card-small">{nextUnlockLine(props.nextUnlock)}</p>
+        </>}
+      </div>
+    </div>
+    {props.nameForm && <details className="agent-card-rename"><summary>Change your name</summary>{props.nameForm}</details>}
+    <AccountStripButton {...props} />
+    <QuickRow {...props} />
+    {props.extras && <div className="agent-card-extras">{props.extras}</div>}
+    <Lighting choice={props.themeChoice} onChoice={props.onThemeChoice} />
+    <i className="agent-card-barcode" aria-hidden="true" />
+  </>;
+}
+
+/** Variants A and B render the same content; until the owner picks one of them, they show variant C. */
+const FRONTS: Record<CardVariant, (props: FrontProps) => ReactNode> = { a: FrontC, b: FrontC, c: FrontC };
+
+function AccountStripButton(props: FrontProps) {
+  const strip = accountStrip(props.account, props.cloudState, props.lastSynced);
+  const body = <><span className="agent-card-dot" aria-hidden="true" /><span className="agent-card-strip-copy"><b>{strip.title}</b><small>{strip.line}</small></span></>;
+  if (!strip.goesTo) return <div className={`agent-card-strip agent-card-strip--${props.account}`}>{body}</div>;
+  const goesTo = strip.goesTo;
+  return <button type="button" className={`agent-card-strip agent-card-strip--${props.account}`} onClick={() => props.onAccount(goesTo)} aria-label={`${strip.title}: ${strip.line}. ${strip.action}`}>
+    {body}<span className="agent-card-go">{strip.action} <span aria-hidden="true">›</span></span>
+  </button>;
+}
+
+function QuickRow(props: FrontProps) {
+  const packs = packsButton(props.summary?.tickets ?? 0, props.packsSealedAt);
+  return <div className="agent-card-quick">
+    <button type="button" onClick={props.onSettings}><b>Settings</b><small>You · look · play</small></button>
+    {packs.sealedAt !== null
+      ? <button type="button" className="is-sealed" onClick={props.onSealedPacks} aria-label={`Packs: open at Clearance Level ${packs.sealedAt}`}><b>{packs.label}</b><small>{packs.note}</small></button>
+      : <button type="button" onClick={props.onPacks}><b>{packs.label}</b><small>{packs.note}</small></button>}
+    <button type="button" onClick={props.onSaves}><b>Saves</b><small>Backups</small></button>
+  </div>;
+}
+
+/** Device / Light / Dark: a radio group (arrow keys move and choose), and "Device" keeps following the device. */
+function Lighting({ choice, onChoice }: { choice: ThemeChoice; onChoice: (choice: ThemeChoice) => void }) {
+  const labelId = useId();
+  const move = (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const step = event.key === "ArrowRight" || event.key === "ArrowDown" ? 1 : event.key === "ArrowLeft" || event.key === "ArrowUp" ? -1 : 0;
+    if (!step) return;
+    event.preventDefault();
+    const next = LIGHTING_CHOICES[(index + step + LIGHTING_CHOICES.length) % LIGHTING_CHOICES.length];
+    onChoice(next.id);
+    (event.currentTarget.parentElement?.querySelector<HTMLButtonElement>(`[data-choice="${next.id}"]`))?.focus();
+  };
+  return <div className="agent-card-lighting">
+    <span id={labelId}>Lighting</span>
+    <div role="radiogroup" aria-labelledby={labelId}>
+      {LIGHTING_CHOICES.map((entry, index) => <button key={entry.id} type="button" role="radio" data-choice={entry.id} aria-checked={choice === entry.id} tabIndex={choice === entry.id ? 0 : -1} onClick={() => onChoice(entry.id)} onKeyDown={(event) => move(event, index)}>{entry.label}</button>)}
+    </div>
+  </div>;
+}
