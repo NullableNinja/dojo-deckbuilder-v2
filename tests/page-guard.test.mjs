@@ -20,7 +20,7 @@ test("a page fault is caught: the guard swaps the page for the notice, and passe
 
 test("the shell guards each page inside the route-keyed stage, so the next page starts clean", () => {
   const shell = readFileSync(new URL("../app/companion-app.tsx", import.meta.url), "utf8");
-  assert.match(shell, /<div key=\{routeKey\} className="view-stage"><PageGuard><ModeGate route=\{route\}>/);
+  assert.match(shell, /<div key=\{routeKey\} ref=\{stageRef\} className="view-stage"><PageGuard><ModeGate route=\{route\}>/);
   assert.match(shell, /<\/ModeGate><\/PageGuard><\/div>/);
   const guard = readFileSync(new URL("../app/page-guard.tsx", import.meta.url), "utf8");
   assert.match(guard, /lazyWithRetry\(\(\) => import\("\.\/page-trouble"\)\)/, "the notice is its own chunk, not shell weight");

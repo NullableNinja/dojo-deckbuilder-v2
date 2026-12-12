@@ -422,8 +422,8 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
   .pm-menu-sheet { gap: 10px; padding-block: 12px calc(12px + env(safe-area-inset-bottom)); }
   .pm-menu-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
-/* The menu says so: an icon alone was easy to miss, and it is the only way off the mat. */
-.phone-mat .pm-menu-button { display: inline-flex; align-items: center; gap: 4px; width: auto; padding: 0 10px 0 8px; }
+/* The only way off the mat: never narrower than a 44px target, even where its column sizes to it. */
+.phone-mat .pm-menu-button { display: inline-flex; align-items: center; justify-content: center; gap: 4px; width: auto; min-width: 44px; padding: 0 10px 0 8px; }
 .phone-mat .pm-menu-button span { font: 800 12px/1 var(--pf-label); letter-spacing: .02em; text-transform: uppercase; }
 .phone-mat .pm-menu-button svg { flex: none; width: 22px; height: 22px; }
 .pm-menu[data-fallback], .pm-desk[data-fallback] { display: flex; flex-direction: column; justify-content: flex-end; }

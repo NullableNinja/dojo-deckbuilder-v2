@@ -19,11 +19,11 @@
 
   /* Chips: the index. Every chip is a 44px target; a draft entry's chip has a dashed edge (and says so to readers). */
   .manual-chips { display: flex; flex-wrap: wrap; gap: 5px; }
-  .manual-chip { min-height: 44px; display: inline-flex; align-items: center; padding: 4px 10px; color: var(--pf-ink); background: var(--pf-surface); border: 1.5px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); box-shadow: 2px 2px 0 var(--pf-shadow-ink-color); font: 600 14px/1.2 var(--pf-sans); text-align: left; cursor: pointer; }
+  .manual-chip { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 4px 10px; color: var(--pf-ink); background: var(--pf-surface); border: 1.5px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); box-shadow: 2px 2px 0 var(--pf-shadow-ink-color); font: 600 14px/1.2 var(--pf-sans); text-align: left; cursor: pointer; }
   .manual-chip:hover { border-color: var(--pf-action); }
   .manual-chip:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
   .manual-chip.is-draft { border-style: dashed; border-color: var(--pf-action-text); }
-  .manual-chip.is-key { min-height: 0; padding: 2px 8px; font-size: 12px; font-style: normal; box-shadow: none; cursor: default; }
+  .manual-chip.is-key { min-height: 0; min-width: 0; padding: 2px 8px; font-size: 12px; font-style: normal; box-shadow: none; cursor: default; }
 
   /* Rows: a ruled list on one sheet of paper. */
   .manual-rows { display: grid; background: var(--pf-surface); border: 1.5px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); }

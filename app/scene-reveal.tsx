@@ -20,13 +20,35 @@ type SceneRevealProps = {
   onDone: () => void;
 };
 
+type FocusNode = { isConnected: boolean; focus?: (options?: FocusOptions) => void };
+type FocusPage<T> = { body: unknown; querySelectorAll: (selector: string) => ArrayLike<T> | Iterable<T> };
+
+/**
+ * Where focus goes once the reveal has gone: a decision that opened under it (it could not take focus while the
+ * reveal covered the page), else the control that had focus before the reveal (never <body>, never a part of the
+ * reveal itself), else the Scene slot the card landed on.
+ */
+export function sceneFocusTarget<T extends FocusNode>(
+  { opener, overlay, landing }: { opener: T | null; overlay: { contains: (node: never) => boolean } | null; landing: T | null },
+  page: FocusPage<T> = document as unknown as FocusPage<T>,
+): T | null {
+  const outside = (node: T) => !overlay?.contains(node as never);
+  const decision = Array.from(page.querySelectorAll('[role="dialog"][aria-modal="true"] button:not(:disabled)') as Iterable<T>).find(outside);
+  if (decision) return decision;
+  if (opener && opener !== page.body && opener.isConnected && outside(opener)) return opener;
+  return landing?.isConnected ? landing : null;
+}
+
 export function SceneReveal({ card, art, previousName, round, opening, targetSelector, reducedMotion, onDone }: SceneRevealProps) {
   useShellHold("reveal");
   const dialogRef = useRef<HTMLDivElement>(null);
   const backdropRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
-  const restoreRef = useRef<HTMLElement | null>(null);
+  // Who had focus before the reveal: read while rendering, because the top layer (a modal <dialog>) opens before any
+  // effect here runs and moves focus inside the reveal.
+  const restoreRef = useRef<HTMLElement | null | undefined>(undefined);
+  if (restoreRef.current === undefined && typeof document !== "undefined") restoreRef.current = document.activeElement as HTMLElement | null;
   const onDoneRef = useRef(onDone);
   onDoneRef.current = onDone;
   const [leaving, setLeaving] = useState(false);
@@ -37,12 +59,11 @@ export function SceneReveal({ card, art, previousName, round, opening, targetSel
       target.dataset.sceneLanded = "true";
       window.setTimeout(() => { delete target.dataset.sceneLanded; }, 1600);
     }
-    const restore = restoreRef.current;
+    const opener = restoreRef.current ?? null;
+    const overlay = dialogRef.current;
     onDoneRef.current();
-    // Back to the control that had focus, if there was one (the reveal often opens as the face-off closes, with focus
-    // on <body>, which is always "connected"); otherwise to the Scene button the card lands on.
-    const focusTarget = restore && restore !== document.body && restore.isConnected ? restore : target;
-    window.requestAnimationFrame(() => focusTarget?.focus({ preventScroll: true }));
+    // Chosen after the reveal has gone, so a control that is still on the page is the one that gets focus.
+    window.requestAnimationFrame(() => sceneFocusTarget({ opener, overlay, landing: target })?.focus({ preventScroll: true }));
   };
 
   const dismiss = () => {
@@ -73,7 +94,6 @@ export function SceneReveal({ card, art, previousName, round, opening, targetSel
   };
 
   useEffect(() => {
-    restoreRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     // Focus without a page jump, then bring the one control into the overlay's view (short screens scroll the overlay).
     window.requestAnimationFrame(() => { buttonRef.current?.focus({ preventScroll: true }); buttonRef.current?.scrollIntoView({ block: "nearest" }); });
     const onKey = (event: KeyboardEvent) => {
