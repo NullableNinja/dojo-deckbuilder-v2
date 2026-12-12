@@ -185,7 +185,7 @@ test("mobile audit batch 7: the phone mat, reference pages and Collection keep r
   assert.doesNotMatch(read("app/cosmetics.css"), /\.wardrobe-item\.is-locked \{[^}]*opacity/, "locked text keeps full contrast (collection-9)");
   assert.match(read("app/second-printing-page.tsx"), /<div className="sp-filter-row">/, "the Library's chips share one sideways row (collection-4)");
   assert.match(read("app/forge-builder.tsx"), /window\.scrollTo\(\{ top: 0, behavior: "instant" \}\);/, "the step jump ends before the how-to scrolls (collection-1)");
-  assert.match(read("app/card-forge.css"), /html:has\(main\.forge-page \.forge-dock\.is-fixed\) \{ scroll-padding-bottom: 128px; \}/);
+  assert.match(read("app/card-forge.css"), /html:has\(main\.forge-page \.forge-dock\.is-fixed\) \{ scroll-padding-bottom: 80px; \}/, "scrolled controls stop above the one-row dock (LP-3 shrank it to ~64px)");
 });
 
 test("mobile audit batch 8: phone landscape keeps actions in reach without stacking bars", () => {
@@ -272,4 +272,22 @@ test("mobile audit batch 14: ledger stamps match the picker, binder sheet says i
   assert.match(read("app/series-binder.tsx"), /className=\{`series-binder-head\$\{preview \? "" : " is-in-sheet"\}`\}/, "the sheet's title is not repeated (collection-15)");
   assert.match(read("app/forge-art-desk.tsx"), /<small aria-hidden="true">\{prop\.name\}<\/small>/, "props named under their pictures, not by tooltip (collection-14)");
   assert.doesNotMatch(read("app/forge-art-desk.tsx"), /title=\{prop\.name\}/);
+});
+
+test("mobile audit batch 16: owner calls LP-2, LP-3 and LP-5 (compact Library, folded Collection, mini Forge card, paged Rules)", () => {
+  assert.match(read("app/second-printing-page.css"), /@media \(max-width: 430px\) \{\n  \.sp-grid \{ grid-template-columns: repeat\(3, minmax\(0, 1fr\)\);/, "three compact Library tiles under 430px (LP-2)");
+  const collection = read("app/collection-page.tsx");
+  assert.match(collection, /<details className="collection-more"><summary>More <small>Recently filed<\/small><\/summary><RecentCards/, "recent cards fold behind one More row on phones (LP-3)");
+  assert.ok(collection.indexOf('useMediaQuery("(max-width: 760px)")') < collection.indexOf("if (!summary || !state)"), "the media hook runs before the early return");
+  const builder = read("app/forge-builder.tsx");
+  assert.match(builder, /mini=\{!onePage && FORGE_STEPS\.indexOf\(step\) < 3\}/, "a mini card on Forge steps 1-3 (LP-3)");
+  assert.match(builder, /\{narrow && <DockPrice design=\{design\} \/>\}/, "the price rides in the Back/Next row (LP-3)");
+  assert.doesNotMatch(builder, /CostMeter design=\{design\} compact/);
+  assert.match(read("app/card-forge.css"), /\.forge-dock\.is-fixed \.forge-dock-buttons \{ grid-template-columns: minmax\(76px, auto\) auto minmax\(0, 1fr\);/);
+  const rules = read("app/rules-reader.tsx");
+  assert.match(rules, /\{pageSection && <SectionPager sections=\{selected\.sections\} at=\{sectionAt\} onSection=\{chooseSection\} \/>\}/, "one Rules section per view with Next on phones (LP-5)");
+  assert.match(rules, /\{onLastPage && <footer className="chapter-footer" ref=\{footerRef\}>/, "the chapter footer and its certification wait for the last section");
+  assert.match(rules, /const openedAt = chapterOpenedAt\.current\.at;/, "reading time counts from opening the chapter");
+  assert.match(read("app/reference-pages.tsx"), /<span className="quickstart-hero-more">/, "Quick Start hero keeps one line on phones (LP-5)");
+  assert.match(read("app/mobile-pages.css"), /\.quickstart-v2 \.quickstart-hero-visual, \.quickstart-v2 \.quickstart-hero-more, \.quickstart-v2 \.quickstart-rules-link/);
 });

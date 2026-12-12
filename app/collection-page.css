@@ -176,3 +176,18 @@
   .collection-folder .wardrobe-row li { scroll-snap-align: start; }
   .collection-folder .wardrobe > header p { font-size: 14px; line-height: 1.45; }
 }
+
+/* Phones: the recent cards fold behind one More row under the Pack Counter (owner call LP-3, mobile audit
+   collection-10). The row is a 48px paper tab; open, the shelf sits inside it without its own frame. */
+@layer components {
+  .collection-more { width: 100%; box-sizing: border-box; border: 1px solid var(--pf-line-strong); border-radius: 6px; background: var(--pf-surface-raised); }
+  .collection-more > summary { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 14px; color: var(--pf-ink); font: 400 20px/1 var(--pf-display); text-transform: uppercase; cursor: pointer; list-style: none; }
+  .collection-more > summary::-webkit-details-marker { display: none; }
+  .collection-more > summary small { color: var(--pf-ink-soft); font: 800 12px/1.2 var(--pf-label); letter-spacing: .06em; }
+  .collection-more > summary::after { content: "›"; margin-left: auto; font-size: 26px; transition: rotate .18s ease; }
+  .collection-more[open] > summary::after { rotate: 90deg; }
+  .collection-more > summary:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
+  .collection-more .collection-recent { padding-top: 0; border: 0; background: none; }
+  .collection-more .collection-recent h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) { .collection-more > summary::after { transition: none; } }
+}
