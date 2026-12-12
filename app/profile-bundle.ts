@@ -8,7 +8,7 @@
 // No account and no server: cloud sync can later upload exactly this package.
 import { CAREER_BACKUP_KEY, CAREER_KEY, careerLevel, careerRecordText, careerStore, crc32, parseStoredRecord, type CareerState } from "./career.ts";
 import { exportableRecords, saveStorage } from "./save-store.ts";
-import { isExported, SAVE_PREFIX } from "./save-manifest.ts";
+import { autoStyleRecord, isExported, legacyAutoStyleRecord, SAVE_PREFIX } from "./save-manifest.ts";
 import { isNewerCareer } from "./cloud-sync.ts";
 
 export const PREFIX = SAVE_PREFIX;
@@ -27,8 +27,25 @@ export const LIMITS = { fileBytes: 8_000_000, codeChars: 4_000_000, payloadBytes
 const KEY_PATTERN = /^[a-z0-9][a-z0-9._-]{0,79}$/;
 type StorageLike = Pick<Storage, "getItem" | "setItem" | "length" | "key">;
 
+/**
+ * Auto style records kept under their pre-Dec-12 name (`auto-style:<profile>`, where save migration 2 never ran) are
+ * filed under the new name, as the migration would: a colon makes the save one no Paper-Fu page accepts. A style
+ * already kept under the new name wins.
+ */
+function withAutoStyleNames(records: Record<string, string>): Record<string, string> {
+  const legacy = legacyAutoStyleRecord("-").slice(0, -1);
+  const renamed: Record<string, string> = {};
+  for (const [name, value] of Object.entries(records)) {
+    if (!name.startsWith(legacy)) renamed[name] = value;
+  }
+  for (const [name, value] of Object.entries(records)) {
+    if (name.startsWith(legacy)) renamed[autoStyleRecord(name.slice(legacy.length))] ??= value;
+  }
+  return renamed;
+}
+
 export function collectBundle(storage: StorageLike, { light = false } = {}, now = new Date()): ProfileBundle {
-  return { format: "paper-fu-profile", version: 1, savedAt: now.toISOString(), keys: exportableRecords(storage, { light }) };
+  return { format: "paper-fu-profile", version: 1, savedAt: now.toISOString(), keys: withAutoStyleNames(exportableRecords(storage, { light })) };
 }
 
 export function isBundle(value: unknown): value is ProfileBundle {

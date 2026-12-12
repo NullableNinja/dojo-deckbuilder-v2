@@ -462,16 +462,17 @@ export function createCareerStore({ storage, now = () => new Date(), random = Ma
   let snapshot: CareerSnapshot | null = null;
   const listeners = new Set<() => void>();
 
-  const readRecord = (key: string): { state: CareerState | null; future: boolean } => {
+  /** A stored career: `future` when a newer build wrote it, `older` when it carries an older schema than this one. */
+  const readRecord = (key: string): { state: CareerState | null; future: boolean; older: boolean } => {
     try {
       const text = storage()?.getItem(key);
-      if (!text) return { state: null, future: false };
+      if (!text) return { state: null, future: false, older: false };
       const record = JSON.parse(text) as { checksum?: string; data?: Record<string, unknown> };
-      if (!record?.data || record.checksum !== crc32(JSON.stringify(record.data))) return { state: null, future: false };
-      if (asNumber(record.data.schema) > CAREER_SCHEMA) return { state: normalizeState(record.data), future: true };
-      return { state: normalizeState(record.data), future: false };
+      if (!record?.data || record.checksum !== crc32(JSON.stringify(record.data))) return { state: null, future: false, older: false };
+      const schema = asNumber(record.data.schema);
+      return { state: normalizeState(record.data), future: schema > CAREER_SCHEMA, older: schema < CAREER_SCHEMA };
     } catch {
-      return { state: null, future: false };
+      return { state: null, future: false, older: false };
     }
   };
 
@@ -538,14 +539,18 @@ export function createCareerStore({ storage, now = () => new Date(), random = Ma
     } catch { /* storage full or blocked: the migration still runs; the ordinary backup keeps the last save */ }
   };
 
-  function settleStored(stored: CareerState): CareerState {
+  /**
+   * `olderSchema`: the stored record carries an older schema. It is written back at once under this one (a ledger
+   * career stored as schema 2 must read as newer to a pre-ledger build before it next changes).
+   */
+  function settleStored(stored: CareerState, olderSchema = false): CareerState {
     const moved = (stored.curveRevision ?? 1) < economy.curveRevision;
     // One collection (cut-over M11): every owned First Printing card, foil and stamp moves onto its Second Printing
     // twin once. Versioned and idempotent; the save before it stays as the backup record (writeRecord).
     const migrated = economy.migrateToOneCollection(stored);
     if (!migrated.summary.already) keepBeforeOneCollection(stored);
     const state = economy.settle(withModeHistory({ ...migrated.state, ledgerSource: ledgerSource() })).state;
-    if (moved || !migrated.summary.already || !stored.ledger) writeRecord(state);
+    if (moved || olderSchema || !migrated.summary.already || !stored.ledger) writeRecord(state);
     return state;
   }
 
@@ -553,7 +558,7 @@ export function createCareerStore({ storage, now = () => new Date(), random = Ma
     if (economy.unlockEverything) return { status: "everything", state: null, restoredFromBackup: false };
     const primary = readRecord(CAREER_KEY);
     if (primary.future) return { status: "read-only", state: primary.state, restoredFromBackup: false };
-    if (primary.state) return { status: "career", state: settleStored(primary.state), restoredFromBackup: false };
+    if (primary.state) return { status: "career", state: settleStored(primary.state, primary.older), restoredFromBackup: false };
     if (!storageWorks()) return { status: "unavailable", state: null, restoredFromBackup: false };
     const hadPrimary = (() => { try { return Boolean(storage()?.getItem(CAREER_KEY)); } catch { return false; } })();
     const backup = readRecord(CAREER_BACKUP_KEY);
