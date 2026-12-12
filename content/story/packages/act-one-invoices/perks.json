@@ -291,6 +291,38 @@
     ]
   },
   {
+    "id": "perk-third-die",
+    "name": "The Third Die",
+    "text": "Add a Third die to your tray: three dice land each throw, keep one, but nothing can be pocketed.",
+    "rarity": "uncommon",
+    "tags": [
+      "dice"
+    ],
+    "board": true,
+    "effects": [
+      {
+        "kind": "dice.add",
+        "die": "third"
+      }
+    ]
+  },
+  {
+    "id": "perk-loaded-die",
+    "name": "The Loaded Die",
+    "text": "Add a Loaded die to your tray: pick its face once, then it is a plain die.",
+    "rarity": "common",
+    "tags": [
+      "dice"
+    ],
+    "board": true,
+    "effects": [
+      {
+        "kind": "dice.add",
+        "die": "loaded"
+      }
+    ]
+  },
+  {
     "id": "perk-expense-account",
     "name": "Expense Account",
     "text": "+1 Receipt on every Receipts gain.",

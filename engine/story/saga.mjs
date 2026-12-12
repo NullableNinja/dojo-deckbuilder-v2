@@ -4,6 +4,8 @@
 // next unit of the Forge's material, and its Torn Page. Pure and framework-free: the app reads and writes localStorage
 // around these functions.
 import { retryFrom } from "./consolation.mjs";
+import { betterReceipt } from "./ledger.mjs";
+import { nightsOf } from "./night-shift.mjs";
 import { conditionMet } from "./conditions.mjs";
 import { emptyWorld, fireWorldChanges, revealedBy, worldOf } from "./world.mjs";
 
@@ -24,6 +26,8 @@ export const emptySaga = (pkg = null) => ({
   version: SAGA_VERSION, revision: 0, packageId: pkg?.id ?? null, packageVersion: pkg?.version ?? null,
   arcs: {}, world: emptyWorld(), run: null, arcRun: {}, grants: {}, seen: { events: {}, scenes: [] },
   receipts: [], archiveShelf: [], keepsakeOffer: [], migratedFromV1: false, shards: {}, tornPages: [], credits: [], stamps: [],
+  // The Night Shift (night-shift.mjs): nights worked and their archive, and the arc run parked while a night is played.
+  nights: { worked: 0, archive: [] }, parkedRun: null,
 });
 
 const list = (value) => (Array.isArray(value) ? value.filter((entry) => typeof entry === "string" || typeof entry === "number") : []);
@@ -50,6 +54,7 @@ export function parseSaga(raw) {
     keepsakeOffer: list(parsed.keepsakeOffer), migratedFromV1: Boolean(parsed.migratedFromV1),
     shards: record(parsed.shards), tornPages: list(parsed.tornPages), credits: Array.isArray(parsed.credits) ? parsed.credits.filter(isCredit) : [],
     stamps: Array.isArray(parsed.stamps) ? parsed.stamps.filter(isStamp) : [],
+    nights: nightsOf(parsed), parkedRun: parsed.parkedRun && typeof parsed.parkedRun === "object" ? parsed.parkedRun : null,
   };
 }
 
@@ -171,7 +176,8 @@ export function recordChapterResult(pkg, saga, { arcId, chapterId, won, receipt 
   const chapter = pkg.chapters.get(chapterId);
   const arcSave = next.arcs[arcId] ?? { chapters: {}, complete: false, keepsake: null, card: null, flags: [] };
   const previous = arcSave.chapters[chapterId] ?? { won: false, bestReceipt: null };
-  arcSave.chapters[chapterId] = { ...previous, won: previous.won || Boolean(won), bestReceipt: won && receipt ? receipt : previous.bestReceipt };
+  // The Ledger keeps the best win, not the latest (ledger.mjs betterReceipt: fewer rolls, then a higher level, ...).
+  arcSave.chapters[chapterId] = { ...previous, won: previous.won || Boolean(won), bestReceipt: won && receipt ? betterReceipt(previous.bestReceipt, receipt) : previous.bestReceipt };
   if (won) arcSave.chapters[chapterId].retry = null;
   arcSave.flags = union(arcSave.flags, (carry.flags ?? []).filter((flag) => flag.startsWith("arc.")));
   if (won && carry.keepsake !== undefined) arcSave.keepsake = carry.keepsake;
@@ -364,4 +370,20 @@ export function reassignRun(saga) {
   if (!saga.run) return saga;
   const { arcId, chapterId, seed } = saga.run;
   return { ...saga, run: null, receipts: [...saga.receipts, { kind: "case-reassigned", arcId, chapterId, seed }].slice(-RECEIPTS_KEPT) };
+}
+
+/**
+ * "Next on the docket" (framework §6.5, SM2-160): what the Saga would have the player do next, the same line wherever it
+ * is shown (Home, the receipt). The run in progress (with its snapshot, so nothing is replayed); else the first open
+ * chapter not yet won, in the Saga's order; else, with every written chapter won, `caught-up`.
+ */
+export function nextOnDocket(pkg, saga) {
+  const run = saga?.run;
+  if (run?.arcId && run?.chapterId && pkg.chapters.has(run.chapterId)) return { kind: run.night ? "night" : "run", arcId: run.arcId, chapterId: run.chapterId, snapshot: run.snapshot ?? null };
+  for (const arc of sagaSpine(pkg, saga)) {
+    if (!arc.open || arc.complete) continue;
+    const next = arc.chapters.find((chapter) => chapter.open && !chapter.won);
+    if (next) return { kind: "chapter", arcId: arc.id, chapterId: next.id, snapshot: null };
+  }
+  return { kind: "caught-up", arcId: null, chapterId: null, snapshot: null };
 }

@@ -6,13 +6,13 @@ import { useEffect, useState } from "react";
 import { fileLadderBout, type LadderFiling } from "./match-kind-filers";
 import { navigate } from "./routing";
 
-export function FieldTestVerdict({ eventId, opponentId, won, hpAfter, filed: prefiled }: { eventId: string; opponentId: string; won: boolean; hpAfter: number; filed?: LadderFiling }) {
+export function FieldTestVerdict({ eventId, opponentId, won, hpAfter, opponentHpAfter, filed: prefiled }: { eventId: string; opponentId: string; won: boolean; hpAfter: number; opponentHpAfter?: number; filed?: LadderFiling }) {
   const [filed, setFiled] = useState<LadderFiling | null>(prefiled ?? null);
   useEffect(() => {
-    if (!prefiled) setFiled(fileLadderBout({ id: eventId, won, hpAfter, opponentId, fighterId: "", stagesCleared: 0 }));
+    if (!prefiled) setFiled(fileLadderBout({ id: eventId, won, hpAfter, opponentHpAfter, opponentId, fighterId: "", stagesCleared: 0 }));
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   if (!filed || filed === "stale") return null;
-  const copy = filed === "spare" ? "Knocked out, but you packed a Spare Uniform. You are back on your feet at half HP for another go at this bout." : filed === "over" ? "The Executive Floor is cleared. You made it to the top, and its commendation is waiting in the run report." : filed === "won" ? "Bout won. Your HP carries to the next stop, with a little patching up." : "The run ends here. Its commendation is waiting in the run report; every run starts fresh, with a new floor plan.";
+  const copy = filed === "spare" ? "Knocked out, but you packed a Spare Uniform: you're back up at half HP, and they're still hurt. The next go picks up the same fight." : filed === "over" ? "The Executive Floor is cleared. You made it to the top, and its commendation is waiting in the run report." : filed === "won" ? "Bout won. Your HP carries to the next stop, with a little patching up." : "The run ends here. Its commendation is waiting in the run report; every run starts fresh, with a new floor plan.";
   return <section className="field-verdict" aria-label="The Corporate Ladder">
     <span className="eyebrow">The Corporate Ladder</span>
     <p>{copy}</p>

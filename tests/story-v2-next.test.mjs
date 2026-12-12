@@ -31,7 +31,10 @@ const runOf = (chapter, seed = 7) => {
 test("every space on every demo board has an info sheet that says what landing there does", () => {
   const seen = new Set();
   for (const chapter of playableChapters()) {
-    const state = runOf(chapter);
+    // The first event space as a lap leaves it, a Carbon challenge (no board draws one; a lap mutation makes them).
+    const plain = runOf(chapter);
+    const event = [...chapter.board.tiles.values()].find((tile) => tile.kind === "event");
+    const state = { ...plain, tiles: { [event.id]: { kind: "carbon", changedOnLap: 1 } } };
     for (const space of describe(ENV, state).spaces) {
       const info = spaceInfo(ENV, state, space.id);
       assert.equal(info.kind, space.kind);

@@ -12,6 +12,7 @@ import { KIND_FILERS, type FinishedEvent } from "./match-kind-filers.ts";
 import { foughtYourself } from "./merit-split.ts";
 import { recordPersonnel } from "./personnel.ts";
 import { saveStorage } from "./save-store.ts";
+import { knockoutHp } from "./spare-uniform.ts";
 
 /** The calls these records need; app/save-store.ts provides them in the browser, a test hands in its own. */
 type Store = Pick<Storage, "getItem" | "setItem" | "removeItem">;
@@ -74,6 +75,7 @@ function finishedEvent(session: EngineSession, seat: number): FinishedEvent {
     id: setup.event?.id ?? "",
     won: game.winner === seat,
     hpAfter: game.players[seat]?.hp ?? 0,
+    opponentHpAfter: knockoutHp(game.players as { hp?: number; isBoss?: boolean }[], seat),
     opponentId: setup.fighters[1] ?? "",
     fighterId: setup.fighters[0] ?? "",
     // A Case File's task force clears all three stages on a win; otherwise the stage it reached.

@@ -4,7 +4,7 @@
 import { useEffect, useState } from "react";
 import { oddsKey } from "../engine/story/odds.mjs";
 import type { TableOptions } from "./engine-session";
-import type { BoutOutcome, BoutToPlay } from "./saga-bout-play";
+import type { AutoReceipt, BoutOutcome, BoutToPlay } from "./saga-bout-play";
 
 export type Odds = { win: number; hpLost: number; runs: number };
 type Job = { type: "odds" | "play"; setup: BoutToPlay; table: TableOptions; resolve: (value: never) => void; reject: (error: Error) => void };
@@ -47,8 +47,8 @@ export function boutOddsOf(setup: BoutToPlay, table: TableOptions): Promise<Odds
 /** The odds already measured for a setup, without asking (null when not yet known). */
 export const cachedOdds = (setup: BoutToPlay | null, table: TableOptions) => (setup ? cache.get(keyOf(setup, table)) ?? null : null);
 
-/** Quick-file: the bout played from its own seed in the worker; the result the run files. */
-export const quickFileBout = (setup: BoutToPlay, table: TableOptions) => ask<BoutOutcome>("play", setup, table);
+/** Quick-file: the bout played from its own seed in the worker; the result the run files, and the receipt it pays. */
+export const quickFileBout = (setup: BoutToPlay, table: TableOptions) => ask<BoutOutcome & { receipt: AutoReceipt | null }>("play", setup, table);
 
 /** The odds of each setup in a list (null while measuring, or when a setup is null); `failed` when the worker could not run. */
 export function useOddsList(setups: (BoutToPlay | null)[], table: TableOptions): { odds: (Odds | null)[]; failed: boolean } {

@@ -29,6 +29,15 @@ export const DEFAULT_RULES = Object.freeze({
   pityAfter: 2,
   mix: { chapter: 0.5, act: 0.3, global: 0.2 },
   laps: { max: 3 },
+  // What changes on the board at the start of every lap after the first (§3.5, SM2-225), on top of a chapter's own
+  // `laps.mutations`. Each is announced only when it changed a space. A chapter opts out with `laps.defaultMutations: false`.
+  lapMutations: [
+    { label: "The shop has restocked", effects: [{ kind: "board.restock" }] },
+    { label: "Fights you won are training mats now", effects: [{ kind: "board.transform", from: "bout", where: "won", tileKind: "training", all: true }] },
+    { label: "A Carbon challenge waits where an event was", effects: [{ kind: "board.transform", from: "event", where: "visited", tileKind: "carbon" }] },
+    { label: "A new notice is pinned up ahead", effects: [{ kind: "board.plant", tileKind: "event", ahead: [2, 8] }] },
+    { label: "A door has been propped open", effects: [{ kind: "board.door", state: "open" }] },
+  ],
   eventLandings: QUIET_LANDINGS,
   // What a lost chapter still pays (consolation.mjs): a share of its XP as a head start on the next try, a Spare
   // Uniform for that try when the boss was reached, a shard toward the next Gold Star (a few per chapter, until it is

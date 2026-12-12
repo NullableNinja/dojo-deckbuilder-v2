@@ -16,7 +16,8 @@ function segment(start: number, end: number) {
   return `M50 50 L${point(start)} A46 46 0 ${end - start > 0.5 ? 1 : 0} 1 ${point(end)} Z`;
 }
 
-export function GambleWheel({ draw, still, onDone }: { draw: WheelDraw; still: boolean; onDone: () => void }) {
+export function GambleWheel({ draw, still, fast = false, onDone }: { draw: WheelDraw; still: boolean; fast?: boolean; onDone: () => void }) {
+  const spinMs = fast ? SPIN_MS / 2 : SPIN_MS;
   const starts = draw.shares.reduce<number[]>((list, entry, index) => [...list, index ? list[index - 1] + draw.shares[index - 1].share : 0], []);
   const middle = starts[draw.index] + draw.shares[draw.index].share / 2;
   // The pointer is at the top: turn the wheel so the drawn segment's middle ends under it.
@@ -30,14 +31,14 @@ export function GambleWheel({ draw, still, onDone }: { draw: WheelDraw; still: b
   const [settled, setSettled] = useState(still);
   useEffect(() => {
     if (still) return undefined;
-    const timer = window.setTimeout(() => setSettled(true), SPIN_MS);
+    const timer = window.setTimeout(() => setSettled(true), spinMs);
     return () => window.clearTimeout(timer);
-  }, [still]);
+  }, [still, spinMs]);
   return <Sheet label="The wheel" tone="certify">
     <header className="saga-sheet-head"><span className="saga-eyebrow">Gamble · the wheel</span><h2>{settled ? `It came up: ${draw.label}` : "Spinning…"}</h2></header>
     <div className="saga-wheel">
       <svg viewBox="0 0 100 100" role="img" aria-label={`Wheel: ${draw.shares.map((entry) => `${entry.label} ${Math.round(entry.share * 100)}%`).join(", ")}`}>
-        <g className="saga-wheel-disc" style={{ transform: `rotate(${spun ? rest : 0}deg)`, transitionDuration: still ? "0ms" : `${SPIN_MS}ms` }}>
+        <g className="saga-wheel-disc" style={{ transform: `rotate(${spun ? rest : 0}deg)`, transitionDuration: still ? "0ms" : `${spinMs}ms` }}>
           {draw.shares.map((entry, index) => <path key={index} d={segment(starts[index], starts[index] + entry.share)} className={`saga-wheel-seg is-${index % 3}${settled && index === draw.index ? " is-drawn" : ""}`} />)}
         </g>
         <circle cx="50" cy="50" r="6" className="saga-wheel-hub" />
