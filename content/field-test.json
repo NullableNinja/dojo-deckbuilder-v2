@@ -296,6 +296,81 @@
       "Something is happening in the corridor. It is probably your problem now."
     ]
   },
+  "floorFlavor": {
+    "summary": "Bout flavor per floor (app/field-test.ts flavorFor): a floor's own lines for a stop kind replace the shared flavor list; anything not listed here falls back to flavor.",
+    "floors": {
+      "mailroom": {
+        "bout": [
+          "A sorter in fingerless gloves has stamped your forehead RETURN TO SENDER.",
+          "Someone is guarding the franking machine. The franking machine did not ask for this.",
+          "A parcel cart blocks the aisle. Behind it, a colleague is cracking their knuckles.",
+          "Your opponent has worked here eleven years. They have sorted harder things than you.",
+          "The internal post is late again. Somebody has decided this is your fault.",
+          "A clerk weighs you on the parcel scale and finds you insufficiently stamped."
+        ]
+      },
+      "copy-room": {
+        "bout": [
+          "The copier is warming up. So is the person standing in front of it.",
+          "Someone has reserved the copier with a sticky note and a raised fist.",
+          "Your opponent smells of toner and has nothing left to lose but page 48.",
+          "A colleague says you skipped the queue. The queue was one person. It was them.",
+          "The paper tray is empty. Your opponent holds the last ream like a shield.",
+          "A double-sided disagreement has broken out by the collator."
+        ]
+      },
+      "open-plan": {
+        "bout": [
+          "A colleague rolls over on a desk chair and proposes a quick sync. With fists.",
+          "There are no walls to back into. Your opponent has noticed this too.",
+          "Someone in noise-cancelling headphones has cancelled the noise, and the peace.",
+          "The hot desk you wanted is taken. Its occupant would like to discuss it physically.",
+          "Forty people pretend not to watch. Thirty-nine of them are lying.",
+          "A team lead gets up from a beanbag. This takes a while. Then it is a fight."
+        ]
+      },
+      "break-room": {
+        "bout": [
+          "Your opponent's mug says WORLD'S BEST COLLEAGUE. The evidence disagrees.",
+          "The microwave counts down from ninety. So, apparently, does your opponent.",
+          "Someone used the last of the milk. Accusations are being made with elbows.",
+          "A colleague guards the biscuit tin as if it were the company pension.",
+          "The kettle clicks off. That was the bell.",
+          "A sign says CLEAN UP AFTER YOURSELF. Your opponent plans to clean up after you."
+        ]
+      },
+      "human-resources": {
+        "bout": [
+          "Your opponent has a lanyard, a clipboard and a policy that covers exactly this.",
+          "A case worker would like to walk you through the dispute process. Briskly.",
+          "Someone has filed a formal complaint about your face. They are here to follow it up.",
+          "The meeting room has a box of tissues and a box of something else. You do not ask.",
+          "A benefits adviser steps out. The benefit, today, is theirs.",
+          "Your file has been flagged for review. The reviewer has rolled up their sleeves."
+        ]
+      },
+      "server-room": {
+        "bout": [
+          "The fans roar. Your opponent mistakes the noise for applause.",
+          "A technician in a fleece steps out from behind rack nine. They have been waiting.",
+          "Your opponent has root access and has decided you are a process to be killed.",
+          "Somebody tripped over a cable. Production is down. Blame is up, and pointed at you.",
+          "The room is kept at 14 degrees for the servers. The tempers run somewhat warmer.",
+          "A colleague is rebooting something. It may be you."
+        ]
+      },
+      "executive": {
+        "bout": [
+          "An assistant opens a door you did not knock on. Someone senior is stretching.",
+          "Your opponent's watch costs more than your floor. They would like you to see it up close.",
+          "A vice-president steps away from a call. The call can wait. You cannot.",
+          "The carpet is thick enough to lose a shoe in. Your opponent has removed theirs.",
+          "A board member has heard about you. They have come to hear it in person.",
+          "The minutes will record that a disagreement took place. They will not record who won."
+        ]
+      }
+    }
+  },
   "winHealShareOfLost": 0.5,
   "newFloorFullHeal": true,
   "spareUniforms": 1,
@@ -901,7 +976,7 @@
                 "kind": "boon"
               }
             ],
-            "prize": "A grudge match off the clock, then a lucky find"
+            "prize": "A grudge match for Petty Cash and a prize, then a lucky find"
           },
           {
             "id": "b",
@@ -921,7 +996,7 @@
                 "deck": "office"
               }
             ],
-            "prize": "An errand that pays off upstairs"
+            "prize": "An errand that pays off later, then an incident"
           }
         ]
       },
@@ -946,7 +1021,7 @@
                 "kind": "rival"
               }
             ],
-            "prize": "An incident, then a grudge match for Equipment"
+            "prize": "An incident, then a grudge match for Petty Cash and a prize"
           },
           {
             "id": "b",
@@ -965,7 +1040,7 @@
                 "deck": "errand"
               }
             ],
-            "prize": "A lucky find and an errand"
+            "prize": "A lucky find, then an errand that pays off later"
           }
         ]
       },
@@ -991,7 +1066,7 @@
                 "deck": "office"
               }
             ],
-            "prize": "Double your Petty Cash, or lose it"
+            "prize": "A bet of Petty Cash or HP, then an incident"
           },
           {
             "id": "b",
@@ -1010,7 +1085,7 @@
                 "kind": "boon"
               }
             ],
-            "prize": "A landing story and a lucky find"
+            "prize": "A story from the stairs, then a lucky find"
           }
         ]
       },
@@ -1036,7 +1111,7 @@
                 "deck": "wager"
               }
             ],
-            "prize": "An incident, then a bet with the Accounts team"
+            "prize": "An incident, then a bet of Petty Cash or HP"
           },
           {
             "id": "b",
@@ -1054,7 +1129,7 @@
                 "kind": "boon"
               }
             ],
-            "prize": "Two lucky finds"
+            "prize": "Two lucky finds, one after the other"
           }
         ]
       },
@@ -1079,7 +1154,7 @@
                 "deck": "office"
               }
             ],
-            "prize": "A second merchant before the Petty Cash Window"
+            "prize": "An extra merchant, then an incident"
           },
           {
             "id": "b",
@@ -1097,7 +1172,7 @@
                 "kind": "boon"
               }
             ],
-            "prize": "Rest, Stretch or Tidy, then a lucky find"
+            "prize": "A nurse's choice (heal, Max HP or shred), then a lucky find"
           }
         ]
       },
@@ -1123,7 +1198,7 @@
                 "deck": "office"
               }
             ],
-            "prize": "Two stories from the building"
+            "prize": "A story from the stairs, then an incident"
           },
           {
             "id": "b",
@@ -1142,7 +1217,7 @@
                 "kind": "shop"
               }
             ],
-            "prize": "Win Petty Cash and spend it on the spot"
+            "prize": "A bet, then an extra merchant to spend your Petty Cash"
           }
         ]
       },
@@ -1168,7 +1243,7 @@
                 "kind": "boon"
               }
             ],
-            "prize": "A grudge match with an elite's twist, then a lucky find"
+            "prize": "A grudge match with an elite twist, then a lucky find"
           },
           {
             "id": "b",
@@ -1214,7 +1289,7 @@
                 "deck": "office"
               }
             ],
-            "prize": "An errand that pays off upstairs"
+            "prize": "An errand that pays off later, then an incident"
           },
           {
             "id": "b",
@@ -1233,7 +1308,7 @@
                 "deck": "landing"
               }
             ],
-            "prize": "Rest now, and a quiet story"
+            "prize": "A nurse's choice (heal, Max HP or shred), then a story"
           }
         ]
       },
@@ -1258,7 +1333,7 @@
                 "kind": "rival"
               }
             ],
-            "prize": "A bet, then a grudge match off the clock"
+            "prize": "A bet, then a grudge match for Petty Cash and a prize"
           },
           {
             "id": "b",
@@ -1278,7 +1353,7 @@
                 "deck": "wager"
               }
             ],
-            "prize": "An incident, then a bigger bet"
+            "prize": "An incident, then a bet of Petty Cash or HP"
           }
         ]
       },
@@ -1303,11 +1378,11 @@
                 "deck": "office"
               }
             ],
-            "prize": "A grudge match for Equipment, then an incident"
+            "prize": "A grudge match for Petty Cash and a prize, then an incident"
           },
           {
             "id": "b",
-            "name": "The Night Janitor's Cart",
+            "name": "The Mop Cupboard Shortcut",
             "stamp": "quiet",
             "tags": [
               "quiet",
@@ -1322,7 +1397,7 @@
                 "deck": "coffee-break"
               }
             ],
-            "prize": "A second merchant and a second Coffee Break"
+            "prize": "An extra merchant, then an extra Coffee Break"
           }
         ]
       }
@@ -1376,7 +1451,7 @@
       "offers": 4,
       "stock": [
         {
-          "label": "Requisition form",
+          "label": "A requisition form",
           "effects": [
             {
               "kind": "card",
@@ -1477,7 +1552,7 @@
       "offers": 4,
       "stock": [
         {
-          "label": "A card someone dropped",
+          "label": "A photocopy of a card you took",
           "effects": [
             {
               "kind": "copy",
@@ -1564,7 +1639,7 @@
       {
         "id": "scouting",
         "title": "Scouting Report",
-        "text": "The next floor boss's understudy wants a word. Beat them and you will know every move upstairs.",
+        "text": "The next floor boss's understudy wants a word. Beat them and the boss starts upstairs already winded.",
         "opponent": "next-boss",
         "difficultyStep": 0,
         "bossHp": true,
@@ -1962,7 +2037,7 @@
     "choices": [
       {
         "id": "rest",
-        "label": "Rest",
+        "label": "Lie down on the first-aid cot",
         "effects": [
           {
             "kind": "hp",
@@ -1972,7 +2047,7 @@
       },
       {
         "id": "stretch",
-        "label": "Stretch",
+        "label": "Do the stretching poster",
         "effects": [
           {
             "kind": "maxHp",
@@ -1986,7 +2061,7 @@
       },
       {
         "id": "tidy",
-        "label": "Tidy your desk",
+        "label": "Clear out your desk drawer",
         "effects": [
           {
             "kind": "shred",
