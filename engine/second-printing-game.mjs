@@ -2841,6 +2841,7 @@ export class SecondPrintingGame extends Game {
         if (id === run.actorId && before > game.statusStacks(seat(id), status) && !POSITIVE_STATUSES.has(statusName(game.statusRules, status))) game.sp().cleansed[id] = true;
       },
       draw: (id, amount) => game.draw(seat(id), amount),
+      shuffleDeck: (id, options) => game.shuffleDeck(seat(id), options),
       gainFocus: (run, amount, { printed }) => {
         const player = seat(run.actorId);
         let gained = amount;
@@ -3446,6 +3447,6 @@ const PERMANENT_ITEMS = Object.freeze({
 const isKataCard = (card) => Boolean(card) && (card.subtype === "Kata" || card.designType === "Kata" || (card.subtype === "Starter" && Boolean(card.tags?.includes("Kata"))));
 
 /** Statuses that help their fighter: removing one is not "removing a negative status". */
-const POSITIVE_STATUSES = new Set(["Barrier", "Rush Order"]);
+export const POSITIVE_STATUSES = new Set(["Barrier", "Rush Order"]);
 
 export const createSecondPrintingGame = (base, pack, config = {}) => new SecondPrintingGame(createSecondPrintingData(base, pack), config);

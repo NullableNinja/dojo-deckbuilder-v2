@@ -1,10 +1,10 @@
-// The Desk's drawers (app/desk-drawers.ts, docs/design/nav-shell/plan.md M4): open modes as tiles, exactly one sealed
-// tile per drawer (the lowest level), the rest as "Also sealed" chips, reference rows never sealed. Levels come from
-// the level track (content/packs.json), the same table app/mode-unlocks.ts reads.
+// The Desk's drawers (app/desk-drawers.ts, docs/design/nav-shell/plan.md M4; the owner, Dec 12): open modes as tiles
+// and reference rows, and nothing else. A closed mode is never shown ("discouraging"); it arrives with the unlock
+// reveal. Levels come from the level track (content/packs.json), the same table app/mode-unlocks.ts reads.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { drawerContent, drawerHint, nextUnlock } from "../app/desk-drawers.ts";
+import { drawerContent, drawerHint, sealedResult, visibleDrawers } from "../app/desk-drawers.ts";
 import { DESK_DRAWERS, PLACES } from "../app/site-navigation.ts";
 
 const packs = JSON.parse(readFileSync(new URL("../content/packs.json", import.meta.url), "utf8"));
@@ -13,59 +13,55 @@ for (const level of packs.levelTrack.levels) for (const reward of level.rewards 
 /** The seals a player at `level` sees (no mode played early). */
 const sealsAt = (level) => (place) => { const opens = place.mode ? UNLOCK[place.mode] ?? 1 : 1; return opens > level ? { level: opens } : null; };
 
-test("a Level 1 Desk shows exactly one sealed tile in each drawer that has a sealed mode", () => {
+test("a Level 1 Desk shows no closed mode at all: no sealed tiles, no chips, no levels", () => {
   const sealOf = sealsAt(1);
-  let sealedTiles = 0;
   for (const { id } of DESK_DRAWERS) {
     const content = drawerContent(id, sealOf);
-    const sealed = drawerContent(id, () => null).open.filter((place) => sealOf(place));
-    assert.equal(Boolean(content.next), sealed.length > 0, id);
-    assert.equal(content.alsoSealed.length, Math.max(0, sealed.length - 1), id);
-    sealedTiles += content.next ? 1 : 0;
+    assert.deepEqual(Object.keys(content).sort(), ["open", "reference"], id);
+    for (const place of content.open) assert.equal(sealOf(place), null, `${id}: ${place.label} is open`);
+    assert.doesNotMatch(drawerHint(id, content), /Lv|Level|sealed|opens/i, `${id}'s hint promises nothing`);
   }
-  assert.equal(sealedTiles, 4, "Play, Today, Collect and Learn each show one");
 });
 
-test("the sealed tile is always the lowest-level sealed place, and the chips follow in level order", () => {
-  for (const level of [1, 2, 4, 7, 9, 14]) {
+test("every open place is a tile and every closed one is left out, at every level", () => {
+  for (const level of [1, 2, 4, 7, 9, 14, 15]) {
     const sealOf = sealsAt(level);
     for (const { id } of DESK_DRAWERS) {
-      const { next, alsoSealed } = drawerContent(id, sealOf);
-      if (!next) { assert.equal(alsoSealed.length, 0); continue; }
-      for (const chip of alsoSealed) assert.ok(chip.level >= next.level, `${id} at Level ${level}: ${chip.label}`);
-      assert.deepEqual(alsoSealed.map((chip) => chip.level), [...alsoSealed.map((chip) => chip.level)].sort((a, b) => a - b));
+      const content = drawerContent(id, sealOf);
+      const expected = PLACES.filter((place) => place.drawer === id && !place.reference && !sealOf(place)).map((place) => place.id);
+      assert.deepEqual(content.open.map((place) => place.id), expected, `${id} at Level ${level}`);
     }
   }
 });
 
-test("nothing is hidden: every Desk place is a tile, the sealed tile, a chip or a reference row", () => {
-  const sealOf = sealsAt(1);
-  for (const { id } of DESK_DRAWERS) {
-    const content = drawerContent(id, sealOf);
-    const shown = [...content.open, ...(content.next ? [content.next] : []), ...content.alsoSealed, ...content.reference].map((place) => place.id).sort();
-    assert.deepEqual(shown, PLACES.filter((place) => place.drawer === id).map((place) => place.id).sort(), id);
-  }
-});
-
-test("reference never seals; a Level 15 player sees no seals at all", () => {
+test("a drawer with nothing open is left out; Learn (reference) is always there; Level 15 shows every drawer", () => {
+  const atOne = visibleDrawers(sealsAt(1)).map((drawer) => drawer.id);
+  assert.ok(!atOne.includes("today"), "Today has nothing open at Level 1 (Daily Bout opens at 4)");
+  assert.ok(!atOne.includes("collect"), "Collect has nothing open at Level 1 (the Card Library opens at 2)");
+  assert.deepEqual(atOne, ["play", "learn"]);
+  assert.deepEqual(visibleDrawers(sealsAt(15)).map((drawer) => drawer.id), DESK_DRAWERS.map((drawer) => drawer.id));
   const learn = drawerContent("learn", () => ({ level: 99 }));
-  assert.ok(learn.reference.length >= 4);
-  for (const place of learn.reference) assert.ok(!learn.alsoSealed.includes(place) && learn.next?.id !== place.id);
-  for (const { id } of DESK_DRAWERS) {
-    const content = drawerContent(id, sealsAt(15));
-    assert.equal(content.next, null, id);
-  }
-  assert.equal(nextUnlock(sealsAt(15), PLACES), null);
+  assert.ok(learn.reference.length >= 4, "reference never seals");
 });
 
-test("drawer hints and the next unlock read honestly", () => {
-  const sealOf = sealsAt(1);
-  assert.equal(drawerHint("today", drawerContent("today", sealOf)), "Opens Lv 4");
-  assert.equal(drawerHint("collect", drawerContent("collect", sealOf)), "Opens Lv 2");
-  assert.match(drawerHint("play", drawerContent("play", sealOf)), /^3 open · 3 sealed$/);
+test("drawer hints count what is open, and never name a level", () => {
+  assert.equal(drawerHint("play", drawerContent("play", sealsAt(1))), "3 open");
+  assert.equal(drawerHint("collect", drawerContent("collect", sealsAt(2))), "2 open");
   assert.equal(drawerHint("learn", drawerContent("learn", sealsAt(15))), "Rules & exams");
-  assert.deepEqual(nextUnlock(sealOf, PLACES), { level: 2, names: ["Card Library", "Collection"] });
-  assert.deepEqual(nextUnlock(sealsAt(9), PLACES)?.level, 10);
+});
+
+test("Desk search and the search page never list a closed place", () => {
+  const sealOf = sealsAt(1);
+  assert.equal(sealedResult({ type: "place", title: "Boss Blitz", route: { page: "playtest" } }, sealOf), true, "Boss Blitz by its own name, not Quick Duel's page");
+  assert.equal(sealedResult({ type: "place", title: "Quick Duel", route: { page: "playtest" } }, sealOf), false);
+  assert.equal(sealedResult({ type: "place", title: "Card Library", route: { page: "cards" } }, sealOf), true);
+  assert.equal(sealedResult({ type: "place", title: "Full Rules", route: { page: "rules" } }, sealOf), false, "reference is never closed");
+  assert.equal(sealedResult({ type: "card", title: "Card Library", route: { page: "cards" } }, sealOf), false, "only places are filtered");
+  assert.equal(sealedResult({ type: "place", title: "Card Library", route: { page: "cards" } }, sealsAt(2)), false);
+  const desk = readFileSync(new URL("../app/desk.tsx", import.meta.url), "utf8");
+  assert.match(desk, /searchDojo\(query\)\.filter\(\(result\) => !sealedResult\(result, sealOf\)\)/);
+  const page = readFileSync(new URL("../app/search-page.tsx", import.meta.url), "utf8");
+  assert.match(page, /searchDojo\(draftQuery\)\.filter\(\(result\) => !sealedResult\(result, sealOf\)\)/, "the full search page too");
 });
 
 test("Quick Duel leads the Play drawer and is never sealed", () => {
@@ -84,17 +80,9 @@ test("the Desk adopts the shell's rules: a non-modal dialog with the page inert,
   for (const gone of ["dojo-index", "search-palette", "mobile-menu", "menuState"]) assert.ok(!app.includes(gone), gone);
 });
 
-test("a sealed tile's envelope opens on Back to the Desk, not on the Ladder", () => {
+test("the Desk has no sealed tile, chip or envelope left", () => {
   const desk = readFileSync(new URL("../app/desk.tsx", import.meta.url), "utf8");
-  const envelope = desk.slice(desk.indexOf("function SealedEnvelope"));
-  // React's autoFocus never reaches showModal(), which would focus the first button; the envelope focuses its own.
-  assert.doesNotMatch(envelope, /autoFocus/);
-  assert.match(envelope, /useEffect\(\(\) => \{ if \(place\) backRef\.current\?\.focus\(\); \}, \[place\]\);/);
-  assert.match(envelope, /<button ref=\{backRef\}[^>]*>Back to the Desk<\/button>/);
-});
-
-test("a sealed tile's envelope keeps its level clear of the Sealed stamp", () => {
+  for (const gone of ["SealedEnvelope", "sealedPlace", "Also sealed", "desk-chip", "desk-seal", "nextUnlock"]) assert.ok(!desk.includes(gone), gone);
   const shell = readFileSync(new URL("../app/shell.css", import.meta.url), "utf8");
-  assert.match(shell, /\.desk-envelope-paper > \.eyebrow \{ padding-right: 118px; \}/);
-  assert.match(shell, /\.desk-envelope-stamp \{ position: absolute; top: 14px; right: 14px;/);
+  for (const gone of [".desk-envelope", ".desk-chip", ".desk-tile--sealed", ".desk-mini-seal", ".shell-tab-seal"]) assert.ok(!shell.includes(gone), gone);
 });

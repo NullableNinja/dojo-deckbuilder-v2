@@ -3,7 +3,8 @@
 // The card's facts come from the catalog (app/data/cards.json) through app/saga-assets.ts; nothing here decides rules.
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { useModalDialog } from "./modal-dialog";
-import { sagaCardArt, sagaCardFacts, type SagaCardFacts } from "./saga-assets";
+import { sagaCard, sagaCardArt, sagaCardFacts, type SagaCardFacts } from "./saga-assets";
+import { CharacterCard } from "./character-card";
 
 /** The card as a picture: its printed art when the catalog has it, else a paper card with its name and type. */
 export function SagaCardPicture({ id, facts = sagaCardFacts(id) }: { id: string; facts?: SagaCardFacts }) {
@@ -93,13 +94,14 @@ export function SagaCardPages({ offers, label, autoFocus = false }: { offers: Ca
  * Who fights the arc (SM2-166): the lead's character card, ability and fighter stats, and the starter deck every
  * chapter begins with, each card a button that opens it. Folded under one line on the arc screen.
  */
-export function LeadFile({ leadId, starterDeck, rows }: { leadId: string; starterDeck: string[]; rows: (deck: string[]) => { cardId: string; copies: number }[] }) {
+export function LeadFile({ leadId, starterDeck, rows, stamps }: { leadId: string; starterDeck: string[]; rows: (deck: string[]) => { cardId: string; copies: number }[]; /** "Story loan": the lead is lent for the arc. */ stamps?: string[] }) {
   const [inspect, setInspect] = useState<string | null>(null);
   const facts = sagaCardFacts(leadId);
+  const lead = sagaCard(leadId);
   return <details className="saga-lead-file">
     <summary><b>Who fights</b> <span>{facts.name.split(",")[0]} · {facts.stats.find((stat) => stat.label === "HP")?.value ?? "?"} HP · {starterDeck.length}-card starter deck</span></summary>
     <div className="saga-lead-file-body">
-      <button type="button" className="saga-card-look" onClick={() => setInspect(leadId)} aria-label={`Inspect ${facts.name}`}><SagaCardPicture id={leadId} facts={facts} /></button>
+      <button type="button" className="saga-card-look" onClick={() => setInspect(leadId)} aria-label={`Inspect ${facts.name}`}>{lead?.cardType === "Character" ? <CharacterCard fighter={lead} stamps={stamps} decorative /> : <SagaCardPicture id={leadId} facts={facts} />}</button>
       <SagaCardText facts={{ ...facts, rules: facts.rules ? `Ability: ${facts.rules}` : null }} />
     </div>
     <ul className="saga-deck-list" aria-label="Starter deck">

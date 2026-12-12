@@ -9,11 +9,11 @@
 // (takeOffer, passStop, chooseIncident, rerollOffers, recordBout), so a run on orders equals the same choices by hand.
 // Framework-free; the page (app/field-test-page.tsx) and tests drive it.
 import config from "../content/field-test.json" with { type: "json" };
-import cardsJson from "./data/cards.json" with { type: "json" };
 import { cardScore } from "../engine/bots.mjs";
 import { autoStyleById, AUTO_STYLES } from "./auto-styles.ts";
-import { applyEffects, settleGamble, takeOfferInto, type Dealt, type Offer } from "./run-kit.ts";
-import { BOONS, canAfford, chooseIncident, currentStop, FLOORS, incidentFor, isFight, offersFor, passStop, recordBout, rerollOffers, rerollsLeft, STOPS, takeOffer, type FieldRun } from "./field-test.ts";
+import { applyEffects, cardIn, settleGamble, takeOfferInto, type Dealt, type Offer } from "./run-kit.ts";
+import type { Edition } from "./editions.ts";
+import { BOONS, canAfford, chooseIncident, currentStop, FLOORS, incidentFor, isFight, offersFor, passStop, recordBout, rerollOffers, rerollsLeft, runEdition, STOPS, takeOffer, type FieldRun } from "./field-test.ts";
 
 type Option = { id: string; label: string };
 type OrderRow = { id: string; label: string; default: string; options: Option[] };
@@ -73,7 +73,6 @@ export function readOrders(raw: unknown): StandingOrders {
 // ---------- Valuing a choice by what it does to the run ----------
 
 type Card = { catalogId: string; subtype?: string; stats?: Record<string, string>; focusValue?: number; fpCost?: number | string | null };
-const CARDS = new Map((cardsJson as unknown as { cards: Card[] }).cards.map((card) => [card.catalogId, card]));
 const EQUIPMENT = new Set(["Weapon", "Gear", "Defense Equipment"]);
 const printed = (value: unknown) => { const number = Number(value); return Number.isFinite(number) ? number : 0; };
 /** The printed features an Auto style's Market weights read (engine/difficulty.mjs MARKET_FEATURES), from card data only. */
@@ -88,8 +87,9 @@ const FEATURES: Record<string, (card: Card) => number> = {
 };
 
 /** What a card is worth to a style: its printed balance score, tilted by the style's Market weights. */
-export function styleCardScore(catalogId: string, styleId: string) {
-  const card = CARDS.get(catalogId);
+export function styleCardScore(catalogId: string, styleId: string, edition: Edition = "first-printing") {
+  // Read as the run's printing prints it: the two printings share catalog IDs for different cards.
+  const card = cardIn(catalogId, edition) as Card | undefined;
   if (!card) return 0;
   const weights = (autoStyleById(styleId).habits.marketWeights ?? {}) as Record<string, number>;
   return cardScore(card, "balanced") + Object.entries(weights).reduce((sum, [feature, weight]) => sum + weight * (FEATURES[feature]?.(card) ?? 0), 0);
@@ -105,8 +105,8 @@ export function gainValue(before: FieldRun, after: FieldRun, styleId: string) {
     + value.focus * (after.focus - before.focus)
     + (value.spare ?? 0) * ((after.spares ?? 0) - (before.spares ?? 0))
     + value.shred * fresh(after.removed, before.removed).length
-    + value.card * fresh(after.added, before.added).reduce((sum, id) => sum + styleCardScore(id, styleId), 0)
-    + value.equipment * fresh(after.equipment, before.equipment).reduce((sum, id) => sum + styleCardScore(id, styleId), 0);
+    + value.card * fresh(after.added, before.added).reduce((sum, id) => sum + styleCardScore(id, styleId, runEdition(after)), 0)
+    + value.equipment * fresh(after.equipment, before.equipment).reduce((sum, id) => sum + styleCardScore(id, styleId, runEdition(after)), 0);
 }
 
 type Valued = { index: number; value: number; heal: number; maxHp: number; cards: number; hpAfter: number; offer: Offer };

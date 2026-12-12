@@ -26,6 +26,7 @@ import { BEAT_GAP_MS, beatLength } from "./pose-sequence.ts";
 import { comboRequirementText } from "./combo-engine.ts";
 import { beltRequirements, beltRoad, promotionThisTurn, stripeStatus, type BeltRequirements, type BeltStop, type StripeStatus } from "./belt-progress.ts";
 import { arenaCardDecor, arenaMomentsFor, type ArenaSeatState } from "./arena-card-fx";
+import { statusTakesOverAttack, statusVfx, type StatusVfx } from "./status-cues";
 import { foleyCuesFor } from "./foley-cues";
 import { newMatSession, type MatLaunch } from "./mat-session.ts";
 import { FaceOff } from "./face-off";
@@ -57,7 +58,8 @@ import { navigate } from "./routing";
 import { EventContextStrip } from "./event-context-strip";
 import { playFoleyCues, setFoleySettings, useFoleySettings } from "./paper-foley";
 import { BossTelegraphStrip } from "./boss-telegraph";
-import { CardPicture, GoesFirstNote, isDigitalCard, DockButton, tourCard, MomentumMeter, OfferChip, useHpTrail, type DeskView, type Vfx, type VfxKind, NativeCardArt, TargetChips, dockButtons, dockExtras, PHASE_WORD, PREVIEW_ICON, SeatContext, StatGlyph, actionHint, answerHint, bossTitle, cardKind, coachLine, dockLabel, handHeading, healthTier, healthTierWord, hpValueText, hpBand, hpMood, hpText, previewClass, previewSentence, primaryAction, useSeats, zoneText, type MatCard } from "./mat-parts";
+import { CharacterCard, type CharacterCardData } from "./character-card";
+import { CardPicture, GoesFirstNote, isDigitalCard, DockButton, tourCard, MomentumMeter, OfferChip, useHpTrail, type DeskView, type Vfx, type VfxKind, TargetChips, dockButtons, dockExtras, PHASE_WORD, PREVIEW_ICON, SeatContext, StatGlyph, actionHint, answerHint, bossTitle, cardKind, coachLine, dockLabel, handHeading, healthTier, healthTierWord, hpValueText, hpBand, hpMood, hpText, previewClass, previewSentence, primaryAction, useSeats, zoneText, type MatCard } from "./mat-parts";
 import { PhoneDesk, PhoneMat, usePhoneMat, type PhoneDeskProps, type PhoneMatProps } from "./phone-mat";
 import { brokenItems, buyLabel, durabilityOn, wearPrice, wearTableOf } from "./durability";
 import { DurabilityStamp, useWearTable, WearGlyph, WearTableContext } from "./durability-parts";
@@ -79,6 +81,7 @@ import { comboOffersOpenAtOnce } from "./local-toggle";
 import "./tablet-mat.css";
 import { saveStorage } from "./save-store.ts";
 import { FightLogDialog } from "./fight-log-dialog";
+import { DeckRiffle, ShuffleAnnouncer } from "./deck-shuffle";
 import { ShellHold } from "./shell-busy-hooks";
 import { currentWorldVariant } from "./world-state.ts";
 
@@ -654,7 +657,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     auto,
   };
   const pill = !over && <nav className={`qd-action-pill pill-${phase}`} aria-label="Next legal action">
-    <dl className="qd-hand-counters" aria-label="Hand counters"><div><dt>Deck</dt><dd>{human.deck.length}</dd></div><div><dt>Discard</dt><dd>{human.discard.length}</dd></div><div><dt>Attacks</dt><dd>{human.attackCount ?? 0}</dd></div><div><dt>Practice</dt><dd>{human.practiceUsed ? "Used" : "Ready"}</dd></div><div className="is-focus"><dt>Focus</dt><dd>{human.focus}</dd></div></dl>
+    <dl className="qd-hand-counters" aria-label="Hand counters"><div><dt>Deck</dt><dd>{human.deck.length}</dd><DeckRiffle events={game.events} seat={HUMAN} still={reducedMotion} /></div><div><dt>Discard</dt><dd>{human.discard.length}</dd></div><div><dt>Attacks</dt><dd>{human.attackCount ?? 0}</dd></div><div><dt>Practice</dt><dd>{human.practiceUsed ? "Used" : "Ready"}</dd></div><div className="is-focus"><dt>Focus</dt><dd>{human.focus}</dd></div></dl>
     <p className="qd-action-pill-status"><span>{PHASE_WORD[phase]}</span><b>{dockLabel(game, phase, selected, handChoice, HUMAN)}</b></p>
     <div className="qd-action-pill-buttons">{buttons.map((button) => <DockButton key={button.id} button={button} prefix="qd-pill" />)}</div>
     {extras.answers.length > 0 && <div className="qd-action-pill-extras" aria-label="Equipment and Combos you can use now">{extras.answers.map((extra) => <button type="button" onClick={extra.run} key={extra.id} title={extra.title}><span>{extra.kicker}</span><b>{extra.label}</b></button>)}</div>}
@@ -672,6 +675,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     {vfx && <><div className="playtest-vfx-layer" aria-hidden="true"><div className={`playtest-vfx-cue playtest-vfx-cue--combat playtest-vfx-cue--${vfx.tone}${vfx.accent ? ` arena-cue arena-cue--${vfx.accent}` : ""}`} style={{ "--cue-scale": vfx.cueScale ?? 1, "--beat-ms": `${vfx.ms ?? 1100}ms` } as CSSProperties} key={vfx.id}><strong>{vfx.cue}</strong><small>{vfx.announcement}</small></div>{vfx.promotion && <div className={`playtest-belt-promotion playtest-belt-promotion--${vfx.promotion.side === "human" ? "player" : "ai"}`} key={`promotion-${vfx.id}`}><span>{vfx.promotion.side === "human" ? "CERTIFICATION APPROVED" : "OPPONENT FILING"}</span><strong>{vfx.promotion.belt} BELT</strong><small>{vfx.promotion.previous} → {vfx.promotion.belt}</small></div>}</div><div className="playtest-vfx-announcer" role="status" aria-live="polite">{vfx.announcement}</div></>}
 
     <h1 ref={headingRef} className="sr-only" tabIndex={-1}>{matHeading(session.setup.event?.kind, game.round)}</h1>
+    <ShuffleAnnouncer events={game.events} human={HUMAN} name={(seat) => game.players[seat]?.character.name ?? "The opponent"} />
     <AutoSeatLayer auto={auto} variant={phone ? "phone" : "desk"} />
     {onKeep && <LeaveMatSheet open={leaveOpen} variant={phone ? "phone" : "desk"} auto={auto} onKeep={() => { setLeaveOpen(false); onKeep(); }} onAbandon={() => { setLeaveOpen(false); onExit(); }} onClose={() => setLeaveOpen(false)} />}
     {awayCard && auto.finished && over && <AutoFinishedCard facts={finishedFacts(game, HUMAN, filed?.payroll)} placement="mat" onSee={() => { setAwayCard(false); auto.dismissFinished(); }}
@@ -683,6 +687,8 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
         <HudFighter game={game} seat={human} side="player" title={agentName} kicker={friendly ? undefined : wornTitle} />
         <div className="versus-center" aria-label={`Round ${game.round}`}><span>ROUND</span><b>{game.round}</b>{(wearTable === "on" || assisted) && <div className="versus-wear">{wearTable === "on" && <DurabilityStamp size="sm" />}{assisted && <CarePackageStamp size="sm" />}</div>}</div>
         <HudFighter game={game} seat={computer} side="ai" title={computer.isBoss ? bossTitle(game) : opponentTitle ?? (crowd ? "TARGET" : "COMPUTER")} kicker={opponentTitle ? "OPPONENT" : undefined} />
+        {/* The opponent's draw pile has no box on the table: their riffle hangs under their side of the score bar. */}
+        <span className="battle-hud-deck battle-hud-deck--ai"><DeckRiffle events={game.events} seat={computer.id} size="small" still={reducedMotion} /></span>
         {/* Free-for-All: every opponent as a chip hanging under the score bar, always on screen; tap one to target it. */}
         {crowd && <TargetChips game={game} me={HUMAN} target={COMPUTER} attacker={declared && declared.playerId !== HUMAN ? declared.playerId : null} onTarget={(seat) => setTargetPick(seat)} />}
       </header>
@@ -748,7 +754,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
       : <ChoiceDialog game={game} pending={dialogChoice} zones={zonePreview.current} onChoose={choose} />)}
     {offerSheetOpen && <ComboOfferSheet key={offerSheet.offers[0]?.instanceId} sheet={offerSheet} eyebrow="Breakthrough · offered once this match" title="Breakthrough!" prompt={`You performed the pattern of ${offerSheet.offers[0]?.name ?? "a Combo"}. Learn it free now, or close this and open the chip again before it lapses. Once it passes, it is not offered again this match.`} onAnswer={(action) => { setOfferOpen(false); act(action); }} onLater={() => setOfferOpen(false)} />}
     {logOpen && <FightLogDialog transcript={<CommentaryTranscript lines={commentary} />} onClose={() => setLogOpen(false)}>{autoLog ? <AutoLogLines lines={autoLog} /> : log.map((line, index) => <li key={`${index}-${line}`}>{line}</li>)}</FightLogDialog>}
-    {inspected && <Suspense fallback={null}><CardInspector card={inspected as never} imageUrl={artistUrl(inspected) ?? cardPlaceholderUrl} face={isDigitalCard(inspected) ? <CardPicture card={inspected} lazy={false} price /> : undefined} edition={isDigitalCard(inspected) ? "second-printing" : undefined} saved={false} positionLabel="Quick Duel card" onToggleSaved={() => undefined} onClose={() => setInspected(null)} /></Suspense>}
+    {inspected && <Suspense fallback={null}><CardInspector card={inspected as never} imageUrl={artistUrl(inspected) ?? cardPlaceholderUrl} face={isDigitalCard(inspected) ? <CardPicture card={inspected} lazy={false} price /> : inspected.cardType === "Character" ? <CharacterCard fighter={inspected as unknown as CharacterCardData} lazy={false} /> : undefined} edition={isDigitalCard(inspected) ? "second-printing" : undefined} saved={false} positionLabel="Quick Duel card" onToggleSaved={() => undefined} onClose={() => setInspected(null)} /></Suspense>}
   </main></WearTableContext.Provider></SeatContext.Provider>;
 }
 
@@ -812,41 +818,11 @@ const ids = (cards: EngineCard[]) => cards.map((card) => card.id ?? card.catalog
 /** A card's printed name in the session's printing (app/session-card-name.ts). */
 const findCardName = (game: EngineGame, catalogId: string) => sessionCardName(game as unknown as CardNameSource, catalogId);
 
-/** Experimental status effects (engine/arena-rules.mjs `arena-effect` events) as mat cues: each effect has its own word and
- *  colour, and only heavy, physical moments shake the screen (docs/status-effects-display.md). The prop itself plays
- *  on the fighter's card (app/arena-card-fx.tsx). */
-const LAND_WORD: Record<string, string> = { burn: "FWOOSH!", poison: "SPLORT!", freeze: "SEALED!", stapled: "KA-CHUNK!", redtape: "ZZZIP!", denied: "DENIED!", papercut: "SHHK!", wetfloor: "SPLOOSH!", barrier: "SNAP!", shock: "ZZZT!", haste: "RUSH!", brittle: "CRUMPLE!" };
-const HEAVY = new Set(["stapled", "denied", "shock", "brittle"]);
-type ArenaCue = { cue: string; accent: string; shake: boolean; rank: number };
-function arenaCueFor(event: { [key: string]: unknown }): ArenaCue | null {
-  const effect = String(event.effect ?? ""); const amount = Number(event.amount ?? 0);
-  switch (event.kind) {
-    case "applied": case "stacked": return { cue: LAND_WORD[effect] ?? `${String(event.effectName ?? effect).toUpperCase()}!`, accent: effect, shake: HEAVY.has(effect), rank: 8 };
-    case "tear": return { cue: "RIIIP!", accent: "freeze", shake: true, rank: 9 };
-    case "tick": return { cue: effect === "burn" ? `SIZZLE −${amount}` : `DRIP −${amount}`, accent: effect, shake: false, rank: 7 };
-    case "jolt": return { cue: `ZZZT! −${amount}`, accent: "shock", shake: true, rank: 8 };
-    case "denied": return { cue: "VOID!", accent: "denied", shake: true, rank: 8 };
-    case "cut": return { cue: `SHHK! −${amount}`, accent: "papercut", shake: false, rank: 6 };
-    case "crease": return { cue: `CRINKLE +${amount}`, accent: "brittle", shake: false, rank: 5 };
-    case "absorbed": return { cue: `FILED! −${amount}`, accent: "barrier", shake: false, rank: 6 };
-    case "prevented": return { cue: `SAVED! −${amount}`, accent: "barrier", shake: false, rank: 6 };
-    case "reimburse": return { cue: `KA-CHING! +${amount}`, accent: "reimburse", shake: false, rank: 6 };
-    case "zone-locked": return { cue: "PINNED!", accent: "stapled", shake: false, rank: 4 };
-    case "rush-draw": return { cue: "+1 CARD", accent: "haste", shake: false, rank: 3 };
-    case "resisted": return { cue: "RESISTED", accent: "stapled", shake: false, rank: 3 };
-    default: return null;
-  }
-}
-function arenaVfx(events: { type: string; [key: string]: unknown }[], side: (id: unknown) => "human" | "computer") {
-  const cues = events.filter((event) => event.type === "arena-effect").map((event) => ({ event, cue: arenaCueFor(event) })).filter((entry): entry is { event: typeof entry.event; cue: ArenaCue } => Boolean(entry.cue));
-  if (!cues.length) return null;
-  const top = cues.reduce((best, entry) => (entry.cue.rank > best.cue.rank ? entry : best), cues[0]);
-  const who = side(top.event.player);
-  const announcement = `${who === "human" ? "You" : "The opponent"}: ${top.cue.cue.toLowerCase()}`;
-  return {
-    cue: top.cue.cue, cueScale: top.cue.rank >= 8 ? 1.35 : 1.1, announcement, overrideAttack: top.event.kind === "tear" || top.event.kind === "applied" || top.event.kind === "stacked", accent: top.cue.accent, shake: top.cue.shake,
-    vfx: { screen: top.cue.shake ? "impact" as const : undefined, cue: top.cue.cue, cueScale: top.cue.rank >= 8 ? 1.35 : 1.1, tone: "summary" as const, announcement, accent: top.cue.accent } as Omit<Vfx, "id">,
-  };
+/** Status moments (engine `arena-effect` events) as mat cues: app/status-cues.ts reads each status's polarity from its
+ *  data. The prop itself plays on the fighter's card (app/arena-card-fx.tsx) or, on a phone, as the fighter's own
+ *  moment (app/phone-mat.tsx). */
+function statusMomentVfx(status: StatusVfx): Omit<Vfx, "id"> {
+  return { screen: status.shake ? "impact" : undefined, cue: status.cue, cueScale: status.cueScale, tone: status.tone, announcement: status.announcement, accent: status.accent, ...(status.status ? { status: status.status } : {}) };
 }
 
 /** Where and how hard the latest Attack landed, for the marks on the defender's portrait. */
@@ -859,12 +835,14 @@ function vfxFor(events: { type: string; [key: string]: unknown }[], game: Engine
   const attack = [...events].reverse().find((event) => event.type === "attack");
   const promotion = events.find((event) => event.type === "promotion");
   const side = (id: unknown): "human" | "computer" => id === HUMAN ? "human" : "computer";
-  const arena = arenaVfx(events, side);
-  if (attack && arena?.overrideAttack) {
+  const arena = statusVfx(events, side);
+  if (attack && arena && statusTakesOverAttack(arena, side(attack.defender))) {
     const attacker = side(attack.attacker); const defender = side(attack.defender);
-    return { impact: impactOf(attack, defender, Boolean(knockout)), [attacker]: "attack" as VfxKind, [defender]: knockout ? "ko" as VfxKind : "hit" as VfxKind, screen: "impact", cue: knockout ? "K.O.!" : arena.cue, cueScale: knockout ? 1.7 : arena.cueScale ?? 1.4, tone: "damage", announcement: arena.announcement, accent: knockout ? undefined : arena.accent };
+    return { impact: impactOf(attack, defender, Boolean(knockout)), [attacker]: "attack" as VfxKind, [defender]: knockout ? "ko" as VfxKind : "hit" as VfxKind, screen: "impact", cue: knockout ? "K.O.!" : arena.cue, cueScale: knockout ? 1.7 : arena.cueScale ?? 1.4, tone: "damage", announcement: arena.announcement, accent: knockout ? undefined : arena.accent, ...(arena.status ? { status: arena.status } : {}) };
   }
-  if (!attack && arena) return arena.vfx;
+  if (!attack && arena) return statusMomentVfx(arena);
+  // A status that helps (or one landing on the striker) leaves the exchange's own look and plays on its fighter.
+  const gained = attack && arena?.status ? { status: arena.status } : {};
   if (attack) {
     const damage = Number(attack.damage);
     const blocked = damage <= 0;
@@ -873,7 +851,7 @@ function vfxFor(events: { type: string; [key: string]: unknown }[], game: Engine
     const attacker = side(attack.attacker); const defender = side(attack.defender);
     const kinds: Partial<Record<"human" | "computer", VfxKind>> = { [attacker]: "attack", [defender]: knockout ? "ko" : blocked ? "block" : "hit" };
     return {
-      ...kinds, impact: impactOf(attack, defender, Boolean(knockout)), screen: blocked ? undefined : "impact", cue: knockout ? "K.O.!" : blocked ? "BLOCK!" : word, cueScale: knockout ? 1.7 : blocked ? 1.1 : tier.scale,
+      ...kinds, ...gained, impact: impactOf(attack, defender, Boolean(knockout)), screen: blocked ? undefined : "impact", cue: knockout ? "K.O.!" : blocked ? "BLOCK!" : word, cueScale: knockout ? 1.7 : blocked ? 1.1 : tier.scale,
       tone: blocked ? "block" : "damage",
       announcement: knockout ? "The field test has reached a conclusive impact." : blocked ? "Defense filed. The hit has been redirected to the paperwork." : `${damage} damage certified.`,
     };
@@ -1355,7 +1333,6 @@ function ResultCertificate({ still = false, game, payroll, addendum, pages = [],
   const { me: HUMAN } = useSeats();
   const won = game.winner === HUMAN;
   const winner = game.players[game.winner ?? 0].character as MatCard;
-  const art = artistUrl(winner);
   const human = game.players[HUMAN];
   const wearOn = durabilityOn(game.definition);
   const loser = game.players.find((seat) => seat.id !== game.winner);
@@ -1386,7 +1363,7 @@ function ResultCertificate({ still = false, game, payroll, addendum, pages = [],
     <div className="victory-certificate" role={pages.length ? "tabpanel" : undefined} id="result-page-0" aria-labelledby={pages.length ? "result-tab-0" : undefined} hidden={pageAt !== 0}>
       <div className="victory-stamp">{won && <StampBurst />}<span>{won ? "VICTORY" : "CLOSED"}</span><b>{won ? "CERTIFIED" : "FIELD TEST"}</b></div>
       <div className="victory-fighter">
-        <div className="victory-art-frame">{art ? <img src={art} alt={winner.name} /> : <NativeCardArt card={winner} />}<span>{won ? "OFFICIAL WINNER" : "OFFICIAL PROBLEM"}</span></div>
+        <div className="victory-art-frame"><CharacterCard fighter={winner as unknown as CharacterCardData} lazy={false} stamps={[won ? "Official winner" : "Official problem"]} /></div>
         <div className="victory-copy">{winnerLine && <blockquote className="victory-quote">“{winnerLine}” <cite>{winner.name}</cite></blockquote>}<span className="eyebrow">Department of Questionably Regulated Martial Arts · {reasonLabel(game.reason)}</span><h2>{friendly ? `${winner.name} wins the friendly.` : won ? `${winner.name} remains standing!` : `${winner.name} wins the field test.`}</h2>{loserLine && loser && <p className="victory-retort">{loser.character.name}: “{loserLine}”</p>}<p>{friendly ? "No payroll for friendlies. Bragging rights have been filed in triplicate." : won ? "Confetti has been authorized and the clipboard has been notified." : "The Department has approved an immediate rematch."}</p></div>
       </div>
       {wearOn && <p className="result-house-rule"><DurabilityStamp /><span>House rule on: Weapons and Armor wore out with use, could break, and cost their Wear price.</span></p>}

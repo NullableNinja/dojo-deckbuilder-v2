@@ -10,9 +10,11 @@ import { recordName } from "./save-manifest.ts";
 import { saveBackup } from "./profile-bundle.ts";
 import { applyRecords, listRecords, noticeOutsideWrites, onSaveChange, readStamps, saveKey, saveStorage, visitStorage } from "./save-store.ts";
 import type { ToastInput } from "./paper-toast-context.ts";
+import { entitlements, KNOWN_ENTITLEMENTS, safePhotoUrl, type Entitlement } from "./account-identity.ts";
 
 export type CloudState = "off" | "signed-out" | "working" | "synced" | "offline" | "attention";
-export type CloudStatus = { state: CloudState; email: string | null; provider: string | null; lastSynced: string | null; message: string | null };
+/** `photo`: the sign-in photo, for "Use my sign-in photo" (app/account-identity.ts). */
+export type CloudStatus = { state: CloudState; email: string | null; provider: string | null; photo: string | null; lastSynced: string | null; message: string | null };
 
 const CAREER = recordName(CAREER_KEY)!;
 const SYNC_RECORD = saveKey("cloud-sync-v1");
@@ -22,7 +24,18 @@ const ON_RETURN_MS = 60_000;
 // ---------- Status, as a tiny external store for the account panel ----------
 
 const lastSyncedOnDevice = () => { try { return (JSON.parse(saveStorage.getItem(SYNC_RECORD) ?? "null") as { at?: string } | null)?.at ?? null; } catch { return null; } };
-let status: CloudStatus = { state: cloudConfig ? "signed-out" : "off", email: null, provider: null, lastSynced: lastSyncedOnDevice(), message: null };
+/** The kept session's photo and entitlements, read once at start so the Founder frame and the photo show at once. */
+function storedIdentity(): { photo: string | null; entitlements: Entitlement[] } {
+  if (!cloudConfig) return { photo: null, entitlements: [] };
+  try {
+    const kept = JSON.parse(saveStorage.getItem(saveKey("cloud-session-v1")) ?? "null") as { photo?: unknown; entitlements?: unknown } | null;
+    const listed = Array.isArray(kept?.entitlements) ? kept.entitlements : [];
+    return { photo: safePhotoUrl(kept?.photo), entitlements: KNOWN_ENTITLEMENTS.filter((name) => listed.includes(name)) };
+  } catch { return { photo: null, entitlements: [] }; }
+}
+const kept = storedIdentity();
+entitlements.set(kept.entitlements);
+let status: CloudStatus = { state: cloudConfig ? "signed-out" : "off", email: null, provider: null, photo: kept.photo, lastSynced: lastSyncedOnDevice(), message: null };
 const listeners = new Set<() => void>();
 function setStatus(next: Partial<CloudStatus>) { status = { ...status, ...next }; for (const listener of listeners) listener(); }
 const subscribe = (listener: () => void) => { listeners.add(listener); return () => { listeners.delete(listener); }; };
@@ -78,8 +91,9 @@ export function syncNow(): Promise<SyncResult | null> {
     try {
       const api = await cloud();
       const session = await api.session();
-      if (!session) { setStatus({ state: "signed-out", email: null, provider: null }); return null; }
-      setStatus({ email: session.email, provider: session.provider });
+      if (!session) { entitlements.set([]); setStatus({ state: "signed-out", email: null, provider: null, photo: null }); return null; }
+      entitlements.set(session.entitlements ?? []);
+      setStatus({ email: session.email, provider: session.provider, photo: session.photo ?? null });
       const result = await syncOnce(api.backend, device);
       lastRun = Date.now();
       if (result.status === "synced" || result.status === "up-to-date") {
@@ -183,13 +197,15 @@ export async function emailSignInLink(email: string) { await (await cloud()).ema
 export async function signOut() {
   await (await cloud()).signOut();
   try { saveStorage.removeItem(SYNC_RECORD); } catch { /* storage blocked */ }
-  setStatus({ state: "signed-out", email: null, provider: null, lastSynced: null, message: null });
+  entitlements.set([]);
+  setStatus({ state: "signed-out", email: null, provider: null, photo: null, lastSynced: null, message: null });
 }
 export async function downloadCloudData() { return (await cloud()).downloadMyData(); }
 export async function deleteCloudAccount() {
   await (await cloud()).deleteAccount();
   try { saveStorage.removeItem(SYNC_RECORD); } catch { /* storage blocked */ }
-  setStatus({ state: "signed-out", email: null, provider: null, lastSynced: null, message: null });
+  entitlements.set([]);
+  setStatus({ state: "signed-out", email: null, provider: null, photo: null, lastSynced: null, message: null });
 }
 /** Whether a session is kept on this device (the panel shows the account view at once, before any request). */
 export const signedInHere = () => Boolean(cloudConfig) && hasSession();
