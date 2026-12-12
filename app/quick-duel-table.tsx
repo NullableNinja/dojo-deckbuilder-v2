@@ -335,7 +335,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
   const cosmetics = useEquipped();
   const wornTitle = titleName(cosmetics, economy.trackPosition(careerStore.get().state));
   // The Face-off plays once, before the first bell of a new two-fighter match (not on a resumed save).
-  // The K.O. poster (decision 289) waits behind a button on the result; it never opens by itself.
+  // The K.O. poster (decision 297) waits behind a button on the result; it never opens by itself.
   const story = useMemo(() => game.winner !== null ? koStory(game) : null, [game.winner !== null]); // eslint-disable-line react-hooks/exhaustive-deps
   const [comicDone, setComicDone] = useState(true);
   // The match's last moment (the K.O. hit) plays out on the mat before the comic, result and payroll take over.

@@ -4,6 +4,8 @@ import { takeCaseFileNotice } from "./card-style";
 import { PageTabs, usePageTab, type PageTab } from "./page-tabs";
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent } from "react";
 import { lazyWithRetry } from "./lazy-with-retry";
+import { AgentAvatar } from "./agent-avatar";
+import { pictureUrl, type AvatarPicture } from "./avatar-picture";
 import { AVATAR_IMAGES } from "./avatar-catalog";
 import cardPlaceholderUrl from "./assets/art/card-placeholder-v2.webp";
 import headerBackstoryUrl from "./assets/art/backstory-expo-v3.webp";
@@ -44,7 +46,8 @@ import { homeHero, type HomeHero } from "./home-hero";
 import { usePersonnel } from "./personnel";
 import { storyModeStatus } from "./story-mode-status";
 import { BulletinBoard } from "./bulletin-board";
-import { applyCosmetics, equipped } from "./cosmetics";
+import { applyCosmetics, COSMETICS, equipped, useEquipped, worn } from "./cosmetics";
+import { useEntitlements } from "./use-entitlements";
 import "./cosmetics.css";
 import { launchOrientation, orientationStatus, skipOrientation } from "./orientation-launch";
 import { CareerBand, useCareerSummary } from "./career-ui";
@@ -56,9 +59,7 @@ import { COLOPHON, SHELL_RAIL_QUERY, pageLabel, type Place } from "./site-naviga
 import { Desk, type DeskLive } from "./desk";
 import { applyThemeToDocument, readThemeChoice, readUserPreferences, resolveTheme, saveThemeChoice, updateUserPreferences, type AccentKey, type AvatarKey, type PresentationPreferences, type ThemeChoice } from "./user-preferences";
 import { useMediaQuery } from "./use-media-query";
-import { saveStorage, visitStorage } from "./save-store.ts";
-import { restoredOnStart } from "./save-startup.ts";
-import { findLegacySave } from "./save-rescue.ts";
+import { saveStorage } from "./save-store.ts";
 import { readSavedMatch } from "./saved-match.ts";
 import { AUTO_FINISHED_EVENT, LIVE_BOUT_EVENT } from "./auto-finished.ts";
 import { startCloud } from "./cloud-runtime.ts";
@@ -457,7 +458,7 @@ function useLiveBoutChanges() {
   return changes;
 }
 
-function HomeView({ goTo, displayName, avatar }: { goTo: (view: ViewId) => void; displayName: string; avatar: AvatarKey }) {
+function HomeView({ goTo, displayName, avatar, pictureSrc }: { goTo: (view: ViewId) => void; displayName: string; avatar: AvatarKey; pictureSrc: string | null }) {
   const careerSummary = useCareerSummary();
   const access = useModeAccess();
   const personnel = usePersonnel();
@@ -474,7 +475,7 @@ function HomeView({ goTo, displayName, avatar }: { goTo: (view: ViewId) => void;
     {compact ? <MobileDojoHome hero={hero} /> : <section className="bout" aria-labelledby="bout-title">
       <div className="bout-stage" aria-hidden="true"><span className="bout-burst" /><span className="bout-curtain bout-curtain--left" /><span className="bout-curtain bout-curtain--right" /><span className="bout-floor" /></div>
       <div className="bout-copy shell">
-        <span className="bout-eyebrow"><img src={AVATAR_IMAGES[avatar]} alt="" />Welcome back, {displayName} · {copy.status}</span>
+        <span className="bout-eyebrow"><AgentAvatar fallback={AVATAR_IMAGES[avatar]} picture={pictureSrc} />Welcome back, {displayName} · {copy.status}</span>
         <h1 id="bout-title">{copy.title}<em>{copy.subtitle}</em></h1>
       </div>
       <div className={`bout-ring shell${opponent ? "" : " bout-ring--solo"}`}>
@@ -577,8 +578,8 @@ const samePage = (page: SitePage) => (page === "save" ? "settings" : page);
 /** "Install the app" on the Field Agent ID card: the browser's prompt where there is one, the Home Screen steps on iOS. */
 function InstallAppRow() {
   const offer = useInstallOffer();
-  if (offer === "prompt") return <button type="button" className="agent-card-link" onClick={() => { void promptInstall(); }}>Install the app <small>Keeps your save safer on this device</small> <span aria-hidden="true">↓</span></button>;
-  if (offer === "ios") return <p className="agent-card-note">Install the app: tap Share, then <b>Add to Home Screen</b>. It keeps your save safer on this device.</p>;
+  if (offer === "prompt") return <button type="button" className="agent-card-link" onClick={() => { void promptInstall(); }}>Install the app <small>Its own icon and window</small> <span aria-hidden="true">↓</span></button>;
+  if (offer === "ios") return <p className="agent-card-note">Install the app: tap Share, then <b>Add to Home Screen</b>.</p>;
   return null;
 }
 
@@ -595,11 +596,10 @@ function deskReturnTarget(opener: HTMLElement | null): HTMLElement | null {
 
 export default function CompanionApp() {
   const [route, setRoute] = useState<SiteRoute>(() => publicRoute(readRoute()));
-  // A quiet daily backup of everything this browser keeps (app/profile-bundle.ts), once the site is idle.
+  // A Story Mode run is waiting (Home's Continue): once the site is idle, fetch its screens, so the board opens at
+  // once (SM2-009).
   useEffect(() => {
     const run = () => {
-      import("./profile-bundle").then((module) => module.dailyBackup()).catch(() => undefined);
-      // A Story Mode run is waiting (Home's Continue): fetch its screens now, so the board opens at once (SM2-009).
       if (/"run":\{/.test(saveStorage.getItem(SAGA_SAVE_KEY) ?? "")) import("./saga-home").catch(() => undefined);
     };
     const idle = (window as Window & { requestIdleCallback?: (callback: () => void) => number }).requestIdleCallback;
@@ -614,14 +614,26 @@ export default function CompanionApp() {
   const [themeChoice, setThemeChoice] = useState<ThemeChoice>(readThemeChoice);
   const systemDark = useMediaQuery("(prefers-color-scheme: dark)");
   const theme: Theme = themeChoice === "system" ? (systemDark ? "dark" : "light") : resolveTheme(themeChoice);
-  const [presentationPreferences, setPresentationPreferences] = useState<PresentationPreferences>(() => readUserPreferences());
+  // Only the presentation keys live in this state: the whole saved record here would be written back on every page
+  // change below and undo anything saved elsewhere since (the hand layout chosen in Settings > Play, decision 295).
+  const [presentationPreferences, setPresentationPreferences] = useState<PresentationPreferences>(() => {
+    const { density, reducedMotion, toastDuration, effectIntensity, displayFace } = readUserPreferences();
+    return { density, reducedMotion, toastDuration, effectIntensity, displayFace };
+  });
   const [accent, setAccent] = useState<AccentKey>(initialAccent);
   const [agent, setAgent] = useState(initialAgent);
   const [avatar, setAvatar] = useState<AvatarKey>(initialAvatar);
+  // The player's own picture over the avatar (app/avatar-picture.ts): sign-in photo, Gravatar or an upload.
+  const [picture, setPicture] = useState<AvatarPicture>(() => readUserPreferences().picture);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const careerSummary = useCareerSummary();
-  // Worn cosmetics (card back, mat frame) follow the Clearance Level as it changes.
-  useEffect(() => { applyCosmetics(equipped(), careerSummary?.position ?? 1); }, [careerSummary?.position]);
+  // Worn cosmetics (card back, mat frame) follow the Clearance Level as it changes, and the account's entitlements
+  // (the Founder's frame) as the sign-in session arrives or leaves.
+  const held = useEntitlements();
+  const equippedNow = useEquipped();
+  useEffect(() => { applyCosmetics(equipped(), careerSummary?.position ?? 1); }, [careerSummary?.position, held]);
+  const wornNow = worn(equippedNow, careerSummary?.position ?? 1);
+  const wornTitle = wornNow.title === "title:none" ? null : COSMETICS.title.find((entry) => entry.id === wornNow.title)?.name ?? null;
   const [scrollProgress, setScrollProgress] = useState(0);
   const [toasts, setToasts] = useState<PaperToast[]>([]);
   const userMenuButtonRef = useRef<HTMLButtonElement>(null);
@@ -640,14 +652,8 @@ export default function CompanionApp() {
   // Booster Tickets waiting are lasting state, not an event (docs/design/pages/design.md, B10): no toast over the first
   // screen. The Field Agent badge carries a dot, the ID card says how many, and Home shows the note.
   const ticketsWaiting = careerSummary?.tickets ?? 0;
-  // Saves (app/save-startup.ts): say when the device copy brought a cleared save back, point once per visit to an
-  // older save from before the Dec 3 update, and start cloud sync (inert unless this build has sign-in settings).
+  // Start cloud sync (inert unless this build has sign-in settings) and say once that the card faces changed.
   useEffect(() => {
-    if (restoredOnStart().length) pushToast({ kind: "stamp", eyebrow: "Your saves", title: "Your save was restored", message: "This browser had cleared it. The copy kept on this device brought it back.", duration: 7000 });
-    else if (findLegacySave(saveStorage) && !visitStorage.getItem("dojo-deckbuilder-v2:save-rescue-toast")) {
-      try { visitStorage.setItem("dojo-deckbuilder-v2:save-rescue-toast", "1"); } catch { /* storage blocked */ }
-      pushToast({ kind: "note", eyebrow: "Your saves", title: "We found an older save", message: "From before the December 3 update. Nothing changes unless you say so.", action: { label: "Review", onAct: () => navigate({ page: "save" }) }, duration: 9000 });
-    }
     startCloud(pushToast);
     // The shape-language card face became standard (docs/card-faces-plan.md, 4.3): once, point players who had the
     // old face to it. Settings keeps the way back; the toast is never the only route.
@@ -746,6 +752,7 @@ export default function CompanionApp() {
   }, []);
 
   useEffect(() => { updateUserPreferences({ avatar }); }, [avatar]);
+  useEffect(() => { updateUserPreferences({ picture }); }, [picture]);
 
   const fileAgent = useCallback((next: AgentIdentity) => { setAgent(next); updateUserPreferences(next); }, []);
   const renameAgent = useCallback((typed: string) => {
@@ -829,6 +836,7 @@ export default function CompanionApp() {
   // Sign-in opens in one place: the back of the ID card. From the reminder, closing the card unfinished counts as Not now.
   const openSignIn = () => { cardFromReminder.current = true; openCard("back"); };
   const cloud = useCloudStatus();
+  const pictureSrc = pictureUrl(picture, cloud.photo);
   const cloudSignedIn = cloud.state !== "off" && cloud.state !== "signed-out";
   const cardAccount = badgeAccount({ configured: cloudEnabled, framed: cloudEnabled && framedPage(), state: cloud.state });
   const closeCard = () => {
@@ -857,8 +865,8 @@ export default function CompanionApp() {
 
   return <ToastContext.Provider value={pushToast}><div className={`site-frame${shellMatch ? " site-frame--match" : ""}`}>
     <ShellTop route={route} match={shellMatch} deskOpen={deskOpen} brand={<BrandMark />} onNavigate={goRoute} onDesk={toggleDesk} onSearch={openDeskSearch}
-      badge={<div className="agent-badge-wrap"><AgentBadge ref={userMenuButtonRef} name={agent.displayName} avatarSrc={AVATAR_IMAGES[avatar]} level={careerSummary?.level ?? null} ticketsWaiting={ticketsWaiting} open={userMenuOpen} controls="agent-card" onToggle={() => (userMenuOpen ? closeCard() : openCard("front"))} />
-        <AgentCard open={userMenuOpen} variant={CARD_VARIANT} agent={agent} avatarSrc={AVATAR_IMAGES[avatar]} summary={careerSummary} career={careerNow.state ?? null} packsOpen={packsLockedAt() === null}
+      badge={<div className="agent-badge-wrap"><AgentBadge ref={userMenuButtonRef} name={agent.displayName} avatarSrc={AVATAR_IMAGES[avatar]} pictureSrc={pictureSrc} level={careerSummary?.level ?? null} ticketsWaiting={ticketsWaiting} open={userMenuOpen} controls="agent-card" onToggle={() => (userMenuOpen ? closeCard() : openCard("front"))} />
+        <AgentCard open={userMenuOpen} variant={CARD_VARIANT} title={wornTitle} founderTitle={wornNow.title === "title:founder"} founderFrame={wornNow.matFrame === "mat-frame:founder"} onWardrobe={hidden(modeAccessNow.forMode("collection")) ? undefined : () => goRoute({ page: "collection", tab: "wardrobe" })} agent={agent} avatarSrc={AVATAR_IMAGES[avatar]} pictureSrc={pictureSrc} summary={careerSummary} career={careerNow.state ?? null} packsOpen={packsLockedAt() === null}
           account={cardAccount} cloudState={cloud.state} lastSynced={cloud.lastSynced ? new Date(cloud.lastSynced).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }) : null}
           themeChoice={themeChoice} onThemeChoice={chooseTheme} onClose={closeCard}
           onSettings={() => goTo("settings")} onPacks={() => goTo("collection")} onSaves={() => goTo("save")}
@@ -877,7 +885,7 @@ export default function CompanionApp() {
     {/* Sparring reports played while you were out, and the sheet that picks who trains (docs/offline-play.md). */}
     <Suspense fallback={null}><AwayLane quiet={route.page === "playtest"} /></Suspense>
     {desk && <Desk route={route} focusSearch={desk.search} live={deskLive} summary={careerSummary} sealOf={sealOf} onNavigate={goRoute} onClose={closeDesk} onSignIn={cloudEnabled && !framedPage() && !cloudSignedIn ? () => openCard("back") : undefined} />}
-    <div key={routeKey} className="view-stage"><ModeGate route={route}>{route.page === "home" && <HomeView goTo={goTo} displayName={agent.displayName} avatar={avatar} />}{route.page === "playtest" && <Suspense fallback={<MatLoading />}><PlaytestView goTo={goTo} /></Suspense>}{route.page === "quickstart" && <QuickStartView goTo={goTo} />}{route.page === "story" && <StoryPage art={headerBackstoryUrl} goldenRule={GOLDEN_RULE} onPlay={() => goTo("quickstart")} />}{route.page === "rules" && <RulesReader initialChapterId={route.chapterId ?? ""} initialSectionId={route.sectionId ?? ""} headerArt={headerRulesUrl} />}{route.page === "cards" && <CardLibrary cardId={route.cardId} edition={libraryEditionFor(route)} headerArt={headerCardsUrl} imageUrlFor={cardImageUrl} hasArt={hasCardArt} />}{route.page === "collection" && <CollectionPage art={COLLECTION_ART} routeTab={route.tab} />}{route.page === "daily" && <Suspense fallback={<MatLoading />}><DailyBoutPage /></Suspense>}{route.page === "replay" && <Suspense fallback={<MatLoading />}><ReplayPage code={route.code} /></Suspense>}{route.page === "duel" && <Suspense fallback={<MatLoading />}><FriendsPage code={route.code} /></Suspense>}{route.page === "kata" && <Suspense fallback={<MatLoading />}><KataPage edition={route.edition} routeTab={route.tab} /></Suspense>}{route.page === "fieldtest" && <Suspense fallback={<MatLoading />}><FieldTestPage /></Suspense>}{route.page === "forge" && <Suspense fallback={<ForgeLoading />}><CardForgePage route={route} /></Suspense>}{route.page === "personnel" && <Suspense fallback={<MatLoading />}><PersonnelPage fighterId={route.fighterId} routeTab={route.tab} /></Suspense>}{route.page === "campaigns" && <Suspense fallback={<MatLoading />}>{isClassicStory(route.story) ? <StoryModePage act={route.story.act} view={classicPage(route.story.view)} fighter={route.story.fighter} /> : <SagaHome board={route.story.view === "board"} ledger={route.story.view === "ledger"} />}</Suspense>}{route.page === "cases" && <Suspense fallback={<MatLoading />}><CasesPage /></Suspense>}{route.page === "jobs" && <Suspense fallback={<MatLoading />}><JobBoardPage /></Suspense>}{route.page === "fundamentals" && <Suspense fallback={<MatLoading />}><FundamentalsPage /></Suspense>}{route.page === "review" && <Suspense fallback={<MatLoading />}><ReviewPage /></Suspense>}{route.page === "manual" && <FieldManualPage tab={route.tab} entry={route.entry} />}{route.page === "lab" && DesignLab && <Suspense fallback={null}><DesignLab theme={theme} onToggleTheme={toggleTheme} onToast={pushToast} /></Suspense>}{(route.page === "settings" || route.page === "save") && <SettingsPage saveCode={route.page === "save" ? route.code : undefined} openSaves={route.page === "save"} routeTab={route.page === "settings" ? route.tab : undefined} theme={theme} themeChoice={themeChoice} onThemeChoice={chooseTheme} accent={accent} agent={agent} onRename={renameAgent} onRollName={rollAgentName} avatar={avatar} presentationPreferences={presentationPreferences} onPresentationPreferencesChange={changePresentationPreferences} onAccentChange={(next) => { setAccent(next); pushToast({ kind: "stamp", eyebrow: "Personal settings", title: `${next.toLocaleUpperCase()} accent filed`, message: "The whole website has received the memo.", duration: 2800 }); }} onAvatarChange={(next) => { setAvatar(next); pushToast({ kind: "stamp", eyebrow: "Personal settings", title: "Avatar filed", message: "The new field agent has been cleared for the dojo.", duration: 2800 }); }} onToast={pushToast} />}{route.page === "search" && <SearchPage query={route.query ?? ""} />}</ModeGate></div>
+    <div key={routeKey} className="view-stage"><ModeGate route={route}>{route.page === "home" && <HomeView goTo={goTo} displayName={agent.displayName} avatar={avatar} pictureSrc={pictureSrc} />}{route.page === "playtest" && <Suspense fallback={<MatLoading />}><PlaytestView goTo={goTo} /></Suspense>}{route.page === "quickstart" && <QuickStartView goTo={goTo} />}{route.page === "story" && <StoryPage art={headerBackstoryUrl} goldenRule={GOLDEN_RULE} onPlay={() => goTo("quickstart")} />}{route.page === "rules" && <RulesReader initialChapterId={route.chapterId ?? ""} initialSectionId={route.sectionId ?? ""} headerArt={headerRulesUrl} />}{route.page === "cards" && <CardLibrary cardId={route.cardId} edition={libraryEditionFor(route)} headerArt={headerCardsUrl} imageUrlFor={cardImageUrl} hasArt={hasCardArt} />}{route.page === "collection" && <CollectionPage art={COLLECTION_ART} routeTab={route.tab} />}{route.page === "daily" && <Suspense fallback={<MatLoading />}><DailyBoutPage /></Suspense>}{route.page === "replay" && <Suspense fallback={<MatLoading />}><ReplayPage code={route.code} /></Suspense>}{route.page === "duel" && <Suspense fallback={<MatLoading />}><FriendsPage code={route.code} /></Suspense>}{route.page === "kata" && <Suspense fallback={<MatLoading />}><KataPage edition={route.edition} routeTab={route.tab} /></Suspense>}{route.page === "fieldtest" && <Suspense fallback={<MatLoading />}><FieldTestPage /></Suspense>}{route.page === "forge" && <Suspense fallback={<ForgeLoading />}><CardForgePage route={route} /></Suspense>}{route.page === "personnel" && <Suspense fallback={<MatLoading />}><PersonnelPage fighterId={route.fighterId} routeTab={route.tab} /></Suspense>}{route.page === "campaigns" && <Suspense fallback={<MatLoading />}>{isClassicStory(route.story) ? <StoryModePage act={route.story.act} view={classicPage(route.story.view)} fighter={route.story.fighter} /> : <SagaHome board={route.story.view === "board"} ledger={route.story.view === "ledger"} />}</Suspense>}{route.page === "cases" && <Suspense fallback={<MatLoading />}><CasesPage /></Suspense>}{route.page === "jobs" && <Suspense fallback={<MatLoading />}><JobBoardPage /></Suspense>}{route.page === "fundamentals" && <Suspense fallback={<MatLoading />}><FundamentalsPage /></Suspense>}{route.page === "review" && <Suspense fallback={<MatLoading />}><ReviewPage /></Suspense>}{route.page === "manual" && <FieldManualPage tab={route.tab} entry={route.entry} />}{route.page === "lab" && DesignLab && <Suspense fallback={null}><DesignLab theme={theme} onToggleTheme={toggleTheme} onToast={pushToast} /></Suspense>}{(route.page === "settings" || route.page === "save") && <SettingsPage saveCode={route.page === "save" ? route.code : undefined} openSaves={route.page === "save"} routeTab={route.page === "settings" ? route.tab : undefined} theme={theme} themeChoice={themeChoice} onThemeChoice={chooseTheme} accent={accent} agent={agent} onRename={renameAgent} onRollName={rollAgentName} avatar={avatar} picture={picture} pictureSrc={pictureSrc} signInPhoto={cloud.photo} onPictureChange={(next: AvatarPicture) => { setPicture(next); pushToast({ kind: "stamp", eyebrow: "Personal settings", title: next.source === "built-in" ? "Avatar filed" : "Picture filed", message: next.source === "built-in" ? "Back to your Paper-Fu avatar." : "Your ID card wears it now.", duration: 2800 }); }} presentationPreferences={presentationPreferences} onPresentationPreferencesChange={changePresentationPreferences} onAccentChange={(next) => { setAccent(next); pushToast({ kind: "stamp", eyebrow: "Personal settings", title: `${next.toLocaleUpperCase()} accent filed`, message: "The whole website has received the memo.", duration: 2800 }); }} onAvatarChange={(next) => { setAvatar(next); pushToast({ kind: "stamp", eyebrow: "Personal settings", title: "Avatar filed", message: "The new field agent has been cleared for the dojo.", duration: 2800 }); }} onToast={pushToast} />}{route.page === "search" && <SearchPage query={route.query ?? ""} />}</ModeGate></div>
     {!shellMatch && <ShellBar route={route} deskOpen={deskOpen} brand={<BrandMark />} summary={careerSummary} onNavigate={goRoute} onDesk={toggleDesk} onSearch={openDeskSearch} sealed={(page) => hidden(modeAccessNow.forPage(page))} />}
     {footer && <footer className="site-footer"><div className="shell footer-inner"><div className="brand footer-brand"><BrandMark /><span><b>DOJO</b><em>PAPER-FU // DECKBUILDER</em></span></div><p>{COLOPHON.motto}</p><span>{COLOPHON.filing}</span></div></footer>}
     {scrollProgress > .2 && !(route.page === "campaigns" && !isClassicStory(route.story)) && <button className="back-to-top" onClick={() => window.scrollTo({ top: 0, behavior: paperScrollBehavior() })} aria-label="Back to top"><span aria-hidden="true">↑</span><b>Top</b></button>}

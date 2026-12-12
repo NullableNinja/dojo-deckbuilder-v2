@@ -77,7 +77,6 @@
 .library-card.is-foil .library-card-print { position: relative; overflow: hidden; border-radius: 8px; box-shadow: 0 0 0 2px var(--pf-brass); }
 .library-foil-badge { position: absolute; top: 8px; left: 8px; z-index: 4; }
 /* The printing badge holds the top-left corner; the foil badge sits beside it. */
-.library-card:has(> .printing-badge) .library-foil-badge { left: 46px; }
 /* Card stamps on printed tiles (content/card-stamps.json). */
 .library-card-print { position: relative; }
 /* A fighter's tile holds its character card (app/character-card.tsx), which brings its own paper, edge and shadow. */

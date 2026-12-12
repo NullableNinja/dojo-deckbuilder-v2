@@ -4,6 +4,8 @@ import { EDITIONS, useEditionPick } from "./editions";
 import { useFaceChoice } from "./card-style";
 import { CareerStamp } from "./career-stamp";
 import { SettingRow, SettingsRows } from "./setting-rows";
+import { HandLayoutSettings, useHandLayout } from "./hand-layout-setting";
+import { HAND_LAYOUT_WORDS } from "./hand-layouts";
 import { PrintingChoices, sharedTablesNote } from "./printing-choice";
 import { CardStyleSettings } from "./card-style-settings";
 import { ProfileSave } from "./profile-save";
@@ -15,14 +17,19 @@ type SettingsTab = "you" | "look" | "play" | "save";
 const SETTINGS_TABS: PageTab<SettingsTab>[] = [
   { id: "you", label: "You", hint: "Name, avatar, record" },
   { id: "look", label: "Look", hint: "Cards, colour, light" },
-  { id: "play", label: "Play", hint: "Printing, motion, sound, tours" },
-  { id: "save", label: "Your saves", hint: "Protect, back up, move" },
+  { id: "play", label: "Play", hint: "Printing, hand, motion, sound, tours" },
+  { id: "save", label: "Your saves", hint: "Back up, move" },
 ];
 /** A Settings tab named in the address, or nothing when the address names none (or one that is not a tab). */
 export const settingsTabOf = (named: string | undefined): SettingsTab | undefined => SETTINGS_TABS.find((entry) => entry.id === named)?.id;
 /** Each tab's address. "Your saves" keeps its own, #save, which the Field Agent menu and transfer links use. */
 export const settingsRoute = (tab: SettingsTab): SiteRoute => (tab === "save" ? { page: "save" } : { page: "settings", tab });
 import { AVATAR_IMAGES } from "./avatar-catalog";
+import { AgentAvatar } from "./agent-avatar";
+import type { AvatarPicture, PictureSource } from "./avatar-picture";
+import { PictureSettings } from "./picture-settings";
+
+const PICTURE_WORDS: Record<PictureSource, string> = { "built-in": "Paper-Fu avatar", "sign-in": "Sign-in photo", gravatar: "Gravatar", upload: "Your own picture" };
 import { careerStore, economy, walletOf } from "./career";
 import { CareerRecord } from "./career-record";
 import { readPersonalRecord } from "./personal-record";
@@ -50,6 +57,11 @@ type SettingsPageProps = { /** A transfer code from a #save/<code> link, ready t
   accent: AccentKey;
   agent: AgentIdentity;
   avatar: AvatarKey;
+  /** The player's own picture over the avatar (app/avatar-picture.ts), and what it draws now. */
+  picture: AvatarPicture;
+  pictureSrc: string | null;
+  signInPhoto: string | null;
+  onPictureChange: (picture: AvatarPicture) => void;
   presentationPreferences: PresentationPreferences;
   onAccentChange: (accent: AccentKey) => void;
   onRename: (typed: string) => ScreenNameCheck;
@@ -93,8 +105,9 @@ function SettingChoice({ label, detail, selected, onClick }: { label: string; de
   return <button type="button" className={`settings-choice${selected ? " is-selected" : ""}`} aria-pressed={selected} onClick={onClick}><strong>{label}</strong><span>{detail}</span>{selected && <b aria-hidden="true">✓</b>}</button>;
 }
 
-export default function SettingsPage({ theme, themeChoice, onThemeChoice, accent, agent, avatar, presentationPreferences, onAccentChange, onRename, onRollName, onAvatarChange, onPresentationPreferencesChange, onToast, saveCode, openSaves, routeTab }: SettingsPageProps) {
+export default function SettingsPage({ theme, themeChoice, onThemeChoice, accent, agent, avatar, picture, pictureSrc, signInPhoto, onPictureChange, presentationPreferences, onAccentChange, onRename, onRollName, onAvatarChange, onPresentationPreferencesChange, onToast, saveCode, openSaves, routeTab }: SettingsPageProps) {
   const [savedNotice, setSavedNotice] = useState("Profile loaded from this browser.");
+  const handLayout = useHandLayout();
   // One tab at a time instead of eight sections in a row. Every tab has an address (#settings/look); #save (and a
   // #save/<code> link) is "Your saves". The address wins; with none, the tab is remembered for the visit.
   const [tab, chooseTab] = usePageTab(SETTINGS_TABS, "dojo-deckbuilder-v2:paper-fu-settings-tab", saveCode || openSaves ? "save" : settingsTabOf(routeTab));
@@ -138,13 +151,16 @@ export default function SettingsPage({ theme, themeChoice, onThemeChoice, accent
         open in a sheet. The name is the one thing on "You", so it stays on the page. */}
     {tab === "you" && <>
       <section className="settings-section paper-stack" aria-labelledby="profile-settings-title">
-        <div className="settings-section-heading"><div><span className="eyebrow">Agent identity</span><h2 id="profile-settings-title">File your field agent</h2><p>Keep the name the Department dealt you, roll another, or file your own.</p></div><div className="settings-profile-badge"><img src={AVATAR_IMAGES[avatar]} alt="" /><span><small>Current agent</small><strong><AgentHandle agent={agent} /></strong></span></div></div>
+        <div className="settings-section-heading"><div><span className="eyebrow">Agent identity</span><h2 id="profile-settings-title">File your field agent</h2><p>Keep the name the Department dealt you, roll another, or file your own.</p></div><div className="settings-profile-badge"><AgentAvatar fallback={AVATAR_IMAGES[avatar]} picture={pictureSrc} /><span><small>Current agent</small><strong><AgentHandle agent={agent} /></strong></span></div></div>
         <AgentNameForm agent={agent} onRename={onRename} onRoll={onRollName} />
       </section>
       <SettingsRows label="Your agent">
         <SettingRow label="Avatar" value={AVATAR_OPTIONS.find((option) => option.id === avatar)?.label ?? ""} eyebrow="Agent identity">
           <p>The face on your ID card and beside your name.</p>
           <div className="settings-avatar-grid" role="radiogroup" aria-label="Choose your Paper-Fu avatar">{AVATAR_OPTIONS.map((option) => <button key={option.id} type="button" className={`settings-avatar-choice${avatar === option.id ? " is-selected" : ""}`} role="radio" aria-checked={avatar === option.id} onClick={() => onAvatarChange(option.id)}><img src={AVATAR_IMAGES[option.id]} alt="" loading="lazy" /><span><strong>{option.label}</strong><small>{option.quip}</small></span>{avatar === option.id && <b aria-hidden="true">✓</b>}</button>)}</div>
+        </SettingRow>
+        <SettingRow label="Picture" value={PICTURE_WORDS[picture.source]} eyebrow="Agent identity">
+          <PictureSettings picture={picture} avatarSrc={AVATAR_IMAGES[avatar]} signInPhoto={signInPhoto} onChange={onPictureChange} />
         </SettingRow>
         <SettingRow label="Board token" value="Story Mode and the Ladder" eyebrow="Agent identity">
           <div className="settings-token-row"><WardrobeRow slot="boardToken" level={position} /><p>Your board token is the piece that hops along Story Mode's board and the Corporate Ladder. More are paid on the Clearance Level track.</p></div>
@@ -192,6 +208,7 @@ export default function SettingsPage({ theme, themeChoice, onThemeChoice, accent
         <div className="settings-choice-grid"><SettingChoice label="Full HIYAH!" detail="Shake, burst, and cannon" selected={!presentationPreferences.reducedMotion} onClick={() => onPresentationPreferencesChange({ reducedMotion: false })} /><SettingChoice label="Quiet technique" detail="No motion theatrics" selected={presentationPreferences.reducedMotion} onClick={() => onPresentationPreferencesChange({ reducedMotion: true })} /></div>
       </section>
       </SettingRow>
+      <SettingRow label="Hand layout" value={HAND_LAYOUT_WORDS[handLayout].label} eyebrow="On the mat"><HandLayoutSettings onChosen={(id) => onToast({ kind: "stamp", eyebrow: "On the mat", title: `${HAND_LAYOUT_WORDS[id].label} filed`, message: "Your hand takes this layout on a phone.", duration: 2400 })} /></SettingRow>
       <SettingRow label="Breakthrough offers" value={comboAtOnce ? "Open at once" : "Quiet chip"} eyebrow="Learned Combos"><ComboOfferSettings /></SettingRow>
       {career.status === "career" && career.state && <SettingRow label="My Collection or Open Dojo" value={career.state.openDojo ? "Open Dojo" : "My Collection"} eyebrow="Collection"><OpenDojoSetting onToast={onToast} /></SettingRow>}
       <SettingRow label="Sound" value={sound.enabled ? `On · ${Math.round(sound.volume * 100)}%` : "Silent filing"} eyebrow="Sound department"><SoundSettings /></SettingRow>

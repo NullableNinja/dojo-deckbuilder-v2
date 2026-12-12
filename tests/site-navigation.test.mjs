@@ -83,7 +83,11 @@ test("every sealable place names a real mode, and reference never seals", () => 
     if (place.reference) assert.equal(place.mode, undefined, place.id);
     if (place.mode) assert.ok(ids.includes(place.mode), `${place.id}: ${place.mode}`);
   }
-  const named = PLACES.filter((place) => place.mode).map((place) => place.mode);
+  // One place per mode, besides a page's folder tab that is a place of its own (the Wardrobe, #collection/wardrobe):
+  // it opens with its page's mode, so it shares it.
+  const tabs = PLACES.filter((place) => place.mode && place.route && "tab" in place.route);
+  for (const tab of tabs) assert.ok(PLACES.some((place) => place !== tab && place.page === tab.page && place.mode === tab.mode && !place.route), `${tab.id} shares its page's mode`);
+  const named = PLACES.filter((place) => place.mode && !tabs.includes(place)).map((place) => place.mode);
   assert.equal(new Set(named).size, named.length, "one place per mode");
   for (const id of ids) assert.ok(named.includes(id), `mode ${id} has a place`);
 });

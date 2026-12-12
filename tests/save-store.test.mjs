@@ -209,7 +209,7 @@ test("no record that has shipped disappears without a renamedFrom migration", ()
 
 test("no module reads or writes browser storage around the adapter", () => {
   // The adapter itself; the live mat's effects bridge, which watches Storage.prototype.setItem by design; and modules
-  // owned by the Story Mode and Forge teams (their records are listed and travel in saves, the mirror and the cloud,
+  // owned by the Story Mode and Forge teams (their records are listed and travel in saves and the cloud,
   // because those work on the whole prefix).
   const ALLOWED = /^(app\/save-store\.ts|src\/playtest-vfx-runtime\.ts|app\/story-[^/]+|app\/card-forge[^/]*|app\/forge-[^/]+)$/;
   const direct = sources.filter(({ path, text }) => !ALLOWED.test(path) && /window\.(localStorage|sessionStorage)|\b(localStorage|sessionStorage)\.(getItem|setItem|removeItem|clear)\(/.test(text)).map(({ path }) => path);

@@ -3,9 +3,11 @@ import { identityFromRecord, type AgentIdentity } from "./agent-identity.ts";
 import { newAgentSeed } from "./agent-name.ts";
 import { recordName } from "./save-manifest.ts";
 import { applyRecords, saveStorage } from "./save-store.ts";
+import { BUILT_IN, parsePicture, type AvatarPicture } from "./avatar-picture.ts";
 
 export type AccentKey = "ember" | "crimson" | "hot-pink" | "cobalt" | "brass" | "plum" | "guard";
 import type { Theme } from "./theme-choice.ts";
+import { HAND_LAYOUTS, type HandLayout } from "./hand-layouts.ts";
 export type { Theme } from "./theme-choice.ts";
 export type AvatarKey = "baron-von-backflip" | "blurry-monk" | "boo-fu" | "century-bob" | "coach-karen" | "crash-test-dummy" | "disco-dojo-dan" | "doodle-bopper" | "dopplebopper" | "flaming-monk-dude-broski" | "glitterpunch" | "honorable-trash-panda" | "ink-fist" | "janitor-joe" | "karatesaurus" | "master-mimefu" | "miss-direction" | "paper-crain" | "punchline-pete" | "sleepy-chad" | "the-belt-collector" | "the-nerfhammer" | "the-rebooter" | "el-pollo-rojo" | "mr-bobby" | "sensei-ducktape" | "wavey-davey";
 export type PreferenceDensity = "roomy" | "tight";
@@ -22,12 +24,16 @@ export type LabProfile = {
 /** The screen name, where it came from and its seed (app/agent-identity.ts), then the player's choices. */
 export type UserPreferences = AgentIdentity & {
   avatar: AvatarKey;
+  /** The player's own picture over the built-in avatar (app/avatar-picture.ts); the built-in avatar stays underneath. */
+  picture: AvatarPicture;
   accent: AccentKey;
   density: PreferenceDensity;
   reducedMotion: boolean;
   toastDuration: ToastDuration;
   effectIntensity: EffectIntensity;
   displayFace: DisplayFace;
+  /** How the phone mat lays out the hand (app/hand-layouts.ts): the spotlight unless the player picked another. */
+  handLayout: HandLayout;
   lab: LabProfile;
 };
 
@@ -69,12 +75,14 @@ export { AVATAR_OPTIONS } from "./avatar-catalog";
 /** Every choice's default. A profile's name is dealt from its own seed instead (app/agent-name.ts). */
 export const DEFAULT_USER_PREFERENCES: Omit<UserPreferences, keyof AgentIdentity> = {
   avatar: "honorable-trash-panda",
+  picture: BUILT_IN,
   accent: "ember",
   density: "roomy",
   reducedMotion: false,
   toastDuration: "4200",
   effectIntensity: "standard",
   displayFace: "classic",
+  handLayout: "spotlight",
   lab: { selections: {}, shortlists: {}, notes: {} },
 };
 
@@ -84,6 +92,7 @@ const isDensity = (value: unknown): value is PreferenceDensity => value === "roo
 const isToastDuration = (value: unknown): value is ToastDuration => value === "1800" || value === "4200" || value === "9000";
 const isEffectIntensity = (value: unknown): value is EffectIntensity => value === "quiet" || value === "standard" || value === "high";
 const isDisplayFace = (value: unknown): value is DisplayFace => value === "classic" || value === "condensed";
+const isHandLayout = (value: unknown): value is HandLayout => HAND_LAYOUTS.includes(value as HandLayout);
 const recordNumbers = (value: unknown) => typeof value === "object" && value !== null ? Object.fromEntries(Object.entries(value).filter(([, entry]) => typeof entry === "number")) as Record<string, number> : {};
 const recordNumberLists = (value: unknown) => typeof value === "object" && value !== null ? Object.fromEntries(Object.entries(value).filter(([, entry]) => Array.isArray(entry)).map(([key, entry]) => [key, (entry as unknown[]).filter((item): item is number => typeof item === "number")])) as Record<string, number[]> : {};
 const recordStrings = (value: unknown) => typeof value === "object" && value !== null ? Object.fromEntries(Object.entries(value).filter(([, entry]) => typeof entry === "string")) as Record<string, string> : {};
@@ -115,12 +124,14 @@ export const readUserPreferences = (): UserPreferences => {
   return {
     ...identityFromRecord(saved, seedForNewProfile()),
     avatar: isAvatar(saved.avatar) ? saved.avatar : DEFAULT_USER_PREFERENCES.avatar,
+    picture: parsePicture(saved.picture),
     accent: isAccent(saved.accent) ? saved.accent : DEFAULT_USER_PREFERENCES.accent,
     density: isDensity(saved.density) ? saved.density : isDensity(legacySettings.density) ? legacySettings.density : DEFAULT_USER_PREFERENCES.density,
     reducedMotion: typeof saved.reducedMotion === "boolean" ? saved.reducedMotion : typeof legacySettings.reducedMotion === "boolean" ? legacySettings.reducedMotion : DEFAULT_USER_PREFERENCES.reducedMotion,
     toastDuration: isToastDuration(saved.toastDuration) ? saved.toastDuration : isToastDuration(legacySettings.toastDuration) ? legacySettings.toastDuration : DEFAULT_USER_PREFERENCES.toastDuration,
     effectIntensity: isEffectIntensity(saved.effectIntensity) ? saved.effectIntensity : isEffectIntensity(legacySettings.effectIntensity) ? legacySettings.effectIntensity : DEFAULT_USER_PREFERENCES.effectIntensity,
     displayFace: isDisplayFace(saved.displayFace) ? saved.displayFace : DEFAULT_USER_PREFERENCES.displayFace,
+    handLayout: isHandLayout(saved.handLayout) ? saved.handLayout : DEFAULT_USER_PREFERENCES.handLayout,
     lab,
   };
 };

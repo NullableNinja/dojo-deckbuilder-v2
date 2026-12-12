@@ -8,15 +8,17 @@
 //     verifier is waiting and less than 15 minutes old.
 //   - The return address is fixed by the build (or this page's own address) and must also be on the project's
 //     allow-list, which pins it to the Pages site.
-//   - Tokens live in the storage adapter under a private record: never in a save file, the mirror or the cloud.
+//   - Tokens live in the storage adapter under a private record: never in a save file or the cloud.
 //     Signing out revokes the session with the service and removes them.
 //   - Only the anon key is used; row-level security limits every request to the signed-in player's own row.
 import type { CloudConfig } from "./cloud-config.ts";
 import { CLOUD_SAVE_LIMIT, isCloudSave, type CloudBackend, type CloudRow, type CloudSave, type StoreResult } from "./cloud-sync.ts";
 import { saveKey, saveStorage, type StorageBackend } from "./save-store.ts";
+import { entitlementsFromUser, photoFromUser, type Entitlement } from "./account-identity.ts";
 
 export type Provider = "google" | "discord";
-export type CloudSession = { accessToken: string; refreshToken: string; expiresAt: number; userId: string; email: string | null; provider: string | null };
+/** `photo`: the sign-in photo (https, a known host); `entitlements`: from app_metadata, which only SQL can write. */
+export type CloudSession = { accessToken: string; refreshToken: string; expiresAt: number; userId: string; email: string | null; provider: string | null; photo?: string | null; entitlements?: Entitlement[] };
 type Pkce = { verifier: string; createdAt: number; returnHash: string };
 
 type Deps = {
@@ -56,7 +58,7 @@ const isPkce = (value: unknown): value is Pkce => {
 
 /** The parts of a token answer this site keeps: the tokens, the id, and the e-mail for "Signed in as" on this device. */
 function sessionFrom(answer: unknown, now: number): CloudSession {
-  const body = answer as { access_token?: unknown; refresh_token?: unknown; expires_in?: unknown; user?: { id?: unknown; email?: unknown; app_metadata?: { provider?: unknown } } };
+  const body = answer as { access_token?: unknown; refresh_token?: unknown; expires_in?: unknown; user?: { id?: unknown; email?: unknown; app_metadata?: { provider?: unknown } & Record<string, unknown>; user_metadata?: Record<string, unknown> } };
   const userId = body?.user?.id;
   if (typeof body?.access_token !== "string" || typeof body.refresh_token !== "string" || typeof userId !== "string" || !ID_PATTERN.test(userId)) throw new CloudError("The sign-in service sent an answer this site does not understand.");
   const expiresIn = typeof body.expires_in === "number" && body.expires_in > 0 ? body.expires_in : 3600;
@@ -64,6 +66,7 @@ function sessionFrom(answer: unknown, now: number): CloudSession {
     accessToken: body.access_token, refreshToken: body.refresh_token, expiresAt: now + expiresIn * 1000, userId,
     email: typeof body.user?.email === "string" ? body.user.email : null,
     provider: typeof body.user?.app_metadata?.provider === "string" ? body.user.app_metadata.provider : null,
+    photo: photoFromUser(body.user), entitlements: entitlementsFromUser(body.user),
   };
 }
 
@@ -147,9 +150,28 @@ export function createSupabaseCloud(config: CloudConfig, deps: Deps = browserDep
     },
   };
 
+  /**
+   * The session with the account's photo and entitlements read fresh from the service (GET /auth/v1/user), once a
+   * visit: an entitlement set in SQL (docs/supabase-setup.md, Founder) shows on the next load, without waiting for
+   * the token to refresh. On any failure the kept session is used as it is.
+   */
+  async function identity(): Promise<CloudSession | null> {
+    const current = await session();
+    if (!current) return null;
+    let response: Response;
+    try { response = await call("/auth/v1/user", { token: current.accessToken }); } catch { return current; }
+    if (!response.ok) return current;
+    const user = await response.json().catch(() => null) as { id?: unknown; app_metadata?: Record<string, unknown>; user_metadata?: Record<string, unknown> } | null;
+    if (!user || user.id !== current.userId) return current;
+    const next: CloudSession = { ...current, photo: photoFromUser(user), entitlements: entitlementsFromUser(user) };
+    writeSession(next);
+    return next;
+  }
+
   return {
     backend,
     session,
+    identity,
     /** Leave for Google's or Discord's sign-in page; it returns here with a code. */
     async signInWith(provider: Provider, returnHash = window.location.hash) {
       const challenge = await pkceChallenge(returnHash);
