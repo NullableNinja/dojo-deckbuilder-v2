@@ -1,5 +1,5 @@
 {
-  "//": "Every record name kept on the device that has shipped. tests/save-manifest.test.mjs fails if one disappears from app/save-manifest.ts without a renamedFrom entry (the Dec 3 rename lost saves). Add names; never remove them.",
+  "//": "Every record name kept on the device that has shipped. tests/save-manifest.test.mjs fails if one disappears from app/platform/save-manifest.ts without a renamedFrom entry (the Dec 3 rename lost saves). Add names; never remove them.",
   "local": [
     "auto-finished-v1",
     "auto-speed",

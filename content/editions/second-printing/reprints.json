@@ -1,5 +1,5 @@
 {
-  "$comment": "Cards the Second Printing renamed, by catalog ID: the First Printing name (from) and the current one (to). Frozen at the cut-over (M11) so the one-time \"Your cards were reprinted\" note (app/reprinted-cards.tsx) can name them after the First Printing data is gone. Generated once from app/data/cards.json and content/editions/second-printing/collectible.json; edit by hand only to fix a name.",
+  "$comment": "Cards the Second Printing renamed, by catalog ID: the First Printing name (from) and the current one (to). Frozen at the cut-over (M11) so the one-time \"Your cards were reprinted\" note (app/cards/reprinted-cards.tsx) can name them after the First Printing data is gone. Generated once from app/data/cards.json and content/editions/second-printing/collectible.json; edit by hand only to fix a name.",
   "cards": {
     "DDB-ATK-CORE-001": {
       "from": "Aftermarket Uppercut",

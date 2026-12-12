@@ -4,9 +4,9 @@
 //   node scripts/probes/difficulty-benchmark.mjs [games=300] [--seed=1]
 // Expected ordering: master > certified > student.
 import { loadSecondPrintingGameData } from "../../engine/rules-loader.mjs";
-import { Rng } from "../../engine/core.mjs";
-import { SecondPrintingGame } from "../../engine/second-printing-game.mjs";
-import { DIFFICULTIES, difficultyPolicy } from "../../engine/difficulty.mjs";
+import { Rng } from "../../engine/game-base.mjs";
+import { SecondPrintingGame } from "../../engine/game.mjs";
+import { DIFFICULTIES, difficultyPolicy } from "../../engine/bots/difficulty.mjs";
 
 const positional = process.argv.slice(2).filter((arg) => !arg.startsWith("--"));
 const option = (name, fallback) => process.argv.find((arg) => arg.startsWith(`--${name}=`))?.slice(name.length + 3) ?? fallback;

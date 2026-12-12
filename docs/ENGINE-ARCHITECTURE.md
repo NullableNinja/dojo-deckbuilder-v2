@@ -8,7 +8,7 @@ The authoritative game model lives in `content/`.
 2. `content/rules.json` and `content/cards.json` define rules text and printed card identity.
 3. `content/effects.json` defines reusable structured-effect vocabulary.
 4. `content/card-effects/*.json` assigns structured behavior to cards.
-5. `scripts/generate-game-data.mjs` validates those sources and generates `content/card-effects.json` plus `app/data/*`.
+5. `scripts/build/generate-game-data.mjs` validates those sources and generates `content/card-effects.json` plus `app/data/*`.
 
 Generated files are checked for drift by `npm run verify`. Application code must consume generated data rather than inventing parallel rules.
 
@@ -20,7 +20,7 @@ Generated files are checked for drift by `npm run verify`. Application code must
 
 ### Structured effects
 
-`content/effects.json` is the shared vocabulary. Family registries under `content/card-effects/` reference that vocabulary and may attach dedicated resolver names when generic actions are insufficient. `scripts/card-effect-registry.mjs` hydrates and validates those registries into one deterministic aggregate.
+`content/effects.json` is the shared vocabulary. Family registries under `content/card-effects/` reference that vocabulary and may attach dedicated resolver names when generic actions are insufficient. `scripts/lib/card-effect-registry.mjs` hydrates and validates those registries into one deterministic aggregate.
 
 Deck shuffles are reported on the event stream (`{ type: "shuffle", player, reason, cards }`) and `core.shuffle` is a generic effect; see `docs/deck-shuffle.md`.
 
@@ -28,13 +28,13 @@ Family discovery is data-driven: adding a new family source file does not requir
 
 ### Quick Duel host
 
-The Quick Duel runtime and host adapters execute structured lifecycle/combat behavior and preserve match state across React transitions. `app/playtest.tsx` is an orchestration/presentation shell, not a rules database. Historical compatibility helpers that remain there are migration debt; do not add new mechanics to them.
+The Quick Duel runtime and host adapters execute structured lifecycle/combat behavior and preserve match state across React transitions. `app/play/play-setup.tsx` is an orchestration/presentation shell, not a rules database. Historical compatibility helpers that remain there are migration debt; do not add new mechanics to them.
 
 ## Generated-data flow
 
 ```text
 content/dojo-game.json ─┐
-content/rules.json      ├─> scripts/generate-game-data.mjs ─> app/data/*
+content/rules.json      ├─> scripts/build/generate-game-data.mjs ─> app/data/*
 content/cards.json      ┤                               └─> content/card-effects.json
 content/effects.json    ┤
 content/card-effects/* ─┘
@@ -63,9 +63,9 @@ Permanent tests protect generic behavior and architecture. They should select fi
 
 React owns user interaction and state orchestration. The Playtest CSS cascade is consolidated into three application stylesheets:
 
-- `app/globals.css`
-- `app/card-inspector.css`
-- `app/playtest.css`
+- `app/ui/globals.css`
+- `app/cards/card-inspector.css`
+- `app/mat/mat.css`
 
 Do not create late hotfix stylesheets in `public/` or new `playtest-*-fix.css` layers. Correct the owning section in the consolidated stylesheet.
 

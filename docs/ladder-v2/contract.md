@@ -62,7 +62,7 @@ Shared vocabulary for the parallel build on branch `ladder-v2`. The design is `d
   floor above it for `floor` (handFloor, records); `dealLayouts(config, seed)` → 6 layouts, no consecutive trade;
   `forkTradeStats(config, seeds)` for the check; `nextStopIndex(stops, index, lanes)` skips the route not taken.
 
-## App (`app/field-test.ts` and friends; owned by the integration agent)
+## App (`app/ladder/ladder-run.ts` and friends; owned by the integration agent)
 
 - `FieldRun` gains optional `cash`, `flags`, `pending`, `edges`, `lanes` (half index → "a"|"b"), `layouts`
   (dealt ids), `buildingNotice: { id, line, title }` (the existing `notice` stays the after-stop message), `fresh`, `startMaxHp`, `beat`.
@@ -70,25 +70,25 @@ Shared vocabulary for the parallel build on branch `ladder-v2`. The design is `d
   `shopFor(run)` → `{ shop, offers: ShopOffer[] }`, `buyOffer(run, i)`, `leaveShop(run)`, `rivalFor(run)` (grudge
   setup + variant), `infirmaryFor(run)` → choices, `chooseInfirmary(run, i)`, `twistFor(run, stopIndex)` →
   `{ name, text } | null` (elite twist or boss Case), `bossTitle(floor)`, `pettyCash(run)`, `halfFloorFor(run)`.
-- Standing Orders (`app/ladder-orders.ts`): `decide` handles `fork`, `shop`, `rival`, `infirmary`; new rows read from
+- Standing Orders (`app/ladder/ladder-orders.ts`): `decide` handles `fork`, `shop`, `rival`, `infirmary`; new rows read from
   data; the safe-above-line comparator; log words ("Took the Back Stairs", "Bought Shredder time for 4 Petty Cash").
 
-## UI components (owned by the UI agent; plain props, no imports from app/field-test.ts)
+## UI components (owned by the UI agent; plain props, no imports from app/ladder/ladder-run.ts)
 
-New file `app/ladder-stops-ui.tsx` + `app/ladder-stops.css` exporting presentational components:
+New file `app/ladder/ladder-stops-ui.tsx` + `app/ladder/ladder-stops.css` exporting presentational components:
 `NoticeSlip({ title, line, compact? })`, `RouteCards({ lanes, onChoose, chosen? })` (route card: stamp, name, "2 stops",
 each stop with label and chip, prize; Details opens a sheet), `MerchantPanel({ name, keeper, text, cash, offers:
 {label, text, price, affordable}[], onBuy, onLeave })`, `GrudgeSheet({ open, title, text, opponentName, stakes,
 onWatch, onTakeOver, onSkip?, onClose })`, `GrudgeResult({ won, text, onContinue })`, `ChoicePanel({ eyebrow, title,
 text, choices: {label, summary, disabled?}[], onChoose })` (Coffee Break, Infirmary, landings, doors), `TwistChip({
 name, text, kind: "twist"|"case" })`, `CashChip({ amount })`, and map pieces `HalfStep` / half-floor path support for
-`app/ladder-map.tsx`. Light and dark designed together, 360/390/430/tablet/desktop, keyboard, focus trap and restore,
-Escape, reduced motion, 44px targets, tokens from `app/globals.css`, no green as brand.
+`app/ladder/ladder-map.tsx`. Light and dark designed together, 360/390/430/tablet/desktop, keyboard, focus trap and restore,
+Escape, reduced motion, 44px targets, tokens from `app/ui/globals.css`, no green as brand.
 
 ## Phase 2 API (binding for both the model agent and the page-wiring agent)
 
-Phase 1 landed `engine/run/*`, the data, and `app/ladder-stops-ui.tsx`.
-`app/field-test.ts` exports, exact names (the model agent implements them; the wiring agent calls them):
+Phase 1 landed `engine/run/*`, the data, and `app/ladder/ladder-stops-ui.tsx`.
+`app/ladder/ladder-run.ts` exports, exact names (the model agent implements them; the wiring agent calls them):
 
 ```ts
 export type StopKind = "bout" | "elite" | "boss" | "boon" | "supply" | "vending" | "event" | "infirmary" | "rival" | "shop" | "fork";
@@ -121,6 +121,6 @@ export function todaysNotice(date?: Date): { id: string; title: string; line: st
 // recordBout on a rival stop: 0 Merit, never on the Timesheet, a loss limps on at lossHpShare of Max HP (no Spare spent, run continues).
 // boutSetup(run) handles rival, elite twists, boss Cases, Building Notice twist, bout.next / bout.boss edges, Reputation.
 ```
-`app/ladder-orders.ts`: `OrderStep` gains `{ kind: "lane"; lane: "a" | "b" }`, `{ kind: "buy"; index: number }`,
+`app/ladder/ladder-orders.ts`: `OrderStep` gains `{ kind: "lane"; lane: "a" | "b" }`, `{ kind: "buy"; index: number }`,
 `{ kind: "leave" }`, `{ kind: "infirmary"; index: number }`; `StopReason` gains `"fork"` and `"before-rival"`.
 `applyStep` routes them through the functions above; `stepWords` words them.

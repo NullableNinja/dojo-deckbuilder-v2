@@ -53,7 +53,7 @@
     "title": "Dialogue revision",
     "status": "proposed",
     "statement": "Draft 7 ledger is reviewable content, not deployed. Actual runtime may display independent taunts. Separate solo remarks from atomic dialogue.",
-    "source": "Draft 7 handoff; app/banter.ts"
+    "source": "Draft 7 handoff; app/mat/banter.ts"
   },
   {
     "id": "C-09",

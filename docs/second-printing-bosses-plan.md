@@ -45,18 +45,18 @@ off the table and is shown as waiting in `content/editions/second-printing/COVER
 
 - **First Printing Boss Blitz** is `BossBlitzGame` (`engine/boss-blitz.mjs`), a subclass of the core `Game`. It holds the
   Boss seat, stage plan, Profile draw by Stage Fit, Arsenal reveal loop, Boss Guard, targeting, Enrage, stage victory and
-  the encounter hooks (`engine/boss-encounter.mjs`). Profile Boss Rules are hooks keyed by First Printing resolver names
+  the encounter hooks (`engine/bosses/boss-encounter.mjs`). Profile Boss Rules are hooks keyed by First Printing resolver names
   (`boss.profile.blockDefense` and others), and Techniques read First Printing structured effects.
-- **The Second Printing engine** is `SecondPrintingGame` (`engine/second-printing-game.mjs`), another subclass of `Game`.
+- **The Second Printing engine** is `SecondPrintingGame` (`engine/game.mjs`), another subclass of `Game`.
   `createSecondPrintingData` deals only Market cards, Locations and Learned Combos whose whole program runs. Boss pieces
   are never dealt, and `engineCard` keeps no Profile ATK/DEF/Speed, Boss Guard or Stage stats.
-- **Coverage** (`node scripts/build-second-printing.mjs`, regenerated for this plan with no changes): of the 45 boss
+- **Coverage** (`node scripts/build/build-cards.mjs`, regenerated for this plan with no changes): of the 45 boss
   cards, **1 runs** (*Ceiling-Fan Incident*, `DDB-BAT-CORE-002`) and 44 are blocked. The blockers fall into the groups
   in step 2.
 - **The policy.** `secondPrintingModes` is `["quick-duel"]`. Story Mode already asks for its printing in the
   `dojo-drama` mode (`runEdition` in `app/story-mode.ts`), and the Case Files go through `matchTable("case", ..., "dojo-drama")`,
   so both follow the policy as soon as `dojo-drama` is listed. The Quarterly Review is a Quick Duel against a 250 HP
-  fighter (`app/quarterly-review.ts`). It stays on the First Printing (`weekly`, rule `"first-printing"`, waits for
+  fighter (`app/today/quarterly-review.ts`). It stays on the First Printing (`weekly`, rule `"first-printing"`, waits for
   `quarterly-review`) because its Equipment is drawn from the First Printing catalog.
 - **Second Printing boss text already settles four issues from the retired Boss Blitz review (git history: `docs/boss-blitz-review.md`):** Stage cards use "the
   paired Boss Profile's stats and Boss Rule, never Character abilities" (review issue 1). Boss Guard is "reduce damage by
@@ -72,7 +72,7 @@ off the table and is shown as waiting in `content/editions/second-printing/COVER
 - **Rules in data, generic resolvers.** Stage numbers come from the Stage card's program (`retainedCoreBossStage`
   `stageStats`), Profile rules from the Profile's program, Arsenal behaviour from each card's program, and encounters
   from contract data. Nothing branches on a boss or card ID or name. A program may only name a condition or procedure that
-  the engine has registered in its vocabulary (`engine/effect-program.mjs`). Anything else is a reason the card does not
+  the engine has registered in its vocabulary (`engine/effects/effect-program.mjs`). Anything else is a reason the card does not
   run, reported in COVERAGE.md.
 - **Deterministic.** Every random choice (Profile draw, Arsenal shuffle, co-op target ties, the Quarterly Review's
   Equipment) uses the game's seeded RNG. A boss session is `setup + decisions` and replays exactly.
@@ -91,7 +91,7 @@ seeded games.
 
 ### 1a. Split the boss host from the First Printing rules
 
-- New `engine/boss-seat.mjs`: `withBossSeat(Base, bossRules)`, a class mixin (the same pattern as `withStatusEffects` in
+- New `engine/bosses/boss-seat.mjs`: `withBossSeat(Base, bossRules)`, a class mixin (the same pattern as `withStatusEffects` in
   `engine/arena-rules.mjs`) holding the printing-neutral parts of today's `BossBlitzGame`. That means `planStages`,
   `chooseProfiles` / `randomProfiles`, `createBoss`, `loadStage`, the encounter methods (`startEncounter`, `enterPhase`,
   `telegraph`, `checkEncounterPhase`), the seat overrides, `advanceAutomaticEvents`, the Boss Turn loop
@@ -109,9 +109,9 @@ seeded games.
   behaviour, same RNG calls in the same order.
 - **Proof that the First Printing did not move:** before touching the code, record a digest (as `npm run
   engine:fingerprint` does) of seeded Boss Blitz games: solo, co-op, a one-stage `stagePlan`, chosen `bossProfiles`, and
-  the encounter fixture in `tests/boss-encounter.test.mjs`. Add it to `tests/boss-blitz-engine.test.mjs`. The digest
-  must be the same after 1a. `tests/game-modes-engine.test.mjs`, `tests/story-mode-*.test.mjs` and
-  `tests/case-files.test.mjs` stay green unchanged.
+  the encounter fixture in `tests/engine/boss-encounter.test.mjs`. Add it to `tests/boss-blitz-engine.test.mjs`. The digest
+  must be the same after 1a. `tests/engine/game-modes-engine.test.mjs`, `tests/story-mode-*.test.mjs` and
+  `tests/shell/case-files.test.mjs` stay green unchanged.
 
 ### 1b. Deal boss pieces in Second Printing data
 
@@ -124,12 +124,12 @@ In `createSecondPrintingData`:
 - `support` keeps reporting why each boss piece does not run, so COVERAGE.md lists them like any other card.
 - A pure `bossReadiness(data, stagePlan?)` returns the reasons a boss fight cannot be dealt yet: a stage without a
   running Stage card, a stage with no running Profile that fits it, or an Arsenal smaller than the definition's
-  `arsenal.size`. `scripts/build-second-printing.mjs` writes it into COVERAGE.md as a "Boss fights" section. Step 3's
+  `arsenal.size`. `scripts/build/build-cards.mjs` writes it into COVERAGE.md as a "Boss fights" section. Step 3's
   gate reads the same function.
 
 ### 1c. `SecondPrintingBossGame`
 
-New `engine/second-printing-boss.mjs`: `SecondPrintingBossGame = withBossSeat(SecondPrintingGame, SECOND_PRINTING_BOSS_RULES)`.
+New `engine/bosses/boss-game.mjs`: `SecondPrintingBossGame = withBossSeat(SecondPrintingGame, SECOND_PRINTING_BOSS_RULES)`.
 
 - **Seat plumbing the Second Printing needs:**
   - the status ledger (`createStatusLedger`) gains a seat when the Boss is added (today it is sized before the Boss
@@ -159,16 +159,16 @@ New `engine/second-printing-boss.mjs`: `SecondPrintingBossGame = withBossSeat(Se
 - **Encounter contract:** unchanged and shared. `validateEncounter` checks Arsenal IDs against the dealt printing's
   catalog, so an encounter naming a card that does not run in the Second Printing is refused with a clear reason.
 
-### 1d. Tests (`tests/second-printing-bosses.test.mjs`)
+### 1d. Tests (`tests/engine/bosses.test.mjs`)
 
 Real engine and real Second Printing player cards. The Boss Arsenal and Profile are a **test fixture** (fixture IDs,
 programs written only in today's runnable vocabulary, not a shipped boss), the same approach as
-`tests/boss-encounter.test.mjs`. The three real Stage cards and *Ceiling-Fan Incident* run from step 1, so the fixture
+`tests/engine/boss-encounter.test.mjs`. The three real Stage cards and *Ceiling-Fan Incident* run from step 1, so the fixture
 uses them.
 
 - A solo three-stage ladder and a co-op ladder play to a finish from fixed seeds. The winner, rounds and event log are
   the same on every run.
-- `setup + decisions` replays move for move (the same check as `tests/engine-session.test.mjs`).
+- `setup + decisions` replays move for move (the same check as `tests/mat/engine-session.test.mjs`).
 - Stage hook: HP, Attack bonus, co-op Attacks and Final Boss Enrage come from the Stage card. Changing the fixture's
   `stageStats` changes the game, which proves no stage number is hard-coded.
 - Encounter: phases enter at their thresholds and never go back, telegraphed intents name the Attack that comes, and
@@ -184,10 +184,10 @@ uses them.
 
 ### Step 1 as built (Dec 7)
 
-- **Files.** `engine/boss-seat.mjs` (`withBossSeat`, the shared seat), `engine/boss-blitz.mjs` (`FIRST_PRINTING_BOSS_RULES`,
-  the Profile Boss Rules as a table keyed by resolver), `engine/boss-procedures.mjs` (the three host procedures and
-  their exact shapes), `engine/second-printing-boss.mjs` (`SECOND_PRINTING_BOSS_RULES`, `SecondPrintingBossGame`,
-  `bossReadiness`), tests in `tests/second-printing-bosses.test.mjs` with the fixture
+- **Files.** `engine/bosses/boss-seat.mjs` (`withBossSeat`, the shared seat), `engine/boss-blitz.mjs` (`FIRST_PRINTING_BOSS_RULES`,
+  the Profile Boss Rules as a table keyed by resolver), `engine/bosses/boss-procedures.mjs` (the three host procedures and
+  their exact shapes), `engine/bosses/boss-game.mjs` (`SECOND_PRINTING_BOSS_RULES`, `SecondPrintingBossGame`,
+  `bossReadiness`), tests in `tests/engine/bosses.test.mjs` with the fixture
   `tests/fixtures/second-printing-boss-fixture.mjs`.
 - **Coverage.** Before: 481 run, 113 blocked; boss cards 1 of 45. After: 484 run, 110 blocked; boss cards 4 of 45 (the
   three Stage cards and *Ceiling-Fan Incident*). COVERAGE.md has a "Boss fights" section from `bossReadiness`.
@@ -218,7 +218,7 @@ uses them.
   - a test that plays a Boss the code has never seen, described only by data (a two-stage ladder with its own stage
     ids, titles and Stage Fit words, its own Stage cards, a 20-card Arsenal and Profiles that fit only those stages),
     solo and co-op, deterministic, invariants clean;
-  - an honesty check (`bossHostReasons` in `engine/boss-procedures.mjs`, used by dealing and by COVERAGE.md through
+  - an honesty check (`bossHostReasons` in `engine/bosses/boss-procedures.mjs`, used by dealing and by COVERAGE.md through
     `programReasons`): a Boss Stage, Defense, Technique or Profile whose program holds an operation the host never
     reaches (a Boss Defense rider, a Technique trigger other than `onPlay`, a Profile trigger outside
     `BOSS_PROFILE_TRIGGERS`) is not dealt and is reported, instead of being dealt and silently skipped. Step 2 must teach
@@ -229,12 +229,12 @@ uses them.
 ## Step 2: program and unlock the boss cards that fit the generic contract
 
 **Goal:** every boss card whose rules need only generic pieces runs, through vocabulary entries in
-`engine/effect-program.mjs` and host methods in `engine/second-printing-boss.mjs`. Card text and programs are **not**
+`engine/effects/effect-program.mjs` and host methods in `engine/bosses/boss-game.mjs`. Card text and programs are **not**
 edited, and no card is tuned. Where a program names a narrow condition (for example `targetHasFeetArmor`), the engine
 registers it as a named instance of a parameterised generic one (an Equipment-in-slot test). The authors may write the
 general form later. The engine never checks which card is asking.
 
-Work in COVERAGE.md's unlock order. Rebuild the pack (`node scripts/build-second-printing.mjs`) after each group and add
+Work in COVERAGE.md's unlock order. Rebuild the pack (`node scripts/build/build-cards.mjs`) after each group and add
 a trial per newly running card (`content/editions/second-printing/trials.json`, run by `engine/card-trials.mjs`).
 
 ### The pieces, grouped (blocked reasons from `coverage.json`)
@@ -288,10 +288,10 @@ the blocked Learned Combos and Locations. Each needs its own engine test that do
   Stage cards, all 6 Techniques, all 6 Defenses, 9 of 10 Profiles and 10 of 20 Attacks. No other card changed.
   `bossReadiness` now says only "Boss Arsenal cards that run: 22, the ladder needs exactly 32" (every stage has a running
   Profile).
-- **Files.** `engine/boss-conditions.mjs` (the Boss conditions and their fields), `engine/boss-marks.mjs` (the marker
-  ledger: pure functions over a saved array), `engine/boss-procedures.mjs` (nine more host procedures, each an exact
-  shape, and the one host card move), `engine/second-printing-boss.mjs` (`BOSS_FACTS` answers each Boss condition,
-  `PERFORMED` does each procedure; the Boss's ongoing sources), `engine/effect-program.mjs` (the generic vocabulary).
+- **Files.** `engine/bosses/boss-conditions.mjs` (the Boss conditions and their fields), `engine/bosses/boss-marks.mjs` (the marker
+  ledger: pure functions over a saved array), `engine/bosses/boss-procedures.mjs` (nine more host procedures, each an exact
+  shape, and the one host card move), `engine/bosses/boss-game.mjs` (`BOSS_FACTS` answers each Boss condition,
+  `PERFORMED` does each procedure; the Boss's ongoing sources), `engine/effects/effect-program.mjs` (the generic vocabulary).
 - **The Boss's ongoing sources** are its Profile and its Boss Guard: the face-up one, plus the one an event is about (the
   Guard an Attack spent, the Guard a new one replaced). They join the Boss's own strikes and hear every declaration,
   strike and seat event, so a Boss Defense's rider runs exactly like a Profile's Boss Rule.
@@ -306,9 +306,9 @@ the blocked Learned Combos and Locations. Each needs its own engine test that do
   `maximumFromSource`, `check: finalCombatCalculation`; `heal` capped at `stageMaxHP`; `loseHP` labelled
   `combat.dealDamage`. One optional core seam, `attackFlowDecided`, tells a ruleset whether an Attack has Flow (the First
   Printing does not define it).
-- **Tests.** `tests/second-printing-boss-cards.test.mjs`: one test per running Boss card (31), each playing the real card
+- **Tests.** `tests/engine/boss-cards.test.mjs`: one test per running Boss card (31), each playing the real card
   inside the fixture Boss, plus seeded solo and co-op games with every running real Boss card. Vocabulary tests on
-  fixture programs in `tests/effect-program.test.mjs`. The fixture Boss now leaves out every real Profile and Arsenal card
+  fixture programs in `tests/engine/effect-program.test.mjs`. The fixture Boss now leaves out every real Profile and Arsenal card
   a test does not keep, so the step 1 tests do not move as more real cards run. Boss cards have no entry in
   `trials.json`: the card trials play Quick Duels, where Boss cards are never dealt. The per-card tests stand in for them
   until a Boss trial harness exists.
@@ -353,8 +353,8 @@ the blocked Learned Combos and Locations. Each needs its own engine test that do
   (all 20 Boss Attacks, all 10 Profiles). One Location also runs (*Executive Skybridge Queue*, below). `bossReadiness`
   and every fight Story Mode and the Case Files plan are ready, so `modes.json` waits for nothing in `dojo-drama`: Boss
   fights deal the Second Printing wherever the policy deals it (preview players now; everyone once the switch is on).
-- **Strike procedures** (`engine/strike-procedures.mjs`, any card may print them; exact shapes, shared with the Boss
-  procedures through `engine/procedure-shapes.mjs`): exhaust the struck fighter's Equipment in one slot ("Feet Armor",
+- **Strike procedures** (`engine/effects/strike-procedures.mjs`, any card may print them; exact shapes, shared with the Boss
+  procedures through `engine/effects/procedure-shapes.mjs`): exhaust the struck fighter's Equipment in one slot ("Feet Armor",
   "Accessory": a ready one first; not a use, its passive stays), cap this strike's damage before Barrier, ignore Guard
   granted by Ongoing effects (a Location's Guard to the played Defense; DEF, Armor and the Defense's own Guard stay),
   a surcharge on the struck player's next paid Market purchase this round (after discounts; a free acquisition neither
@@ -382,10 +382,10 @@ the blocked Learned Combos and Locations. Each needs its own engine test that do
   `defenderFasterAtDeclaration`, `declarationSpeedsTied`), and a Location's Guard to a played Defense may be printed
   without its window (a Location hears a Defense only then). *Executive Skybridge Queue* runs; *Live-Demo Boardroom*
   and *After-Hours Disciplinary Pit* still wait for their other pieces (their bet and tax resolvers).
-- **Tests.** One test per newly running Boss card in `tests/second-printing-boss-cards.test.mjs` (the real card in play),
-  vocabulary tests on fixture programs in `tests/effect-program.test.mjs`, decision 241 in
-  `tests/second-printing-bosses.test.mjs`, the Location and the Reversal timing in
-  `tests/second-printing-locations.test.mjs`, and in `tests/second-printing-boss-modes.test.mjs` **real cards only**: the
+- **Tests.** One test per newly running Boss card in `tests/engine/boss-cards.test.mjs` (the real card in play),
+  vocabulary tests on fixture programs in `tests/engine/effect-program.test.mjs`, decision 241 in
+  `tests/engine/bosses.test.mjs`, the Location and the Reversal timing in
+  `tests/engine/locations.test.mjs`, and in `tests/engine/boss-modes.test.mjs` **real cards only**: the
   gate is open, 16 seeded Boss Blitz games (solo and co-op) on the runtime pack finish with invariants clean, replay
   exactly and reveal all 32 Arsenal cards, and every Story elite, the finale and every Case File plays on the pack the
   browser deals.
@@ -403,18 +403,18 @@ deal the Second Printing. With it off, they deal what they deal today.
 
 ### 3a. Session plumbing
 
-- **Engine capability vs policy.** `playsSecondPrintingPack` (`app/editions.ts`) checks `mode === "quick-duel"` today.
+- **Engine capability vs policy.** `playsSecondPrintingPack` (`app/play/editions.ts`) checks `mode === "quick-duel"` today.
   It should instead check the Second Printing engine's own list of modes it can run (exported from the engine, e.g.
   `SECOND_PRINTING_ENGINE_MODES`), not the policy. The policy decides what **new** matches deal. The engine's list decides
   what a **saved** session replays on. That way a Second Printing boss save keeps replaying even if the policy later drops
   the mode.
 - **One factory.** `createSecondPrintingModeGame(data, config)` (next to `createModeGame` in `engine/game-factory.mjs`)
   picks `SecondPrintingBossGame` for `dojo-drama` and `SecondPrintingGame` otherwise. `EngineSession`'s Second Printing
-  branch (`app/engine-session.ts`) stops hard-coding two seats and passes rosters, `bossProfiles`, `bossStages` (as
+  branch (`app/mat/engine-session.ts`) stops hard-coding two seats and passes rosters, `bossProfiles`, `bossStages` (as
   `stagePlan`) and `encounters` as the First Printing branch does.
-- **Stamps.** `app/career-match.ts` stamps `SP:` keys for every session the Second Printing engine plays, boss modes
+- **Stamps.** `app/career/career-match.ts` stamps `SP:` keys for every session the Second Printing engine plays, boss modes
   included (backlog item 12).
-- **The gate.** `secondPrintingRuns(mode)` (`app/edition-policy.ts`) also requires `bossReadiness` to be empty for
+- **The gate.** `secondPrintingRuns(mode)` (`app/play/edition-policy.ts`) also requires `bossReadiness` to be empty for
   `dojo-drama`. Listing the mode before the boss pieces run therefore still deals the First Printing, and a test says
   which pieces are missing.
 
@@ -424,7 +424,7 @@ deal the Second Printing. With it off, they deal what they deal today.
   and Case Files no longer fall back). `secondPrintingPlayable` stays `false`.
 - This one entry moves Boss Blitz in Play (activity `play`), Story Mode (`story-mode`, through `runEdition`) and the Case
   Files (`case`). Their rules are already `"player"`. No activity rule changes for them.
-- `tests/edition-policy.test.mjs`: with the switch on, `editionFor("story-mode" | "case" | "play", ..., "dojo-drama")` is
+- `tests/collection/edition-policy.test.mjs`: with the switch on, `editionFor("story-mode" | "case" | "play", ..., "dojo-drama")` is
   the Second Printing. With it off, it is the First Printing, except for a preview pick (question 5).
 
 ### 3c. Story Mode and the Case Files
@@ -459,13 +459,13 @@ deal the Second Printing. With it off, they deal what they deal today.
   card) look cards up in **the session's printing**. For example, `DDB-BDF-CORE-001` is *Cranium Fortress* in the First
   Printing and *Hard-Hat Complaint Box* in the Second. They use the existing Second Printing digital card faces.
 - Check light and dark separately, on phone and desktop, with keyboard focus and reduced motion, as `AGENTS.md`
-  requires. No new colours: semantic tokens from `app/globals.css` only.
+  requires. No new colours: semantic tokens from `app/ui/globals.css` only.
 - Play's Step 3 note ("the other formats deal the First Printing") drops Boss Fight once the mode runs.
 
 ### 3f. Docs and done
 
 - `docs/second-printing-backlog.md`: mark items 5 (Quarterly Review) and 11 (Boss Fight) built and staged. Update
-  `EDITIONS["second-printing"].blurb` in `app/editions.ts` ("Quick Duel for now").
+  `EDITIONS["second-printing"].blurb` in `app/play/editions.ts` ("Quick Duel for now").
 - `npm test` and `npm run build` green. Commit 3a to 3c, 3d and 3e separately.
 
 ### Step 3 as built (Dec 7)
@@ -473,7 +473,7 @@ deal the Second Printing. With it off, they deal what they deal today.
 - **Nothing a player sees changes yet.** `dojo-drama` is listed in `secondPrintingModes`, but the gate holds: the
   Second Printing Arsenal has 22 running cards and the ladder needs 32, so every Boss fight (Boss Blitz, Story Mode act
   elites and the finale, the Case Files) still deals the First Printing, for preview players too. The switch is off.
-- **3a, the engine's modes.** `engine/second-printing-modes.mjs` (`SECOND_PRINTING_ENGINE_MODES`: Quick Duel and
+- **3a, the engine's modes.** `engine/table-modes.mjs` (`SECOND_PRINTING_ENGINE_MODES`: Quick Duel and
   dojo-drama, no imports) is what a saved setup replays on (`playsSecondPrintingPack`). `engine/game-factory.mjs` gains
   `createSecondPrintingModeGame` (a table of mode to game class, no `if` on the mode) and `secondPrintingReadiness`
   (what each mode still waits for: nothing for Quick Duel, `bossReadiness` for Boss fights).
@@ -485,10 +485,10 @@ deal the Second Printing. With it off, they deal what they deal today.
   checks none reaches a Quick Duel's Market). Coverage does not change: 514 run, 80 blocked, Boss cards 34 of 45.
 - **3a, the session.** `EngineSession` builds both printings from one seat config (rosters or fighters, planned
   Profiles, stages and encounters), so a Second Printing Boss session seats a corner of three, co-op rosters and a
-  Story encounter, replays exactly and stamps `SP:` card keys (`app/career-match.ts` needed no change: it follows
+  Story encounter, replays exactly and stamps `SP:` card keys (`app/career/career-match.ts` needed no change: it follows
   `playsSecondPrinting`). Quick Duel sessions play exactly as before. `EngineSession.secondPrintingData` lets a Node test
   deal other Second Printing data (the fixture-completed Arsenal).
-- **3c.** `tests/second-printing-boss-modes.test.mjs` builds every Story Mode act elite, the finale and all four Case
+- **3c.** `tests/engine/boss-modes.test.mjs` builds every Story Mode act elite, the finale and all four Case
   File ladders on the Second Printing engine (today's running Boss cards, the Arsenal filled by fixture Attacks) and
   plays each to a finish from a fixed seed. The two that name *Archive* (Profile 001, blocked on question 1: act V's
   elite and *The Cabinet Walks*) fail with "Boss Profile DDB-BPR-CORE-001 is not dealt in this printing (planned for
@@ -506,12 +506,12 @@ deal the Second Printing. With it off, they deal what they deal today.
   carry a First Printing name), so the mat looked up the wrong card: a Second Printing fight's receipt showed the First
   Printing face, and its log and commentary named the First Printing card (Quick Duel had this too). `app/session-card-
   name.ts` (`sessionCard`, `sessionCardName`) looks a card up in the data the session deals when that is the Second
-  Printing, and exactly as before otherwise. `app/mat-view.ts` (exchange receipt, fight log) and the mat's commentary,
+  Printing, and exactly as before otherwise. `app/mat/mat-view.ts` (exchange receipt, fight log) and the mat's commentary,
   broken-item notice and scene reveal use it, so the Boss's revealed Attack shows its Second Printing digital face
   (*Duplicate-Form Press*, not *Centerline Cataclysm*). The Boss's Profile, the intent strip and the phase card already
   read the game (the seat's card, the encounter data), and the mat has no separate Boss Guard face. No CSS, no new
   colours: the faces are the existing Second Printing digital faces, so light and dark, phone and desktop, focus and
-  reduced motion are as Quick Duel has them. `tests/second-printing-boss-mat.test.mjs` plays a Second Printing Boss
+  reduced motion are as Quick Duel has them. `tests/engine/boss-mat.test.mjs` plays a Second Printing Boss
   fight and checks the receipt and log name the dealt cards (it fails on the old lookup), and that a First Printing
   fight looks cards up as before. Play's Step 3 now says a listed Boss fight deals the First Printing "until all of its
   cards run on the Second Printing engine" (`secondPrintingWaitsFor`), and the note goes once the mode runs.
@@ -526,9 +526,9 @@ deal the Second Printing. With it off, they deal what they deal today.
   - *The gate now covers every fight content plans.* `bossReadiness` only asked for a complete shared ladder, but Story
     Mode (act V's elite) and the Case Files (*The Cabinet Walks*) name *Archive*, which waits on question 1. Once the
     Arsenal ran in full, the gate would have opened and those two fights would have failed to start for the player.
-    `plannedFightReasons` (`engine/second-printing-boss.mjs`) runs the Boss seat's start checks from data alone (stages
+    `plannedFightReasons` (`engine/bosses/boss-game.mjs`) runs the Boss seat's start checks from data alone (stages
     on the ladder, each named Profile dealt and fitting its stage, each encounter valid), and the build feeds it every
-    fight Story Mode and the Case Files plan (`scripts/planned-boss-fights.mjs`). `modes.json` and COVERAGE.md now list
+    fight Story Mode and the Case Files plan (`scripts/lib/planned-boss-fights.mjs`). `modes.json` and COVERAGE.md now list
     them: Boss fights wait for the Arsenal **and** for *Archive* (or for the content to stop naming it).
   - *A different Boss is a data change.* A new test renames every running Profile, writes a new Case File and Story
     elite naming the new IDs, and checks the gate clears and both fights play to a finish, with no code change.
@@ -547,7 +547,7 @@ deal the Second Printing. With it off, they deal what they deal today.
 | The shared Arsenal, or a boss's own Arsenal families | Arsenal cards; an encounter's `arsenal` | No |
 | Phases, intents, telegraphs, counters | encounter data (`docs/boss-encounter-contract.md`) | No |
 | Which bosses a Case File or Story elite uses | `content/case-files.json`, `content/story/story-mode.json` | No |
-| A rule needing a new kind of condition or procedure | `engine/effect-program.mjs` vocabulary, once, as a generic entry | Yes, generic only; COVERAGE.md names it |
+| A rule needing a new kind of condition or procedure | `engine/effects/effect-program.mjs` vocabulary, once, as a generic entry | Yes, generic only; COVERAGE.md names it |
 
 ---
 

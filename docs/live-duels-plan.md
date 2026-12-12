@@ -194,7 +194,7 @@ hidden and postcards remain.
 
 A sketch to agree the shape. The real migration ships with milestone 2, in `docs/supabase-setup.md`, with the same
 treatment as steps 2 and 2b: deny by default, explicit grants, forced row-level security, and checks in
-`tests/supabase-policies.test.mjs` that run it against a scratch Postgres and try to read another pair's duel, move out
+`tests/platform/supabase-policies.test.mjs` that run it against a scratch Postgres and try to read another pair's duel, move out
 of turn, replay a move number and listen on someone else's channel.
 
 ```sql
@@ -338,19 +338,19 @@ only accepted for a seat whose orders are "auto". At Level 2 the referee checks 
 
 - **`app/duel-protocol.ts`, pure and tested, no network:** the move envelope; `applyRemoteMove(session, move)`
   returning `applied`, `duplicate`, `gap` or `mismatch`; the table checksum; when the soft clock runs; when a duel is
-  live. The service is injected, as `app/cloud-sync.ts` does it, so tests drive two simulated devices over a fake
+  live. The service is injected, as `app/platform/cloud-sync.ts` does it, so tests drive two simulated devices over a fake
   channel that drops, repeats and reorders messages (the postcard test already plays a whole duel between two
   simulated devices).
-- **`app/duel-service.ts`:** the RPC calls on the existing fetch client (`app/cloud-supabase.ts`), plus the Realtime
+- **`app/duel-service.ts`:** the RPC calls on the existing fetch client (`app/platform/cloud-supabase.ts`), plus the Realtime
   connection. Recommendation: load the official `@supabase/realtime-js` (MIT) lazily, only in the duel chunk, rather
   than hand-writing the channel protocol: heartbeats, rejoin back-off, token refresh on an open socket and presence
   diffing are where hand-written clients fail. Budget it, and measure the chunk in milestone 3. Nothing loads before
   sign-in, as today.
-- **Content-Security-Policy:** `scripts/app-shell.mjs` allows `https://<project host>` today; add
+- **Content-Security-Policy:** `scripts/lib/app-shell.mjs` allows `https://<project host>` today; add
   `wss://<project host>` for Realtime.
 - **Engine fingerprint:** a build step hashes the engine modules and the rules data they read; tests fail if it is
   missing from a build.
-- **Unchanged:** `engine/`, canonical JSON, `app/playtest.tsx` contracts, `EngineSession` (already "setup + decisions"),
+- **Unchanged:** `engine/`, canonical JSON, `app/play/play-setup.tsx` contracts, `EngineSession` (already "setup + decisions"),
   postcard codes (PFI1 / PFP1).
 - **Interface rules:** light and dark designed together; phone first (390x844, 360x780, 430x932); 44px targets; the
   presence stamp and clock are announced politely to screen readers ("Your friend is away; the clock is paused");

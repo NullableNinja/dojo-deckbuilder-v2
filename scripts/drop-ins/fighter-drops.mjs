@@ -2,12 +2,12 @@
 // read by npm run game:generate, game:check and the card-effect registry, so all three see the same roster.
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { CHARACTER_ABILITIES } from "../../engine/character-abilities.mjs";
+import { CHARACTER_ABILITIES } from "../../engine/effects/character-abilities.mjs";
 import { dropInEntries } from "../../engine/content/drop-ins.mjs";
 import { fighterAddedWeek, fighterIdOf, fighterPlayable } from "../../engine/content/fighter-import.mjs";
 import { additionsDir, readKindFiles } from "./read.mjs";
 
-/** The resolvers a fighter's ability may name: the ones the engine implements (engine/character-abilities.mjs) and the
+/** The resolvers a fighter's ability may name: the ones the engine implements (engine/effects/character-abilities.mjs) and the
  * ones today's fighters already run on (content/card-effects/characters.json). */
 const registry = JSON.parse(readFileSync(new URL("../../content/card-effects/characters.json", import.meta.url), "utf8"));
 export const FIGHTER_RESOLVERS = new Set([...Object.keys(CHARACTER_ABILITIES), ...Object.values(registry.cards).flatMap((card) => card.effects.map((effect) => effect.resolver)).filter(Boolean)]);

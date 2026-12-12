@@ -1,12 +1,12 @@
 // A veteran's phone, as the owner's was on Dec 12 (Level 12 career, signed in, an uploaded picture, Auto and Ladder
 // play): every record the save manifest lists holds a realistic amount of text, the career is large, the uploaded
 // picture is at the upload cap (in its own record, paper-fu-picture-v1), and Auto has kept a style under the
-// pre-Dec-12 name `auto-style:<profile>`. Built with the real modules, so a record added to app/save-manifest.ts is filled too.
-import { crc32, economy } from "../../app/career.ts";
-import { UPLOAD_LIMIT } from "../../app/avatar-picture.ts";
-import { autoStyleRecord, legacyAutoStyleRecord, SAVE_RECORDS } from "../../app/save-manifest.ts";
-import { saveKey } from "../../app/save-store.ts";
-import { cleanPicture, PICTURE_RECORD } from "../../app/picture-store.ts";
+// pre-Dec-12 name `auto-style:<profile>`. Built with the real modules, so a record added to app/platform/save-manifest.ts is filled too.
+import { crc32, economy } from "../../app/career/career.ts";
+import { UPLOAD_LIMIT } from "../../app/platform/avatar-picture.ts";
+import { autoStyleRecord, legacyAutoStyleRecord, SAVE_RECORDS } from "../../app/platform/save-manifest.ts";
+import { saveKey } from "../../app/platform/save-store.ts";
+import { cleanPicture, PICTURE_RECORD } from "../../app/platform/picture-store.ts";
 
 export const PROFILE_ID = "c985fe8bbc61c3537c78a92e3be4d320";
 const AT = "2026-12-12T06:04:00.000Z";
@@ -44,13 +44,13 @@ const filler = (name, size) => JSON.stringify({ record: name, entries: Array.fro
 export function veteranStorageEntries({ picture = uploadedPicture() } = {}) {
   const entries = {};
   for (const spec of SAVE_RECORDS) {
-    // The device is from before account slots (app/account-slots.ts): it has no slot records yet.
+    // The device is from before account slots (app/platform/account-slots.ts): it has no slot records yet.
     if (spec.area !== "local" || spec.family || ["save-format", "save-stamps", "save-prints", "paper-fu-slots-v1"].includes(spec.name)) continue;
     entries[saveKey(spec.name)] = filler(spec.name, spec.heavy ? 40_000 : 3_000);
   }
   entries[saveKey("paper-fu-career-v1")] = veteranCareer();
   entries[saveKey("paper-fu-user-profile-v1")] = JSON.stringify({ name: "Laminated Tiger", avatar: "ink-fist", title: "founder" });
-  // The uploaded picture in its own account-only record (app/picture-store.ts, decision 302), as cleanPicture keeps it.
+  // The uploaded picture in its own account-only record (app/platform/picture-store.ts, decision 302), as cleanPicture keeps it.
   entries[saveKey(PICTURE_RECORD)] = JSON.stringify(cleanPicture({ source: "upload", upload: picture }));
   entries[saveKey("paper-fu-theme")] = "dark";
   entries[saveKey("auto-speed")] = "2";
@@ -65,7 +65,7 @@ export function veteranStorageEntries({ picture = uploadedPicture() } = {}) {
 
 export const NEW_STYLE_RECORD = autoStyleRecord(PROFILE_ID);
 
-/** A Storage-like store over a Map (what app/save-store.ts and the Auto controls read and write). */
+/** A Storage-like store over a Map (what app/platform/save-store.ts and the Auto controls read and write). */
 export function memoryStorage(entries = {}) {
   const map = new Map(Object.entries(entries));
   return {

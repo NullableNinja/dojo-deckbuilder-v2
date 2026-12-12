@@ -6,9 +6,9 @@ sign-in at no cost) and takes about 45 minutes, once. **Nothing breaks before yo
 step 8 the sign-in never appears, the site makes no request to any service, and saves stay on the device exactly as
 today.
 
-Background and design: `docs/platform-plan.md` (section 2). Code: `app/cloud-config.ts` (reads the settings),
-`app/cloud-supabase.ts` (the service, about 200 lines, no SDK), `app/cloud-sync.ts` (the merge rules, unit-tested),
-`app/cloud-runtime.ts` (when to sync), `app/cloud-account.tsx` (the panel).
+Background and design: `docs/platform-plan.md` (section 2). Code: `app/platform/cloud-config.ts` (reads the settings),
+`app/platform/cloud-supabase.ts` (the service, about 200 lines, no SDK), `app/platform/cloud-sync.ts` (the merge rules, unit-tested),
+`app/platform/cloud-runtime.ts` (when to sync), `app/platform/cloud-account.tsx` (the panel).
 
 ## What is stored, and what protects it
 
@@ -26,8 +26,8 @@ Background and design: `docs/platform-plan.md` (section 2). Code: `app/cloud-con
 | Keys | The site uses only the project URL and the publishable (anon) key, which are public by design. The secret / `service_role` key is never used by the site and must never be put in the repository, the site, a chat or an issue. The site refuses to start sign-in if it is given a secret key by mistake. |
 | Shared address | Every GitHub Pages project of the account lives on `nullableninja.github.io` and shares one browser storage, so any other Pages project published from the same account could read this site's records, sign-in tokens included. Publish only trusted projects there, or move the game to its own (custom) domain before many players sign in. |
 | Browser policy | Every page carries a Content-Security-Policy: scripts only from the site, network connections only to the site and the one Supabase project host, and images from other sites only from six named hosts (Google's lh3 to lh6 photo hosts, Discord's avatar host and Gravatar), never a wildcard, and only once the player has chosen such a picture. No page address is sent to other sites (`no-referrer`). GitHub Pages cannot forbid framing, so the account panel offers no buttons when the page is shown inside another site. The offline package (file://) never offers sign-in. |
-| Checked before sending | The site checks every save against the same rules before it uploads (`app/cloud-save-rules.ts`), so it never sends one the database would refuse, and the Badge Office says in plain words which rule a save broke. A record whose name the database would refuse stays on the device instead of blocking the rest. `tests/cloud-save-rules.test.mjs` reads this SQL and fails if the two ever differ. The database's checks stay the authority. |
-| Tested | `tests/supabase-policies.test.mjs` checks this SQL on every `npm test`, and with `PAPER_FU_TEST_POSTGRES` set it runs it against a scratch Postgres made to look like Supabase and tries to read, change and delete another player's save. |
+| Checked before sending | The site checks every save against the same rules before it uploads (`app/platform/cloud-save-rules.ts`), so it never sends one the database would refuse, and the Badge Office says in plain words which rule a save broke. A record whose name the database would refuse stays on the device instead of blocking the rest. `tests/platform/cloud-save-rules.test.mjs` reads this SQL and fails if the two ever differ. The database's checks stay the authority. |
+| Tested | `tests/platform/supabase-policies.test.mjs` checks this SQL on every `npm test`, and with `PAPER_FU_TEST_POSTGRES` set it runs it against a scratch Postgres made to look like Supabase and tries to read, change and delete another player's save. |
 | Sign-in flow | OAuth 2.0 with PKCE. A random verifier stays in the browser; a sign-in code returned to the site is useless without it, and the site only exchanges a code it asked for in the last 15 minutes. Return addresses are pinned in Supabase to the Pages site. |
 
 ## Steps
@@ -170,7 +170,7 @@ friends features will use, ready so that names have a home that cannot clash. Ru
 - **Never here:** e-mail addresses or anything else from the sign-in account.
 - **Only the owner** can create or change their profile. A name and number another player already holds is given a
   free number by the database. The word lists in `content/agent-names.json` are checked here too (whole words; the
-  site's own check also folds look-alike letters, accents and digits). `tests/agent-names.test.mjs` keeps the lists,
+  site's own check also folds look-alike letters, accents and digits). `tests/platform/agent-names.test.mjs` keeps the lists,
   the letters and the blocked numbers in this SQL equal to the site's.
 
 ```sql
@@ -193,7 +193,7 @@ create table if not exists public.agent_profiles (
 alter table public.agent_profiles drop constraint if exists agent_profiles_handle_unique;
 alter table public.agent_profiles add constraint agent_profiles_handle_unique unique (name_key, discriminator);
 
--- The site's screen-name rules (app/screen-name.ts): 3 to 24 characters; Latin letters, digits, spaces and . - ' _;
+-- The site's screen-name rules (app/platform/screen-name.ts): 3 to 24 characters; Latin letters, digits, spaces and . - ' _;
 -- starting and ending with a letter or digit, symbols never side by side (except "Dr. Ink"). Avatar and board token
 -- are catalog ids.
 alter table public.agent_profiles drop constraint if exists agent_profiles_shape;

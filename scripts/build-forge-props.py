@@ -11,7 +11,7 @@ Each copy is 768 x 576 lossy WebP (about 30 KB). The originals stay untouched; t
           family (the sheet's filter chips) and search words; they go into the manifest. A pose without a family stops
           the script, so a new pose cannot reach the sheet unfiled.
 An opaque box is [left, top, right, bottom] as shares of the 4:3 canvas: the smallest box holding every pixel whose
-alpha is above OPAQUE_ALPHA. The Forge's editor sizes a layer's tap area and outline to it (app/forge-layer-geometry.ts).
+alpha is above OPAQUE_ALPHA. The Forge's editor sizes a layer's tap area and outline to it (app/forge/forge-layer-geometry.ts).
 Run after pictures are added or changed:   python3 scripts/build-forge-props.py
 Refresh only the manifests (no re-encoding): python3 scripts/build-forge-props.py --manifests
 Refresh the manifests and the thumbnails:     python3 scripts/build-forge-props.py --manifests --thumbs

@@ -1,5 +1,5 @@
 {
-  "description": "The Card Forge's recipes (app/forge-recipes.ts): finished, fairly priced designs a player can start from on the Forge's home, then change anything before saving. Presentation only and never read by the engine: each design is cleaned through the Forge's own rules (app/card-forge.ts cleanDesign), and its price comes from the engine's one cost formula. `pitch` is the one line the recipe list shows.",
+  "description": "The Card Forge's recipes (app/forge-recipes.ts): finished, fairly priced designs a player can start from on the Forge's home, then change anything before saving. Presentation only and never read by the engine: each design is cleaned through the Forge's own rules (app/forge/card-forge.ts cleanDesign), and its price comes from the engine's one cost formula. `pitch` is the one line the recipe list shows.",
   "recipes": [
     {
       "id": "slippery-sweep",

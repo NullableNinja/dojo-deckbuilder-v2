@@ -1,5 +1,5 @@
 {
-  "$comment": "The Ringside Commentary Desk: what the two announcers say about engine events (app/commentary.ts picks the line). Presentation only; the engine never reads this. Placeholders: {attacker} {defender} {card} {damage} {zone} {belt} {fighter} {location} {round} {hp} {combo} {boss}. Forks can rewrite every line.",
+  "$comment": "The Ringside Commentary Desk: what the two announcers say about engine events (app/mat/commentary.ts picks the line). Presentation only; the engine never reads this. Placeholders: {attacker} {defender} {card} {damage} {zone} {belt} {fighter} {location} {round} {hp} {combo} {boss}. Forks can rewrite every line.",
   "version": 1,
   "announcers": {
     "pbp": { "name": "Dale from Filing", "role": "Play-by-play", "avatar": "the-belt-collector" },

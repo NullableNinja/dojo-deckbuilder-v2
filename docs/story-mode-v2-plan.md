@@ -93,16 +93,16 @@ profile: iPhone 13, CPU slowed 4x, Fast 3G):
 
 - **AGENTS.md.** Light and dark are co-equal; 44 px targets; reduced motion; the Paper-Fu visual language (paper
   surfaces, ink-blue structure, ember action, brass certification, clipped corners, tape, stamps, offset paper
-  shadows). Green is only for guard. Semantic tokens from `app/globals.css`; decorative layers owned by their component.
+  shadows). Green is only for guard. Semantic tokens from `app/ui/globals.css`; decorative layers owned by their component.
 - **One engine, and every rule has a home.**
-  - No rules in `app/playtest.tsx` or the mat's runtime modules. Nothing branches on a card ID or name.
+  - No rules in `app/play/play-setup.tsx` or the mat's runtime modules. Nothing branches on a card ID or name.
   - Every bout is a real `EngineSession`. Every run choice and every bout seed is keyed from the run seed
-    (`app/run-seeds.ts`). The only `Math.random` left in Story Mode is `newRunSeed`; chapters stop using it (§4.5).
+    (`app/ladder/run-seeds.ts`). The only `Math.random` left in Story Mode is `newRunSeed`; chapters stop using it (§4.5).
   - **Every number and list is data in `content/story/story-mode.json`:** the pace deck and special passes, prices,
     odds thresholds, stop kinds, Desk Item, Kit, Clause and Briefcase effects, the corner's bot level, the incident
     cooldown. The take-over pay rule sits beside the auto-battle pay table in `content/packs.json`.
   - The run modules (`story-passes`, `story-economy`, `story-standing-orders` and the rest) are pure, framework-free
-    and Node-tested, with no React imports. They are run-layer modules beside `app/run-kit.ts`, shared with the
+    and Node-tested, with no React imports. They are run-layer modules beside `app/ladder/run-kit.ts`, shared with the
     Corporate Ladder where they overlap. They are not mat logic.
 - **Behaviour-sensitive changes are named as such** (AGENTS.md), each pinned by a regression test that ordinary play is
   unchanged: the solo and Boss Blitz mats restoring from a launch request (§4.5), the `EngineSession` `driveSeats`
@@ -188,7 +188,7 @@ idle income, guilds, harmful random traits, numbered difficulty tiers, streak ch
   and that Continue card gains a map thumbnail and the stamp count. O-10 confirms "penultimate".
 - **Second Printing.** After the cut-over (decision 225), new runs default to the Second Printing. CI simulates all six
   acts and the finale on each printing (§10, M2). `story:check` verifies that every Corner Kit, Desk Item and Briefcase
-  effect resolves to cards in both `marketFor` pools (`app/run-kit.ts`). Ringside shows Momentum, Learned Combos and
+  effect resolves to cards in both `marketFor` pools (`app/ladder/run-kit.ts`). Ringside shows Momentum, Learned Combos and
   Location changes.
 
 ### 4.2 The paper map
@@ -318,8 +318,8 @@ Blitz) and the Hearing, and brings live take-over.
     always see the same setup. A new generic `EngineSession` option, **`driveSeats`**, says which seats the bots step.
     Watch drives `[0, 1]`; Take over drives `[1]`. This is a generic engine-session change with its own test that a
     session without `driveSeats` behaves exactly as today.
-  - **LiveBout owns the seat policy.** The duplicate `seatPolicy` in `app/field-test-page.tsx` and
-    `app/quarterly-coaching.ts` goes. **The Ladder's `autoBattle` becomes `new LiveBout(...).skipToEnd()`** (a Ladder
+  - **LiveBout owns the seat policy.** The duplicate `seatPolicy` in `app/ladder/ladder-page.tsx` and
+    `app/today/quarterly-coaching.ts` goes. **The Ladder's `autoBattle` becomes `new LiveBout(...).skipToEnd()`** (a Ladder
     snapshot test proves identical results), and `CoachedBout` becomes a thin wrapper with "calls at rounds" (a
     Quarterly Review snapshot test). This is the owner's "borrow the Corporate Ladder's auto-battle code and amp it up",
     done literally.
@@ -334,7 +334,7 @@ Blitz) and the Hearing, and brings live take-over.
     revealed only on screen.
   - `run.live.beat` is saved on every shown beat (throttled to one write per 500 ms, plus on `visibilitychange`).
   - Test: reloading at any beat never yields a different outcome unless the player made a new call after that beat.
-- **The solo mats learn to restore.** `QuickDuelMat` (`app/quick-duel-table.tsx`) and the Boss Blitz table restore a
+- **The solo mats learn to restore.** `QuickDuelMat` (`app/mat/match-table.tsx`) and the Boss Blitz table restore a
   `SavedSession` when the launch request carries `start.restore`; today only the friend mat reads it. `rulesVersion` is
   normalised so a LiveBout always uses the mat's. **Behaviour-sensitive:** a regression test proves ordinary launches
   are unchanged.
@@ -357,12 +357,12 @@ Blitz) and the Hearing, and brings live take-over.
 - **The mat's quick return.** For `story-mode` and `story` events, the mat's result goes straight back to the map in one
   tap, where the stamp, HP tick and receipt land; the K.O. comic and payroll stay one tap away on the receipt. Gated on
   a `MATCH_EVENTS` flag. **Behaviour-sensitive:** other modes are unchanged (test).
-- **The bout reel grows** (`app/bout-reel.ts` `ReelBeat`): roster HP and the active fighter (dojo-drama corners of
+- **The bout reel grows** (`app/mat/bout-reel.ts` `ReelBeat`): roster HP and the active fighter (dojo-drama corners of
   three, `app/story-finale.ts`), boss stages and knockouts within a roster, Second Printing Learned Combos, Momentum and
   Location changes, purchases and Defences.
 - **Witness cut-ins** play at the bell (for a Focus assist) or when the loaner card instance is played, read from the
   instance's origin, never from a card ID.
-- **Ringside** (evolves `app/bout-reel-dialog.tsx`):
+- **Ringside** (evolves `app/mat/bout-reel-dialog.tsx`):
   - live stepping; a status strip (round, Belt pips, Momentum, Location, the opponent's hand count); speed: Step, 1x,
     2x, 4x, Skip to result;
   - the coaching tray (the current plan stamped CALLED, one call a round);
@@ -389,7 +389,7 @@ Blitz) and the Hearing, and brings live take-over.
 - **Coaching plans** are data (`corner.plans`), built only from `GAME_PLAN_HABITS`. The starting three are the
   Quarterly Review's (By the book, All-out offense, Cover up); five unlock over runs (Counter-puncher, Spend it all,
   Shop smart, Study up, Read the room). Study up and Read the room need `learnComboChance` and `lookahead` in
-  `GAME_PLAN_HABITS`, a generic validation change in `engine/difficulty.mjs` (the Quick Duel fingerprint test shows
+  `GAME_PLAN_HABITS`, a generic validation change in `engine/bots/difficulty.mjs` (the Quick Duel fingerprint test shows
   the defaults are unchanged).
 - **Corner Kit**: one-use items played on the Bout card before the bell (one slot; a Desk Item gives a second): Opening
   Move (`deckTop`), Second Wind (`hp +3`), Locker Key (`equipment`), Warm-up (`focus +1`), Scouting Report (the
@@ -403,8 +403,8 @@ Blitz) and the Hearing, and brings live take-over.
   - The highlight picker (`app/story-highlights.ts`, pure) chooses up to 5 beats. The receipt lists how the bout was
     played ("Watched · took over R6 · handed back R9"), HP before and after, the two cards that mattered
     (inspectable), the calls, and the rewards with the auto share.
-  - The **Highlight Binder** keeps your best moments as compact replay codes (`app/replay-archive.ts`,
-    `app/replay-code.ts`), up to 10, capped at 64 KB, replayable through Instant Replay.
+  - The **Highlight Binder** keeps your best moments as compact replay codes (`app/replay/replay-archive.ts`,
+    `app/replay/replay-code.ts`), up to 10, capped at 64 KB, replayable through Instant Replay.
 - **Pay, stated on the button before you choose** (decision 209; rule in `content/packs.json`).
   - Fight it myself: full Merit and card stamps.
   - Watch and Quick-file: the auto-battle table (60% Merit, no bonuses, tickets or stamps). Story's auto bouts share
@@ -781,7 +781,7 @@ the save's size) are budgets in §6, not counted here.
 ### 6.3 Budgets per milestone
 
 Each milestone runs `npm run measure:story` and adds a column to `docs/story-mode-v2-performance.md`. **A row over
-budget blocks the milestone's acceptance.** The `UI` block of `scripts/measure-story-mode.mjs` is updated in M1a (the
+budget blocks the milestone's acceptance.** The `UI` block of `scripts/story/measure-story-mode.mjs` is updated in M1a (the
 Docket card, Watch, Quick-file) and again in M1b (the map and passes) and M2 (Ringside, take over, hand back), and the
 new rows are added then.
 
@@ -967,10 +967,10 @@ preferences (`standingOrders`, `boutDefaults`, `afterBout`, `hpLine`, `pauseOnBi
 | `app/story-map.tsx`, `app/story-map.css` | React | Act sheet, leg view, fold, fog, token, stamps, margin notes, roving focus, list view, Run Dock |
 | `app/story-docket.tsx` (+ faces) | React | One frame; modal sheet on phones, complementary panel on desktop; replaces the panels in `app/story-space.tsx` |
 | `app/story-live-bout.ts` | pure | `LiveBout` (step, coach, takeOver, handBack, skipToEnd), seat policy; `CoachedBout` and the Ladder's `autoBattle` built on it |
-| `app/engine-session.ts` | engine session | Generic `driveSeats` option (behaviour-sensitive, tested) |
+| `app/mat/engine-session.ts` | engine session | Generic `driveSeats` option (behaviour-sensitive, tested) |
 | `app/story-file-bout.ts` | pure | `fileFinishedBout` per event kind (`story-mode`, `story`) |
 | `app/story-ringside.tsx` | React | The Watch dialog, evolved from `bout-reel-dialog.tsx` |
-| `app/bout-reel.ts` | pure | `ReelBeat` extended (roster, stage, combo, momentum, location, purchase, defence) |
+| `app/mat/bout-reel.ts` | pure | `ReelBeat` extended (roster, stage, combo, momentum, location, purchase, defence) |
 | `app/story-odds.ts`, `app/story-odds.worker.ts` | pure + worker | Practice bouts, odds bands, cache, Quick-file |
 | `app/story-highlights.ts`, `app/story-receipt.tsx` | pure + React | Highlight picker, Bout Receipt, Binder via `replay-archive` |
 | `app/story-standing-orders.ts` | pure, run layer | Next automatic step or stop reason |
@@ -978,8 +978,8 @@ preferences (`standingOrders`, `boutDefaults`, `afterBout`, `hpLine`, `pauseOnBi
 | `app/story-case-so-far.ts` | pure | Which `events.json` entries a run has revealed |
 | `app/story-meta.ts`, `app/story-meta-store.ts`, `app/story-prefs-store.ts` | pure + stores | Filing Cabinet, Deeds, Clauses, Briefcases, Ledger, Night Shift, backfill; preferences |
 | `app/story-night-shift.ts` | pure | The day's shared seeded leg |
-| `app/match-events.ts` | data | `handback` and quick-return flags on `story-mode` and `story`; `shared: true` on `night-shift` |
-| `app/quick-duel-table.tsx`, Boss Blitz table | mat | Restore from `start.restore` (behaviour-sensitive, tested) |
+| `app/result/match-events.ts` | data | `handback` and quick-return flags on `story-mode` and `story`; `shared: true` on `night-shift` |
+| `app/mat/match-table.tsx`, Boss Blitz table | mat | Restore from `start.restore` (behaviour-sensitive, tested) |
 | `scripts/check-story-bundle.mjs` | build check | The map's import closure excludes the mat; gzip budget |
 
 - **Retired once replaced:** the spinner in `app/story-board.tsx`, `app/story-board-stretches.ts`,
@@ -1000,7 +1000,7 @@ Every milestone ends with:
 - checks for accidental green (including `--pf-health-high` in Story Mode), theme drift, dead selectors, overlapping
   cascade layers, and regressions in search, navigation, modals, toasts and the live field test (AGENTS.md);
 - the scorecard re-measured, and every ledger row on the milestone's **Ledger** line measured and recorded
-  (`node scripts/story-mode-v2-ledger.mjs` checks that the ledger and these lines agree). If a "drops first" item
+  (`node scripts/story/story-change-ledger.mjs` checks that the ledger and these lines agree). If a "drops first" item
   slips, its ledger rows move to the next build in `docs/story-mode-v2-changes.json` and on these lines;
 - **IP review:** names, icons and layout checked against the best-known roguelike map games;
 - an owner-decisions row and the new text listed for approval; commits with both trailer lines.

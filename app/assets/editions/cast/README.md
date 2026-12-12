@@ -7,7 +7,7 @@ Printing cards still waiting for finished art, and as a fallback for any cast me
 
 The Card Forge (and Second Printing cards still waiting for finished art) draw these cast members. Each one has a
 standing image here, and any number of poses in its own folder. **No code changes are needed to add poses**: the Forge
-finds them from the files (`app/forge-assets.ts`) and offers them in each character's Pose list.
+finds them from the files (`app/forge/forge-assets.ts`) and offers them in each character's Pose list.
 
 ```
 app/assets/editions/cast/
@@ -26,7 +26,7 @@ app/assets/editions/cast/
 - **Canvas:** transparent WebP, the same canvas size and baseline for every pose of one character (the standing images
   are 240 × 360), with the feet at the bottom edge. The Forge anchors each layer at its bottom centre.
 - **Names:** lowercase, hyphens for spaces; a leading number only sorts the list. Pose names can match the fighter pose
-  list in `app/fighter-sprites.ts` (ready-stance, strike-high, guard-low, hit-reel, victory...) so the two can share
+  list in `app/mat/fighter-sprites.ts` (ready-stance, strike-high, guard-low, hit-reel, victory...) so the two can share
   vocabulary later.
 - **Size:** keep each file small (WebP quality 80 to 85 is usually under 60 KB).
 

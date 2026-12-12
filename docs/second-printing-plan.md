@@ -43,7 +43,7 @@ The game gets two **editions**, chosen in Personal settings and on the Play scre
   - 10 statuses: Barrier, Ink Blot, Scorch, Wet Floor, Crumpled, Paper Cut, Rush Order, Stapled, Denied, Laminate.
   - **188 named custom resolvers, 164 of them used by a single card, touching 225 cards.** This is the largest single piece of work: the data says *what* each card does, but each of these needs engine code (generic wherever two cards share a shape) and a test.
 - **Art:** every model names an art file. About 192 finished independent illustrations exist (`redesign/artwork/`), and 278 models are flagged `artNeedsRevision`.
-- **Engine:** `engine/core.mjs` already resolves structured effects by trigger and resolver, and has a status layer (`engine/arena-rules.mjs`) and durability (`engine/paper-fu-durability.mjs`) from the v1.7 modules. These become the starting point for the v2 services, re-parameterized from combat-v3's `authoring-contract.json` (caps, ticks, expiry).
+- **Engine:** `engine/game-base.mjs` already resolves structured effects by trigger and resolver, and has a status layer (`engine/arena-rules.mjs`) and durability (`engine/durability.mjs`) from the v1.7 modules. These become the starting point for the v2 services, re-parameterized from combat-v3's `authoring-contract.json` (caps, ticks, expiry).
 
 ## 4. Architecture
 
@@ -51,15 +51,15 @@ The game gets two **editions**, chosen in Personal settings and on the Play scre
 content/editions/first-printing/   -> today's canonical data (unchanged), experiments off
 content/editions/second-printing/  -> generated from redesign/combat-v3 (cards, effect programs, statuses, manifest + hashes)
 engine/editions.mjs                -> loads an edition: data, rules switches, resolver set
-engine/effect-program.mjs          -> generic interpreter for combat-v3 effectProgram (choice, conditional, limits, 22 actions)
-engine/status-service.mjs          -> the ten statuses from authoring-contract.json (data-driven caps/ticks/expiry)
-engine/core.mjs                    -> small opt-in hooks only where the audit says a wrapper is unsafe (damage classification, final-use settlement)
+engine/effects/effect-program.mjs          -> generic interpreter for combat-v3 effectProgram (choice, conditional, limits, 22 actions)
+engine/effects/status-service.mjs          -> the ten statuses from authoring-contract.json (data-driven caps/ticks/expiry)
+engine/game-base.mjs                    -> small opt-in hooks only where the audit says a wrapper is unsafe (damage classification, final-use settlement)
 app/card-face/                     -> one digital card renderer for both editions (section 6)
 ```
 
 - `SessionSetup.edition` is required on new saves; old saves default to `first-printing`. The replay format version bumps once.
 - Edition data is lazy-loaded per match, so neither edition's card set weighs on the other's first load.
-- Bots: `choice` and `conditional` need bot answers. Extend `engine/policies.mjs` with a generic chooser (score each option by the preview engine), never a card-specific branch.
+- Bots: `choice` and `conditional` need bot answers. Extend `engine/bots/policies.mjs` with a generic chooser (score each option by the preview engine), never a card-specific branch.
 - **No branching on card IDs or names, ever.** The 188 custom resolvers become generic resolvers where two or more cards share a shape. True one-offs get a named generic resolver with a data parameter, plus a test.
 
 ## 5. Phases
@@ -73,7 +73,7 @@ Each phase ends with `npm run build`, `npm test`, both themes on desktop and pho
 - Tests: the First Printing fingerprint matches a recorded pre-1.7 baseline, and old saves load as First Printing.
 
 **Phase 2: The data pipeline.**
-- `scripts/build-second-printing.mjs` reads `published-models.json` and writes the edition pack:
+- `scripts/build/build-cards.mjs` reads `published-models.json` and writes the edition pack:
   - map types to engine subtypes (Learned Combo to Combo, Armor to Defense Equipment and so on);
   - keep catalog IDs, carry `effectProgram`, rails, rulings and art references;
   - record source hashes.
@@ -81,15 +81,15 @@ Each phase ends with `npm run build`, `npm test`, both themes on desktop and pho
 - A coverage report lists every card as **runs**, **rules text only** or **blocked (needs resolver X)**.
 
 **Phase 3: The interpreter.**
-- `engine/effect-program.mjs` handles all 11 triggers and 22 actions, `choice`, `conditional`, `then`/`else`, `limit` scopes and durations.
+- `engine/effects/effect-program.mjs` handles all 11 triggers and 22 actions, `choice`, `conditional`, `then`/`else`, `limit` scopes and durations.
 - The status service handles the ten statuses.
 - Durability is seeded through `game.rng` (per D5).
 - One scenario test per action and per status (positions from `engine/positions.mjs` make these cheap), plus the 15 scenarios in `redesign/combat-v2/PLAYTEST-SCENARIOS.md`.
 
 *Status (Dec 4): built.*
-- `engine/status-service.mjs` holds the ten statuses as plain data.
-- `engine/effect-program.mjs` is the interpreter. It runs conditions, shared limits, costs before benefits, labelled choices that can wait and resume, conditional branches, card selections, optional costed uses by window, and the remaining contract actions. Its `inspectProgram` is the only judge of what "runs", so the coverage report can never claim more than the engine does.
-- `engine/second-printing-game.mjs` is the host on the shared engine (statuses through the existing combat seams, durability on `game.rng`).
+- `engine/effects/status-service.mjs` holds the ten statuses as plain data.
+- `engine/effects/effect-program.mjs` is the interpreter. It runs conditions, shared limits, costs before benefits, labelled choices that can wait and resume, conditional branches, card selections, optional costed uses by window, and the remaining contract actions. Its `inspectProgram` is the only judge of what "runs", so the coverage report can never claim more than the engine does.
+- `engine/game.mjs` is the host on the shared engine (statuses through the existing combat seams, durability on `game.rng`).
 - The strict check found more than the 188 named resolvers: handlers, windows, choice kinds and procedures are also engine work. Today 28 cards run; `COVERAGE.md` ranks the rest.
 - Not wired into the Play screen yet. Second Printing (preview) still plays today's game with the v1.7 modules until the pool is big enough for a Market (Phase 4).
 - Scenarios 11 to 13 of the combat-v2 list are covered. The others need repeated strikes, ultimates, the Combo market and Momentum, and come with Phase 4.

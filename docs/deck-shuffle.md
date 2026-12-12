@@ -15,9 +15,9 @@ cues, Ringside commentary, the fight log and the reels already read:
 
 | reason | when | where |
 | --- | --- | --- |
-| `setup` | the opening deal, the opening mulligan, a position's extra deck cards or redeal, a Boss's Arsenal dealt for its stage or encounter | `Game.makePlayer`, `engine/positions.mjs`, `engine/boss-seat.mjs` |
+| `setup` | the opening deal, the opening mulligan, a position's extra deck cards or redeal, a Boss's Arsenal dealt for its stage or encounter | `Game.makePlayer`, `engine/positions.mjs`, `engine/bosses/boss-seat.mjs` |
 | `refill` | the deck is empty and the discard pile is shuffled back in to draw | `Game.draw` (both printings, every mode and seat count), a Boss's `drawArsenal` and telegraph search |
-| `effect` | a card or rule shuffles on purpose: the generic shuffle effect below, a Boss phase's `arsenalAdd` | `Game.shuffleDeck`, `engine/boss-seat.mjs` |
+| `effect` | a card or rule shuffles on purpose: the generic shuffle effect below, a Boss phase's `arsenalAdd` | `Game.shuffleDeck`, `engine/bosses/boss-seat.mjs` |
 
 `cards` is the size of the deck right after the shuffle. Setup shuffles are reported (the record is complete), but the
 mat never shows them: it only reads events that arrive after the table is on screen, and its riffle and line are for
@@ -35,12 +35,12 @@ in the report draws a die. A shuffle is presentation news, not a match fact, so:
 - `result()` (what `run()` returns: the recorded match that replays, Sparring Reports, the fingerprint script and the
   golden digests hash) leaves shuffle events out of `events`.
 
-- the bots' replay-safe randomness (`chance` in `engine/difficulty.mjs`) keys on `game.recordedEventCount()` (the log
+- the bots' replay-safe randomness (`chance` in `engine/bots/difficulty.mjs`) keys on `game.recordedEventCount()` (the log
   less its shuffle reports), not the raw log length, so a Student bot or an Auto style plays the same moves; the Auto
   preview (`autoNextCard`) copies the shuffle count onto its clone for the same reason.
 
 Recorded matches, replay codes and every golden digest read exactly as before shuffles were reported
-(`tests/deck-shuffle.test.mjs` plays matches with reporting switched off and compares the whole record).
+(`tests/engine/deck-shuffle.test.mjs` plays matches with reporting switched off and compares the whole record).
 
 ### Match stats
 
@@ -53,7 +53,7 @@ The vocabulary already had `core.shuffle` ("Randomize the order of the explicitl
 resolver-required and unused. The policy in `content/effects.json` says to reuse an existing ID for the same outcome,
 so it is now generic rather than a new `deck.shuffle` synonym.
 
-First Printing (`content/card-effects/*`, hydrated by `scripts/card-effect-registry.mjs`):
+First Printing (`content/card-effects/*`, hydrated by `scripts/lib/card-effect-registry.mjs`):
 
 ```json
 { "id": "reshuffle", "effect": "core.shuffle", "trigger": "onPlay", "target": "self",
@@ -64,7 +64,7 @@ First Printing (`content/card-effects/*`, hydrated by `scripts/card-effect-regis
 - `includeDiscard` (canonical condition, an effect parameter): the target's discard pile goes into the deck first.
 - Hydrates to the generic action `shuffleDeck` (listed in `content/card-effect.schema.json`); no resolver.
 
-Second Printing programs (`engine/effect-program.mjs`):
+Second Printing programs (`engine/effects/effect-program.mjs`):
 
 ```json
 { "trigger": "onPlay", "action": "shuffleDeck", "target": "opponent", "options": { "includeDiscard": true } }
@@ -78,7 +78,7 @@ empty deck is left alone: no dice, no event.
 
 ## 3. On the mat
 
-- **Riffle** (`app/deck-shuffle.tsx`, `app/deck-shuffle.css`): when a `refill` or `effect` shuffle arrives, the
+- **Riffle** (`app/mat/deck-shuffle.tsx`, `app/mat/deck-shuffle.css`): when a `refill` or `effect` shuffle arrives, the
   seat's draw pile riffles: two paper half-stacks split and fan back together, about 600 ms. Your own pile is full
   size; an opponent's is a smaller riffle on their side. Reduced motion: no movement, only a brief "Shuffled" stamp.
   Paper-Fu tokens, light and dark.

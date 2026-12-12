@@ -6,10 +6,10 @@
 // After every decision the engine's invariants are checked. A card passes when it was played in at least one of the
 // seeded matches and every match finished legally: no exception, no broken invariant, no stuck decision.
 //
-// Framework-free and deterministic (the engine's seeded RNG), so `node scripts/card-trials.mjs` and the test suite
+// Framework-free and deterministic (the engine's seeded RNG), so `node scripts/measure/card-trials.mjs` and the test suite
 // report the same thing every time. No rules live here: the engine decides what is legal and what each card does.
-import { difficultyPolicy } from "./difficulty.mjs";
-import { executedOps, operationKey } from "./effect-program.mjs";
+import { difficultyPolicy } from "./bots/difficulty.mjs";
+import { executedOps, operationKey } from "./effects/effect-program.mjs";
 
 const STEP_BUDGET = 4000;
 const COPIES_IN_HAND = 4;

@@ -121,7 +121,7 @@ are read-only against the worktree. Step 1 replaces them with a reproducible gen
 These come from seeded Master-vs-Master Second Printing matches, fighters paired across the whole roster
 (`fighters[seed % n]` against `fighters[(seed*7+3) % n]`). There were 400 matches with wear off and 240 with wear on.
 G is the number of qualifying uses from equip to match end for an item that never breaks.
-E[min(T_q, G)] uses `analyzeDurability(q)` from `engine/paper-fu-durability.mjs` against the measured G histogram.
+E[min(T_q, G)] uses `analyzeDurability(q)` from `engine/durability.mjs` against the measured G histogram.
 
 | Coverage | Items | E[G] | Flimsy | Office Grade | Reinforced | Industrial | E[G] / Office |
 |---|---|---|---|---|---|---|---|
@@ -220,7 +220,7 @@ cards +1.59.
   - `definition.equipment.durability = { enabled: false, editions: ["second-printing"], summary: "Second Printing only; the First Printing engine never reads this." }`
   - Add a `houseRules` variant: `{ "id": "durability", "editions": ["second-printing"], "set": { "equipment.durability.enabled": true } }`
   - Regenerate `app/data/game-definition.json`. [D2]
-- `scripts/check-generated-game-data.mjs`: every `editions` value must name a real edition, and a rule's `editions`
+- `scripts/check/check-generated-game-data.mjs`: every `editions` value must name a real edition, and a rule's `editions`
   must match its variant's. [D2]
 
 **Authoring pipeline** (`redesign/shared-effects/`)
@@ -236,7 +236,7 @@ cards +1.59.
 **Edition pack** (`content/editions/second-printing/cards.json` and `runtime.json`)
 
 - `fpCost` = P, plus `fpCostByHouseRule: { "durability": W }`.
-- `scripts/build-second-printing.mjs` emits it, and `engineCard` copies it.
+- `scripts/build/build-cards.mjs` emits it, and `engineCard` copies it.
 
 ### 2.5 Engine
 
@@ -251,10 +251,10 @@ cards +1.59.
     - It throws if two active rules would reprice the same card.
     - Results are cached in a WeakMap keyed by data, like `applyCustomCards`.
     - With no matching rules it returns `data` unchanged (the Special Case: no copy). [D2 + D1]
-- **`engine/core.mjs`**: one call to `applyHouseRuleCosts` after `applyCustomCards`. The Market, `purchasePlan`,
+- **`engine/game-base.mjs`**: one call to `applyHouseRuleCosts` after `applyCustomCards`. The Market, `purchasePlan`,
   Belt and status discounts (`minimumPrintedCost` reads the active price; document this), bot `cost()` and the
   effect-program `fpCost` reads all see the active price with no other change.
-- **`engine/second-printing-game.mjs`**
+- **`engine/game.mjs`**
   - Choose a wear policy once in the constructor from `this.definition.equipment.durability.enabled`. When wear is
     on, the policy holds today's seeded behaviour. When it is off, the policy does nothing: `markUse`, `itemState`,
     `settleWear` and `repair` create no state, roll no d100 and emit no `equipment-broke`, and the RNG stream is
@@ -267,15 +267,15 @@ cards +1.59.
 
 ### 2.6 UI (light and dark are co-equal; 44px targets; reduced motion)
 
-All of this is presentation only. No `app/playtest.tsx` contract changes.
+All of this is presentation only. No `app/play/play-setup.tsx` contract changes.
 
 - **Play setup** [D2]
-  - `app/playtest-house-rules.ts` adds `editions` and `houseRulesFor(edition)`.
+  - `app/play/house-rules.ts` adds `editions` and `houseRulesFor(edition)`.
   - The House rules tab (`Switch`, 44px) shows "Durability" with: "Weapons and Armor wear out and can break; they cost
     their smaller Wear price. Second Printing only."
   - On a First Printing table the switch is disabled with the hint "Only the Second Printing has item wear." The saved
     preference is kept.
-  - `withEdition` (`app/editions.ts`) drops rules whose `editions` exclude the edition, so a First Printing setup never
+  - `withEdition` (`app/play/editions.ts`) drops rules whose `editions` exclude the edition, so a First Printing setup never
     records the rule.
   - The badge count, the Step 3 summary ("Custom: Durability") and "Reset to defaults" work as they do today.
 - **Modes** [D2]
@@ -285,7 +285,7 @@ All of this is presentation only. No `app/playtest.tsx` contract changes.
     Ladder, Card Forge, and online play.
   - Fight a Friend (pass-and-play and postcards) stays off in version 1.
 - **Editions copy**: the Second Printing blurb changes "item wear" to "optional item wear (the Durability house rule)".
-- **Card face** (`app/card-face.tsx`, `app/card-face.css`) [D2 layout, D1 wording]
+- **Card face** (`app/cards/card-face.tsx`, `app/cards/card-face.css`) [D2 layout, D1 wording]
   - Outside a match, the coin shows P. A small paper chip owned by the coin shows a crack glyph and "Wear W". Its
     aria label is "Costs 7. With Durability: 4." There is no chip when W = P.
   - In a match with Durability on, the coin shows W with a crack notch drawn in `currentColor`, and the chip reads
@@ -398,7 +398,7 @@ Every step finishes with `npm test` and `npm run build` passing.
   - A First Printing table refuses `durability`. First Printing seeded whole-match fingerprints are unchanged.
   - Table options record `durability` in canonical order. Save, replay and postcard setups round-trip it.
 - **Existing tests that need `table: { houseRules: ["durability"] }`**
-  - `tests/second-printing-game.test.mjs`: the durability test near line 217 and the `equipment-broke` expectation near
+  - `tests/engine/game.test.mjs`: the durability test near line 217 and the `equipment-broke` expectation near
     line 684.
   - `redesign/shared-effects/batch-05-mechanics.test.mjs`: near line 54, which tracks `sp().items`.
   - Second Printing seeded whole-match baselines are re-baselined in the same commit, because the default no longer
@@ -541,9 +541,9 @@ aims for; the sample is small.
 
 Built as section 2.6 describes, with these differences:
 
-- **Edition filtering lives in Play setup, not in `withEdition`.** `withEdition` (`app/editions.ts`) is loaded by almost
+- **Edition filtering lives in Play setup, not in `withEdition`.** `withEdition` (`app/play/editions.ts`) is loaded by almost
   every page, and teaching it house rules would pull the 135 KB rules file into the first download. Instead
-  `houseRulesForEdition` (`app/playtest-house-rules.ts`) filters the player's chosen rules for the printing a match
+  `houseRulesForEdition` (`app/play/house-rules.ts`) filters the player's chosen rules for the printing a match
   deals, and Play setup builds its table with it. Every other mode already records `houseRules: []`, and the engine still
   refuses Durability on a First Printing table, so nothing can slip through.
 - **The disabled switch stays focusable** (`aria-disabled`), so a keyboard or screen-reader user still reaches the reason
@@ -557,7 +557,7 @@ Built as section 2.6 describes, with these differences:
   added, so there is nothing to remove under reduced motion. Instant Replay and the Incident Report do not list breaks
   yet.
 - **Old saves**: the session setup records `tableRevision: 1`. A Second Printing save without it is rebuilt with
-  Durability on (`currentSetup` in `app/engine-session.ts`, used by `restore` and replay codes). A save that no longer
+  Durability on (`currentSetup` in `app/mat/engine-session.ts`, used by `restore` and replay codes). A save that no longer
   replays (it dealt or bought one of the 28 rewritten cards) makes `restore` return null, and each page treats it as it
   treats any save that no longer replays. No real pre-Durability save was available; the test replays a whole default
   match from a save with its revision removed and checks that `restore` returns null rather than throwing.

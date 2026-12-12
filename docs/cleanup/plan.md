@@ -129,7 +129,7 @@ These are defaults. Each can be reversed with one reply, and none of them delete
 - **Folder layout and renames by role** happen in the same window as the repo move. Every branch rebases once, not
   twice. Examples: `field-test*` → `ladder/`, `saga-*` → `story/`, `second-printing-game.mjs` → `engine/game.mjs`,
   `playtest.tsx` → `play-setup.tsx`.
-- **The test list becomes a glob.** A dependency-free `scripts/code-health.mjs` with a shrinking baseline replaces any
+- **The test list becomes a glob.** A dependency-free `scripts/check/code-health.mjs` with a shrinking baseline replaces any
   push for ESLint, which keeps the repo small and easy to fork.
 - **Labs** (Design Lab, Ideas Lab) move to `app/labs/` and stay out of production. Each Ideas Lab prototype is deleted
   when its idea ships.
@@ -225,8 +225,8 @@ Not in any player navigation: #lab (Design Lab) and the Ideas Lab (dev only, not
   - `content/packs.json`
   - Ladder files: `field-test*`, `ladder-*`
   - shell: `companion-app.tsx`, `site-navigation.ts`
-  - `app/playtest.tsx`
-  - `engine/collection.mjs`, `app/career.ts`
+  - `app/play/play-setup.tsx`
+  - `engine/economy/collection.mjs`, `app/career/career.ts`
   - `globals.css`, `playtest.css`
   - `package.json`, until the test glob lands
 - Times are real wall-clock for the longest lane, plus merge and review overhead.
@@ -239,10 +239,10 @@ Not in any player navigation: #lab (Design Lab) and the Ideas Lab (dev only, not
 | 0b | Story v1 board retirement (after `story-v2-m3` merges) | One save migration (`paper-fu-story-mode-v1` → Saga ledger receipts, with a backup key), redirects, no Gold Stars for Classic wins |
 | 0c | Gold Stars port to the Second Printing | Merge after 0b if they share Story ledger or receipt files |
 | 0d | Corporate Ladder decisions, sims and **data** tuning | Guardrails from 2.3. Data only (`content/field-test.json`), so it does not conflict with WS-C. |
-| 0e | sp-retire finishing: 4c, the Forge First Printing side, the data trim, **M13 including CS-1 (Combo Deck and station deleted, ∞ chip copy)** | Hot: `engine/core.mjs`, the mat. Nothing else touches the mat in this wave. |
+| 0e | sp-retire finishing: 4c, the Forge First Printing side, the data trim, **M13 including CS-1 (Combo Deck and station deleted, ∞ chip copy)** | Hot: `engine/game-base.mjs`, the mat. Nothing else touches the mat in this wave. |
 | 0f | Repo cleanup stage 1 (delete `redesign/`, old docs, review pages, merged branches) + the drop-in content folder design | No code paths |
 | 0g | Mobile-audit batches (the remaining 33) + bug-hunt backlog 3 | CSS. Small PRs, merged as they're ready. |
-| 0h | **P0 guardrails:** `scripts/code-health.mjs` + baseline, the `test` / `test:slow` split, a shared `tests/fixtures/game.mjs`, and **seeded equivalence digests for every runner** (autoplay M0: Ladder one-tap and styles, Story watch / quick-file / take-over / hand-back, Quarterly, dispatch, sparring, Forge sparring, Ideas Lab, the career reducer, a save round-trip) | New files only. The **test glob and the final digest pinning land last in the merge train**, on the code that actually ships. |
+| 0h | **P0 guardrails:** `scripts/check/code-health.mjs` + baseline, the `test` / `test:slow` split, a shared `tests/fixtures/game.mjs`, and **seeded equivalence digests for every runner** (autoplay M0: Ladder one-tap and styles, Story watch / quick-file / take-over / hand-back, Quarterly, dispatch, sparring, Forge sparring, Ideas Lab, the career reducer, a save round-trip) | New files only. The **test glob and the final digest pinning land last in the merge train**, on the code that actually ships. |
 
 **Merge order:** 0a → bug fixes as ready → 0b → 0c → 0e → 0d → 0f → 0g batches → 0h (glob + digests).
 
@@ -353,7 +353,7 @@ mode unlocks, search aliases, redirects and nav tests, in both themes. It takes 
 | **"Your agent" unification changes difficulty** | It is a measured balance change inside the Ladder lane, retuned to the Ladder session's target win bands and the Story sim before merging. |
 | **The repo move** (lost branches, broken deploys or links) | Freeze first, backup bundle, `archive/v1` tag, deploy checklist, verify saves on the new URL. The old repo is archived, not deleted, until the owner is happy. |
 | **Over-merging modes, or the owner missing the Night Shift / Building Notice** | Both are moved, not deleted. Story and the Ladder stay separate. Every default in §2 can be reversed with one reply. |
-| **Behaviour-sensitive files** (`app/playtest.tsx`, the engine) | Changes there are pure deletions (Dispatch's away filter) or guarded by digests. Never branch on a card ID or name. Perks, quotas, stakes and grades are JSON plus generic resolvers. |
+| **Behaviour-sensitive files** (`app/play/play-setup.tsx`, the engine) | Changes there are pure deletions (Dispatch's away filter) or guarded by digests. Never branch on a card ID or name. Perks, quotas, stakes and grades are JSON plus generic resolvers. |
 | **Bundle budgets** | The host, reel and engine session stay lazily loaded. `engine/index.mjs` has no side effects. `npm run budget` runs in every PR. |
 | **Slow tests slow every merge** (the full suite took over 15 minutes) | Split `test:slow` in wave 0. The default suite gets a small seeded sample. |
 | **Social ideas feel empty with one player** | Own ghosts, seeded NPC staff and pace curves. Cloud rows are additive. |

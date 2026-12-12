@@ -1,9 +1,9 @@
-import { SecondPrintingGame } from "./second-printing-game.mjs";
-import { bossReadiness, plannedFightReasons, SecondPrintingBossGame } from "./second-printing-boss.mjs";
-import { SECOND_PRINTING_ENGINE_MODES } from "./second-printing-modes.mjs";
+import { SecondPrintingGame } from "./game.mjs";
+import { bossReadiness, plannedFightReasons, SecondPrintingBossGame } from "./bosses/boss-game.mjs";
+import { SECOND_PRINTING_ENGINE_MODES } from "./table-modes.mjs";
 
 /**
- * The Second Printing engine for each mode it plays (engine/second-printing-modes.mjs): the game class, and what still
+ * The Second Printing engine for each mode it plays (engine/table-modes.mjs): the game class, and what still
  * keeps the mode from being dealt on given Second Printing data (empty when it can be). A Boss fight waits for its whole
  * ladder to run (bossReadiness) and for every fight content plans by catalog ID (`bossFights`: Story Mode elites, Case
  * Files) to be dealable (plannedFightReasons); Quick Duel, Tag Team and Free-for-All wait for nothing.
@@ -15,7 +15,7 @@ const SECOND_PRINTING_ENGINES = Object.freeze({
   "tag-team": { Game: SecondPrintingGame, readiness: () => [] },
   "standard-clash": { Game: SecondPrintingGame, readiness: () => [] },
 });
-if (Object.keys(SECOND_PRINTING_ENGINES).join() !== SECOND_PRINTING_ENGINE_MODES.join()) throw new Error("engine/second-printing-modes.mjs and the Second Printing engines disagree");
+if (Object.keys(SECOND_PRINTING_ENGINES).join() !== SECOND_PRINTING_ENGINE_MODES.join()) throw new Error("engine/table-modes.mjs and the Second Printing engines disagree");
 
 function secondPrintingEngine(mode) {
   const engine = SECOND_PRINTING_ENGINES[mode];

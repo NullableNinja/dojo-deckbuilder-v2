@@ -4,7 +4,7 @@ The owner picked the **shape language** direction of the card readability study 
 
 **Not in scope:** card art, card names, card text and character art. Those stay exactly as they are.
 
-**Updated Dec 12 (round 2).** The frame is now built in code (`app/card-frame.ts`) for **13 card families**: attack, defense, kata, weapon, armor, gear, consumable, reaction, junk, combo, location, fighter and boss. This list now covers the pieces the new families need (Reaction, Junk, Location, Fighter), names the code's badge for each file, and asks for all **twelve** existing card backs to be repainted (four were added since Dec 11).
+**Updated Dec 12 (round 2).** The frame is now built in code (`app/cards/card-frame.ts`) for **13 card families**: attack, defense, kata, weapon, armor, gear, consumable, reaction, junk, combo, location, fighter and boss. This list now covers the pieces the new families need (Reaction, Junk, Location, Fighter), names the code's badge for each file, and asks for all **twelve** existing card backs to be repainted (four were added since Dec 11).
 
 ## Rules for every file
 
@@ -63,7 +63,7 @@ The Boss badge stays a plain CSS shape; no file is needed.
 
 These are the cut edges between the coloured spine and the card body. Each one repeats vertically, so the top and bottom of the tile must line up seamlessly.
 
-The code names these patterns differently (`SpinePattern` in `app/card-frame.ts`); Claude maps them on import: `edge-teeth` = `slashes`, `edge-double-rule` = `double-rule`, `edge-scallop` = `dots`, `edge-perforation` = `stitches`, `edge-rope` = `belt-stripes`, `edge-tatami` = `tatami`. Keep the file names below.
+The code names these patterns differently (`SpinePattern` in `app/cards/card-frame.ts`); Claude maps them on import: `edge-teeth` = `slashes`, `edge-double-rule` = `double-rule`, `edge-scallop` = `dots`, `edge-perforation` = `stitches`, `edge-rope` = `belt-stripes`, `edge-tatami` = `tatami`. Keep the file names below.
 
 | File | viewBox | Tile | Shape |
 |---|---|---|---|

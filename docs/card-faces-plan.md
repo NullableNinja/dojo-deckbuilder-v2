@@ -4,15 +4,15 @@ Status: built (steps 1 to 7), Dec 11 to 12. Step 6 (the engine's "why not" query
 
 ### Build notes (what shipped, and where it differs from the plan below)
 
-- **Files.** `app/card-frame.ts` (families, placeholder badge and icon masks), `app/card-face-model.ts` (key number and word, zone word, series, summary, `faceSpeech`), `app/card-summary.ts`, `app/why-chip.ts`, `app/card-programs.ts` (effect programs loaded once on demand), `app/card-style-rules.ts` (faces, prints, migration) and `app/card-style.ts` (store and hooks). Faces: `app/card-face.tsx` (dispatcher), `card-face-standard.tsx/.css`, `card-face-case-file.tsx` (today's markup, CSS unchanged in `card-face.css`), `card-face-two-faces.tsx/.css`, shared parts in `card-face-parts.tsx`. Phone hand card: `app/phone-hand-card.tsx`. Tests: `tests/card-faces.test.mjs`.
+- **Files.** `app/cards/card-frame.ts` (families, placeholder badge and icon masks), `app/cards/card-face-model.ts` (key number and word, zone word, series, summary, `faceSpeech`), `app/cards/card-summary.ts`, `app/mat/why-chip.ts`, `app/cards/card-programs.ts` (effect programs loaded once on demand), `app/cards/card-style-rules.ts` (faces, prints, migration) and `app/cards/card-style.ts` (store and hooks). Faces: `app/cards/card-face.tsx` (dispatcher), `card-face-standard.tsx/.css`, `card-face-case-file.tsx` (today's markup, CSS unchanged in `card-face.css`), `card-face-two-faces.tsx/.css`, shared parts in `card-face-parts.tsx`. Phone hand card: `app/mat/phone-hand-card.tsx`. Tests: `tests/collection/card-faces.test.mjs`.
 - **Dark Defense** is the hybrid's mid cobalt `#3a72b8` with cream text, not `#5b9be0` with ink: Defense against Kata under protanopia rises from 6.1 to 19.7 ΔE00. **Dark Combo brass** is `#a67a22` (Attack against Combo under deuteranopia 13.5; ink on it 4.60:1).
-- **Why-chips (step 6, Dec 12).** `engine/why-not.mjs` answers `whyNotPlayable(game, seat, card)` and `whyNotPlayableHand(game, seat)` (one read of the legal actions per hand). A card is playable exactly when the engine offers it (its seat's open Defense, Reaction or Reversal window, or a legal action), and then the reason is null; otherwise the reason comes from the engine's own checks (`playWindows`, `handPlayBlock`, `cardPlayBlock`, `turnPlayRestriction`, `defendsWith`, `defenseCovers`, and `preflightFailure` for card programs). It never names a card, writes nothing and never touches the dice. The words for each reason are data in `content/why-chips.json`; `app/why-chip.ts` reads them for the chip, the lifted card's sentence and the screen reader. The phone hand, the lifted card and the desktop hand fan all ask it. Tests: `tests/why-not.test.mjs` (one seeded position per reason on both printings, the parity sweep, no mutation, cost per hand). The vocabulary grew past section 2.9's table; see the table there.
+- **Why-chips (step 6, Dec 12).** `engine/why-not.mjs` answers `whyNotPlayable(game, seat, card)` and `whyNotPlayableHand(game, seat)` (one read of the legal actions per hand). A card is playable exactly when the engine offers it (its seat's open Defense, Reaction or Reversal window, or a legal action), and then the reason is null; otherwise the reason comes from the engine's own checks (`playWindows`, `handPlayBlock`, `cardPlayBlock`, `turnPlayRestriction`, `defendsWith`, `defenseCovers`, and `preflightFailure` for card programs). It never names a card, writes nothing and never touches the dice. The words for each reason are data in `content/why-chips.json`; `app/mat/why-chip.ts` reads them for the chip, the lifted card's sentence and the screen reader. The phone hand, the lifted card and the desktop hand fan all ask it. Tests: `tests/engine/why-not.test.mjs` (one seeded position per reason on both printings, the parity sweep, no mutation, cost per hand). The vocabulary grew past section 2.9's table; see the table there.
 - **Desktop hover pop** shows on screens 1100 px and wider only; the tablet hand strip clips it, and Inspect reads the whole card there.
 - **Unplayable drop.** 16 px in the phone fan; the table hand keeps its existing 10 px difference, since its raise states own that variable.
 - **Name fitting** uses presentation-only soft hyphens, a 3-line clamp and a 1 px step down for names over 24 characters, not a measured half-pixel fit.
 - **Forged cards** read their one-line effect from their own effect records (`faceOf` passes them as `program`); the dealt copy on the mat falls back to its trigger label.
 - **Review fixes (phone player pass, Dec 11).** In the phone fan (`.pf-fan`) the badge word sits flush under the badge, no wider than it, because "POWER" and "GUARD" were cut by the next card (to "POWI", "GUAR" at 360); on a numbered card the word names the type, so the spine word gives way to it there. At pip the spine word starts under the badge, since the Focus pill covered its first letters ("ONSUMABLE", "EFENSE"); Two Faces does the same in a fan. A pip card in the Market wears its price tag at the foot across from Focus, so names stop breaking as "Cable-Manag-emen…". The fan behind a lifted card fades as one sheet (each card fading on its own let the names underneath print through). The Case File face keeps today's index chip, hint and ring in both hands, since it has no badge. The First Printing index chip's zone letter and the table preview's detail line are lifted to 10 px. Before and after: the scratchpad's `cardface-shots/review-before/` and `review-after/`.
-- **Second review fixes (Dec 11).** In the Library, "In … packs" and "Not in play yet" sit under the card instead of over it, since the pack note covered the one-line effect and the pending stamp ran into the price tag (and was 9 px). The Forge's "Forged · Unofficial" mark sits at the art's foot, clear of the badge word it covered at shelf size, and is scoped to each face so a small face never drops it to 7 px. Long names break at a syllable from `app/card-name-breaks.ts` ("Board-room", "Manage-ment", "Chest-plate", not "Boar-droom", "Manag-ement"). The inspector's labels beside the card are lifted to the 10 px floor; on phones under 400 px its Previous / Next words give way to the arrows (each button still names its card). Behind a lifted card the fan's why-chips are hidden, since only their tails showed. Before and after: `cardface-shots/review2-before/` and `review2-after/`.
+- **Second review fixes (Dec 11).** In the Library, "In … packs" and "Not in play yet" sit under the card instead of over it, since the pack note covered the one-line effect and the pending stamp ran into the price tag (and was 9 px). The Forge's "Forged · Unofficial" mark sits at the art's foot, clear of the badge word it covered at shelf size, and is scoped to each face so a small face never drops it to 7 px. Long names break at a syllable from `app/cards/card-name-breaks.ts` ("Board-room", "Manage-ment", "Chest-plate", not "Boar-droom", "Manag-ement"). The inspector's labels beside the card are lifted to the 10 px floor; on phones under 400 px its Previous / Next words give way to the arrows (each button still names its card). Behind a lifted card the fan's why-chips are hidden, since only their tails showed. Before and after: `cardface-shots/review2-before/` and `review2-after/`.
 - **Measured.** Phone strips at the badge row: 43 to 45 px at 390, 39 to 41 at 360, 49 to 51 at 430. No visible text under 10 px on any Standard or Two Faces face in the phone hand, lifted card, Library grid and detail, Settings or the table, in both themes. Screenshots: the scratchpad's `cardface-shots/step5/`.
 
 Sources: the card readability study (gallery `https://claude.ai/artifact/JCDdGzok9YYtxZu7EjEuDC`), its audit and its four prototypes (shape language, two-level face, type frame and the recommended hybrid "two faces, one spine"), and the owner's answers to its questions.
@@ -52,11 +52,11 @@ Four questions for you are at the end (section 10).
 
 - **Every card's data stays the same.** That covers its catalog ID, name, rules text, numbers, rail labels, trigger and limit labels, flavor and art. The face only reads `content/editions/second-printing/cards.json`, the effect programs and the runtime catalog.
 - **Nothing ever branches on a card ID or name.** Every choice the face makes comes from `designType`, `rail[].role` and `rail[].label`, `zone`, `focusValue`, `fpCost`, the trigger and limit labels, and the effect program.
-- **Engine, rules, `app/playtest.tsx`, generated data and the canonical JSON keep their contracts.**
+- **Engine, rules, `app/play/play-setup.tsx`, generated data and the canonical JSON keep their contracts.**
   - The one possible engine addition is a read-only "why can't I play this" query (step 6).
   - It needs your approval. It changes no rule and no existing export.
 - **The First Printing stays as it is.**
-  - First Printing cards keep their 550x750 rasters, drawn by `CardPicture` in `app/mat-parts.tsx`.
+  - First Printing cards keep their 550x750 rasters, drawn by `CardPicture` in `app/mat/mat-parts.tsx`.
   - In the hand they keep today's `.pm-card-index` chip, because their raster has no badge.
   - A Second Printing match still deals the First Printing starters until the Second Printing starter switch lands. That switch is the priority you named, owned outside this workflow.
 - **The Design Lab (`#lab`) is unchanged.** It is internal only.
@@ -65,7 +65,7 @@ Four questions for you are at the end (section 10).
 
 ### 2.1 Type families and their five cues
 
-The family comes from `designType` through the existing `familyOf` map in `app/card-face.tsx`. Each family carries five independent cues, all inside the strip a right-over-left fan leaves visible:
+The family comes from `designType` through the existing `familyOf` map in `app/cards/card-face.tsx`. Each family carries five independent cues, all inside the strip a right-over-left fan leaves visible:
 
 1. **Badge silhouette**
 2. **Card silhouette**
@@ -95,7 +95,7 @@ The family comes from `designType` through the existing `familyOf` map in `app/c
 - The word is that entry's `label`, upper-cased: `POWER`, `GUARD`, `ATK BONUS`, `ARMOR DEF`.
 - The zone word is the card's `zone` (`HIGH`, `MID`, `LOW` or `ANY`). It only appears on Attacks and Defenses, the families whose zone rail is labelled `Zone`.
 
-### 2.2 Tokens (`app/globals.css`)
+### 2.2 Tokens (`app/ui/globals.css`)
 
 New semantic tokens, `--pf-type-<family>` and `--pf-type-<family>-on`, go in the existing token layer, defined in **both** themes. "-on" is the text and number colour printed on that family's fill.
 
@@ -116,11 +116,11 @@ New semantic tokens, `--pf-type-<family>` and `--pf-type-<family>-on`, go in the
 - **Focus and price use the existing brass:** `--pf-brass`, with `--pf-brass-text` for text on paper. Brass keeps its meaning, certification.
 - **Ember appears only on actions:** the Play and Buy buttons.
 - **Green is used for no type.** Teal `--pf-guard` stops being the Armor accent on the standard face.
-- `tests/theme-tokens.test.mjs` already fails when a `--pf-*` token is read but never defined. Step 1 adds a check that every `--pf-type-*` token is defined in both themes.
+- `tests/shell/theme-tokens.test.mjs` already fails when a `--pf-*` token is read but never defined. Step 1 adds a check that every `--pf-type-*` token is defined in both themes.
 
 ### 2.3 Badge SVGs (placeholders until ChatGPT's art)
 
-- **`app/card-frame.ts`** (new) is the single map from family to the frame's parts: badge shape, card silhouette, spine pattern and icon. It is a pure data module.
+- **`app/cards/card-frame.ts`** (new) is the single map from family to the frame's parts: badge shape, card silhouette, spine pattern and icon. It is a pure data module.
 - **Placeholder shapes are written in it as path strings.** They are the prototype's `burst`, `shield`, `ribbon`, `tag`, `stub` and `seal`, all in `viewBox="0 0 40 42"`, plus 24x24 icons.
 - **How a badge is drawn.**
   - Two stacked layers that use the shape as a CSS `mask-image`: an outer layer in `--pf-type-edge`, and an inner layer inset 1.5 px in the family fill.
@@ -174,7 +174,7 @@ The badge holds the number, and the word sits directly under the badge, inside t
   - It is a separate brass tag at the top right, with the number and the word "COST" (10 px). It replaces today's `CostCoin`.
   - **It shows only where buying is the question:** the Market, the Card Library and the full card in the inspector.
   - **It never shows in the hand or on the lifted hand card.** This is the owner's answer.
-  - The Durability Wear price keeps today's behaviour: a crack notch on the tag, and the other price on a small chip owned by the tag. That stays in `priceTag()` from `app/durability.ts`.
+  - The Durability Wear price keeps today's behaviour: a crack notch on the tag, and the other price on a small chip owned by the tag. That stays in `priceTag()` from `app/mat/durability.ts`.
 
 ### 2.7 The compact face (pip and shelf)
 
@@ -187,7 +187,7 @@ The compact face is for **choosing**: the hand, the Market and the grids.
 
 **The one-line effect comes from card data, never from hand-written copy.**
 
-- `app/card-summary.ts` (new) is a pure function. It reads the card's structured effect program and the card's own `triggerLabel` and `limitLabel`, and returns one line. A forged card is read from its own program, not an ID lookup.
+- `app/cards/card-summary.ts` (new) is a pure function. It reads the card's structured effect program and the card's own `triggerLabel` and `limitLabel`, and returns one line. A forged card is read from its own program, not an ID lookup.
 - It uses the two-level face's grammar:
   - the shape is `When: effect, effect · limit`;
   - "give" means the opponent and "gain" means you;
@@ -287,7 +287,7 @@ Widths are CSS px. The version is chosen by **CSS container queries on the face'
 
 ## 3. Every place a card face renders, and how each changes
 
-All Second Printing and forged cards reach the screen through `CardFace` (`app/card-face.tsx`), either directly or through `CardPicture` in `app/mat-parts.tsx`.
+All Second Printing and forged cards reach the screen through `CardFace` (`app/cards/card-face.tsx`), either directly or through `CardPicture` in `app/mat/mat-parts.tsx`.
 
 - **Most screens change through `CardFace` and container queries alone.** That covers the Library, Collection, Forge, pack reveal, Home and Settings.
 - **The mat surfaces also lose their overlays** for Second Printing cards:
@@ -300,22 +300,22 @@ All Second Printing and forged cards reach the screen through `CardFace` (`app/c
 
 | # | Surface | File | Change |
 |---|---|---|---|
-| 1 | Phone hand fan (`.pm-card`) | `app/phone-mat.tsx` (hand, ~l. 355), `app/phone-mat.css` | Fixed 100 / 92 px cards. The fan step guarantees a strip at least as wide as the badge (≥ 44 px at 390, ≥ 40 at 360, ≥ 36 at 8 cards). Second Printing cards drop `.pm-card-index` and `.pm-card-hint`; First Printing cards keep the index chip. Playability is shown by height and the why-chip. The accessible name comes from `faceSpeech`. The hand-card markup moves into its own component file (`app/phone-hand-card.tsx`) to keep the mat file's merge surface small. |
-| 2 | Lifted card (`StandingCard`) | `app/phone-mat.tsx`, `phone-mat.css` | Read face at about 60vw. **Read, Back and ×** move beside the card into the dock tray, as 44 px+ square Paper-Fu buttons, so nothing covers the name or numbers. The hit preview chip sits above the card, not on it. The swipe hint is shortened so it no longer truncates. The ember dock button names the type and number: "Play Attack · 3 Power · Low", "Block with Defense · 2 Guard · Any". |
-| 3 | Phone Market sheet (`PhoneDesk`, `.pm-desk-card`) | `app/phone-mat.tsx` | Pip face with the price tag, and a 44 px "Buy · 4" button under it. Unaffordable tiles get the why-chip `NEEDS FOCUS`. |
-| 4 | Phone clash card (`ClashCard`) | `app/phone-mat.tsx` | Pip face. The ribbon stays outside the card. |
-| 5 | Tablet and desktop hand (`HandCard`) | `app/quick-duel-table.tsx`, `app/quick-duel-hand.css` | Shelf face at 150 / 168. The action-verb tab `.qd-hand-card-tab` is removed for Second Printing cards (the type is on the card, the action is on the dock). Hover pops a 300 px read face, behind reduced motion. The preview chip and the 44 px Inspect button are kept. |
-| 6 | Desktop Market (`PlayCard`) | `app/quick-duel-table.tsx` | A whole shelf face with its price tag replaces the art-window crop. The 5 px meta line goes; its facts are on the face. |
-| 7 | Clash, equipment, choice dialogs, combo station | `app/quick-duel-table.tsx` (~l. 501, 791, 854, 948, 1072) | No markup change. `CardPicture` renders the face and the container picks the version. |
-| 8 | Mat inspector (`CardInspector`) | `app/card-inspector.tsx`, `card-inspector.css` | Read face at 343 / 360 with the price tag. The **save star moves outside the card**, because today it covers the cost. |
-| 9 | Card Library: Second Printing grid, detail, daily face | `app/second-printing-page.tsx` | Through `CardFace`. The detail's style picker lists the prints this card has unlocked (section 4). |
-| 10 | Collection | `app/collection-shelf.tsx`, `collection-page.css` | Through `CardFace`. `.collection-recent-card` keeps its 5:7 box. |
-| 11 | Pack reveal | `app/pack-ceremony.tsx` (`faceFor`), `pack-ceremony.css` | Through `faceFor`. Its fan animation is checked under reduced motion in step 5. This is coordinated with the Collection and packs team, who are changing the ceremony in their own worktree. |
-| 12 | Daily claim, Care Package | `app/daily-claim.tsx`, `app/care-package-parts.tsx` | Through `faceFor` and `CardPicture`. |
-| 13 | Home card of the day | `app/home-card-of-the-day.tsx` | Through `CardFace` (read). |
+| 1 | Phone hand fan (`.pm-card`) | `app/mat/phone-mat.tsx` (hand, ~l. 355), `app/mat/phone-mat.css` | Fixed 100 / 92 px cards. The fan step guarantees a strip at least as wide as the badge (≥ 44 px at 390, ≥ 40 at 360, ≥ 36 at 8 cards). Second Printing cards drop `.pm-card-index` and `.pm-card-hint`; First Printing cards keep the index chip. Playability is shown by height and the why-chip. The accessible name comes from `faceSpeech`. The hand-card markup moves into its own component file (`app/mat/phone-hand-card.tsx`) to keep the mat file's merge surface small. |
+| 2 | Lifted card (`StandingCard`) | `app/mat/phone-mat.tsx`, `phone-mat.css` | Read face at about 60vw. **Read, Back and ×** move beside the card into the dock tray, as 44 px+ square Paper-Fu buttons, so nothing covers the name or numbers. The hit preview chip sits above the card, not on it. The swipe hint is shortened so it no longer truncates. The ember dock button names the type and number: "Play Attack · 3 Power · Low", "Block with Defense · 2 Guard · Any". |
+| 3 | Phone Market sheet (`PhoneDesk`, `.pm-desk-card`) | `app/mat/phone-mat.tsx` | Pip face with the price tag, and a 44 px "Buy · 4" button under it. Unaffordable tiles get the why-chip `NEEDS FOCUS`. |
+| 4 | Phone clash card (`ClashCard`) | `app/mat/phone-mat.tsx` | Pip face. The ribbon stays outside the card. |
+| 5 | Tablet and desktop hand (`HandCard`) | `app/mat/match-table.tsx`, `app/mat/match-hand.css` | Shelf face at 150 / 168. The action-verb tab `.qd-hand-card-tab` is removed for Second Printing cards (the type is on the card, the action is on the dock). Hover pops a 300 px read face, behind reduced motion. The preview chip and the 44 px Inspect button are kept. |
+| 6 | Desktop Market (`PlayCard`) | `app/mat/match-table.tsx` | A whole shelf face with its price tag replaces the art-window crop. The 5 px meta line goes; its facts are on the face. |
+| 7 | Clash, equipment, choice dialogs, combo station | `app/mat/match-table.tsx` (~l. 501, 791, 854, 948, 1072) | No markup change. `CardPicture` renders the face and the container picks the version. |
+| 8 | Mat inspector (`CardInspector`) | `app/cards/card-inspector.tsx`, `card-inspector.css` | Read face at 343 / 360 with the price tag. The **save star moves outside the card**, because today it covers the cost. |
+| 9 | Card Library: Second Printing grid, detail, daily face | `app/cards/printing-page.tsx` | Through `CardFace`. The detail's style picker lists the prints this card has unlocked (section 4). |
+| 10 | Collection | `app/collection/collection-shelf.tsx`, `collection-page.css` | Through `CardFace`. `.collection-recent-card` keeps its 5:7 box. |
+| 11 | Pack reveal | `app/collection/pack-ceremony.tsx` (`faceFor`), `pack-ceremony.css` | Through `faceFor`. Its fan animation is checked under reduced motion in step 5. This is coordinated with the Collection and packs team, who are changing the ceremony in their own worktree. |
+| 12 | Daily claim, Care Package | `app/today/daily-claim.tsx`, `app/play/care-package-parts.tsx` | Through `faceFor` and `CardPicture`. |
+| 13 | Home card of the day | `app/home/home-card-of-the-day.tsx` | Through `CardFace` (read). |
 | 14 | Card Forge previews | `app/forge-proof-dock.tsx`, `forge-binder-panel.tsx`, `forge-showcase.tsx`, `card-forge.ts` | Through `CardFace`. A forged card gets its badge from its `designType` and its one-line effect from its own effect program. "Forged · Unofficial" stays. |
-| 15 | Settings: card style | `app/card-style-settings.tsx` | Becomes two choices, face and default print (section 4). Each shows a live preview. Locked options show what unlocks them. |
-| 16 | First Printing Library, `app/playtest.tsx` `PlayCard`, Design Lab | `app/card-library.tsx`, `app/playtest.tsx`, `app/design-lab.tsx` | **No change.** These are First Printing rasters, a behaviour-sensitive file, and an internal route. |
+| 15 | Settings: card style | `app/cards/card-style-settings.tsx` | Becomes two choices, face and default print (section 4). Each shows a live preview. Locked options show what unlocks them. |
+| 16 | First Printing Library, `app/play/play-setup.tsx` `PlayCard`, Design Lab | `app/cards/card-library.tsx`, `app/play/play-setup.tsx`, `app/labs/design-lab.tsx` | **No change.** These are First Printing rasters, a behaviour-sensitive file, and an internal route. |
 
 ## 4. Card styles: two unlockable faces, and how the existing setting migrates
 
@@ -335,7 +335,7 @@ The new model splits it into two tiers, because a face is a whole reading system
 | **Card face** | `standard` (shape language), `case-file` (today's face), `two-faces` (the recommended hybrid) | Account-wide | Clearance Level | New `cardFaces` list in `content/cosmetics.json` |
 | **Print** | `plain`, `index`, `comic`, `poster`, plus foil | Per card | Card stamps, unchanged | `content/card-stamps.json`, unchanged |
 
-**Proposed `cardFaces` data.** The levels are the owner's to tune. They are data, read through the existing `isUnlocked` and `requirementLabel` in `app/cosmetics.ts`:
+**Proposed `cardFaces` data.** The levels are the owner's to tune. They are data, read through the existing `isUnlocked` and `requirementLabel` in `app/collection/cosmetics.ts`:
 
 ```json
 "cardFaces": [
@@ -371,7 +371,7 @@ Storage today:
 - `paper-fu:paper-fu-card-layout-v1` holds the default layout.
 - `…:paper-fu-card-picks-v1` holds the per-card picks.
 
-Both are listed in `app/save-manifest.ts`, so they sync and survive the save fixes from decision 247.
+Both are listed in `app/platform/save-manifest.ts`, so they sync and survive the save fixes from decision 247.
 
 - **A new key, `…:paper-fu-card-face-v1`, holds the face.** It is added to `save-manifest.ts`. Without that it would not sync and could be lost, which is the decision-247 failure mode.
 - **Everyone's face becomes `standard`.** That is the owner's direction: the shape language is the standard card.
@@ -385,7 +385,7 @@ Both are listed in `app/save-manifest.ts`, so they sync and survive the save fix
   - That flag unlocks the Case File face whatever the level, so nobody loses the face they have today.
   - A one-time paper toast offers it: "New card faces. Prefer the old look? Settings → Card style → Case File."
 - **The migration is idempotent and unit-tested.** It writes the new key once and never rewrites the old keys, so an older build that opens the same save keeps working.
-- **`app/card-style.ts` is reshaped into small single-purpose parts:**
+- **`app/cards/card-style.ts` is reshaped into small single-purpose parts:**
 
 | Part | Job |
 |---|---|
@@ -395,7 +395,7 @@ Both are listed in `app/save-manifest.ts`, so they sync and survive the save fix
 | `migrateCardStyle()` | Runs once at load |
 
 - `CardFace` becomes a thin dispatcher: `face` → `StandardFace` | `CaseFileFace` | `TwoFacesFace`.
-- **All three faces read one pure model,** `app/card-face-model.ts`. It provides the family, badge kind, labelled key stat, zone word, focus, price tag, summary and speech. The three faces never re-derive facts, which keeps duplication out.
+- **All three faces read one pure model,** `app/cards/card-face-model.ts`. It provides the family, badge kind, labelled key stat, zone word, focus, price tag, summary and speech. The three faces never re-derive facts, which keeps duplication out.
 
 ## 5. Accessibility, themes and layout rules (all steps)
 
@@ -444,13 +444,13 @@ Each step is a separate commit. Before each commit, `npm test` and `npm run buil
 |---|---|---|---|
 | 0 | **This plan.** | `docs/card-faces-plan.md` | done |
 | | *Steps 1 to 5 and 7 are built (see the build notes at the top).* | | |
-| 1 | **Foundations, no visible change.** `--pf-type-*` tokens in both themes, with a test. `app/card-frame.ts` with placeholder shapes. `app/card-face-model.ts` (family, key stat with its word, zone, focus, price, speech). `app/card-summary.ts` with tests over every hand-type card. `card-style.ts` face tier and migration with tests. `cardFaces` in `content/cosmetics.json`. New key in `save-manifest.ts`. | listed | 2 |
+| 1 | **Foundations, no visible change.** `--pf-type-*` tokens in both themes, with a test. `app/cards/card-frame.ts` with placeholder shapes. `app/cards/card-face-model.ts` (family, key stat with its word, zone, focus, price, speech). `app/cards/card-summary.ts` with tests over every hand-type card. `card-style.ts` face tier and migration with tests. `cardFaces` in `content/cosmetics.json`. New key in `save-manifest.ts`. | listed | 2 |
 | 2 | **Standard face plus prints.** `StandardFace` in pip, shelf and read via container queries. Today's markup moved verbatim into `CaseFileFace`. Index, Comic and Poster prints on the Standard read version. Foil and stamp marks repositioned. Settings with face and print choices. Library, inspector, Collection, Forge, pack reveal, Home and Settings now show the new face. Save star moved off the card. | `app/card-face*.tsx`, `card-face-standard.css`, `card-style-settings.tsx`, `card-inspector.*` | 3 |
-| 3 | **Phone hand and lifted card.** Fixed widths and the guaranteed strip. Index chip and pill removed for Second Printing. Height plus why-chip (`NOT NOW` for now). Read, Back and × in the dock tray. Typed dock button. Accessible names from `faceSpeech`. | `app/phone-hand-card.tsx`, `phone-mat.tsx`, `phone-mat.css` | 1.5 |
+| 3 | **Phone hand and lifted card.** Fixed widths and the guaranteed strip. Index chip and pill removed for Second Printing. Height plus why-chip (`NOT NOW` for now). Read, Back and × in the dock tray. Typed dock button. Accessible names from `faceSpeech`. | `app/mat/phone-hand-card.tsx`, `phone-mat.tsx`, `phone-mat.css` | 1.5 |
 | 4 | **Markets and the larger mats.** Phone Market tile with price tag and Buy. Desktop and tablet hand as a shelf face with hover pop, with the action tab removed. `PlayCard` as a shelf face. | `phone-mat.tsx`, `quick-duel-table.tsx`, `quick-duel-hand.css` | 1.5 |
 | 5 | **Verification sweep.** Every surface in section 3, all viewports and both themes, colour-blind emulation, the font-floor and target-size checks, keyboard and reduced motion. Fix what it finds. | — | 1 |
-| 6 | **Why-chip reasons** (approved Dec 12; built). A read-only engine query beside `getLegalActions`, with no rule change, plus a parity test over seeded games. The chips switch from `NOT NOW` to the real reason. | `engine/why-not.mjs` (new read-only query), read-only hooks in `engine/core.mjs` and `engine/second-printing-game.mjs`, `content/why-chips.json`, mat files | 1 |
-| 7 | **Two Faces style.** The hybrid's compact (S, XS, T, M) and Level 2 faces, sharing `card-face-model.ts` and `card-summary.ts`, with prints on its full version. Unlocked at its level. | `app/card-face-two-faces.tsx`, its CSS | 1.5 |
+| 6 | **Why-chip reasons** (approved Dec 12; built). A read-only engine query beside `getLegalActions`, with no rule change, plus a parity test over seeded games. The chips switch from `NOT NOW` to the real reason. | `engine/why-not.mjs` (new read-only query), read-only hooks in `engine/game-base.mjs` and `engine/game.mjs`, `content/why-chips.json`, mat files | 1 |
+| 7 | **Two Faces style.** The hybrid's compact (S, XS, T, M) and Level 2 faces, sharing `card-face-model.ts` and `card-summary.ts`, with prints on its full version. Unlocked at its level. | `app/cards/card-face-two-faces.tsx`, its CSS | 1.5 |
 | 8 | **ChatGPT art swap** when the files arrive. Badges, icons, edges and textures go into `app/assets/card-frame/`, with one map entry each in `card-frame.ts`. Re-check contrast and the 16 px icon legibility. | `app/assets/card-frame/*`, `card-frame.ts` | 0.5 |
 | | **Total** | | **about 10 to 12 days** |
 
@@ -490,9 +490,9 @@ The work is phone first in every step: 390, then 360, then 430, then tablet and 
 
 The owner, on a phone, looking at a match result: "we need to remake the character cards like we did for all the others". Fighters now wear the shape language too. Presentation only: no fighter stat, ability, rule or engine contract changes.
 
-- **The Character family** (`app/card-frame.ts`): a **crest** badge (an octagon) holding the fighter's first stat, HP in both printings, with its word on a tab under it; an **ID-card** silhouette (rounded corners and a lanyard slot); a **tatami** spine printing FIGHTER; a **person** icon when a fighter has no portrait. Every other family keeps its own badge, silhouette, spine and colour (`tests/character-cards.test.mjs`).
+- **The Character family** (`app/cards/card-frame.ts`): a **crest** badge (an octagon) holding the fighter's first stat, HP in both printings, with its word on a tab under it; an **ID-card** silhouette (rounded corners and a lanyard slot); a **tatami** spine printing FIGHTER; a **person** icon when a fighter has no portrait. Every other family keeps its own badge, silhouette, spine and colour (`tests/collection/character-cards.test.mjs`).
 - **Colour.** `--pf-type-character` is a wine, `#861332` by day and `#a3284f` at night, with cream text (9.4:1 and 6.8:1). Simulated against the six type colours (attack, defense, kata, item, combo, plain), it stays at least 19 ΔE (CIELAB) apart by day and 29 apart at night, under deuteranomaly, protanomaly and tritanomaly. Green stays out.
-- **Data, generically** (`app/character-card-model.ts`): a Second Printing fighter's `rail`, else a First Printing fighter's `stats`, in the data's own order. Each stat prints its label's last word ("Starting HP" → HP), so a stat the data adds later (the Speed/Tempo study) shows up with its word and no code change. The tagline is the fighter's `flavorText`. The ability is `fighterPowers` (`app/fighter-abilities.ts`): one line on the small sizes (the belt powers' names, else the text, clamped), in full at read size. Fundamentals examiners become cards through `examinerCharacter` (HP first, then their stats; the bio is the tagline; series "Fundamentals · Examiner"). Stamps (a rank, "STORY LOAN") are words the place passes in.
+- **Data, generically** (`app/cards/character-card-model.ts`): a Second Printing fighter's `rail`, else a First Printing fighter's `stats`, in the data's own order. Each stat prints its label's last word ("Starting HP" → HP), so a stat the data adds later (the Speed/Tempo study) shows up with its word and no code change. The tagline is the fighter's `flavorText`. The ability is `fighterPowers` (`app/mat/fighter-abilities.ts`): one line on the small sizes (the belt powers' names, else the text, clamped), in full at read size. Fundamentals examiners become cards through `examinerCharacter` (HP first, then their stats; the bio is the tagline; series "Fundamentals · Examiner"). Stamps (a rank, "STORY LOAN") are words the place passes in.
 - **Sizes** by the face's own width, as for the other cards. **Pip**, under 140 px: badge, name, portrait, and the stats as wrapping "2 ATK" chips; under 100 px the crest shrinks and the portrait gives way first. **Shelf**, 140 to 209 px: the stats in columns and the ability in one line, plus the tagline from 170 px. **Read**, 210 px and up: the ability in full. From 210 to 299 px the stats sit on one line, the belt label runs into its power, the series line is left off and, on a fighter with two belt powers, the tagline yields, so the whole ability fits. 300 px and up adds the series, the full tagline and the catalog ID.
 - **The account's face applies.** Standard Issue and Two Faces wear this face. **Case File** keeps a First Printing fighter's printed card (today's look); a Second Printing fighter has no printed card, so it wears this face.
-- **Checks.** `tests/character-cards.test.mjs` (in `npm test`) covers the model for all 41 + 41 fighters and the examiners, the tokens in both themes, the CSS size floor and no ID branching. `npm run cards:character-check` (with `npm run dev` going) opens the dev-only harness `character-cards-dev.html`. It measures every fighter at 92, 104, 150, 190, 234 and 343 px, in both themes: no visible text under 10 px, no text past the card's paper, no text under the badge, its word or the slot, and no stat word cut.
+- **Checks.** `tests/collection/character-cards.test.mjs` (in `npm test`) covers the model for all 41 + 41 fighters and the examiners, the tokens in both themes, the CSS size floor and no ID branching. `npm run cards:character-check` (with `npm run dev` going) opens the dev-only harness `character-cards-dev.html`. It measures every fighter at 92, 104, 150, 190, 234 and 343 px, in both themes: no visible text under 10 px, no text past the card's paper, no text under the badge, its word or the slot, and no stat word cut.

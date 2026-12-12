@@ -14,7 +14,7 @@ Cleanup wave 0h added three guardrails. They let the rest of the cleanup move co
 | `npm run test:slow` | the slow tier: long simulations and sweeps (`tests/slow-tests.json`) | before merging to `main`; `npm run verify` runs both |
 | `npm run test:all` | both tiers in one run | when you want everything at once |
 
-`scripts/run-tests.mjs` finds the test files itself:
+`scripts/check/run-tests.mjs` finds the test files itself:
 
 - **Where it looks.** `tests/*.test.mjs` plus `tests/<folder>/*.test.mjs`. The `fixtures` folder is skipped.
 - **Adding a test.** A new test file joins the fast tier without editing `package.json`.
@@ -30,7 +30,7 @@ Tiers are decided by measured runtime, not by judgement:
 - **The result.** The slow tier is 19 files and about 830 of the suite's roughly 1,080 CPU-seconds. `card-trials` alone is about 430 s.
 - **The fast tier.** It runs in about 1.5 minutes of wall time.
 
-To re-measure, run `node scripts/run-tests.mjs measure`:
+To re-measure, run `node scripts/check/run-tests.mjs measure`:
 
 - It times every file one at a time.
 - It prints the files at or over the threshold.
@@ -84,7 +84,7 @@ Notes on particular runners:
 DIGESTS_RECORD=1 npm run digests:record
 ```
 
-`scripts/record-digests.mjs` works like this:
+`scripts/build/record-digests.mjs` works like this:
 
 - **It refuses to run** without `DIGESTS_RECORD=1`.
 - **It records from scratch,** so a deleted runner drops out of the file.
@@ -116,7 +116,7 @@ npm run health -- --update     # re-record the baseline after a cleanup lowered 
 npm run health -- --json       # the full measurement
 ```
 
-`scripts/code-health.mjs` has no dependencies. A small lexer blanks strings, comments, templates and regexes, and the script then reads the code. It scans `app`, `engine`, `src`, `scripts`, `tests` and `desktop`; it also scans `content` for leftovers.
+`scripts/check/code-health.mjs` has no dependencies. A small lexer blanks strings, comments, templates and regexes, and the script then reads the code. It scans `app`, `engine`, `src`, `scripts`, `tests` and `desktop`; it also scans `content` for leftovers.
 
 | Measure | What counts |
 | --- | --- |

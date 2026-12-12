@@ -18,7 +18,7 @@ export function baseRosterData(data) {
   return cards.length === data.cards.length ? data : { ...data, cards, byId: new Map(cards.map((card) => [card.catalogId, card])) };
 }
 
-/** Pins an app roster list (app/run-kit.ts FIGHTERS, read at deal time) to the base roster, in place, for this test
+/** Pins an app roster list (app/ladder/run-kit.ts FIGHTERS, read at deal time) to the base roster, in place, for this test
  * file's process only. */
 export function pinRoster(list) {
   const pinned = list.filter((id) => BASE.has(id));

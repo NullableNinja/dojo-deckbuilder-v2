@@ -5,9 +5,9 @@ import "./base-roster-pin.mjs"; // first: pins the roster before any app module 
 import assert from "node:assert/strict";
 import test from "node:test";
 import cards from "../../app/data/cards.json" with { type: "json" };
-import { FIGHTER_CARDS } from "../../app/card-index.ts";
-import { clashData } from "../../app/clash-engine.ts";
-import { FIGHTERS } from "../../app/run-kit.ts";
+import { FIGHTER_CARDS } from "../../app/cards/card-index.ts";
+import { clashData } from "../../app/mat/clash-engine.ts";
+import { FIGHTERS } from "../../app/ladder/run-kit.ts";
 import { BASE_ROSTER, pinCards } from "../fixtures/base-roster.mjs";
 import { fighters } from "../fixtures/game.mjs";
 

@@ -1,11 +1,11 @@
 // Equivalence digests: offline sparring (away). The whole record round: marked here, away for some hours, Paid Time
 // Off accrued, the sheet's reports played on the engine, filed for Merit through a career store and collected.
 import "./base-roster-pin.mjs"; // first: pins the roster before any app module copies it
-import { accrueNow, collectAwaySlip, fileSheetReports, markHere, sheetToPlay } from "../../app/away.ts";
-import { playReport } from "../../app/away-sim.ts";
-import { createCareerStore } from "../../app/career.ts";
-import { clashData } from "../../app/clash-engine.ts";
-import { HOUR_MS } from "../../engine/away.mjs";
+import { accrueNow, collectAwaySlip, fileSheetReports, markHere, sheetToPlay } from "../../app/career/away.ts";
+import { playReport } from "../../app/career/away-sim.ts";
+import { createCareerStore } from "../../app/career/career.ts";
+import { clashData } from "../../app/mat/clash-engine.ts";
+import { HOUR_MS } from "../../engine/economy/away.mjs";
 import { SEEDS, digestRunner, memoryStorage, sessionDigest, stableHash } from "./harness.mjs";
 
 const START = Date.UTC(2026, 11, 11, 9);

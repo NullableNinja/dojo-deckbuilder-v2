@@ -1,5 +1,5 @@
 // A Story Package (framework §2): plain JSON a writer delivers, already parsed, turned into an indexed, frozen form the
-// chapter run reads. The raw shape is what scripts/story-package-fs.mjs (Node) or the app's loader assembles from a
+// chapter run reads. The raw shape is what scripts/lib/story-package-fs.mjs (Node) or the app's loader assembles from a
 // package folder: { package, arcs[], chapters[{ chapter, script, board, events }], events: { acts, global }, perks,
 // deskItems, dice, curses }. Framework-free; names no story ID.
 import { scriptWithContinuations } from "./lines.mjs";

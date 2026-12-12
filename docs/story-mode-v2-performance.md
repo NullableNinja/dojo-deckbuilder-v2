@@ -21,7 +21,7 @@ npm run measure:story -- --base http://localhost:4800/dojo-deckbuilder/   # an a
 npm run measure:story -- --out results.json --verbose        # every run's raw numbers, and every tap as it happens
 ```
 
-- The script is `scripts/measure-story-mode.mjs`. It runs `npx vite build` into a temp folder, then serves it with
+- The script is `scripts/story/measure-story-mode.mjs`. It runs `npx vite build` into a temp folder, then serves it with
   `npx vite preview --port <first free port in 4800-4899> --strictPort`. It stops the server when it ends, even when a
   run fails.
 - It needs the Playwright install that comes with the machine (`playwright` 1.63 and its Chromium). It looks for a
@@ -168,7 +168,7 @@ The scripted path in every run, for the record:
 
 ## When v2 lands
 
-1. Update the `UI` block at the top of `scripts/measure-story-mode.mjs`, and only that block, to v2's screens: the
+1. Update the `UI` block at the top of `scripts/story/measure-story-mode.mjs`, and only that block, to v2's screens: the
    home's start button, the board and its current action, the space pop-up, the run panel, the way into and out of a
    bout. Keep the scripted path the same in spirit: the quickest a player can take, choices taken by the same rules.
    If v2 gives a space a pop-up panel, fill in the "space panel open / close" rows (v1 has none).
@@ -182,7 +182,7 @@ The scripted path in every run, for the record:
 ## M1.5: the Saga (Dec 11)
 
 **Branch `story-mode-v2`, the M1.5 commit (Parry's chapter 1 playable from `#campaigns/story`). Median of 3 runs,
-`--base` on a `vite preview` of the commit's build.** The `UI` block of `scripts/measure-story-mode.mjs` now walks the
+`--base` on a `vite preview` of the commit's build.** The `UI` block of `scripts/story/measure-story-mode.mjs` now walks the
 Saga: open Story Mode → Play (chapter picker) → Roll → keep the first die → the space's sheet or scene → ... → the first
 bout's card → Fight it myself → the mat. The machine was shared with other agents' test runs during the measure (load
 average about 20 at the start), so the frame rows and the long-task rows are noisier than the v1 baseline's; the byte,
@@ -237,7 +237,7 @@ tap, DOM, height and save rows are exact.
 | ID | Target | M1.5 | What is left |
 |---|---|---|---|
 | SM2-001 | 0 bytes of the mat before the board | 3,433 KB (the app-wide shared chunk, above) | split the entry's shared modules out of `playtest-*.js`; add `check:story-budget` |
-| SM2-028 | won bout → board in ≤ 1 tap, ≤ 3 s | 1 tap, 7.3 s | the time is the mat's: the K.O. hit plays out (`lastBeatDone` in app/quick-duel-table.tsx) and the result certificate enters before its button can be tapped; a quick-return event could shorten both |
+| SM2-028 | won bout → board in ≤ 1 tap, ≤ 3 s | 1 tap, 7.3 s | the time is the mat's: the K.O. hit plays out (`lastBeatDone` in app/mat/match-table.tsx) and the result certificate enters before its button can be tapped; a quick-return event could shorten both |
 | SM2-029 | ≤ 1.2 s and ≤ 1.3 taps per roll, bouts excluded | 3.76 s, 4.18 taps | Roll and keep are two taps, and most spaces then open a sheet that needs a choice; one-tap rolls (keep the only landing when both dice agree, roll from the sheet's close) |
 
 Raw runs: `npm run measure:story -- --runs 3 --out <file>` reproduces them (the scripted path is identical in every run).

@@ -1,8 +1,8 @@
 // Equivalence digests: Forge sparring. A forged design's sparring report (seeded deals from the card's own rules) on
 // both printings. It pays no Merit, so the report itself is the digest.
 import "./base-roster-pin.mjs"; // first: pins the roster before any app module copies it
-import { blankDesign, cleanDesign, specOf } from "../../app/card-forge.ts";
-import { runSparring } from "../../app/forge-sparring.ts";
+import { blankDesign, cleanDesign, specOf } from "../../app/forge/card-forge.ts";
+import { runSparring } from "../../app/forge/forge-sparring.ts";
 import { digestRunner, stableHash } from "./harness.mjs";
 
 const DESIGNS = {

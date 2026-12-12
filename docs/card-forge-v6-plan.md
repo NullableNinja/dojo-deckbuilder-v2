@@ -20,18 +20,18 @@ unchanged; a draft now also remembers the builder step it was on, and older draf
 
 ## Screens and addresses
 
-Every screen has its own address (`app/routing.ts`), so Back works and the how-to can point at each one.
+Every screen has its own address (`app/shell/routing.ts`), so Back works and the how-to can point at each one.
 
 | Address | Screen | File |
 |---|---|---|
-| `#forge` | The Forge's home: "Make a card that plays in your matches" (or "+ New card", My cards and Continue for a returning player), three recipes, the Forge Five slots, Gold Stars | `app/forge-home.tsx` |
-| `#forge/build/<step>` | The builder: Type, Power, Effect, Look, Finish | `app/forge-builder.tsx`, `app/forge-steps.tsx` |
-| `#forge/card/<uid>` | A saved card: "… is in your Market", Play a Quick Duel with it, the practice mat, edit, share, sparring report | `app/forge-card-screen.tsx` |
-| `#forge/binder` | My cards: the Forge Five slots, the grid, binder tools | `app/forge-binder-panel.tsx` |
-| `#forge/recipes` | All six recipes | `app/forge-home.tsx` (`RecipeRow`) |
-| `#forge/improve` | Improve a card: pick, then Original / Improved, one brass button | `app/forge-gold-stars.tsx` |
-| `#forge/fighter[/<id>]` | Upgrade a fighter | `app/forge-gold-stars.tsx` |
-| `#forge/c/<code>`, `#forge/f2.<code>` | A share link: opens the builder on Finish, ready to keep | `app/card-forge-page.tsx` |
+| `#forge` | The Forge's home: "Make a card that plays in your matches" (or "+ New card", My cards and Continue for a returning player), three recipes, the Forge Five slots, Gold Stars | `app/forge/forge-home.tsx` |
+| `#forge/build/<step>` | The builder: Type, Power, Effect, Look, Finish | `app/forge/forge-builder.tsx`, `app/forge/forge-steps.tsx` |
+| `#forge/card/<uid>` | A saved card: "… is in your Market", Play a Quick Duel with it, the practice mat, edit, share, sparring report | `app/forge/forge-card-screen.tsx` |
+| `#forge/binder` | My cards: the Forge Five slots, the grid, binder tools | `app/forge/forge-binder-panel.tsx` |
+| `#forge/recipes` | All six recipes | `app/forge/forge-home.tsx` (`RecipeRow`) |
+| `#forge/improve` | Improve a card: pick, then Original / Improved, one brass button | `app/forge/forge-gold-stars.tsx` |
+| `#forge/fighter[/<id>]` | Upgrade a fighter | `app/forge/forge-gold-stars.tsx` |
+| `#forge/c/<code>`, `#forge/f2.<code>` | A share link: opens the builder on Finish, ready to keep | `app/forge/card-forge-page.tsx` |
 
 The old five-tab page (Rules, Art, Play, Binder, Workshop), its proof dock, the Original / Forged preview comparison,
 the Resume banner and `#forge/workshop` are gone, with their CSS. The visit record that remembered the open tab
@@ -52,7 +52,7 @@ the Resume banner and `#forge/workshop` are gone, with their CSS. The visit reco
   changes it (buttons under the card do the same for the keyboard).
 - **A new card** starts as an Attack to the Mid, power 2, no effect, with a fresh name no card in the binder has and a
   picture that fits its type and zone. Until the player types a name or changes the picture, changing the type renames
-  the card and changing the type or zone redraws the picture (`app/forge-flow.ts` `withChange`).
+  the card and changing the type or zone redraws the picture (`app/forge/forge-flow.ts` `withChange`).
 - **Effects**: four good first picks per type, then More effects grouped On your opponent / On you (read from each
   effect's own `record.target`), each with "+1 to price" or "+½ to price".
 - **Finish**: a checklist, then where it goes. **Save and add to my Market** is picked; one tap saves the card and puts
@@ -70,7 +70,7 @@ the Resume banner and `#forge/workshop` are gone, with their CSS. The visit reco
 
 ## Spotlight hooks for the Forge's how-to
 
-The same on phone and desktop. `tests/forge-flow.test.mjs` checks that the Forge renders each one.
+The same on phone and desktop. `tests/forge/forge-flow.test.mjs` checks that the Forge renders each one.
 
 | Hook | Where |
 |---|---|
@@ -104,9 +104,9 @@ The study's tour script (`forge-tour.md`) as data on the shared spotlight engine
   `guide` is a list, the engine's `guideFor` picks by the run count kept in `paper-fu-tours-v1` (`runs`), and each
   guide's own words for the first and last steps and the outro are in the file (`say`, `outro`). Their portraits are
   the Fundamentals examiners' (the actor packs). No code names a guide.
-- **Facts:** `app/tour/forge-tour-facts.ts` (pure): `screen`, `step`, `stepNumber`, `kind`, `zone`, `power`, `cost`
+- **Facts:** `app/learn/tour/forge-tour-facts.ts` (pure): `screen`, `step`, `stepNumber`, `kind`, `zone`, `power`, `cost`
   (the engine's price), `effects`, `offered`, `plan`, `dest`, `needSwap`, `marketOpen`, `startLabel`, `saveLabel`,
-  `saved`, `inMarket`, `name`. The page hands them in (`app/forge-how-to.tsx`); the overlay is the engine's.
+  `saved`, `inMarket`, `name`. The page hands them in (`app/forge/forge-how-to.tsx`); the overlay is the engine's.
 - **Where it starts:** the one-time offer on a first Forge visit (words in the tour file's `offer`; "I'll look around"
   and Escape are remembered), Show me how on the Forge's home, and Settings → Play → Guided tours → Show me again.
 - **Skip, pause, resume:** Skip ends it and keeps the draft; Pause and Escape give the page back with a Resume chip at
@@ -115,11 +115,11 @@ The study's tour script (`forge-tour.md`) as data on the shared spotlight engine
   While a step is up the builder shows its steps one at a time; One page comes back when the tour pauses or ends.
 - **Hook change:** `forge-price` is now the always-visible price meter (the dock on a phone, under the live card from
   861 px), not the slip under the stepper, which a phone's dock covers.
-- **Engine additions (generic, tested in `tests/tour-script.test.mjs`):** a target's `value` (`data-tour-value`), a
+- **Engine additions (generic, tested in `tests/learn/tour-script.test.mjs`):** a target's `value` (`data-tour-value`), a
   step's `nextLabel`, a list of guides with their own words, the run count, Next on the last step completing the tour,
   `useTour`'s `run` (Show me how restarts while the page is open), facts that may read whether the run is going, a
   bottom place for the chip, and a read-only target below the fold scrolled into view.
-- **Tests:** `tests/forge-tour.test.mjs` plays the tour on a model of the Forge page built from its own pure modules:
+- **Tests:** `tests/forge/forge-tour.test.mjs` plays the tour on a model of the Forge page built from its own pure modules:
   the intended line (a Low, power 3 Attack with Wet Floor, 5 Focus, in the Forge Five and playable), the next run's
   guide, and off-script lines (Just save it, a full Market, a Kata, a closed Market, a recipe, wandering home, pause at
   every step, Skip at five steps with the draft kept, a reload). Every hook it lights is rendered by the Forge and every
@@ -132,16 +132,16 @@ The study's tour script (`forge-tour.md`) as data on the shared spotlight engine
 ## New-player review (Dec 12)
 
 A brand-new phone player's pass (390 x 844 and 360 x 780, light and dark, plus reduced motion), with an accessibility
-check. Fixed, presentation only (`tests/forge-review.test.mjs`):
+check. Fixed, presentation only (`tests/forge/forge-review.test.mjs`):
 
 - **Play a Quick Duel with it** no longer stops on the Play page's one-time "First match?" offer: its guided match is
   a seeded Orientation table that never deals the Forge Five. The offer waits for the next visit to Play, unfiled
-  (`app/tour/offer-hold.ts`).
+  (`app/learn/tour/offer-hold.ts`).
 - **The saved card's screen** fits the card, the headline and Play a Quick Duel with it on a phone's first screen (a
   smaller card under 600 px), so the how-to's last step also shows the card with its "In your Market" stamp.
 - **Gold Stars**: improving a card or filing a Field Commendation shows a toast (it was only spoken to screen readers).
 - **Focus**: Start, + New card, a recipe, Continue, Save, Pick and Improve no longer drop focus to the page: the new
-  screen's heading takes it (`app/focus-landing.ts`), and the how-to's end returns focus to the card's headline. A
+  screen's heading takes it (`app/ui/focus-landing.ts`), and the how-to's end returns focus to the card's headline. A
   fresh load keeps the browser's own start. Shift+Tab no longer leaves a focused control under the sticky header.
 - **Text**: the Forge Five slot words and the backdrop names were 9 px (the browser's `small`); now 11 px. Each
   Forge Five slot is read once to a screen reader.

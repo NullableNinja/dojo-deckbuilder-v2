@@ -34,11 +34,11 @@ are the ones the studies and the passes after them left for the owner:
 | 2 | The fork's default for players: the quiet lane or the back stairs? (half-floors §10 Q2) | **Keep the default "the grudge-match route while above my line, else the quiet one"** for everyone. | On the retuned floors the default is best or tied for every player (novice 52%, hand 68%, Auto balanced 60.5%, against 47-60% always on the grudge route and 49-66% always quiet), and no route is a trap (every route passes 47-68%), so the fork stays a real choice and needs no new default. |
 | 3 | Cut the late snowball? (`docs/ladder-v2/measure.md` "Open") | **Keep the power growth; make Floors 6-7 answer it.** | Growing strong is the Capybara Go feeling; taking toys away would make every floor feel the same. Instead the top two floors get more opponent HP and the four-Equipment Cases, so their bosses are won 81-88% (was 95-96%) and the top still ends 12.5% of runs. |
 | 4 | Is the Floor 4 boss Case a spike; take Cases back to +2 Equipment? (measure.md "Open") | **Yes on Floors 4-5, no on Floors 6-7.** Mid-building Cases carry two pieces of Equipment; the heavy Cases (Middle Manager, four; Founder's Portrait, four) are late-only. | Floor 4 ended 21.5% of the runs that reached it, the worst step on the climb (opponent HP jumped 18 to 28 and the first Case brought 3-4 Equipment). Now 7.9%, level with Floor 5, and the weight sits on the floors that needed it. |
-| 5 | "Stop 8 of 99" reads daunting; count per floor? (`docs/ladder-v2/qa.md` "Still open") | **Yes: "Stop 3 of 7 on this floor"** (or "on this half floor"), counting only the lane taken. | The whole-walk total is true but tells a player nothing they can act on; a floor is the unit a sitting is planned in. Presentation only (`app/field-test-page.tsx` `walkPlace`). |
+| 5 | "Stop 8 of 99" reads daunting; count per floor? (`docs/ladder-v2/qa.md` "Still open") | **Yes: "Stop 3 of 7 on this floor"** (or "on this half floor"), counting only the lane taken. | The whole-walk total is true but tells a player nothing they can act on; a floor is the unit a sitting is planned in. Presentation only (`app/ladder/ladder-page.tsx` `walkPlace`). |
 
 ## 2. Targets
 
-Set before tuning and checked by the simulator (`TARGETS` in `scripts/ladder-balance.mjs`; exit 1 when one misses):
+Set before tuning and checked by the simulator (`TARGETS` in `scripts/measure/ladder-balance.mjs`; exit 1 when one misses):
 
 | Target | Band | Why |
 |---|---|---|
@@ -52,9 +52,9 @@ Set before tuning and checked by the simulator (`TARGETS` in `scripts/ladder-bal
 
 ## 3. The simulator (`npm run ladder:balance`)
 
-`scripts/ladder-balance.mjs` plays whole runs on the **real app model**, like `ladder:measure`: Standing Orders
-(`app/ladder-orders.ts` `decide`, through `app/auto-continue.ts` `chainStep`) make every non-bout step, and every bout
-is a real engine bout on the Second Printing, set up by `app/field-test.ts` `boutSetup` (twists, Cases, the Building
+`scripts/measure/ladder-balance.mjs` plays whole runs on the **real app model**, like `ladder:measure`: Standing Orders
+(`app/ladder/ladder-orders.ts` `decide`, through `app/mat/auto-continue.ts` `chainStep`) make every non-bout step, and every bout
+is a real engine bout on the Second Printing, set up by `app/ladder/ladder-run.ts` `boutSetup` (twists, Cases, the Building
 Notice, Spare Uniform retries and all). Seeded: the same seed, player and route always play the same run. On top of
 `ladder:measure` it adds:
 
@@ -250,8 +250,8 @@ serves (early: Floors 1-3, mid: 4, upper: 5, late: 6-7). Difficulty levels, twis
 win heals, the Infirmary, Petty Cash, merchants, grudge matches, Reputation (still off) and every event are unchanged.
 
 Tests: `tests/fixtures/ladder-offers.json` is re-recorded for the bout setups' HP and difficulty only (a check confirmed
-every seed, opponent, offer and draw is unchanged); `tests/field-test.test.mjs` reads the new 28 HP start;
-`tests/ladder-data.test.mjs` the new Floor 1 HP. New: `tests/ladder-balance.test.mjs` (a hand-like and an Auto run
+every seed, opponent, offer and draw is unchanged); `tests/ladder/ladder-run.test.mjs` reads the new 28 HP start;
+`tests/ladder/ladder-data.test.mjs` the new Floor 1 HP. New: `tests/ladder/ladder-balance.test.mjs` (a hand-like and an Auto run
 finish, a forced route is taken, the counterfactual replays, the run is seeded).
 
 Copy note, not changed here: the Performance Bonus Case says "win for a Desk Item" but its prize is +1 Max HP (there
@@ -261,7 +261,7 @@ are no Desk Items on the Ladder yet). Card and event copy is the owner's one-at-
 
 The owner worries the two modes overlap; a separate study is running. What this pass ran into:
 
-- **Same engine pieces.** `app/run-kit.ts` (offers, rerolls, seat positions, seeded draws) is "shared by the Corporate
+- **Same engine pieces.** `app/ladder/run-kit.ts` (offers, rerolls, seat positions, seeded draws) is "shared by the Corporate
   Ladder and Story Mode"; `engine/run/events.mjs` is "the board-free part of Story v2's event layer" and imports Story's
   `engine/story/conditions.mjs`.
 - **Same run rules.** Both carry HP between bouts and heal half the HP lost on a win (`winHealShareOfLost` 0.5 in
@@ -291,6 +291,6 @@ The owner worries the two modes overlap; a separate study is running. What this 
 
 ## Files
 
-- `scripts/ladder-balance.mjs`: the simulator and its targets; `tests/ladder-balance.test.mjs`.
-- `content/field-test.json`: the knobs above. `app/field-test-page.tsx`: the per-floor stop counter.
+- `scripts/measure/ladder-balance.mjs`: the simulator and its targets; `tests/ladder/ladder-balance.test.mjs`.
+- `content/field-test.json`: the knobs above. `app/ladder/ladder-page.tsx`: the per-floor stop counter.
 - `docs/ladder-v2/measure.md`: marked superseded where its numbers were measured before the cut-over.

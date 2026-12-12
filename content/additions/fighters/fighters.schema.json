@@ -22,7 +22,7 @@
         "weakness": { "type": "string", "minLength": 1 },
         "decision": { "type": "string" }, "ruling": { "type": "string" }, "example": { "type": "string" },
         "tags": { "type": "array", "items": { "type": "string" } },
-        "effects": { "type": "array", "items": { "type": "object", "required": ["effect", "trigger", "target", "resolver"], "properties": { "resolver": { "type": "string" } } }, "description": "the ability as engine effects (the engine team writes this from rulesText); each names a resolver from engine/character-abilities.mjs" }
+        "effects": { "type": "array", "items": { "type": "object", "required": ["effect", "trigger", "target", "resolver"], "properties": { "resolver": { "type": "string" } } }, "description": "the ability as engine effects (the engine team writes this from rulesText); each names a resolver from engine/effects/character-abilities.mjs" }
       }
     },
     "personnel": {

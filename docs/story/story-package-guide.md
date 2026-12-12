@@ -32,7 +32,7 @@ the arc's 4-6 chapters and shows as "coming soon".
 
 - **Story v2 is the only Story.** The 41 fighters' Classic campaigns are being turned into v2 arcs (39 new arcs;
   Parry and Bento already have theirs) by a generator
-  (`scripts/story-classic-plan.mjs`, being built, not on main yet). The Renewal Hearing becomes the final arc. Night
+  (`scripts/story/story-classic-plan.mjs`, being built, not on main yet). The Renewal Hearing becomes the final arc. Night
   Book replays fold into the Highlight Binder; the NIGHT BOOK caption voice stays.
 - **Generated files.** In `act-one-invoices`, `package.json`, `arcs/*.json`, `chapter.json`, `script.json`,
   `board.json` and the generated entries in `events/act-I.json` are built by `npm run story:import`; a hand edit to
@@ -137,7 +137,7 @@ VARIANT: parry-3.printer-plain
   are always fought on the mat or watched.
 
 Missing art is a warning, never an error: every screen has a paper placeholder. A sprite pose is different: a beat's
-`pose` and a cast member's `pose` must be one of the poses in `app/fighter-sprites.ts` (`ready-stance`, `strike-high`,
+`pose` and a cast member's `pose` must be one of the poses in `app/mat/fighter-sprites.ts` (`ready-stance`, `strike-high`,
 `taunt`, `victory`, `thinking`, …); a misspelt pose is an error, with the closest real pose suggested.
 
 `npm run story:check -- --sim 200` also plays every chapter 200 times from seeds and checks the bands: 14-20 rolls,

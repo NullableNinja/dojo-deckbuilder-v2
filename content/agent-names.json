@@ -1,5 +1,5 @@
 {
-  "$comment": "Paper-Fu agent names (docs/accounts-plan.md, section Agent names). A new profile is named \"<adjective> <noun>\" plus a four-digit number, e.g. \"Laminated Tiger #4821\". Add words freely: a name already given is stored, so it never changes. tests/agent-names.test.mjs checks every pair against the moderation lists below, which also screen names that players type.",
+  "$comment": "Paper-Fu agent names (docs/accounts-plan.md, section Agent names). A new profile is named \"<adjective> <noun>\" plus a four-digit number, e.g. \"Laminated Tiger #4821\". Add words freely: a name already given is stored, so it never changes. tests/platform/agent-names.test.mjs checks every pair against the moderation lists below, which also screen names that players type.",
   "version": 1,
   "adjectives": [
     "Alphabetized",

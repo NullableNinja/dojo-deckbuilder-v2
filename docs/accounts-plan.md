@@ -79,16 +79,16 @@ names, but we should probably have a primary key for the user table)".
   #4821": about 180 adjectives and 180 nouns (`content/agent-names.json`) and 9,999 numbers, over 300 million handles.
   The seed is the profile's own (`agentSeed` in the profile record), so the name is stable; the dealt name is stored
   too, so adding words later never renames anyone. Pairs that repeat a stem ("Stamped Stamp"), are listed as awkward,
-  or hide a blocked word when run together ("Carbon Eraser") are never dealt. Code: `app/agent-name.ts`.
+  or hide a blocked word when run together ("Carbon Eraser") are never dealt. Code: `app/platform/agent-name.ts`.
 - **Older profiles.** A player who typed their own name keeps it; a profile still on the old "Paper-Fu Agent" is dealt
   a name on its next visit. Filing that name is not a change by the player, so a name chosen on another device still
-  wins when the saves meet. Code: `app/agent-identity.ts`, `settleUserProfile` in `app/user-preferences.ts`.
+  wins when the saves meet. Code: `app/platform/agent-identity.ts`, `settleUserProfile` in `app/platform/user-preferences.ts`.
 - **Your own name.** Field Agent menu, "Change your name" (and Settings, You): 3 to 24 characters; Latin letters with
   accents, digits, spaces and `. - ' _`; no blocked or reserved words (admin, moderator, official, staff, the site's own
   default names). Look-alike letters (Cyrillic, Greek, fullwidth, small capitals), invisible characters, digits for
   letters (5h1t), stretched (shiiit) and spaced (f u c k) letters are folded before the check. "Roll a new name" deals
-  a new name and number. Names are only ever shown as plain text. Code: `app/screen-name.ts`,
-  `app/agent-name-form.tsx`.
+  a new name and number. Names are only ever shown as plain text. Code: `app/platform/screen-name.ts`,
+  `app/platform/agent-name-form.tsx`.
 - **Keys.** With an account the key is the Supabase sign-in's user id (a UUID), never the name. The public profile
   (name, number, avatar, board token; unique name and number; readable by signed-in players; written only by its
   owner; no e-mail) is migration 2 in `docs/supabase-setup.md` (step 2b). The site does not use it yet.

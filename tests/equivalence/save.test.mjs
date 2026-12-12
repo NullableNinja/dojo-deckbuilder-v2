@@ -3,8 +3,8 @@
 // `auto-style:<profile>` records a bundle would refuse), sent as a transfer code, decoded and loaded onto a fresh device; the digest is
 // what the bundle holds and what the new device ends up with.
 import "./base-roster-pin.mjs"; // first: pins the roster before any app module copies it
-import { collectBundle, decodeTransfer, encodeTransfer, loadBundle } from "../../app/profile-bundle.ts";
-import { SAVE_PREFIX, resetSaveBackends, runSaveMigrations, setSaveBackend, setSaveClock } from "../../app/save-store.ts";
+import { collectBundle, decodeTransfer, encodeTransfer, loadBundle } from "../../app/platform/profile-bundle.ts";
+import { SAVE_PREFIX, resetSaveBackends, runSaveMigrations, setSaveBackend, setSaveClock } from "../../app/platform/save-store.ts";
 import { veteranStorageEntries } from "../fixtures/veteran-device.mjs";
 import { AT, canonicalJson, digestRunner, memoryStorage, stableHash } from "./harness.mjs";
 
@@ -16,7 +16,7 @@ const THIS_DEVICE = "device:this";
 
 /**
  * A fresh device's career store starts its own profile (a random id, the wall clock) before the loaded career merges
- * into it (app/career.ts careerStore.importState), and books its wallet ledger to a random device source (the
+ * into it (app/career/career.ts careerStore.importState), and books its wallet ledger to a random device source (the
  * `ledgerSource` and its `ledger` entry); so the landed career is digested without that identity, this device under
  * one fixed name. Only this device's own source is renamed (the record's `ledgerSource` from builds that stored it, else
  * the -source record the store keeps; the store caches it per process, so a later case may find neither, and then it is

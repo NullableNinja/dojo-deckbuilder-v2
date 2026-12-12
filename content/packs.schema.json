@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "packs.schema.json",
   "title": "Dojo Deckbuilder packs and progression",
-  "description": "Shape of content/packs.json: collection rules, unlockable Characters and Bosses, booster rules, earn rules, the Clearance Level track and the every-profile pack (the booster series are content/editions/second-printing/series.json). scripts/check-packs.mjs validates this shape and the cross-file rules a schema cannot express. Only a small keyword set is used (type, enum, const, required, properties, additionalProperties, items, minItems, uniqueItems, pattern, minimum, maximum, exclusiveMinimum, minLength, $ref) so the checker needs no dependency.",
+  "description": "Shape of content/packs.json: collection rules, unlockable Characters and Bosses, booster rules, earn rules, the Clearance Level track and the every-profile pack (the booster series are content/editions/second-printing/series.json). scripts/check/check-packs.mjs validates this shape and the cross-file rules a schema cannot express. Only a small keyword set is used (type, enum, const, required, properties, additionalProperties, items, minItems, uniqueItems, pattern, minimum, maximum, exclusiveMinimum, minLength, $ref) so the checker needs no dependency.",
   "type": "object",
   "required": ["schemaVersion", "status", "rulesVersion", "packsRevision", "description", "unlockEverything", "collection", "unlockables", "boosterRules", "earnRules", "levelTrack", "packs"],
   "additionalProperties": false,
@@ -18,19 +18,19 @@
     "unlockables": { "$ref": "#/$defs/unlockables" },
     "secondPrinting": {
       "type": "object",
-      "description": "The collection keys (engine/collection.mjs): every collectible card is collected as keyPrefix + catalog ID. The booster series themselves are content/editions/second-printing/series.json, each with its own Clearance Level.",
+      "description": "The collection keys (engine/economy/collection.mjs): every collectible card is collected as keyPrefix + catalog ID. The booster series themselves are content/editions/second-printing/series.json, each with its own Clearance Level.",
       "required": ["keyPrefix", "nameSuffix"],
       "additionalProperties": false,
       "properties": {
         "summary": { "type": "string" },
         "keyPrefix": { "type": "string", "minLength": 1 },
-        "nameSuffix": { "type": "string", "minLength": 1, "description": "The printing suffix older series names carried; a series name never ends with it (app/collection-shelf.tsx strips it from a stored name)." },
+        "nameSuffix": { "type": "string", "minLength": 1, "description": "The printing suffix older series names carried; a series name never ends with it (app/collection/collection-shelf.tsx strips it from a stored name)." },
         "mirrorCompletionRewards": { "type": "array", "items": { "$ref": "#/$defs/reward" }, "description": "What finishing a series pays when it names no completionRewards of its own." }
       }
     },
     "collectionScore": {
       "type": "object",
-      "description": "The collection score (engine/collection.mjs collectionScore): points per owned card, foil, completed series, gilded series and fighter cleared for duty. A personal record, never a leaderboard.",
+      "description": "The collection score (engine/economy/collection.mjs collectionScore): points per owned card, foil, completed series, gilded series and fighter cleared for duty. A personal record, never a leaderboard.",
       "required": ["card", "foil", "seriesComplete", "seriesGilded", "fighter"],
       "additionalProperties": false,
       "properties": {
@@ -167,7 +167,7 @@
         "randomness": { "enum": ["seeded-per-profile"] },
         "reveal": {
           "type": "object",
-          "description": "How an opened pack is revealed (engine/collection.mjs revealPlan): cards land face down; cards a teaser matches glow before they are flipped, at most maxTeased of them, in the teasers' order.",
+          "description": "How an opened pack is revealed (engine/economy/collection.mjs revealPlan): cards land face down; cards a teaser matches glow before they are flipped, at most maxTeased of them, in the teasers' order.",
           "required": ["teasers", "maxTeased", "flipMs"],
           "additionalProperties": false,
           "properties": {
@@ -285,7 +285,7 @@
         },
         "fieldTestRun": {
           "type": "object",
-          "description": "The commendation a finished Field Test run files once (engine/collection.mjs applyFieldTestRun).",
+          "description": "The commendation a finished Field Test run files once (engine/economy/collection.mjs applyFieldTestRun).",
           "required": ["summary", "meritPerFloorCleared", "pass", "firstPassWithFighter", "ticketsNeedFoughtShare"],
           "additionalProperties": false,
           "properties": {
@@ -298,7 +298,7 @@
         },
         "autoPlay": {
           "type": "object",
-          "description": "Pay for a match its player partly handed to Auto (engine/collection.mjs autoPlayShare, docs/auto-battle-plan.md §3.8).",
+          "description": "Pay for a match its player partly handed to Auto (engine/economy/collection.mjs autoPlayShare, docs/auto-battle-plan.md §3.8).",
           "required": ["summary", "allAutoMeritShare", "ticketsNeedSelfShare"],
           "additionalProperties": false,
           "properties": {
@@ -309,7 +309,7 @@
         },
         "timesheet": {
           "type": "object",
-          "description": "The Timesheet (engine/timesheet.mjs, docs/proposals/progression-plan.md section 3.4): one daily Merit allowance for everything played without the player, with carry-over.",
+          "description": "The Timesheet (engine/economy/timesheet.mjs, docs/proposals/progression-plan.md section 3.4): one daily Merit allowance for everything played without the player, with carry-over.",
           "required": ["summary", "dailyMerit", "carryDays", "sources"],
           "additionalProperties": false,
           "properties": {
@@ -330,7 +330,7 @@
             },
             "exempt": {
               "type": "object",
-              "description": "Match event kinds never charged to the Timesheet (engine/timesheet.mjs timesheetExempt): they pay in full however they were played, and the payroll says so with `label`.",
+              "description": "Match event kinds never charged to the Timesheet (engine/economy/timesheet.mjs timesheetExempt): they pay in full however they were played, and the payroll says so with `label`.",
               "required": ["summary", "label", "events"],
               "additionalProperties": false,
               "properties": {
@@ -343,7 +343,7 @@
         },
         "clearance": {
           "type": "object",
-          "description": "What counts toward the Clearance Level (engine/collection.mjs countLines, docs/progression.md): the share of each source's Merit that moves the level; the rest is paid as Merit only. hand, watched and every Timesheet source need a weight (checked by validateClearanceRules).",
+          "description": "What counts toward the Clearance Level (engine/economy/collection.mjs countLines, docs/progression.md): the share of each source's Merit that moves the level; the rest is paid as Merit only. hand, watched and every Timesheet source need a weight (checked by validateClearanceRules).",
           "required": ["summary", "weights", "handOffFullCreditShare"],
           "additionalProperties": false,
           "properties": {
@@ -355,7 +355,7 @@
         },
         "paidTimeOff": {
           "type": "object",
-          "description": "Paid Time Off (engine/paid-time-off.mjs, docs/proposals/progression-plan.md section 3.2): a bank built by whole hours away and spent only on hand-played Merit.",
+          "description": "Paid Time Off (engine/economy/paid-time-off.mjs, docs/proposals/progression-plan.md section 3.2): a bank built by whole hours away and spent only on hand-played Merit.",
           "required": ["summary", "perHour", "bank", "bonus"],
           "additionalProperties": false,
           "properties": {
@@ -367,7 +367,7 @@
         },
         "jobBoard": {
           "type": "object",
-          "description": "The Job Board's contract fees by tier, paid once per contract per day (engine/collection.mjs applyJobBoard).",
+          "description": "The Job Board's contract fees by tier, paid once per contract per day (engine/economy/collection.mjs applyJobBoard).",
           "required": ["summary", "fees"],
           "additionalProperties": false,
           "properties": {
@@ -379,7 +379,7 @@
         },
         "orientation": {
           "type": "object",
-          "description": "Orientation Day's one-time welcome bonus, paid once per career as receiptId when the guided match is finished (app/match-kind-filers.ts, through grantRewards).",
+          "description": "Orientation Day's one-time welcome bonus, paid once per career as receiptId when the guided match is finished (app/result/match-kind-filers.ts, through grantRewards).",
           "required": ["summary", "receiptId", "welcomeMerit"],
           "additionalProperties": false,
           "properties": {
@@ -390,7 +390,7 @@
         },
         "weeklyBoss": {
           "type": "object",
-          "description": "The Quarterly Review's weekly damage milestones (engine/collection.mjs applyWeeklyBoss).",
+          "description": "The Quarterly Review's weekly damage milestones (engine/economy/collection.mjs applyWeeklyBoss).",
           "required": ["summary", "milestones"],
           "additionalProperties": false,
           "properties": {
@@ -443,8 +443,8 @@
         "kind": { "enum": ["booster-ticket", "unlock-booster", "unlock-character", "unlock-boss", "cosmetic", "title", "unlock-edition", "forge-slot", "gold-star", "foil-sheet", "unlock-mode"] },
         "mode": { "$ref": "#/$defs/id", "description": "unlock-mode: a mode in content/modes.json that this Clearance Level opens (Level 1: open from the start)." },
         "comingSoon": { "const": true, "description": "unlock-character: a fighter whose card is still being written. Its ID is reserved; until the card exists the reward shows a silhouette and unlocks nothing." },
-        "slot": { "$ref": "#/$defs/positiveInteger", "description": "forge-slot: the Forge Five slot this Clearance Level opens (app/forge-five.ts), in order, slot 1 with the Card Forge itself; a slot past content/card-forge.json market.maxCards adds nothing." },
-        "edition": { "enum": ["first-printing", "second-printing"], "description": "unlock-edition: the printing a Clearance Level clears for play (app/edition-policy.ts enforces it once the Second Printing is playable)." },
+        "slot": { "$ref": "#/$defs/positiveInteger", "description": "forge-slot: the Forge Five slot this Clearance Level opens (app/forge/forge-five.ts), in order, slot 1 with the Card Forge itself; a slot past content/card-forge.json market.maxCards adds nothing." },
+        "edition": { "enum": ["first-printing", "second-printing"], "description": "unlock-edition: the printing a Clearance Level clears for play (app/play/edition-policy.ts enforces it once the Second Printing is playable)." },
         "count": { "$ref": "#/$defs/positiveInteger" },
         "pack": { "$ref": "#/$defs/id" },
         "catalogId": { "$ref": "#/$defs/catalogId" },
@@ -502,7 +502,7 @@
         },
         "previousRevisions": {
           "type": "array",
-          "description": "Earlier tracks, so a career saved under one moves to this track at the same level and share of the way to the next, keeping every fighter and Boss it had (engine/collection.mjs migrateCurve).",
+          "description": "Earlier tracks, so a career saved under one moves to this track at the same level and share of the way to the next, keeping every fighter and Boss it had (engine/economy/collection.mjs migrateCurve).",
           "items": {
             "type": "object",
             "required": ["revision", "meritTotals"],

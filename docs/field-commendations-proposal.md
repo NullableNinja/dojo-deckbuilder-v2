@@ -174,7 +174,7 @@ docked at the bottom, like the Forge's Save dock.
 
 ## How it was measured
 
-`node scripts/commendation-probe.mjs 2000 both` (about 15 minutes per printing). Each seed is one Quick Duel between
+`node scripts/probes/commendation-probe.mjs 2000 both` (about 15 minutes per printing). Each seed is one Quick Duel between
 two fighters from the whole roster (seed `s`: fighter `s mod 41` against fighter `(7s + 3) mod 41`), with the
 Certified bot in both seats, as in the balance report. The commended seat alternates by seed so the first-seat
 advantage cancels. Every seed is played once without an upgrade and once with each upgrade, and the change is the

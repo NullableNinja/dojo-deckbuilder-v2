@@ -14,7 +14,7 @@ Built as planned in `docs/story-mode-build-plan.md` (M1 data and run core, M2 bo
 
 ## The run (roguelike layer)
 
-Story never resets; the run does. Reuse the Corporate Ladder's systems (`app/field-test.ts`, `content/field-test.json`,
+Story never resets; the run does. Reuse the Corporate Ladder's systems (`app/ladder/ladder-run.ts`, `content/field-test.json`,
 `engine/positions.mjs`) and extract shared helpers instead of copying them. No new combat rules.
 
 1. **A run spans one act.** HP, the run deck, Desk Items and rerolls carry across every page of the act, side pages

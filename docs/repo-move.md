@@ -7,17 +7,17 @@ The owner's decision (Dec 12, `docs/cleanup/README.md`): the game moves to a bra
 
 ## What the code already does
 
-- **Build path from the repository name.** `scripts/pages-base.mjs` turns `GITHUB_REPOSITORY` (set by GitHub
+- **Build path from the repository name.** `scripts/lib/pages-base.mjs` turns `GITHUB_REPOSITORY` (set by GitHub
   Actions) into Vite's `base`, so the new repository builds for `/dojo-deckbuilder/` with no edit. Locally the
   default is `/dojo-deckbuilder/` too. Everything else follows the base: the service worker's scope (registered at
   `BASE_URL`), the manifest's `start_url` and `scope` (relative, `./`), the route preloads, the canonical and `og:url`
   links, and the sign-in redirect (the page's own address, unless `VITE_SUPABASE_REDIRECT_URL` says otherwise).
-- **One save prefix, `paper-fu:`.** Every record is named through `saveKey()` in `app/save-manifest.ts`. On the first
-  start of this release, `moveSavePrefix` (`app/save-store.ts`) copies every `dojo-deckbuilder-v2:*` record to
+- **One save prefix, `paper-fu:`.** Every record is named through `saveKey()` in `app/platform/save-manifest.ts`. On the first
+  start of this release, `moveSavePrefix` (`app/platform/save-store.ts`) copies every `dojo-deckbuilder-v2:*` record to
   `paper-fu:*` when the new name is still empty, then writes `paper-fu:save-prefix-moved`. Later starts change nothing.
   The old records are **never removed** in this release, and until the copy has finished, reads fall back to them.
   Cloud records are named without any prefix, so the cloud save is the same before and after the move
-  (`tests/save-prefix-move.test.mjs`).
+  (`tests/platform/save-prefix-move.test.mjs`).
 - **No clash with the classic game.** The classic game at `/dojo-deckbuilder-classic/` shares the origin
   `nullableninja.github.io`, so it shares `localStorage` too. It keeps bare records (`paper-fu-career-v1`,
   `ddb-engine-duel`, …, read from the original repository on Dec 12, last commit Dec 2) and never a `paper-fu:` one.

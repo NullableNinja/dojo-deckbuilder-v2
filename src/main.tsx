@@ -1,18 +1,18 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import "../app/globals.css";
-import CompanionApp from "../app/companion-app";
-import PlaytestCardRouteLifecycle from "../app/playtest-card-route-lifecycle";
-import "../app/card-inspector.css";
-import "../app/playtest.css";
-import "../app/a11y-contrast.css";
-import "../app/mobile-pages.css";
-import { reloadForNewVersion } from "../app/lazy-with-retry";
-import { applyThemeToDocument, readInitialTheme, readUserPreferences } from "../app/user-preferences";
-import { visitStorage } from "../app/save-store.ts";
-import { prepareSaves } from "../app/save-startup.ts";
+import "../app/ui/globals.css";
+import CompanionApp from "../app/shell/companion-app";
+import PlaytestCardRouteLifecycle from "../app/mat/card-route-lifecycle";
+import "../app/cards/card-inspector.css";
+import "../app/mat/mat.css";
+import "../app/ui/a11y-contrast.css";
+import "../app/shell/mobile-pages.css";
+import { reloadForNewVersion } from "../app/shell/lazy-with-retry";
+import { applyThemeToDocument, readInitialTheme, readUserPreferences } from "../app/platform/user-preferences";
+import { visitStorage } from "../app/platform/save-store.ts";
+import { prepareSaves } from "../app/platform/save-startup.ts";
 
-import { saveKey } from "../app/save-manifest.ts";
+import { saveKey } from "../app/platform/save-manifest.ts";
 const buildMeta = document.querySelector<HTMLMetaElement>('meta[name="ddb-build"]');
 const currentBuild = buildMeta?.content;
 

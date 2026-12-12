@@ -1,6 +1,6 @@
 # Paper-Fu card motion plan
 
-Status: first pass wired. `app/use-card-motion.ts` runs on the live mat: discards crumple (as
+Status: first pass wired. `app/cards/use-card-motion.ts` runs on the live mat: discards crumple (as
 ghosts) and cards arriving in hand slide in; Market restocks use `restock`. Still to wire:
 `fold-in` for filed cards (MatLane buttons need `data-card-id`), `destroy`, and visual tuning.
 
@@ -22,14 +22,14 @@ changed*; it never decides what happens. Game state, rules and engine behavior a
 
 ## How it works
 
-1. `app/card-motion.ts` exports `diffCardZones(previous, next)`. It takes two snapshots of
+1. `app/cards/card-motion.ts` exports `diffCardZones(previous, next)`. It takes two snapshots of
    zone -> card ids (duplicates allowed: two Bad Habits are two cards) and returns the
    cards that moved, entered or left, each with `from` and `to` zones and a `motion`
-   name from the table above. It is pure and unit tested (`tests/card-motion.test.mjs`).
-2. `app/use-card-motion.ts` (wired in `PlaytestView`) keeps the previous snapshot in a ref,
+   name from the table above. It is pure and unit tested (`tests/engine/card-motion.test.mjs`).
+2. `app/cards/use-card-motion.ts` (wired in `PlaytestView`) keeps the previous snapshot in a ref,
    diffs on each render of the live mat, and sets `data-card-motion="<name>"` on the
    matching card element for one animation cycle.
-3. CSS in `app/playtest.css` (section "CARD MOTION PRIMITIVES") owns the keyframes. Every
+3. CSS in `app/mat/mat.css` (section "CARD MOTION PRIMITIVES") owns the keyframes. Every
    rule is keyed on `[data-card-motion]`, so until the hook sets that attribute the CSS is
    inert.
 
@@ -50,7 +50,7 @@ doesn't shift.
 - Touch: animations are transform/opacity/clip-path only, so they stay on the compositor
   on phones.
 
-## Hook points in `app/playtest.tsx` (for wiring)
+## Hook points in `app/play/play-setup.tsx` (for wiring)
 
 - Hand row: `PlayCard` rendered with key `${id}-${index}` inside `.play-card-row`.
   The key includes the index, so the hook must diff by card id plus occurrence, not by key.

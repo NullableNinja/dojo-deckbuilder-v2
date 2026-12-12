@@ -297,7 +297,7 @@
     ]
   },
   "floorFlavor": {
-    "summary": "Bout flavor per floor (app/field-test.ts flavorFor): a floor's own lines for a stop kind replace the shared flavor list; anything not listed here falls back to flavor.",
+    "summary": "Bout flavor per floor (app/ladder/ladder-run.ts flavorFor): a floor's own lines for a stop kind replace the shared flavor list; anything not listed here falls back to flavor.",
     "floors": {
       "mailroom": {
         "bout": [
@@ -393,7 +393,7 @@
     ]
   },
   "rerollsPerRun": 1,
-  "rerollSummary": "At a lucky find or the Supply Closet, a reroll swaps all three offers for three new ones. Each run starts with rerollsPerRun free rerolls and can never hold or spend more than maxRerollsPerRun in total. To fund the reroll with a rewarded ad later, set rerollsPerRun to 0 and call grantReroll (app/field-test.ts) once the ad has played.",
+  "rerollSummary": "At a lucky find or the Supply Closet, a reroll swaps all three offers for three new ones. Each run starts with rerollsPerRun free rerolls and can never hold or spend more than maxRerollsPerRun in total. To fund the reroll with a rewarded ad later, set rerollsPerRun to 0 and call grantReroll (app/ladder/ladder-run.ts) once the ad has played.",
   "maxRerollsPerRun": 1,
   "plan": 3,
   "eliteHpBonus": 4,
@@ -690,7 +690,7 @@
     }
   ],
   "autoContinue": {
-    "summary": "Auto-continue on Standing Orders (docs/proposals/progression-plan.md section 3.3; app/ladder-orders.ts). Every automatic choice is a pure function of the run and its orders, read from this data: never a card or fighter ID. A fighter auto-continues only through floors they have reached in a run they fought at least handShare of by hand (handFloor; records from before auto-continue are grandfathered at their best floor). Bouts pay at the auto-battle table's rate and are charged to the Timesheet's auto-continue source.",
+    "summary": "Auto-continue on Standing Orders (docs/proposals/progression-plan.md section 3.3; app/ladder/ladder-orders.ts). Every automatic choice is a pure function of the run and its orders, read from this data: never a card or fighter ID. A fighter auto-continues only through floors they have reached in a run they fought at least handShare of by hand (handFloor; records from before auto-continue are grandfathered at their best floor). Bouts pay at the auto-battle table's rate and are charged to the Timesheet's auto-continue source.",
     "handShare": 0.5,
     "hpLine": 0.4,
     "vendingAbove": 0.6,

@@ -121,7 +121,7 @@ jobs:
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         env:
           DDB_BUILD: ${{ needs.art-intake.outputs.sha || github.sha }}
-        run: node scripts/stamp-build.mjs
+        run: node scripts/build/stamp-build.mjs
 
       - name: Upload GitHub Pages artifact
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'

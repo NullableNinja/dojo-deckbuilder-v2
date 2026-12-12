@@ -8,7 +8,7 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { loadGameData } from "../../engine/rules-loader.mjs";
-import { createSecondPrintingData } from "../../engine/second-printing-game.mjs";
+import { createSecondPrintingData } from "../../engine/game.mjs";
 import { createSecondPrintingModeGame } from "../../engine/game-factory.mjs";
 import { baseRosterData } from "./base-roster.mjs";
 

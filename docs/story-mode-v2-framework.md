@@ -409,7 +409,7 @@ Effect kinds and the existing system each one goes through (the engine knows **k
 
 | Kind | Where it shows | Existing system it feeds | Changes rules? |
 |---|---|---|---|
-| `flag.set` | Story conditions everywhere; any mode's data gated on `worldFlag` | `engine/story/conditions.mjs` (moved from `conditionMet()` in `app/story-mode-data.ts`) | no |
+| `flag.set` | Story conditions everywhere; any mode's data gated on `worldFlag` | `engine/story/conditions.mjs` (moved from `conditionMet()` in `app/story/classic-story-data.ts`) | no |
 | `eventPool.add` / `eventPool.remove` | Story boards from now on | the event deck builder (§4) | no (Story content) |
 | `tileKind.enable` / `tileWeight.set` | Story boards from now on | the board generator (§3) | no (Story content) |
 | `backdrop.variant` / `dialogue.variant` | Story scenes | asset resolver (§2.6); beats with `when` | no |
@@ -419,7 +419,7 @@ Effect kinds and the existing system each one goes through (the engine knows **k
 | **`banter.add`** | **Every mode with banter**: fighters mention the event | `content/fighter-voices.json` lines with `requires.worldFlag` | no |
 | **`home.pin`** | **Home**: the Bulletin post stays pinned until read | `app/bulletin` (Department Bulletin) | no |
 | `bulletin.post` | Home and the Bulletin | `app/bulletin` | no |
-| `careerReward` | The whole game | the career reward pipeline (`app/career.ts` `Reward`): `unlock-character`, `unlock-boss`, `unlock-edition`, `booster-ticket`, `forgeMaterial` | no |
+| `careerReward` | The whole game | the career reward pipeline (`app/career/career.ts` `Reward`): `unlock-character`, `unlock-boss`, `unlock-edition`, `booster-ticket`, `forgeMaterial` | no |
 | `market.add` (Q2) | Matches outside Story Mode | **off until the owner approves (Q2)**: would add a card to the Market through the edition and table-options data | **yes**, so off by default |
 
 **The demo promises at least four changes you can see outside Story Mode** (ledger SM2-220): in Arc 1-3, a location
@@ -566,7 +566,7 @@ source and nothing is retyped. The importer cuts each campaign into four chapter
 - **Speakers.** A `speaker` or cast `id` is a fighter Catalog ID **or** an id in `content/story/speakers.json`, which
   becomes the **cast registry** for non-fighter speakers: `{ id, name, aliases[], art, expressions[] }` (it already
   lists Director Clipwell, Lord Leasehold, Madam Misdemeanor, the Recording Secretary and others; this revision adds
-  the `aliases`, `art` and `expressions` fields). The resolver (`app/saga-assets.ts`) looks speakers' art up through
+  the `aliases`, `art` and `expressions` fields). The resolver (`app/story/story-assets.ts`) looks speakers' art up through
   the registry's `art` slug.
 - **Legacy IDs.** `legacyIds` lists the v1 Night Book scene keys a scene replaces, so a scene read in v1 stays read
   (§8.3). The importer fills it.
@@ -602,12 +602,12 @@ unknown name is an error with the closest match suggested.
 
 Board JSON (§3.1), event JSON (§4.1) and growth JSON (§5) are specified in their sections. Bouts are always
 `{ opponentId, difficulty?, opponentHp?, difficultySteps?, scene?, onWin?, onLoss?, barks? }`; rewards are always career
-`Reward` records (`app/career.ts`) or run effects from the one effect schema (§2.8).
+`Reward` records (`app/career/career.ts`) or run effects from the one effect schema (§2.8).
 
 ### 2.6 Art by reference, and missing art
 
 - Art is referenced by **logical id**, never by import path: `backdrop: "first-aid-certification-classroom"`,
-  `pose: "taunt"`, `cover: "covers/arc-parry"`. The resolver (`app/saga-assets.ts`) looks in this order: the package's
+  `pose: "taunt"`, `cover: "covers/arc-parry"`. The resolver (`app/story/story-assets.ts`) looks in this order: the package's
   `app/assets/story/packages/<id>/` folder; the shared `app/assets/locations/backdrops/`; the fighter sprite packs
   (`app/assets/fighters/<slug>/sprites/`, through `fighter-sprites.ts` and its pose fallback chain); the chapter
   illustrations (`app/assets/story/campaigns/`).
@@ -625,7 +625,7 @@ Board JSON (§3.1), event JSON (§4.1) and growth JSON (§5) are specified in th
 
 ### 2.7 The validator: `npm run story:check`
 
-- Extends today's `scripts/check-story-mode.mjs`. It still checks `story-mode.json`, then every package under
+- Extends today's `scripts/story/check-story-mode.mjs`. It still checks `story-mode.json`, then every package under
   `content/story/packages/`, using `engine/story/package-check.mjs` (framework-free, shared with the app's loader and
   the tests) and the JSON Schema.
 - Message shape: `error act-one-invoices/chapters/parry-3/board.json tiles[12].kind: "shopp" is not a space kind.
@@ -1137,7 +1137,7 @@ engine/story/
   streams.mjs        named seeded sub-streams: stream(seed, name, counter) -> Rng; names: board, dice, events, offers, shop, bouts
   package.mjs        loads a package object (already parsed JSON) into an indexed, frozen form
   package-check.mjs  every validation rule in §2.7; returns { errors, warnings } as plain sentences
-  conditions.mjs     the one condition evaluator (moved from app/story-mode-data.ts conditionMet; §2.8)
+  conditions.mjs     the one condition evaluator (moved from app/story/classic-story-data.ts conditionMet; §2.8)
   effects.mjs        the one effect applier (§2.8), shared by beats, events, tiles, perks and objectives
   board.mjs          board from data or topology template; move() (the only mover), forced stops, laps, mutations,
                      objectives, doors and keys
@@ -1162,18 +1162,18 @@ engine/world-flags.mjs  the one reader of world state for every mode (worldFlags
 
 | Module | Role | From v1 |
 |---|---|---|
-| `app/saga-home.tsx` | S1 Saga spine in the Story tab of the mobile shell (`app/site-navigation.ts`, `mobile-pages.css`) | replaces `story-mode-page.tsx`, `story-act-map.tsx`, `story-act-screen.ts` |
-| `app/saga-arc.tsx` | S2 arc screen, S14 arc complete | new |
-| `app/saga-board.tsx`, `saga-board.css` | S4 board: SVG tile layer over the art, roving focus, list view | replaces `story-board.tsx` |
-| `app/saga-dice.tsx` | S5 dice tray, keep-one, tokens | replaces the v1 spinner |
-| `app/board-token.tsx` | the peg (kept; gains a reduced-motion rule in `board-token.css`) | kept |
-| `app/saga-sheet.tsx` | S6-S9 bottom-sheet cards (event, level-up, shop, bout) | replaces `story-space.tsx` (handlers reused) |
-| `app/saga-stage.tsx` | S12 third-person scene player, persistent Skip | rebuilt from `story-runner.tsx` |
-| `app/saga-strip.tsx` | run strip on the board and on the mat (S11) | replaces `story-run-panel.tsx` |
-| `app/saga-receipt.tsx` | S13 receipt | new |
-| `app/saga-store.ts` | Saga save, migration from v1, grants ledger | beside `story-mode-store.ts` |
-| `app/saga-assets.ts` | asset resolver and placeholders (§2.6) | uses `fighter-sprites.ts`, `pose-sequence.ts`, `card-art.ts` |
-| `app/saga-launch.ts` | launches the engine's `boutSetup` as the protagonist (no rules of its own); reuses `story-launch.ts`, `launch-queue.ts`, `finished-bouts.ts`, `match-verdicts.tsx` | adapted; `story-bouts.ts` rules move to the engine |
+| `app/story/story-home.tsx` | S1 Saga spine in the Story tab of the mobile shell (`app/shell/site-navigation.ts`, `mobile-pages.css`) | replaces `story-mode-page.tsx`, `story-act-map.tsx`, `story-act-screen.ts` |
+| `app/story/story-arc.tsx` | S2 arc screen, S14 arc complete | new |
+| `app/story/story-board.tsx`, `saga-board.css` | S4 board: SVG tile layer over the art, roving focus, list view | replaces `story-board.tsx` |
+| `app/story/story-dice.tsx` | S5 dice tray, keep-one, tokens | replaces the v1 spinner |
+| `app/story/board-token.tsx` | the peg (kept; gains a reduced-motion rule in `board-token.css`) | kept |
+| `app/story/story-sheet.tsx` | S6-S9 bottom-sheet cards (event, level-up, shop, bout) | replaces `story-space.tsx` (handlers reused) |
+| `app/story/story-stage.tsx` | S12 third-person scene player, persistent Skip | rebuilt from `story-runner.tsx` |
+| `app/story/story-strip.tsx` | run strip on the board and on the mat (S11) | replaces `story-run-panel.tsx` |
+| `app/story/story-receipt.tsx` | S13 receipt | new |
+| `app/story/story-store.ts` | Saga save, migration from v1, grants ledger | beside `story-mode-store.ts` |
+| `app/story/story-assets.ts` | asset resolver and placeholders (§2.6) | uses `fighter-sprites.ts`, `pose-sequence.ts`, `card-art.ts` |
+| `app/story/story-launch.ts` | launches the engine's `boutSetup` as the protagonist (no rules of its own); reuses `story-launch.ts`, `launch-queue.ts`, `finished-bouts.ts`, `match-verdicts.tsx` | adapted; `story-bouts.ts` rules move to the engine |
 | `app/saga-odds-worker.ts` | runs `engine/story/odds.mjs` off the main thread; cache per (run-state hash, opponent, printing) | new |
 | `app/saga-spot-picker.tsx` | dev-only board spot picker (§2.9), Design Lab style; not in production builds | new |
 
@@ -1210,7 +1210,7 @@ Kept as they are: `story-night-book*`, `story-drawers.tsx` (Corkboard, Record, D
   grants already made are kept, and the chapter can be started fresh.
 - **Two tabs.** Every Saga write carries `revision + 1`; a write whose base revision is older than the stored one is
   refused, and a `storage` event listener reloads the newer save in the other tab with a toast ("Updated from another
-  tab"). `tests/saga-store.test.mjs` runs two writers.
+  tab"). `tests/story/story-store.test.mjs` runs two writers.
 - **Export, import and sync.** The Saga, archive and prefs keys are registered with the save export/import and with the
   Platform team's cloud sync list (one registry entry each); `tests/save-export.test.mjs` round-trips them.
 - **A v1 run in progress** is closed with a "Case closed early" receipt; its Desk Items become the starting Keepsake
@@ -1250,14 +1250,14 @@ The short version: portrait backdrops per location (1080 x 1920 webp), one board
 reference art for icons, dice, wheel and pegs (we draw the shipped SVGs), event illustrations, title cards for the cut
 4th chapters, arc covers, dialogue poses and expressions beyond the 32 combat poses, busts for the `speakers.json` cast,
 sprites for the fighters without them (Steve first), and UI frames. The writer sends 2x PNG; `npm run story:art`
-converts. The fighter sprite inventory in that file is generated by `node scripts/story-asset-inventory.mjs --write`
+converts. The fighter sprite inventory in that file is generated by `node scripts/story/story-asset-inventory.mjs --write`
 (`npm run story:assets` checks it).
 
 ## 10. Measurable changes
 
 `docs/story-mode-v2-changes.json` (rendered to `docs/story-mode-v2-changes.md` by
-`node scripts/story-mode-v2-ledger.mjs --write`) is re-aimed at this vision. Each entry has a metric, the v1 baseline,
-the target, the milestone and how it is checked. `tests/story-mode-v2-ledger.test.mjs` fails when the ledger and the
+`node scripts/story/story-change-ledger.mjs --write`) is re-aimed at this vision. Each entry has a metric, the v1 baseline,
+the target, the milestone and how it is checked. `tests/story/story-change-ledger.test.mjs` fails when the ledger and the
 milestone lines below disagree.
 
 ## 11. Milestones
@@ -1267,7 +1267,7 @@ into the worktree's `dist`, `npx vite preview` on a free port 4800-4849, Playwri
 and 430 x 932, phone landscape, tablet portrait and 1440 x 900, each in light **and** dark, plus phone dark with reduced
 motion (M1 has no UI and checks only that nothing changed); checks for accidental green, theme drift, dead selectors
 and overlapping cascade layers; regressions in search, navigation, modals, toasts and the live field test; every
-ledger row on the milestone's **Ledger** line measured and recorded (`node scripts/story-mode-v2-ledger.mjs` checks
+ledger row on the milestone's **Ledger** line measured and recorded (`node scripts/story/story-change-ledger.mjs` checks
 that the ledger and these lines agree); an IP review (no other game's names, art, characters or look); commits with
 both trailer lines.
 
@@ -1283,7 +1283,7 @@ build. Polish (M2b), the connected Saga and World Changes (M3) and juice (M4) co
 levels, offers with ≥ 2 of 3 bout-relevant), chapter-run (`legalActions`, `describe`, `step`, `replay`, `boutSetup` with
 the bout math moved out of `app/story-bouts.ts`) and the sim with the rolls, laps and bouts bands; the JSON Schema for
 the files the slice uses (with optional `cue` fields); the junction-theme rule in `package-check`; the generated demo
-chapter `parry-1` (hand-authored board, 12 chapter events, 8 global events, 12 perks); `scripts/story-asset-inventory.mjs`
+chapter `parry-1` (hand-authored board, 12 chapter events, 8 global events, 12 perks); `scripts/story/story-asset-inventory.mjs`
 and the revised asset requests; engine tests.
 
 **Acceptance:** `parry-1` plays from start to boss gate headless from a seed and replays identically from its action
@@ -1574,7 +1574,7 @@ milestones are now M1, M1.5, M2a, M2b, M3 and M4.
 | 32 | Spot coordinates from a generator | accepted | dev-only spot picker, absent from production builds (§2.9; SM2-245) |
 | 33 | No audio cues | accepted | optional `cue` on scenes and beats (§2.4; SM2-246) |
 | 34 | Generators cannot make exact SVG/webp/9-slice | accepted | ask for 2x PNG; `story:art` converts; we draw the SVG icons (asset requests §0; SM2-247) |
-| 35 | Wrong sprite inventory | accepted | inventory generated by `scripts/story-asset-inventory.mjs` and checked by `npm run story:assets`. Note: Auntie Parry and Sensei Ducktape have 25 webp **and** 32 PNG; Coupon Carl has two folders (32 PNG, and 25 webp under the long name) (asset requests §1; SM2-247) |
+| 35 | Wrong sprite inventory | accepted | inventory generated by `scripts/story/story-asset-inventory.mjs` and checked by `npm run story:assets`. Note: Auntie Parry and Sensei Ducktape have 25 webp **and** 32 PNG; Coupon Carl has two folders (32 PNG, and 25 webp under the long name) (asset requests §1; SM2-247) |
 | 36 | Chapter art too heavy for a phone | accepted | build-time 540w/1080w derivatives with `srcset` and a ~30 KB scene-card thumbnail (§2.6, §8.4; SM2-248) |
 | 37 | v1 key read-only vs collections living in it | accepted | `story-archive` key, copied once, union-merged every load, drawers read it (§8.3; SM2-197, SM2-249) |
 | 38 | v1 act progress had no v2 position | accepted | data mapping table, arcs won via `livingDojoNode`, Archive shelf (§8.3; SM2-250) |

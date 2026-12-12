@@ -28,12 +28,12 @@ export async function loadGameData() {
 }
 
 /**
- * The Second Printing's engine data, as the browser builds it (app/engine-session.ts secondPrintingData): the shared
- * base above with the Second Printing pack laid over it (engine/second-printing-game.mjs createSecondPrintingData).
+ * The Second Printing's engine data, as the browser builds it (app/mat/engine-session.ts secondPrintingData): the shared
+ * base above with the Second Printing pack laid over it (engine/game.mjs createSecondPrintingData).
  * `starters` is the starter rule ("second-printing", or "canonical" for older tables and the Kata Problems).
  */
 export async function loadSecondPrintingGameData({ starters = "second-printing" } = {}) {
-  const { createSecondPrintingData } = await import("./second-printing-game.mjs");
+  const { createSecondPrintingData } = await import("./game.mjs");
   const [base, pack, statuses] = await Promise.all([
     loadGameData(),
     readJson("content/editions/second-printing/runtime.json"),

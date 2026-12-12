@@ -1,7 +1,7 @@
 // Shared Second Printing authoring vocabulary. No card-name or catalog-ID dispatch.
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-import {inspectProgram} from '../../engine/effect-program.mjs';
+import {inspectProgram} from '../../engine/effects/effect-program.mjs';
 import {ANCHORS,coverageOf} from './lifetime.mjs';
 
 export const triggers=['onPlay','onHit','onBlock','afterStrike','startOfYell','onHide','reaction','onEquip','whileEquipped','onKO'];

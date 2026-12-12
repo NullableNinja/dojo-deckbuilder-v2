@@ -60,7 +60,7 @@ See `docs/ENGINE-ARCHITECTURE.md` for the executable-data boundary.
 - `scripts/` — canonical generation/validation and production-card tooling
 - `public/` — static web/PWA/download assets
 
-Quick Duel presentation is intentionally consolidated into `app/globals.css`, `app/card-inspector.css`, and `app/playtest.css`; do not reintroduce one-off patch stylesheets.
+Quick Duel presentation is intentionally consolidated into `app/ui/globals.css`, `app/cards/card-inspector.css`, and `app/mat/mat.css`; do not reintroduce one-off patch stylesheets.
 
 ## Adding fighters and artwork
 

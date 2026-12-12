@@ -40,7 +40,7 @@ Under C-full, +1 ATK was worth +24.5 in the First Printing and +31.5 in the Seco
 - **Data and engine changes:**
   - The Tempo size becomes canonical data, for example `turn.tempo.attackPower: { perSpeedLead: 1, max: 2 }` in dojo-game.json and in the Second Printing runtime.json.
   - A generic resolver in the strike pipeline uses it; the existing `attackTempoSpent` hook already covers this.
-  - The bot's strike estimate in engine/difficulty.mjs (line ~188) must read the same function.
+  - The bot's strike estimate in engine/bots/difficulty.mjs (line ~188) must read the same function.
   - Labels: the mat breakdown shows "Tempo +2", and the "Tempo ready" chip appears only on the fighter who can use it.
 - **Sim results:**
   - First Printing is balanced: 51.6 / 53.6.
@@ -48,10 +48,10 @@ Under C-full, +1 ATK was worth +24.5 in the First Printing and +31.5 in the Seco
   - Second Printing stays badly off: 34.1 / 70.5.
   - A-lead+evade gets the Second Printing to 42.9 / 61.6, but overshoots the First at 63.6.
 - **Risks:**
-  - Golden digests (scripts/engine-regression-fingerprint.mjs) and every seeded replay change.
+  - Golden digests (scripts/measure/engine-regression-fingerprint.mjs) and every seeded replay change.
   - Second Printing Locations that set Tempo to "+2 instead of +1" need a stacking rule: the Location sets the base and the lead adds to it.
   - Kata Problems puzzles must be re-checked with the solver.
-  - Auto styles must be re-tuned: tests/auto-styles.test.mjs and `npm run auto:styles`.
+  - Auto styles must be re-tuned: tests/mat/auto-styles.test.mjs and `npm run auto:styles`.
   - Story and Ladder are not affected through Bosses, which never use Tempo.
   - The tabletop rules text in content/rules.json changes.
 - **Estimate:** 10–14 agent-hours.
@@ -98,7 +98,7 @@ Under C-full, +1 ATK was worth +24.5 in the First Printing and +31.5 in the Seco
 - **Initiative** is who acts first this round. It is a new word for Speed's turn-order job.
 - **Tempo** is only the once-a-round bonus. The glossary entry "Tempo Advantage" becomes "Tempo".
 - **The table setting** becomes a house rule, "No Tempo", that switches the rule off. The Bulletin's "Slow Motion Week" copy already says "Tempo has been suspended", so it reads consistently.
-- **The Auto battle style "Tempo"** is renamed "Hustle": "Stays quick, spends every Focus, keeps the hand moving." Its id `tempo` can stay as an alias for saved preferences, or be migrated, which means updating tests/auto-styles.test.mjs.
+- **The Auto battle style "Tempo"** is renamed "Hustle": "Stays quick, spends every Focus, keeps the hand moving." Its id `tempo` can stay as an alias for saved preferences, or be migrated, which means updating tests/mat/auto-styles.test.mjs.
 - **The "Tempo ready" chip** shows only on the fighter who holds Tempo.
 
 **Decisions for Tommy:**

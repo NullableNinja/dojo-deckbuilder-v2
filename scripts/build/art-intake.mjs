@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Art intake: turns PNG/JPEG masters dropped in the game's art folders into the WebP files the loaders find
-// (import.meta.glob in app/card-art.ts, app/saga-assets.ts, app/fighter-art.ts, app/fighter-sprites.ts), then keeps
+// (import.meta.glob in app/cards/card-art.ts, app/story/story-assets.ts, app/mat/fighter-art.ts, app/mat/fighter-sprites.ts), then keeps
 // each master under art-sources/<its repository path>. CI runs it on every push to main
 // (.github/workflows/deploy-pages.yml), so an uploaded PNG goes live with no manual step.
 //
@@ -15,7 +15,7 @@
 //   everything else is scaled down (never up) until it just covers the folder's box (content/additions/art/README.md),
 //   WebP quality 82.
 // - Alpha is kept for cards, portraits, sprites, stamps and pegs; other art keeps it only when the master has any.
-// - Numbered sprite PNGs (sprites/NN-<pose>.png) are the V2 sprite packs, which app/fighter-sprites.ts loads as PNG
+// - Numbered sprite PNGs (sprites/NN-<pose>.png) are the V2 sprite packs, which app/mat/fighter-sprites.ts loads as PNG
 //   on purpose; they are left exactly where they are.
 // - A master is moved to art-sources/<same path>; an older, different master already there is archived first as
 //   <name>.<first 8 hex of its sha256>.<ext>. A WebP without a master is never touched. A second run finds nothing.

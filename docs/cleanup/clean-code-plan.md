@@ -22,33 +22,33 @@ repo and game parts instead of fighting them.
 | `tests/` (221 test files, 2,185 `test()` calls) | 249 | 37,260 |
 | `scripts/` | 68 | 8,044 |
 
-Line counts understate the engine: `engine/core.mjs` is 293 KB, `second-printing-game.mjs` 242 KB and
+Line counts understate the engine: `engine/game-base.mjs` is 293 KB, `second-printing-game.mjs` 242 KB and
 `effect-program.mjs` 239 KB (lines average 80+ characters; 3,009 lines in the tree are over 200 characters).
 
 **Top 40 files by lines** (bytes in brackets where the line count hides the size):
 
 | # | Lines | File | | # | Lines | File |
 |--:|--:|---|---|--:|--:|---|
-| 1 | 4816 | app/playtest.css | | 21 | 603 | app/card-forge.css |
-| 2 | 3634 | engine/core.mjs (293 KB) | | 22 | 589 | app/mat-view.ts |
-| 3 | 3456 | engine/second-printing-game.mjs (242 KB) | | 23 | 578 | tests/second-printing-wave6.test.mjs |
-| 4 | 2844 | engine/effect-program.mjs (239 KB) | | 24 | 572 | app/engine-session.ts |
-| 5 | 2077 | tests/second-printing-game.test.mjs | | 25 | 566 | engine/arena-rules.mjs (deleted by sp-retire 4c) |
-| 6 | 1916 | app/globals.css | | 26 | 558 | tests/career.test.mjs |
-| 7 | 1356 | app/quick-duel-table.tsx (124 KB) | | 27 | 555 | app/phone-mat.tsx |
-| 8 | 1257 | engine/collection.mjs | | 28 | 551 | app/quick-duel-hand.css |
-| 9 | 984 | engine/difficulty.mjs | | 29 | 533 | app/field-test-page.tsx |
-| 10 | 803 | app/card-inspector.css | | 30 | 529 | app/phone-mat.css |
-| 11 | 794 | tests/story-mode-run.test.mjs | | 31 | 528 | engine/combo-programs.mjs |
-| 12 | 793 | scripts/measure-story-mode.mjs | | 32 | 514 | app/personnel-page.tsx |
-| 13 | 789 | app/career.ts | | 33 | 498 | app/card-inspector.tsx |
+| 1 | 4816 | app/mat/mat.css | | 21 | 603 | app/forge/card-forge.css |
+| 2 | 3634 | engine/game-base.mjs (293 KB) | | 22 | 589 | app/mat/mat-view.ts |
+| 3 | 3456 | engine/game.mjs (242 KB) | | 23 | 578 | tests/engine/repeat-strikes.test.mjs |
+| 4 | 2844 | engine/effects/effect-program.mjs (239 KB) | | 24 | 572 | app/mat/engine-session.ts |
+| 5 | 2077 | tests/engine/game.test.mjs | | 25 | 566 | engine/arena-rules.mjs (deleted by sp-retire 4c) |
+| 6 | 1916 | app/ui/globals.css | | 26 | 558 | tests/career/career.test.mjs |
+| 7 | 1356 | app/mat/match-table.tsx (124 KB) | | 27 | 555 | app/mat/phone-mat.tsx |
+| 8 | 1257 | engine/economy/collection.mjs | | 28 | 551 | app/mat/match-hand.css |
+| 9 | 984 | engine/bots/difficulty.mjs | | 29 | 533 | app/ladder/ladder-page.tsx |
+| 10 | 803 | app/cards/card-inspector.css | | 30 | 529 | app/mat/phone-mat.css |
+| 11 | 794 | tests/story-mode-run.test.mjs | | 31 | 528 | engine/combos/combo-programs.mjs |
+| 12 | 793 | scripts/story/measure-story-mode.mjs | | 32 | 514 | app/career/personnel-page.tsx |
+| 13 | 789 | app/career/career.ts | | 33 | 498 | app/cards/card-inspector.tsx |
 | 14 | 760 | app/story-mode.ts | | 34 | 491 | engine/story/package-check.mjs |
-| 15 | 745 | tests/second-printing-boss-cards.test.mjs | | 35 | 477 | tests/story-engine.test.mjs |
-| 16 | 737 | app/field-test.ts | | 36 | 477 | engine/character-abilities.mjs |
-| 17 | 680 | app/companion-app.tsx | | 37 | 472 | tests/second-printing-locations.test.mjs |
-| 18 | 674 | app/card-forge-page.tsx | | 38 | 472 | tests/second-printing-location-events.test.mjs |
-| 19 | 673 | engine/location-compositions.mjs | | 39 | 472 | app/story-mode-page.tsx |
-| 20 | 624 | app/saga.css | | 40 | 471 | (several near 470) |
+| 15 | 745 | tests/engine/boss-cards.test.mjs | | 35 | 477 | tests/story/story-engine.test.mjs |
+| 16 | 737 | app/ladder/ladder-run.ts | | 36 | 477 | engine/effects/character-abilities.mjs |
+| 17 | 680 | app/shell/companion-app.tsx | | 37 | 472 | tests/engine/locations.test.mjs |
+| 18 | 674 | app/forge/card-forge-page.tsx | | 38 | 472 | tests/engine/location-events.test.mjs |
+| 19 | 673 | engine/effects/location-compositions.mjs | | 39 | 472 | app/story-mode-page.tsx |
+| 20 | 624 | app/story/story.css | | 40 | 471 | (several near 470) |
 
 8 files are over 1,000 lines, 33 over 500.
 
@@ -58,24 +58,24 @@ Line counts understate the engine: `engine/core.mjs` is 293 KB, `second-printing
 
 | Lines | Function | Note |
 |--:|---|---|
-| 1189 | `engine/collection.mjs:69 createEconomy` | a whole module inside a closure: 132 inner functions (packs, wallet, stamps, career schema, migrations) |
-| 684 | `engine/effect-program.mjs:2031 step` | the effect-op interpreter: an if-chain plus 22 `case`s (G23: a dispatch table of op handlers wants out) |
-| 658 | `engine/second-printing-game.mjs:2714 host` | one object literal adapting Game to effect programs (seat, strike, zones, statuses, durability) |
+| 1189 | `engine/economy/collection.mjs:69 createEconomy` | a whole module inside a closure: 132 inner functions (packs, wallet, stamps, career schema, migrations) |
+| 684 | `engine/effects/effect-program.mjs:2031 step` | the effect-op interpreter: an if-chain plus 22 `case`s (G23: a dispatch table of op handlers wants out) |
+| 658 | `engine/game.mjs:2714 host` | one object literal adapting Game to effect programs (seat, strike, zones, statuses, durability) |
 | 541 | `engine/arena-rules.mjs:23 withStatusEffects` | deleted by sp-retire 4c |
-| 491 | `app/quick-duel-table.tsx:297 QuickDuelTable` | 28 `useState`, 30 `useEffect`, 81 imports in the file |
-| 427 | `app/card-forge-page.tsx:246 CardForgePage` | |
-| 388 | `engine/boss-seat.mjs:41 withBossSeat` | class-in-a-function mixin |
-| 312 | `scripts/story-mode-check.mjs:111 storyModeProblems` | |
-| 304 | `app/career.ts:422 createCareerStore` | the Merit ledger and career reducer in one closure |
-| 297 | `app/companion-app.tsx:384 CompanionApp` | the router: 33 lazy pages, 19 effects, 60 imports |
-| 271 | `app/design-lab.tsx:171 DesignLab` | internal route |
-| 258 | `engine/effect-program.mjs:1016 choice` | |
-| 248 | `engine/core.mjs:1741 applyStructuredEffect` | still live for fighters' canonical cards |
-| 244 | `engine/core.mjs:1202 evaluateConditions` | |
-| 228 | `app/field-test-page.tsx:304 FieldTestPage` | Corporate Ladder page |
-| 228 | `app/pack-ceremony.tsx:88 PackCeremony` | |
-| 210 | `app/playtest.tsx:157 SetupView` | |
-| 189 | `engine/effect-program.mjs:417 conditionsPass` | |
+| 491 | `app/mat/match-table.tsx:297 QuickDuelTable` | 28 `useState`, 30 `useEffect`, 81 imports in the file |
+| 427 | `app/forge/card-forge-page.tsx:246 CardForgePage` | |
+| 388 | `engine/bosses/boss-seat.mjs:41 withBossSeat` | class-in-a-function mixin |
+| 312 | `scripts/story/story-mode-check.mjs:111 storyModeProblems` | |
+| 304 | `app/career/career.ts:422 createCareerStore` | the Merit ledger and career reducer in one closure |
+| 297 | `app/shell/companion-app.tsx:384 CompanionApp` | the router: 33 lazy pages, 19 effects, 60 imports |
+| 271 | `app/labs/design-lab.tsx:171 DesignLab` | internal route |
+| 258 | `engine/effects/effect-program.mjs:1016 choice` | |
+| 248 | `engine/game-base.mjs:1741 applyStructuredEffect` | still live for fighters' canonical cards |
+| 244 | `engine/game-base.mjs:1202 evaluateConditions` | |
+| 228 | `app/ladder/ladder-page.tsx:304 FieldTestPage` | Corporate Ladder page |
+| 228 | `app/collection/pack-ceremony.tsx:88 PackCeremony` | |
+| 210 | `app/play/play-setup.tsx:157 SetupView` | |
+| 189 | `engine/effects/effect-program.mjs:417 conditionsPass` | |
 
 Full list (102 rows) was produced by the AST script; it is cheap to regenerate (section 4.1 turns it into a check).
 
@@ -85,32 +85,32 @@ Full list (102 rows) was produced by the AST script; it is cheap to regenerate (
 
 | Where | How it runs |
 |---|---|
-| `engine/core.mjs:3369 Game.run({policy,maxSteps})` | the engine loop (simulators, replay, field-data, balance) |
-| `app/engine-session.ts:489 EngineSession.runToEnd(limit)` | the app loop with seat controllers |
-| `app/auto-runner.ts:42 playsToEnd` | wraps `runToEnd`, swallows faults, files the finished-away match |
-| `app/auto-battle-controls.ts:75 skipToResult` | `runToEnd` or `over` |
-| `app/quick-duel-table.tsx:422` | inline `runToEnd` in the mat component |
-| `app/saga-bout-play.ts:44 playToEnd`, `:52 playSagaBout`, `:107 quickFileSagaBout` | Story Mode's own loop, outcome and receipt |
-| `app/ladder-bout.ts:41 autoBattle` | Corporate Ladder: builds its own session, policy and reel |
-| `app/away-sim.ts:45 playReport` | Sparring Reports |
-| `app/sensei-review.ts:35`, `app/replay-code.ts:14`, `engine/card-trials.mjs:223` | hand-rolled `advanceAutomaticEvents` loops |
+| `engine/game-base.mjs:3369 Game.run({policy,maxSteps})` | the engine loop (simulators, replay, field-data, balance) |
+| `app/mat/engine-session.ts:489 EngineSession.runToEnd(limit)` | the app loop with seat controllers |
+| `app/mat/auto-runner.ts:42 playsToEnd` | wraps `runToEnd`, swallows faults, files the finished-away match |
+| `app/mat/auto-battle-controls.ts:75 skipToResult` | `runToEnd` or `over` |
+| `app/mat/match-table.tsx:422` | inline `runToEnd` in the mat component |
+| `app/story/story-bout-play.ts:44 playToEnd`, `:52 playSagaBout`, `:107 quickFileSagaBout` | Story Mode's own loop, outcome and receipt |
+| `app/ladder/ladder-bout.ts:41 autoBattle` | Corporate Ladder: builds its own session, policy and reel |
+| `app/career/away-sim.ts:45 playReport` | Sparring Reports |
+| `app/learn/sensei-review.ts:35`, `app/replay/replay-code.ts:14`, `engine/card-trials.mjs:223` | hand-rolled `advanceAutomaticEvents` loops |
 | `engine/replay.mjs:42`, `engine/story/sim.mjs:139 simBout` | replay loop; Story sim's abstract bout |
-| `scripts/field-data.mjs:59`, `scripts/simulate-modes.mjs:42`, `scripts/probes/difficulty-benchmark.mjs:40` | each picks its own policy and `maxSteps` (60k, 200k, default 100k) |
+| `scripts/measure/field-data.mjs:59`, `scripts/measure/simulate-modes.mjs:42`, `scripts/probes/difficulty-benchmark.mjs:40` | each picks its own policy and `maxSteps` (60k, 200k, default 100k) |
 
 Policies are built four different ways (`difficultyPolicy`, `coachedPolicy`, `autoStyleById`, `seatedPolicy`). This is
 exactly the owner's question "all auto play running from the same code"; the Clean Code pass must not do it
 separately (section 3, dependency D2).
 
 **B. Reward filing: one ledger, seven gates.** `careerStore.recordMatch(receipt)` is the real ledger
-(`app/career.ts:603`), but each caller builds a receipt and re-checks "is this a career?" on its own:
+(`app/career/career.ts:603`), but each caller builds a receipt and re-checks "is this a career?" on its own:
 `career-match.ts:96`, `field-test-page.tsx:407`, `use-auto-continue.ts:67`, `auto-continue.ts:89`,
 `quarterly-review-panel.tsx:135`, `saga-pay.ts:12`, `forge-ledger-record.ts:17`. Story Mode also has its own ledgers
-(`engine/story/ledger.mjs`, `app/saga-ledger.tsx`, `saga-receipt.tsx`), the Forge one (`forge-ledger*.ts`), the Ladder
-pays through Timesheet/PTO (`engine/timesheet.mjs`, `paid-time-off.mjs`), and Payroll has three helpers
-(`payroll-reveal.ts`, `payroll-combine.ts`, `merit-split.ts`). `engine/collection.mjs` credits Merit in two places
+(`engine/story/ledger.mjs`, `app/story/story-ledger.tsx`, `saga-receipt.tsx`), the Forge one (`forge-ledger*.ts`), the Ladder
+pays through Timesheet/PTO (`engine/economy/timesheet.mjs`, `paid-time-off.mjs`), and Payroll has three helpers
+(`payroll-reveal.ts`, `payroll-combine.ts`, `merit-split.ts`). `engine/economy/collection.mjs` credits Merit in two places
 (`:453`, `:762`).
 
-**C. Storage records: one adapter, forty-three parsers.** `app/save-store.ts` is "the one door every save goes
+**C. Storage records: one adapter, forty-three parsers.** `app/platform/save-store.ts` is "the one door every save goes
 through", but by its own header each module "keeps its own reducer, its own parsing and its own try/catch". 43 modules
 do `JSON.parse(storage.getItem(...))` by hand; 9 still touch `window.localStorage` directly
 (`story-mode-store`, `story-mode-status`, `forge-binder-store`, `forge-ledger-store`, `personnel`, `living-dojo`,
@@ -127,11 +127,11 @@ modules (`auto-reel`, `bout-reel*`, `live-reel`, `replay-reel`).
 
 - **Printing era in names.** After sp-retire there is one printing, yet "Second Printing" appears 782 times in 133
   files, `SP:` key literals in 18 files, and "First Printing" 203 times in 81 files (149 still after sp-retire 4c).
-  `engine/second-printing-game.mjs` *is* the game; `engine/core.mjs` is its base class. 26 test files are named
+  `engine/game.mjs` *is* the game; `engine/game-base.mjs` is its base class. 26 test files are named
   `second-printing-*`, three of them by work wave (`-combos-wave3`, `-combos-wave4`, `-locations-wave5`, `-wave6`).
-- **Feature versions in names.** `scripts/story-mode-v2-ledger.mjs`, `tests/story-mode-v2-ledger.test.mjs`,
-  `tests/story-v2-next.test.mjs`, `tests/story-m2a.test.mjs`, `tests/ladder-v2-run.test.mjs`,
-  `scripts/forge-v5-check.cjs`, `tests/forge-v5.test.mjs`, `scripts/preserve-old-review.mjs`.
+- **Feature versions in names.** `scripts/story/story-change-ledger.mjs`, `tests/story/story-change-ledger.test.mjs`,
+  `tests/story/story-space-info.test.mjs`, `tests/story/story-arc-one.test.mjs`, `tests/ladder/ladder-walk.test.mjs`,
+  `scripts/forge-v5-check.cjs`, `tests/forge/forge-poses.test.mjs`, `scripts/preserve-old-review.mjs`.
 - **One mode, three code names.** Story Mode is `saga-*` (34 modules, the live v2), `story-*` / `story-mode-*` (31
   modules, mostly the Classic boards the owner wants retired) and route `#campaigns/story`. The Corporate Ladder is
   `field-test*` (its pre-rename name) and `ladder-*`. Career/Personnel/Payroll/Timesheet overlap. A reader cannot
@@ -158,16 +158,16 @@ modules (`auto-reel`, `bout-reel*`, `live-reel`, `replay-reel`).
 
 ### 1.6 Circular imports (6 strongly-connected groups, static imports only)
 
-- `app/mat-view.ts` <-> `app/engine-session.ts` <-> `app/auto-battle-controls.ts`
-- `app/ladder-orders.ts` <-> `app/field-test.ts`
-- `app/avatar-catalog.ts` <-> `app/user-preferences.ts`
-- `app/pose-sequence.ts` <-> `app/fighter-sprites.ts`
+- `app/mat/mat-view.ts` <-> `app/mat/engine-session.ts` <-> `app/mat/auto-battle-controls.ts`
+- `app/ladder/ladder-orders.ts` <-> `app/ladder/ladder-run.ts`
+- `app/platform/avatar-catalog.ts` <-> `app/platform/user-preferences.ts`
+- `app/mat/pose-sequence.ts` <-> `app/mat/fighter-sprites.ts`
 - `engine/story/ledger.mjs` <-> `engine/story/saga.mjs`
 - `engine/story/spaces.mjs` <-> `board.mjs` <-> `effects.mjs`
 
 ### 1.7 Boundaries
 
-- **The app sees the engine as `any`.** `app/engine-modules.d.ts` is `declare module "*.mjs";` and `tsconfig`
+- **The app sees the engine as `any`.** `app/platform/engine-modules.d.ts` is `declare module "*.mjs";` and `tsconfig`
   includes only `src` and `app`, with `allowJs: false`. 48 app files import 41 distinct engine modules with no
   types, so an engine rename or signature change is caught only by tests. ("Wrap the boundary; code to the
   interface you wish you had.")
@@ -255,7 +255,7 @@ P5 Folder layout ───────────┘ one scripted move in the s
 | Area | Modules | Clean Code may touch | Waits for |
 |---|---|---|---|
 | Engine rules | `engine/core`, `second-printing-game`, `effect-program`, `combo-*`, `strike-*`, `status-service` | P0 tests, P4 splits | D1 |
-| Engine economy | `engine/collection.mjs`, `shop`, `card-stamps`, `opening-pack` | P4 split of `createEconomy` | nothing (low churn after M12 migration) |
+| Engine economy | `engine/economy/collection.mjs`, `shop`, `card-stamps`, `opening-pack` | P4 split of `createEconomy` | nothing (low churn after M12 migration) |
 | Engine story / run | `engine/story/*`, `engine/run/*` | cycle breaks only | D3 |
 | Mat + auto | `quick-duel-table`, `engine-session`, `mat-view`, `phone-mat`, `auto-*`, `live-bout*`, `bout-reel*` | nothing until | D2 |
 | Modes | `field-test*`, `ladder-*`, `saga-*`, `story-*`, `job-*`, `quarterly-*`, `case-*` | nothing until | D3 |
@@ -270,7 +270,7 @@ P5 Folder layout ───────────┘ one scripted move in the s
 1. Replace the hand-maintained test list with a glob: `node --experimental-strip-types --test "tests/**/*.test.mjs"`
    (Node 22 supports globs). Keep `workflow-check` asserting that every test file is picked up. This removes the
    single worst merge-conflict hotspot (`package.json`, 154 commits in 12 days).
-2. Add `scripts/code-health.mjs` (dependency-free, uses the TypeScript compiler already in devDependencies): file
+2. Add `scripts/check/code-health.mjs` (dependency-free, uses the TypeScript compiler already in devDependencies): file
    lines/bytes, function lengths, import cycles, unused exports, orphan files, direct `localStorage` use, swallowed
    catches, names matching `v[0-9]|wave[0-9]|m[0-9][a-z]|second-printing|first-printing|legacy|old|next`. It writes
    `docs/code-health-baseline.json`; `npm run health` fails only on *new* violations (ratchet). No ESLint dependency
@@ -422,7 +422,7 @@ waiting for D1-D5, not by the work.
 
 ## 7. Recommendations in priority order
 
-1. **Now:** test glob + `scripts/code-health.mjs` with a ratchet baseline + equivalence suite (P0). Cheap, conflict-free,
+1. **Now:** test glob + `scripts/check/code-health.mjs` with a ratchet baseline + equivalence suite (P0). Cheap, conflict-free,
    and it makes every later step safe.
 2. **Now:** `defineRecord` storage helper and migrate stores one per PR (platform area is quiet).
 3. **Now, behind a ~1 h freeze:** extract the route table out of `companion-app.tsx`; it cuts conflicts for every

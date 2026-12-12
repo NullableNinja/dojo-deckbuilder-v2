@@ -2,11 +2,11 @@
 // gets) and handed back (played out on Auto, receipt keeping the hand-played turns), each filed for Merit; and a whole
 // chapter board run on the auto policy (engine/story/sim.mjs).
 import "./base-roster-pin.mjs"; // first: pins the roster before any app module copies it
-import { autoReceipt, handBackReceipt, handBackSession, playToEnd, quickFileSagaBout, sagaBoutSession, takeOverSave } from "../../app/saga-bout-play.ts";
-import { EngineSession } from "../../app/engine-session.ts";
-import { withEdition } from "../../app/editions.ts";
+import { autoReceipt, handBackReceipt, handBackSession, playToEnd, quickFileSagaBout, sagaBoutSession, takeOverSave } from "../../app/story/story-bout-play.ts";
+import { EngineSession } from "../../app/mat/engine-session.ts";
+import { withEdition } from "../../app/play/editions.ts";
 import { simulateChapter } from "../../engine/story/sim.mjs";
-import { demoEnv } from "../story-fixtures.mjs";
+import { demoEnv } from "../helpers/story-fixtures.mjs";
 import { SEEDS, TABLE_SETTINGS, digestRunner, freshCareer, payMatch, receiptDigest, sessionDigest, stableHash } from "./harness.mjs";
 
 const TABLE = withEdition(TABLE_SETTINGS, "second-printing");

@@ -9,7 +9,7 @@
     "content/field-test.json (Ladder values)",
     "docs/story-mode-build-plan.md §3"
   ],
-  "notes": "Story Mode data (owner decisions 205-207). Read by app/story-mode-data.ts; checked by scripts/story-mode-check.mjs (npm run story:check). `draft: true` marks words the docs describe but do not give; the run never deals a draft item. Box deliveries: night_book (her diary), minutes (the official record), transcript (Clipwell's dictations, printed), stage_direction (what happens), spoken (a fighter or supporting cast speaking, with speakerId). Conditions (`when`, `requires`, `witnessOffer`) are data, evaluated by conditionMet() only.",
+  "notes": "Story Mode data (owner decisions 205-207). Read by app/story/classic-story-data.ts; checked by scripts/story/story-mode-check.mjs (npm run story:check). `draft: true` marks words the docs describe but do not give; the run never deals a draft item. Box deliveries: night_book (her diary), minutes (the official record), transcript (Clipwell's dictations, printed), stage_direction (what happens), spoken (a fighter or supporting cast speaking, with speakerId). Conditions (`when`, `requires`, `witnessOffer`) are data, evaluated by conditionMet() only.",
   "settings": {
     "defaultPath": "key",
     "defaultLength": "standard"

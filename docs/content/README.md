@@ -74,9 +74,9 @@ kinds or board spaces, and new house-rule variant kinds are engine rules: they g
 - `#drop-ins/<kind>` (package.json `imports`): `app/drop-ins/<kind>.ts` in the browser (`import.meta.glob`), and
   `scripts/drop-ins/<kind>.mjs` in node. Each kind is imported only by the feature that uses it, so drop-ins never load
   with the Home shell.
-- `scripts/content-check.mjs`: the check; `tests/content-drop-ins.test.mjs` drops a good and a broken file of every
+- `scripts/check/content-check.mjs`: the check; `tests/engine/content-drop-ins.test.mjs` drops a good and a broken file of every
   kind into a temporary folder (`PAPERFU_ADDITIONS_DIR`) and proves each is picked up, validated or rejected.
-- Cards and errata: `scripts/build-second-printing.mjs` reads `content/additions/cards/` after the published models, then
+- Cards and errata: `scripts/build/build-cards.mjs` reads `content/additions/cards/` after the published models, then
   lays `content/additions/errata/` over them (`modelsWithErrata`).
 - Fighters: `engine/content/fighter-import.mjs` (pure); `scripts/drop-ins/fighter-drops.mjs` feeds it to
-  `game:generate`, `game:check` and the card-effect registry; `scripts/import-fighters.mjs` writes the Personnel files.
+  `game:generate`, `game:check` and the card-effect registry; `scripts/build/import-fighters.mjs` writes the Personnel files.

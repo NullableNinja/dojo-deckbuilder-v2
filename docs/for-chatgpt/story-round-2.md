@@ -45,7 +45,7 @@ incidents, 5 encounters) exactly as they are.
 ### Batch 2: Act I strings that live in generated files (a copy sheet)
 
 `package.json`, `arcs/*.json`, `chapter.json`, `script.json`, `board.json` and the generated entries of
-`events/act-I.json` are **built by a script** (`npm run story:import` from `scripts/story-demo-plan.mjs`). A hand edit
+`events/act-I.json` are **built by a script** (`npm run story:import` from `scripts/story/story-demo-plan.mjs`). A hand edit
 to them fails the tests. So send these strings as **one copy sheet** named `act-one-invoices.copy.json`, keyed by id.
 It is a hand-back file, not a repository file: we apply it and rebuild.
 
@@ -116,7 +116,7 @@ send only the `text` of each beat, in the same order and the same number of beat
 ### Batch 3: the Classic arcs, one act at a time (later)
 
 The 41 fighters' Classic campaigns are being turned into v2 arcs (39 new arcs; Parry and Bento already have theirs)
-by a generator (`scripts/story-classic-plan.mjs`,
+by a generator (`scripts/story/story-classic-plan.mjs`,
 **not on main yet**). It writes invented placeholder copy marked `Draft:`. When an act lands, we send you its
 inventory and you rewrite that act's `Draft:` copy in the Batch 1 and Batch 2 formats, **one arc per message**. Do
 not start before we send the inventory: the ids and counts will change until then.
@@ -245,6 +245,6 @@ Perk: `{"id":"perk-thick-skin","name":"Thick Skin","text":"+4 max HP.","rarity":
 
 Desk Item: `{"id":"desk-orange-lid","name":"The orange lid","flavor":"Item logged: one orange lid, unclaimed.","tags":["domestic"],"effects":[{"kind":"maxHp","amount":3}]}`
 
-After each batch we run `npm run story:check`, `npm run story:check -- --sim 200`, `node scripts/story-import.mjs
---check`, `node scripts/check-story-campaigns.mjs` (when a campaign file changes), `npm test`, and a search for any
+After each batch we run `npm run story:check`, `npm run story:check -- --sim 200`, `node scripts/story/story-import.mjs
+--check`, `node scripts/story/check-story-campaigns.mjs` (when a campaign file changes), `npm test`, and a search for any
 leftover `Draft:` and for the reserved words.

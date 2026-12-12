@@ -1,7 +1,7 @@
 # Auto battle in a floating bout-reel pop-up: plan
 
 Status: **built** (Dec 11, branch `auto-reel`; see §10 for what changed while building). Builds on decision 249 (Auto battle and Take over on the real mat,
-`docs/auto-battle-plan.md`), decision 247 (every save through `app/save-store.ts`, listed in `app/save-manifest.ts`)
+`docs/auto-battle-plan.md`), decision 247 (every save through `app/platform/save-store.ts`, listed in `app/platform/save-manifest.ts`)
 and decision 250 (the Leave sheet, "Your match is waiting" on Home, HP words). The owner's request (Dec 11): *"I REALLY
 like that pop-up dialogue that you have for corporate ladder, and i'd love to see auto battle go out of the battle
 screen and open that up so that you can continue on with your other stuff and be able to resume right from that pop-up
@@ -134,32 +134,32 @@ Quarterly Review.
 
 ## 2. What exists today (the map)
 
-- **The seat controllers** (`engine/seat-control.mjs`, `app/engine-session.ts`): each owned seat is played by a person
+- **The seat controllers** (`engine/seat-control.mjs`, `app/mat/engine-session.ts`): each owned seat is played by a person
   or by an Auto style; `stepBots({ pace: "decision" })` makes one Auto decision or one computer step and stops at each
   visible beat; `runToEnd()` plays on at once; `allOnAuto()`, `turnSplit()`, `save()` / `restore()` with the control
   log. A policy never advances the RNG, so a match is setup + decisions, wherever it is played.
-- **The mat's Auto** (`app/auto-battle-controls.ts`, `app/auto-battle-ui.tsx`): `useAutoSeat` paces Auto with
+- **The mat's Auto** (`app/mat/auto-battle-controls.ts`, `app/mat/auto-battle-ui.tsx`): `useAutoSeat` paces Auto with
   `autoWait` (900 ms an Auto decision, 650 ms an opponent step, divided by 1× / 2× / 4×, never shorter than the beat on
   screen plus its gap), the AUTO button, the style sheet, the Take over bar, `LeaveMatSheet`, and the `AwayClock`
   (3-second grace) on `visibilitychange`.
-- **The mat's host** (`QuickDuelMat` in `app/quick-duel-table.tsx`) owns the `EngineSession` in React state and writes
+- **The mat's host** (`QuickDuelMat` in `app/mat/match-table.tsx`) owns the `EngineSession` in React state and writes
   its save to `ddb-engine-duel` after every move. On "Hand it to Auto and go", and on unmount with Auto holding the seat,
-  `handOffIfOnAuto` marks the save `unattended` and calls `finishSavedDuel` (`app/auto-runner.ts`): the bout is played
-  to its end at once and filed; the card's record goes to `auto-finished-v1` (`app/auto-finished.ts`).
-- **Filing** (`app/match-filing.ts`): `fileFinishedMatch(session)`, idempotent by result id (`matchId:decisions`) in
+  `handOffIfOnAuto` marks the save `unattended` and calls `finishSavedDuel` (`app/mat/auto-runner.ts`): the bout is played
+  to its end at once and filed; the card's record goes to `auto-finished-v1` (`app/mat/auto-finished.ts`).
+- **Filing** (`app/result/match-filing.ts`): `fileFinishedMatch(session)`, idempotent by result id (`matchId:decisions`) in
   memory and in `filed-matches-v1`.
-- **The shell** (`app/companion-app.tsx`): `AutoFinishedLane` (`app/auto-finished-card.tsx`) sits under the header on
+- **The shell** (`app/shell/companion-app.tsx`): `AutoFinishedLane` (`app/mat/auto-finished-card.tsx`) sits under the header on
   every page except Play, finishes a save left to Auto at boot (loading the runner only then), and shows the card. The
   page itself is the keyed `view-stage`; the header, the lane, the thumb bar and the toast stack live outside it and
   survive every route change.
-- **Play** (`app/playtest.tsx`) opens the mat with `"resume"` whenever `ddb-engine-duel` exists, or with a queued launch
-  (`app/launch-queue.ts`) or Play's own setup. Home's "Your match is waiting" (`app/saved-match.ts`) reads the same save
+- **Play** (`app/play/play-setup.tsx`) opens the mat with `"resume"` whenever `ddb-engine-duel` exists, or with a queued launch
+  (`app/play/launch-queue.ts`) or Play's own setup. Home's "Your match is waiting" (`app/mat/saved-match.ts`) reads the same save
   and already skips one marked `unattended`.
-- **The pop-up the owner likes** (`app/bout-reel-dialog.tsx`, `app/bout-reel.ts`): a modal `<dialog>` that plays beats
+- **The pop-up the owner likes** (`app/mat/bout-reel-dialog.tsx`, `app/mat/bout-reel.ts`): a modal `<dialog>` that plays beats
   built from a **finished** bout (strikes, promotions, the finish; each with both fighters' HP), with poses from
-  `app/fighter-sprites.ts`, damage pops, a caption, 2× speed and Skip, Paper Foley, reduced motion. The Corporate Ladder
-  (`app/field-test-page.tsx` `autoBattle`) plays the whole bout first, then opens the reel; Instant Replay and "Watch it
-  back" build the same beats from a save (`app/replay-reel.ts`, `app/auto-reel.tsx`).
+  `app/mat/fighter-sprites.ts`, damage pops, a caption, 2× speed and Skip, Paper Foley, reduced motion. The Corporate Ladder
+  (`app/ladder/ladder-page.tsx` `autoBattle`) plays the whole bout first, then opens the reel; Instant Replay and "Watch it
+  back" build the same beats from a save (`app/replay/replay-reel.ts`, `app/mat/auto-reel.tsx`).
 
 The gap: the reel only replays a finished bout, and the live session lives and dies with the mat.
 
@@ -169,7 +169,7 @@ The gap: the reel only replays a finished bout, and the live session lives and d
 
 ### 3.1 One live bout, held by the shell
 
-A new framework-free module, **`app/live-bout.ts`**, holds **the** live bout outside React: the same `EngineSession`
+A new framework-free module, **`app/mat/live-bout.ts`**, holds **the** live bout outside React: the same `EngineSession`
 object the mat was playing, its Auto style, the speed, whether the pop-up is open or small, the reel so far, and the
 filing once it ends. React reads it with `useSyncExternalStore` (`subscribe` / `snapshot`). There is at most one.
 
@@ -205,11 +205,11 @@ and after each step reads what happened from the session itself:
 
 - the new events (`game.events.slice(before)`) and both fighters' HP after the step (one snapshot per step: a step
   stops at each visible beat, so it holds at most one strike or promotion);
-- **`liveBeats(events, snapshot, start)`** in a new pure module **`app/live-reel.ts`** turns them into `ReelBeat`s with
+- **`liveBeats(events, snapshot, start)`** in a new pure module **`app/mat/live-reel.ts`** turns them into `ReelBeat`s with
   the existing `reelBeats({ …, ongoing: true })` (dropping its trailing `break`), so a strike in the pop-up looks exactly
   like a strike in the Ladder's reel;
 - a step with no strike (a purchase in Ascend, a Kata, a Defense, a Combo learned) gets a caption from the mat's own
-  fight log (`fightLogEntries(game, -1)` from `app/mat-view.ts`, so every fighter is named in the third person: "Gus
+  fight log (`fightLogEntries(game, -1)` from `app/mat/mat-view.ts`, so every fighter is named in the third person: "Gus
   buys Iron Palm at the Market."). A step with nothing to tell keeps the previous caption.
 
 When the match ends, the last beat is the reel's `finish` beat (winner and reason from the game). Because the reel only
@@ -230,7 +230,7 @@ wait after a step = max( autoWait({ speed, beatLeft: 0, gap: BEAT_GAP_MS, autoTo
 ```
 
 `beatMs` is the reel's own `BEAT_MS` (a strike 1050 ms at 1×, a promotion 900 ms), moved out of
-`app/bout-reel-dialog.tsx` into `app/bout-reel.ts` so the dialog and the pacer share one table. The speed is the mat's
+`app/mat/bout-reel-dialog.tsx` into `app/mat/bout-reel.ts` so the dialog and the pacer share one table. The speed is the mat's
 `auto-speed` setting (`readAutoSpeed` / `writeAutoSpeed`), so 4× on the mat is 4× in the pop-up and back. The reel's
 strike animation is scaled by the same speed (the dialog's `is-fast` becomes a `--reel-speed` custom property).
 **Skip to result** calls `skipToResult(session)` (= `runToEnd()`), then shows the finish beat.
@@ -273,12 +273,12 @@ requires `allOnAuto()`).
   the **One bout at a time** sheet before it builds its session: **Finish it now** (`liveBout.skip()`, which files it;
   then the new match starts and the pop-up keeps its result face), **Take it over** (the new launch is dropped, the
   live bout is claimed as in §3.4), or **Back** (the new launch is dropped, the pop-up stays). Kata Problems and friend
-  matches, which have their own mats in `app/playtest.tsx`, get the same sheet through one wrapper component placed
+  matches, which have their own mats in `app/play/play-setup.tsx`, get the same sheet through one wrapper component placed
   around their two mat elements (presentation only: no rules or contracts in `playtest.tsx` change).
 - **Play while a bout is live** opens Play's setup, not the mat: Play's opening check (`"resume"` when a duel save
-  exists) skips a save marked `reel` (one helper, `duelSaveToResume()`, in `app/saved-match.ts`). Home's "Your match is
+  exists) skips a save marked `reel` (one helper, `duelSaveToResume()`, in `app/mat/saved-match.ts`). Home's "Your match is
   waiting" skips it too, as it already skips an `unattended` one. The Daily Bout page's "a game is in progress" check
-  (`app/daily-bout-ui.tsx`) uses the same helper.
+  (`app/today/daily-bout-ui.tsx`) uses the same helper.
 - The Corporate Ladder's one-tap auto-battle and the Quarterly Review never touch the duel slot and are not "another
   match" here; their reel is modal and simply sits above the pop-up.
 
@@ -295,7 +295,7 @@ requires `allOnAuto()`).
   `AutoFinishedCard` content (`placement: "reel"`), opened from `auto-finished-v1` on any page but Play. One place shows
   a bout Auto finished, whether it finished in the pop-up, in a hidden tab or at boot. On the mat, the card over the
   arena is unchanged.
-- **Watch it back** plays `buildReel(saved)` (`app/replay-reel.ts`, with banter and calls) on the pop-up's own stage
+- **Watch it back** plays `buildReel(saved)` (`app/replay/replay-reel.ts`, with banter and calls) on the pop-up's own stage
   instead of opening a second, modal dialog.
 
 ### 3.8 Hidden tab, closed app, reload
@@ -314,8 +314,8 @@ The pop-up keeps today's rules (decision 249) through the same `AwayClock`:
   idempotent, so nothing is paid twice; a cross-tab lock is out of scope.
 
 The save gains one optional flag, written by the shell while it holds the bout: `SavedSession.reel?: true` (type only in
-`app/engine-session.ts`; the engine never reads it, like `unattended`). It lives in the existing `ddb-engine-duel`
-record, so `app/save-manifest.ts` needs no new name; the visit-only "small or open" choice is a new `visit` record,
+`app/mat/engine-session.ts`; the engine never reads it, like `unattended`). It lives in the existing `ddb-engine-duel`
+record, so `app/platform/save-manifest.ts` needs no new name; the visit-only "small or open" choice is a new `visit` record,
 `live-bout-view`, added to the manifest (decision 247).
 
 ### 3.9 Accessibility
@@ -333,7 +333,7 @@ record, so `app/save-manifest.ts` needs no new name; the visit-only "small or op
   to the pop-up ("Auto is playing your bout in the pop-up, Balanced style. Press Escape to make it small."), each new
   round with both HP, a Belt promotion, a fighter falling to Critical (once per fighter), the speed changing, and the
   result ("Won in round 7. 96 Merit filed."). The caption itself is not a live region in the pop-up (unlike the modal
-  reel), so a screen reader is not flooded. `liveAnnouncements` in `app/live-reel.ts` makes the list, and a test counts
+  reel), so a screen reader is not flooded. `liveAnnouncements` in `app/mat/live-reel.ts` makes the list, and a test counts
   them over whole bouts (at most rounds + promotions + 4).
 - **Targets.** Every control at least 44 × 44 px: minimise, the chip, the speed buttons, Skip, Take over, Watch on the
   mat, See the result, Watch it back, Done.
@@ -341,7 +341,7 @@ record, so `app/save-manifest.ts` needs no new name; the visit-only "small or op
   without sliding, HP bars change without a transition. Pace, speed and Skip still work.
 - **Sound** follows the player's Paper Foley settings and is quieter in the pop-up than in the modal reel (the player is
   doing something else). **Haptics:** a short guarded buzz only when the bout ends, never the only signal.
-- **Themes.** New colours are tokens in `app/globals.css` with light and dark values designed together: the chip's
+- **Themes.** New colours are tokens in `app/ui/globals.css` with light and dark values designed together: the chip's
   paper, the ink-blue AUTO tape, the dock shadow. Take over is ember, the speed and Skip are ghost paper, the result
   stamp is ink and brass. Never green (guard semantics only); the HP bars reuse the reel's existing health tokens and
   carry their word.
@@ -365,38 +365,38 @@ New:
 
 | File | What |
 |---|---|
-| `app/live-bout.ts` | The one live bout: adopt, release, claim, the pacer (injected clock), skip, speed, small / open, finish and file, the save's `reel` flag, the away clock; `subscribe` / `snapshot`. Framework-free. |
-| `app/live-reel.ts` | Pure: beats for a step (`liveBeats`), the caption for a step without a strike, the chip's words, the key-moment announcements, the "stage pair" for crowds. |
-| `app/bout-reel-stage.tsx` | The stage, pulled out of `app/bout-reel-dialog.tsx`: both fighters, poses, HP, pops, calls, caption. Used by the modal reel (unchanged on screen) and the pop-up. |
-| `app/live-bout-dock.tsx` | The pop-up, the chip, the result face and the One bout at a time sheet. Lazy-loaded by the shell only when a bout is live or a result waits. |
-| `app/live-bout.css` | Its layout, tokens only; reduced-motion rules. |
+| `app/mat/live-bout.ts` | The one live bout: adopt, release, claim, the pacer (injected clock), skip, speed, small / open, finish and file, the save's `reel` flag, the away clock; `subscribe` / `snapshot`. Framework-free. |
+| `app/mat/live-reel.ts` | Pure: beats for a step (`liveBeats`), the caption for a step without a strike, the chip's words, the key-moment announcements, the "stage pair" for crowds. |
+| `app/mat/bout-reel-stage.tsx` | The stage, pulled out of `app/mat/bout-reel-dialog.tsx`: both fighters, poses, HP, pops, calls, caption. Used by the modal reel (unchanged on screen) and the pop-up. |
+| `app/mat/live-bout-dock.tsx` | The pop-up, the chip, the result face and the One bout at a time sheet. Lazy-loaded by the shell only when a bout is live or a result waits. |
+| `app/mat/live-bout.css` | Its layout, tokens only; reduced-motion rules. |
 
 Changed:
 
 | File | Change |
 |---|---|
-| `app/quick-duel-table.tsx` | `QuickDuelMat`: hand-off and unmount adopt into the shell instead of finishing; `openingSession` claims a released bout; the One bout at a time sheet before a new start while a bout is live. |
-| `app/bout-reel-dialog.tsx`, `app/bout-reel.ts` | Use `BoutReelStage`; `BEAT_MS` moves to `bout-reel.ts`; speed as a custom property. No visible change. |
-| `app/auto-finished-card.tsx` | `AutoFinishedLane` becomes the pop-up's result face (shared `AutoFinishedCard`, `placement: "reel"`). |
-| `app/companion-app.tsx` | Mount the dock once, outside the keyed view stage; boot adoption of a `reel` save. |
-| `app/auto-battle-controls.ts` | `AUTO_WORDS` for the pop-up (Take over, Watch on the mat, One bout at a time…). |
-| `app/auto-runner.ts`, `app/auto-finished.ts` | `adoptableSave()` (a `reel` save not `unattended`); the finish path shared with the pop-up. |
-| `app/engine-session.ts` | `SavedSession.reel?: true` (type only). |
-| `app/saved-match.ts` | `duelSaveToResume()`: Play and Home skip a save playing in the pop-up. |
-| `app/playtest.tsx` | Two presentation-only lines: Play's opening check uses `duelSaveToResume()`, and the gate wrapper around the Kata and friend mats. No rules, engine calls or contracts change. |
-| `app/daily-bout-ui.tsx` | Its "game in progress" check uses `duelSaveToResume()`. |
-| `app/globals.css` | `--pf-dock-space` in `.site-frame`, `.pf-pinned-cta` and the phone toast stack; the dock tokens, light and dark. |
-| `app/save-manifest.ts` | `live-bout-view` (visit). |
+| `app/mat/match-table.tsx` | `QuickDuelMat`: hand-off and unmount adopt into the shell instead of finishing; `openingSession` claims a released bout; the One bout at a time sheet before a new start while a bout is live. |
+| `app/mat/bout-reel-dialog.tsx`, `app/mat/bout-reel.ts` | Use `BoutReelStage`; `BEAT_MS` moves to `bout-reel.ts`; speed as a custom property. No visible change. |
+| `app/mat/auto-finished-card.tsx` | `AutoFinishedLane` becomes the pop-up's result face (shared `AutoFinishedCard`, `placement: "reel"`). |
+| `app/shell/companion-app.tsx` | Mount the dock once, outside the keyed view stage; boot adoption of a `reel` save. |
+| `app/mat/auto-battle-controls.ts` | `AUTO_WORDS` for the pop-up (Take over, Watch on the mat, One bout at a time…). |
+| `app/mat/auto-runner.ts`, `app/mat/auto-finished.ts` | `adoptableSave()` (a `reel` save not `unattended`); the finish path shared with the pop-up. |
+| `app/mat/engine-session.ts` | `SavedSession.reel?: true` (type only). |
+| `app/mat/saved-match.ts` | `duelSaveToResume()`: Play and Home skip a save playing in the pop-up. |
+| `app/play/play-setup.tsx` | Two presentation-only lines: Play's opening check uses `duelSaveToResume()`, and the gate wrapper around the Kata and friend mats. No rules, engine calls or contracts change. |
+| `app/today/daily-bout-ui.tsx` | Its "game in progress" check uses `duelSaveToResume()`. |
+| `app/ui/globals.css` | `--pf-dock-space` in `.site-frame`, `.pf-pinned-cta` and the phone toast stack; the dock tokens, light and dark. |
+| `app/platform/save-manifest.ts` | `live-bout-view` (visit). |
 | `docs/auto-battle-plan.md` | A pointer from §3.7 to this plan. |
 
 Not touched: `engine/` (no rule, bot or session-contract change), card data, `app/story-*`, `app/card-forge*`,
-`app/field-test-page.tsx` (the Ladder keeps its own reel).
+`app/ladder/ladder-page.tsx` (the Ladder keeps its own reel).
 
 ---
 
 ## 5. Tests
 
-- **`tests/live-bout.test.mjs`** (Node, fake clock):
+- **`tests/mat/live-bout.test.mjs`** (Node, fake clock):
   - *Determinism:* a seeded match handed to Auto at decision *k* and adopted by the shell, paced with speed changes,
     small / open toggles and a hidden-under-3-s blip, ends with the same decisions, events and RNG state as a restored
     copy run with `runToEnd()`; the same with Skip at a random step.
@@ -407,7 +407,7 @@ Not touched: `engine/` (no rule, bot or session-contract change), card data, `ap
   - *One at a time:* a second `adoptLiveBout` is refused; "Finish it now" files the live bout before the new start.
   - *Reload:* a `reel` save that is `unattended` is finished at boot; one that is not is adopted again on Auto.
   - *Pace:* the wait after a strike is `max(floor, BEAT_MS / speed)`; after a non-visible step, the mat's floor.
-- **`tests/live-reel.test.mjs`:** beats per step match `reelBeats` of the whole bout (the same strikes, the same HP);
+- **`tests/mat/live-reel.test.mjs`:** beats per step match `reelBeats` of the whole bout (the same strikes, the same HP);
   captions name fighters in the third person; announcements stay within rounds + promotions + 4 per bout; the crowd
   stage pair comes from seats and exchanges, never IDs (a check over the source, as the engine tests do).
 - **`tests/saved-match.test.mjs`** (or `platform-ux`): Home and Play skip a `reel` save.
@@ -444,11 +444,11 @@ At **390 × 844, 360 × 780, 430 × 932, 820 × 1180 and 1360 × 900**, in **lig
 
 Each ends with `npm test` and `npm run build` green and a commit.
 
-1. **The stage and the live reel.** `app/bout-reel-stage.tsx` out of the dialog (the Ladder's and Instant Replay's reels
-   unchanged, checked in the browser), `BEAT_MS` shared, `app/live-reel.ts` with its tests.
-2. **The live bout store.** `app/live-bout.ts` with the pacer, adopt / release / claim, finish and file, the `reel`
+1. **The stage and the live reel.** `app/mat/bout-reel-stage.tsx` out of the dialog (the Ladder's and Instant Replay's reels
+   unchanged, checked in the browser), `BEAT_MS` shared, `app/mat/live-reel.ts` with its tests.
+2. **The live bout store.** `app/mat/live-bout.ts` with the pacer, adopt / release / claim, finish and file, the `reel`
    flag, the away clock; its tests. No UI.
-3. **The pop-up and the chip.** `app/live-bout-dock.tsx`, `app/live-bout.css`, tokens, `--pf-dock-space`; mounted by the
+3. **The pop-up and the chip.** `app/mat/live-bout-dock.tsx`, `app/mat/live-bout.css`, tokens, `--pf-dock-space`; mounted by the
    shell; the result face replaces the lane.
 4. **The mat's side.** Adopt on hand-off and on leaving; claim on Take over and Watch on the mat; the One bout at a time
    sheet; Play, Home and the Daily Bout skip a `reel` save.
@@ -487,19 +487,19 @@ Everything in §3 is on the branch, with these differences, each the simpler of 
 - **Watch it back** opens the Ladder's own modal reel (`AutoReelLayer`, with banter and the announcers' calls), as the
   finished card always did, instead of replaying on the pop-up's small stage. It is the dialog the owner asked for by
   name, so the result face sends you to it.
-- **The stage's words and poses** (`posesFor`, `captionFor`) moved into `app/bout-reel.ts`, which is pure, so Node tests
-  read them; `app/bout-reel-stage.tsx` holds one side of the stage (`ReelSide`), used by the modal reel and the pop-up.
-  The modal reel looks exactly as before. The HP words (Steady, Hurt, Critical) moved from `app/mat-parts.tsx` to
-  `app/hp-words.ts` for the same reason; the mat re-exports them.
-- **The shell loads the pop-up lazily** through `app/live-bout-mount.tsx`, which reads only the duel save and the waiting
-  result (no engine). The engine-backed pop-up (`app/live-bout-dock.tsx`) loads when a bout moves in
+- **The stage's words and poses** (`posesFor`, `captionFor`) moved into `app/mat/bout-reel.ts`, which is pure, so Node tests
+  read them; `app/mat/bout-reel-stage.tsx` holds one side of the stage (`ReelSide`), used by the modal reel and the pop-up.
+  The modal reel looks exactly as before. The HP words (Steady, Hurt, Critical) moved from `app/mat/mat-parts.tsx` to
+  `app/ui/hp-words.ts` for the same reason; the mat re-exports them.
+- **The shell loads the pop-up lazily** through `app/mat/live-bout-mount.tsx`, which reads only the duel save and the waiting
+  result (no engine). The engine-backed pop-up (`app/mat/live-bout-dock.tsx`) loads when a bout moves in
   (`LIVE_BOUT_EVENT`), when a save it was playing survives a reload, when a save left to Auto waits off Play, or when a
   result waits.
 - **Any engine mat on screen hides the pop-up** (`liveBout().matShown`, counted by `QuickDuelTable`), not only Play's
   Quick Duel mat: Kata Problems and friend matches too. The bout cannot be playing then anyway, because of One bout at a
   time.
-- **One bout at a time** is `OneBoutGate` (`app/live-bout-gate.tsx`): the Quick Duel mat wraps itself in it, and Play
-  wraps the Kata and friend mats in it (two presentation-only lines in `app/playtest.tsx`).
+- **One bout at a time** is `OneBoutGate` (`app/mat/live-bout-gate.tsx`): the Quick Duel mat wraps itself in it, and Play
+  wraps the Kata and friend mats in it (two presentation-only lines in `app/play/play-setup.tsx`).
 - **"Hand it to Auto and go"** goes to the mode's home when it has one (the Story Mode board, the Ladder), else Home
   (question 2's default). The bout moves to the pop-up when the mat unmounts, the same path as Back or another page, so
   the mat's own Auto timers are gone before the pop-up paces the session.
@@ -510,7 +510,7 @@ Everything in §3 is on the branch, with these differences, each the simpler of 
 
 - **Take over or Watch on the mat from Play's own setup page.** Play is already mounted there, and a navigation to the
   same page does not remount it, so the pop-up fires `LIVE_RETURN_EVENT` instead and Play opens the mat on the bout (one
-  more presentation-only listener in `app/playtest.tsx`, beside the launch listener).
+  more presentation-only listener in `app/play/play-setup.tsx`, beside the launch listener).
 - **`--pf-dock-space`** is measured from the dock's top down to the bottom bar's top (phones) or the window's bottom
   (wider screens), so the end of every page scrolls clear of the chip on desktop too, where the chip floats 22 px up.
 - **The Top button steps aside on phones while the pop-up is open** (it would otherwise float over the page above it);
@@ -545,11 +545,11 @@ picks the pop-up up on Auto, hidden 3 s or more finishes and files it and the re
 motion the stage is still and no node in the pop-up animates, and the live region spoke 15 times over a six-round bout
 (moved in, speed, rounds, promotions, Critical, result).
 
-Tests: `tests/live-bout.test.mjs` (the same session decision for decision with speed changes, small / open and a
+Tests: `tests/mat/live-bout.test.mjs` (the same session decision for decision with speed changes, small / open and a
 hidden blip; Skip; the beats are the session's own events; Take over and Watch on the mat hand back the very object
 at the exact decision with one control entry; filing once against a second finish, a boot finish and the mat; hidden
 3 s finishes and files once; one bout at a time; a match a person must play is never adopted; reload picks a `reel` save
 up on Auto and shows the result of an unattended one; pace; crowds chosen from seats, never IDs) and
-`tests/live-reel.test.mjs` (every strike once, in order, with the game's damage; a step's last beat carries the real
+`tests/mat/live-reel.test.mjs` (every strike once, in order, with the game's damage; a step's last beat carries the real
 HP; key moments only, within rounds + promotions + 4 over whole bouts, in the third person; the chip's name).
 

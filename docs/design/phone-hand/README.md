@@ -30,4 +30,4 @@ Three hand layouts on the real phone mat with real Second Printing cards. **Buil
 - The card that stands up by default is the one picked, else the one Auto is about to play, else the first playable card, else the first that is not Junk.
 - Still open: a name strip on the cards behind, so an 8-card hand reads at a glance.
 
-The layout maths is in `app/hand-layouts.ts` (tested in `tests/hand-layouts.test.mjs`).
+The layout maths is in `app/mat/hand-layouts.ts` (tested in `tests/mat/hand-layouts.test.mjs`).

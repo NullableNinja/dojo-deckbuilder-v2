@@ -162,7 +162,7 @@ keyboard and screen-reader support, and checkpoints that never lose the story.
 
 **Baseline: 0.** Story Mode has no auto-battle, no reel and no take-over; every chapter, Carbon, Senior Carbon and act
 elite is played by hand on the full mat (`d-light-ch-02-mat.png`, `d-dark-fight-02.png`). The Corporate Ladder has an
-auto-battle and a bout reel (`app/field-test-page.tsx` `autoBattle`, `app/bout-reel-dialog.tsx`), and the Quarterly
+auto-battle and a bout reel (`app/ladder/ladder-page.tsx` `autoBattle`, `app/mat/bout-reel-dialog.tsx`), and the Quarterly
 Review a watched, coached auto-battle (`app/quarterly-review*.ts(x)`), but neither offers taking over mid-bout and
 Story Mode uses neither.
 

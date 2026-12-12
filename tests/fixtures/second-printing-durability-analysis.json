@@ -19,7 +19,7 @@
   },
   "exportedApi": {
     "version": 1,
-    "module": "engine/paper-fu-durability.mjs",
+    "module": "engine/durability.mjs",
     "exports": {
       "DURABILITY_RULES": "Frozen initial condition, quality wear, zones and timing contract.",
       "DURABILITY_API": "Export signatures and parent integration responsibilities.",
@@ -71,7 +71,7 @@
     "variance": "E[T^2]=sum(k=1..ceil(100/wear),(2*k-1)*S(k-1)); Var[T]=E[T^2]-E[T]^2.",
     "quantiles": "Smallest integer k with P(T<=k)>=p; p10/p25/p50/p75/p90/p95/p99.",
     "monteCarlo": "100000 item lifetimes per quality by default, using createDurabilityState and settleDurabilityUse. One d100 draw per resolved use, including forced zero-condition breaks.",
-    "reproduction": "Import buildDurabilityAnalysis from engine/paper-fu-durability.mjs; JSON.stringify(buildDurabilityAnalysis({trials:100000,seed:20261202}),null,2) + '\\n'. No timestamp or ambient randomness.",
+    "reproduction": "Import buildDurabilityAnalysis from engine/durability.mjs; JSON.stringify(buildDurabilityAnalysis({trials:100000,seed:20261202}),null,2) + '\\n'. No timestamp or ambient randomness.",
     "trialsPerQuality": 100000,
     "seedPerQuality": 20261202
   },

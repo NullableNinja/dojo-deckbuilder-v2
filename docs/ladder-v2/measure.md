@@ -1,8 +1,8 @@
 # Corporate Ladder v2: difficulty measure
 
-`npm run ladder:measure` (`scripts/ladder-measure.mjs`) plays whole Ladder runs on the **real app model**, not a
-separate simulator: `app/auto-continue.ts` `chainStep` asks `app/ladder-orders.ts` `decide` for every step and makes it
-with `applyStep`, and every bout (grudge matches included) is played on the engine by `app/ladder-bout.ts`
+`npm run ladder:measure` (`scripts/measure/ladder-measure.mjs`) plays whole Ladder runs on the **real app model**, not a
+separate simulator: `app/mat/auto-continue.ts` `chainStep` asks `app/ladder/ladder-orders.ts` `decide` for every step and makes it
+with `applyStep`, and every bout (grudge matches included) is played on the engine by `app/ladder/ladder-bout.ts`
 `autoBattle`, the function auto-continue uses in the browser. Runs are spread over worker threads.
 
 > **Superseded numbers (Dec 12, branch `ladder-balance`).** After the Second Printing cut-over (decisions 324-325) this
@@ -55,8 +55,8 @@ columns after (seed 1): Max HP at end 57.7 / 55.5 / 58.1, buys 6.8 / 6.4 / 7.3, 
 ### Why Defensive lost early, and the fix
 
 Defensive used the same Market weights (`guard` 3, `equipment` 3) in two places on the Ladder: its bouts' in-match
-Market (`engine/difficulty.mjs` weighted Market) and Standing Orders' card values for finds, the Supply Closet, vending
-and the merchant (`app/ladder-orders.ts` `styleCardScore`). Measured on defensive, 90 runs, seed 1, old floors:
+Market (`engine/bots/difficulty.mjs` weighted Market) and Standing Orders' card values for finds, the Supply Closet, vending
+and the merchant (`app/ladder/ladder-orders.ts` `styleCardScore`). Measured on defensive, 90 runs, seed 1, old floors:
 
 | Defensive variant | Pass |
 |---|---|
@@ -69,7 +69,7 @@ and the merchant (`app/ladder-orders.ts` `styleCardScore`). Measured on defensiv
 Every point of `guard` weight cost runs: a Ladder deck that keeps buying Guard cards stops dealing damage, bouts run
 long and the chip damage carries from bout to bout. Blocking (`defendFrom` 1) is not the problem. The fix is data:
 `content/auto-styles.json` styles may carry `ladderHabits`, laid over their habits on the Corporate Ladder only
-(`app/auto-styles.ts` `ladderHabitsOf`, read by `app/ladder-bout.ts` for your seat and by `app/ladder-orders.ts`
+(`app/mat/auto-styles.ts` `ladderHabitsOf`, read by `app/ladder/ladder-bout.ts` for your seat and by `app/ladder/ladder-orders.ts`
 `styleCardScore`; validated with the habits in `engine/seat-control.mjs`). Defensive's are
 `{ "marketWeights": { "guard": 1, "equipment": 3 } }`: armour first, guard light. Off the Ladder nothing changes, so
 `npm run auto:styles` reads the same as before (it fails 7 of 44 checks on combo-hunter and offensive both before and
@@ -155,7 +155,7 @@ How the knobs behaved:
 
 ## Re-measured on main's Speed/Tempo rule (ladder-tune after merging origin/main dda16314)
 
-90 runs per style, `node --experimental-strip-types scripts/ladder-measure.mjs --runs=90 --seed=N`.
+90 runs per style, `node --experimental-strip-types scripts/measure/ladder-measure.mjs --runs=90 --seed=N`.
 
 | Style | Seed 1 pass (lost F1-F7) | Seed 2 pass (lost F1-F7) | Pooled 180 |
 |---|---|---|---|

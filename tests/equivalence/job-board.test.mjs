@@ -1,16 +1,16 @@
 // Equivalence digests: Job Board dispatch (due to be deleted; digested so its removal is a known change). Each of a
-// day's contracts is sent a crew and played out with the computer on both seats, as app/job-dispatch-panel.tsx's
+// day's contracts is sent a crew and played out with the computer on both seats, as app/today/job-dispatch-panel.tsx's
 // sendCrew does (Master for the crew, the contract's difficulty for the opponents), then paid (applyJobBoard).
 import "./base-roster-pin.mjs"; // first: pins the roster before any app module copies it
-import { boardFor } from "../../app/job-board.ts";
-import { planDispatch, teamFor } from "../../app/job-dispatch.ts";
-import { withEdition } from "../../app/editions.ts";
-import { EngineSession } from "../../app/engine-session.ts";
-import { difficultyPolicy } from "../../engine/difficulty.mjs";
+import { boardFor } from "../../app/today/job-board.ts";
+import { planDispatch, teamFor } from "../../app/today/job-dispatch.ts";
+import { withEdition } from "../../app/play/editions.ts";
+import { EngineSession } from "../../app/mat/engine-session.ts";
+import { difficultyPolicy } from "../../engine/bots/difficulty.mjs";
 import { AT, DAY, TABLE_SETTINGS, digestRunner, economy, freshCareer, receiptDigest, sessionDigest } from "./harness.mjs";
 
 // The panel's matchTable("dispatch", ...) on a device with no Forge Five and no upgrades: the Second Printing table.
-// (app/match-edition.ts imports without extensions, so Node cannot load it.)
+// (app/result/match-edition.ts imports without extensions, so Node cannot load it.)
 const TABLE = withEdition(TABLE_SETTINGS, "second-printing");
 const CREWS = [["DDB-CHR-CORE-020"], ["DDB-CHR-CORE-020", "DDB-CHR-CORE-021"], ["DDB-CHR-CORE-020", "DDB-CHR-CORE-021", "DDB-CHR-CORE-022"]];
 const TIES = [{ a: "DDB-CHR-CORE-020", b: "DDB-CHR-CORE-021", type: "ally" }];

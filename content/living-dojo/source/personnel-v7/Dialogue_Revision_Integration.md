@@ -14,13 +14,13 @@ The entire corpus passed structural checks; this is not a claim that all 4,100 i
 
 1. Verify the assigned repository, branch and current HEAD. Work on a review branch. Do not replace newer lore or unrelated code.
 2. Locate `redesign/reference-inputs/2026-12-02/personnel-v6/roster.json`. Run the included `tools/apply_dialogue_revision.py` against it with the edit ledger; it performs conflict detection, updates every identical copy of an edited record, and writes a separate revised roster. Resolve conflicts editorially; never force a mismatch.
-3. Review the revised source diff and replace the assigned canonical source with the reviewed output. Run `node scripts/project-living-dojo.mjs` in the game repository. That script reads the canonical roster and writes `app/data/living-dojo/{fighters,voices,index,archive}`. Do not hand-edit generated projections.
+3. Review the revised source diff and replace the assigned canonical source with the reviewed output. Run `node scripts/probes/project-living-dojo.mjs` in the game repository. That script reads the canonical roster and writes `app/data/living-dojo/{fighters,voices,index,archive}`. Do not hand-edit generated projections.
 4. Apply the independent runtime change below. The data revision alone does not remove the selector's fallback behavior.
 5. Run actual repo tests, including the banter, living-dojo and fighter-voices suites and a real browser session. Review at least one rivalry, one ally, one pair with no relationship, a mirror match, a junior matchup, a boss bout, a campaign victory and a retry. Check speaker attribution with fighters swapped left/right. Confirm save/reward/progression behavior is unchanged.
 
 ## Runtime coherence change (proposed; not applied to repository)
 
-Relevant sources: `app/banter.ts` (`selectPreMatch`), `app/banter-runtime.ts` (`useFaceOffBanter`), `app/face-off.tsx`, `app/fighter-voices.ts`, `app/story-runner.tsx`, and `scripts/project-living-dojo.mjs`.
+Relevant sources: `app/mat/banter.ts` (`selectPreMatch`), `app/mat/banter-runtime.ts` (`useFaceOffBanter`), `app/mat/face-off.tsx`, `app/mat/fighter-voices.ts`, `app/story-runner.tsx`, and `scripts/probes/project-living-dojo.mjs`.
 
 Observed: `selectPreMatch` correctly chooses whole exact-pair authored conversations first. When no eligible conversation is chosen, it can independently select left and right lines. `face-off.tsx` displays these lines simultaneously, without identifying them as independently selected. On a reactive fallback, one fighter can refer to history while the other selects a disconnected taunt. On legacy named rivalries, returning lines in seat order can reverse the setup and reply. The legacy `faceOff` fallback also selects separate generic lines. A complete authored exchange is a different data type from a standalone statement.
 

@@ -2,7 +2,7 @@
 
 Design study for Tommy's Dec 11 question: *"several of the pages are MANY pages long to look at in a phone… what can we do to trim down the pages… scrolling right/left will come in handy, we can play up the file folder thing."*
 
-This is a proposal, not a build. No repository was edited. The prototypes are static HTML using the real Paper-Fu tokens: `proto/tokens.css` is a verbatim copy of the `@layer tokens` block in `app/globals.css`. The measurements come from `audit.md` (origin/main 8f15b65e). origin/main has since moved to 7c0d1a12, which does not change the conclusions.
+This is a proposal, not a build. No repository was edited. The prototypes are static HTML using the real Paper-Fu tokens: `proto/tokens.css` is a verbatim copy of the `@layer tokens` block in `app/ui/globals.css`. The measurements come from `audit.md` (origin/main 8f15b65e). origin/main has since moved to 7c0d1a12, which does not change the conclusions.
 
 **Open:** `proto/index.html` links every prototype. Add `?theme=dark` or `?theme=light` to any page. Screenshots are in `proto/shots/`: 54 states at 390×844, each in light and dark.
 
@@ -34,7 +34,7 @@ Three causes account for nearly all of today's length, and the system answers ea
 
 ## 2. Part one: folder-tab paging (the existing pager, phone variant)
 
-Each long page becomes **one manila folder with labelled index tabs**. There is one topic per tab. You swipe the folder left or right, or tap a tab. This is not a new component: it is `app/page-tabs.tsx` and `app/pager-swipe.ts`, already used by Settings, Quick Start, the Fundamentals, Cases, Forge and the Backstory. Every page that already uses them is under 3.5 screens today. The prototype (`proto/pf.js`, folder section) copies their numbers and rules exactly: 50px swipe or a 20px flick at 0.5px/ms, 1.5× sideways bias, a 24px edge dead-zone for iOS back, arrow, Home and End keys, focus moving to the new panel, a polite live announcement, and no slide under reduced motion.
+Each long page becomes **one manila folder with labelled index tabs**. There is one topic per tab. You swipe the folder left or right, or tap a tab. This is not a new component: it is `app/ui/page-tabs.tsx` and `app/ui/pager-swipe.ts`, already used by Settings, Quick Start, the Fundamentals, Cases, Forge and the Backstory. Every page that already uses them is under 3.5 screens today. The prototype (`proto/pf.js`, folder section) copies their numbers and rules exactly: 50px swipe or a 20px flick at 0.5px/ms, 1.5× sideways bias, a 24px edge dead-zone for iOS back, arrow, Home and End keys, focus moving to the new panel, a polite live announcement, and no slide under reduced motion.
 
 ### Anatomy (phone)
 
@@ -91,7 +91,7 @@ Every tab opens on **the one thing you need**, a paper sheet clipped into the fo
 
 ### Sheet rules
 
-- Use a native `<dialog>` through `app/modal-dialog.ts` (`openModal`, `useModalDialog`), which already has a fallback for old phones. That gives focus trapping, Escape, a scrim tap to close, and focus returned to the opener.
+- Use a native `<dialog>` through `app/ui/modal-dialog.ts` (`openModal`, `useModalDialog`), which already has a fallback for old phones. That gives focus trapping, Escape, a scrim tap to close, and focus returned to the opener.
 - Height is at most **86dvh** (`--ph-sheet-max`), so the page stays visible above it and the player knows where they are. A grab handle and a 44px ✕ sit in the head; only the body scrolls (`overscroll-behavior: contain`), and an optional foot holds the primary action ("Play as Auntie Parry", "Copy link", "Done").
 - A sheet has an address when it is worth sharing (`#manual/rewards/merit`); otherwise it does not.
 - A sheet never opens a sheet. A link inside a sheet goes to its tab and closes the sheet.
@@ -136,7 +136,7 @@ The Manual is presentation over data. Glossary, house-rule and ruling text stays
 ### Search
 
 - One box at the top (≤ 0.5 screen) searches **all six tabs**: term, alias, gist and meaning. Results show the tab they come from. "Merit" finds 3 entries (it cannot be found anywhere today).
-- `app/search.ts` gets a `manual` result type so the site-wide search (`#search`) finds Merit, Momentum and Durability too.
+- `app/shell/search.ts` gets a `manual` result type so the site-wide search (`#search`) finds Merit, Momentum and Durability too.
 
 ### "Tempo" is three things
 
@@ -152,7 +152,7 @@ Any defined word anywhere (pages, card text, the mat, the Bulletin) can be a **t
 | T2 | A slip shows the **gist only**, at most two lines. The full meaning is one tap further (the prototype's first Durability slip showed the whole 9-line rule; it now shows the gist) |
 | T3 | A slip is **not modal**. On the mat the match keeps running behind it, and a tap elsewhere closes it. Escape closes it and returns focus to the word |
 | T4 | A term is a `<button>`: keyboard reachable, Enter opens, 44px invisible tap pad (no layout shift). The colour is never the only cue: the underline is dotted, not just tinted |
-| T5 | On desktop, hover opens the same slip after a delay. This is the existing **Full Rules hovercard** (`app/rules-reader.tsx`, `HOVERCARD_*`) generalised to every Manual entry, with economy and mat terms included |
+| T5 | On desktop, hover opens the same slip after a delay. This is the existing **Full Rules hovercard** (`app/learn/rules-reader.tsx`, `HOVERCARD_*`) generalised to every Manual entry, with economy and mat terms included |
 | T6 | The slip positions itself above or below the word, never under the fixed thumb bar or header |
 
 The prototype shows this on the mat (Momentum, Focus, Tempo style) and on the Card Library (Durability, Second Printing): `proto/slips.html`.
@@ -274,7 +274,7 @@ Use **one** component everywhere a fighter is picked: a sideways strip of portra
 6. **The roster strip**, the career stamp, the one-line footer, and the toast change.
 7. Turn the budget test from reporting to failing.
 
-Every step is presentation-only. Card IDs, effects, rules data, engine and `app/playtest.tsx` contracts are untouched. New copy is drafted, not shipped, until approved.
+Every step is presentation-only. Card IDs, effects, rules data, engine and `app/play/play-setup.tsx` contracts are untouched. New copy is drafted, not shipped, until approved.
 
 ## 10. Questions for Tommy
 

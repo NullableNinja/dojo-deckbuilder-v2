@@ -12,18 +12,18 @@ Short answer: yes, remove Dispatch. Everything it offers already exists elsewher
 
 | Piece | Where | What it does |
 |---|---|---|
-| Board | `app/job-board.ts` (121 lines), `content/job-board.json` | 51 contracts (21 Routine, 19 Standard, 11 Hazardous). One is gated on a Story World Change (`requires.worldFlag`). Each local day posts 3–5 from a seeded shuffle, the same for everyone. All are posted before any repeats, and none is posted two days running. |
+| Board | `app/today/job-board.ts` (121 lines), `content/job-board.json` | 51 contracts (21 Routine, 19 Standard, 11 Hazardous). One is gated on a Story World Change (`requires.worldFlag`). Each local day posts 3–5 from a seeded shuffle, the same for everyone. All are posted before any repeats, and none is posted two days running. |
 | Contract | `contractSetup()` | A Quick Duel: your fighter against `opponent`, posted by `client`. Tier sets the bot difficulty (student / certified / master). The `twist` is an engine position (HP, Focus, Equipment) only, so it fits the one-engine rule. |
-| Page | `app/job-board-page.tsx` (127), `job-board.css` (67) | Hero, a "Taking jobs as" picker, one paper card per contract (brief, target, terms, fee, Take the job), the Dispatch drawer, and Contract records (punch card, ledger). |
-| Settlement | `app/job-settle.ts`, `app/job-verdict.tsx`, `app/match-kind-filers.ts` | A win files a completion and pays the tier fee once per contract per day (receipt `contract:<day>:<id>`): 40 / 70 / 110 Merit, plus a Stub on Hazardous. The bout also pays as a normal match. Ten wins fill a punch card (currently 5 Booster Tickets, a placeholder). There are two settle paths (the mat filer and the verdict's own fallback). |
-| Progress | `app/job-progress.ts`, save key `paper-fu-job-board-v1` (record `version: 2`) | Completions (day, contract, client, fighters, `dispatched?`), plus `dispatches[]` stored alongside them. The tallies drive the punch card, the ledger (10 contracts gives the title Odd Jobs; 50 gives The Fixer title and card back, `app/cosmetics.ts`), client trust (3 jobs for a client open their confidential Personnel record) and Personnel's "Jobs done". |
+| Page | `app/today/job-board-page.tsx` (127), `job-board.css` (67) | Hero, a "Taking jobs as" picker, one paper card per contract (brief, target, terms, fee, Take the job), the Dispatch drawer, and Contract records (punch card, ledger). |
+| Settlement | `app/today/job-settle.ts`, `app/today/job-verdict.tsx`, `app/result/match-kind-filers.ts` | A win files a completion and pays the tier fee once per contract per day (receipt `contract:<day>:<id>`): 40 / 70 / 110 Merit, plus a Stub on Hazardous. The bout also pays as a normal match. Ten wins fill a punch card (currently 5 Booster Tickets, a placeholder). There are two settle paths (the mat filer and the verdict's own fallback). |
+| Progress | `app/today/job-progress.ts`, save key `paper-fu-job-board-v1` (record `version: 2`) | Completions (day, contract, client, fighters, `dispatched?`), plus `dispatches[]` stored alongside them. The tallies drive the punch card, the ledger (10 contracts gives the title Odd Jobs; 50 gives The Fixer title and card back, `app/collection/cosmetics.ts`), client trust (3 jobs for a client open their confidential Personnel record) and Personnel's "Jobs done". |
 | Unlock / nav | `content/packs.json` levelTrack (Clearance Level 8), `content/modes.json`, `site-navigation.ts` Today hub, `today-checklist.tsx`, `mobile-dojo-home.tsx`, Play's "Or jump to" row | |
 
 Usage flow: Today hub or Home checklist → `#jobs` → pick a fighter → Take the job → the mat (Quick Duel; `OFFERS_AUTO`, so the player can hand the seat to Auto, watch and take over) → result screen with the client's verdict and one folded receipt (decision 306) → back to the board.
 
 ## 2. How "Dispatch a team" works (decisions 162 and 164)
 
-`app/job-dispatch.ts` (130) and `app/job-dispatch-panel.tsx` (115):
+`app/today/job-dispatch.ts` (130) and `app/today/job-dispatch-panel.tsx` (115):
 
 1. On any contract not yet done today, "Send a crew instead" lets you pick 1–3 owned fighters (not the client or the opponent).
 2. One fighter plays a Quick Duel. Three play a Tag Team against the opponent plus two seeded fighters. With two, the client joins as the third.
@@ -38,14 +38,14 @@ Usage flow: Today hub or Home checklist → `#jobs` → pick a fighter → Take 
 | Need Dispatch meets | Already served by | Notes |
 |---|---|---|
 | "I'm busy, let the computer fight this contract" | **Mat Auto on the contract bout itself** (`OFFERS_AUTO`, the decision 91/98 pop-up, watch / take over / skip) | The contract bout already offers Auto. Dispatch is a second, worse Auto for the same fight: it can't be watched or taken over, and has no reel. |
-| "Send fighters off and come back to a report" | **Offline sparring** ("Before you go" → "While you were out", `app/away-sim.ts`, Timesheet source `offline`) | The same fantasy, and this one is wired into the Timesheet and the Clearance weights. |
+| "Send fighters off and come back to a report" | **Offline sparring** ("Before you go" → "While you were out", `app/career/away-sim.ts`, Timesheet source `offline`) | The same fantasy, and this one is wired into the Timesheet and the Clearance weights. |
 | Merit from auto-played bouts | **Ladder auto-battle and auto-continue** (Timesheet `ladder-auto`, `auto-continue`) and **Story Auto** (exempt by design, finite) | Each of these is metered on purpose. |
 | Idle income | **Paid Time Off** (10 Merit an hour, bank 720) | |
 | A team fight | Tag Team, Case Files, Boss Blitz | |
 
 ### Problems with Dispatch beyond the duplication
 
-1. **It leaks Merit into the level.** `applyJobBoard()` (`engine/collection.mjs` 1091) files the fee through `grantOnce` with no `counted` field, so `tally()` counts it at full weight toward Clearance. It is also never charged to the Timesheet. A dispatched Hazardous contract moves the level by 55 Merit with zero decisions. That is more than a watched Auto bout, and against decision 268 ("playing yourself drives the level"). The same leak applies to the fee on a contract fought entirely on mat Auto: the bout is scaled by `autoPlay`, but the fee is not.
+1. **It leaks Merit into the level.** `applyJobBoard()` (`engine/economy/collection.mjs` 1091) files the fee through `grantOnce` with no `counted` field, so `tally()` counts it at full weight toward Clearance. It is also never charged to the Timesheet. A dispatched Hazardous contract moves the level by 55 Merit with zero decisions. That is more than a watched Auto bout, and against decision 268 ("playing yourself drives the level"). The same leak applies to the fee on a contract fought entirely on mat Auto: the bout is scaled by `autoPlay`, but the fee is not.
 2. **It is a bespoke auto runner.** It has its own loop and its own copy of `seatPolicy`, which is pasted three times (`job-dispatch-panel.tsx`, `away-sim.ts`, `ladder-bout.ts`). It also has its own FNV `seedOf`/`rngFor` (copied in `job-board.ts` and `job-dispatch.ts`). It runs on the main thread, where sparring uses a worker. This works against the owner's ask that "all auto play [runs] from the same code".
 3. **Rules live in the app.** Synergy and field kits are game rules computed outside `engine/` and canonical JSON (AGENTS.md one-engine rule). Kits are the only place loaner cards exist.
 4. **Collateral complexity.** The "away" lockout leaks into Play (`playtest.tsx`, a behavior-sensitive file), the Today checklist and the save record. `dispatchMinutes` and `dispatchShare` sit in two content files and a schema, and the edition policy has a `dispatch` table. Six tests cover it.
@@ -131,9 +131,9 @@ Gate every phase on `npm run build`, `npm test`, the Second Printing fingerprint
 
 ## 6. Risks
 
-- **Economy:** closing the fee leak and removing Dispatch lowers the Merit that counts toward Clearance for Auto-heavy play. Re-run `scripts/progression-measure.mjs`, and check it against the Corporate Ladder balance study running in parallel and decision 268's curve.
+- **Economy:** closing the fee leak and removing Dispatch lowers the Merit that counts toward Clearance for Auto-heavy play. Re-run `scripts/measure/progression-measure.mjs`, and check it against the Corporate Ladder balance study running in parallel and decision 268's curve.
 - **Migration:** in-flight or uncollected wins must be paid exactly once. Rely on `grantOnce` receipt ids and test it.
-- **`app/playtest.tsx` is behavior-sensitive.** The change only removes the away filter, so the roster can only grow. Keep it a pure deletion.
+- **`app/play/play-setup.tsx` is behavior-sensitive.** The change only removes the away filter, so the roster can only grow. Keep it a pure deletion.
 - **Banking or reroll could break "everyone sees the same board".** This is acceptable because the base board stays seeded, and the owner is the only player.
 - **Bonus clauses** must stay generic: no checks on card IDs or names, judged from engine events.
 

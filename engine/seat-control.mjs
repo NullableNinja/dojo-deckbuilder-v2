@@ -9,7 +9,7 @@
  * Switching controller is bookkeeping only: it appends to a control log and never touches the game or its RNG, so a
  * match is still setup + decisions, and the log only says who made each decision. Framework-free and deterministic.
  */
-import { coachedPolicy } from "./difficulty.mjs";
+import { coachedPolicy } from "./bots/difficulty.mjs";
 
 export const PERSON = Object.freeze({ kind: "person" });
 export const COMPUTER = Object.freeze({ kind: "computer" });
@@ -62,7 +62,7 @@ export function validateAutoStyles(data) {
     if (!["attack", "guard", "focus"].every((key) => Number.isInteger(gauges[key]) && gauges[key] >= 1 && gauges[key] <= 3)) errors.push(`${label}: gauges attack, guard and focus must be 1–3`);
     try { coachedPolicy(data.base, style?.habits ?? {}); } catch (error) { errors.push(`${label}: ${error.message}`); }
     if (style?.ladderHabits !== undefined) {
-      // Habits laid over the style's own on the Corporate Ladder (app/auto-styles.ts ladderHabitsOf).
+      // Habits laid over the style's own on the Corporate Ladder (app/mat/auto-styles.ts ladderHabitsOf).
       try { coachedPolicy(data.base, { ...style.habits, ...style.ladderHabits }); } catch (error) { errors.push(`${label} ladderHabits: ${error.message}`); }
     }
   }
@@ -98,7 +98,7 @@ export function controllerPolicies({ computer, styles }) {
  * the engine's turn counter (`turn`) has already moved on to it. `marks`: one `{ seat, own, turn, auto }` per decision,
  * in order. Returns `{ turns, autoTurns }`: turns with any decision, and those in which Auto made at least one; plus
  * `unwatchedTurns` when Auto finished any of them with nobody watching (a mark with `unwatched`: Skip to result, a
- * bout finished while its player was away). Their Merit is charged to the Timesheet (engine/timesheet.mjs). Plus
+ * bout finished while its player was away). Their Merit is charged to the Timesheet (engine/economy/timesheet.mjs). Plus
  * `watchedSpeeds` when Auto turns were watched faster than 1x (a mark with `speed`): { [speed]: turns }, each turn at the
  * fastest speed any of its Auto decisions was watched at. They count less toward the level (packs.json earnRules.clearance).
  */

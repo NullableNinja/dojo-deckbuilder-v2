@@ -27,7 +27,7 @@ match record or the win streak. Sparring never spends Paid Time Off; only hand-p
 
 ## How it works
 
-- **The away clock** (`engine/away.mjs`) counts whole hours with the app closed or hidden. While the app is on screen
+- **The away clock** (`engine/economy/away.mjs`) counts whole hours with the app closed or hidden. While the app is on screen
   it stamps "here" every minute and as it hides (whatever the career is doing, Open Dojo included), so time spent
   playing is not time away. The part of an hour already away is kept across a visit, so 90 minutes away, a visit, and
   30 more minutes away make two reports.
@@ -83,7 +83,7 @@ The Paid Time Off bank lives on the career record (`pto`), merged across devices
 - **The floating pop-up (decision 258).** A bout watched in the pop-up at its pace is watched. Skip to result in the
   pop-up, a hidden tab finished at once and a bout finished at launch after a reload or a closed app all go through
   `EngineSession.runToEnd`, so their Auto turns are unwatched and charged to the Timesheet
-  (`tests/unwatched-paths.test.mjs`).
+  (`tests/mat/unwatched-paths.test.mjs`).
 - **The curve (decision 257)** was fitted without Paid Time Off and sparring; their effect is measured in
   `docs/progression.md` ("Time away and the curve").
 - **Field Agent menu.** "Before you go" sits beside the platform's "Change your name" and the locked-mode seals.

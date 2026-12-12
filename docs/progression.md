@@ -3,7 +3,7 @@
 Owner decisions of Dec 11, 2026 (these replace part 5 of `docs/platform-plan.md` and the foil economy of decisions
 132 and 198). Everything below is data in `content/packs.json` (`levelTrack`, `boosterRules.foil`,
 `earnRules.currencies`), `content/modes.json` and `content/cosmetics.json`; no level, reward or price is a code
-constant. Rerun the numbers with `node scripts/progression-measure.mjs`.
+constant. Rerun the numbers with `node scripts/measure/progression-measure.mjs`.
 
 ## The short version
 
@@ -58,8 +58,8 @@ How it works:
 
 - The level is an `unlock-mode` reward on the level that opens the mode (`content/packs.json`); a mode with no such
   reward is open. `content/modes.json` names each mode, its pages and Play cards, whether a link with a code opens it
-  (`invite`), and what in the saves shows it was played (`evidence`). `app/mode-unlocks.ts` is the pure rule;
-  `app/mode-gate.tsx` the gate page, the seal and the route wrapper.
+  (`invite`), and what in the saves shows it was played (`evidence`). `app/play/mode-unlocks.ts` is the pure rule;
+  `app/play/mode-gate.tsx` the gate page, the seal and the route wrapper.
 - **Grandfathering.** Opening a mode notes it on the career (`modesUsed`), so it stays open whatever a later table
   says. A career saved before this change gets the modes its saves show it played, once, as it moves to the new
   track: a mode's own record (the Ladder, Kata, Daily, Job Board, Quarterly Review, postcards, replays, Personnel
@@ -76,8 +76,8 @@ The owner: "that level curve is NOT very steep right now... I want real incentiv
 play: Level 2 after about 20 minutes, 5 after 2 to 3 hours, 10 after 8 to 10 hours, 20 after about 40 hours, 30
 after about 100 hours, and never steeper than that.
 
-**How it was measured.** `scripts/progression-measure.mjs` plays a simulated player through the real payout code
-(`engine/collection.mjs` reading `content/packs.json`): every match, Ladder run, Job Board contract and Quarterly
+**How it was measured.** `scripts/measure/progression-measure.mjs` plays a simulated player through the real payout code
+(`engine/economy/collection.mjs` reading `content/packs.json`): every match, Ladder run, Job Board contract and Quarterly
 Review files a receipt exactly as the game does, including the auto-battle split (a match pays 75% to 100% of its
 Merit by the share of turns played yourself). Only the time things take and the player's habits are assumptions, all
 listed at the top of the script: a match takes about 9 minutes on a phone, a player wins 55% at the default
@@ -101,7 +101,7 @@ Merit per hour, one mode only (first win of the day included), paid and counted 
 A typical player with time away earns about 510 Merit toward the level in the first hour and 800 an hour by 100 hours
 (the daily modes add up).
 
-The new totals were fitted to those targets (`node scripts/progression-measure.mjs --fit`), smoothed so each level
+The new totals were fitted to those targets (`node scripts/measure/progression-measure.mjs --fit`), smoothed so each level
 costs at least as much as the one before, and Level 2 set to 175 so the median new player reaches it on their second
 match (about 17 minutes; the fit's 200 needed a third match for half the players).
 
@@ -127,13 +127,13 @@ Level 30 in 8 to 14 hours, without leaving the page. The measured table above as
 match.
 
 **Closed by the Timesheet (merge of the progression branch, Dec 12).** Both holes now go through one daily ledger
-(`engine/timesheet.mjs`, `content/packs.json` `earnRules.timesheet`: 750 Merit a day for everything earned without the
+(`engine/economy/timesheet.mjs`, `content/packs.json` `earnRules.timesheet`: 750 Merit a day for everything earned without the
 player, unused days carried for up to 3 days). Every way a bout finishes without the player watching is charged to it:
 Skip to result on the mat or in the floating pop-up, a hidden tab finished at once, a bout finished at launch after a
 reload or a closed app (all through `EngineSession.runToEnd`, which marks those turns unwatched), the Ladder's
 auto-battle (filed in full as `ladder-auto`, so its reel's Skip to the end pays nothing extra), auto-continue and
 sparring reports. A bout watched in the pop-up or on the mat at its pace is never charged. Measured again with
-`node scripts/progression-measure.mjs`: handing every Quick Duel to Auto at once now earns about 1,800 Merit an hour
+`node scripts/measure/progression-measure.mjs`: handing every Quick Duel to Auto at once now earns about 1,800 Merit an hour
 of a 45-minute day (the Timesheet plus the hand-played first turn and first-win bonus, which are never capped), down
 from 7,781; the typical player's curve is unchanged (Level 30 at 99.8 hours). Open for the owner: the hand-played share
 of a match handed off after one turn is uncapped by design, so a player who taps for hours a day still earns more than
@@ -144,7 +144,7 @@ Timesheet too, and counts them as unwatched.
 **Story Mode is exempt (owner, Dec 12).** Story Mode is finite chapter content, not farmable, so its bouts (event kinds
 `story`, `story-mode` and `saga`, listed in `earnRules.timesheet.exempt`) always pay their Merit, however they were
 played: by hand, handed to Auto on the mat or in the pop-up, or watched or quick-filed on Story v2's board (both now
-file a receipt, `app/saga-bout-play.ts` `autoReceipt`). They are never charged to the Timesheet and never capped by it;
+file a receipt, `app/story/story-bout-play.ts` `autoReceipt`). They are never charged to the Timesheet and never capped by it;
 the payroll says "Story Mode: not counted against your daily Timesheet". The Clearance weights still apply, so unwatched
 Auto in Story counts 10% toward the level and watched Auto by its speed. The simulator now treats Story as finite (about
 320 bouts on a first play-through, `SESSION.storyBouts`); the typical player is unchanged, and a player who hands every
@@ -166,8 +166,8 @@ playing means playing the game yourself, as opposed to time away, offline sparri
 
 **Two numbers on the career.** `merit` is the Merit that counted toward the Clearance Level; every level, quarter
 milestone, unlock and reward reads it, as before. `meritOnly` is Merit that was paid but did not count. Both are the
-player's: Petty Cash (`engine/shop.mjs`) is filled by lifetime Merit, the two added together. A payroll line carries
-`counted` beside `merit`, and a payroll its `counted` and `meritOnly` totals (`engine/collection.mjs` `countLines`,
+player's: Petty Cash (`engine/economy/shop.mjs`) is filled by lifetime Merit, the two added together. A payroll line carries
+`counted` beside `merit`, and a payroll its `counted` and `meritOnly` totals (`engine/economy/collection.mjs` `countLines`,
 `tally`, `credit`).
 
 **The weights are data** (`content/packs.json` `earnRules.clearance.weights`; every Timesheet source must have one, so
@@ -189,7 +189,7 @@ A match's Merit is split by who played each turn (a hand turn earns 1/turns of t
 `allAutoMeritShare`/turns), so each line's hand, watched and unwatched parts are known; the unwatched part is what the
 Timesheet charged and paid.
 
-**Why these weights (measured, `node scripts/progression-measure.mjs --away`).**
+**Why these weights (measured, `node scripts/measure/progression-measure.mjs --away`).**
 
 - *Watched Auto by speed: 60% at 1x, 30% at 2x, 15% at 4x* (the lead's call, Dec 12, after the first build left 4x
   out-levelling hand play). Watching at 2x or 4x plays a bout in half or a quarter of the time, so a flat weight let
@@ -228,7 +228,7 @@ contracts and the Quarterly Review count in full) but about 2.7 times slower per
 **Saves.** A career saved before this has no `meritOnly`: it reads as 0. A career on revision 2 moves once to
 revision 3 (see "Nobody is demoted"): the same level and the same share of the way to the next, and the Merit the new
 totals do not need is kept as Merit only, so its lifetime Merit and Petty Cash do not change and no level ever drops
-(`tests/clearance.test.mjs`). Save codes carry `meritOnly` as `mo`; merging two devices keeps the larger `merit` and the
+(`tests/career/clearance.test.mjs`). Save codes carry `meritOnly` as `mo`; merging two devices keeps the larger `merit` and the
 larger `meritOnly`, so a merge never mints either.
 
 **What the player sees.** The payroll slip lists each line as "+90 Merit (68 toward level)" when part of it did not
@@ -238,12 +238,12 @@ bonus (10%) and Auto turns you skipped (10%). Merit only is still yours (it fill
 Clearance Level." A hand-played match says "All 240 Merit counts toward your level". The slip's meter moves by the
 counted Merit. The level meter reads "7,027 / 8,050 Merit toward level" and, under the bar, "+203 Merit only: yours to
 spend, not counted toward your level" (shorter on the compact meter). The "While you were out" sheet adds "Sparring
-reports count 10% toward your level; the rest is Merit only, still yours to spend." Words: `app/clearance-words.ts`.
+reports count 10% toward your level; the rest is Merit only, still yours to spend." Words: `app/career/clearance-words.ts`.
 
 ## Nobody is demoted: moving an older career
 
 `levelTrack.curveRevision` is 3 (Dec 12; 2 was the Dec 11 track); a career saved on an earlier revision (none: revision
-1) moves once, the first time it loads or is imported (`engine/collection.mjs migrateCurve`), and is written back so
+1) moves once, the first time it loads or is imported (`engine/economy/collection.mjs migrateCurve`), and is written back so
 the move happens once:
 
 - **Same level, same share of the way to the next.** A career halfway from old Level 8 to 9 is halfway from Level 8
@@ -264,14 +264,14 @@ the move happens once:
 
 Each level from 1 to 29 has `quarters` with rewards at 25%, 50% and 75% of the way to the next level. They pay once
 each, in Merit order with the level-ups (`claimedQuarters` on the career, carried by save codes, bundles and cloud
-sync; merges keep the union, so a reload or an import never pays twice). The meter (`app/level-meter.tsx`) is on the
+sync; merges keep the union, so a reload or an import never pays twice). The meter (`app/career/level-meter.tsx`) is on the
 Collection, Home, the Field Agent menu, the gate page and the payroll slip: three marks, filled once paid, and the
 next reward in words.
 
 - **25%**: a Foil Sheet (a small, real thing to spend).
 - **50%**: something decent: a Booster Ticket (two at Levels 4 and 29) or, at 9, 14, 19 and 24, a Gold Star.
 - **75%**: a keepsake that shows: a title (worn on the mat, seen by opponents), a card back or a mat frame.
-- **Level-up**: the big moment, celebrated on its own screen after the payroll slip (`app/level-up-ceremony.tsx`):
+- **Level-up**: the big moment, celebrated on its own screen after the payroll slip (`app/career/level-up-ceremony.tsx`):
   modes first, each with an "Open it" button, then fighters, Forge slots and Gold Stars, then the rest. Reduced
   motion: no stamp slam, no confetti, the same content at once.
 
@@ -363,9 +363,9 @@ packs and foil treatments are the next visible collectibles to add when their ar
 ## Files
 
 - Data: `content/packs.json` (`levelTrack.levels[].quarters`, `curveRevision`, `previousRevisions`, `foil.draw`),
-  `content/modes.json`, `content/cosmetics.json`; checked by `scripts/check-packs.mjs`.
-- Rules: `engine/collection.mjs` (levels, floor, quarters, migration, the draw, grants), `app/mode-unlocks.ts`.
-- Screens: `app/mode-gate.tsx`, `app/level-meter.tsx`, `app/level-up-ceremony.tsx`, `app/foil-draw.tsx`, and the
+  `content/modes.json`, `content/cosmetics.json`; checked by `scripts/check/check-packs.mjs`.
+- Rules: `engine/economy/collection.mjs` (levels, floor, quarters, migration, the draw, grants), `app/play/mode-unlocks.ts`.
+- Screens: `app/play/mode-gate.tsx`, `app/career/level-meter.tsx`, `app/career/level-up-ceremony.tsx`, `app/collection/foil-draw.tsx`, and the
   Collection, Home, Play, payroll and navigation.
-- Tests: `tests/progression.test.mjs` (gates, grandfathering, no demotion, quarters paid once after a reload and an
-  import, invite links, the table, the draw, the curve), with `tests/career.test.mjs` and `tests/packs-data.test.mjs`.
+- Tests: `tests/career/progression.test.mjs` (gates, grandfathering, no demotion, quarters paid once after a reload and an
+  import, invite links, the table, the draw, the curve), with `tests/career/career.test.mjs` and `tests/collection/packs-data.test.mjs`.

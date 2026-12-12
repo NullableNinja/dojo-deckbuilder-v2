@@ -14,7 +14,7 @@
  *   bosses        false: a Boss never holds or spends Tempo.
  *
  * Stacking: what a printed card or Location adds to Tempo ("Tempo gives +2 instead of +1") is added on top of this
- * bonus (engine/core.mjs resolveAttack), so a Location's +1 turns Tempo +1 into +2 and Tempo +2 into +3.
+ * bonus (engine/game-base.mjs resolveAttack), so a Location's +1 turns Tempo +1 into +2 and Tempo +2 into +3.
  */
 
 const TEMPO_HOLDERS = Object.freeze(["acts-first", "faster"]);

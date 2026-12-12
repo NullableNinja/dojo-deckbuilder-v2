@@ -61,11 +61,11 @@ the Google sign-in, and paste two public values into the GitHub repository setti
 
 All durable records live in `localStorage` under the prefix `paper-fu:` (before the Dec 12 repository move:
 `dojo-deckbuilder-v2:`, copied over once at start, see `docs/repo-move.md`) (constant `PREFIX` in
-`app/profile-bundle.ts`). About 45 records, written by about 40 modules, each with its own `getItem`/`setItem`.
+`app/platform/profile-bundle.ts`). About 45 records, written by about 40 modules, each with its own `getItem`/`setItem`.
 
 | Kind | Records (after the prefix) | Modules |
 |---|---|---|
-| Career (Merit, cards, foils, stamps, wallet, stats) | `paper-fu-career-v1` and `-backup` (checksummed, restores from the backup if damaged, never overwrites a newer schema) | `app/career.ts` |
+| Career (Merit, cards, foils, stamps, wallet, stats) | `paper-fu-career-v1` and `-backup` (checksummed, restores from the backup if damaged, never overwrites a newer schema) | `app/career/career.ts` |
 | Progress by mode | `paper-fu-field-test-v1` (Corporate Ladder), `paper-fu-cases-v1`, `paper-fu-kata-v1`, `paper-fu-daily-v1`, `paper-fu-job-board-v1`, `paper-fu-quarterly-review-v1`, `paper-fu-fundamentals-v1`, `paper-fu-story-mode-v1`, `paper-fu-personnel-v1`, `paper-fu-living-dojo-v1`, `paper-fu-postcards-v1`, `paper-fu-replays-v1`, `finished-bouts-v1`, `paper-fu-banter-v1`, `paper-fu-orientation-v1` | one store module each |
 | Collection extras | `paper-fu-cosmetics-v1`, `paper-fu-card-picks-v1`, `paper-fu-card-layout-v1`, `dojo-binder-v1`, `paper-fu-forge-v3` (+ legacy `-v1`), Forge ledger | `cosmetics.ts`, `card-style.ts`, `playtest.tsx`, `forge-binder*.ts` |
 | Matches in progress | `ddb-engine-duel`, `ddb-field-match` | `quick-duel-table.tsx`, `playtest.tsx` |
@@ -83,7 +83,7 @@ backups exist; storage that is blocked is detected (`status: "unavailable"`) ins
 | # | Cause | Evidence | Severity |
 |---|---|---|---|
 | 1 | **Dec 3 key rename without migration.** Every record moved from a bare name to the `dojo-deckbuilder-v2:` prefix (the prefix until the Dec 12 repository move). | `git show 3957c16e` (career, cases, cosmetics, daily, experiments, postcards, kata, launch, orientation, sound, personnel, engine duel, binder, theme). No code reads the old names. Headless repro: old-name career with 4,321 Merit ignored; the page shows a new career. The outside review saw both `paper-fu-theme` and `paper-fu:paper-fu-theme` on the live site: the old records are still there. | Lost everything once, for every player |
-| 2 | **"Leave the mat" deletes the match in progress.** | `app/quick-duel-table.tsx`: `onExit={() => { clearSaved(); onExit(); }}`, called from the desk's "Leave the mat" with no confirmation. | Loses the current match |
+| 2 | **"Leave the mat" deletes the match in progress.** | `app/mat/match-table.tsx`: `onExit={() => { clearSaved(); onExit(); }}`, called from the desk's "Leave the mat" with no confirmation. | Loses the current match |
 | 3 | **Storage never marked persistent.** | No `navigator.storage.persist()` anywhere; measured `persisted: false`. Under disk pressure Chrome and Firefox may evict "best-effort" sites without asking. | Rare, total loss |
 | 4 | **Browser privacy settings and private windows.** | A fresh non-persistent context gets a new career id every time (reproduced). "Clear on exit" settings behave the same. | Total loss each time; only a file or the cloud survives it |
 | 5 | **Safari's 7-day rule.** Safari deletes script-written storage (localStorage and IndexedDB) for a site not visited in 7 days of Safari use, unless it was added to the Home Screen. | WebKit tracking-prevention policy. | Total loss on iPhone/iPad/Mac Safari |
@@ -103,12 +103,12 @@ exit", private windows and Safari's 7-day rule are a copy somewhere else: a save
 
 ## 2. Design: one storage adapter, a mirror, and cloud sync
 
-### 2.1 The adapter (`app/save-store.ts`, new)
+### 2.1 The adapter (`app/platform/save-store.ts`, new)
 
 One small module every save goes through. It replaces direct `localStorage` calls one module at a time (each store
 keeps its own pure reducer; only the read/write lines change).
 
-- **Manifest** (`app/save-manifest.ts`): one entry per record with its name, owner module, sync policy and merge rule:
+- **Manifest** (`app/platform/save-manifest.ts`): one entry per record with its name, owner module, sync policy and merge rule:
   - `career`: merged with the existing `economy.mergeCareers` (largest of each counter, union of cards, foils and
     stamps; nothing is ever removed).
   - `progress`: per-record merge that keeps the larger counter and the union of cleared items (Kata solved, Case Files
@@ -134,7 +134,7 @@ keeps its own pure reducer; only the read/write lines change).
   was restored from this device's backup". This covers localStorage-only clears, a failed write when storage is
   full, and damaged records. (It cannot survive a full "delete site data".)
   **Removed (Dec 12):** the mirror (`app/save-mirror.ts`, IndexedDB `paper-fu-save-mirror`), its automatic restore at
-  start and the "Your save was restored" toast are gone. Startup (`app/save-startup.ts`) now runs the migrations, the
+  start and the "Your save was restored" toast are gone. Startup (`app/platform/save-startup.ts`) now runs the migrations, the
   outside-writes check and the profile settle only, and deletes the orphaned `paper-fu-save-mirror` and
   `paper-fu-backups` databases. The automatic backups (`paper-fu-backups`) were removed the same day.
 - **Files and codes** keep working exactly as today (`profile-bundle.ts`): Save file, transfer code and QR. Add an
@@ -147,7 +147,7 @@ keeps its own pure reducer; only the read/write lines change).
   **Removed (Dec 12):** the one-time rescue (`app/save-rescue.ts`, its Settings card, its toast and the
   `save-rescue-v1` / `save-rescue-toast` records) is gone; it was only ever needed once.
 
-### 2.2 Cloud sync (`app/cloud-sync.ts` pure logic, `app/cloud-supabase.ts` the service)
+### 2.2 Cloud sync (`app/platform/cloud-sync.ts` pure logic, `app/platform/cloud-supabase.ts` the service)
 
 - **Inert by default.** `cloud-supabase.ts` is only imported if `import.meta.env.VITE_SUPABASE_URL` and
   `VITE_SUPABASE_ANON_KEY` are both present at build time. Without them: no sign-in button, no network calls, no
@@ -227,7 +227,7 @@ Today: `public/manifest.webmanifest` has only the SVG favicon marked "any maskab
 
 Plan:
 - **Icons** from the origami shuriken in `public/favicon.svg`: PNG 192 and 512 ("any"), a 512 "maskable" with the
-  mark inside the safe zone on ink blue, a 180 `apple-touch-icon`, generated by a script (`scripts/make-icons.mjs`,
+  mark inside the safe zone on ink blue, a 180 `apple-touch-icon`, generated by a script (`scripts/build/make-icons.mjs`,
   headless Chromium render) and committed.
 - **Manifest**: `display: "standalone"`, `start_url: "./#home"`, `id`, `scope`, `orientation: "portrait"`,
   light `background_color` paper, `theme_color` ink; plus two `<meta name="theme-color">` tags with
@@ -328,8 +328,8 @@ safe-area padding (already on), and sign-in through one module whose return addr
 - **Navigation** keeps working with keyboard and screen readers: locked items say "locked, unlocks at Clearance
   Level N" in their accessible name.
 
-Module plan: `app/mode-unlocks.ts` (pure: `modeAccess(career, history, table)` returns open/locked with the level and
-the reason), `app/mode-gate.tsx` (the gate page and sheet), small changes to `companion-app.tsx` routing,
+Module plan: `app/play/mode-unlocks.ts` (pure: `modeAccess(career, history, table)` returns open/locked with the level and
+the reason), `app/play/mode-gate.tsx` (the gate page and sheet), small changes to `companion-app.tsx` routing,
 `mobile-dojo-home.tsx`, the Play mode chooser, the level track and the level-up toast. Story Mode files are not
 touched; the gate wraps routes from the outside.
 
@@ -365,12 +365,12 @@ touched; the gate wraps routes from the outside.
 ## 7. Build order (each step: tests, build, both themes, three phone sizes, then a commit)
 
 Status (Dec 11): steps 1-4 and 6 are built: the pre-Dec-3 rescue and the protection request, the storage adapter and
-mirror, cloud sync, the installable app (modules `app/save-*.ts`, `app/cloud-*.ts`, `app/install-app.ts`,
-`scripts/app-shell.mjs`), and the UX review fixes: "Leave the mat" asks first and keeps the match, which Home offers to
-resume (`app/saved-match.ts`; on main the auto-battle Leave sheet in `app/auto-battle-ui.tsx` asks: hand it to Auto,
+mirror, cloud sync, the installable app (modules `app/save-*.ts`, `app/cloud-*.ts`, `app/shell/install-app.ts`,
+`scripts/lib/app-shell.mjs`), and the UX review fixes: "Leave the mat" asks first and keeps the match, which Home offers to
+resume (`app/mat/saved-match.ts`; on main the auto-battle Leave sheet in `app/mat/auto-battle-ui.tsx` asks: hand it to Auto,
 keep it for later, or abandon it); the desktop mat fits the window without the footer; the Ladder's
 "Clock in as ..."; Card of the Day cached with a skeleton; one printing explainer, printing badges and "Playable in
-matches"; one theme record with a "Match this device" default (`app/theme-choice.ts`); "Take the hit · N damage"; the
+matches"; one theme record with a "Match this device" default (`app/platform/theme-choice.ts`); "Take the hit · N damage"; the
 fight log as a focus-managed dialog; the level track at three levels with "Show all"; HP tiers in words; Story Mode and
 the Job Board in Home's Today. Step 5 (mode unlocks) waits for the owner's revised levels.
 

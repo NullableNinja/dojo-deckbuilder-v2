@@ -1,5 +1,5 @@
 {
-  "$comment": "Read only for careers saved before the one-collection migration (engine/collection.mjs, cut-over M10/M11), frozen at cut-over M13 when the economy stopped reading First Printing cards; plain catalog IDs, no card records. retiredKits: each retired Starter Kit's cards (a career that chose one owns their Second Printing twins). retiredSeries: each retired First Printing booster, the series it became (a booster already claimed counts that series as claimed) and the IDs it held, so a career that completed it keeps what completing it earned (its fighter, Gold Stars and title). Edit only to fix a mistake.",
+  "$comment": "Read only for careers saved before the one-collection migration (engine/economy/collection.mjs, cut-over M10/M11), frozen at cut-over M13 when the economy stopped reading First Printing cards; plain catalog IDs, no card records. retiredKits: each retired Starter Kit's cards (a career that chose one owns their Second Printing twins). retiredSeries: each retired First Printing booster, the series it became (a booster already claimed counts that series as claimed) and the IDs it held, so a career that completed it keeps what completing it earned (its fighter, Gold Stars and title). Edit only to fix a mistake.",
   "schemaVersion": 1,
   "retiredKits": [
     {

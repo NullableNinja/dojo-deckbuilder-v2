@@ -5,7 +5,7 @@
 // (content/additions/errata/) patch a Character card's stats and text here too. Pure: the build scripts read the files
 // and write what this returns. Other fighters are named by name or catalog ID; nothing here names a fighter.
 
-/** The folder name a fighter's art lives in (app/fighter-art.ts presentationSlug). */
+/** The folder name a fighter's art lives in (app/mat/fighter-art.ts presentationSlug). */
 export const fighterSlug = (name) => String(name).toLocaleLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 /** A fighter file's printed card name. */
@@ -26,7 +26,7 @@ export const fighterIdOf = (fighter, ledger) => fighter?.catalogId ?? ledgerEntr
 /** The ISO week ("2026-W51") the ledger says a fighter joins week-keyed draws, or null (then it is always present). */
 export const fighterAddedWeek = (fighter, ledger) => ledgerEntry(fighter, ledger)?.addedWeek ?? null;
 
-/** The ISO week of a date ("2026-W50"), as app/quarterly-review.ts weekKey counts it. */
+/** The ISO week of a date ("2026-W50"), as app/today/quarterly-review.ts weekKey counts it. */
 export function isoWeek(date = new Date()) {
   const day = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
   day.setUTCDate(day.getUTCDate() + 4 - (day.getUTCDay() || 7));

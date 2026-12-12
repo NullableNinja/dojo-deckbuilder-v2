@@ -14,7 +14,7 @@ on the cards the game deals now. Field Commendations (the fighter upgrades) neve
   copy prints one more, so every bonus from its program, Tempo, Weapons and statuses stacks on the improved number.
 - **Which cards:** Market Attacks and Defenses (the Technique and Item decks) whose whole program runs, so a match can
   deal them: 136 cards today (83 Attacks, 53 Defenses). Starter cards, Locations, Combos, Boss pieces and forged cards
-  never qualify. The list is generated (`app/data/refinable-cards.json` by `scripts/build-refinable-cards.mjs`) and a
+  never qualify. The list is generated (`app/data/refinable-cards.json` by `scripts/build/build-refinable-cards.mjs`) and a
   test checks it is exactly the engine's own dealt Market cards with that stat. No code names a card.
 - **Fairness is unchanged:** only your copies, only in your own matches against the computer (Quick Duel, Tag Team,
   Free-for-All, the Corporate Ladder), never in the Daily Bout, Story Mode bouts, Kata, friend duels or online, never for
@@ -33,7 +33,7 @@ on the cards the game deals now. Field Commendations (the fighter upgrades) neve
 - **Engine:** no new rule. The table option `seatUpgrades[].refinements` was already printing-free
   (`engine/seat-upgrades.mjs`): the opening row places the card, the copy a refining seat buys gets the raised stat and
   a `refined` mark, and the setup records the option so saves and replays rebuild the same match. The app now sends
-  refinements to Second Printing tables only (`app/workshop-table.ts`), and the engine refuses any card it does not
+  refinements to Second Printing tables only (`app/forge/workshop-table.ts`), and the engine refuses any card it does not
   deal in its Market.
 
 ## Where you see it
@@ -50,7 +50,7 @@ on the cards the game deals now. Field Commendations (the fighter upgrades) neve
 
 ## Careers that improved cards on the First Printing
 
-Run once per device when the Workshop record is first read (`reprintRefinements` in `app/workshop.ts`), then written
+Run once per device when the Workshop record is first read (`reprintRefinements` in `app/forge/workshop.ts`), then written
 back as version 2:
 
 - Each old refinement is checked against the Second Printing card with the same catalog ID. If that card is a dealt
@@ -62,7 +62,7 @@ back as version 2:
 
 ## Tests
 
-`tests/gold-stars-sp.test.mjs` (the generated list, the engine's dealt cards, opening row and owner-only copies, a
+`tests/story/gold-stars.test.mjs` (the generated list, the engine's dealt cards, opening row and owner-only copies, a
 24-seed simulation where every strike or block with the refined card reads the raised number for its owner and the
 printed one for the opponent and replays exactly, the move with kept and returned refinements, the device write-back,
-the card face) and `tests/fighter-upgrades.test.mjs` (moved to Second Printing cards).
+the card face) and `tests/career/fighter-upgrades.test.mjs` (moved to Second Printing cards).

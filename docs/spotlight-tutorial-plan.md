@@ -220,7 +220,7 @@ A step has:
 
 Conditions are a tiny, closed vocabulary: `{ "fact": f, "is": v }`, `{ "fact": f, "atLeast": n }`,
 `{ "all": [...] }`, `{ "any": [...] }`, `{ "not": c }`. Facts come from a **fact provider** for the tour's surface. The
-mat's provider (`app/tour/mat-tour-facts.ts`, pure and tested) reads the engine session and the mat's view state:
+mat's provider (`app/learn/tour/mat-tour-facts.ts`, pure and tested) reads the engine session and the mat's view state:
 `phase`, `round`, `over`, `winner` (`"me"`, `"them"` or null), `pendingKind`, `standingCard` (catalog ID),
 `deskOpen`, `attacksThisTurn`, `practiced`, `focus`, `purchases`, `xp`, `hp.me`, `hp.them`, `lastAttack.*`. It extends
 today's `orientationFacts`. Cards are only ever named by the tour file; code never branches on a card ID.
@@ -246,8 +246,8 @@ that the mat renders them (a renamed hook fails the build, not the player).
 
 ### 3.4 Saved progress (decision 247)
 
-One new record, `paper-fu-tours-v1`, policy `progress`, listed in `app/save-manifest.ts`, read and written only through
-`saveStorage` in `app/save-store.ts`:
+One new record, `paper-fu-tours-v1`, policy `progress`, listed in `app/platform/save-manifest.ts`, read and written only through
+`saveStorage` in `app/platform/save-store.ts`:
 
 ```json
 { "first-match": { "status": "in-progress", "version": 1, "step": "choose-card" },
@@ -270,12 +270,12 @@ files).
 
 ## Part 4. The overlay
 
-`app/tour/spotlight-overlay.tsx` + `app/tour/spotlight.css`. Presentation only; it never calls the engine.
+`app/learn/tour/spotlight-overlay.tsx` + `app/learn/tour/spotlight.css`. Presentation only; it never calls the engine.
 
 ### 4.1 Look (both themes, co-equal)
 
 - **Scrim:** the page dims and blurs (`backdrop-filter: blur(3px)`) everywhere except a cut-out around the target.
-  Tokens in `app/globals.css`: `--tour-scrim` (light: ink-blue at about 55%; dark: near-black at about 68%, so the
+  Tokens in `app/ui/globals.css`: `--tour-scrim` (light: ink-blue at about 55%; dark: near-black at about 68%, so the
   cut-out still reads against dark paper), `--tour-ring` (brass), `--tour-ring-offset`. Under
   `prefers-reduced-transparency` the blur goes and the scrim is solid.
 - **Spotlight ring:** a clipped-corner brass outline with the offset paper shadow, 8px larger than the target. No
@@ -341,7 +341,7 @@ keep their own size; the ring adds visual weight, not hit area.
 ### 5.1 The match, as data
 
 The `match` block of `content/tours/first-match.json` holds everything that today sits in the `ORIENTATION` constant in
-`app/orientation.ts` (which then reads from the file):
+`app/learn/orientation.ts` (which then reads from the file):
 
 - fighter Sensei Ducktape, seed 5, difficulty `student`, table: no Tempo, no Locations, balanced Market, no house rules,
   no Care Package, event kind `orientation` (already registered: pays once, `auto: false`);
@@ -356,7 +356,7 @@ outcome. The "script" is the stacked deck plus a deterministic bot, and a test p
 
 ### 5.2 The test that keeps it honest
 
-`tests/first-match-tour.test.mjs` plays the tour through `EngineSession` with no browser:
+`tests/learn/first-match-tour.test.mjs` plays the tour through `EngineSession` with no browser:
 
 - **Golden line:** follow every do step's target in order; assert each step's `waitFor`/`advance` condition becomes
   true, the damage numbers the copy promises (3, 2, 4 Focus, −2 or 0), and a win by step 13 or 14.
@@ -389,7 +389,7 @@ If an engine or bot change ever breaks the script, this test fails before a play
 The Forge layout study will supply `content/tours/forge-first-card.json` with `"surface": "forge"`. What it needs:
 
 1. `data-tour` attributes on the Forge's controls (owned by the Forge team, presentation only).
-2. A fact provider `app/tour/forge-tour-facts.ts` (pure) that reads the Forge draft: `step`, `poseChosen`,
+2. A fact provider `app/learn/tour/forge-tour-facts.ts` (pure) that reads the Forge draft: `step`, `poseChosen`,
    `nameFilled`, `effectCount`, `saved`, and so on, registered under the `forge` surface.
 3. A row in Settings → Guided tours appears on its own from the tour file.
 
@@ -397,8 +397,8 @@ No overlay, progress, Settings or save code changes. The same test helpers check
 deliberately has no mat-specific code outside `mat-tour-facts.ts` and the `match` block.
 
 **As built (Dec 11, branch `forge-layout`):** the Forge's tour is `content/tours/forge-first-card.json` with
-`app/tour/forge-tour-facts.ts`, wired by `app/forge-how-to.tsx`; docs/card-forge-v6-plan.md has the details. It needed a
-few generic engine additions, each tested in `tests/tour-script.test.mjs`: targets narrowed by `value`
+`app/learn/tour/forge-tour-facts.ts`, wired by `app/forge/forge-how-to.tsx`; docs/card-forge-v6-plan.md has the details. It needed a
+few generic engine additions, each tested in `tests/learn/tour-script.test.mjs`: targets narrowed by `value`
 (`data-tour-value`), `nextLabel` on an explain step, Next on the last step (or the last of its ending's branch)
 completing the tour, `guide` as a list of guides who take turns one per run (`guideFor`, the run count `runs` in
 `paper-fu-tours-v1`, `startTour`), a guide's own words per step (`say`) and outro, an `offer` block for a surface's
@@ -418,10 +418,10 @@ offer says "a trainer from The Fundamentals". The drafts above that name Coach K
 
 | Stage | Files | Done when |
 |---|---|---|
-| 1. Tour engine (pure) | `app/tour/tour-script.ts` (parse, validate, conditions, placeholders, next step, catch-up), `app/tour/tour-progress.ts` (adapter record), `content/tours/tour.schema.json`, save-manifest entry | Unit tests pass |
-| 2. Mat facts and the match | `app/tour/mat-tour-facts.ts`, `content/tours/first-match.json`, `app/orientation.ts` reads its match block | Golden and off-script tests pass |
-| 3. Overlay | `app/tour/spotlight-overlay.tsx`, `app/tour/use-tour.ts`, `app/tour/spotlight.css`, tokens in `app/globals.css` | Keyboard, reader and reduced-motion checks |
-| 4. Mat hooks | `data-tour` attributes in `app/phone-mat.tsx`, `app/quick-duel-table.tsx`, `app/mat-parts.tsx` and the Ascend desk; the floating Orientation notes retire (the Certificate stays) | Hook test passes; no behaviour change outside the tour |
+| 1. Tour engine (pure) | `app/learn/tour/tour-script.ts` (parse, validate, conditions, placeholders, next step, catch-up), `app/learn/tour/tour-progress.ts` (adapter record), `content/tours/tour.schema.json`, save-manifest entry | Unit tests pass |
+| 2. Mat facts and the match | `app/learn/tour/mat-tour-facts.ts`, `content/tours/first-match.json`, `app/learn/orientation.ts` reads its match block | Golden and off-script tests pass |
+| 3. Overlay | `app/learn/tour/spotlight-overlay.tsx`, `app/learn/tour/use-tour.ts`, `app/learn/tour/spotlight.css`, tokens in `app/ui/globals.css` | Keyboard, reader and reduced-motion checks |
+| 4. Mat hooks | `data-tour` attributes in `app/mat/phone-mat.tsx`, `app/mat/match-table.tsx`, `app/mat/mat-parts.tsx` and the Ascend desk; the floating Orientation notes retire (the Certificate stays) | Hook test passes; no behaviour change outside the tour |
 | 5. Offers and Settings | Home band, Quick Duel first-visit sheet, Settings → Play → Guided tours | Offer rules tested |
 | 6. Browser checks | Playwright at 390 × 844, 360 × 780, 430 × 932, a tablet and a desktop, light and dark, reduced motion on and off, every step | Screenshots reviewed, `npm test` and `npm run build` pass |
 
@@ -451,12 +451,12 @@ What shipped on the branch, and where it differs from the draft above.
 | Part | Files |
 |---|---|
 | Tour data | `content/tours/first-match.json` (14 steps and the `match` block), `content/tours/tour.schema.json` |
-| Engine (pure) | `app/tour/tour-script.ts` (check a tour file, conditions, `{fact}` copy, which step applies, catching up, progress), `app/tour/tour-runner.ts` (one run: Next, Pause, Resume, Skip, Finish, saves), `app/tour/tour-progress.ts` (the `paper-fu-tours-v1` record), `app/tour/tours.ts` (the registry), `app/tour/spotlight-geometry.ts` (cut-outs, note placement) |
-| Mat | `app/tour/mat-tour-facts.ts` (the mat's facts), `app/tour/first-match.ts` (the match block, the Orientation Dummy), `data-tour` hooks in `app/phone-mat.tsx`, `app/quick-duel-table.tsx` and `app/mat-parts.tsx` |
-| Overlay | `app/tour/spotlight-overlay.tsx`, `app/tour/page-inert.ts` (inert around the lit controls, `aria-describedby`, the open modal), `app/tour/use-tour.ts`, `app/tour/spotlight.css`, `--pf-tour-*` tokens in `app/globals.css` (both themes) |
-| Offers | `app/tour/guided-tours.tsx` (Settings → Play → Guided tours, and the Play page's one-time "First match?" sheet), `app/tour/tour-starters.ts` |
-| Orientation Day | `app/orientation.ts` reads the match block; `app/orientation-launch.ts` starts the tour with every launch; the floating Officer notes are gone and `app/orientation-diploma.tsx` keeps the Certificate; `app/plain-fighter.ts` builds the Orientation Dummy and The Fundamentals' examiners alike |
-| Tests | `tests/tour-script.test.mjs`, `tests/first-match-tour.test.mjs`, `tests/orientation.test.mjs` (rewritten) |
+| Engine (pure) | `app/learn/tour/tour-script.ts` (check a tour file, conditions, `{fact}` copy, which step applies, catching up, progress), `app/learn/tour/tour-runner.ts` (one run: Next, Pause, Resume, Skip, Finish, saves), `app/learn/tour/tour-progress.ts` (the `paper-fu-tours-v1` record), `app/learn/tour/tours.ts` (the registry), `app/learn/tour/spotlight-geometry.ts` (cut-outs, note placement) |
+| Mat | `app/learn/tour/mat-tour-facts.ts` (the mat's facts), `app/learn/tour/first-match.ts` (the match block, the Orientation Dummy), `data-tour` hooks in `app/mat/phone-mat.tsx`, `app/mat/match-table.tsx` and `app/mat/mat-parts.tsx` |
+| Overlay | `app/learn/tour/spotlight-overlay.tsx`, `app/learn/tour/page-inert.ts` (inert around the lit controls, `aria-describedby`, the open modal), `app/learn/tour/use-tour.ts`, `app/learn/tour/spotlight.css`, `--pf-tour-*` tokens in `app/ui/globals.css` (both themes) |
+| Offers | `app/learn/tour/guided-tours.tsx` (Settings → Play → Guided tours, and the Play page's one-time "First match?" sheet), `app/learn/tour/tour-starters.ts` |
+| Orientation Day | `app/learn/orientation.ts` reads the match block; `app/learn/orientation-launch.ts` starts the tour with every launch; the floating Officer notes are gone and `app/learn/orientation-diploma.tsx` keeps the Certificate; `app/mat/plain-fighter.ts` builds the Orientation Dummy and The Fundamentals' examiners alike |
+| Tests | `tests/learn/tour-script.test.mjs`, `tests/learn/first-match-tour.test.mjs`, `tests/learn/orientation.test.mjs` (rewritten) |
 
 ### Differences from the draft
 
@@ -486,7 +486,7 @@ What shipped on the branch, and where it differs from the draft above.
    a rematch from the result screen plays without it. Skipping files Orientation Day like "I know the drill".
 9. **Look-only targets are found as the player sees them.** `inert` also takes an element out of hit testing, so a
    control lit only to read (the fighter bars, the incoming strike, the clash result) vanished from the spotlight once
-   the page around it went inert. `withoutTourInert` (app/tour/page-inert.ts) lifts only what the tour made inert, for
+   the page around it went inert. `withoutTourInert` (app/learn/tour/page-inert.ts) lifts only what the tour made inert, for
    the length of one synchronous hit test, and only for a target inside that part of the page.
 10. **The rings follow moving controls.** Besides the resize, scroll, mutation and transition events, a 250 ms heartbeat
    re-measures, because a fanned card can settle (its `:has()` lift) without any event the page reports. An unchanged

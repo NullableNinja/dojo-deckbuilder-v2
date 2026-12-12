@@ -31,7 +31,7 @@
 ## 2. The sign-in reminder: exact rules
 
 **It only exists when all of these are true** (otherwise it never shows):
-1. Cloud sign-in is configured: `readCloudConfig()` in `app/cloud-config.ts` is not null. That means `VITE_SUPABASE_*` are set, the key is the public (anon/publishable) key, and the build is not the offline package (`MODE === "offline"`) or `file://`.
+1. Cloud sign-in is configured: `readCloudConfig()` in `app/platform/cloud-config.ts` is not null. That means `VITE_SUPABASE_*` are set, the key is the public (anon/publishable) key, and the build is not the offline package (`MODE === "offline"`) or `file://`.
 2. The player is signed out: `useCloudStatus().state === "signed-out"` and `signedInHere()` is false.
 3. The page is not framed (`framedPage()` is false).
 4. The player has not chosen "Don't ask again", and no snooze is running.
@@ -44,8 +44,8 @@
 | Blocker | How the app knows |
 |---|---|
 | A match is live (any mat, including a taken-over auto battle) | `route.page === "playtest"` and every mat route; the auto-battle pop-up while expanded |
-| A tour or tutorial is running | `orientationStatus()` in `app/orientation-launch.ts`, the first-match spotlight |
-| A pack is being opened | `app/pack-ceremony.tsx` registers with the busy registry |
+| A tour or tutorial is running | `orientationStatus()` in `app/learn/orientation-launch.ts`, the first-match spotlight |
+| A pack is being opened | `app/collection/pack-ceremony.tsx` registers with the busy registry |
 | Any modal, sheet or dialog is open | the busy registry (below); safety net: any `dialog[open]` or `[aria-modal="true"]` in the document |
 | The Desk, the ID card, search or a sealed envelope is open | they register with the busy registry |
 | The player is typing | focus is in an input, textarea, select or contenteditable |
@@ -83,7 +83,7 @@ After the last blocker ends it waits another **5 seconds** to settle. If somethi
 - **Settings tabs** become *You · Look · Play · Account & saves* (today the last is "Your saves"). AGENTS.md is kept: there is no standalone Settings button anywhere in the shell; the crumb reads "Field Agent › Settings".
 - **Removed from the menu:** the economy dashboard, the duplicate Collection / Personnel / Replays links (they live in the Desk), the second link into the same Settings page, and the read-only "Accent: Ember" row.
 - **Copy fixes:** Settings › You "No account. No backend." becomes "Saved in this browser. Sign in to keep it on every device." (only when cloud is configured). Toasts that say "Field Agent menu" say "your ID card, top right".
-- **Agent names:** the card shows the generated handle (*Lacquered Falcon #6611*) from the platform branch's `app/agent-name.ts`; Settings › You offers "Roll a new name" and "Type your own".
+- **Agent names:** the card shows the generated handle (*Lacquered Falcon #6611*) from the platform branch's `app/platform/agent-name.ts`; Settings › You offers "Roll a new name" and "Type your own".
 
 ## 4. The three ID cards (owner's choice)
 
@@ -101,52 +101,52 @@ C is recommended: it keeps the Thumb Tabs face you liked (the stamp on the photo
 
 ## 5. Milestones against the real code
 
-Each milestone is one reviewable PR with before/after shots in both themes at 390, 820 and 1440. Presentation only: no engine, rules data, card IDs or `app/playtest.tsx` contracts change.
+Each milestone is one reviewable PR with before/after shots in both themes at 390, 820 and 1440. Presentation only: no engine, rules data, card IDs or `app/play/play-setup.tsx` contracts change.
 
 ### M1 · Shell busy registry (1.5 days)
-- **New** `app/shell-busy.ts`: `holdShell(reason) → release()`, `useShellHold(reason, active)`, `useShellQuiet()` (true when nothing is held), plus the `dialog[open]` / `[aria-modal="true"]` safety net. Framework-free core, a tiny React hook on top.
-- **Adopt it in** `app/modal-dialog.ts` (`openModal` / `useModalDialog` hold while open, which covers most sheets at once), `app/focus-trap.ts`, `app/pack-ceremony.tsx`, `app/orientation-launch.ts` (tour), `app/unlock-reveal.tsx`, `app/scene-reveal.tsx`, `app/ko-comic.tsx`, the search palette in `app/companion-app.tsx`, and the mat routes. The other `aria-modal` components (`card-inspector`, `career-payroll`, `clash-table`, `combo-offer-sheet`, `detail-modal`, `face-off`, `fight-log-dialog`, `friend-table`, `kata-mat`, `loadout-panel`, `personnel-page`, `quick-duel-table`, `story-runner`) either go through `modal-dialog.ts` or call `useShellHold`.
-- **Toast lane rule:** `PaperToastStack` in `app/companion-app.tsx` hides (and queues) while the shell is held; z-index drops from 1100 to the new scale.
-- **Tests:** `tests/shell-busy.test.mjs` (hold/release counting, nested holds, quiet signal, the DOM safety net with a stub document).
+- **New** `app/shell/shell-busy.ts`: `holdShell(reason) → release()`, `useShellHold(reason, active)`, `useShellQuiet()` (true when nothing is held), plus the `dialog[open]` / `[aria-modal="true"]` safety net. Framework-free core, a tiny React hook on top.
+- **Adopt it in** `app/ui/modal-dialog.ts` (`openModal` / `useModalDialog` hold while open, which covers most sheets at once), `app/ui/focus-trap.ts`, `app/collection/pack-ceremony.tsx`, `app/learn/orientation-launch.ts` (tour), `app/shell/unlock-reveal.tsx`, `app/story/scene-reveal.tsx`, `app/replay/ko-comic.tsx`, the search palette in `app/shell/companion-app.tsx`, and the mat routes. The other `aria-modal` components (`card-inspector`, `career-payroll`, `clash-table`, `combo-offer-sheet`, `detail-modal`, `face-off`, `fight-log-dialog`, `friend-table`, `kata-mat`, `loadout-panel`, `personnel-page`, `quick-duel-table`, `story-runner`) either go through `modal-dialog.ts` or call `useShellHold`.
+- **Toast lane rule:** `PaperToastStack` in `app/shell/companion-app.tsx` hides (and queues) while the shell is held; z-index drops from 1100 to the new scale.
+- **Tests:** `tests/shell/shell-busy.test.mjs` (hold/release counting, nested holds, quiet signal, the DOM safety net with a stub document).
 
 ### M2 · One place list (1 day)
-- **Rewrite** `app/site-navigation.ts`: each place gets `{ page, label, owner: "home"|"story"|"play"|"cards"|"desk"|"agent", drawer: "play"|"today"|"collect"|"learn", unlock }`, one name each (Home, Quick Duel, Corporate Ladder, Card Library, Boss Blitz, Fight a Friend, Instant Replay, Settings). Drop `mobileBottom`, `mobileBottomIcon` and `mobileRelatedPages`.
-- Unlock levels come from the platform branch's `app/mode-unlocks.ts` / `content/modes.json` (this milestone waits for `platform` to merge, or reads a stub until then).
-- **Tests** in `tests/site-navigation.test.mjs`: every route has exactly one owner tab; every Desk place has one drawer; no place is listed twice; Instant Replay is in the Desk; every lock level matches `content/modes.json`.
+- **Rewrite** `app/shell/site-navigation.ts`: each place gets `{ page, label, owner: "home"|"story"|"play"|"cards"|"desk"|"agent", drawer: "play"|"today"|"collect"|"learn", unlock }`, one name each (Home, Quick Duel, Corporate Ladder, Card Library, Boss Blitz, Fight a Friend, Instant Replay, Settings). Drop `mobileBottom`, `mobileBottomIcon` and `mobileRelatedPages`.
+- Unlock levels come from the platform branch's `app/play/mode-unlocks.ts` / `content/modes.json` (this milestone waits for `platform` to merge, or reads a stub until then).
+- **Tests** in `tests/shell/site-navigation.test.mjs`: every route has exactly one owner tab; every Desk place has one drawer; no place is listed twice; Instant Replay is in the Desk; every lock level matches `content/modes.json`.
 
 ### M3 · Thumb bar, desktop rail and top bar (3 days)
-- **Replace** `ThumbBar` and the header block in `app/companion-app.tsx` (lines ~602 and ~1000–1016 today) with `app/shell-bar.tsx` (bar/rail) and `app/shell-top.tsx` (brand or back, title and crumb, search, badge).
-- **Delete** the old shell CSS in `app/globals.css`: the ~11 overlapping header/drawer/profile `@layer` blocks, the hard-coded header colours (`#f7f0df`, `#fffaf0`, `#e2c98e`), `.thumb-bar*`, `.index-button*`, `.gameplay-menu-tab` and the reading-progress `progressbar`. New styles go in `app/shell.css` using tokens only, with one z-index scale (top bar 30, dock 34, toasts 36, reminder 38, bar 40, Desk 44, dialogs in the top layer). Clean up the matching selectors in `app/playtest.css`, `app/mobile-pages.css`, `app/tablet-mat.css`, `app/quick-duel-hand.css` and `app/card-forge.css`.
+- **Replace** `ThumbBar` and the header block in `app/shell/companion-app.tsx` (lines ~602 and ~1000–1016 today) with `app/shell/shell-bar.tsx` (bar/rail) and `app/shell/shell-top.tsx` (brand or back, title and crumb, search, badge).
+- **Delete** the old shell CSS in `app/ui/globals.css`: the ~11 overlapping header/drawer/profile `@layer` blocks, the hard-coded header colours (`#f7f0df`, `#fffaf0`, `#e2c98e`), `.thumb-bar*`, `.index-button*`, `.gameplay-menu-tab` and the reading-progress `progressbar`. New styles go in `app/shell/shell.css` using tokens only, with one z-index scale (top bar 30, dock 34, toasts 36, reminder 38, bar 40, Desk 44, dialogs in the top layer). Clean up the matching selectors in `app/mat/mat.css`, `app/shell/mobile-pages.css`, `app/mat/tablet-mat.css`, `app/mat/match-hand.css` and `app/forge/card-forge.css`.
 - **In a match:** the bar hides (as today); the mat's own "☰ Menu ▾" tab is replaced by a compact top bar whose Desk button opens the Desk over the paused match.
-- **Tests:** `tests/shell-nav.test.mjs` (Playwright, like `scripts/app-shell.mjs`): `aria-current="page"` on exactly one tab and `"true"` on the owner of a deeper page; Play on `#play` lights Play, not the Ladder; no control under 44 px; no horizontal scroll at 320, 390, 820, 1440 in both themes.
+- **Tests:** `tests/shell/shell-nav.test.mjs` (Playwright, like `scripts/lib/app-shell.mjs`): `aria-current="page"` on exactly one tab and `"true"` on the owner of a deeper page; Play on `#play` lights Play, not the Ladder; no control under 44 px; no horizontal scroll at 320, 390, 820, 1440 in both themes.
 
 ### M4 · The Desk (3.5 days)
-- **Replace** the Index drawer (`#mobile-menu`, `.dojo-index*`) with `app/desk.tsx`: search (the existing combobox from `app/search.ts` moves inside, with synonyms: run → Ladder, boss fight → Boss Blitz, glossary → Field Manual, sign in → ID card), the live strip (continue, or the running bout from the auto-battle pop-up branch's `app/live-bout-dock.tsx`), four drawers from M2, sealed tile + chips + sealed-envelope sheet (restyle `app/mode-gate.tsx` from `platform`), the Clearance strip.
-- Drawer tabs use `app/page-tabs.tsx` and `app/pager-swipe.ts` (desk variant). The Desk is a non-modal dialog with `inert` on the page; the bar stays live so the Desk tab closes it. Escape clears search, then closes; focus returns to the Desk tab. On a phone tap, focus goes to the open drawer's tab (no keyboard pops up); `/` and Ctrl/⌘K open it with search focused.
+- **Replace** the Index drawer (`#mobile-menu`, `.dojo-index*`) with `app/shell/desk.tsx`: search (the existing combobox from `app/shell/search.ts` moves inside, with synonyms: run → Ladder, boss fight → Boss Blitz, glossary → Field Manual, sign in → ID card), the live strip (continue, or the running bout from the auto-battle pop-up branch's `app/mat/live-bout-dock.tsx`), four drawers from M2, sealed tile + chips + sealed-envelope sheet (restyle `app/play/mode-gate.tsx` from `platform`), the Clearance strip.
+- Drawer tabs use `app/ui/page-tabs.tsx` and `app/ui/pager-swipe.ts` (desk variant). The Desk is a non-modal dialog with `inert` on the page; the bar stays live so the Desk tab closes it. Escape clears search, then closes; focus returns to the Desk tab. On a phone tap, focus goes to the open drawer's tab (no keyboard pops up); `/` and Ctrl/⌘K open it with search focused.
 - **Tests:** drawer swipe and arrow keys; the sealed tile is always the lowest-level sealed place; a Level 1 Desk shows exactly one sealed tile per drawer; Escape order; focus return.
 
 ### M5 · The Field Agent ID card (2 days, for the one variant you pick)
-- **Replace** the `user-menu-panel` block in `app/companion-app.tsx` with `app/agent-card.tsx` (front) using `useModalDialog` (focus trap, Escape, return to the badge, `aria-expanded`). The badge's accessible name includes the level and the save state in words.
-- Front: identity (name and #number from `app/agent-identity.ts` on `platform`), Clearance and Merit from the career store, next unlock from `mode-unlocks.ts`, Settings · Packs · Saves, the account strip from `useCloudStatus()`, Lighting tri-state (`app/user-preferences.ts`).
+- **Replace** the `user-menu-panel` block in `app/shell/companion-app.tsx` with `app/platform/agent-card.tsx` (front) using `useModalDialog` (focus trap, Escape, return to the badge, `aria-expanded`). The badge's accessible name includes the level and the save state in words.
+- Front: identity (name and #number from `app/platform/agent-identity.ts` on `platform`), Clearance and Merit from the career store, next unlock from `mode-unlocks.ts`, Settings · Packs · Saves, the account strip from `useCloudStatus()`, Lighting tri-state (`app/platform/user-preferences.ts`).
 - Variant B or C adds the flip (the hidden face is `inert` and `aria-hidden`; reduced motion swaps faces instantly).
 - **Tests:** Settings reachable in one activation from the opened card; focus trap (30 Tabs, 0 leaks); Escape returns to the badge; reduced motion has no animation; Lighting keeps "Device".
 
 ### M6 · The Badge Office: sign-in and account on the card (2.5 days)
-- **Refactor** `app/cloud-account.tsx` into `app/badge-office.tsx` (the steps) plus a short Settings card. Keep every security rule exactly:
+- **Refactor** `app/platform/cloud-account.tsx` into `app/badge-office.tsx` (the steps) plus a short Settings card. Keep every security rule exactly:
   - **Framed page:** no sign-in, Sign out or Delete buttons at all (`framedPage()`), only "Open Paper-Fu in its own tab".
   - **Offline package / file:// / no config:** `readCloudConfig()` returns null, the account strip says *Saved on this device*, and nothing cloud-related is downloaded (`cloud-runtime.ts` stays lazy).
   - **Secret keys refused:** `readCloudConfig()` already rejects `sb_secret_*` / `service_role`; nothing in the UI reads keys.
   - Social buttons only for providers listed in `VITE_AUTH_PROVIDERS`.
 - Steps and their copy (all in the prototype): pitch, e-mail error, **check your inbox** ("Open the link in this same browser, on this device"; resend countdown 60 s; use a different e-mail), link not sent (offline / rate limited), filing, **welcome back** (merge summary: higher counts and every card from both, newest copy for the rest, a backup kept first, matching `cloud-sync.ts`), welcome (new), link failed, signed in (stamp, last synced, Sync now, Sign out, Download my data), sync states from `useCloudStatus()` (`working`, `offline`, `attention` with the conflict/rate-limited/too-large messages from `cloud-runtime.ts`), signed out elsewhere, **delete** with a checkbox confirm and "Download my data first".
 - `finishSignIn()` in `cloud-runtime.ts` reloads after a merging first sync; after the reload the card opens once at "Welcome back" (a one-shot session flag).
-- **Tests:** extend `tests/cloud-sync.test.mjs` and add `tests/badge-office.test.mjs`: no account buttons when framed; nothing rendered or imported when `cloudConfig` is null; providers follow `VITE_AUTH_PROVIDERS`; resend is disabled for 60 s; Delete stays disabled until the box is ticked; every `CloudState` maps to a step.
+- **Tests:** extend `tests/platform/cloud-sync.test.mjs` and add `tests/career/badge-office.test.mjs`: no account buttons when framed; nothing rendered or imported when `cloudConfig` is null; providers follow `VITE_AUTH_PROVIDERS`; resend is disabled for 60 s; Delete stays disabled until the box is ticked; every `CloudState` maps to a step.
 
 ### M7 · The 30-second reminder (1.5 days)
-- **New** `app/signin-reminder.ts` (framework-free: visible-time clock, `reminderBlocker()` returning the first reason it must wait, the snooze store as a save-manifest record so it is backed up with the save) and `app/signin-reminder.tsx` (the memo, fold-into-badge, toast).
-- **Tests:** `tests/signin-reminder.test.mjs` with a fake clock: never without config, when framed or signed in; waits for 30 s of visible time; each blocker in section 2 holds it; 5 s settle; 3 → 7 → 30 days; "Don't ask again"; once per visit; new-player copy has no numbers; a Playwright check that it never takes focus and that keyboard dismissal lands on the badge.
+- **New** `app/platform/signin-reminder.ts` (framework-free: visible-time clock, `reminderBlocker()` returning the first reason it must wait, the snooze store as a save-manifest record so it is backed up with the save) and `app/platform/signin-reminder.tsx` (the memo, fold-into-badge, toast).
+- **Tests:** `tests/shell/signin-reminder.test.mjs` with a fake clock: never without config, when framed or signed in; waits for 30 s of visible time; each blocker in section 2 holds it; 5 s settle; 3 → 7 → 30 days; "Don't ask again"; once per visit; new-player copy has no numbers; a Playwright check that it never takes focus and that keyboard dismissal lands on the badge.
 
 ### M8 · Quiet page tabs, lanes and verification (3 days)
-- **Page tabs:** add the quiet style to `app/page-tabs.tsx` (underline tab, state hint, sticky strip, ‹ › only when the row overflows). Coordinate with the pages study's M2 so this ships once; the Desk keeps the paper-tab variant.
+- **Page tabs:** add the quiet style to `app/ui/page-tabs.tsx` (underline tab, state hint, sticky strip, ‹ › only when the row overflows). Coordinate with the pages study's M2 so this ships once; the Desk keeps the paper-tab variant.
 - **Bottom lane:** the auto-battle pop-up (`--pf-dock-space` on `auto-reel`) sits above the bar; page padding adds bar + dock height; toasts move to a top lane under the bar and hide while any overlay is open.
 - **Verification:** `npm run build` and `npm test`; light and dark at 320, 390, 820 and 1440; keyboard-only pass; screen-reader pass (VoiceOver and NVDA); reduced motion; touch targets; check for green styling, dead selectors and overlapping cascade layers (AGENTS.md); regressions in search, navigation, modals, toasts and the live field test.
 
@@ -177,4 +177,4 @@ Building all three ID cards for real would add about 2 days; we suggest you pick
 
 ## 8. Agent names (your question)
 
-The random name + number generator exists, but **it is not online yet**. It is being written right now in the `platform` worktree (`app/agent-name.ts`, `app/agent-identity.ts`, `app/screen-name.ts`, `content/agent-names.json`, `tests/agent-names.test.mjs`; uncommitted as of 22:41 today). It deals names like *Ancient Badger #9769*, *Lacquered Falcon #6611* or *Expedited Shredder #5409* (about 180 × 180 word pairs × 9,999 numbers), filters typed names through a moderation list, and never renames a profile once dealt. It is a local identity, not the account key (the key is the sign-in's user id), and a profile still on the old default name is dealt a generated one when it lands. So you can sign in before it ships, but if you want your account to start with a generated name, wait until `platform` is merged and the site is rebuilt with sign-in configured.
+The random name + number generator exists, but **it is not online yet**. It is being written right now in the `platform` worktree (`app/platform/agent-name.ts`, `app/platform/agent-identity.ts`, `app/platform/screen-name.ts`, `content/agent-names.json`, `tests/platform/agent-names.test.mjs`; uncommitted as of 22:41 today). It deals names like *Ancient Badger #9769*, *Lacquered Falcon #6611* or *Expedited Shredder #5409* (about 180 × 180 word pairs × 9,999 numbers), filters typed names through a moderation list, and never renames a profile once dealt. It is a local identity, not the account key (the key is the sign-in's user id), and a profile still on the old default name is dealt a generated one when it lands. So you can sign in before it ships, but if you want your account to start with a generated name, wait until `platform` is merged and the site is rebuilt with sign-in configured.

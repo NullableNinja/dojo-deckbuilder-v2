@@ -1,9 +1,9 @@
 # The phone mat
 
-`app/phone-mat.tsx` and `app/phone-mat.css` draw the game mat for phones: a full-screen, one-thumb layout that
+`app/mat/phone-mat.tsx` and `app/mat/phone-mat.css` draw the game mat for phones: a full-screen, one-thumb layout that
 replaces the table layout on screens up to 720px wide (and on short touch screens, such as a phone on its side).
-The table (`app/quick-duel-table.tsx`) still owns the session, the timers and every decision; both layouts draw
-from `app/mat-parts.tsx` (labels, previews, dock buttons, shared visual parts), so they always offer the same actions.
+The table (`app/mat/match-table.tsx`) still owns the session, the timers and every decision; both layouts draw
+from `app/mat/mat-parts.tsx` (labels, previews, dock buttons, shared visual parts), so they always offer the same actions.
 A player can switch to the full table from the mat menu, and back from the table's "Phone layout" chip; the choice
 is kept per device (`paper-fu-mat-layout`).
 

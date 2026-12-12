@@ -1,9 +1,9 @@
-// Equivalence digests: the career reducer (engine/collection.mjs through app/career.ts's economy). A seeded script of
+// Equivalence digests: the career reducer (engine/economy/collection.mjs through app/career/career.ts's economy). A seeded script of
 // filings — matches, a Ladder run, a Quarterly Review, a contract, a punch card, a sparring sheet, event rewards and
 // boosters — applied to a fresh career in order; every payroll and the final state are digested, and the state's
 // Dojo Record code round-trips.
 import "./base-roster-pin.mjs"; // first: pins the roster before any app module copies it
-import { exportCode, parseCode } from "../../app/career.ts";
+import { exportCode, parseCode } from "../../app/career/career.ts";
 import { Rng } from "../../engine/rng.mjs";
 import { AT, DAY, SEEDS, digestRunner, economy, freshCareer, stableHash } from "./harness.mjs";
 

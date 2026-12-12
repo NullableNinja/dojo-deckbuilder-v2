@@ -3,15 +3,15 @@
 // Merit receipt. The digests recorded in digests.json are what the code did when they were recorded; a refactor that
 // must not change behaviour (one auto-play runtime, the engine/ladder move, folder renames) proves it by passing.
 //
-// Recording is deliberate: `DIGESTS_RECORD=1 npm run digests:record` (scripts/record-digests.mjs). Without
+// Recording is deliberate: `DIGESTS_RECORD=1 npm run digests:record` (scripts/build/record-digests.mjs). Without
 // DIGESTS_RECORD=1 a digest test only compares. See docs/testing.md.
 import "./base-roster-pin.mjs"; // first: pins the roster before any app module copies it
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import test from "node:test";
 import { canonicalJson, stableHash } from "../fixtures/game.mjs";
-import { economy } from "../../app/career.ts";
-import { EngineSession } from "../../app/engine-session.ts";
+import { economy } from "../../app/career/career.ts";
+import { EngineSession } from "../../app/mat/engine-session.ts";
 
 // Every digest plays without a career: no collection card pool, no career-only rules (as the runner tests do).
 EngineSession.cardPoolSource = () => null;

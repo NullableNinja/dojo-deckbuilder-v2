@@ -8,7 +8,7 @@ Light mode and dark mode are co-equal deliverables. Every route, component, toke
 
 - Phase 1 is a presentation and interaction redesign. Preserve canonical card IDs, structured effects, rules data, engine behavior, and gameplay mechanics.
 - Do not bulk rewrite card content. Card copy and flavor are redesigned one card at a time only after Phase 1 is approved.
-- Treat `app/playtest.tsx`, engine modules, generated data, and canonical JSON as behavior-sensitive. Presentation-only changes must not change their contracts.
+- Treat `app/play/play-setup.tsx`, engine modules, generated data, and canonical JSON as behavior-sensitive. Presentation-only changes must not change their contracts.
 - `#lab` is the local Design Lab for evaluating interaction primitives. Keep its five-way choices and notes presentation-only until the user approves a direction for the full game mat.
 - The Design Lab is an internal route for project iteration only. Do not expose it in player-facing navigation, footers, Settings, search, or onboarding. Preserve direct `#lab` access in local development for internal review; production builds must not render it.
 - Personal Settings belong behind the Field Agent menu. Do not add a second standalone Settings button to the public shell.
@@ -17,13 +17,13 @@ Light mode and dark mode are co-equal deliverables. Every route, component, toke
 ## Architecture direction: one engine
 
 - `engine/` is becoming the single rules runtime for the browser, the simulator and online play. See `docs/one-engine-plan.md` for the phases.
-- New rules go into canonical JSON plus a generic engine resolver. Do not add rules to `app/playtest.tsx` or the `app/*` runtime modules, and never branch on a card ID or name.
+- New rules go into canonical JSON plus a generic engine resolver. Do not add rules to `app/play/play-setup.tsx` or the `app/*` runtime modules, and never branch on a card ID or name.
 - The repository is meant to be open and forkable. Keep the engine framework-free, deterministic (seeded RNG only) and readable.
 - Use the `martin-clean-code` skill (`.claude/skills/clean-code-skill/`) when refactoring or reviewing code.
 
 ## Paper-Fu visual language
 
-- Use the authoritative token system in `app/globals.css`.
+- Use the authoritative token system in `app/ui/globals.css`.
 - Paper surfaces, ink-blue structure, ember action, brass certification, crisp lines, clipped corners, tape, stamps, and offset paper shadows are intentional primitives.
 - Green is a narrow guard/safety semantic. It is not the brand, default surface, or default action color.
 - Decorative layers must be owned by and move with their component. Avoid arbitrary noise and one-off CSS overrides.

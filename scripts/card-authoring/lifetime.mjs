@@ -4,7 +4,7 @@
 // many qualifying uses an equipped item gets from equip to match end when Durability is off (`G`), per coverage.
 // balance-probe.mjs --lifetime measures the table and writes lifetime-model.json; this module turns its histograms
 // into prices, so a test can recompute every derived number. No card is named here.
-import {analyzeDurability} from '../../engine/paper-fu-durability.mjs';
+import {analyzeDurability} from '../../engine/durability.mjs';
 
 export const COVERAGES=['weapon','oneZone','twoZones','anyZone'];
 /** Today's per-point prices and rider factor that the permanent prices are anchored to (R22, R27). */

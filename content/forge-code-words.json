@@ -1,5 +1,5 @@
 {
- "description": "The Card Forge's short-link dictionary (app/forge-code.ts), format 1: menu effect ids, backdrops, cast, poses and props, each sent as its place in this list. Append only: never reorder or remove a word, or old links would change meaning. A word not listed still travels, spelled out.",
+ "description": "The Card Forge's short-link dictionary (app/forge/forge-code.ts), format 1: menu effect ids, backdrops, cast, poses and props, each sent as its place in this list. Append only: never reorder or remove a word, or old links would change meaning. A word not listed still travels, spelled out.",
  "kinds": [
   "Attack",
   "Defense",

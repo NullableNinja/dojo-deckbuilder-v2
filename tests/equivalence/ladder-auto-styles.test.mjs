@@ -1,12 +1,12 @@
 // Equivalence digests: whole Ladder runs on auto-continue orders, in every Auto style. Every bout is played on the
 // real engine and filed through the real economy (fileChainBout), so the run's Merit is in the digest. Slow tier.
 import "./base-roster-pin.mjs"; // first: pins the roster before any app module copies it
-import { autoBattle } from "../../app/ladder-bout.ts";
-import { chainStep, chainTally, fileChainBout, startChain } from "../../app/auto-continue.ts";
-import { defaultOrders } from "../../app/ladder-orders.ts";
-import { FLOORS, newRun } from "../../app/field-test.ts";
-import { AUTO_STYLES } from "../../app/auto-styles.ts";
-import { withEdition } from "../../app/editions.ts";
+import { autoBattle } from "../../app/ladder/ladder-bout.ts";
+import { chainStep, chainTally, fileChainBout, startChain } from "../../app/mat/auto-continue.ts";
+import { defaultOrders } from "../../app/ladder/ladder-orders.ts";
+import { FLOORS, newRun } from "../../app/ladder/ladder-run.ts";
+import { AUTO_STYLES } from "../../app/mat/auto-styles.ts";
+import { withEdition } from "../../app/play/editions.ts";
 import { AT, DAY, SEEDS, TABLE_SETTINGS, digestRunner, freshCareer, payMatch, sessionDigest, stableHash } from "./harness.mjs";
 
 const FIGHTER = "DDB-CHR-CORE-001";

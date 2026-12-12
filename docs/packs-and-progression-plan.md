@@ -5,7 +5,7 @@ Status: **approved** (owner answers of Nov 27, 2026), and the first playable sli
 so the final section lists what was decided and why, and no open questions remain.
 
 The data is `content/packs.json` (shape: `content/packs.schema.json`), checked by
-`scripts/check-packs.mjs` (`npm run packs:check`, and `tests/packs-data.test.mjs` in `npm test`).
+`scripts/check/check-packs.mjs` (`npm run packs:check`, and `tests/collection/packs-data.test.mjs` in `npm test`).
 
 ## Goals
 
@@ -145,7 +145,7 @@ Eight themed series of 42 or 43 cards (340 in total), each with a balanced sprea
 
 Every Combo in a pack must be completable from the Starter Deck, the Orientation Kit and that pack alone.
 The checker evaluates each requirement with the engine's own `stepMatches`
-(`engine/combo-runtime.mjs`).
+(`engine/combos/combo-runtime.mjs`).
 
 ### Opening a booster
 
@@ -355,15 +355,15 @@ mismatch shows as a "Paperwork Discrepancy".
 
 Each phase ends green on `npm run verify`.
 
-0. **Data and checker (done).** `content/packs.json`, its schema, `scripts/check-packs.mjs`,
-   `tests/packs-data.test.mjs`, this plan.
+0. **Data and checker (done).** `content/packs.json`, its schema, `scripts/check/check-packs.mjs`,
+   `tests/collection/packs-data.test.mjs`, this plan.
 1. **Generated data.** Register `content/packs.json` in `sourcePolicy.authoritativeFiles`, have
    `game:generate` emit `app/data/packs.json` with `catalogId → pack` and `catalogId → unlock`
    indexes, and extend `check-generated-game-data` to fail on drift.
 2. **Engine pools.** `Game` and `BossBlitzGame` accept `config.pools = { market, combo, location, bosses }`
    (catalog ID lists), applied through the existing `marketPool()` hook and the Combo, Location and Boss
    deck builders. With no pools, the full catalog is used, so simulations and fingerprints do not move.
-   Setup records the pools. A pure module `engine/collection.mjs` provides `ownedCards`, `unlockedRoster`,
+   Setup records the pools. A pure module `engine/economy/collection.mjs` provides `ownedCards`, `unlockedRoster`,
    `resolveMatchPools`, `openBooster(packs, state, rng)`, `applyMatchResult(packs, state, receipt)` and
    `levelFor(merit)`. *Tests:* fingerprint unchanged without pools; pools restrict decks; union is
    order-independent; replays carry pools; packs are deterministic per seed and serial and never repeat a
@@ -377,7 +377,7 @@ Each phase ends green on `npm run verify`.
    choice at onboarding, pack opening (instant reveal under reduced motion; haptics only as an extra), the
    level track with Diplomas, a post-match receipt, locked fighters shown with their unlock level in
    fighter select, and the Career / Open Dojo toggle in match setup.
-5. **Gameplay wiring** on the engine-driven mat (One Engine phase 3), so `app/playtest.tsx` stays out of it.
+5. **Gameplay wiring** on the engine-driven mat (One Engine phase 3), so `app/play/play-setup.tsx` stays out of it.
 6. **PvP.** Manifest exchange in the pairing codes; pools, rosters and `packsRevision` in setup and the
    state hash.
 7. **Tuning** from play data and simulations.
@@ -387,17 +387,17 @@ Each phase ends green on `npm run verify`.
 - **Engine pool.** `table.cardPool` (declared in `content/dojo-game.json` `tableOptions`, with its
   `pooledDecks`) restricts the Market, Combo and Location decks and the Boss ladder. Null is the full
   catalog and leaves setups, results and fingerprints exactly as before; a pool is recorded sorted in
-  `setup.table`, so saves and replays reproduce it. Tests: `tests/engine-card-pool.test.mjs`.
-- **Economy.** `engine/collection.mjs` (`createEconomy(packs, cards)`): ownership, roster unlocks,
+  `setup.table`, so saves and replays reproduce it. Tests: `tests/engine/card-pool.test.mjs`.
+- **Economy.** `engine/economy/collection.mjs` (`createEconomy(packs, cards)`): ownership, roster unlocks,
   Clearance Levels, seeded booster draws, earn rules, stub exchange, completed-collection conversion,
   `resolveMatchPool` and never-lose `mergeCareers`.
-- **Career store.** `app/career.ts` (the plan's `career-store`): `paper-fu-career-v1` with a checksum,
+- **Career store.** `app/career/career.ts` (the plan's `career-store`): `paper-fu-career-v1` with a checksum,
   `-backup` key, read-only newer schemas and `PFC1.` codes (deflate-raw + CRC32, `opened` as bitsets).
   Ownership and unlocks are derived; only choices, random results, wallet and Merit are stored.
 - **UI.** Card Library views *My Collection* / *Open Dojo* (the Open Dojo switch also decides what matches
   use and pay), the Starter Kit requisition, real pack opening, sealed envelopes that say how to get each
   card, the "Department payroll" slip on every engine table's result, unlocked-only fighter select, and
-  the Dojo Record in Settings. Tests: `tests/career.test.mjs`.
+  the Dojo Record in Settings. Tests: `tests/career/career.test.mjs`.
 - **Small calls made while building.** A match "reaches 3 rounds" when it ends in round 3 or later.
   Boss Blitz pays by stage instead of difficulty (its setup has no difficulty). Difficulty scales only the
   base result Merit, not bonuses. A real pack opened from a card's Dossier is random within that series

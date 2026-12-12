@@ -1,5 +1,5 @@
 {
-  "$comment": "The Card Forge's how-to (the forge-tour.md study, as built in docs/card-forge-v6-plan.md): ten short steps from the Forge's home to a saved card in the player's Market. Facts come from app/tour/forge-tour-facts.ts; hooks are the Forge's data-tour attributes. The guides take turns, one per run, in this order (owner answer 4, Dec 11): Alice, Bob, the Dummy, Formless. tests/forge-tour.test.mjs walks the intended line and off-script lines.",
+  "$comment": "The Card Forge's how-to (the forge-tour.md study, as built in docs/card-forge-v6-plan.md): ten short steps from the Forge's home to a saved card in the player's Market. Facts come from app/learn/tour/forge-tour-facts.ts; hooks are the Forge's data-tour attributes. The guides take turns, one per run, in this order (owner answer 4, Dec 11): Alice, Bob, the Dummy, Formless. tests/forge/forge-tour.test.mjs walks the intended line and off-script lines.",
   "id": "forge-first-card",
   "version": 1,
   "surface": "forge",

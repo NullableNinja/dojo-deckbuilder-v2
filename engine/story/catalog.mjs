@@ -27,7 +27,7 @@ export function catalogDeals(env, cardId) {
   return [...Object.values(env.catalog.pools), ...Object.values(env.pkg.cardPools ?? {})].some((pool) => pool.includes(cardId));
 }
 
-/** The fields Story's screens show for a card (app/saga-assets.ts sagaCard): its face, never its program. */
+/** The fields Story's screens show for a card (app/story/story-assets.ts sagaCard): its face, never its program. */
 export const STORY_CARD_FIELDS = ["catalogId", "name", "edition", "image", "cardType", "subtype", "fpCost", "focusValue", "zone", "timing", "rulesText", "flavorText", "stats"];
 
 /**

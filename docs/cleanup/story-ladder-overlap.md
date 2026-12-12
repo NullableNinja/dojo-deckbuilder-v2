@@ -22,7 +22,7 @@ roguelite parts under different names:
 - auto-play with Take over.
 
 They also run on **two copies of the engine layer** (`engine/run/*` and `engine/story/*`, with two RNG helpers and two
-effect vocabularies) and **two auto policies**: Standing Orders in `app/ladder-orders.ts` and Auto-steer in
+effect vocabularies) and **two auto policies**: Standing Orders in `app/ladder/ladder-orders.ts` and Auto-steer in
 `engine/story/sim.mjs`.
 
 Players can still tell the two modes apart by *who you are*, *what you decide* and *what you take home*. Those are the
@@ -86,8 +86,8 @@ real wall-clock** at the team's 1/30 ratio (1.5 to 2.2 h). The cost of building 
 | Event deal | `engine/story/events.mjs` (107 lines) | `engine/run/events.mjs` (74) | The Ladder copy was "the board-free part of Story's event layer". There should be one dealer. |
 | Run effects | `engine/story/effects.mjs` (168) | `engine/run/effects.mjs` (256) | There are two effect vocabularies for HP, cards, currency and flags. |
 | Seeded RNG helpers | `engine/story/streams.mjs` | `engine/run/seeds.mjs` | There are two. |
-| Run state and bookkeeping | `engine/story/run-state.mjs`, `chapter-run.mjs` | **`app/field-test.ts` (737 lines)** | The Ladder's run rules still live in `app/`, against the one-engine rule. |
-| Auto policy | `engine/story/sim.mjs` Auto-steer | **`app/ladder-orders.ts` (367)** `decide`/`applyStep` | The Ladder policy is in `app/`. |
+| Run state and bookkeeping | `engine/story/run-state.mjs`, `chapter-run.mjs` | **`app/ladder/ladder-run.ts` (737 lines)** | The Ladder's run rules still live in `app/`, against the one-engine rule. |
+| Auto policy | `engine/story/sim.mjs` Auto-steer | **`app/ladder/ladder-orders.ts` (367)** `decide`/`applyStep` | The Ladder policy is in `app/`. |
 | Old Story | Classic boards, the Renewal Hearing and the Night Book (`app/story-mode*.ts*`, about 2,000 lines, `paper-fu-story-mode-v1`) | n/a | The owner said "Retire the old story boards". |
 
 ---
@@ -198,7 +198,7 @@ rewrite):
   item 6, "Office Memos".
 - **The Quarterly Review** moves into Today as its pinned weekly contract. Its record is unchanged
   (`paper-fu-quarterly-review-v1`).
-- **The Ladder's run rules** move from `app/field-test.ts` and `app/ladder-orders.ts` into `engine/ladder/`. The pure
+- **The Ladder's run rules** move from `app/ladder/ladder-run.ts` and `app/ladder/ladder-orders.ts` into `engine/ladder/`. The pure
   `decide`/`applyStep` behaviour stays the same, proved by `ladder:measure` and its fingerprint.
 
 ### Merged

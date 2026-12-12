@@ -2393,6 +2393,6 @@
   ],
   "catalogSystem": {
     "description": "Version-independent type-specific Core IDs with a global alphabetical catalog order.",
-    "note": "The base catalog the Second Printing engine builds on (engine/second-printing-game.mjs createSecondPrintingData): every fighter (Character) and the canonical Starter deck (definition.starterDeck). The First Printing Market, Combo, Location and Boss cards are retired; the Second Printing deals its own (content/editions/second-printing/)."
+    "note": "The base catalog the Second Printing engine builds on (engine/game.mjs createSecondPrintingData): every fighter (Character) and the canonical Starter deck (definition.starterDeck). The First Printing Market, Combo, Location and Boss cards are retired; the Second Printing deals its own (content/editions/second-printing/)."
   }
 }

@@ -14,7 +14,7 @@
  * inspection, so a forged card runs on exactly the rules printed cards run on. (First Printing effect records were
  * retired with that printing, cut-over M12.)
  */
-import { inspectCardProgram } from "./effect-program.mjs";
+import { inspectCardProgram } from "./effects/effect-program.mjs";
 
 const ID = /^FORGE-[A-Z0-9]{1,16}$/;
 const SLUG = /^[a-z0-9][a-z0-9_-]{0,47}$/;

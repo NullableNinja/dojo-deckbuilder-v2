@@ -1,7 +1,7 @@
 # Story packages (drop-in)
 
-Story Mode v2 content lives in package folders here; the game finds every file by its place (`app/saga-package.ts`
-globs this folder, `scripts/story-package-fs.mjs` is node's twin). The format is
+Story Mode v2 content lives in package folders here; the game finds every file by its place (`app/story/story-package.ts`
+globs this folder, `scripts/lib/story-package-fs.mjs` is node's twin). The format is
 [docs/story/story-package-guide.md](../../../docs/story/story-package-guide.md); the schema is
 `content/story/schema/story-package.schema.json`. The live package is `act-one-invoices`.
 

@@ -13,7 +13,7 @@ hidden in UI code.
 
 There are two rules engines today.
 
-| | `engine/core.mjs` (+ `boss-blitz.mjs`) | The Quick Duel mat (`app/playtest.tsx` + ~40 `app/*` runtime modules) |
+| | `engine/game-base.mjs` (+ `boss-blitz.mjs`) | The Quick Duel mat (`app/play/play-setup.tsx` + ~40 `app/*` runtime modules) |
 | --- | --- | --- |
 | Size | ~2,300 lines | `playtest.tsx` is 5,805 lines (about 2,600 of rule helpers, 2,000 of rules inside React event handlers); the runtime modules add ~11,000 more |
 | Shape | Pure, framework-free. Seats `0..n`, a legal-action list, a pending-choice queue, seeded RNG, an event log. Replays move-for-move. | Rules live in React state updates on a two-sided `player`/`ai` match. Shuffles use `Math.random`. |
@@ -28,7 +28,7 @@ JSON-described behaviour, not copied as card-specific code. The mat's runtime is
 
 ## Gaps found so far
 
-Fixed on Nov 26 (tests in `tests/core-rules-engine.test.mjs`):
+Fixed on Nov 26 (tests in `tests/engine/core-rules-engine.test.mjs`):
 
 - **Defenses ignored zones.** Any Defense blocked any attack. The rulebook (glossary: Zone) says a
   Defense must match the declared zone. The engine now offers only Defenses that cover the zone
@@ -41,7 +41,7 @@ Fixed on Nov 26 (tests in `tests/core-rules-engine.test.mjs`):
 These change simulation results. The Quick Duel fingerprint moved from `332033cbde805616ccff17b0` to
 `340f87ee9f34a97de97560d1`, and solo Boss Blitz dropped from ~85% to ~62% player wins.
 
-Also fixed on Nov 26 (tests in `tests/engine-table-options.test.mjs`; the fingerprint did not move):
+Also fixed on Nov 26 (tests in `tests/engine/table-options.test.mjs`; the fingerprint did not move):
 
 - **Weapon two-Hand limit.** `definition.equipment.weaponHands` gives a fighter two Hands; a Weapon
   occupies its printed Hands. When a Weapon does not fit, the legal actions offer one equip per set of
@@ -53,7 +53,7 @@ Also fixed on Nov 26 (tests in `tests/engine-table-options.test.mjs`; the finger
   Scramble and Fast Belts are executable house-rule variants. `game.tableOptions` exposes the resolved
   options and `setup.table` records them for replays.
 
-Also fixed on Nov 26 (tests in `tests/engine-reversal.test.mjs`):
+Also fixed on Nov 26 (tests in `tests/engine/reversal.test.mjs`):
 
 - **Reversal window.** After a Defense card Blocks, the defender gets a `reversal` choice (once per
   round) and the chosen Attack resolves through the normal pipeline against the original attacker, who
@@ -66,7 +66,7 @@ Also fixed on Nov 26 (tests in `tests/engine-reversal.test.mjs`):
 
 The Quick Duel fingerprint moved from `340f87ee9f34a97de97560d1` to `d9c357ef5dba71bf9e18ca19`.
 
-Also fixed on Nov 27, combat math (tests in `tests/engine-combat-math.test.mjs`; audit rows in the
+Also fixed on Nov 27, combat math (tests in `tests/engine/combat-math.test.mjs`; audit rows in the
 parity audit, retired with the classic mat in decision 324 and kept in git history):
 
 - **Tempo needs a faster fighter.** Tempo gives +1 Attack Power only to an attacker whose current Speed
@@ -85,12 +85,12 @@ parity audit, retired with the classic mat in decision 324 and kept in git histo
 
 The Quick Duel fingerprint moved from `d9c357ef5dba71bf9e18ca19` to `c480b51e9f73de8c9e141562`.
 
-Also fixed on Nov 27, combos, Characters, statuses and Market (tests in `tests/engine-combos-characters.test.mjs`):
+Also fixed on Nov 27, combos, Characters, statuses and Market (tests in `tests/engine/combos-characters.test.mjs`):
 
 - **Combos pay every part.** A Combo completed when its Attack is declared now also pays its on-Hit
   and after-resolve parts in the same strike; its passive part applies once on completion. *Clock In,
   Block Out* gained the owner-approved Reversal step in `content/combo-requirements.json`.
-- **Character abilities.** `engine/character-abilities.mjs` runs every Character resolver but one on
+- **Character abilities.** `engine/effects/character-abilities.mjs` runs every Character resolver but one on
   engine events (Attack declared, incoming Attack, damage, Hit, Block, card played, discard, Speed
   change, equip, Scene Change, promotion, exam progress, Combo reveal, Initiate), with their once
   per turn/round/game limits. Green abilities unlock at Green Belt (`progression.greenAbility`).
@@ -106,7 +106,7 @@ Also fixed on Nov 27, combos, Characters, statuses and Market (tests in `tests/e
 The Quick Duel fingerprint moved from `c480b51e9f73de8c9e141562` to `9b8cbb605941c0ea768d99cb`.
 
 Also fixed on Nov 27, Equipment, Reactions, Consumables and choices (tests in
-`tests/engine-equipment-reactions.test.mjs`; audit rows E-T5, E-A15, E-R1–R4, E-C1, E-C2, E-X16, E-X18 and
+`tests/engine/equipment-reactions.test.mjs`; audit rows E-T5, E-A15, E-R1–R4, E-C1, E-C2, E-X16, E-X18 and
 parts of E-T8, E-A1, E-D8, E-E3, E-X19):
 
 - **One-use cards leave play as printed.** `definition.equipment.afterUse`: a resolved Consumable returns
@@ -146,14 +146,14 @@ fingerprint above does not move (that table has no balanced Market). A table wit
 `9c72425f431ab97562b3e7ce` only because the result records that option, and with it removed from the recorded setup it is
 `5d9c09c8377751fec241448b` exactly.
 
-Also fixed on Dec 6, the gaps the Second Printing card rewrite reported (tests in `tests/engine-card-gaps.test.mjs`):
+Also fixed on Dec 6, the gaps the Second Printing card rewrite reported (tests in `tests/engine/card-gaps.test.mjs`):
 
 - **Each opposing active fighter.** `game.activeOpponentsOf(player)` is the one enumeration (clockwise; never
   teammates, benches or knocked-out fighters). The interpreter's `loseHP` (the shared `dealDamage`) takes
   `target: "allOpponents"` through it; never as a cost. *Reply-All Side Kick* prints its multi-opponent text.
 - **Limits shared by keyword.** `limit: { sharedBy: "player+keyword", keyword }` gives one use per player across every
   card carrying the keyword: Reimburse is once per round across all Reimburse sources. The keyword is matched without
-  regard to case. It must be a registered keyword (`LIMIT_KEYWORDS` in `engine/effect-program.mjs`, kept equal to
+  regard to case. It must be a registered keyword (`LIMIT_KEYWORDS` in `engine/effects/effect-program.mjs`, kept equal to
   the authoring vocabulary's `keywords` by a test) and one the card prints (its tags): `inspectCardProgram` blocks a
   card whose limit names any other word, so a typo cannot open a separate limit and a type tag such as "Weapon"
   cannot share one limit across every Weapon. All-opponents HP loss stops once a hit ends the
@@ -202,9 +202,9 @@ Each phase ends green on `npm run verify` and is pushed on its own.
 - Phase 1 has a map: the parity audit (retired with the classic mat, decision 324; in git history) compared 115 mat behaviours with the engine (29
   same, 51 approximated, 35 missing). P1 fixes are under way.
 - Phase 2 is done: table options and house rules from JSON (`engine/table-options.mjs`), difficulty
-  policies (`engine/difficulty.mjs`), attack breakdown events, the Reversal window, the Weapon Hand
-  limit, and save/resume as setup + decisions (`app/engine-session.ts`).
-- Phase 3 is running side by side: `app/quick-duel-table.tsx` plays Quick Duel, Tag Team and Boss
+  policies (`engine/bots/difficulty.mjs`), attack breakdown events, the Reversal window, the Weapon Hand
+  limit, and save/resume as setup + decisions (`app/mat/engine-session.ts`).
+- Phase 3 is running side by side: `app/mat/match-table.tsx` plays Quick Duel, Tag Team and Boss
   Blitz on the engine with the mat's look. Since Nov 27 the shared engine is the
   default; **Rules engine → Classic mat (retiring)** in setup keeps the old mat reachable until it is deleted (phase 4).
 

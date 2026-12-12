@@ -1,7 +1,7 @@
 // Equivalence digests: the engine itself, under every runner. A seeded Second Printing Quick Duel played to the end by
 // the engine's own bots (tests/fixtures/game.mjs), in each bot strategy.
 import "./base-roster-pin.mjs"; // first: pins the roster before any app module copies it
-import { STRATEGIES } from "../../engine/bots.mjs";
+import { STRATEGIES } from "../../engine/bots/bots.mjs";
 import { boutSummary, playOut, quickDuel } from "../fixtures/game.mjs";
 import { SEEDS, digestRunner } from "./harness.mjs";
 

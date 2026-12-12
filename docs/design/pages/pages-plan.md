@@ -128,11 +128,11 @@ Already fine, leave alone: Play, Daily, Search, Case Files, Replay, the Backstor
 Each milestone is one PR on its own branch. It ships with before/after screenshots at 360 and 390 in both themes, passes `npm run build` and `npm test`, and is checked on a real phone. Milestones 1–3 come first because everything else builds on them.
 
 ### M1 · Phone budget harness (report only)
-Port `scripts/crawl.mjs` into the repo as `scripts/phone-budget.mjs`. It loads every route and every folder tab at 360×780 and 390×844, fresh and veteran, light and dark, and prints the table. `npm test` runs Node's test runner without a browser, so this is a separate script (`npm run budget`) with Playwright as a dev dependency, not part of `npm test`.
+Port `scripts/crawl.mjs` into the repo as `scripts/measure/phone-budget.mjs`. It loads every route and every folder tab at 360×780 and 390×844, fresh and veteran, light and dark, and prints the table. `npm test` runs Node's test runner without a browser, so this is a separate script (`npm run budget`) with Playwright as a dev dependency, not part of `npm test`.
 **Done when:** it reproduces `audit.md`'s heights within ±2%, writes a JSON report, and measures **each tab's own content height**, not the document height (see critic note 6).
 
 ### M2 · Phone variant of `PageTabs`, shipped on Settings
-Add `route` (each tab is an address; a tab turn *replaces* the history entry), `sticky` (the strip stays under the header) and overflow steps to `app/page-tabs.tsx`, plus the manila CSS variant. `usePager` and `pager-swipe.ts` stay unchanged. First user: Settings, which is 4.8 screens at 360 today.
+Add `route` (each tab is an address; a tab turn *replaces* the history entry), `sticky` (the strip stays under the header) and overflow steps to `app/ui/page-tabs.tsx`, plus the manila CSS variant. `usePager` and `pager-swipe.ts` stay unchanged. First user: Settings, which is 4.8 screens at 360 today.
 **Done when:**
 - `#settings/look` opens the Look tab and the hash wins over sessionStorage.
 - Back leaves Settings in one press.
@@ -141,10 +141,10 @@ Add `route` (each tab is an address; a tab turn *replaces* the history entry), `
 - A focused panel is never hidden under the sticky strip (scroll-padding).
 - Reduced motion turns pages with no slide.
 - Every Settings tab is ≤ 1.5 screens at 360.
-- `tests/pager-swipe.test.mjs` passes and `tests/site-routing.test.mjs` covers the new tab addresses.
+- `tests/shell/pager-swipe.test.mjs` passes and `tests/shell/site-routing.test.mjs` covers the new tab addresses.
 
 ### M3 · Sheets, the career stamp, the one-line footer, the ticket note
-Add a `FileSheet` on `app/modal-dialog.ts`, with a max of 86dvh, focus trap and focus return. Render it outside the paged panel, or mark it `data-pager-ignore`, so a swipe inside a sheet never turns the folder behind it. Add a `CareerStamp` that links to the one Dojo Record, the phone footer at ≤ 48 px, and change "1 Booster Ticket waiting" from a toast into a Home note plus an avatar dot.
+Add a `FileSheet` on `app/ui/modal-dialog.ts`, with a max of 86dvh, focus trap and focus return. Render it outside the paged panel, or mark it `data-pager-ignore`, so a swipe inside a sheet never turns the folder behind it. Add a `CareerStamp` that links to the one Dojo Record, the phone footer at ≤ 48 px, and change "1 Booster Ticket waiting" from a toast into a Home note plus an avatar dot.
 **Done when:**
 - Every route is 140 px shorter.
 - No toast covers the first screen for a fresh player.
@@ -152,7 +152,7 @@ Add a `FileSheet` on `app/modal-dialog.ts`, with a max of 86dvh, focus trap and 
 - The Field Agent menu is unchanged, and no new Settings button is added.
 
 ### M4 · Field Manual shell with today's data
-Add the `#manual/<tab>/<entry>` route with Terms, House rules and Rulings, built only from existing data (`app/data/rules.json` glossary, house rules, rulings). Add redirects: `#glossary` and `#glossary/<term>` → `#manual/terms/<id>`; `#rulings/official[/q]` → `#manual/rulings[/q]`; `#rulings/house[/q]` and the legacy `#house-rules[/q]` → `#manual/house[/q]`. Add a `manual` result type in `app/search.ts`, and update the Rules hub in `app/site-navigation.ts`.
+Add the `#manual/<tab>/<entry>` route with Terms, House rules and Rulings, built only from existing data (`app/data/rules.json` glossary, house rules, rulings). Add redirects: `#glossary` and `#glossary/<term>` → `#manual/terms/<id>`; `#rulings/official[/q]` → `#manual/rulings[/q]`; `#rulings/house[/q]` and the legacy `#house-rules[/q]` → `#manual/house[/q]`. Add a `manual` result type in `app/shell/search.ts`, and update the Rules hub in `app/shell/site-navigation.ts`.
 **Done when:**
 - Every old link in the redirect test lands on the right entry.
 - Site search finds every glossary term, ruling and house rule under the Manual.
@@ -167,7 +167,7 @@ Add `content/field-manual.json` for the 26 new entries (Rewards, On the mat, Mod
 - Every entry you have not approved still shows the "draft" stamp, or is held back.
 
 ### M6 · Term slips everywhere except the mat
-Generalise the Full Rules hover card (`app/rules-reader.tsx`) into `<Term id>`: a button with a dotted underline that opens a slip (gist, tab, Open). Apply it on the Card Library (Durability on the Wear price, Second Printing), Collection, Home, Play step 3 (house rules) and the Bulletin.
+Generalise the Full Rules hover card (`app/learn/rules-reader.tsx`) into `<Term id>`: a button with a dotted underline that opens a slip (gist, tab, Open). Apply it on the Card Library (Durability on the Wear price, Second Printing), Collection, Home, Play step 3 (house rules) and the Bulletin.
 **Done when:**
 - The first use per panel is underlined and later uses are not.
 - The slip is keyboard reachable and Escape returns focus to the word.
@@ -222,13 +222,13 @@ Specs only, handed to their teams: Story Mode acts as tabs (task 88), Forge Work
 ## Part 5: risks and how the plan handles them
 
 ### Deep links
-- **Old links must keep working.** People have `#glossary/Guard`, `#rulings/official/DDB-RUL-006`, `#house-rules`, `#personnel/DDB-CHR-CORE-014` and `#kata/2nd` in bookmarks, the Bulletin, search results and the rules hover cards. `routing.ts` already has the pattern for this (legacy `#house-rules` → Rulings, legacy `#campaigns/<fighter>` → Story Mode). Every redirect gets a row in `tests/site-routing.test.mjs`, and the redirect rewrites the address bar with `replace`, so Back does not bounce.
+- **Old links must keep working.** People have `#glossary/Guard`, `#rulings/official/DDB-RUL-006`, `#house-rules`, `#personnel/DDB-CHR-CORE-014` and `#kata/2nd` in bookmarks, the Bulletin, search results and the rules hover cards. `routing.ts` already has the pattern for this (legacy `#house-rules` → Rulings, legacy `#campaigns/<fighter>` → Story Mode). Every redirect gets a row in `tests/shell/site-routing.test.mjs`, and the redirect rewrites the address bar with `replace`, so Back does not bounce.
 - **History spam.** A tab turn *replaces* the history entry, so ten swipes do not take ten Backs to leave. A sheet with an address (`#manual/rewards/merit`) pushes one entry, so Back closes it, which phone users expect.
 - **Two sources of truth.** Today a tab is remembered in sessionStorage. With addresses, the hash wins on load, and storage is used only when the hash names no tab.
 - **Glossary term names.** Terms such as "Focus Cost" or "H.I.Y.A.H." need stable IDs in the Manual, with the old name-based link mapped to them.
 
 ### Search
-- The site search (`app/search.ts`) has six result types today and none of them covers economy or mat words. Add `manual`, and route glossary, ruling and house-rule results to their Manual addresses, so there are not two copies of each result.
+- The site search (`app/shell/search.ts`) has six result types today and none of them covers economy or mat words. Add `manual`, and route glossary, ruling and house-rule results to their Manual addresses, so there are not two copies of each result.
 - Aliases matter on a phone: "XP" → Merit ("never in-match XP"), "tickets" → Booster Ticket, "stubs" → Ticket Stub.
 - **Tempo is three things** (the Auto style, the Field setting the Bulletin suspends, and "Tempo Advantage"). The Manual files them apart and the Bulletin labels the Field one. Renaming the Auto style is your call (question 3).
 - Content behind a sheet or a non-open tab must still be findable. Search results deep-link to the tab or sheet, and the browser's find-in-page will not see unopened tabs, which is acceptable only because the Manual has its own search.
@@ -294,4 +294,4 @@ Specs only, handed to their teams: Story Mode acts as tabs (task 88), Forge Work
 
 *Dec 12: the static prototypes (`prototype/`) and their screenshots (`shots/`) were removed from the repository once
 M1-M6 were built (they remain in git history at fc51bdf). The Field Manual is live at `#manual`; its data is
-`app/field-manual.ts` and `content/field-manual.json`, and `npm run budget` measures every page against Part 2.*
+`app/learn/field-manual.ts` and `content/field-manual.json`, and `npm run budget` measures every page against Part 2.*

@@ -14,7 +14,7 @@ I couldn't write findings.md: the harness blocks subagents from writing report f
 - **The fighter budget.** Every fighter has ATK + DEF + SPD = 9. There are 2 fighters at SPD 2, 28 at SPD 3 and 11 at SPD 4, the same in both printings. A Speed point costs a fast fighter one point of ATK or DEF. The Fundamentals Dummy has SPD 1.
 - **What players see.** SPD is on the fighter card, the stat strip and the loadout ledger ("Higher Speed acts first and can spend Tempo"). The strike breakdown shows "Tempo +1" when it is spent.
   - Nothing tells the player why someone has initiative ("The opponent has initiative").
-  - The "Tempo ready" chip (app/mat-view.ts) shows on both fighters every round, including the slower one, who cannot use it.
+  - The "Tempo ready" chip (app/mat/mat-view.ts) shows on both fighters every round, including the slower one, who cannot use it.
 
 ## What "Tempo" means today
 1. **Tempo Advantage (the rule).** The once-a-round +1 for the faster fighter. It refreshes at Honor, a tie gets nothing, tagging doesn't refresh it, and Bosses never use it. A few Second Printing cards build on it: a Location makes it +2, a Learned Combo spends it for +2 Guard, and a Boss Attack gets +2 if you already spent it.

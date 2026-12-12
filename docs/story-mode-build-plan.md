@@ -16,19 +16,19 @@ Three milestones, each sized for one engineer in one sitting, each ending with `
 
 ## 0. Ground rules for every milestone
 
-- **Do not edit** `content/story/campaigns/`, `docs/story/*.md`, `docs/story/*.json` or `scripts/story-campaigns.mjs`,
-  and never run `scripts/project-living-dojo.mjs`: another workflow owns them. `app/data/living-dojo/` is current and is
+- **Do not edit** `content/story/campaigns/`, `docs/story/*.md`, `docs/story/*.json` or `scripts/story/story-campaigns.mjs`,
+  and never run `scripts/probes/project-living-dojo.mjs`: another workflow owns them. `app/data/living-dojo/` is current and is
   read, never regenerated. Story Mode reads `docs/story/*` only in the check script and tests (as a drift detector), never
   at runtime.
 - **One engine, no new combat rules.** Every bout is a normal Quick Duel or Boss Blitz session set up with an engine
-  position (`engine/positions.mjs`) and, for bosses, the encounter contract (`engine/boss-encounter.mjs`). The only engine
+  position (`engine/positions.mjs`) and, for bosses, the encounter contract (`engine/bosses/boss-encounter.mjs`). The only engine
   change in this plan is a *setup option* that plays a subset of the Boss Blitz ladder (M2 step 1), which changes no rule
   and leaves every existing event stream identical.
 - **Data, not code paths.** No branch on a fighter, card, boss or campaign ID anywhere in Story Mode code. Every
   conditional (a line that waits for a node, a card excluded on a page, a box shown only if a side testimony is done) is a
   data condition evaluated by one generic function (`conditionMet`, M1).
 - **Seeded only.** All randomness comes from `engine/rng.mjs` keyed by the run's seed. `Math.random` appears only where a
-  new run's seed is chosen (as `app/field-test-page.tsx` does today).
+  new run's seed is chosen (as `app/ladder/ladder-page.tsx` does today).
 - **Light and dark are co-equal** (AGENTS.md). Every new screen is designed and checked in both themes at 390 px and
   1360 px, with reduced motion on and off, by keyboard, with 44 px targets. Green is not used (no `--pf-guard`, no
   `DetailModal accent="green"`).
@@ -59,23 +59,23 @@ Three milestones, each sized for one engineer in one sitting, each ending with `
 | `app/campaign-progress.ts` (`campaignSummaries`, `campaignTotals`) | Act and page progress on the act map | None |
 | `app/campaign-panel.tsx` | Unchanged; side testimonies open their normal sheet from the act page | None |
 | `app/story-runner.tsx` `StoryScene`, `chapterIntro`, `campaignOutro`, `ChapterLauncher`, `launchChapter`, `StoryVerdict` | Every Story Mode scene plays in `StoryScene` (Beat[] with `delivery: "night_book" \| "minutes"`); chapters launch through `ChapterLauncher` | M2: `StoryVerdict` gains a "Back to the board" button when `storyModeStatus().awaitingChapter` names this node; nothing else |
-| `app/living-dojo.ts` `LivingSave`, `completeNode`, `nextNode`, `campaignDone`, `useLivingSave` | Source of truth for won chapters and completed campaigns; Story Mode never writes chapter progress itself | M1: optional `storyMode?: { tease?: string; bridge?: string }` on `Campaign` (read-only, for when rewritten scripts carry it) |
-| `app/living-dojo-load.ts` `useDossier`, `LIVING_INDEX`, `loadArchive` | Dossiers for scenes, delivery and Witness portraits; case files for Corkboard clues | None |
-| `app/field-test.ts` | Offers, rerolls, incidents, effects, bout bookkeeping | M1: shared pieces move to `app/run-kit.ts`; `field-test.ts` imports them and keeps its public API |
-| `app/field-test-page.tsx` `Kit`, `OfferCard`, incident markup, `autoBattle` | Run panel, offer cards, incident choices | M2: `Kit` to `app/run-kit-panel.tsx`, `OfferCard` and the incident list to `app/run-offers.tsx`; the Ladder imports them back (no visual change). M3: `autoBattle` to `app/auto-battle.ts` |
-| `app/ladder-map.tsx` `StopIcon`, path styling, token (with its reduced-motion rule) | Space icons and the peg pattern | M2: `StopIcon` icon set gains story spaces through an exported `PATH_ICONS` record |
+| `app/career/living-dojo.ts` `LivingSave`, `completeNode`, `nextNode`, `campaignDone`, `useLivingSave` | Source of truth for won chapters and completed campaigns; Story Mode never writes chapter progress itself | M1: optional `storyMode?: { tease?: string; bridge?: string }` on `Campaign` (read-only, for when rewritten scripts carry it) |
+| `app/career/living-dojo-load.ts` `useDossier`, `LIVING_INDEX`, `loadArchive` | Dossiers for scenes, delivery and Witness portraits; case files for Corkboard clues | None |
+| `app/ladder/ladder-run.ts` | Offers, rerolls, incidents, effects, bout bookkeeping | M1: shared pieces move to `app/ladder/run-kit.ts`; `field-test.ts` imports them and keeps its public API |
+| `app/ladder/ladder-page.tsx` `Kit`, `OfferCard`, incident markup, `autoBattle` | Run panel, offer cards, incident choices | M2: `Kit` to `app/ladder/run-kit-panel.tsx`, `OfferCard` and the incident list to `app/ladder/run-offers.tsx`; the Ladder imports them back (no visual change). M3: `autoBattle` to `app/auto-battle.ts` |
+| `app/ladder/ladder-map.tsx` `StopIcon`, path styling, token (with its reduced-motion rule) | Space icons and the peg pattern | M2: `StopIcon` icon set gains story spaces through an exported `PATH_ICONS` record |
 | `engine/positions.mjs` `applyPosition` | Carries HP, Max HP, Focus, Equipment, added/removed cards into every encounter and elite | None |
-| `engine/boss-encounter.mjs`, `engine/boss-blitz.mjs` (decisions 159, 170) | Act elites and the finale: phases, telegraphed intents, shared Arsenal | M2 step 1: `stagePlan` setup option (§5) |
-| `app/edition-policy.ts`, `app/match-edition.ts`, `content/edition-policy.json` | Every bout asks the policy | M1: activity `story-mode` (`"rule": "player"`) |
-| `app/launch-queue.ts` `queueLaunch`, `app/match-events.ts`, `app/match-verdicts.tsx` | Bouts go to `#play` with `event: { kind: "story-mode", id }`; a verdict files them back | M2: event kind `story-mode` (pays, `banter: "campaign"`), `StoryModeVerdict` |
-| `app/page-tabs.tsx` `PageTabs`, `usePager`, `PagerSteps` | Act pages swipe left/right; drawer tabs | None |
-| `app/detail-modal.tsx` `DetailModal` | Corkboard, Record, deck list and Night Book drawers (focus trap, Escape, restore) | None |
-| `app/paper-toast-context.ts` `usePaperToast`, `prefersReducedMotion` | "Pinned to the Corkboard", "Desk Item filed", record line added/struck | None |
-| `app/banter-runtime.ts` `loadVoice` | Witness `ally_intro` lines, act elite `boss_intro`-style face-off for Carbons uses `useFaceOffBanter` | None |
-| `app/fundamentals.ts` / `fundamentals-progress.ts` | The Prologue's Fundamentals stop (passed = filed); the Dummy's optional practice bout | None |
-| `app/user-preferences.ts` `readUserPreferences().avatar`, `app/avatar-catalog.ts` `AVATAR_IMAGES` | The Recruit's peg | None |
-| `app/today-checklist.tsx`, `app/playtest.tsx` specials list (line ~3038), `app/play-stepper.tsx` "Or jump to" | Findability (M3) | M3: one row/card each, reading `app/story-mode-status.ts` |
-| `app/globals.css` tokens (`--pf-surface`, `--pf-ink`, `--pf-blue`, `--pf-action`, `--pf-brass`, `--pf-line-strong`, `--pf-shadow-paper`, ...) | All Story Mode CSS | No new colour literals |
+| `engine/bosses/boss-encounter.mjs`, `engine/boss-blitz.mjs` (decisions 159, 170) | Act elites and the finale: phases, telegraphed intents, shared Arsenal | M2 step 1: `stagePlan` setup option (§5) |
+| `app/play/edition-policy.ts`, `app/result/match-edition.ts`, `content/edition-policy.json` | Every bout asks the policy | M1: activity `story-mode` (`"rule": "player"`) |
+| `app/play/launch-queue.ts` `queueLaunch`, `app/result/match-events.ts`, `app/result/match-verdicts.tsx` | Bouts go to `#play` with `event: { kind: "story-mode", id }`; a verdict files them back | M2: event kind `story-mode` (pays, `banter: "campaign"`), `StoryModeVerdict` |
+| `app/ui/page-tabs.tsx` `PageTabs`, `usePager`, `PagerSteps` | Act pages swipe left/right; drawer tabs | None |
+| `app/ui/detail-modal.tsx` `DetailModal` | Corkboard, Record, deck list and Night Book drawers (focus trap, Escape, restore) | None |
+| `app/ui/paper-toast-context.ts` `usePaperToast`, `prefersReducedMotion` | "Pinned to the Corkboard", "Desk Item filed", record line added/struck | None |
+| `app/mat/banter-runtime.ts` `loadVoice` | Witness `ally_intro` lines, act elite `boss_intro`-style face-off for Carbons uses `useFaceOffBanter` | None |
+| `app/learn/fundamentals.ts` / `fundamentals-progress.ts` | The Prologue's Fundamentals stop (passed = filed); the Dummy's optional practice bout | None |
+| `app/platform/user-preferences.ts` `readUserPreferences().avatar`, `app/platform/avatar-catalog.ts` `AVATAR_IMAGES` | The Recruit's peg | None |
+| `app/today/today-checklist.tsx`, `app/play/play-setup.tsx` specials list (line ~3038), `app/play/play-stepper.tsx` "Or jump to" | Findability (M3) | M3: one row/card each, reading `app/story-mode-status.ts` |
+| `app/ui/globals.css` tokens (`--pf-surface`, `--pf-ink`, `--pf-blue`, `--pf-action`, `--pf-brass`, `--pf-line-strong`, `--pf-shadow-paper`, ...) | All Story Mode CSS | No new colour literals |
 
 ## 3. M1: data and run core
 
@@ -87,23 +87,23 @@ helpers shared instead of copied, and a pure, seeded, fully tested `app/story-mo
 | File | New / changed | What |
 |---|---|---|
 | `content/story/story-mode.json` | new | All Story Mode data (3.2) |
-| `scripts/story-mode-check.mjs` | new | `storyModeProblems(data, context)`: pure validator, returns `{ errors, warnings }` |
-| `scripts/check-story-mode.mjs` | new | CLI: loads the context (3.3), prints one line per problem, exits 1 on errors. `npm run story:check` |
-| `app/run-kit.ts` | new | Shared run helpers extracted from `app/field-test.ts` (3.4) |
-| `app/field-test.ts` | changed | Imports from `run-kit.ts`; public API and outputs unchanged |
-| `app/story-mode-data.ts` | new | Typed view of the JSON: `STORY`, `ACTS`, `CAMPAIGNS`, `campaignOrder(path)`, `actOf(id)`, `conditionMet(cond, facts)` |
+| `scripts/story/story-mode-check.mjs` | new | `storyModeProblems(data, context)`: pure validator, returns `{ errors, warnings }` |
+| `scripts/story/check-story-mode.mjs` | new | CLI: loads the context (3.3), prints one line per problem, exits 1 on errors. `npm run story:check` |
+| `app/ladder/run-kit.ts` | new | Shared run helpers extracted from `app/ladder/ladder-run.ts` (3.4) |
+| `app/ladder/ladder-run.ts` | changed | Imports from `run-kit.ts`; public API and outputs unchanged |
+| `app/story/classic-story-data.ts` | new | Typed view of the JSON: `STORY`, `ACTS`, `CAMPAIGNS`, `campaignOrder(path)`, `actOf(id)`, `conditionMet(cond, facts)` |
 | `app/story-mode.ts` | new | The pure run and story module (3.5) |
 | `app/story-mode-store.ts` | new | localStorage save with versioning, `useStoryMode()` (3.6) |
-| `app/story-mode-status.ts` | new | Small status reader for Home/Play/StoryVerdict without loading the run module (pattern: `app/field-test-status.ts`) |
-| `app/living-dojo.ts` | changed | `Campaign.storyMode?: { tease?: string; bridge?: string }` (optional, read-only) |
+| `app/story-mode-status.ts` | new | Small status reader for Home/Play/StoryVerdict without loading the run module (pattern: `app/ladder/ladder-status.ts`) |
+| `app/career/living-dojo.ts` | changed | `Campaign.storyMode?: { tease?: string; bridge?: string }` (optional, read-only) |
 | `content/edition-policy.json` | changed | `"story-mode": { "label": "Story Mode", "rule": "player", "note": "One printing per run, the lowest the run's modes all deal (Boss Blitz elites)." }` |
-| `tests/story-mode-data.test.mjs`, `tests/story-mode-run.test.mjs`, `tests/run-kit.test.mjs` | new | 3.7; added to `package.json` `test` |
+| `tests/story/story-mode-data.test.mjs`, `tests/story-mode-run.test.mjs`, `tests/ladder/run-kit.test.mjs` | new | 3.7; added to `package.json` `test` |
 | `tests/fixtures/ladder-offers.json` | new | Snapshot of Ladder outputs taken *before* the extraction (parity test) |
-| `package.json` | changed | `"story:check": "node scripts/check-story-mode.mjs"`; new tests in `test` |
+| `package.json` | changed | `"story:check": "node scripts/story/check-story-mode.mjs"`; new tests in `test` |
 
 ### 3.2 `content/story/story-mode.json`
 
-Top level (types in `app/story-mode-data.ts` mirror it exactly):
+Top level (types in `app/story/classic-story-data.ts` mirror it exactly):
 
 ```ts
 type StoryModeData = {
@@ -353,12 +353,12 @@ diary claim), `wrongLine: "That is a lid."` plus a generic dry line for non-lid 
 (roofers, the tarp, Ida in the empty chair, mustard on the side), `postCredits: Box[]` (§5.7 list), `fullRuling`
 (from BIBLE EVT-28, extracted in M3).
 
-### 3.3 The check: `scripts/story-mode-check.mjs`
+### 3.3 The check: `scripts/story/story-mode-check.mjs`
 
 `storyModeProblems(data, context)` where `context` is loaded by the CLI and the test from: `app/data/living-dojo/
 fighters/*.json` (node ids, opponents, `junior`, `delivery`), `app/data/living-dojo/archive.json` (case files and
 evidence nodes), `app/data/cards.json` (Characters, Boss Profiles and their Stage Fit), `docs/story/events.json` (event
-ids), `docs/story/campaign-briefs.json` (`storyMode`), and `validateEncounter` from `engine/boss-encounter.mjs`.
+ids), `docs/story/campaign-briefs.json` (`storyMode`), and `validateEncounter` from `engine/bosses/boss-encounter.mjs`.
 
 Errors (fail):
 1. 41 campaigns; 24 `key` with `keyOrder` 1-24 in order; 17 `side`; full order 1-41; per campaign `act`, `order`,
@@ -381,14 +381,14 @@ Errors (fail):
     exists on the Corkboard.
 11. One act opener per act; Thursday Dinner covers I-VI and the coda; Auditor covers I-VI and the finale.
 12. No text in capitals spoken by the Auditor or Clipwell (BIBLE §2: neither ever shouts); no profanity (reuse the
-    word list idea from `scripts/story-campaigns.mjs` by reading its export, not editing it).
+    word list idea from `scripts/story/story-campaigns.mjs` by reading its export, not editing it).
 
 Warnings (print, do not fail): `draft` items, acts with fewer than three dealable incidents, key-object placements not
 yet confirmed, Torn Page pools under two per act.
 
-### 3.4 Shared run helpers: `app/run-kit.ts`
+### 3.4 Shared run helpers: `app/ladder/run-kit.ts`
 
-Extract, do not copy, from `app/field-test.ts` (and the FNV seed from `app/quarterly-review.ts`). Before touching
+Extract, do not copy, from `app/ladder/ladder-run.ts` (and the FNV seed from `app/today/quarterly-review.ts`). Before touching
 `field-test.ts`, write `tests/fixtures/ladder-offers.json` with a throwaway script: for seeds 1-40, every stop's
 `offersFor`, `incidentFor`, `opponentFor`, `eliteReward`, `boutSetup` and `endingFor`. The parity test must pass
 unchanged after the extraction.
@@ -491,12 +491,12 @@ awaitingChapter: nodeId | null }`.
 
 ### 3.7 Tests
 
-`tests/run-kit.test.mjs`
+`tests/ladder/run-kit.test.mjs`
 - Ladder parity: every value in `tests/fixtures/ladder-offers.json` is reproduced after the extraction.
 - `seedFromText` gives the Quarterly Review's existing week seeds; `afterBout` win heal, spare, out; `seatPosition`
   builds a session whose HP, Max HP, Focus, Equipment and deck match (EngineSession, as `field-test.test.mjs` does).
 
-`tests/story-mode-data.test.mjs`
+`tests/story/story-mode-data.test.mjs`
 - `storyModeProblems(data, context).errors` is empty for the shipped file.
 - One negative test per error rule (a copy of the data with a broken field produces that exact error).
 
@@ -527,8 +527,8 @@ M1 shipped as planned (decision 217). These are the deviations; M2 builds on the
 
 | Plan said | Built | Why |
 |---|---|---|
-| `seedFromText`, `stepRng`, `keyedRng` in `app/run-kit.ts` | In `app/run-seeds.ts` (re-exported by `run-kit.ts`) | The Quarterly Review is on Home; importing the run kit there would pull both printings' card data into the Home bundle |
-| Profanity list read from `scripts/story-campaigns.mjs`'s export | A copy of the same pattern in `scripts/story-mode-check.mjs` | It is not exported, and that file belongs to the campaign workflow (ground rules) |
+| `seedFromText`, `stepRng`, `keyedRng` in `app/ladder/run-kit.ts` | In `app/ladder/run-seeds.ts` (re-exported by `run-kit.ts`) | The Quarterly Review is on Home; importing the run kit there would pull both printings' card data into the Home bundle |
+| Profanity list read from `scripts/story/story-campaigns.mjs`'s export | A copy of the same pattern in `scripts/story/story-mode-check.mjs` | It is not exported, and that file belongs to the campaign workflow (ground rules) |
 | `Box.delivery`: night_book, minutes, transcript, stage_direction | Adds `spoken` (with `speakerId`) for Thursday Dinner and Lin's finale line; §5.4's third-person descriptions ship as `stage_direction`, quoted narrator lines as `night_book` | The descriptions are not in her first-person voice; marking them as stage directions keeps them verbatim and honest until the story workflow rewrites them |
 | `incidents[]` holds the choice cards' incident form | `incidents[]` ships empty; the incident pool is the act's `choice`/`puzzle` encounter cards plus `incidents[]` | No duplicated text; new Office Incidents are added to `incidents[]` as data |
 | Encounter kinds without `scene`; effects only on choices | Kind `scene` (Not Store-Bought, Deposit Withheld, Margin Doodle, Plumbing Issue, The Lid) and an `effects` field; every non-bout card plays as an incident with one choice, "Carry on" | One flow for heal, move, loaner and scene cards |
@@ -555,7 +555,7 @@ M1 shipped as planned (decision 217). These are the deviations; M2 builds on the
 | `newStoryRun` | Null for a locked act, for a filed act unless `replay`, and for a page of another act | Act knowledge boundaries hold in the module, not only in the UI |
 | `incidents[]` | `incidentCards(act)` (story-mode-data) is the act's choice and puzzle cards plus `incidents[]` normalized to the card shape (`text` may be a string or boxes); `storyCard(id)` looks up both. Same `availableAfter` and `draft` filters | Incidents added as data are dealt without a code change |
 | A step back (Toll Booth, Wet Floor) | The peg goes back with a spin pending; the space it lands on is not dealt or run again (`passSpace` ignores a spin) | No free Thursday Dinner from a toll |
-| Supply Closet, rerolls | `dealShredOffers` and `offerRng(seed, key, times, salt)` live in `app/run-kit.ts`, used by both modes (the Ladder's numbers are unchanged); a Desk Item's rerolls go through `grantReroll` and `run.maxRerollsPerRun` | One copy of each rule |
+| Supply Closet, rerolls | `dealShredOffers` and `offerRng(seed, key, times, salt)` live in `app/ladder/run-kit.ts`, used by both modes (the Ladder's numbers are unchanged); a Desk Item's rerolls go through `grantReroll` and `run.maxRerollsPerRun` | One copy of each rule |
 | The card pick after a win | Three cards only (roguelike item 3, "pick one of three cards"); finds come from "?" spaces | §4.4 says "three Ladder finds"; the roguelike doc wins for the run |
 | Rewards on cards | Inventory Tag, Carbon Offset and Twelve-Minute Renewal carry the `availableAfter` of the Corkboard item they award; `story:check` errors when a card can be drawn before its reward is learnable | A win that pins nothing is a broken promise |
 | The orange lid Desk Item | `availableAfter` moved from 015-chapter-1 to 034-chapter-1 | Act IV's key object is picked up by hand after Panda's page; an elite on Panda's own page must not hand it over first. Canon question for the owner next to P-7: should the lid be a Desk Item at all |
@@ -564,7 +564,7 @@ M1 shipped as planned (decision 217). These are the deviations; M2 builds on the
 | Corners and opponents | `cornerFor` fills from the run fighter, picked Witnesses, the page's fighter, the previous page's (this run, else the previous page on the path if finished) and available Witnesses, and may return fewer than three (M2 asks the player). `opponentAt` returns null, not a fixed fighter, when nobody is eligible; `encounterSetup` is then null | No unmet or unowned fighter in a corner, no hidden fallback ID |
 | Modules | `app/story-mode.ts` (acts, pages, movement, offers, incidents, scenes, Witnesses) re-exports `app/story-board-gen.ts` (board and what a page can deal), `app/story-bouts.ts` (opponents, launches, results) and `app/story-run-state.ts` (shared bookkeeping); shapes in `app/story-mode-types.ts` | One reason to change per module |
 | Save | `parseRun` keeps a run only when its edition, path and board are well formed and the peg stands on a space; a pending missing its fields or pointing off the board becomes a spin; spares, rerolls, `rerolled`, the Witness and `witnessCalls` are checked field by field. `storyOffers` returns `[]` for an unknown reason | A corrupt save never crashes the board |
-| Second Printing in the run kit | `app/run-kit.ts` still imports the Second Printing runtime pack statically: every chunk that loads it (field-test-page, quick-duel-table) already loads that pack through `app/engine-session.ts` (checked in the build output) | No extra download for the Ladder |
+| Second Printing in the run kit | `app/ladder/run-kit.ts` still imports the Second Printing runtime pack statically: every chunk that loads it (field-test-page, quick-duel-table) already loads that pack through `app/mat/engine-session.ts` (checked in the build output) | No extra download for the Ladder |
 
 ## 4. M2: board UI
 
@@ -577,13 +577,13 @@ Goal: Acts I-VI playable inside `#campaigns/story`, mobile first, both themes, k
   ladder is still drawn first so the RNG stream is unchanged; `loadStage` walks the plan; the last planned stage is the
   final stage; the plan is recorded in `setup` so saves and replays rebuild it. No rule changes.
 - `tests/boss-blitz-engine.test.mjs`: with no plan the event stream is identical to today (the pattern
-  `tests/boss-encounter.test.mjs` already uses); a `["mini-boss"]` plan plays one stage and the players win on it; a
+  `tests/engine/boss-encounter.test.mjs` already uses); a `["mini-boss"]` plan plays one stage and the players win on it; a
   saved single-stage game replays.
-- `app/engine-session.ts`: `SessionSetup.bossStages?` and `encounters?` pass to `createModeGame`.
-  `app/launch-queue.ts` `LaunchRequest` and `app/quick-duel-table.tsx` `QuickDuelStart` carry them (optional fields
-  only; `app/playtest.tsx` passes the launch through untouched).
-- `app/match-events.ts`: `"story-mode": { label: "Story Mode", pays: true, banter: "campaign" }`.
-  `app/match-verdicts.tsx`: `"story-mode": StoryModeVerdict`. A Boss Blitz win is `game.winner !== bossSeat`; `hpAfter`
+- `app/mat/engine-session.ts`: `SessionSetup.bossStages?` and `encounters?` pass to `createModeGame`.
+  `app/play/launch-queue.ts` `LaunchRequest` and `app/mat/match-table.tsx` `QuickDuelStart` carry them (optional fields
+  only; `app/play/play-setup.tsx` passes the launch through untouched).
+- `app/result/match-events.ts`: `"story-mode": { label: "Story Mode", pays: true, banter: "campaign" }`.
+  `app/result/match-verdicts.tsx`: `"story-mode": StoryModeVerdict`. A Boss Blitz win is `game.winner !== bossSeat`; `hpAfter`
   is seat 0's HP if the run fighter (roster slot 0) is still standing, else 1 ("carried out by the corner").
 
 ### 4.2 Routing
@@ -592,10 +592,10 @@ Goal: Acts I-VI playable inside `#campaigns/story`, mobile first, both themes, k
 > address is Story Mode now; `#campaigns/<fighterId>` opens the act holding that fighter's page when it is open, and
 > the shell mounts `app/story-mode-page.tsx` directly. The text below is the M2 history.
 
-`app/routing.ts`: `{ page: "campaigns"; fighterId?: string; story?: { act?: Act["id"] } }`. `#campaigns/story` opens
+`app/shell/routing.ts`: `{ page: "campaigns"; fighterId?: string; story?: { act?: Act["id"] } }`. `#campaigns/story` opens
 Story Mode home, `#campaigns/story/ii` an act map. `parseRoute` checks `parts[0] === "story"` before the fighter id;
-`serializeRoute` writes it back. `tests/site-routing.test.mjs`: both directions, and `#campaigns/<fighter>` unchanged.
-`app/companion-app.tsx` passes `story` to `CampaignsPage`, which lazy-loads `app/story-mode-page.tsx` (the campaigns
+`serializeRoute` writes it back. `tests/shell/site-routing.test.mjs`: both directions, and `#campaigns/<fighter>` unchanged.
+`app/shell/companion-app.tsx` passes `story` to `CampaignsPage`, which lazy-loads `app/story-mode-page.tsx` (the campaigns
 grid stays light) and renders it instead of the grid when `story` is set. `aria-current` stays on Campaigns in the nav.
 
 ### 4.3 Files
@@ -608,7 +608,7 @@ grid stays light) and renders it instead of the grid when `story` is set. `aria-
 | `app/story-board.tsx` | `PageBoard`, `Peg`, `Spinner`, `ForkChoice` | Segments as a winding path (the `ladder-path` pattern); the Recruit's peg is the avatar (`AVATAR_IMAGES[readUserPreferences().avatar]`) in the `ladder-token` style; forks show both lanes with a one-line forecast ("Short and risky: 4 spaces, an elite" / "Long and safe: 6 spaces, Thursday Dinner"); page styled with the campaign's `pageStyle` |
 | `app/story-space.tsx` | `SpaceScreen` | One screen per `pending.kind`: offers (`OfferCard`), incidents (`IncidentChoices`), bouts (face-off with `useFaceOffBanter` and "Fight"), chapter ("Play chapter N" through `ChapterLauncher`), Witness picker, Auditor (pay the fee or contest), Dinner/Dummy (heal, line), Torn Page (the torn paper itself), key object ("Pick it up": the player's own hand) |
 | `app/story-run-panel.tsx` | `StoryRunPanel` | Wraps `RunKitPanel` (extracted from the Ladder's `Kit`) plus Desk Items, Spare Uniform, rerolls, loaners for this page, Witness call left |
-| `app/run-kit-panel.tsx`, `app/run-offers.tsx` | `RunKitPanel`, `OfferCard`, `IncidentChoices` | Extracted from `app/field-test-page.tsx`; the Ladder imports them |
+| `app/ladder/run-kit-panel.tsx`, `app/ladder/run-offers.tsx` | `RunKitPanel`, `OfferCard`, `IncidentChoices` | Extracted from `app/ladder/ladder-page.tsx`; the Ladder imports them |
 | `app/story-scenes.ts` | `boxesToScript(boxes, label)` | Box[] to `StoryScript` (narration beats with `delivery`, `speakerName` for the Auditor and "Cassette transcript" lines); every scene plays in the existing `StoryScene` |
 | `app/story-drawers.tsx` | `CorkboardDrawer`, `RecordDrawer`, `DeckDrawer` | `DetailModal` (accent `gold`/`red`); Corkboard grouped by kind with exhibits marked; the Record as the Recruit's registration card with struck lines (`<del>` plus visible "Struck by Interim Ruling N" text, not colour alone); one tap from the run panel and the act map |
 | `app/story-mode-verdict.tsx` | `StoryModeVerdict` | Files the bout into the run once (the `FieldTestVerdict` pattern), then "Back to the board" |
@@ -670,11 +670,11 @@ These are the deviations and additions; M3 builds on them.
 
 | Plan said | Built | Why |
 |---|---|---|
-| `stagePlan` setup option | As planned, plus: `encounters` and requested `bossProfiles` are indexed by *planned* stage; `engine/replay.mjs` passes `stagePlan` and `encounters` back in; `app/career-match.ts` and the mat's boss title (`app/mat-parts.tsx`) read the planned stages ("Rival", not "stage 1 of 3", for a one-stage plan) | A one-stage game must replay and pay like any other; nothing changes without a plan |
+| `stagePlan` setup option | As planned, plus: `encounters` and requested `bossProfiles` are indexed by *planned* stage; `engine/replay.mjs` passes `stagePlan` and `encounters` back in; `app/career/career-match.ts` and the mat's boss title (`app/mat/mat-parts.tsx`) read the planned stages ("Rival", not "stage 1 of 3", for a one-stage plan) | A one-stage game must replay and pay like any other; nothing changes without a plan |
 | Facts read from the Living Dojo save | `app/story-facts.ts` (`factsFrom`, `useStoryFacts`); The Fundamentals count as passed when the Recruit is certified (all four examiners) | One adapter for the page and the verdict; "One new white belt, certified" |
 | Launches inside the space screens | `app/story-launch.ts` (`launchEncounter`, `launchElite`): the chapters' table in the run's printing | One place that queues Story Mode bouts; the edition test reads it |
-| `StoryModeVerdict` reads the game | `storyBoutResult(game, human)` and `attemptOfKey` added to `app/story-bouts.ts` (pure, tested); the verdict is lazy-loaded by `app/match-verdicts.tsx` | The mat's chunk does not carry Story Mode's data |
-| `RunKitPanel`/`OfferCard` extracted | As planned, plus `IncidentChoices`; the shared rules moved unchanged from `field-test.css` to `app/run-kit.css` | Story Mode does not load the Ladder's stylesheet; the Ladder looks the same (checked in both themes) |
+| `StoryModeVerdict` reads the game | `storyBoutResult(game, human)` and `attemptOfKey` added to `app/story-bouts.ts` (pure, tested); the verdict is lazy-loaded by `app/result/match-verdicts.tsx` | The mat's chunk does not carry Story Mode's data |
+| `RunKitPanel`/`OfferCard` extracted | As planned, plus `IncidentChoices`; the shared rules moved unchanged from `field-test.css` to `app/ladder/run-kit.css` | Story Mode does not load the Ladder's stylesheet; the Ladder looks the same (checked in both themes) |
 | Campaigns card shows the 41 stops key/side shaped | `STORY_MODE_ORDER` in `app/story-mode-status.ts` (the order in short), with a drift test against the data | The Campaigns grid stays free of the 125 KB data file |
 | Board spaces are buttons; arrows move along the path | One tab stop (the peg's space), arrows, Home and End move; a pick reads the space out in a polite live region | Forty tab stops per page would bury the action |
 | Scenes play over the board | Scene spaces show their title and a "Read" button (Skip next to it); rests, Torn Pages, key objects and the tease show their words in place with one button | Focus never jumps into a dialog unasked; every scene is one press away |
@@ -685,12 +685,12 @@ These are the deviations and additions; M3 builds on them.
 | Side testimonies after the act is filed | A replay run on that page with `onePage: true`: `finishPage` files the page on the act's map and ends the run (decision 220) | "A one-page run" without a new run kind |
 | `DetailModal` | Focus now returns to the button that opened it (the opener is read while rendering; before, the close button's autoFocus was taken for it and focus fell to the page) | Found by the browser check; fixes every paper modal |
 | Verification pass (decision 219) | A second browser check (390/1360, light/dark, reduced motion on/off) found two gaps, now fixed: the hero's "Campaigns" breadcrumb was a 14 px target (now 44 px, same look); and when a scene closed after the button that opened it had gone (the act opener, played as the fighter pick gives way to the board), focus fell to the page body, so it now goes to the waiting screen's heading. Also checked: encounter and Senior Carbon launch with the run's HP (18/25 in, 25+5 for the elite), the act elite launches a one-stage Boss Blitz with a corner of three, arrow keys walk the board | AGENTS.md: 44 px targets, meaningful focus |
-| Carbons' words (review fixes, decision 220) | A Carbon bout's event carries `carbon: true`; `matchBanterMode` (`app/match-events.ts`) makes it "carbon", which `app/banter.ts` and `app/banter-runtime.ts` treat as scripted: silent before, during and after the bout, legacy taunts included. The board shows the slip and `carbons.invoiceLine` from the data | story-mode.md §5.6: a Carbon copies the card, never the voice; its only words are its invoice |
+| Carbons' words (review fixes, decision 220) | A Carbon bout's event carries `carbon: true`; `matchBanterMode` (`app/result/match-events.ts`) makes it "carbon", which `app/mat/banter.ts` and `app/mat/banter-runtime.ts` treat as scripted: silent before, during and after the bout, legacy taunts included. The board shows the slip and `carbons.invoiceLine` from the data | story-mode.md §5.6: a Carbon copies the card, never the voice; its only words are its invoice |
 | Act map for a locked act (decision 220) | Only the numeral, title, question, a locked door and the count of testimonies; no opener, board name, page titles, interludes or ruling. "Next" is shown only in an open act or one with its ruling due; an interlude not reached reads "A scene between pages" | BIBLE §4.1-4.2: what the player knows after each act |
 | Which screen an act shows (decision 220) | `actScreen` in `app/story-act-screen.ts` (pure, tested): locked, board, outtake, report, elsewhere, ruling, start (begin, replay, one-page); one small component per screen | One place for the branch order; the report used to hide the replay |
 | Replaying a filed act (decision 220) | The run report offers "Replay Act N", which opens the start screen; a side testimony after its act is filed is a `onePage` run that `finishPage` files on the map and ends | Roguelike item 9; the one-page rule lives in `app/story-mode.ts`, not the page |
 | Safe lanes (decision 220) | `buildPage` turns a safe-lane fight into the Dummy when the lane has no rest, and caps safe fights at the risky lane's fights minus one, from a generator of its own | Roguelike item 5: "rest, Thursday Dinner, fewer fights" |
-| Tests | `tests/story-mode-ui.test.mjs`: the order drift, Facts, scenes, bout results, a real one-stage Boss Blitz session with the run's HP that restores from its save, and every act played to its ruling by the board's calls on both paths and both lengths; the review fixes (Carbon banter, the act screen, the one-page run, the Witness call state, the safe lane over 200 seeds); `tests/boss-blitz-engine.test.mjs` (stage plans); `tests/site-routing.test.mjs` (`#campaigns/story`) | The plan's §4.6 checks, as tests where they can run in Node |
+| Tests | `tests/story-mode-ui.test.mjs`: the order drift, Facts, scenes, bout results, a real one-stage Boss Blitz session with the run's HP that restores from its save, and every act played to its ruling by the board's calls on both paths and both lengths; the review fixes (Carbon banter, the act screen, the one-page run, the Witness call state, the safe lane over 200 seeds); `tests/boss-blitz-engine.test.mjs` (stage plans); `tests/shell/site-routing.test.mjs` (`#campaigns/story`) | The plan's §4.6 checks, as tests where they can run in Node |
 
 ## 5. M3: finale and polish
 
@@ -715,7 +715,7 @@ is an Outtake and a retry from the hearing's end (the claims stay presented). Vi
 
 Add the small presentation piece the encounter contract left for later (`docs/boss-encounter-contract.md`, "Events the
 mat can show"): an intent strip on the mat for `boss-intent` and a phase card for `boss-phase`, read from game events in
-`app/quick-duel-table.tsx` (presentation only, not `app/playtest.tsx`), so telegraphs are visible for act elites and the
+`app/mat/match-table.tsx` (presentation only, not `app/play/play-setup.tsx`), so telegraphs are visible for act elites and the
 finale; reduced motion shows them without the slide.
 
 ### 5.3 Coda and post-credits
@@ -738,9 +738,9 @@ Claims Cleared reaches 0.
 
 ### 5.5 Findability and polish
 
-- Home: `app/today-checklist.tsx` gains "Continue Story Mode" (from `storyModeStatus().active`) above the campaign row,
+- Home: `app/today/today-checklist.tsx` gains "Continue Story Mode" (from `storyModeStatus().active`) above the campaign row,
   or "Story Mode: the whole story, one board" when none is active and the Fundamentals is passed.
-- Play: the specials list in `app/playtest.tsx` (~line 3038, presentation data only) gains a Story Mode card; "Or jump
+- Play: the specials list in `app/play/play-setup.tsx` (~line 3038, presentation data only) gains a Story Mode card; "Or jump
   to" lists it.
 - The Campaigns home's Story Mode card shows the finale state when done ("Renewed. Ida Holloway signed.").
 - Optional, if the sitting allows: extract `autoBattle` to `app/auto-battle.ts` and offer auto-battle for ordinary
@@ -767,7 +767,7 @@ ruling, the Night Book, the mat's Boss telegraph and Story Mode on Home and Play
 | Present mode | A `listbox` in the shared paper modal over every pinned Corkboard item (arrow keys, Home, End, Enter; a tap selects and "Present" presents; Escape cancels and focus returns to "Present an exhibit"). A wrong exhibit's line shows in the modal and it stays open for another try; the dry line for non-lid exhibits is still `draft`, so those show only "The claim stands" in plain UI words. The right one closes it and the ruling takes the screen (focus on its heading); "The Minutes" column lists the five claims as they are answered | No narrator words are invented (P-8) |
 | Retry from the hearing's end | Every attempt starts from the kept kit (no Spare Uniform at the hearing); the attempt number is the count of finale Outtakes (`finale:<n>`), so no new counter. With no kit kept (a save from before M3 whose run is gone) the hearing asks for a fighter and starts fresh | Story is never lost and the hearing is never blocked |
 | Final bout corner | The kit's fighter plus two picked from every Witness met (`witnessesAvailable`), Witnesses who helped on the board pre-selected; launched through `launchElite` at the finale act's difficulty; the verdict files it (`recordFinaleBout`) and leads back to the hearing | One launch path for every Boss Blitz in Story Mode |
-| Intent strip and phase card | `app/boss-telegraph-state.ts` (pure, reads `encounterState` and `encounter()` from the engine) and `app/boss-telegraph.tsx`, on the desktop mat above the combat stage and on the phone mat in the row above the Boss's strip (landscape phones: the foot of the arena); the phase card slides in for each phase after the first and fades only with reduced motion | Presentation only; `app/playtest.tsx` untouched apart from the specials list |
+| Intent strip and phase card | `app/mat/boss-telegraph-state.ts` (pure, reads `encounterState` and `encounter()` from the engine) and `app/mat/boss-telegraph.tsx`, on the desktop mat above the combat stage and on the phone mat in the row above the Boss's strip (landscape phones: the foot of the arena); the phase card slides in for each phase after the first and fades only with reduced motion | Presentation only; `app/play/play-setup.tsx` untouched apart from the specials list |
 | Coda images | Paper compositions drawn in SVG from theme tokens (no new art); a coda panel's optional `src` in the data replaces its drawing. The narrator's line under each image is still `draft`, so each shows its caption | New illustrations and coda lines are owner/art and writing questions |
 | `finale.fullRuling` from BIBLE EVT-28 | Extracted verbatim: the five exhibits, how exhibit 4 was admitted, the six findings and the orders; the annex lists the precedents of the side testimonies the player has finished. `story:check` validates its shape and tone; a test compares it with the bible | "Holds the six findings exactly as BIBLE EVT-28 sets them out" |
 | Night Book: every scene seen | Act openers are now marked seen; a Torn Page and a Thursday Dinner record what they showed (`<page>:torn-page:<id>`, `<page>:dinner:dinner-<n>`), so the replay is exact; older ids that did not record it are left out, never guessed. Teases and bridges replay with the dossier's `campaign.storyMode` words when present. Rulings filed are listed in the Minutes register | The replay shows what the player read |

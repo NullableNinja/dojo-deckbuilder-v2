@@ -1,9 +1,9 @@
 // Equivalence digests: the Quarterly Review. A coached bout against the week's Boss, paused at every call round and
 // coached in turn, scored by the damage dealt and paid through the real economy (applyWeeklyBoss).
 import "./base-roster-pin.mjs"; // first: pins the roster before any app module copies it
-import { reviewSetup } from "../../app/quarterly-review.ts";
-import { CoachedBout } from "../../app/quarterly-coaching.ts";
-import { withEdition } from "../../app/editions.ts";
+import { reviewSetup } from "../../app/today/quarterly-review.ts";
+import { CoachedBout } from "../../app/today/quarterly-coaching.ts";
+import { withEdition } from "../../app/play/editions.ts";
 import { AT, SEEDS, TABLE_SETTINGS, digestRunner, economy, freshCareer, receiptDigest, sessionDigest, stableHash } from "./harness.mjs";
 
 const EDITION = "second-printing";

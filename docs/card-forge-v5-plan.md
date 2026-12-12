@@ -47,7 +47,7 @@ things.
   measurements a starter card with +1 Attack Power was worth about three extra HP, three times the size limit.
 
 **How big.** Every upgrade must stay within the proposal's limit: about one HP, no more than **+3.5 win-rate points**
-on either printing. The new probe (`scripts/forge-upgrade-probe.mjs`, 2,000 seeded duels per printing) measured each
+on either printing. The new probe (`scripts/probes/forge-upgrade-probe.mjs`, 2,000 seeded duels per printing) measured each
 upgrade; the numbers are in "Measured" below. In short:
 - +1 max HP: about +2.6 points. Fits.
 - Second Wind as the proposal wrote it (heal 2) measured about +5 points, too big. Healing 1 instead measured about
@@ -77,8 +77,8 @@ Played as a new player (empty binder) and a veteran (eight saved designs, one st
 a small phone (360 × 780), a large phone (430 × 932) and desktop (1440 × 900), light and dark, against a production
 build (`npx vite build`, `vite preview`), with Playwright and Chromium. Screenshots were taken under the session's
 scratchpad (`forge5-shots/audit/`) and removed after the review. Code read: `app/card-forge*.ts(x)`, `app/forge-*.ts(x)`,
-`engine/custom-cards.mjs`, `content/card-forge.json`, `app/forge-assets.ts`, `app/fighter-sprites.ts`,
-`app/examiner-actors.ts` and the actor manifest.
+`engine/custom-cards.mjs`, `content/card-forge.json`, `app/forge/forge-assets.ts`, `app/mat/fighter-sprites.ts`,
+`app/mat/examiner-actors.ts` and the actor manifest.
 
 ### What works
 
@@ -103,16 +103,16 @@ scratchpad (`forge5-shots/audit/`) and removed after the review. Code read: `app
 
 The manifest (`app/assets/forge/actors-runtime/manifest.json`, written by `scripts/build-forge-props.py`, registered in
 `57be805`) lists 172 poses; every listed pose has a file and every file is listed. The same files also draw The
-Fundamentals' examiners on the mat (`app/examiner-actors.ts`), so renaming files would break the mat: v5 renames only
+Fundamentals' examiners on the mat (`app/mat/examiner-actors.ts`), so renaming files would break the mat: v5 renames only
 display names.
 
 ### What is fragile
 
 | # | Finding | Where | Seen |
 |---|---|---|---|
-| F1 | Unsaved drafts live in `sessionStorage`: a new tab, a closed tab or a phone that unloads the tab loses them. An uploaded picture (up to 400 KB as text) rides in the same `sessionStorage` entry and can make the write fail silently. | `app/card-forge-page.tsx` `DRAFT_KEY`, `keepDraft` | 12 of 12 contexts: the second tab opened a blank card. |
-| F2 | The pose picker is a native `<select>` of 45 names, ordered by file name, ungrouped, without pictures or search. The Dummy's names ("Corkscrew torso compression") need a picture to mean anything. | `app/forge-art-desk.tsx` | All contexts. |
-| F3 | Display names disagree with the game: "The form", "The paper dummy" (Forge) against "Formless", "The Dummy" (The Fundamentals). | `FALLBACK_NAMES` in `app/forge-assets.ts` | All contexts. |
+| F1 | Unsaved drafts live in `sessionStorage`: a new tab, a closed tab or a phone that unloads the tab loses them. An uploaded picture (up to 400 KB as text) rides in the same `sessionStorage` entry and can make the write fail silently. | `app/forge/card-forge-page.tsx` `DRAFT_KEY`, `keepDraft` | 12 of 12 contexts: the second tab opened a blank card. |
+| F2 | The pose picker is a native `<select>` of 45 names, ordered by file name, ungrouped, without pictures or search. The Dummy's names ("Corkscrew torso compression") need a picture to mean anything. | `app/forge/forge-art-desk.tsx` | All contexts. |
+| F3 | Display names disagree with the game: "The form", "The paper dummy" (Forge) against "Formless", "The Dummy" (The Fundamentals). | `FALLBACK_NAMES` in `app/forge/forge-assets.ts` | All contexts. |
 | F4 | On desktop, "Save to my binder" is the first thing in the preview column, above the card and before the builder. | `card-forge-page.tsx`, `.forge-preview-act` | Desktop light and dark. |
 | F5 | No Market status before saving. The slots line appears only once a design is saved ("Forge slots 0 of 1"), and never says "can join your Market". | `dockSlots` is null until `savedEntry` | All new-player contexts. |
 | F6 | The comparison lists Attack Power and Focus Cost only. Kind, zone, effect and amount changes are not listed; desktop has no comparison. | `ForgeComparison` (phone only) | Phone and desktop. |
@@ -261,7 +261,7 @@ A **Fighter Upgrades** screen per fighter, reached from the Workshop page and fr
 ```json
 {
   "material": { "id": "gold-star", "name": "Gold Star" },
-  "sizeLimit": { "winRatePoints": 3.5, "probe": "scripts/forge-upgrade-probe.mjs" },
+  "sizeLimit": { "winRatePoints": 3.5, "probe": "scripts/probes/forge-upgrade-probe.mjs" },
   "fighterCommendation": {
     "price": 1,
     "options": [
@@ -309,7 +309,7 @@ Story Mode v2 grants Stamps with the same reward kind in its own data.
 
 ### B5. Measured
 
-`node scripts/forge-upgrade-probe.mjs 2000 both` (Certified bot in both seats, the upgraded seat alternating by seed,
+`node scripts/probes/forge-upgrade-probe.mjs 2000 both` (Certified bot in both seats, the upgraded seat alternating by seed,
 paired against the same seeds without the upgrade, 95% interval). The refinable card is a seeded pick from each
 printing's Common Market Attacks costing 3 or 4 Focus. Everything is seeded: the second run's baselines matched the
 first run's exactly (48.3% and 48.2%).
@@ -413,7 +413,7 @@ card a match**, not two, and refinement is **First Printing cards only** for now
 | Refined Defense, +1 Guard, placed | +1.8 ± 1.4 | +1.0 ± 1.3 | 6,000 |
 | Stack: Conditioning and one refined Attack, placed | +5.9 ± 1.6 (Conditioning alone +2.5: the refinement adds +3.4) | +5.5 ± 1.6 (+2.7 alone: adds +2.8) | 4,000 |
 
-`tests/fighter-upgrades.test.mjs` fails if any shipped option is unmeasured, measured on fewer than 2,000 seeds, over
+`tests/career/fighter-upgrades.test.mjs` fails if any shipped option is unmeasured, measured on fewer than 2,000 seeds, over
 +3.5 on either printing, or if the stack adds more than +3.5 over the commendation alone. It also replays 40 seeded
 duels a printing through the real table option, to catch an upgrade dealt far bigger than measured.
 
@@ -422,13 +422,13 @@ duels a printing through the real table option, to catch an upgrade dealt far bi
 - Data: `content/fighter-upgrades.json` (material, options, size limit, measurements); `content/packs.json`
   `gold-star` rewards at Levels 8, 12, 16, 22, 26 and 30.
 - Engine: `engine/seat-upgrades.mjs`, the `seatUpgrades` table option (`engine/table-options.mjs`), and small hooks in
-  `engine/core.mjs` (the table check, starting HP, the Belt ability unlock, the start of a turn, the opening Market
+  `engine/game-base.mjs` (the table check, starting HP, the Belt ability unlock, the start of a turn, the opening Market
   row, a bought card). A table without the option deals
   exactly as before (golden digests in the test).
-- App: `app/workshop.ts` (wallet, receipts, spends, refunds), `app/workshop-store.ts` (storage, and
-  `grantGoldStars(source, count)` for Story Mode v2), `app/workshop-table.ts` (the fairness rule, read from
-  the Forge Five's activity lists), `app/forge-workshop-panel.tsx`, `app/fighter-upgrades-panel.tsx`,
-  `app/refined-mark.tsx`.
+- App: `app/forge/workshop.ts` (wallet, receipts, spends, refunds), `app/forge/workshop-store.ts` (storage, and
+  `grantGoldStars(source, count)` for Story Mode v2), `app/forge/workshop-table.ts` (the fairness rule, read from
+  the Forge Five's activity lists), `app/forge-workshop-panel.tsx`, `app/career/fighter-upgrades-panel.tsx`,
+  `app/cards/refined-mark.tsx`.
 - For Story Mode v2: call `grantGoldStars("story:<chapter or arc id>", count)` when a chapter or arc is
   completed. Each source pays once, however often it is reported.
 

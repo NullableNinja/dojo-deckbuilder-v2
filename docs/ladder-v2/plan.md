@@ -77,7 +77,7 @@ that every card-dealing stop follows the run's printing from day one.
 | Boss Cases and floor-boss titles | richer-stops | It is a back-half difficulty lever, and a title never fixes a fighter. |
 | Infirmary choice (Rest / Stretch / Tidy) | richer-stops | It turns 7 tap-to-continue stops into choices. Stretch is tuned to +1 Max HP (§3). |
 | "Safe above my line" incident rule for Standing Orders | half-floors | Today's rule turns down every errand on auto. |
-| Simulator as a CI gate (`scripts/ladder-measure.mjs`) | richer-stops | Every content batch moves balance, so CI has to catch it. |
+| Simulator as a CI gate (`scripts/measure/ladder-measure.mjs`) | richer-stops | Every content batch moves balance, so CI has to catch it. |
 | **New in this synthesis:** Reputation (opponents from Floor 4 gain half the Max HP you gained) and Floor 1 opponents −2 HP | this plan | The three studies all made the run easier and left the back half a victory lap. These two data knobs spread the danger up the building (§3). |
 
 Left out of Phase 1:
@@ -344,11 +344,11 @@ Cards are dealt by rule (`card: "market"`, `equipment: "random"`, `shred: "start
   - Add `ladder-path.mjs` (the plan walker).
   - Story keeps its board effects; **Story's golden digests must not move.**
 - **`engine/positions.mjs`:** no change. Opponent HP, Focus, XP and Equipment are already seat fields on both printings.
-- **`app/run-kit.ts`:**
+- **`app/ladder/run-kit.ts`:**
   - `dealEffects`, `applyEffects` and `describeEffects` call the shared resolver.
   - `settleGamble` sums every numeric key; today it sums only `hp`, so a cash stake plus a cash prize loses the stake.
   - Finds become effects, which removes today's switch on the find ID.
-- **`app/field-test.ts` becomes thin wiring:**
+- **`app/ladder/ladder-run.ts` becomes thin wiring:**
   - plan 3 stops;
   - the route skip;
   - dealing by deck, band, place and career;
@@ -359,13 +359,13 @@ Cards are dealt by rule (`card: "market"`, `equipment: "random"`, `shred: "start
   - the Notice;
   - the Infirmary choice;
   - plan-2 runs finish on plan 2.
-- **`app/ladder-orders.ts`:**
+- **`app/ladder/ladder-orders.ts`:**
   - `decide` switches on the resolver, not the stop kind;
   - the fork, merchant and Infirmary rows;
   - the safe-above-line comparator;
   - log words;
   - validator entries.
-- **UI** (`app/ladder-map.tsx` and `.css`, `app/field-test-page.tsx`, `ladder-orders-ui.tsx`, the bout reel):
+- **UI** (`app/ladder/ladder-map.tsx` and `.css`, `app/ladder/ladder-page.tsx`, `ladder-orders-ui.tsx`, the bout reel):
   - a vertical path on phones with route cards and half steps on the rung strip (the mockup);
   - the merchant screen, reusing the offer cards;
   - the grudge-match sheet (watch the reel or take over) and its non-fatal loss result;
@@ -404,7 +404,7 @@ Named L1-L7, so they do not clash with the cut-over's M1-M8.
 | L3 | Half floors in the run model: flat stops, route skip, landings, doors, wagers, errands and payoffs, Petty Cash, the merchant, grudge matches (off the clock, reel by default), Reputation, plan-2 runs finish on plan 2. | with L4 and L5 | 7-9 |
 | L4 | Standing Orders: the fork, merchant and Infirmary rows; stop toggles; safe-above-line; resolver-based `decide`; Brief, Watch and Run Report lines. | with L3 | 4-5 |
 | L5 | UI: vertical half-floor map with route cards and half steps; merchant; grudge sheet and result; Notice slip; twist and Case chips; Coffee Break. Light and dark designed together; 360, 390 and 430 phone, tablet and desktop; keyboard, focus restore, Escape, reduced motion, 44px targets. | **Slice B** (the half floors) | 11-13 |
-| L6 | Tests and CI gate (§9), plus `scripts/ladder-measure.mjs` with bands on pass rate (balanced 40-56%), repeats and Merit per passed run. | with each slice | 5-6 |
+| L6 | Tests and CI gate (§9), plus `scripts/measure/ladder-measure.mjs` with bands on pass rate (balanced 40-56%), repeats and Merit per passed run. | with each slice | 5-6 |
 | L7 | Content review with the owner in batches, in the office voice; boss titles; 6 bout-flavor lines per floor; then `npm run build`, `npm test`, a browser pass in both themes at phone and desktop widths, and the owner-decision write-up. | | 4-5 |
 | | **Phase 1 total** | | **47-59, plan on about 52** |
 | P2 | Threads (4 × 3) and Desk Items (12) on the shared layer; a second content wave (about 40: landings, Coffee Break menus, doors, held-back rares); the Sticky-Note Trail / Building Directory collection; optional Reception (Floor ½) if Floor 1 still kills too often. | | 16-20 |
@@ -413,7 +413,7 @@ Named L1-L7, so they do not clash with the cut-over's M1-M8.
 
 - **Determinism:** the same seed and choices give the same run, stop by stop, on each printing (First and Second),
   through all four layouts and both routes.
-- **No ID branches:** a lint test that `app/field-test.ts`, `app/ladder-orders.ts` and `engine/run/*` contain no literal
+- **No ID branches:** a lint test that `app/ladder/ladder-run.ts`, `app/ladder/ladder-orders.ts` and `engine/run/*` contain no literal
   event, card or fighter IDs. Renaming a route or event in the data changes no decision (a double-stops idea).
 - **`decide` stays pure.** Auto-continue and a tap make the same call (`applyStep` through `chooseRoute`).
 - **The validator (`ladder:check`):**

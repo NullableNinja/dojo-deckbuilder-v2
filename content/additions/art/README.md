@@ -10,7 +10,7 @@ lands next to it at the size below and the full-size master moves to `art-source
 | Art | Folder | File name | Format and size |
 |---|---|---|---|
 | Card art | `app/assets/editions/second-printing/` | the card's catalog ID in lowercase: `ddb-atk-core-001.webp` | WebP, exactly 640x480 (masters 1536x1152) |
-| Fighter sprites | `app/assets/fighters/<fighter-slug>/sprites/` | `NN-<pose>.webp` (`01-ready-stance.webp`); the pose must be one `app/fighter-sprites.ts` knows | WebP or PNG, 256 to 2048 px a side, transparent, 2 px paper halo |
+| Fighter sprites | `app/assets/fighters/<fighter-slug>/sprites/` | `NN-<pose>.webp` (`01-ready-stance.webp`); the pose must be one `app/mat/fighter-sprites.ts` knows | WebP or PNG, 256 to 2048 px a side, transparent, 2 px paper halo |
 | Fighter portrait | `app/assets/fighters/<fighter-slug>/` | `portrait.webp` | WebP, at least 256x256 |
 | Location backdrop | `app/assets/locations/backdrops/` | the location's slug: `copy-room.webp`; a variant is `<location>--<variant>.webp` | WebP, about 16:9, at least 1280x720 |
 
@@ -24,7 +24,7 @@ card art file names a card that exists, and that a sprite's pose is known.
 
 ## Story art
 
-Story pictures (docs/story-mode-asset-requests.md) are found by path under `app/assets/story/` (`app/saga-assets.ts`:
+Story pictures (docs/story-mode-asset-requests.md) are found by path under `app/assets/story/` (`app/story/story-assets.ts`:
 `sagaChapterArt` for anything a chapter's `titleCard` names, `sagaStoryArt(kind, id)` for the rest). Story references
 (a `titleCard`, a beat's `art`) are checked against every file there by `npm run story:check`.
 

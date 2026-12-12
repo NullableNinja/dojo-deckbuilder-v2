@@ -3,8 +3,8 @@
 Read-only study, Dec 12. Sources read from `origin/main` (82be3f5f, decision 325), `origin/mobile-audit` (f6bcb3a2,
 `docs/mobile-audit/findings.md` "Owner calls: long pages"), `origin/ideas-10` (2e62f625, `docs/design/ideas-10/ideas.md`,
 `research.md`, `app/ideas-lab/*`), plus `docs/design/pages/pages-plan.md` and `OWNER-ANSWERS.md`,
-`docs/combo-redesign-options.md`, `content/editions/second-printing/learned-combos.json`, `app/mat-view.ts`,
-`app/quick-duel-table.tsx`, `engine/core.mjs`, `app/engine-session.ts`, `engine/positions.mjs`, `docs/supabase-setup.md`.
+`docs/combo-redesign-options.md`, `content/editions/second-printing/learned-combos.json`, `app/mat/mat-view.ts`,
+`app/mat/match-table.tsx`, `engine/game-base.mjs`, `app/mat/engine-session.ts`, `engine/positions.mjs`, `docs/supabase-setup.md`.
 
 Framing used throughout: the owner's "one big interconnected cleanup" (code, repo, game). So every decision below
 prefers **fewer surfaces, one shared component, one engine path**. Hard beta, one player: saves may be migrated, never
@@ -19,8 +19,8 @@ Effort is given as **old agent-hours → real wall-clock** (real ≈ 1/30 of the
 The "long pages doc" is the **Owner calls: long pages** section of `docs/mobile-audit/findings.md` on
 `origin/mobile-audit` (eight calls). The budget they are measured against is the trialled screen budget from
 `docs/design/pages/pages-plan.md` Part 2 (task/hub ≤ 1.5 screens, reference ≤ 2.5, reading ≤ 4), which the owner
-approved for a trial (OWNER-ANSWERS Q6). Shared parts already on main: `app/file-sheet.tsx` (FileSheet),
-`app/roster-strip.tsx` (RosterStrip), `app/page-tabs.tsx` + `app/pager-swipe.ts`, `npm run budget`.
+approved for a trial (OWNER-ANSWERS Q6). Shared parts already on main: `app/ui/file-sheet.tsx` (FileSheet),
+`app/play/roster-strip.tsx` (RosterStrip), `app/ui/page-tabs.tsx` + `app/ui/pager-swipe.ts`, `npm run budget`.
 
 | # | Call | Decision | Why (one line) |
 |---|---|---|---|
@@ -35,7 +35,7 @@ approved for a trial (OWNER-ANSWERS Q6). Shared parts already on main: `app/file
 
 ### Build tasks (one PR each unless noted; each: both themes, 360/390/820/1360, keyboard, reduced motion, `npm run build`, `npm test`, `npm run budget`)
 
-- **LP-1 Ladder run view** (`app/field-test-page.tsx`, `app/ladder-stops-ui.tsx`, `app/ladder-map.tsx`, `ladder-*.css`):
+- **LP-1 Ladder run view** (`app/ladder/ladder-page.tsx`, `app/ladder/ladder-stops-ui.tsx`, `app/ladder/ladder-map.tsx`, `ladder-*.css`):
   run-active phone layout, floor row in the status strip, `RosterStrip` picker. **Sequence after** the Ladder balance
   tweak and the Ladder/Story overlap decision (both touch these files). 6 → 0.2 h.
 - **LP-2 Card Library 3-up** (`app/card-library*.tsx/css`): compact tile variant under 430px. 4 → 0.15 h.
@@ -44,9 +44,9 @@ approved for a trial (OWNER-ANSWERS Q6). Shared parts already on main: `app/file
   `story-act-screen.ts` and the other classic-only modules after an import graph check; redirect classic routes to
   `#campaigns/story` with `replace`; one versioned save migration that keeps finished classic acts as Arc Ledger /
   Personnel credit (nothing lost); delete dead CSS and tests. 10 → 0.35 h. Coordinate with the Story v2 team (task 88).
-- **LP-5 Rules pager + Quick Start hero** (`app/rules-reader.tsx`, quick start): section-per-view with Next, sticky
+- **LP-5 Rules pager + Quick Start hero** (`app/learn/rules-reader.tsx`, quick start): section-per-view with Next, sticky
   chapter select stays. 5 → 0.15 h.
-- **LP-6 Tag/Boss setup** (`app/playtest.tsx` setup part is presentation only here; keep its contract): slots first,
+- **LP-6 Tag/Boss setup** (`app/play/play-setup.tsx` setup part is presentation only here; keep its contract): slots first,
   format title. 2 → 0.1 h.
 - **LP-7 Tablet team sheet** (`quick-duel-table.tsx` roster rail, `tablet-mat.css`): FileSheet from the rail.
   **Conflict hotspot** with the Combo-station removal and any idea that touches the mat: serialize. 4 → 0.15 h.
@@ -59,11 +59,11 @@ Total ≈ 39 agent-h → ~1.3 h real. LP-2/3/5/6/8 can run in parallel (disjoint
 ## Decision 2. The Combo station: **drop it** (do not build a Second Printing version)
 
 **What is true on main.** The First Printing is retired for players (decisions 321-325). `offersCombosAtAscend` in
-`app/mat-view.ts` is true only for a table with a First Printing Combo Deck (`game.comboDeck`) or a seat with a
+`app/mat/mat-view.ts` is true only for a table with a First Printing Combo Deck (`game.comboDeck`) or a seat with a
 `comboOffered`/`learnedCombos` (First Printing fields). No live table can reach it now, so `ComboStation`
-(`app/quick-duel-table.tsx` ~line 1202), the `combo` desk view, the phone mat's `comboDesk` branch, and the engine's
+(`app/mat/match-table.tsx` ~line 1202), the `combo` desk view, the phone mat's `comboDesk` branch, and the engine's
 `learn-combo` / `decline-combo` actions, `comboDeck`, `comboOffered`, `comboAttemptedThisTurn` and
-`character.comboRevealChoice` (`engine/core.mjs`) are First Printing code with no player path. Decision 324's own note
+`character.comboRevealChoice` (`engine/game-base.mjs`) are First Printing code with no player path. Decision 324's own note
 says the new requirement line on that station is only covered by a unit test because the browser can never open it.
 
 **Why drop, grounded in the SP rules.**
@@ -85,14 +85,14 @@ says the new requirement line on that station is only covered by a unit test bec
 
 **Build task CS-1 "Retire the Combo Deck in code"** (fits cut-over **M13**, retire in code): delete `ComboStation`,
 `offersCombosAtAscend` (or make `ascendStations` return `["market","belt"]` constantly), the phone `comboDesk` branch,
-the `combo` DeskView, combo-station CSS; delete the First Printing Combo Deck from `engine/core.mjs` (`comboDeck`,
+the `combo` DeskView, combo-station CSS; delete the First Printing Combo Deck from `engine/game-base.mjs` (`comboDeck`,
 `comboDiscard`, offer/return/learn/decline, the `learn-combo` legal action, its bot branch in `core.mjs` and
 `difficulty.mjs`, `character.comboRevealChoice` if no SP character uses it — check data first, never by ID), keep the
 save `toJSON` fields readable for one schema version (or bump `schemaVersion` with a migration that drops them).
-Rewrite the test in `tests/second-printing-combo-learning.test.mjs` that asserts the First Printing still has a station.
+Rewrite the test in `tests/engine/combo-learning.test.mjs` that asserts the First Printing still has a station.
 Risks: replays/archives of First Printing matches already show the retired-match message (decision 325), so no replay
 needs the deck; Kata archive positions must not reference `comboDeck` (grep). Effort 6 → 0.2 h. **Conflict hotspot:**
-`quick-duel-table.tsx`, `phone-mat.tsx`, `engine/core.mjs`; run before LP-7 and before any mat idea.
+`quick-duel-table.tsx`, `phone-mat.tsx`, `engine/game-base.mjs`; run before LP-7 and before any mat idea.
 
 ---
 
@@ -119,7 +119,7 @@ Story stays the **authored narrative** run.
 ### Shared foundations (Wave 0)
 
 - **F1 Unified auto-play / take-over runtime** (separate study). Today the bot-stepping fan-out is in
-  `app/auto-runner.ts`, `live-bout.ts`, `saga-bout-play.ts`, `ladder-bout.ts`, `quarterly-review.ts`/`quarterly-coaching.ts`,
+  `app/mat/auto-runner.ts`, `live-bout.ts`, `saga-bout-play.ts`, `ladder-bout.ts`, `quarterly-review.ts`/`quarterly-coaching.ts`,
   `job-dispatch.ts`, `replay-reel.ts`, `away-sim.ts`, `forge-sparring.ts`, `kata-problems.ts` over
   `EngineSession.stepBots/runToEnd` and `engine/seat-control.mjs` controllers. Redo the Meeting, Office Pool, Temp
   Agency and Pay Grades should all sit on it. Do not start them before it lands.
@@ -157,8 +157,8 @@ F2 10 → 0.35 h, F3 6 → 0.2 h, F4 6 → 0.2 h, F5 2 → 0.1 h (F1 is costed b
   `practice: true`: pays nothing, counts toward no stamps, records, Personnel, Daily, Story or Ladder state (the
   player knows the draws). Ladder/Story/Daily bouts: redo opens a detached copy; the run never changes.
 - Open issues: none from judges beyond "pays nothing" → enforce in one place (the earn-rule gate reads `practice`).
-- Size 8 → ~0.25 h. **Depends F1** (the unified take-over is the same code). Files: `app/match-result.tsx`,
-  `app/sensei-review-ui.tsx`, `app/replay-page.tsx`, `app/engine-session.ts` (a `cutAt(n, seat)` helper).
+- Size 8 → ~0.25 h. **Depends F1** (the unified take-over is the same code). Files: `app/result/match-result.tsx`,
+  `app/learn/sensei-review-ui.tsx`, `app/replay/replay-page.tsx`, `app/mat/engine-session.ts` (a `cutAt(n, seat)` helper).
 
 **3. Hit Your Numbers** (rank 3; M) — *house rule "Quota" in Play step 3, and a Job Board contract kind.*
 - Build: F2 first (Perks become canonical scoring rules). Quotas per quarter (2 rounds) as table data
@@ -179,7 +179,7 @@ F2 10 → 0.35 h, F3 6 → 0.2 h, F4 6 → 0.2 h, F5 2 → 0.1 h (F1 is costed b
 - Open issues: "mostly HP padding" was fixed with two house rules; add more variety in data (Locations on, opponent
   draws first, Market Scramble). Overlap with fighter Belts/exams (progression study #99) → Pay Grades is the
   **post-Gold-Seal** track only, so it never competes with early progression.
-- Size 10 → ~0.35 h. Depends F1 (auto allowed), F5. Files: `app/personnel-page.tsx`, `app/personnel.ts`, new content.
+- Size 10 → ~0.35 h. Depends F1 (auto allowed), F5. Files: `app/career/personnel-page.tsx`, `app/career/personnel.ts`, new content.
 
 **5 + 8. Temp Agency + Exit Interview, merged as "Former Employees"** (ranks 5 and 7; L → M local-first)
 - Why merge: Exit Interview has the weakest one-engine fit (it composes a card by moving a rule onto another type) and
@@ -208,7 +208,7 @@ F2 10 → 0.35 h, F3 6 → 0.2 h, F4 6 → 0.2 h, F5 2 → 0.1 h (F1 is costed b
 **6. Escalate to HR** (rank 6; M) — *house rule for Fight a Friend (pass-and-play / postcards), and a Ladder boss option.*
 - Judges' issue: "needs PvP to mean anything; against a bot an HP rule decides." Fixes: (a) it is offered first where
   two people play (friend duels); (b) against a bot, the bot answers with **seeded rollouts of the real engine from the
-  current state** (the Story odds worker, `app/saga-odds.worker.ts`, already does this) so the answer reads the match,
+  current state** (the Story odds worker, `app/story/story-odds.worker.ts`, already does this) so the answer reads the match,
   not HP. Engine vocabulary: generic actions `escalate` / `accept-escalation` / `settle` behind a table option
   `stakes: { doubling: true }` so saves and replays record them; payout only on the result receipt.
 - Single player: in the Ladder, escalating a boss doubles its floor reward or ends the floor early at the old stake:

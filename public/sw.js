@@ -1,5 +1,5 @@
 // The app-shell service worker (docs/platform-plan.md, section 3). The build fills in its id and the list of its own
-// scripts and styles (scripts/app-shell.mjs). It only ever touches its own caches, never a save.
+// scripts and styles (scripts/lib/app-shell.mjs). It only ever touches its own caches, never a save.
 //   - Install keeps this build's page and files, so the game opens with no connection.
 //   - Every build has its own page cache; activating deletes every older one, so an old version is never kept.
 //   - Content-hashed files live in one shared cache: a deploy only downloads the files that changed, and activating

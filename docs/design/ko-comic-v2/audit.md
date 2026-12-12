@@ -1,6 +1,6 @@
 # K.O. Comic Strip: audit (Dec 12)
 
-Today's comic (`app/ko-comic.tsx`, decision 186) was played to the end in real matches on the dev server: Quick Duel
+Today's comic (`app/replay/ko-comic.tsx`, decision 186) was played to the end in real matches on the dev server: Quick Duel
 hand and Auto, wins and losses, on a phone (390×844) and a desktop (1440×900), light and dark. The result-page study
 (branch `result-design`, `docs/design/result-page/audit.md` §2.9) adds Story Mode and the Corporate Ladder.
 

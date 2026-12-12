@@ -37,7 +37,7 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   Wave 10 (2026-12-05): "after combat" draws judge their condition and limit once the strike is over, a Block of
   your Attack remembered until your Hide, the condition a repair found, an HP cost that names itself, and "until
   Hide, after your next Attack in a different zone from the previous one" (fires once, ends at the Hide): 126 cards.
-  Wave 11 (2026-12-05): **named compositions** (`engine/effect-compositions.mjs`): resolvers that are an exact
+  Wave 11 (2026-12-05): **named compositions** (`engine/effects/effect-compositions.mjs`): resolvers that are an exact
   combination of pieces the interpreter already runs are written out as those pieces when the program is read (an
   optional Junk discard to draw, shed Stapled or Wet Floor for Guard, reveal for Guard, choose Guard or Barrier,
   return from the discard, close the Attack window, Focus by the target's Equipment count, and more). Each matches
@@ -117,10 +117,10 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   Locations wave 1 (2026-12-06, after the card rewrite brought the total to 448): Locations enter the Second Printing.
   The Location deck holds every Second Printing Location that runs (never the Market); the table's Locations switch
   decides whether scenes appear, as in the First Printing. The current Location hears the scene events the game reports
-  (`LOCATION_EVENTS` in `engine/effect-program.mjs`: `sceneReveal`, `manualSceneAction`, `purchase`, `junkDestroyed`);
+  (`LOCATION_EVENTS` in `engine/effects/effect-program.mjs`: `sceneReveal`, `manualSceneAction`, `purchase`, `junkDestroyed`);
   an effect answering any other event keeps its card blocked under `condition locationEvent <event>`. A Location's
   own action is a legal action (`use-location`) in its player's Yell, offered only when it would do something. Its
-  `location.v3.*` resolvers are compositions (`engine/location-compositions.mjs`): `payCosts` (costs paid together
+  `location.v3.*` resolvers are compositions (`engine/effects/location-compositions.mjs`): `payCosts` (costs paid together
   before the effects; "Not now" except on a manual action; a first opportunity spent by the first event, paid or
   not), `countSceneEvents` (a count shared by every player for this scene entry), `requestSceneChange`,
   `forEachPlayer` (each conscious active non-Boss player in turn, as that player) and `moveCards` (three printed
@@ -135,7 +135,7 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   (`SecondPrintingGame.slotLearnedCombo`), never a Market, deck, hand or discard card. Its activation is a legal action
   (`activate-combo`) in its player's own Yell, once per controller cycle (reset at that player's Initiate), offered only
   when its whole program could finish now: every fighter it must choose, every Attack it must play and every mandatory
-  cost is available (`comboActivationReady`). Native choices (`engine/combo-programs.mjs`, exact printed shapes only):
+  cost is available (`comboActivationReady`). Native choices (`engine/combos/combo-programs.mjs`, exact printed shapes only):
   `select` a conscious, legally targetable opposing fighter (later "opponent" effects land on it) or a wholly Blocked
   Attack still in your play area from this Yell; `moveCards` that card to the top of the deck; `playPhysicalAttack` one
   actual Attack from hand (tag and declared-zone filters) through the normal pipeline, with riders on that Attack only
@@ -155,7 +155,7 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   a Stapled zone, so it is offered (and finds its Attack) when only the permission reaches the staple.
   Every dealt card passes its trial.
   Learned Combos you can earn (2026-12-07, owner decision 226: `docs/combo-redesign-options.md` A + B). The amounts are
-  data, `content/editions/second-printing/learned-combos.json` (read by `engine/learned-combos.mjs`, copied into the
+  data, `content/editions/second-printing/learned-combos.json` (read by `engine/combos/learned-combos.mjs`, copied into the
   browser's `runtime.json`): **Momentum** cap 100, +25 to the attacker for each Hit (the defender lost HP) and +25 to
   the defender for each Block (no actual HP loss, whatever absorbed it); an Attack a Combo played gives neither fighter
   any, and Focus never fills it. A Combo is used in its player's own Yell by paying its printed Momentum (100 on every
@@ -212,8 +212,8 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   cards (`select` from hand, play area, discard pile or Equipment, by actual type and tag, ready, unbroken, permanent;
   several selects never take the same card, and one is offered only when the later ones stay possible), a status you
   have (decision 226), and "that many" (`snapshot`); it bottom-decks, discards, destroys, exhausts or moves what it chose,
-  draws "count + 1" and gains a count of Barrier (`boundOperationReasons` in `engine/combo-programs.mjs`). Its Combo
-  resolvers (`ultimate.v3.*`) are written out as those pieces (`engine/combo-compositions.mjs`): play a hand Attack with
+  draws "count + 1" and gains a count of Barrier (`boundOperationReasons` in `engine/combos/combo-programs.mjs`). Its Combo
+  resolvers (`ultimate.v3.*`) are written out as those pieces (`engine/combos/combo-compositions.mjs`): play a hand Attack with
   riders, exhaust Weapons (by Hands; two at once), discard an Attack and a Consumable together, a target chosen by its
   statuses (Wet Floor and able to take Laminate; Ink Blot and Scorch; Crumpled), route discarded Attacks (one reserved
   until the Hide draw, the rest bottomed), "your next Attack this Yell" as the Combo's own (no Focus, no Momentum), "your
@@ -228,12 +228,12 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   choices need (the target's statuses, an item to choose, an Attack with the printed tag, a Dodge in hand on the
   opponent's turn). 568 cards run. Review fixes: the mat now shows "Reversal with <Combo>" in the Reversal window, beside
   the hand, as a Learned Combo answer with its printed text (the hand only offers its own cards, so a player could not
-  pick it before; `windowAnswers` in `app/mat-view.ts`); a card choice that prints "not Ongoing" or "final use not
+  pick it before; `windowAnswers` in `app/mat/mat-view.ts`); a card choice that prints "not Ongoing" or "final use not
   reserved" now honours it (it was accepted and ignored).
 
   Card unlocks wave 4 (2026-12-07): **Learned Combos 44 -> 57 of 59**. The 8 unprogrammed Combos were programmed from
   their printed text (`combo-overrides.mjs`, synced into `published-models.json`) and the engine pieces the 7 blocked ones
-  needed were built (`engine/combo-programs.mjs`, runtime in `engine/effect-program.mjs` and `SecondPrintingGame`).
+  needed were built (`engine/combos/combo-programs.mjs`, runtime in `engine/effects/effect-program.mjs` and `SecondPrintingGame`).
   **Replays** (Per My Last Elbow, I Meant To Do That): `playPhysicalAttack` mode `replay` plays the selected card again
   from the play area as an actual card play at `recordedOriginalTarget`, now in the authoring contract and the
   guidelines: the fighter the recorded Attack targeted when it was declared this turn (recorded at declaration with its
@@ -258,7 +258,7 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   more than one strike) and One-Two-Oh-No (a repeated strike: owner questions in the wave 4 report).
 
   Card unlocks wave 5 (2026-12-07): **Locations 34 -> 44 of 56** (the first half of the 22 that were blocked, in the
-  COVERAGE.md unlock order). New generic pieces (`engine/location-compositions.mjs`, `engine/effect-program.mjs`,
+  COVERAGE.md unlock order). New generic pieces (`engine/effects/location-compositions.mjs`, `engine/effects/effect-program.mjs`,
   `SecondPrintingGame`): **location-scoped Piercing** ("ignores up to 2 matching Armor DEF for its first strike" is
   Piercing held in the event Attack's scene record, like a Location's first-strike Power); **Flow at play**
   (`attackHasFlowAtPlay` / `attackHadFlowAtPlay`: the printed Flow keyword or Flow given to the next Attack before its
@@ -285,7 +285,7 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   Basement. The trials give a Location that reads "a Flow Attack" Flow on seat 0's next Attack once in each of its
   Yells. Policy Reference Library stays blocked: its Ongoing consults "the Combo Deck's top 2 cards" before "the normal
   Combo attempt", and decision 226 replaced the Combo Deck with the Belt draft (owner question in the wave 5 report).
-  591 cards run; 580 trials pass (none never played). Tests: tests/second-printing-locations-wave5.test.mjs. First
+  591 cards run; 580 trials pass (none never played). Tests: tests/engine/locations-unlocks.test.mjs. First
   Printing unchanged: Quick Duel fingerprint faa460963bf8e556baf2bbbc.
 
   Card unlocks wave 6 (2026-12-07): **591 -> 602 run; Learned Combos 58 of 59, Locations 54 of 56.** **One-Two-Oh-No**
@@ -312,7 +312,7 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   Mail-Canal Sorting Dock's engine pieces run (the struck player's controller discards or returns a Gear) but it is not
   dealt: no Second Printing Attack prints Push (a new generic check, `unreachableTagReasons`). Blocked, for the owner:
   Blitzed Expectations (no Attack prints more than one strike: the one-card copy pass), Policy Reference Library (the
-  retired Combo Deck), Mail-Canal Sorting Dock (no Push Attack). Tests: tests/second-printing-wave6.test.mjs. First
+  retired Combo Deck), Mail-Canal Sorting Dock (no Push Attack). Tests: tests/engine/repeat-strikes.test.mjs. First
   Printing unchanged: Quick Duel fingerprint faa460963bf8e556baf2bbbc.
 
   Review of wave 6: a Location's Defense mark belongs to its fighter (another fighter's Defense neither takes nor clears
@@ -328,7 +328,7 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   nobody knew (only capped at one a turn), and most turns perform some pattern; drafts drew from the whole supply, so a
   Combo declined, passed over or forgotten came back on the next sheet; and a promotion asked up to three questions in
   the same turn: the draft, then "which do you forget" when the player already knew two, then any Breakthrough the turn
-  had noted. **The fix, as data** (`learned-combos.json`, `engine/learned-combos.mjs`): `breakthrough.offer: "quiet"`
+  had noted. **The fix, as data** (`learned-combos.json`, `engine/combos/learned-combos.mjs`): `breakthrough.offer: "quiet"`
   (a standing offer: a brass "Breakthrough!" chip beside the hand on both mats, opened when the player likes, for
   `standsForTurns: 2` of their turns, then it lapses), `breakthrough.perMatch: 1`, `breakthrough.chance: 0.06` (rolled
   once per player per turn from the match seed, `seededRoll`, so no dice move and the same match always discovers the
@@ -338,7 +338,7 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   sheet is open or queued for the player, in the turn they were promoted, or while one already stands; a Breakthrough
   still standing when its player is promoted moves onto that promotion's one sheet (the `combo-draft` event names it in
   `carried`). The mat shows a promotion's draft as one sheet with the cards to learn and, when full, the cards to forget
-  (`app/combo-offer-sheet.tsx`); the Ascend desk waits behind it instead of reopening over it. Settings ("Learned
+  (`app/mat/combo-offer-sheet.tsx`); the Ascend desk waits behind it instead of reopening over it. Settings ("Learned
   Combos: Breakthrough offers") lets a player opt in to "Open at once". Table option `learnedCombos: "v1"` (table
   revision 5) keeps the first rules (`earlierTables.v1`) for Second Printing saves made at revision 4; they replay
   exactly as before. **Measured** with 60 seeded Master-vs-Master matches (seeds 1-60, same fighters each run;
@@ -359,7 +359,7 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   Breakthroughs). After, every promotion asks one question; in 19 of 308 the player had already been shown a
   Breakthrough chip earlier that turn (before the Ascend), and the promotion's sheet carries it instead of leaving a
   second offer beside it. So a player now sees about one Breakthrough every two or three matches (0.42 a match) and one
-  sheet per promotion. Tests: tests/second-printing-combo-learning.test.mjs, tests/engine-session.test.mjs.
+  sheet per promotion. Tests: tests/engine/combo-learning.test.mjs, tests/mat/engine-session.test.mjs.
 
 Honest scale: 778 distinct engine pieces block the rest, and 612 of them are used by a single card, so the unlock
 order finishes about 1.5 cards per piece. Most of the remaining work is card-specific behaviour the published models
@@ -379,15 +379,15 @@ once-a-round limit, and Overtime Espresso's "then" never ran (wave 18).
 
 1. Pick pieces from the unlock order (`COVERAGE.md`), or a family (for example every Kata piece), and read the exact
    programs that use them (`content/editions/second-printing/effects.json`).
-2. Teach `inspectProgram` (`engine/effect-program.mjs`) to accept **only the exact variants** those cards print. Every
+2. Teach `inspectProgram` (`engine/effects/effect-program.mjs`) to accept **only the exact variants** those cards print. Every
    other variant keeps blocking under a more specific reason. Nothing is guessed: one unsupported clause blocks the
    whole card.
 3. Execute it in `step` (interpreter) through a host method on `SecondPrintingGame`
-   (`engine/second-printing-game.mjs`). The interpreter never reads a card's name or ID and never touches state
+   (`engine/game.mjs`). The interpreter never reads a card's name or ID and never touches state
    itself; the host owns state; randomness only from the game's seeded RNG.
-4. `node scripts/build-second-printing.mjs` (coverage and the runtime pack the browser plays),
+4. `node scripts/build/build-cards.mjs` (coverage and the runtime pack the browser plays),
    `npm run cards:trial` (every wired card in matches), `npm test`, `npm run build`.
-5. Add a focused test for each new piece (`tests/second-printing-game.test.mjs`, "Phase 4 wave N").
+5. Add a focused test for each new piece (`tests/engine/game.test.mjs`, "Phase 4 wave N").
 
 ## Known simplifications (to revisit)
 
@@ -400,7 +400,7 @@ once-a-round limit, and Overtime Espresso's "then" never ran (wave 18).
 ## Starters
 
 Second Printing matches keep the canonical starter deck, so a redesigned starter that runs (Low Guard, Cover Up) is
-not dealt yet. Its pieces are proved through test copies dealt as Market cards (`tests/second-printing-game.test.mjs`,
+not dealt yet. Its pieces are proved through test copies dealt as Market cards (`tests/engine/game.test.mjs`,
 wave 4). Switching to the redesigned starters is a separate decision.
 
 ## Not in the waves yet

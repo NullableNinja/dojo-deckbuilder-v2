@@ -4,7 +4,7 @@ The one guide for every writer and checker rewriting the 41 fighter campaigns ag
 
 ## 1. The file
 
-One file per fighter: `content/story/campaigns/<fighterId>.json` (for example `DDB-CHR-CORE-001.json`). `scripts/project-living-dojo.mjs` lays it over the roster's campaign text; chapter IDs, order, opponents, unlocks, clues and art stay the roster's. Check it with `node scripts/check-story-campaigns.mjs <fighterId ...>` from the repository root; it must print 0 problems.
+One file per fighter: `content/story/campaigns/<fighterId>.json` (for example `DDB-CHR-CORE-001.json`). `scripts/probes/project-living-dojo.mjs` lays it over the roster's campaign text; chapter IDs, order, opponents, unlocks, clues and art stay the roster's. Check it with `node scripts/story/check-story-campaigns.mjs <fighterId ...>` from the repository root; it must print 0 problems.
 
 | Field | Required | What it is |
 |---|---|---|
@@ -147,7 +147,7 @@ Why it passes: every `onScreen` box appears (box 2 is split into a narration bea
 
 Apply to every file; a "no" is a problem to fix before handoff.
 
-1. `node scripts/check-story-campaigns.mjs <fighterId>` prints 0 problems (schema, chapter IDs, speakers, delivery, budgets, profanity, junior words).
+1. `node scripts/story/check-story-campaigns.mjs <fighterId>` prints 0 problems (schema, chapter IDs, speakers, delivery, budgets, profanity, junior words).
 2. Beat counts are inside the section 3 ranges for opening, each preMatch/victory/defeat, ending and postCredits.
 3. Every `onScreen` box of every chapter is on screen, in order, facts intact; chapters without `onScreen` show every player-facing fact of `whatTheChapterReveals` in at most four boxes.
 4. Every `narratorLine` appears verbatim as a `night_book` beat.

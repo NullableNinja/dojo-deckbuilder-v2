@@ -73,7 +73,7 @@ must first learn, not for a super everyone has from turn 1.
 ### 1.3 What the meter does today (measured)
 
 Seeded Second Printing Quick Duels on the current engine (`SecondPrintingGame`, the runtime pack's 602 running cards,
-Locations on, Combo learning on), seeds 1001-1150, fighters paired by seed as in `tests/second-printing-combo-learning.test.mjs`,
+Locations on, Combo learning on), seeds 1001-1150, fighters paired by seed as in `tests/engine/combo-learning.test.mjs`,
 both seats played by the same computer level. "Earned" counts every Momentum a player would have gained in the match
 (Hits plus Blocks, including amounts the 100 cap threw away), so "reaches 100" means "earned 100 at some point",
 whether or not it was spent. The script is a read-only harness around the engine (it changes no repository file).

@@ -1,6 +1,6 @@
 // The cloud database's save checks, read straight from the setup SQL in docs/supabase-setup.md (the
 // `player_saves_save_shape` constraint and `check_player_save`), for tests that need "what would the database say".
-// Written apart from app/cloud-save-rules.ts on purpose: the numbers, the record-name pattern and the field list are
+// Written apart from app/platform/cloud-save-rules.ts on purpose: the numbers, the record-name pattern and the field list are
 // taken from the SQL text here, and the size is the length of the text Postgres prints for a jsonb value, so a test
 // that compares the two catches a drift on either side.
 import { readFileSync } from "node:fs";

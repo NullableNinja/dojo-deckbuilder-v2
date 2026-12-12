@@ -23,7 +23,7 @@ content/additions/fighters/<slug>/sprites/NN-<pose>.webp (optional; same pose na
 3. Art in the folder is found at build time (portrait and sprite packs).
 
 A fighter becomes playable only when its ability has **engine effects**: `card.effects`, each naming a resolver the
-engine has (`engine/character-abilities.mjs`, or one today's fighters use in `content/card-effects/characters.json`).
+engine has (`engine/effects/character-abilities.mjs`, or one today's fighters use in `content/card-effects/characters.json`).
 ChatGPT writes `rulesText`; the engine team writes `card.effects` from it. Until then content:check reports
 **needs a new engine rule** and the fighter stays out of the roster. Balance is measured separately (2,000 seeded duels
 per fighter; the band is 40 to 60%).

@@ -73,7 +73,7 @@ test("a dropped card PNG becomes a 640x480 WebP and its master is archived", { s
   assert.equal(inspect("content/additions/fighters/test-fighter/portrait.webp").minAlpha, 0);
   assert.deepEqual(inspect("app/assets/story/campaigns/001/001-chapter-1.webp").size, [1920, 1080]);
 
-  // The numbered V2 sprite pack stays PNG (app/fighter-sprites.ts loads NN-<pose>.png as V2 on purpose).
+  // The numbered V2 sprite pack stays PNG (app/mat/fighter-sprites.ts loads NN-<pose>.png as V2 on purpose).
   assert.ok(existsSync(join(ROOT, "app/assets/fighters/test-fighter/sprites/01-ready-stance.png")));
   assert.ok(!existsSync(join(ROOT, "app/assets/fighters/test-fighter/sprites/01-ready-stance.webp")));
   // A WebP with no master is never touched.

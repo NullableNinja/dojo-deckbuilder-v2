@@ -1,5 +1,5 @@
 {
-  "description": "How the Card Forge's builder guides a new card (app/forge-flow.ts). Presentation only and never read by the engine. `firstPicks`: the effects the Effect step offers first for each type, before More effects. `pictures`: the picture the Forge draws for a new card's type and zone, kept in step while the player has not changed the picture. `terms`: the one-line definitions a game word opens, with the Glossary entry behind each.",
+  "description": "How the Card Forge's builder guides a new card (app/forge/forge-flow.ts). Presentation only and never read by the engine. `firstPicks`: the effects the Effect step offers first for each type, before More effects. `pictures`: the picture the Forge draws for a new card's type and zone, kept in step while the player has not changed the picture. `terms`: the one-line definitions a game word opens, with the Glossary entry behind each.",
   "firstPicks": {
     "Attack": [
       "draw",

@@ -1,5 +1,5 @@
 {
-  "$comment": "Two First Printing Kata Problem shapes ported to Second Printing cards, as fixtures for tests/kata-problems.test.mjs: they prove the solver walks Second Printing positions, finds the intended line and rejects the near-misses. Test data only, not player content: the Second Printing set lives in content/kata-problems-second-printing.json. Each target HP is the most damage the position can deal.",
+  "$comment": "Two First Printing Kata Problem shapes ported to Second Printing cards, as fixtures for tests/learn/kata-problems.test.mjs: they prove the solver walks Second Printing positions, finds the intended line and rejects the near-misses. Test data only, not player content: the Second Printing set lives in content/kata-problems-second-printing.json. Each target HP is the most damage the position can deal.",
   "problems": [
     {
       "id": "sp-fixture-order-of-operations",

@@ -19,7 +19,7 @@ Run `npm run simulate:modes -- 300` for per-mode completion, win distribution, K
 
 ### Browser Standard Clash notes
 
-- The Clash table runs the canonical headless engine directly in the browser (`app/clash-engine.ts` builds the engine data from the generated JSON), so every rule, including bot-versus-bot strikes with full card effects, matches the simulator exactly.
+- The Clash table runs the canonical headless engine directly in the browser (`app/mat/clash-engine.ts` builds the engine data from the generated JSON), so every rule, including bot-versus-bot strikes with full card effects, matches the simulator exactly.
 - It is a simpler surface than the Quick Duel mat: seat cards, your hand with the engine's legal actions, the Market at Ascend, a decision dialog for Defenses and other choices, and a fight log. It does not yet have the mat's stage, animations or Decision Coach, and a refresh ends the game (it is not saved).
 
 ### Browser Boss Blitz notes
@@ -55,8 +55,8 @@ Quick Duel is the only executable mode today. This document turns the other thre
 | Rules prose | All four modes fully described (Ch. 3, 13, 14, 16) plus Boss rulings. |
 | Mechanical definition | `definition.mode` describes Quick Duel only (2 players, 25 HP, no Black Belt Victory, 40-round cap). |
 | Cards | 41 Fighters, 3 Boss Stages, 10 Boss Profiles, 32-card Boss Arsenal (20 Attacks, 6 Defenses, 6 Techniques). All boss cards already carry structured effects (`content/card-effects/bosses.json`). |
-| Headless engine | `engine/core.mjs`: 2 players, 1 fighter each. `engine/modes.mjs` refuses any mode not declared canonically. |
-| Browser game | `app/playtest.tsx` + host modules: player vs AI, 1 fighter each. `app/boss-runtime.ts` resolves boss card events but no boss match exists. |
+| Headless engine | `engine/game-base.mjs`: 2 players, 1 fighter each. `engine/modes.mjs` refuses any mode not declared canonically. |
+| Browser game | `app/play/play-setup.tsx` + host modules: player vs AI, 1 fighter each. `app/boss-runtime.ts` resolves boss card events but no boss match exists. |
 
 ## 2. Rules digest by mode
 

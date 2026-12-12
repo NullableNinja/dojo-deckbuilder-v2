@@ -49,7 +49,7 @@ What you need to decide is in section 9 (five short questions). Everything else 
 
 ## 2. What the audit found
 
-### The pack opening (`app/pack-ceremony.tsx`, `app/pack-ceremony.css`)
+### The pack opening (`app/collection/pack-ceremony.tsx`, `app/collection/pack-ceremony.css`)
 
 - **No suspense.** After the tear, all five cards fan out and flip in one 1.2-second cascade (`.6s + .12s` per card).
   There is no moment where you do not know yet. The header already says "Pack 21 · filed to your collection".
@@ -73,7 +73,7 @@ What you need to decide is in section 9 (five short questions). Everything else 
 - The Library "Packs" tab mixes four jobs: today's free card, the collection ledger, the Open Dojo switch and the
   Starter Kit requisition.
 
-### Collected and uncollected (`app/card-library.tsx`, `app/second-printing-page.tsx`)
+### Collected and uncollected (`app/cards/card-library.tsx`, `app/cards/printing-page.tsx`)
 
 - **First Printing grid hides uncollected cards.** An uncollected tile is a manila envelope stamped "SEALED" that
   covers the whole card (11 of the first 24 tiles for the veteran). You cannot read the card without opening its
@@ -89,11 +89,11 @@ What you need to decide is in section 9 (five short questions). Everything else 
 ### Reasons to collect
 
 - First Printing series pay one fighter on completion (`packs.json` `completionReward`, e.g. Iron Wall → Mr. Clip).
-- **Second Printing series pay nothing** when completed: the mirror series built in `engine/collection.mjs` carry no
+- **Second Printing series pay nothing** when completed: the mirror series built in `engine/economy/collection.mjs` carry no
   `completionReward`. The Collection shows no reward line for them.
 - Completion is only celebrated if it happens inside a pack ceremony. A series finished another way (the Card of the
   Day, a Story Mode prize) passes silently.
-- No collection score. The Forge's "only cards you own can be refined" (`app/workshop.ts` `refineCard`) is not
+- No collection score. The Forge's "only cards you own can be refined" (`app/forge/workshop.ts` `refineCard`) is not
   mentioned anywhere in the Collection.
 
 ### Phone, desktop, themes, targets
@@ -106,7 +106,7 @@ What you need to decide is in section 9 (five short questions). Everything else 
 
 ### Owned by other teams, noted only
 
-- The dossier's "Preview the foil printing" button (`app/second-printing-page.tsx`) is the foil preview the owner
+- The dossier's "Preview the foil printing" button (`app/cards/printing-page.tsx`) is the foil preview the owner
   wants removed. The platform team removes it with the Foil Sheet economy; this plan does not touch it.
 
 ---
@@ -144,11 +144,11 @@ Space never skips a beat that hides information; "Reveal all" exists for players
 | 3. Tease | Cards that hold something good glow before they are flipped (rules in 3.3): a brass edge glow that breathes on a 1.6 s cycle, or a prismatic edge for a foil. Nothing else moves. | from 1,300 ms, until flipped |
 | 4. Flip, one by one | You flip each card: tap it, or press Enter/Space for the next one. A plain card turns in 450 ms (card sound) and gets its "New" tab. A teased card waits 250 ms (a held breath), turns in 700 ms, then a foil gets a 900 ms shimmer sweep; a card that finishes the series gets a brass stamp. | your pace |
 | 5. File | After the last flip, the five cards shrink into the series bar, which fills by five segments (600 ms), and the summary reads "5 filed · Iron Wall 30 / 42". Only now do "Open another pack" and "Done" appear. | 600 ms |
-| 6. Series complete (only then) | A "SERIES COMPLETE" stamp slams (300 ms), gold paper confetti bursts once (shared `app/paper-confetti.tsx`, seeded, about 2.4 s), and the rewards are dealt as small certificates one after another (150 ms apart): the fighter, the Gold Stars, the Foil Sheets, the title. A fanfare. | about 3 s |
+| 6. Series complete (only then) | A "SERIES COMPLETE" stamp slams (300 ms), gold paper confetti bursts once (shared `app/ui/paper-confetti.tsx`, seeded, about 2.4 s), and the rewards are dealt as small certificates one after another (150 ms apart): the fighter, the Gold Stars, the Foil Sheets, the title. A fanfare. | about 3 s |
 
 - **Order of the cards in the reveal** is fixed by data, never random at reveal time: plain cards first, teased cards
   last, ties by catalog order. The pack's contents are already decided by the profile seed and pack number
-  (`engine/collection.mjs` `openBooster`, unchanged), so the same pack always reveals the same way.
+  (`engine/economy/collection.mjs` `openBooster`, unchanged), so the same pack always reveals the same way.
 - **No confetti on an ordinary pack.** A foil gets its shimmer and a "Foil pull!" stamp, not confetti.
 - **Leaving early loses nothing**: the pack is filed before the bag appears (as today). Escape or "Reveal all" turns
   every remaining card at once, then the summary shows.
@@ -159,7 +159,7 @@ Space never skips a beat that hides information; "Reveal all" exists for players
 ### 3.3 What makes a card glow (data)
 
 A new `boosterRules.reveal` block in `content/packs.json`, read by one pure function (`revealPlan(state, pack)` in
-`engine/collection.mjs`), never a card ID or name:
+`engine/economy/collection.mjs`), never a card ID or name:
 
 ```json
 "reveal": {
@@ -207,7 +207,7 @@ series (section 6) makes sure each completion is celebrated once per device, als
 
 ## 4. Filed and unfiled, in the Collection and the Library only
 
-The look is decided in one place, `ownershipLook(snapshot, key)` in `app/collection.ts`: `"filed"`, `"unfiled"`,
+The look is decided in one place, `ownershipLook(snapshot, key)` in `app/collection/collection.ts`: `"filed"`, `"unfiled"`,
 `"issued"` (starter and every-profile cards, which everyone owns: no mark) or `"loan"` (Open Dojo: no mark). Every tile
 in the Collection and the Card Library (both printings) reads it. **Matches, the mat, the Market, the hand, previews,
 replays and the card dossier's large face never read it**, so cards always look normal in play.
@@ -259,14 +259,14 @@ How each kind is paid, so nothing is paid twice and saves merge cleanly:
 | Kind | How it is paid | Where |
 | --- | --- | --- |
 | `unlock-character` | Derived from "series complete", as today | `unlockedRoster` (unchanged) |
-| `gold-star` | Derived: the Workshop's earned Gold Stars count `gold-star` rewards of completed series, the same way they count level rewards today | `app/workshop.ts` `earnedStamps` |
-| `foil-sheet` | Claimed once into the wallet when the series completes; the claim is recorded in `claimedSeries` | `settle()` in `engine/collection.mjs`, through the Foil Sheet adapter (section 7) |
-| `title` | Derived: a title in `content/cosmetics.json` may carry `"series": "iron-wall"` and unlocks when that series is complete | `app/cosmetics.ts` `isUnlocked` |
+| `gold-star` | Derived: the Workshop's earned Gold Stars count `gold-star` rewards of completed series, the same way they count level rewards today | `app/forge/workshop.ts` `earnedStamps` |
+| `foil-sheet` | Claimed once into the wallet when the series completes; the claim is recorded in `claimedSeries` | `settle()` in `engine/economy/collection.mjs`, through the Foil Sheet adapter (section 7) |
+| `title` | Derived: a title in `content/cosmetics.json` may carry `"series": "iron-wall"` and unlocks when that series is complete | `app/collection/cosmetics.ts` `isUnlocked` |
 
 Suggested amounts (owner question 5): each series pays 1 Gold Star and 2 Foil Sheets plus its title; finishing every
 series of a printing pays a printing title. 16 series then pay 16 Gold Stars, which is more than the six on the level
 track today, so the Workshop's limits (two refined cards a match, one commendation per fighter) are what keep match
-strength in check; the forge probe (`scripts/forge-upgrade-probe.mjs`) is re-run before the amounts ship.
+strength in check; the forge probe (`scripts/probes/forge-upgrade-probe.mjs`) is re-run before the amounts ship.
 
 ### 5.2 Collection score
 
@@ -294,7 +294,7 @@ The Collection's series page says "12 of your cards can be refined in the Worksh
   owns the curve).
 - **Petty Cash** (working name) is the spendable balance. It is **derived, not counted**: earned = lifetime Merit x
   `shop.balance.perMerit` (1 to start) + grants by source; balance = earned - the sum of purchase receipts. This is the
-  same ledger shape the Gold Stars use (`app/workshop.ts`), so a save can always be checked, a hand-edited counter
+  same ledger shape the Gold Stars use (`app/forge/workshop.ts`), so a save can always be checked, a hand-edited counter
   cannot inflate it, and two devices merge by the union of receipts.
 - If merged receipts ever exceed what was earned (two devices spent the same Petty Cash offline), the balance shows
   as owed ("You owe 120 Petty Cash: the next matches pay it back") and buying waits. Nothing already bought is taken
@@ -350,7 +350,7 @@ Rules written into the plan and checked by tests:
 
 ## 7. Adapters for pieces other teams own
 
-- **Foil Sheets** (`app/foil-sheet-adapter.ts`): `foilSheets(state)` reads `state.wallet["foil-sheet"]`;
+- **Foil Sheets** (`app/collection/foil-sheet-adapter.ts`): `foilSheets(state)` reads `state.wallet["foil-sheet"]`;
   `grantFoilSheets(state, count, source)` adds to that wallet kind. When the platform team's economy lands with its own
   grant function, the adapter calls it and nothing else changes. Until then the Foil Sheet shop item and the series
   reward are shown and paid into the wallet, and spending a sheet is theirs.
@@ -360,7 +360,7 @@ Rules written into the plan and checked by tests:
 
 ---
 
-## 8. Save records (every one through the storage adapter, every one in `app/save-manifest.ts`)
+## 8. Save records (every one through the storage adapter, every one in `app/platform/save-manifest.ts`)
 
 | Record | Area / policy | What changes |
 | --- | --- | --- |
@@ -374,7 +374,7 @@ Retired: `paper-fu-library-tab` stays listed (an old tab may still write it) unt
 release; it never gets a `renamedFrom` because nothing replaces it.
 
 Every new read and write is wrapped (blocked storage means a preview profile, never a crash), and
-`tests/save-store.test.mjs` already fails on an unlisted name.
+`tests/platform/save-store.test.mjs` already fails on an unlisted name.
 
 ---
 
@@ -398,7 +398,7 @@ Every new read and write is wrapped (blocked storage means a preview profile, ne
 
 1. Data and engine: `completionRewards`, mirror rewards, `claimedSeries` in `settle`, `revealPlan`,
    `collectionScore`, `content/shop.json` with its schema, Petty Cash ledger and `buy()` in `engine/`; the Foil Sheet
-   adapter. Tests first (`tests/career.test.mjs`, a new `tests/shop.test.mjs`).
+   adapter. Tests first (`tests/career/career.test.mjs`, a new `tests/shop.test.mjs`).
 2. Filed/unfiled look and filters in the Library (both printings) and Collection; the envelope and the rules-covering
    pill go.
 3. The Pack Counter in the Collection; the Library Packs tab retired; Card of the Day, Starter Kit and Open Dojo
@@ -453,17 +453,17 @@ Everything in sections 3 to 8 is built as written, with these notes.
 
 | Piece | Files |
 | --- | --- |
-| Rewards, reveal plan, collection score, `claimedSeries`, merge | `engine/collection.mjs` (`seriesRewards`, `claimSeries` inside `settle`, `revealPlan`, `collectionScore`, `mergePurchases`), `content/packs.json` (`completionRewards` per series, `boosterRules.reveal`, `collectionScore`, `secondPrinting.mirrorCompletionRewards`), `content/packs.schema.json`, `scripts/check-packs.mjs` |
-| The shop | `content/shop.json`, `engine/shop.mjs` (`shopProblems`, `createShop`: `balance`, `oddsLine`, `buyBlocker`, `buy`), `app/shop.ts`, `app/supply-cabinet.tsx` |
-| Career fields and transfer | `app/career.ts` (`claimedSeries`, `purchases`, transfer keys `cs`/`pu`, `careerStore.buy`, `changedBy: "import"`), `CAREER_SCHEMA` 2 |
-| Foil Sheet adapter | `app/foil-sheet-adapter.ts` (reads `wallet["foil-sheet"]`; the only file to change when the platform economy lands) |
-| Pack Counter and reveal | `app/pack-counter.tsx`, `app/paper-bag.tsx`, `app/pack-reveal.ts`, `app/pack-ceremony.tsx` (beats 0 to 6), `app/series-certificates.tsx` |
-| Celebration outside a pack | `app/series-celebration.ts` (device record, hold while a ceremony is open), `app/series-celebration-host.tsx` (mounted once in `app/companion-app.tsx`) |
-| Filed / unfiled | `app/collection.ts` (`look`), `app/ownership-mark.tsx`, `app/ownership-look.css`, `app/collection-filter.ts`, `app/ownership-filter-chips.tsx`, used by `app/card-library.tsx`, `app/second-printing-page.tsx`, `app/series-binder.tsx` |
-| Moved off the Library | `app/collection-desk.tsx` (Today's filing, Starter Kit banner), Open Dojo in `app/settings-page.tsx`; `app/library-tabs.ts` deleted |
-| Derived rewards | `app/series-progress.ts`, `app/workshop.ts` (series Gold Stars), `app/cosmetics.ts` + `content/cosmetics.json` (series and printing titles) |
-| Collection score | `app/career-summary.ts`, the Field Agent card (`app/career-ui.tsx`), the Collection heading |
-| Tests | `tests/collection-packs.test.mjs` (20 tests), plus updates in `tests/career.test.mjs`, `tests/packs-data.test.mjs` |
+| Rewards, reveal plan, collection score, `claimedSeries`, merge | `engine/economy/collection.mjs` (`seriesRewards`, `claimSeries` inside `settle`, `revealPlan`, `collectionScore`, `mergePurchases`), `content/packs.json` (`completionRewards` per series, `boosterRules.reveal`, `collectionScore`, `secondPrinting.mirrorCompletionRewards`), `content/packs.schema.json`, `scripts/check/check-packs.mjs` |
+| The shop | `content/shop.json`, `engine/economy/shop.mjs` (`shopProblems`, `createShop`: `balance`, `oddsLine`, `buyBlocker`, `buy`), `app/collection/shop.ts`, `app/story/supply-cabinet.tsx` |
+| Career fields and transfer | `app/career/career.ts` (`claimedSeries`, `purchases`, transfer keys `cs`/`pu`, `careerStore.buy`, `changedBy: "import"`), `CAREER_SCHEMA` 2 |
+| Foil Sheet adapter | `app/collection/foil-sheet-adapter.ts` (reads `wallet["foil-sheet"]`; the only file to change when the platform economy lands) |
+| Pack Counter and reveal | `app/collection/pack-counter.tsx`, `app/collection/paper-bag.tsx`, `app/collection/pack-reveal.ts`, `app/collection/pack-ceremony.tsx` (beats 0 to 6), `app/collection/series-certificates.tsx` |
+| Celebration outside a pack | `app/collection/series-celebration.ts` (device record, hold while a ceremony is open), `app/collection/series-celebration-host.tsx` (mounted once in `app/shell/companion-app.tsx`) |
+| Filed / unfiled | `app/collection/collection.ts` (`look`), `app/collection/ownership-mark.tsx`, `app/collection/ownership-look.css`, `app/collection/collection-filter.ts`, `app/collection/ownership-filter-chips.tsx`, used by `app/cards/card-library.tsx`, `app/cards/printing-page.tsx`, `app/collection/series-binder.tsx` |
+| Moved off the Library | `app/collection-desk.tsx` (Today's filing, Starter Kit banner), Open Dojo in `app/shell/settings-page.tsx`; `app/library-tabs.ts` deleted |
+| Derived rewards | `app/collection/series-progress.ts`, `app/forge/workshop.ts` (series Gold Stars), `app/collection/cosmetics.ts` + `content/cosmetics.json` (series and printing titles) |
+| Collection score | `app/career/career-summary.ts`, the Field Agent card (`app/career/career-ui.tsx`), the Collection heading |
+| Tests | `tests/collection/collection-packs.test.mjs` (20 tests), plus updates in `tests/career/career.test.mjs`, `tests/collection/packs-data.test.mjs` |
 
 **Notes and small calls made while building**
 

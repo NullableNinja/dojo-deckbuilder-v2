@@ -9,7 +9,7 @@ user to be able to step into the battle at any time and take over… switch to a
 take over… let them choose a 'style of play'"), the lead engineer's defaults of the same day, and decisions 133, 145, 147,
 148, 182, 185, 187, 209, 225 and 232 in `docs/owner-decisions.md`.
 
-Scope: auto battle and take over **on the real mat** (`app/quick-duel-table.tsx` and its phone, tablet and desktop
+Scope: auto battle and take over **on the real mat** (`app/mat/match-table.tsx` and its phone, tablet and desktop
 layouts), as a capability any mode switches on through its launch request. Story Mode v2's board, saves and accounts,
 mode unlocks, the Forge and the card programs belong to other teams; this plan touches none of their files
 (`app/story-*`, storage adapters, unlock gating, `app/card-forge*`, `content/editions`). Story Mode v2 gets the feature
@@ -120,7 +120,7 @@ dialog, and the Take over bar takes the place of the action buttons under the ha
 
 ### 2.1 Bot policies and their knobs
 
-- **`engine/difficulty.mjs`** is the one bot. `difficultyPolicy(level)` builds a policy
+- **`engine/bots/difficulty.mjs`** is the one bot. `difficultyPolicy(level)` builds a policy
   `{ chooseAction(game, legal), chooseChoice(game, pending) }` from a profile: `student`, `certified`, `master`.
   Profile fields: `skipDefenseChance`, `reactionChance`, `shuffledAttacks`, `readsOpponent`, `peeksAtHand` (Master only,
   decision 48), `defenseStyle` ("biggest" | "efficient"), `market` ("sticker-price" | "balanced" | "planned" |
@@ -134,8 +134,8 @@ dialog, and the Take over bar takes the place of the action buttons under the ha
   the RNG**. A probe on Dec 11 wrapped Certified and Master policies on both printings (24 full matches) and checked
   `game.rng.state` before and after every call: it never moved. A policy's choice is therefore a pure function of the
   table, its profile and the salt.
-- **`engine/bots.mjs`** holds the older `cardScore` weights (`aggression`, `economy`, `fortress`, `balanced`), still used by
-  the "power" and "guard" markets. `engine/policies.mjs` has `baselinePolicy` (the engine's default action) and
+- **`engine/bots/bots.mjs`** holds the older `cardScore` weights (`aggression`, `economy`, `fortress`, `balanced`), still used by
+  the "power" and "guard" markets. `engine/bots/policies.mjs` has `baselinePolicy` (the engine's default action) and
   `randomLegalPolicy`.
 - **Speed of a whole match on auto** (probe, this container, median / worst of 6 matches): First Printing Certified 35 /
   44 ms, Master 69 / 110 ms; Second Printing Certified 82 / 138 ms, Master 200 / 362 ms. A phone is several times
@@ -143,39 +143,39 @@ dialog, and the Take over bar takes the place of the action buttons under the ha
 
 ### 2.2 How the Corporate Ladder and the Quarterly Review run bots
 
-- **Corporate Ladder** (`app/field-test-page.tsx` `autoBattle`): a fresh `EngineSession` with `humanSeats: []` and a
+- **Corporate Ladder** (`app/ladder/ladder-page.tsx` `autoBattle`): a fresh `EngineSession` with `humanSeats: []` and a
   `seatPolicy(mine, theirs)` wrapper (your agent at Master, the opponent at the floor's difficulty) plays the whole bout
   synchronously in a blink, taking an HP snapshot per `stepBots(200)` step. The bout is filed at once (run, Personnel,
-  career receipt with `auto: true`, Forge ledger), then `app/bout-reel.ts` turns the event log into beats that
-  `app/bout-reel-dialog.tsx` animates (2× speed, Skip, Escape; reduced motion honoured; "Watch auto-battles play out"
+  career receipt with `auto: true`, Forge ledger), then `app/mat/bout-reel.ts` turns the event log into beats that
+  `app/mat/bout-reel-dialog.tsx` animates (2× speed, Skip, Escape; reduced motion honoured; "Watch auto-battles play out"
   can turn it off). "Fight it yourself" queues the same seeded bout onto the mat instead.
-- **Quarterly Review** (`app/quarterly-coaching.ts` `CoachedBout`): the same seat wrapper, with your seat on
+- **Quarterly Review** (`app/today/quarterly-coaching.ts` `CoachedBout`): the same seat wrapper, with your seat on
   `coachedPolicy("master", plan.habits)`. At rounds 3, 5, 7 and 9 it stops for a coaching call and swaps your policy
   (`coach(planId)`); the week's seed plus the calls decide the bout. Plans are data in `content/quarterly-review.json`.
   This is the precedent for this plan: **a switch of policy for one seat in the middle of a match, replayable from the
   seed and the switches.**
-- **Instant Replay** (`app/replay-reel.ts`) builds the reel from the engine's replay of a saved match: the "Watch it
+- **Instant Replay** (`app/replay/replay-reel.ts`) builds the reel from the engine's replay of a saved match: the "Watch it
   back" button in §1 reuses it.
 
 ### 2.3 How the mat drives the human seat
 
-- `app/playtest.tsx` hosts the mat: `takeLaunch()` (from `app/launch-queue.ts`) or a saved duel (`"resume"`) becomes
+- `app/play/play-setup.tsx` hosts the mat: `takeLaunch()` (from `app/play/launch-queue.ts`) or a saved duel (`"resume"`) becomes
   `<QuickDuelMat start=…>`.
-- `QuickDuelMat` (`app/quick-duel-table.tsx`) builds the `EngineSession` with `humanSeats: [0]` and saves
+- `QuickDuelMat` (`app/mat/match-table.tsx`) builds the `EngineSession` with `humanSeats: [0]` and saves
   `session.save()` to localStorage (`ENGINE_DUEL_STORAGE_KEY`) after every move; it clears the save when the match ends
   or on **Leave the mat** (which abandons the match).
 - `QuickDuelTable` reads `session.legalFor(HUMAN)` and the pending choice, and the human acts through `act(action)` and
   `choose(optionId)`. The computer moves in one `useEffect`: when the human is not to act, a `setTimeout` of
   `max(650 ms, the beat on screen + BEAT_GAP_MS 250)` (150 ms with reduced motion) calls `session.stepBots()`, which
   stops at each visible beat. A friend's standing orders (`autoChoice`, postcards) answer that friend's windows.
-- Layouts: `app/phone-mat.tsx` (top bar `pm-top`, HUDs, arena, hand fan, `PhoneDock` "Next legal action" in the thumb
-  zone), the tablet portrait layout in `app/tablet-mat.css` (decision 244), and the desktop mat in
-  `quick-duel-table.tsx`. `app/mat-view.ts` turns engine state into phase words, the latest exchange and
+- Layouts: `app/mat/phone-mat.tsx` (top bar `pm-top`, HUDs, arena, hand fan, `PhoneDock` "Next legal action" in the thumb
+  zone), the tablet portrait layout in `app/mat/tablet-mat.css` (decision 244), and the desktop mat in
+  `quick-duel-table.tsx`. `app/mat/mat-view.ts` turns engine state into phase words, the latest exchange and
   `fightLog(game, human)`.
 
 ### 2.4 Where a seat's choices enter the engine session
 
-`app/engine-session.ts` `EngineSession`:
+`app/mat/engine-session.ts` `EngineSession`:
 
 - `setup.humanSeats` is fixed at construction; `isHuman(seat)` and `humanToAct()` read it.
 - `waitingOn()` names the seat the game waits on (the pending choice's player, else the active player outside Honor).
@@ -197,22 +197,22 @@ Foley's mute). So:
   screen locks (iOS freezes the page at once; Android Chrome soon after).
 - Navigating to another page unmounts the mat but keeps the localStorage save; `#play` resumes it on the next visit.
   A reload resumes it too. **Leave the mat** clears it.
-- A match that ends while its result panel is not yet open is noted for Story Mode only (`app/finished-bouts.ts`,
-  decision 232); its **Merit is recorded only when the payroll panel mounts** (`app/career-payroll.tsx` calls
+- A match that ends while its result panel is not yet open is noted for Story Mode only (`app/result/finished-bouts.ts`,
+  decision 232); its **Merit is recorded only when the payroll panel mounts** (`app/career/career-payroll.tsx` calls
   `recordSessionResult`). A tab closed between the K.O. and the payroll loses that match's pay today. This plan fixes
   that as a side effect (§3.7).
 
 ### 2.6 How results and pay are filed
 
-- `app/match-events.ts`: the event registry (label, `pays`, `shared`, `banter`, `returnTo`).
+- `app/result/match-events.ts`: the event registry (label, `pays`, `shared`, `banter`, `returnTo`).
 - At match end the mat notes the bout (`noteFinishedBout`) and files Personnel (`recordPersonnel`). The rest is filed by
   React components on the result certificate: the payroll (`recordSessionResult` and `recordForgeMatch` in
-  `app/career-payroll.tsx`) and each kind's verdict (`app/match-verdicts.tsx`: `DailyReceipt` files the Daily Bout
+  `app/career/career-payroll.tsx`) and each kind's verdict (`app/result/match-verdicts.tsx`: `DailyReceipt` files the Daily Bout
   score, `FieldTestVerdict` the Ladder bout, `CaseVerdict`, `JobVerdict`, `ExamVerdict`, `QuarterlyVerdict`,
   `StoryVerdict`, and `StoryModeVerdict`; Story Mode's board also files noted bouts on its next visit).
-- `app/career-match.ts` `matchReceipt(session, { auto })` builds the receipt: `auto` files on the `auto-battle` table
+- `app/career/career-match.ts` `matchReceipt(session, { auto })` builds the receipt: `auto` files on the `auto-battle` table
   (`content/packs.json`: `meritShare` 0.6, `bonuses: false`, `dailyMeritCap` 750, merit only) and stamps no cards;
-  otherwise `vs-bots` with `played` from the seat's decisions. `engine/collection.mjs` `applyMatchResult` applies table
+  otherwise `vs-bots` with `played` from the seat's decisions. `engine/economy/collection.mjs` `applyMatchResult` applies table
   share, bonuses, caps and tickets.
 
 ---
@@ -239,7 +239,7 @@ share:
   A choice the seat answers as its own turn opens, before its first action (a Second Printing upkeep program), is that
   turn's (review, Dec 11: it had been counted with the turn before, so handing over as a turn opened charged both).
 
-`EngineSession` (`app/engine-session.ts`) changes:
+`EngineSession` (`app/mat/engine-session.ts`) changes:
 
 - `controllerOf(seat)`, `setController(seat, controller)` (appends to the log; a no-op if unchanged; refused for a seat
   the setup does not allow Auto on, §3.9).
@@ -281,7 +281,7 @@ Styles live in **`content/auto-styles.json`**:
 
 ```json
 {
-  "$comment": "Auto battle styles (docs/auto-battle-plan.md §3.3). Each style is a game plan for coachedPolicy: habits only, read from printed card data, validated by engine/difficulty.mjs GAME_PLAN_HABITS. Never a card or fighter ID.",
+  "$comment": "Auto battle styles (docs/auto-battle-plan.md §3.3). Each style is a game plan for coachedPolicy: habits only, read from printed card data, validated by engine/bots/difficulty.mjs GAME_PLAN_HABITS. Never a card or fighter ID.",
   "base": "master",
   "peeksAtHand": false,
   "default": "balanced",
@@ -308,7 +308,7 @@ a sixth is a data change.
 Defenses and Reactions by simulation, so habits that only changed Certified's rules would vanish under it; the
 `evaluation` weights carry the style into the look-ahead's scoring of the table instead.
 
-**New habits** (added to `GAME_PLAN_HABITS` in `engine/difficulty.mjs` with strict validators; all read printed stats,
+**New habits** (added to `GAME_PLAN_HABITS` in `engine/bots/difficulty.mjs` with strict validators; all read printed stats,
 subtypes and structured effects only; the Quarterly Review's coaching plans can use them too):
 
 | Habit | Values | What it changes |
@@ -335,7 +335,7 @@ existing Certified, Master and Quarterly Review games do not move.
 
 ### 3.4 Measuring the styles
 
-A seeded report, **`scripts/auto-styles-report.mjs`** (`npm run auto:styles`), plays each style in seat 0 against the
+A seeded report, **`scripts/measure/auto-styles-report.mjs`** (`npm run auto:styles`), plays each style in seat 0 against the
 same opponents (Student, Certified and Master, each fighter pair from a fixed list, 60 seeds per cell, both printings,
 the default Quick Duel table with Tempo, Locations and the balanced Market) and prints one row per style and printing:
 
@@ -374,7 +374,7 @@ the default Quick Duel table with Tempo, Locations and the balanced Market) and 
   Certified) and 1.07 (vs Master) over 60 seeds. In the First Printing Balanced learns a Combo in under 0.05 games in
   1; Combo-hunter learns two in every game.
 
-**Acceptance as tuned** (checked by the report and summarised in its last lines; `tests/auto-styles.test.mjs` runs a
+**Acceptance as tuned** (checked by the report and summarised in its last lines; `tests/mat/auto-styles.test.mjs` runs a
 12-seed version that asks for each direction, so a later bot change cannot quietly flatten the styles):
 
 | Style | Its signature against Balanced, same seeds, each printing |
@@ -467,7 +467,7 @@ so the cost of `peeksAtHand: false` is on record.
 > finishes at once. It plays on in a floating bout-reel pop-up above every page, and its result waits there instead of
 > under the header. The hidden-tab and closed-app finish below is unchanged.
 
-**One runner, framework-free: `app/auto-runner.ts`.** `finishUnattended(saved)` restores a saved session, checks that
+**One runner, framework-free: `app/mat/auto-runner.ts`.** `finishUnattended(saved)` restores a saved session, checks that
 every owned seat is on Auto, calls `runToEnd()`, and passes the finished session to `fileFinishedMatch` (below). It
 returns the finished save and what was filed.
 
@@ -486,7 +486,7 @@ returns the finished save and what was filed.
    `finishUnattended` before anything renders the mat, files the result, clears the save and shows the card. A save on
    Auto that was **not** unattended (a reload while watching) resumes on the mat, still on Auto.
 
-**Filing in one place: `app/match-filing.ts`.** `fileFinishedMatch(session)` runs the moment a match ends, on the mat
+**Filing in one place: `app/result/match-filing.ts`.** `fileFinishedMatch(session)` runs the moment a match ends, on the mat
 or in the runner, and is idempotent by result id (`matchId:decisions`):
 
 - the career receipt (`recordSessionResult`, with the turn split of §3.8) and the Forge ledger;
@@ -495,7 +495,7 @@ or in the runner, and is idempotent by result id (`matchId:decisions`):
   with `assisted`), the Corporate Ladder bout (`recordBout`), the Case File, the Job Board contract. Story Mode kinds
   need nothing more: their board already files noted bouts on its next visit (decision 232; no `app/story-*` change).
 
-The verdict components on the result certificate (`app/match-verdicts.tsx`) and the payroll panel read what was filed
+The verdict components on the result certificate (`app/result/match-verdicts.tsx`) and the payroll panel read what was filed
 instead of filing on mount. This also closes the gap in §2.5: today Merit is recorded only when the payroll panel
 mounts; from now on it is recorded when the match ends.
 
@@ -504,7 +504,7 @@ mounts; from now on it is recorded when the match ends.
 under the header (the same lane as toasts, decision 191) on whatever page you are on, until you open or dismiss it.
 On the mat it sits over the arena before the K.O. moment. **See the result** opens the result certificate from the
 finished save (the payroll shows what was filed); for a mode with a home (`returnTo`, e.g. Story Mode's board) the
-certificate's button leads there as today. **Watch it back** opens the bout reel built by `app/replay-reel.ts`.
+certificate's button leads there as today. **Watch it back** opens the bout reel built by `app/replay/replay-reel.ts`.
 
 ### 3.8 The Merit split and the assisted mark
 
@@ -513,7 +513,7 @@ certificate's button leads there as today. **Watch it back** opens the bout reel
 - `matchReceipt` adds `control: { turns, autoTurns }` to the receipt (absent when every turn was the person's). A
   receipt with control files on the usual `vs-bots` table; the old `auto` flag stays for the Ladder's blink
   auto-battle.
-- `content/packs.json` gains `earnRules.autoPlay: { "allAutoMeritShare": 0.75 }`. In `engine/collection.mjs`
+- `content/packs.json` gains `earnRules.autoPlay: { "allAutoMeritShare": 0.75 }`. In `engine/economy/collection.mjs`
   `applyMatchResult`, every Merit line is multiplied by `allAutoMeritShare + (1 − allAutoMeritShare) × selfShare`, and
   the payroll gets an `auto-share` line carrying the turns and the rate for the receipt. No daily cap.
 - **Bonuses** (first win of the day, every third win, Belt promotions, the Master win) stay on and are scaled the same
@@ -530,9 +530,9 @@ resumed save knows it (the engine never reads it, like `event` and `career`). In
 
 1. **Seats.** Never when more than one seat belongs to a person, or the launch is between friends (`friends` meta:
    pass-and-play, postcards, online). Never for a seat a person does not own.
-2. **Event kind.** `app/match-events.ts` gains `auto?: false` per kind: set for `kata`, `exam` and `orientation`.
+2. **Event kind.** `app/result/match-events.ts` gains `auto?: false` per kind: set for `kata`, `exam` and `orientation`.
    Every other kind, and an ordinary match, allows it.
-3. **The launch request.** `LaunchRequest` (`app/launch-queue.ts`) and `QuickDuelStart` gain
+3. **The launch request.** `LaunchRequest` (`app/play/launch-queue.ts`) and `QuickDuelStart` gain
    `auto?: { offer?: boolean; start?: { style?: string } }`. `offer: false` hides Auto for that bout (a mode that needs
    the player, such as a future story bout that is a lesson). `start` begins the bout with the owned seat on Auto, in the
    given style or the player's default: Story Mode v2's "Watch" button sends `auto: { start: {} }`; its "Take over"
@@ -543,16 +543,16 @@ Story Mode v2 needs no change on the mat side: it queues its bout with `auto` as
 
 ### 3.10 The mat (phone first)
 
-- **Phone** (`app/phone-mat.tsx`, `app/phone-mat.css`): the AUTO button in `pm-top` (44 × 44 px minimum; text label,
+- **Phone** (`app/mat/phone-mat.tsx`, `app/mat/phone-mat.css`): the AUTO button in `pm-top` (44 × 44 px minimum; text label,
   not an icon alone); the style sheet as a bottom sheet through `useModalDialog`, a radio group of five style cards,
   **Start Auto** in ember; under Auto, `PhoneDock` renders the Take over bar instead of the action buttons: ink-blue tape
   (`AUTO · STYLE`), **Take over** in ember, the 1× / 2× / 4× segmented control and **Skip to result** as ghost paper
   buttons, each at least 44 px. The hand fan stays, dimmed and not playable (cards can still be inspected). The Leave
   sheet and the "finished" card use the same paper sheet and card primitives.
-- **Tablet** (`app/tablet-mat.css`): the same bar in the hand strip; the hand is always visible there (decision 244).
-- **Desktop** (`app/quick-duel-table.tsx`): the AUTO button beside the sound toggle in the mat toolbar; the style sheet
+- **Tablet** (`app/mat/tablet-mat.css`): the same bar in the hand strip; the hand is always visible there (decision 244).
+- **Desktop** (`app/mat/match-table.tsx`): the AUTO button beside the sound toggle in the mat toolbar; the style sheet
   as a centred dialog; the Take over bar where the action buttons sit.
-- **Themes:** new colours are tokens in `app/globals.css` with light and dark values designed together (the tape, the
+- **Themes:** new colours are tokens in `app/ui/globals.css` with light and dark values designed together (the tape, the
   dimmed hand, the Assisted stamp). Auto is ink-blue structure with an ember action; never green (guard semantics only).
 - Checked at 390 × 844, 360 × 780 and 430 × 932, tablet portrait and 1360 × 900, light and dark, with no horizontal
   overflow, screenshots for each step under the workflow's `auto-shots/<step>/`.
@@ -584,13 +584,13 @@ Story Mode v2 needs no change on the mat side: it queues its bout with `auto` as
 
 ### 3.13 Tests
 
-- `tests/seat-control.test.mjs`: the controller log; switching at any decision; mid-window switches; the determinism
+- `tests/engine/seat-control.test.mjs`: the controller log; switching at any decision; mid-window switches; the determinism
   tests of §3.2; save / restore round trips with switches; `runToEnd`.
-- `tests/auto-styles.test.mjs`: the data file validates; every habit default reproduces today's policy (fingerprint and
+- `tests/mat/auto-styles.test.mjs`: the data file validates; every habit default reproduces today's policy (fingerprint and
   Master digests unchanged); the 12-seed signature checks of §3.4.
-- `tests/auto-pay.test.mjs`: the share line (0, ¼, ½, 1 of turns), bonuses scaled, tickets at ≥ half, stamps only for
+- `tests/mat/auto-pay.test.mjs`: the share line (0, ¼, ½, 1 of turns), bonuses scaled, tickets at ≥ half, stamps only for
   a person's plays, the Daily Bout's `assisted`.
-- `tests/auto-runner.test.mjs`: an unattended save finishes and files once (again after a "reload"), a watched Auto save
+- `tests/mat/auto-runner.test.mjs`: an unattended save finishes and files once (again after a "reload"), a watched Auto save
   resumes, the finished card's record.
 - `tests/match-events` additions: who may have Auto (seats, kinds, launch narrowing).
 - Browser checks with Playwright per §3.10, including switching to Auto mid-window, Take over both ways, Skip, a hidden
@@ -605,13 +605,13 @@ Each step ends with `npm test` and `npm run build` green, a commit, and (for ste
 
 1. **Seat controllers.** `engine/seat-control.mjs`; `EngineSession` controllers, paced `stepBots`, `runToEnd`, the
    control log in saves; the determinism tests. No UI.
-2. **Styles.** The new habits in `engine/difficulty.mjs` (defaults unchanged, fingerprints unchanged),
-   `content/auto-styles.json`, `scripts/auto-styles-report.mjs`; tune the weights until every acceptance row in §3.4
+2. **Styles.** The new habits in `engine/bots/difficulty.mjs` (defaults unchanged, fingerprints unchanged),
+   `content/auto-styles.json`, `scripts/measure/auto-styles-report.mjs`; tune the weights until every acceptance row in §3.4
    passes; record the final table in this file.
 3. **The mat: Auto, styles, Take over, speed, Skip.** Phone first, then tablet and desktop; accessibility; both themes.
    Launch-request and registry opt-in (§3.9).
-4. **Filing at match end and background play.** `app/match-filing.ts` with the per-kind pure filers (verdicts and the
-   payroll read instead of filing); `app/auto-runner.ts`; visibility handling, the Leave sheet, boot-time finishing, the
+4. **Filing at match end and background play.** `app/result/match-filing.ts` with the per-kind pure filers (verdicts and the
+   payroll read instead of filing); `app/mat/auto-runner.ts`; visibility handling, the Leave sheet, boot-time finishing, the
    finished card.
 5. **Pay.** The receipt's control split, `earnRules.autoPlay`, the payroll line, card stamps, the Daily Bout's Assisted
    mark.
@@ -627,42 +627,42 @@ Each step ends with `npm test` and `npm run build` green, a commit, and (for ste
   { offer })` and `MATCH_EVENTS[kind].auto: false` (Kata Problems, The Fundamentals, Orientation Day) decide who may
   hand a seat to Auto; `setup.auto.allowed` can only narrow it. The mat already lets a seat on Auto play at the
   computer's pace, because the session no longer waits on a seat a person is not playing.
-- **Step 2, styles.** The habits above in `engine/difficulty.mjs`, `content/auto-styles.json` (loaded and checked by
-  `app/auto-styles.ts`), `scripts/auto-styles-report.mjs` (`npm run auto:styles`), the tuned table above.
-- **Step 4, engine side.** `app/match-filing.ts` `fileFinishedMatch` (career receipt with its split, Forge ledger, the
+- **Step 2, styles.** The habits above in `engine/bots/difficulty.mjs`, `content/auto-styles.json` (loaded and checked by
+  `app/mat/auto-styles.ts`), `scripts/measure/auto-styles-report.mjs` (`npm run auto:styles`), the tuned table above.
+- **Step 4, engine side.** `app/result/match-filing.ts` `fileFinishedMatch` (career receipt with its split, Forge ledger, the
   noted bout, Personnel, the Daily Bout score with `assisted`), idempotent by result id in memory and in storage;
-  `app/auto-runner.ts` (`finishUnattended`, `finishSavedDuel` for boot and return, `markUnattended`, the finished-away
+  `app/mat/auto-runner.ts` (`finishUnattended`, `finishSavedDuel` for boot and return, `markUnattended`, the finished-away
   record, `AwayClock` with the 3-second grace). Not yet wired into the mat or the app shell, and the verdicts and the
   payroll still file on mount (all idempotent); the per-kind filers for the Ladder, Case Files and Job Board, and the
   verdicts reading instead of filing, come with the UI side of step 4.
 - **Step 5, pay.** `MatchReceipt.control`, `earnRules.autoPlay` (`allAutoMeritShare` 0.75, `ticketsNeedSelfShare` 0.5,
-  in `content/packs.json` and its schema), `autoPlayShare` in `engine/collection.mjs` (every line, bonuses included,
+  in `content/packs.json` and its schema), `autoPlayShare` in `engine/economy/collection.mjs` (every line, bonuses included,
   scaled; the `auto-share` payroll line; the split kept on the stored receipt), card stamps only for a person's plays,
   the payroll's line label, and `DailyResult.assisted` (set from the mat's verdict and the filing; the share text says
   "Assisted"). The Assisted stamp on the Daily Bout board is UI and comes with step 3.
-- **Tests:** `tests/seat-control.test.mjs`, `tests/auto-styles.test.mjs`, `tests/auto-pay.test.mjs`,
-  `tests/auto-runner.test.mjs`.
-- **Step 3, the mat, and the UI side of step 4.** `app/auto-battle-controls.ts` (the mat's one door to the seat
-  controllers, pace and speed, the fight log's Auto marks), `app/auto-battle-ui.tsx` (`useAutoSeat`, the AUTO button,
+- **Tests:** `tests/engine/seat-control.test.mjs`, `tests/mat/auto-styles.test.mjs`, `tests/mat/auto-pay.test.mjs`,
+  `tests/mat/auto-runner.test.mjs`.
+- **Step 3, the mat, and the UI side of step 4.** `app/mat/auto-battle-controls.ts` (the mat's one door to the seat
+  controllers, pace and speed, the fight log's Auto marks), `app/mat/auto-battle-ui.tsx` (`useAutoSeat`, the AUTO button,
   the style sheet with its "leave" purpose, the Take over bar and choice, `LeaveMatSheet`), placed by
-  `app/phone-mat.tsx` and `app/quick-duel-table.tsx` on the phone, tablet and desktop mats. `app/mat-session.ts` builds
+  `app/mat/phone-mat.tsx` and `app/mat/match-table.tsx` on the phone, tablet and desktop mats. `app/mat/mat-session.ts` builds
   a launch's session: `auto.offer: false` is stored as `setup.auto.allowed: false`; `auto.start` hands the seat to Auto
   before the first bell in the given style or the player's last one. Every launcher sends its choice
-  (`OFFERS_AUTO` / `NEEDS_THE_PLAYER` in `app/launch-queue.ts`): the Daily Bout, the Corporate Ladder, the Job Board,
+  (`OFFERS_AUTO` / `NEEDS_THE_PLAYER` in `app/play/launch-queue.ts`): the Daily Bout, the Corporate Ladder, the Job Board,
   the Weekly Incident, Personnel sparring and Case Files offer Auto; Kata Problems, The Fundamentals and Orientation Day
   do not. Story Mode v2 sends `auto: { start: {} }` for "Watch" from its own files.
 - **Filing at match end.** The mat calls `fileFinishedMatch` in the effect that runs when the match has a winner
   (`{ pays: false }` for a puzzle mat with no result screen); the payroll slip, the Daily Bout receipt and the Ladder,
-  Case File and Job Board verdicts show what was filed (`app/match-kind-filers.ts` holds those three kinds' own
+  Case File and Job Board verdicts show what was filed (`app/result/match-kind-filers.ts` holds those three kinds' own
   filing). The Forge Five's record is kept with the filing so the receipt still shows a forged card's stamps.
 - **Background play on screen.** "Leave the mat" asks: Hand it to Auto and go (the style sheet, then Auto finishes and
   files the bout and the card waits on Play), Keep it for later (the save waits; Play resumes it), Abandon. Leaving the
   mat any other way with Auto holding the seat hands it over the same way. A save left to Auto is finished at boot by
   the app shell on any page but Play (`AutoFinishedLane`, which loads the runner only then), and on Play by the mat,
-  which opens on the card. The card (`app/auto-finished-card.tsx`, `app/auto-finished.ts`) shows the result, the round,
+  which opens on the card. The card (`app/mat/auto-finished-card.tsx`, `app/mat/auto-finished.ts`) shows the result, the round,
   HP left, the Merit paid and the split, with See the result (the certificate from the finished save) and Watch it back
-  (the bout reel, `app/auto-reel.tsx`, one-on-one bouts).
-- **Merit split words** in `app/merit-split.ts` ("81%", "87.5%"): the payroll's line, the certificate's split line and
+  (the bout reel, `app/mat/auto-reel.tsx`, one-on-one bouts).
+- **Merit split words** in `app/result/merit-split.ts` ("81%", "87.5%"): the payroll's line, the certificate's split line and
   the card. The Daily Bout board stamps an assisted score **Assisted** (ink on paper) beside the score, on the receipt
   and in the 14-day calendar.
 - **Polish:** no Inspect tab on Auto's pick (an Auto tab instead), a clearer dim on the hand (`--pf-auto-hand-opacity`),

@@ -421,7 +421,7 @@ on, or the curve silently becomes about 67 hours (A5).
 - **Grade stack** (equipped Specialty + both signature deltas, measured together, 4,000 seeds a printing) ≤ **+3.5**
   as a point estimate. Each signature alone ≤ +1.0 (target ≤ +0.5). Each Specialty ≤ +2.9.
 - **Whole seat** (Field Commendation + at most one refined card + Grades) ≤ **+9.5**, enforced in
-  `tests/fighter-upgrades.test.mjs`. Today's worst measured stack is +5.9 / +5.5. **Conditioning Specialty plus the
+  `tests/career/fighter-upgrades.test.mjs`. Today's worst measured stack is +5.9 / +5.5. **Conditioning Specialty plus the
   Conditioning commendation** (+2 HP, about +6.4) is allowed inside the seat cap. It's the one stack that test watches
   most closely (A11).
 - **Pace:** G8 needs about 95 matches with one fighter, about 12 hours by hand. A 30-minute-a-day player who sticks to
@@ -495,11 +495,11 @@ more than covers the full stack (−3.6 net).
 | `seatUpgrades.grade: { specialty: effect, moves: { guard, super } }` | `engine/seat-upgrades.mjs`, `table-options.mjs` | deals as today (golden digests unchanged) |
 | Specialty effects (`maxHp`, `firstAttackPower`, `firstDefenseGuard`, `firstRoundSpeed`) | generic effect kinds, closed list | |
 | Signature = Standard Issue program + one rider from the effect-program vocabulary | `signature-moves.json` | a rider the vocabulary can't express is refused and rewritten, never given a resolver |
-| Habits `stance`, `tagOut`, `momentumUse`, `guardFrom` | `engine/difficulty.mjs` | today's bots |
+| Habits `stance`, `tagOut`, `momentumUse`, `guardFrom` | `engine/bots/difficulty.mjs` | today's bots |
 | `openingLocation: { catalogId, pinned }` | `table-options.mjs`, Location deal | deals as today |
-| `learnedCombos.favoured: [catalogId]` | `engine/learned-combos.mjs` | draft as today |
+| `learnedCombos.favoured: [catalogId]` | `engine/combos/learned-combos.mjs` | draft as today |
 | `zoneDefense` (weak zones, later, rule change) | canonical JSON + resolver | |
-| Overtime, Standing Orders, Timesheet, PTO, reports | app modules, pure and headless: `app/timesheet.ts`, `app/away.ts`, `app/ladder-orders.ts`, `app/overtime.ts`, `app/grades.ts` | |
+| Overtime, Standing Orders, Timesheet, PTO, reports | app modules, pure and headless: `app/timesheet.ts`, `app/career/away.ts`, `app/ladder/ladder-orders.ts`, `app/overtime.ts`, `app/grades.ts` | |
 
 **Data files:** `content/packs.json` (`earnRules.timesheet`, `paidTimeOff`, `autoPlay`); `content/away.json`;
 `content/field-test.json` (`autoContinue`, `recommendedGrade`, `rivalStops`); `content/auto-styles.json` (`stances`,

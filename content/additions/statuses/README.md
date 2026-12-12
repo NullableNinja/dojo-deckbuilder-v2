@@ -1,6 +1,6 @@
 # Statuses (drop-in proposals)
 
-**What goes here:** a proposal for a **new** status. A status is a rule the engine runs (`engine/status-service.mjs`),
+**What goes here:** a proposal for a **new** status. A status is a rule the engine runs (`engine/effects/status-service.mjs`),
 so a new one always waits for the engine team; this folder makes the proposal checkable and visible instead of a note
 in a chat.
 

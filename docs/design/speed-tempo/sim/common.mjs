@@ -5,8 +5,8 @@ import { readFileSync } from "node:fs";
 const SRC = process.env.SPEED_SRC ? new URL(`file://${process.env.SPEED_SRC.replace(/\/?$/, "/")}`) : new URL("../src/", import.meta.url);
 const { loadGameData } = await import(new URL("engine/rules-loader.mjs", SRC));
 const { createModeGame } = await import(new URL("engine/game-factory.mjs", SRC));
-const { createSecondPrintingData, SecondPrintingGame } = await import(new URL("engine/second-printing-game.mjs", SRC));
-const { difficultyPolicy } = await import(new URL("engine/difficulty.mjs", SRC));
+const { createSecondPrintingData, SecondPrintingGame } = await import(new URL("engine/game.mjs", SRC));
+const { difficultyPolicy } = await import(new URL("engine/bots/difficulty.mjs", SRC));
 const readJson = (path) => JSON.parse(readFileSync(new URL(path, SRC), "utf8"));
 
 export async function printingTable(printing) {

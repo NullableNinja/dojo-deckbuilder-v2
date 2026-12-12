@@ -100,7 +100,7 @@ export function resolveTableOptions(definition, requested = {}, edition = DEFAUL
     balancedMarket: resolveBoolean(declared, "balancedMarket", requested?.balancedMarket),
     houseRules: resolveHouseRules(definition, requested?.houseRules ?? declared.get("houseRules")?.default ?? [], edition),
   };
-  // Balanced Market price caps are recorded only at a table that keeps the older fixed caps (engine/market-guarantees.mjs).
+  // Balanced Market price caps are recorded only at a table that keeps the older fixed caps (engine/economy/market-guarantees.mjs).
   const balancedMarketCaps = resolveChoice(declared, "balancedMarketCaps", requested?.balancedMarketCaps);
   if (balancedMarketCaps) options.balancedMarketCaps = balancedMarketCaps;
   // Combo learning (Second Printing) is recorded only at a table that keeps it off (set up before table revision 4).
