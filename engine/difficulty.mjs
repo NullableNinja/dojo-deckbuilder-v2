@@ -25,7 +25,9 @@ import { attackPower, cardScore, cost, focus, guard } from "./bots.mjs";
 import { HEADLESS_RESOLVER_ACTIONS } from "./core.mjs";
 import { cloneGame } from "./game-clone.mjs";
 
-export const DIFFICULTIES = ["student", "certified", "master"];
+import { DIFFICULTIES } from "./difficulty-levels.mjs";
+
+export { DIFFICULTIES };
 
 const PROFILES = {
   student: {
