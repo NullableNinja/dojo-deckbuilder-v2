@@ -1,9 +1,0 @@
-{
-  "catalogId": "DDB-ATK-CORE-068",
-  "file": "ddb-atk-core-068__art-v2.png",
-  "prompt": "Use case: precise-object-edit. Asset: transparent Paper-Fu illustration. Edit the supplied approved Turnstile Side Kick artwork with only two small prop additions. Preserve Alice's exact adult face and head/body scale, white-and-iris eyes, curly puff, restrained expression, teal/ivory gi, rust sash, side-kick and hand position. Preserve the turnstile, blank pass under her hand, paper dummy, shoe contact, existing ivory motion shapes and all geometry, materials, palette, soft heavy shadows and composition. Add one small closed blank cream express envelope clipped flat to the LEFT SIDE of the turnstile casing, away from her leg. Add one small brass-colored wooden bead resting at the base of the turnstile to suggest already-spent Tempo. Keep both props subtle. No words, letters, logos, clocks, numbered tokens, new people, extra limbs, scenery, added rectangular display mat or card/UI frame. Keep the background genuinely alpha-transparent. Do not redesign or beautify the character; preserve the approved source.",
-  "source": "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-b826d4d9-5996-462a-ada7-8147121ac366.png",
-  "reference": "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/attacks/art/068-art-v1.png",
-  "generator": "included image_gen reference edit",
-  "inspection": "Compared with approved original: Alice's adult face, eyes, curl silhouette, stance, kick, outfit, turnstile and dummy retained. Added only a small clipped blank envelope and spent brass-colored wooden bead. Strong folded-paper geometry and transparent surroundings match the style lock."
-}

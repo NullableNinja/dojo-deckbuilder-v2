@@ -1,6 +1,6 @@
 // The ten Second Printing statuses (combat v3), as a small deterministic service over plain data.
 //
-// The rules come from redesign/combat-v3/authoring-contract.json, copied into the edition pack as
+// The rules come from content/editions/second-printing/source/authoring-contract.json, copied into the edition pack as
 // content/editions/second-printing/statuses.json (caps, aliases, rules text). Caps are data; what each status does
 // is written once here. The ledger is plain JSON so saves, replays and clones carry it unchanged.
 //

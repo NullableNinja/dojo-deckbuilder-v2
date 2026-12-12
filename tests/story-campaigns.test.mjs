@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { loadStoryCampaigns, loadStorySpeakers, storyCampaignProblems } from "../scripts/story-campaigns.mjs";
 
-const source = "redesign/reference-inputs/2026-12-05/personnel-v7";
+const source = "content/living-dojo/source/personnel-v7";
 const roster = JSON.parse(readFileSync(`${source}/roster.json`, "utf8"));
 const supporting = JSON.parse(readFileSync(`${source}/supporting-cast.json`, "utf8")).supportingCast;
 const contract = roster.runtimeContract ?? JSON.parse(readFileSync(`${source}/runtime-contract.json`, "utf8"));

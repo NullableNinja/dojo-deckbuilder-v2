@@ -1,4 +1,4 @@
-"""Web copies of the finished Second Printing artwork (redesign/artwork/*.png, 1536x1152) for the digital cards.
+"""Web copies of the finished Second Printing artwork (art-sources/second-printing/*.png, 1536x1152) for the digital cards.
 
 Writes app/assets/editions/second-printing/<catalog id, lower case>.webp at 640x480. Re-run after new art is
 published; unchanged sources are skipped. Presentation only: the engine never reads these files.
@@ -8,10 +8,10 @@ import json, os, sys
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SOURCE = os.path.join(ROOT, "redesign", "artwork")
+SOURCE = os.path.join(ROOT, "art-sources", "second-printing")
 TARGET = os.path.join(ROOT, "app", "assets", "editions", "second-printing")
 SIZE = (640, 480)
-CAST_SOURCE = os.path.join(ROOT, "redesign", "prototype", "art", "cast")
+CAST_SOURCE = os.path.join(ROOT, "art-sources", "cast")
 CAST_TARGET = os.path.join(ROOT, "app", "assets", "editions", "cast")
 CAST = {"alice": "alice-master-v1.png", "bob": "bob-master-v1.png", "dummy": "paper-dummy-master-v1.png", "form": "anonymous-form-master-v1.png"}
 

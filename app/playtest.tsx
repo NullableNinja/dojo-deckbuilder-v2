@@ -1,6 +1,6 @@
 import { boardFor, completedOn } from "./job-board";
 import { awayFighters, backIn } from "./job-dispatch";
-import { Suspense, useEffect, useRef, useState, type CSSProperties, type DragEvent } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { lazyWithRetry } from "./lazy-with-retry";
 import { MODE_META, type ModeMeta } from "./mode-card";
 import { ModeBoard, ReadyBar, SetupStep, plainModeName, type FormatCard, type SpecialCard } from "./play-stepper";
@@ -11,8 +11,6 @@ import { saveStorage } from "./save-store.ts";
 const QuickDuelMat = lazyWithRetry(() => import("./quick-duel-table.tsx"));
 const FriendMat = lazyWithRetry(() => import("./friend-table.tsx"));
 const KataMat = lazyWithRetry(() => import("./kata-mat.tsx"));
-import { artistUrl } from "./card-art";
-export { artistUrl, fighterIllustrationUrl } from "./card-art";
 import cardsJson from "./data/cards.json";
 import gameDefinitionJson from "./data/game-definition.json";
 import { clearLaunch, LAUNCH_EVENT, peekLaunch, takeLaunch } from "./launch-queue";
@@ -52,7 +50,6 @@ import { useForgeBinder } from "./forge-binder-store";
  * Play's setup (pick a game, a fighter, the rules) and the routing to the shared-engine mats: the Quick Duel / Tag
  * Team / Free-for-All / Boss mat (app/quick-duel-table.tsx), a friend's duel (app/friend-table.tsx) and a Kata
  * problem (app/kata-mat.tsx). Every match deals the Second Printing on the shared engine (engine/); no rules live here.
- * PlayCard is also the Training Mat's card (playground/main.jsx).
  */
 
 type CardEntry = {
@@ -112,47 +109,6 @@ function shuffle<T>(items: T[]) {
 }
 
 function cardFor(id: string) { return byId.get(id); }
-function cardType(card: CardEntry) { return String(card.details.Type ?? card.subtype ?? "").toLowerCase(); }
-function isAttack(card: CardEntry) { return cardType(card) === "attack" || card.subtype === "Attack" || card.catalogId.includes("-ATK-"); }
-function isDefense(card: CardEntry) { return cardType(card) === "defense" || card.subtype === "Defense" || card.catalogId.includes("-DEF-"); }
-function isKata(card: CardEntry) { return cardType(card) === "kata" || card.subtype === "Kata" || card.catalogId.includes("-KAT-"); }
-function isPermanent(card: CardEntry) { return ["Weapon", "Gear", "Defense Equipment"].includes(card.subtype); }
-
-function NativeCardArt({ card }: { card: CardEntry }) {
-  const glyph = isAttack(card) ? "✦" : isDefense(card) ? "◆" : isKata(card) ? "◎" : isPermanent(card) ? "▣" : card.cardType === "Combo" ? "∞" : "✺";
-  return <span className="native-card-art" aria-hidden="true">
-    <span className="native-card-ribbon">{card.subtype || card.cardType}</span>
-    <b>{glyph}</b>
-    <strong>{card.name}</strong>
-    <small>{(card.rulesText ?? "No additional effect.").slice(0, 112)}</small>
-    <em>DDB · CERTIFIED COPY</em>
-  </span>;
-}
-
-export function PlayCard({ card, selected, disabled, onClick, onInspect, handIndex, handTotal }: { card: CardEntry; selected?: boolean; disabled?: boolean; onClick?: () => void; onInspect: () => void; handIndex?: number; handTotal?: number }) {
-  const art = artistUrl(card);
-  const kind = isAttack(card) ? "attack" : isDefense(card) ? "defense" : isKata(card) ? "kata" : card.cardType.toLocaleLowerCase();
-  const canDrag = !disabled && Boolean(onClick);
-  const beginDrag = (event: DragEvent<HTMLElement>) => {
-    if (!canDrag) {
-      event.preventDefault();
-      return;
-    }
-    event.dataTransfer.effectAllowed = "move";
-    event.dataTransfer.setData("application/x-dojo-card", card.id);
-    event.dataTransfer.setData("text/plain", card.id);
-  };
-  const handStyle = handIndex === undefined ? undefined : { "--hand-index": handIndex, "--hand-total": handTotal ?? 1, "--hand-angle": `${(handIndex - ((handTotal ?? 1) - 1) / 2) * 5}deg`, "--hand-arc": (handIndex - ((handTotal ?? 1) - 1) / 2) ** 2 } as CSSProperties;
-  return <article className={`play-card play-card--${kind} ${selected ? "is-selected" : ""} ${disabled ? "is-disabled" : ""}`} style={handStyle} draggable={canDrag} onDragStart={beginDrag} data-card-id={card.id}>
-    <button className="play-card-main" disabled={disabled || !onClick} onClick={onClick} aria-label={`Use ${card.name}`}>
-      <span className="play-card-art-window">{art ? <img src={art} alt="" loading="lazy" decoding="async" /> : <NativeCardArt card={card} />}</span>
-      <span className="play-card-kind">{card.subtype || card.cardType}</span>
-      <span className="play-card-fallback"><b>{card.name}</b><small>{(card.rulesText ?? "No additional effect.").slice(0, 88)}</small><em>{card.catalogId}</em></span>
-      <span className="play-card-meta"><b>{card.fpCost ?? "—"}<small> COST</small></b><strong>{card.focusValue ?? "—"}<small> FOCUS</small></strong><em>{card.zone ?? "—"} · {card.timing ?? "—"}</em></span>
-    </button>
-    <button className="play-card-inspect" onClick={onInspect} aria-label={`Inspect ${card.name}`}>Inspect</button>
-  </article>;
-}
 
 function SetupView({ selectedId, setSelectedId, settings, setSettings, begin, mode, setMode, goTo }: { selectedId: string; setSelectedId: (id: string) => void; settings: HouseSettings; setSettings: (settings: HouseSettings) => void; begin: (options?: { fighterId?: string; mode?: GameModeId; team?: string[]; opponents?: number }) => void; mode: GameModeId; setMode: (mode: GameModeId) => void; goTo: (view: "rules" | "cards" | "quickstart") => void }) {
   const [query, setQuery] = useState("");

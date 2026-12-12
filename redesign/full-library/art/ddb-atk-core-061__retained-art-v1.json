@@ -1,9 +1,0 @@
-{
-  "catalogId": "DDB-ATK-CORE-061",
-  "file": "ddb-atk-core-061__retained-art-v1.png",
-  "prompt": "Retain the approved existing Inbox Blitz illustration after comparing the completed new effect. One punch resolves while exactly two separate blank envelope cards remain visibly reserved above the route; no extra strikes are shown.",
-  "source": "redesign/attacks/art/061-art-v1.png",
-  "reference": "redesign/attacks/art/061-art-v1.png",
-  "generator": "reviewed existing illustration retained; no generation",
-  "inspection": "Viewed against the current rules: Alice makes one Mid punch, two separate blank envelopes are reserved above the route, and the inbox/dummy remain. The illustration already expresses the reserved-Attack condition without free plays. Approved established proportions, eyes, palette, folds and alpha retained."
-}
