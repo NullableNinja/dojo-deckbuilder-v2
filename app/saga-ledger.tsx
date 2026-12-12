@@ -6,6 +6,10 @@ import { arcLedger } from "../engine/story/ledger.mjs";
 import { ACTS } from "./story-mode-data";
 import { sagaNames, sagaPortrait } from "./saga-assets";
 import type { RunEnv } from "./saga-view.ts";
+import { useState } from "react";
+import { useArchivedMatches } from "./replay-archive.ts";
+import { BINDER_LIMIT, keepBlocker, keepHighlight, readBinder, removeHighlight, storyBouts, type Highlight } from "./saga-binder.ts";
+import { serializeRoute } from "./routing";
 
 type Saga = Parameters<typeof arcLedger>[1];
 type Stars = { paid: number; possible: number };
@@ -58,6 +62,41 @@ function ArcCard({ arc }: { arc: LedgerArc }) {
   </article>;
 }
 
+/** One bout's line: who fought whom, how it ended and when. */
+const boutLine = (entry: { fighters: string[]; human: number; winner: number | null; rounds: number; at: string }) => {
+  const you = entry.fighters[entry.human] ?? entry.fighters[0];
+  const them = entry.fighters.find((_, seat) => seat !== entry.human) ?? "";
+  const result = entry.winner === null ? "unfinished" : entry.winner === entry.human ? "won" : "lost";
+  return `${sagaNames.fighter(you)} vs ${sagaNames.fighter(them)} · ${result} in ${entry.rounds} round${entry.rounds === 1 ? "" : "s"} · ${entry.at.slice(0, 10)}`;
+};
+
+/**
+ * The Highlight Binder (SM2-159): up to ten Story bouts kept as replay codes, each one tap from Instant Replay; recent
+ * Story bouts from this device's archive can be kept, a kept one taken out.
+ */
+function HighlightBinder() {
+  const [binder, setBinder] = useState<Highlight[]>(readBinder);
+  const recent = storyBouts(useArchivedMatches()).filter((match) => !binder.some((entry) => entry.id === match.id)).slice(0, 5);
+  return <section className="saga-ledger-act saga-binder" aria-labelledby="saga-binder-title">
+    <h2 id="saga-binder-title"><span>Highlight Binder</span> {binder.length} of {BINDER_LIMIT} kept</h2>
+    {binder.length ? <ul className="saga-binder-list">{binder.map((entry) => <li key={entry.id}>
+      <span><b>{entry.label || boutLine(entry)}</b>{entry.label && <small>{boutLine(entry)}</small>}</span>
+      <a className="saga-ghost" href={serializeRoute({ page: "replay", code: entry.code })}>Replay</a>
+      <button type="button" className="saga-ghost" onClick={() => setBinder(removeHighlight(entry.id))} aria-label={`Take out: ${boutLine(entry)}`}>Take out</button>
+    </li>)}</ul> : <p className="saga-note">Keep your best Story bouts here to watch again in Instant Replay.</p>}
+    {recent.length > 0 && <>
+      <h3 className="saga-binder-sub">Recent Story bouts</h3>
+      <ul className="saga-binder-list">{recent.map((match) => {
+        const blocked = keepBlocker(binder, match);
+        return <li key={match.id}>
+          <span><b>{boutLine(match)}</b>{blocked && <small>{blocked}</small>}</span>
+          <button type="button" className="saga-ghost" disabled={Boolean(blocked)} onClick={() => setBinder(keepHighlight(match, ""))}>Keep</button>
+        </li>;
+      })}</ul>
+    </>}
+  </section>;
+}
+
 export default function SagaLedger({ env, saga, onBack }: { env: RunEnv; saga: Saga; onBack: () => void }) {
   const ledger: Ledger = arcLedger(env.pkg as never, saga, { acts: ACTS.map((act) => ({ id: act.id, title: act.title })), finale: { title: "The Renewal Hearing" } });
   const { totals } = ledger;
@@ -80,6 +119,7 @@ export default function SagaLedger({ env, saga, onBack }: { env: RunEnv; saga: S
       <h2 id="saga-ledger-finale"><span>Finale</span> {ledger.finale.title}</h2>
       <p className="saga-note">Being written for the Saga. It opens when every act is filed.</p>
     </section>}
+    <HighlightBinder />
     <div className="saga-sheet-actions is-docked">
       <button type="button" className="saga-primary" onClick={onBack}>Back to the chapters</button>
     </div>

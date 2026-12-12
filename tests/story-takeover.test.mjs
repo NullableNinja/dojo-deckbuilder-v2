@@ -1,0 +1,59 @@
+// Take over and Hand back (framework §7, SM2-133, SM2-134, SM2-138, SM2-139): a watched Story bout stopped at a beat
+// becomes a save the mat resumes at exactly that beat, the player in the protagonist's seat. The turns played before it
+// are Auto's (watched at their speed), the rest the player's, so the payroll pays in proportion; handing back is the
+// mat's own Auto, which plays the bout to its end from there.
+import assert from "node:assert/strict";
+import test from "node:test";
+import { playToEnd, sagaBoutSession, takeOverSave } from "../app/saga-bout-play.ts";
+import { withEdition } from "../app/editions.ts";
+import { EngineSession } from "../app/engine-session.ts";
+import { economy } from "../app/career.ts";
+import { matchReceipt } from "../app/career-match.ts";
+
+const TABLE = withEdition({ tempo: true, locations: false, balancedMarket: true, houseRules: [] }, "first-printing");
+const BOUT = { protagonistId: "DDB-CHR-CORE-001", opponentId: "DDB-CHR-CORE-006", difficulty: "student", seed: 9, seats: [{ hp: 25, maxHp: 25 }, { hp: 14, maxHp: 14 }], kind: "fight", chapterId: "parry-1" };
+const EVENT = { kind: "saga", id: "parry-1:9:3", chapter: "parry-1" };
+
+function watched() {
+  const { session, game } = sagaBoutSession(BOUT, TABLE, EVENT);
+  playToEnd(session, game);
+  const strikes = game.events.map((event, index) => ({ event, index })).filter(({ event }) => event.type === "attack");
+  return { session, game, mid: strikes[Math.floor(strikes.length / 2)].index };
+}
+
+test("the save resumes at exactly the beat on screen: the fewest decisions after which that beat has happened", () => {
+  const { session, game, mid } = watched();
+  const save = takeOverSave(session, mid, { speed: 2 });
+  const resumed = EngineSession.restore(save);
+  assert.ok(resumed.game.events.length > mid);
+  assert.equal(resumed.game.winner, null);
+  assert.ok(EngineSession.restore({ ...save, decisions: save.decisions.slice(0, -1) }).game.events.length <= mid);
+  // The state is the watched bout's own at that point: the same events in the same order.
+  assert.deepEqual(resumed.game.events.map((event) => event.type), game.events.slice(0, resumed.game.events.length).map((event) => event.type));
+  assert.deepEqual(resumed.setup.humanSeats, [0], "the player has the protagonist's seat");
+  assert.deepEqual(save.control.map((entry) => [entry.at, entry.controller.kind]), [[0, "auto"], [save.decisions.length, "person"]]);
+  const split = resumed.turnSplit(0);
+  assert.equal(split.autoTurns, split.turns, "every turn so far was Auto's");
+  assert.ok(split.watchedSpeeds?.["2"] > 0, "watched at 2x");
+  assert.equal(takeOverSave(session, -1).decisions.length, 0, "before the first beat: the whole bout is the player's");
+  assert.equal(takeOverSave(session, game.events.length + 5), null, "nothing to take over once the bout is over");
+});
+
+test("handing back plays it to the end on Auto, and the payroll pays in proportion to the turns played by hand", () => {
+  const { session, mid } = watched();
+  const save = takeOverSave(session, mid);
+  // A bout taken over at the first beat and handed straight back is all Auto; one played by hand from mid-bout is part.
+  const handedBack = EngineSession.restore(save);
+  assert.ok(handedBack.setController(0, { kind: "auto", style: "balanced" }), "Hand back is the mat's Auto");
+  for (let guard = 0; guard < 3000 && handedBack.game.winner === null; guard += 1) handedBack.stepBots(200);
+  assert.notEqual(handedBack.game.winner, null);
+  const receipt = matchReceipt(handedBack);
+  assert.equal(receipt.event, "saga");
+  assert.equal(receipt.chapter, "parry-1");
+  assert.equal(receipt.control.autoTurns, receipt.control.turns, "handed back at once: every turn Auto's");
+  const fresh = () => economy.newCareer({ profileId: "take-over", createdAt: "2027-03-01T09:00:00Z", rngSeed: 7 });
+  const day = { day: "2027-03-02", at: "2027-03-02T10:00:00Z" };
+  const auto = economy.applyMatchResult(fresh(), { ...receipt, ...day }).payroll;
+  const byHand = economy.applyMatchResult(fresh(), { ...receipt, matchId: `${receipt.matchId}:hand`, control: { turns: receipt.control.turns, autoTurns: Math.floor(receipt.control.turns / 2) }, ...day }).payroll;
+  assert.ok(byHand.merit > auto.merit, `playing half by hand pays more: ${byHand.merit} > ${auto.merit}`);
+});

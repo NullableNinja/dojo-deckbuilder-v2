@@ -4,6 +4,7 @@
   "plan": "docs/story-mode-v2-framework.md",
   "supersedes": "version 1 (Dec 7, docs/story-mode-v2-plan.md, milestones M1a-M4)",
   "status": [
+    "Dec 12, later: Take over: a watched Story bout continues on the real mat from the beat on screen, with the turns before it filed as Auto's so the pay is in proportion; the mat's Auto hands it back. Ringside nudges you at the big moments. Replays pay half then no Merit (decision 301). The Highlight Binder on the Arc Ledger keeps up to ten Story bouts to watch again in Instant Replay.",
     "Dec 12, story-v2-m3 (M4 under way): Auto-roll and Auto-steer play the board until something matters (Stop is one tap), Fast animations halves every Story duration, paper Foley and a guarded landing haptic on the board, 'Next on the docket' on the receipt and on Home's Story card (a run in progress is one tap from the die), and Ringside speeds Step/1x/2x/4x/Skip remembered per bout kind. The Night Shift: one board a day, the same for everyone, played beside the arc run (parked, never overwritten), with an archive and no streak. Next: Take over and Hand back, the Highlight Binder.",
     "Dec 12, story-v2-m3: the rest of M3's tools. World Changes add pre-bout banter (banter.add). Writers can deliver script.md (npm run story:script; story:check keeps it in step with script.json). Laps change the board: at least 3 spaces each new lap with 'New' tabs, including an optional Carbon challenge that never costs the run. Dice are build pieces: Third and Loaded dice join Slow, Sprint and the wheel, with a face picker and a dominance check in story:check. A dev-only spot picker places spaces on delivered board art. The Arc Ledger (#campaigns/story/ledger) shows every act, arc and chapter with Gold Stars paid and the best run.",
     "Dec 12, later: seasonal and special event sets (owner's ask) ship as data in events/sets/<id>.json, switched on in content or by a date window, layered on or replacing the general pool, with their own perks; fixed per run so replays match; validated and simulated by story:check; the writers' guide explains how to ship a season.",
@@ -2122,10 +2123,12 @@
       "baselineSource": "docs/story-mode-v2-scorecard.md, measure 5",
       "target": "every beat; exact state (watched-to-end equals taken-over-and-handed-back)",
       "milestone": "M4",
-      "verify": "tests/story-live-bout.test.mjs (exactness, both printings, Care Package included)",
+      "verify": "tests/story-takeover.test.mjs",
       "scorecard": [
         5
-      ]
+      ],
+      "status": "partial",
+      "statusNote": "Take over on a watched Story bout opens the real mat at exactly the beat on screen (the fewest decisions after which that beat happened), the player in the protagonist's seat. Left: a hand-back that replays the watched bout's own policy, so watched-to-end and taken-over-and-handed-back match."
     },
     {
       "id": "SM2-134",
@@ -2137,10 +2140,12 @@
       "baselineSource": "docs/story-mode-v2-scorecard.md, measure 5",
       "target": "Hand back on Story bouts only; Ringside resumes \"Handed back, round N\"",
       "milestone": "M4",
-      "verify": "tests/story-live-bout.test.mjs (handBack); match-events test that only story-mode and story render Hand back",
+      "verify": "tests/story-takeover.test.mjs",
       "scorecard": [
         5
-      ]
+      ],
+      "status": "partial",
+      "statusNote": "Hand back is the mat's own Auto, which plays the bout to its end from where you are. Left: Ringside resuming the reel with 'Handed back, round N'."
     },
     {
       "id": "SM2-135",
@@ -2202,10 +2207,12 @@
       "baselineSource": "docs/story-mode-v2-scorecard.md, measure 5",
       "target": "pro rata by share of your seat's decisions; one bout pays once",
       "milestone": "M4",
-      "verify": "tests/story-economy.test.mjs (pay share from run.live.swaps, matchIdFor dedupe)",
+      "verify": "tests/story-takeover.test.mjs",
       "scorecard": [
         5
-      ]
+      ],
+      "status": "delivered",
+      "statusNote": "The turns before the take-over are filed as Auto's (watched at their speed) and the rest as yours, so the payroll pays in proportion; one bout pays once (its key)."
     },
     {
       "id": "SM2-139",
@@ -2217,11 +2224,13 @@
       "baselineSource": "absent in v1: no such feature in app/story-*.ts(x)",
       "target": "2 nudges (your agent ≤ 30% HP; opponent ≤ 25%); 0 move focus",
       "milestone": "M4",
-      "verify": "tests/story-docket-ui.test.mjs (nudge thresholds, focus unchanged)",
+      "verify": "app/bout-reel-dialog.tsx; tests/story-takeover.test.mjs",
       "scorecard": [
         5,
         11
-      ]
+      ],
+      "status": "delivered",
+      "statusNote": "Ringside's Take over turns primary with a plain line when your fighter is at 30% HP or less or the opponent at 25% or less; it never moves focus or times out."
     },
     {
       "id": "SM2-140",
@@ -2544,10 +2553,12 @@
       "baselineSource": "absent in v1: no such feature in app/story-*.ts(x)",
       "target": "up to 10, ≤ 64 KB, replayable in Instant Replay",
       "milestone": "M4",
-      "verify": "tests/story-highlights.test.mjs (Binder cap)",
+      "verify": "tests/story-binder.test.mjs",
       "scorecard": [
         1
-      ]
+      ],
+      "status": "delivered",
+      "statusNote": "The Arc Ledger's Highlight Binder keeps up to ten Story bouts as replay codes (at most 64 KB), chosen from the device's recent Story bouts (fought, taken over or watched), each one tap from Instant Replay."
     },
     {
       "id": "SM2-160",
@@ -2820,8 +2831,8 @@
       "scorecard": [
         9
       ],
-      "status": "partial",
-      "statusNote": "A landing has a guarded haptic (none under reduced motion, never the only feedback). Left: the take-over haptic, with Take over."
+      "status": "delivered",
+      "statusNote": "A landing and a take-over each have a guarded haptic (none under reduced motion, never the only feedback)."
     },
     {
       "id": "SM2-177",

@@ -165,7 +165,7 @@ function openingSession(start: QuickDuelStart, options: { rulesVersion: string; 
     return { session, finishedAway: false, arrivedFinished: Boolean(start.restore && session?.over) };
   }
   const saved = readSaved();
-  if (!saved || saved.setup.rulesVersion !== options.rulesVersion) return { session: null, finishedAway: false };
+  if (!saved?.setup || saved.setup.rulesVersion !== options.rulesVersion) return { session: null, finishedAway: false };
   const released = liveBout().peekReleased(saved);
   if (released) return { session: released.session, finishedAway: false, returned: released.mode };
   const session = EngineSession.restore(saved);
