@@ -69,7 +69,7 @@ export const PLACES: readonly Place[] = [
   { id: "story", page: "story", label: "Backstory", note: "Why a filing cabinet became sacred.", owner: "story", drawer: "learn", reference: true, aliases: ["lore", "world", "history"] },
   { id: "search", page: "search", label: "Search", note: "Cards, rules, rulings and every place.", owner: "desk", reference: true },
   { id: "settings", page: "settings", label: "Settings", note: "Your name, look, play and saves.", owner: "agent", aliases: ["preferences", "lighting", "theme", "options"] },
-  { id: "save", page: "save", label: "Your saves", note: "Save file, transfer code and backups.", owner: "agent", aliases: ["saves", "save file", "transfer", "backup", "load a save"] },
+  { id: "save", page: "save", label: "Your saves", note: "Save file, transfer code and cloud save.", owner: "agent", aliases: ["saves", "save file", "transfer", "backup", "load a save"] },
 ];
 
 /** The five bar tabs in order. PLAY is the only ember control in the chrome. */

@@ -61,9 +61,7 @@ import { COLOPHON, SHELL_RAIL_QUERY, pageLabel, type Place } from "./site-naviga
 import { Desk, type DeskLive } from "./desk";
 import { applyThemeToDocument, readThemeChoice, readUserPreferences, resolveTheme, saveThemeChoice, updateUserPreferences, type AccentKey, type AvatarKey, type PresentationPreferences, type ThemeChoice } from "./user-preferences";
 import { useMediaQuery } from "./use-media-query";
-import { saveStorage, visitStorage } from "./save-store.ts";
-import { restoredOnStart } from "./save-startup.ts";
-import { findLegacySave } from "./save-rescue.ts";
+import { saveStorage } from "./save-store.ts";
 import { readSavedMatch } from "./saved-match.ts";
 import { AUTO_FINISHED_EVENT, LIVE_BOUT_EVENT } from "./auto-finished.ts";
 import { startCloud } from "./cloud-runtime.ts";
@@ -585,8 +583,8 @@ const samePage = (page: SitePage) => (page === "save" ? "settings" : page);
 /** "Install the app" on the Field Agent ID card: the browser's prompt where there is one, the Home Screen steps on iOS. */
 function InstallAppRow() {
   const offer = useInstallOffer();
-  if (offer === "prompt") return <button type="button" className="agent-card-link" onClick={() => { void promptInstall(); }}>Install the app <small>Keeps your save safer on this device</small> <span aria-hidden="true">↓</span></button>;
-  if (offer === "ios") return <p className="agent-card-note">Install the app: tap Share, then <b>Add to Home Screen</b>. It keeps your save safer on this device.</p>;
+  if (offer === "prompt") return <button type="button" className="agent-card-link" onClick={() => { void promptInstall(); }}>Install the app <small>Its own icon and window</small> <span aria-hidden="true">↓</span></button>;
+  if (offer === "ios") return <p className="agent-card-note">Install the app: tap Share, then <b>Add to Home Screen</b>.</p>;
   return null;
 }
 
@@ -603,11 +601,10 @@ function deskReturnTarget(opener: HTMLElement | null): HTMLElement | null {
 
 export default function CompanionApp() {
   const [route, setRoute] = useState<SiteRoute>(() => publicRoute(readRoute()));
-  // A quiet daily backup of everything this browser keeps (app/profile-bundle.ts), once the site is idle.
+  // A Story Mode run is waiting (Home's Continue): once the site is idle, fetch its screens, so the board opens at
+  // once (SM2-009).
   useEffect(() => {
     const run = () => {
-      import("./profile-bundle").then((module) => module.dailyBackup()).catch(() => undefined);
-      // A Story Mode run is waiting (Home's Continue): fetch its screens now, so the board opens at once (SM2-009).
       if (/"run":\{/.test(saveStorage.getItem(SAGA_SAVE_KEY) ?? "")) import("./saga-home").catch(() => undefined);
     };
     const idle = (window as Window & { requestIdleCallback?: (callback: () => void) => number }).requestIdleCallback;
@@ -655,14 +652,8 @@ export default function CompanionApp() {
   // Booster Tickets waiting are lasting state, not an event (docs/design/pages/design.md, B10): no toast over the first
   // screen. The Field Agent badge carries a dot, the ID card says how many, and Home shows the note.
   const ticketsWaiting = careerSummary?.tickets ?? 0;
-  // Saves (app/save-startup.ts): say when the device copy brought a cleared save back, point once per visit to an
-  // older save from before the Dec 3 update, and start cloud sync (inert unless this build has sign-in settings).
+  // Start cloud sync (inert unless this build has sign-in settings) and say once that the card faces changed.
   useEffect(() => {
-    if (restoredOnStart().length) pushToast({ kind: "stamp", eyebrow: "Your saves", title: "Your save was restored", message: "This browser had cleared it. The copy kept on this device brought it back.", duration: 7000 });
-    else if (findLegacySave(saveStorage) && !visitStorage.getItem("dojo-deckbuilder-v2:save-rescue-toast")) {
-      try { visitStorage.setItem("dojo-deckbuilder-v2:save-rescue-toast", "1"); } catch { /* storage blocked */ }
-      pushToast({ kind: "note", eyebrow: "Your saves", title: "We found an older save", message: "From before the December 3 update. Nothing changes unless you say so.", action: { label: "Review", onAct: () => navigate({ page: "save" }) }, duration: 9000 });
-    }
     startCloud(pushToast);
     // The shape-language card face became standard (docs/card-faces-plan.md, 4.3): once, point players who had the
     // old face to it. Settings keeps the way back; the toast is never the only route.

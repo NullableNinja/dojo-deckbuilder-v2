@@ -94,7 +94,6 @@ export function PackCounter({ edition, series, state, readOnly }: { edition: Edi
       toast({ kind: "warning", eyebrow: "Pack Counter", title: "The pack stays sealed", message: result.error === "no-ticket" ? "You need a Booster Ticket." : "Try again in a moment.", duration: 3600 });
       return;
     }
-    if (after.packSerial === 1) { try { void navigator.storage?.persist?.().catch(() => undefined); } catch { /* the pack is already saved */ } }
     setOpened({ ...packReveal(after, seriesId, result.cards, result.foils), seriesId, keys: result.cards, foils: result.foils, serial: after.packSerial });
   }
 

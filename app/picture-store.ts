@@ -1,5 +1,5 @@
 // The player's own picture, in a record of its own (save manifest policy "account"): the cloud save carries it to
-// the player's other devices; save files, #save/ links, transfer codes, QR codes and the device mirror never do.
+// the player's other devices; save files, #save/ links, transfer codes and QR codes never do.
 // Written only when the player changes it, never on load. Validated on every read (app/avatar-picture.ts).
 import { useSyncExternalStore } from "react";
 import { BUILT_IN, parsePicture, type AvatarPicture } from "./avatar-picture.ts";

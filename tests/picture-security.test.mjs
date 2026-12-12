@@ -23,17 +23,17 @@ function device(entries = {}) {
 }
 test.afterEach(() => resetSaveBackends());
 
-test("1. the picture has its own record: the cloud save carries it; save files, links, codes, QR codes and the mirror never do", () => {
+test("1. the picture has its own record: the cloud save carries it; save files, links, codes and QR codes never do", () => {
   assert.equal(recordSpec(PICTURE_RECORD)?.policy, "account");
   assert.equal(isSynced(PICTURE_RECORD), true, "synced");
   assert.equal(travelsToCloud(PICTURE_RECORD), true, "it rides the cloud save");
   assert.equal(isExported(PICTURE_RECORD), false, "never exported");
   const store = device({ [saveKey(PICTURE_RECORD)]: JSON.stringify({ source: "upload", upload: UPLOAD }), [saveKey("paper-fu-user-profile-v1")]: "{\"avatar\":\"karatesaurus\"}" });
-  assert.ok(!(PICTURE_RECORD in exportableRecords(store)), "not in a save file, a #save/ link, a transfer or QR code (all are this list), nor the mirror");
+  assert.ok(!(PICTURE_RECORD in exportableRecords(store)), "not in a save file, a #save/ link, a transfer or QR code (all are this list)");
   assert.ok(!(PICTURE_RECORD in collectBundle(store).keys), "not in the profile bundle");
   assert.ok(!(PICTURE_RECORD in collectBundle(store, { light: true }).keys), "not in the transfer code");
   assert.doesNotMatch(read("app/user-preferences.ts"), /picture/i, "the exported profile record no longer carries it");
-  for (const file of ["app/profile-bundle.ts", "app/save-mirror.ts"]) assert.match(read(file), /exportableRecords\(/, `${file} exports only through exportableRecords`);
+  assert.match(read("app/profile-bundle.ts"), /exportableRecords\(/, "the profile bundle exports only through exportableRecords");
 });
 
 test("2. Gravatar: the small print says the hash is kept and could be matched; switching away drops the hash", () => {

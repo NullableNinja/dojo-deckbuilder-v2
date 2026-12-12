@@ -183,7 +183,8 @@ try {
       await page.waitForSelector(".shell-tab--play");
       // A new player's first visit to Play asks "First match?" in a modal sheet (app/tour/guided-tours.tsx): it covers
       // the whole page, PLAY included, as a modal should. It must be there; answer "Play normally" (filed, never asked
-      // again) and sample PLAY on the page beneath it.
+      // again) and sample PLAY on the page beneath it. Waiting for it (not sampling whatever opened within 200 ms) keeps
+      // the check steady however fast the page starts, and fails if a new player is no longer offered the match.
       if (hash === "#play") {
         const offer = await page.waitForSelector("dialog.tour-offer[open]", { timeout: 5000 }).catch(() => null);
         if (!offer) failures.push(`${width} ${theme} #play: a new player is not offered the first match`);
