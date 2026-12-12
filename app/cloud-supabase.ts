@@ -14,9 +14,11 @@
 import type { CloudConfig } from "./cloud-config.ts";
 import { CLOUD_SAVE_LIMIT, isCloudSave, type CloudBackend, type CloudRow, type CloudSave, type StoreResult } from "./cloud-sync.ts";
 import { saveKey, saveStorage, type StorageBackend } from "./save-store.ts";
+import { entitlementsFromUser, photoFromUser, type Entitlement } from "./account-identity.ts";
 
 export type Provider = "google" | "discord";
-export type CloudSession = { accessToken: string; refreshToken: string; expiresAt: number; userId: string; email: string | null; provider: string | null };
+/** `photo`: the sign-in photo (https, a known host); `entitlements`: from app_metadata, which only SQL can write. */
+export type CloudSession = { accessToken: string; refreshToken: string; expiresAt: number; userId: string; email: string | null; provider: string | null; photo?: string | null; entitlements?: Entitlement[] };
 type Pkce = { verifier: string; createdAt: number; returnHash: string };
 
 type Deps = {
@@ -56,7 +58,7 @@ const isPkce = (value: unknown): value is Pkce => {
 
 /** The parts of a token answer this site keeps: the tokens, the id, and the e-mail for "Signed in as" on this device. */
 function sessionFrom(answer: unknown, now: number): CloudSession {
-  const body = answer as { access_token?: unknown; refresh_token?: unknown; expires_in?: unknown; user?: { id?: unknown; email?: unknown; app_metadata?: { provider?: unknown } } };
+  const body = answer as { access_token?: unknown; refresh_token?: unknown; expires_in?: unknown; user?: { id?: unknown; email?: unknown; app_metadata?: { provider?: unknown } & Record<string, unknown>; user_metadata?: Record<string, unknown> } };
   const userId = body?.user?.id;
   if (typeof body?.access_token !== "string" || typeof body.refresh_token !== "string" || typeof userId !== "string" || !ID_PATTERN.test(userId)) throw new CloudError("The sign-in service sent an answer this site does not understand.");
   const expiresIn = typeof body.expires_in === "number" && body.expires_in > 0 ? body.expires_in : 3600;
@@ -64,6 +66,7 @@ function sessionFrom(answer: unknown, now: number): CloudSession {
     accessToken: body.access_token, refreshToken: body.refresh_token, expiresAt: now + expiresIn * 1000, userId,
     email: typeof body.user?.email === "string" ? body.user.email : null,
     provider: typeof body.user?.app_metadata?.provider === "string" ? body.user.app_metadata.provider : null,
+    photo: photoFromUser(body.user), entitlements: entitlementsFromUser(body.user),
   };
 }
 

@@ -3,10 +3,11 @@
 // board token row beside the avatar picker.
 import { useRef, useState, type KeyboardEvent } from "react";
 import { FileSheet, OpenTheFile } from "./file-sheet";
-import { COSMETICS, DIPLOMAS, SLOT_TITLE, equip, isUnlocked, requirementLabel, useEquipped, worn, type Cosmetic, type Slot } from "./cosmetics";
+import { COSMETICS, DIPLOMAS, SLOT_TITLE, equip, isUnlocked, listedFor, requirementLabel, useEquipped, worn, type Cosmetic, type Slot } from "./cosmetics";
 import { BoardTokenArt } from "./board-token";
 import { readUserPreferences } from "./user-preferences";
 import { playFoley } from "./paper-foley";
+import { useEntitlements } from "./use-entitlements";
 
 /** A small picture of a cosmetic: the card back itself, a mat in its frame, the board token, or the title plate. */
 export function CosmeticSwatch({ slot, item }: { slot: Slot; item: Cosmetic }) {
@@ -14,7 +15,7 @@ export function CosmeticSwatch({ slot, item }: { slot: Slot; item: Cosmetic }) {
   if (slot === "cardBack") return <span className={`cosmetic-back cosmetic-back--${key}`} aria-hidden="true"><b>Paper-Fu</b><small>Department issue</small></span>;
   if (slot === "matFrame") return <span className={`wardrobe-frame wardrobe-frame--${key}`} aria-hidden="true"><i /></span>;
   if (slot === "boardToken") return <span className="wardrobe-token" aria-hidden="true"><BoardTokenArt id={item.id} /></span>;
-  return <span className="wardrobe-title" aria-hidden="true">{item.name}</span>;
+  return <span className={`wardrobe-title${item.entitlement ? ` wardrobe-title--${key}` : ""}`} aria-hidden="true">{item.name}</span>;
 }
 
 const ARROW_STEP: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
@@ -24,6 +25,7 @@ const ARROW_STEP: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowL
  * worn); arrow keys, Home and End move along the earned items and equip as they go, as radio buttons do.
  */
 export function WardrobeRow({ slot, level }: { slot: Slot; level: number }) {
+  useEntitlements(); // an entitlement item (the Founder's) appears as the sign-in session arrives
   const now = worn(useEquipped(), level);
   const buttons = useRef(new Map<string, HTMLButtonElement>());
   const earned = COSMETICS[slot].filter((item) => isUnlocked(item, level));
@@ -39,7 +41,7 @@ export function WardrobeRow({ slot, level }: { slot: Slot; level: number }) {
   };
   return <div className="wardrobe-row" data-slot={slot}>
     <h3>{SLOT_TITLE[slot]}</h3>
-    <ul role="radiogroup" aria-label={SLOT_TITLE[slot]} onKeyDown={move} data-pager-ignore="">{COSMETICS[slot].map((item) => {
+    <ul role="radiogroup" aria-label={SLOT_TITLE[slot]} onKeyDown={move} data-pager-ignore="">{COSMETICS[slot].filter((item) => listedFor(item, level)).map((item) => {
       const locked = !isUnlocked(item, level);
       const on = now[slot] === item.id;
       return <li key={item.id} role="none"><button type="button" role="radio" aria-checked={on} tabIndex={on ? 0 : -1} disabled={locked}

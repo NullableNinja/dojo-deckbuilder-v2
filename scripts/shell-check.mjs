@@ -9,6 +9,8 @@
 //   - the Desk opens from its tab with focus on the open drawer's tab (phones) or its title (desktop), shows a new
 //     player no closed mode at all (no sealed tiles, no Card Library), keeps its controls at 44px, and Escape closes
 //     it back to the Desk tab; the bar shows a new player Learn in the Cards slot;
+//   - on phones (360, 390, 430) the raised PLAY tab is never covered: not by a current tab's chip, not by the open
+//     Desk sheet (the owner, Dec 12: "it covers part of the play button");
 //   - the Field Agent ID card opens from the badge with focus on its title, keeps 30 Tabs inside, shows Settings
 //     without scrolling, and Escape closes it back to the badge.
 //
@@ -164,9 +166,34 @@ try {
     await context.close();
   }
   if (!stripTurns) failures.push("no sticky folder strip was found to check");
+  // Raised PLAY stays on top: sample its top edge and corners with every tab current, then with the Desk open.
+  const PLAY_ROUTES = ["#home", "#campaigns", "#play", "#cards", "#fundamentals", "#rules"];
+  for (const width of [360, 390, 430]) for (const theme of THEMES) {
+    const context = await browser.newContext({ viewport: { width, height: 800 }, colorScheme: theme, serviceWorkers: "block" });
+    const page = await context.newPage();
+    const covered = () => page.evaluate(() => {
+      const play = document.querySelector(".shell-tab--play");
+      const box = play.getBoundingClientRect();
+      const points = [[box.left + box.width / 2, box.top + 2], [box.left + 4, box.top + 4], [box.right - 8, box.top + 8], [box.right - 4, box.top + box.height / 2]];
+      return points.filter(([x, y]) => !play.contains(document.elementFromPoint(x, y))).map(([x, y]) => `${Math.round(x)},${Math.round(y)} ${document.elementFromPoint(x, y)?.className ?? "nothing"}`);
+    });
+    for (const hash of PLAY_ROUTES) {
+      await page.goto(server.base + hash);
+      await page.waitForSelector(".shell-tab--play");
+      await page.waitForTimeout(200);
+      const hits = await covered();
+      if (hits.length) failures.push(`${width} ${theme} ${hash}: PLAY covered at ${hits.join("; ")}`);
+    }
+    await page.locator(".shell-tab--desk").click();
+    await page.waitForSelector(".desk");
+    await page.evaluate(() => Promise.all(document.getAnimations().filter((animation) => animation.effect?.getTiming().iterations !== Infinity).map((animation) => animation.finished.catch(() => null))));
+    const hits = await covered();
+    if (hits.length) failures.push(`${width} ${theme} Desk open: PLAY covered at ${hits.join("; ")}`);
+    await context.close();
+  }
 } finally {
   await browser.close();
   server.stop();
 }
 if (failures.length) { console.error(failures.join("\n")); process.exit(1); }
-console.log(`shell check: ${SIZES.length * THEMES.length * PAGES.length} page views, ${SIZES.length * THEMES.length} Desk and ID card openings, all clear`);
+console.log(`shell check: ${SIZES.length * THEMES.length * PAGES.length} page views, ${SIZES.length * THEMES.length} Desk and ID card openings, PLAY on top at 3 phone widths, all clear`);

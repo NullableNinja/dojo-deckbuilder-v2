@@ -1,5 +1,5 @@
 {
-  "$comment": "Cosmetics (card backs, mat frames, board tokens for the roguelike boards, titles) earned on the Clearance Level track (content/packs.json names them by id) on the Kata Problems ladder (kata: problems solved; clean: problems solved first try without a hint) on the Job Board ledger (contracts: different contracts completed) and in The Fundamentals (exams: exams passed). Presentation only: none changes a rule. Diplomas follow the plan in docs/packs-and-progression-plan.md. Card faces (cardFaces) are the account-wide reading systems a card is drawn in (docs/card-faces-plan.md): Standard Issue for everyone, the others opened by Clearance Level; the per-card prints stay on the card stamps.",
+  "$comment": "Cosmetics (card backs, mat frames, board tokens for the roguelike boards, titles) earned on the Clearance Level track (content/packs.json names them by id) on the Kata Problems ladder (kata: problems solved; clean: problems solved first try without a hint) on the Job Board ledger (contracts: different contracts completed) and in The Fundamentals (exams: exams passed). Presentation only: none changes a rule. Diplomas follow the plan in docs/packs-and-progression-plan.md. Card faces (cardFaces) are the account-wide reading systems a card is drawn in (docs/card-faces-plan.md): Standard Issue for everyone, the others opened by Clearance Level; the per-card prints stay on the card stamps. A cosmetic with `entitlement` is paid by an entitlement on the signed-in account (app/account-identity.ts), set only server-side; nobody else sees it listed.",
   "version": 1,
   "cardBacks": [
     {
@@ -141,6 +141,12 @@
       "name": "Brown Diploma Frame",
       "level": 23.75,
       "blurb": "Old leather brown, like the chair in the corner office."
+    },
+    {
+      "id": "mat-frame:founder",
+      "name": "Founder's Frame",
+      "entitlement": "founder",
+      "blurb": "Brass rule, ink corners and the first stamp the Department ever pressed. There is one."
     }
   ],
   "boardTokens": [
@@ -395,6 +401,11 @@
       "id": "title:one-signature-from-black",
       "name": "One Signature from Black",
       "level": 29.75
+    },
+    {
+      "id": "title:founder",
+      "name": "Founder",
+      "entitlement": "founder"
     }
   ],
   "cardFaces": [
