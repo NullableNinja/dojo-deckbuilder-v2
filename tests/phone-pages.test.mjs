@@ -339,3 +339,9 @@ test("mobile-fix-22: Fight a Friend tabs, compact Forge home, short hub hero tal
   assert.match(read("app/card-forge.css"), /\.forge-recipes \{ grid-auto-flow: column; grid-auto-columns: min\(82%, 300px\);/);
   assert.match(read("app/mobile-pages.css"), /:is\(\.fundamentals-page, \.kata-page, \.cases-page, \.personnel-page\) > \.page-hero \.page-hero-tally \{ display: flex;/, "hub hero tallies are one line on phones");
 });
+
+test("mobile-fix-23: the Fundamentals exam button is on the first screen on phones", () => {
+  const css = read("app/fundamentals.css");
+  assert.match(css, /\.exhibit \{ grid-template-columns: 92px minmax\(0, 1fr\);[^}]*\}\n  \.exhibit > \.exhibit-body \{ display: contents; \}/, "the examiner's card stands beside the exhibit's name");
+  assert.match(css, /\.exhibit-photo \{ grid-column: 1; grid-row: 1 \/ span 2;/);
+});
