@@ -72,6 +72,11 @@ const normalise = (action) => Object.fromEntries(Object.entries(action).filter((
 
 /** Whether the run can afford an option now (its Receipts cost). */
 const affordable = (state, option) => receiptCost(option.effects) <= state.receipts;
+/**
+ * Whether an option can be taken now: affordable, and a reroll of the offer only while the chapter has one left (two
+ * level-ups queued at once both list it, but they share the one token).
+ */
+const available = (state, option) => affordable(state, option) && (option.internal !== "rerollOffer" || state.tokens.offerRerolls > 0);
 
 /**
  * What the player may do now. Bout results and scene picks are templates (the app fills `won`/`hpAfter` and the
@@ -83,7 +88,7 @@ export function legalActions(env, state) {
   if (pending?.kind === "branch") return pending.options.map((to) => ({ type: "branch", to }));
   if (pending?.kind === "scene") return [{ type: "sceneDone", picks: [] }];
   if (pending?.kind === "bout") return [{ type: "boutResult", won: true, hpAfter: state.hp }, { type: "boutResult", won: false, hpAfter: 0 }];
-  if (pending?.kind === "choice") return pending.options.map((option, index) => ({ option, index })).filter(({ option }) => affordable(state, option)).map(({ index }) => ({ type: "choose", option: index }));
+  if (pending?.kind === "choice") return pending.options.map((option, index) => ({ option, index })).filter(({ option }) => available(state, option)).map(({ index }) => ({ type: "choose", option: index }));
   if (state.thrown) return [...keepActions(env, state), ...(state.tokens.reroll > 0 ? [{ type: "reroll" }] : [])];
   return [...throwablePairs(env, state).map((pair) => ({ type: "roll", pair })), ...state.pocket.map((_, index) => ({ type: "usePocket", index }))];
 }

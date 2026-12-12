@@ -38,7 +38,8 @@ const record = (value) => (value && typeof value === "object" && !Array.isArray(
 const isCredit = (entry) => Boolean(entry) && typeof entry.key === "string" && Array.isArray(entry.rewards);
 
 /** A hand-off stamp the Saga has filed (`Crossed Paths`): the stamp's words and the arc and chapter it opened. */
-const isStamp = (entry) => Boolean(entry) && typeof entry.stamp === "string" && typeof entry.arcId === "string" && typeof entry.chapterId === "string";
+/** A filed hand-off; `stamp` is null for a hand-off the package gave no stamp (it is still taken once). */
+const isStamp = (entry) => Boolean(entry) && (entry.stamp === null || typeof entry.stamp === "string") && typeof entry.arcId === "string" && typeof entry.chapterId === "string";
 
 /** Reads a Saga save, field by field; anything unreadable becomes empty. A different version gives an empty save. */
 export function parseSaga(raw) {
@@ -296,36 +297,37 @@ export function arcHandoff(pkg, saga, arcId) {
   return null;
 }
 
+/** Whether a hand-off has been taken: its entry (with its stamp, or null when it has none) is filed on the Saga. */
+const handoffFiled = (saga, handoff) => (saga.stamps ?? []).some((entry) => entry.chapterId === handoff.chapterId && entry.stamp === handoff.stamp);
+
 /**
- * Takes the hand-off a complete arc offers (S14, SM2-097, SM2-218): files its stamp once on the Saga and returns the run
+ * Takes the hand-off a complete arc offers (S14, SM2-097, SM2-218): files it once on the Saga (with its stamp, if any) and returns the run
  * to start (the next lead's arc and chapter) with the perspective-switch scene as the run's intro. Null when the arc
  * hands off to nothing yet.
  */
 export function takeHandoff(pkg, saga, arcId) {
   const handoff = arcHandoff(pkg, saga, arcId);
   if (!handoff) return null;
-  const filed = (saga.stamps ?? []).some((entry) => entry.chapterId === handoff.chapterId && entry.stamp === handoff.stamp);
-  const stamps = handoff.stamp && !filed ? [...(saga.stamps ?? []), { stamp: handoff.stamp, arcId: handoff.arcId, chapterId: handoff.chapterId, from: arcId }] : saga.stamps ?? [];
+  const stamps = handoffFiled(saga, handoff) ? saga.stamps ?? [] : [...(saga.stamps ?? []), { stamp: handoff.stamp, arcId: handoff.arcId, chapterId: handoff.chapterId, from: arcId }];
   return { saga: { ...saga, stamps }, handoff, introScene: handoff.scene };
 }
 
 /**
- * The complete arc whose hand-off leads to this chapter and has not been taken yet (its stamp is not filed), or null.
+ * The complete arc whose hand-off leads to this chapter and has not been taken yet (not filed), or null.
  * Starting the chapter any other way (the Saga spine after leaving or reloading the arc complete screen) still takes
  * the hand-off, so the perspective switch plays once and the stamp is filed whichever door the player used.
  */
 export function pendingHandoff(pkg, saga, arcId, chapterId) {
-  const filed = (handoff) => (saga.stamps ?? []).some((entry) => entry.chapterId === handoff.chapterId && entry.stamp === handoff.stamp);
   for (const [fromArcId, arcSave] of Object.entries(saga.arcs ?? {})) {
     if (!arcSave?.complete) continue;
     const handoff = arcHandoff(pkg, saga, fromArcId);
-    if (handoff && handoff.arcId === arcId && handoff.chapterId === chapterId && !filed(handoff)) return fromArcId;
+    if (handoff && handoff.arcId === arcId && handoff.chapterId === chapterId && !handoffFiled(saga, handoff)) return fromArcId;
   }
   return null;
 }
 
 /** The stamp a chapter was opened with by a hand-off (`Crossed Paths`), or null. */
-export const chapterStamp = (saga, chapterId) => (saga.stamps ?? []).find((entry) => entry.chapterId === chapterId)?.stamp ?? null;
+export const chapterStamp = (saga, chapterId) => (saga.stamps ?? []).find((entry) => entry.chapterId === chapterId && entry.stamp)?.stamp ?? null;
 
 /**
  * What a won chapter offers to carry into the arc's next chapter (§6.3): up to the arc's `keepsake.offer` of the run's
@@ -349,8 +351,9 @@ export function chooseKeepsake(saga, arcId, { keepsake = null, card = null }) {
 }
 
 /**
- * A package that replaced or renamed chapters (§2.9, SM2-244): the Saga's arc and chapter keys and its run are moved to
- * the new ids in the package's `renamed` map ({ oldId: newId }). Grants are keyed by canon, so nothing pays twice.
+ * A package that replaced or renamed chapters (§2.9, SM2-244): the Saga's arc and chapter keys, its run and the arc run
+ * parked behind a Night Shift are moved to the new ids in the package's `renamed` map ({ oldId: newId }). Grants are
+ * keyed by canon, so nothing pays twice.
  */
 export function applyRenames(pkg, saga) {
   const renamed = pkg.meta.renamed ?? {};
@@ -358,7 +361,10 @@ export function applyRenames(pkg, saga) {
   const to = (id) => renamed[id] ?? id;
   const next = structuredClone(saga);
   next.arcs = Object.fromEntries(Object.entries(next.arcs).map(([arcId, entry]) => [to(arcId), { ...entry, chapters: Object.fromEntries(Object.entries(entry.chapters ?? {}).map(([id, chapter]) => [to(id), chapter])) }]));
-  if (next.run) next.run = { ...next.run, arcId: to(next.run.arcId), chapterId: to(next.run.chapterId) };
+  const moved = (run) => run && { ...run, arcId: to(run.arcId), chapterId: to(run.chapterId) };
+  next.run = moved(next.run);
+  next.parkedRun = moved(next.parkedRun);
+  next.arcRun = Object.fromEntries(Object.entries(next.arcRun ?? {}).map(([arcId, entry]) => [to(arcId), entry]));
   return next;
 }
 
