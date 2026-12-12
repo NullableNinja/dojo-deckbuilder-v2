@@ -92,3 +92,9 @@ test("a sealed tile's envelope opens on Back to the Desk, not on the Ladder", ()
   assert.match(envelope, /useEffect\(\(\) => \{ if \(place\) backRef\.current\?\.focus\(\); \}, \[place\]\);/);
   assert.match(envelope, /<button ref=\{backRef\}[^>]*>Back to the Desk<\/button>/);
 });
+
+test("a sealed tile's envelope keeps its level clear of the Sealed stamp", () => {
+  const shell = readFileSync(new URL("../app/shell.css", import.meta.url), "utf8");
+  assert.match(shell, /\.desk-envelope-paper > \.eyebrow \{ padding-right: 118px; \}/);
+  assert.match(shell, /\.desk-envelope-stamp \{ position: absolute; top: 14px; right: 14px;/);
+});

@@ -273,6 +273,8 @@
   .desk-envelope-paper h2 { margin: 0; font: 400 30px/1 var(--pf-display); text-transform: uppercase; }
   .desk-envelope-paper p { margin: 0; color: var(--pf-ink-soft); }
   .desk-envelope-where { font-weight: 600; }
+  /* The eyebrow keeps clear of the stamp, so the level it names is never under the brass ink (it wraps instead). */
+  .desk-envelope-paper > .eyebrow { padding-right: 118px; }
   .desk-envelope-stamp { position: absolute; top: 14px; right: 14px; padding: 3px 8px; border: 2.5px solid var(--pf-brass-text); color: var(--pf-brass-text); font: 400 14px/1 var(--pf-impact); letter-spacing: .14em; text-transform: uppercase; transform: rotate(6deg); }
   .desk-envelope-actions { display: grid; gap: 8px; margin-top: 4px; }
   .desk-envelope-actions .button { min-height: 44px; justify-content: center; }
