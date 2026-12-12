@@ -189,9 +189,11 @@ export function BoutSheet({ decision, scene, pay, prizes = null, onFight, onWatc
       <figcaption>{scene.place}</figcaption>
     </figure>}
     <p className="saga-who"><span className="saga-loan">Story loan</span> You fight as <b>{you.name}</b> · ♥ {yourSeat.hp ?? "?"}/{yourSeat.maxHp ?? "?"} · {deck}{yourSeat.focus ? ` · Focus ${signedCount(yourSeat.focus)}` : ""}</p>
+    {/* A Boss fight seats a corner of three that tags in and out (Boss Blitz): who stands behind the lead. */}
+    {bout.bossFight?.corner?.length ? <p className="saga-who"><b>Your corner</b> {[bout.protagonistId, ...bout.bossFight.corner].map((id: string) => sagaNames.fighter(id)).join(" / ")} · tag in during the fight</p> : null}
     {prizes && <p className="saga-prize-line"><b>Win prize</b> pick one: {prizes}</p>}
     <BoutDecks decks={bout.decks} added={yourSeat.deck ?? []} you={you.name} them={them.name} />
-    <p className="saga-odds-line" role="status">{odds ? <>Odds if your agent fights: <b>{pct(odds.win)}</b>{odds.win > 0 ? ` · about −${odds.hpLost} HP on a win` : ""}</> : failed ? "Odds unavailable in this browser." : "Measuring the odds…"}</p>
+    <p className="saga-odds-line" role="status">{odds ? <>Odds if your agent fights: <b>{pct(odds.win)}</b>{odds.win > 0 ? (odds.hpLost > 0 ? ` · about −${odds.hpLost} HP on a win` : " · no HP lost on a win") : ""}</> : failed ? "Odds unavailable in this browser." : "Measuring the odds…"}</p>
     <div className="saga-sheet-actions is-ways">
       {onResume ? <button type="button" className="saga-primary" data-autofocus="" onClick={onResume}>Back to the bout</button>
         : <button type="button" className="saga-primary saga-way" data-autofocus="" disabled={quickBusy} onClick={onFight}><b>Fight it myself</b><small>{pay.fight}</small></button>}
