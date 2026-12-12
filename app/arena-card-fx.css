@@ -282,3 +282,11 @@
 .playtest-vfx-cue.arena-cue--stapled { --vfx-ink: #dfe6ee; } .playtest-vfx-cue.arena-cue--redtape { --vfx-ink: #ff6a5a; } .playtest-vfx-cue.arena-cue--denied { --vfx-ink: #ff5a5f; }
 .playtest-vfx-cue.arena-cue--papercut { --vfx-ink: #ff4057; } .playtest-vfx-cue.arena-cue--wetfloor { --vfx-ink: #8fd0ff; } .playtest-vfx-cue.arena-cue--barrier { --vfx-ink: #8fb4ff; }
 .playtest-vfx-cue.arena-cue--shock { --vfx-ink: #ffe14a; } .playtest-vfx-cue.arena-cue--haste { --vfx-ink: #ffc24a; } .playtest-vfx-cue.arena-cue--brittle { --vfx-ink: #e8e2d4; } .playtest-vfx-cue.arena-cue--reimburse { --vfx-ink: #ff9ab0; }
+
+/* A status landing says whether it helps or hurts before what it is (app/status-cues.ts, from the status data): the cue
+   is framed brass for a status that helps whoever gains it and danger-red for one that hurts, whatever the effect's
+   own colour (a pale one, such as Crumpled's paper, never leaves the cue unframed). */
+.playtest-vfx-cue.playtest-vfx-cue--boost.arena-cue { --vfx-ink: #ffd98a; }
+.playtest-vfx-cue.playtest-vfx-cue--debuff.arena-cue { --vfx-ink: #ff9d8f; }
+.playtest-shell--live .playtest-vfx-cue.playtest-vfx-cue--boost { --vfx-ink: var(--pf-brass); }
+.playtest-shell--live .playtest-vfx-cue.playtest-vfx-cue--debuff { --vfx-ink: var(--pf-danger); }

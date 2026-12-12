@@ -26,6 +26,7 @@ import { BEAT_GAP_MS, beatLength } from "./pose-sequence.ts";
 import { comboRequirementText } from "./combo-engine.ts";
 import { beltRequirements, beltRoad, promotionThisTurn, stripeStatus, type BeltRequirements, type BeltStop, type StripeStatus } from "./belt-progress.ts";
 import { arenaCardDecor, arenaMomentsFor, type ArenaSeatState } from "./arena-card-fx";
+import { statusTakesOverAttack, statusVfx, type StatusVfx } from "./status-cues";
 import { foleyCuesFor } from "./foley-cues";
 import { newMatSession, type MatLaunch } from "./mat-session.ts";
 import { FaceOff } from "./face-off";
@@ -812,41 +813,11 @@ const ids = (cards: EngineCard[]) => cards.map((card) => card.id ?? card.catalog
 /** A card's printed name in the session's printing (app/session-card-name.ts). */
 const findCardName = (game: EngineGame, catalogId: string) => sessionCardName(game as unknown as CardNameSource, catalogId);
 
-/** Experimental status effects (engine/arena-rules.mjs `arena-effect` events) as mat cues: each effect has its own word and
- *  colour, and only heavy, physical moments shake the screen (docs/status-effects-display.md). The prop itself plays
- *  on the fighter's card (app/arena-card-fx.tsx). */
-const LAND_WORD: Record<string, string> = { burn: "FWOOSH!", poison: "SPLORT!", freeze: "SEALED!", stapled: "KA-CHUNK!", redtape: "ZZZIP!", denied: "DENIED!", papercut: "SHHK!", wetfloor: "SPLOOSH!", barrier: "SNAP!", shock: "ZZZT!", haste: "RUSH!", brittle: "CRUMPLE!" };
-const HEAVY = new Set(["stapled", "denied", "shock", "brittle"]);
-type ArenaCue = { cue: string; accent: string; shake: boolean; rank: number };
-function arenaCueFor(event: { [key: string]: unknown }): ArenaCue | null {
-  const effect = String(event.effect ?? ""); const amount = Number(event.amount ?? 0);
-  switch (event.kind) {
-    case "applied": case "stacked": return { cue: LAND_WORD[effect] ?? `${String(event.effectName ?? effect).toUpperCase()}!`, accent: effect, shake: HEAVY.has(effect), rank: 8 };
-    case "tear": return { cue: "RIIIP!", accent: "freeze", shake: true, rank: 9 };
-    case "tick": return { cue: effect === "burn" ? `SIZZLE −${amount}` : `DRIP −${amount}`, accent: effect, shake: false, rank: 7 };
-    case "jolt": return { cue: `ZZZT! −${amount}`, accent: "shock", shake: true, rank: 8 };
-    case "denied": return { cue: "VOID!", accent: "denied", shake: true, rank: 8 };
-    case "cut": return { cue: `SHHK! −${amount}`, accent: "papercut", shake: false, rank: 6 };
-    case "crease": return { cue: `CRINKLE +${amount}`, accent: "brittle", shake: false, rank: 5 };
-    case "absorbed": return { cue: `FILED! −${amount}`, accent: "barrier", shake: false, rank: 6 };
-    case "prevented": return { cue: `SAVED! −${amount}`, accent: "barrier", shake: false, rank: 6 };
-    case "reimburse": return { cue: `KA-CHING! +${amount}`, accent: "reimburse", shake: false, rank: 6 };
-    case "zone-locked": return { cue: "PINNED!", accent: "stapled", shake: false, rank: 4 };
-    case "rush-draw": return { cue: "+1 CARD", accent: "haste", shake: false, rank: 3 };
-    case "resisted": return { cue: "RESISTED", accent: "stapled", shake: false, rank: 3 };
-    default: return null;
-  }
-}
-function arenaVfx(events: { type: string; [key: string]: unknown }[], side: (id: unknown) => "human" | "computer") {
-  const cues = events.filter((event) => event.type === "arena-effect").map((event) => ({ event, cue: arenaCueFor(event) })).filter((entry): entry is { event: typeof entry.event; cue: ArenaCue } => Boolean(entry.cue));
-  if (!cues.length) return null;
-  const top = cues.reduce((best, entry) => (entry.cue.rank > best.cue.rank ? entry : best), cues[0]);
-  const who = side(top.event.player);
-  const announcement = `${who === "human" ? "You" : "The opponent"}: ${top.cue.cue.toLowerCase()}`;
-  return {
-    cue: top.cue.cue, cueScale: top.cue.rank >= 8 ? 1.35 : 1.1, announcement, overrideAttack: top.event.kind === "tear" || top.event.kind === "applied" || top.event.kind === "stacked", accent: top.cue.accent, shake: top.cue.shake,
-    vfx: { screen: top.cue.shake ? "impact" as const : undefined, cue: top.cue.cue, cueScale: top.cue.rank >= 8 ? 1.35 : 1.1, tone: "summary" as const, announcement, accent: top.cue.accent } as Omit<Vfx, "id">,
-  };
+/** Status moments (engine `arena-effect` events) as mat cues: app/status-cues.ts reads each status's polarity from its
+ *  data. The prop itself plays on the fighter's card (app/arena-card-fx.tsx) or, on a phone, as the fighter's own
+ *  moment (app/phone-mat.tsx). */
+function statusMomentVfx(status: StatusVfx): Omit<Vfx, "id"> {
+  return { screen: status.shake ? "impact" : undefined, cue: status.cue, cueScale: status.cueScale, tone: status.tone, announcement: status.announcement, accent: status.accent, ...(status.status ? { status: status.status } : {}) };
 }
 
 /** Where and how hard the latest Attack landed, for the marks on the defender's portrait. */
@@ -859,12 +830,14 @@ function vfxFor(events: { type: string; [key: string]: unknown }[], game: Engine
   const attack = [...events].reverse().find((event) => event.type === "attack");
   const promotion = events.find((event) => event.type === "promotion");
   const side = (id: unknown): "human" | "computer" => id === HUMAN ? "human" : "computer";
-  const arena = arenaVfx(events, side);
-  if (attack && arena?.overrideAttack) {
+  const arena = statusVfx(events, side);
+  if (attack && arena && statusTakesOverAttack(arena, side(attack.defender))) {
     const attacker = side(attack.attacker); const defender = side(attack.defender);
-    return { impact: impactOf(attack, defender, Boolean(knockout)), [attacker]: "attack" as VfxKind, [defender]: knockout ? "ko" as VfxKind : "hit" as VfxKind, screen: "impact", cue: knockout ? "K.O.!" : arena.cue, cueScale: knockout ? 1.7 : arena.cueScale ?? 1.4, tone: "damage", announcement: arena.announcement, accent: knockout ? undefined : arena.accent };
+    return { impact: impactOf(attack, defender, Boolean(knockout)), [attacker]: "attack" as VfxKind, [defender]: knockout ? "ko" as VfxKind : "hit" as VfxKind, screen: "impact", cue: knockout ? "K.O.!" : arena.cue, cueScale: knockout ? 1.7 : arena.cueScale ?? 1.4, tone: "damage", announcement: arena.announcement, accent: knockout ? undefined : arena.accent, ...(arena.status ? { status: arena.status } : {}) };
   }
-  if (!attack && arena) return arena.vfx;
+  if (!attack && arena) return statusMomentVfx(arena);
+  // A status that helps (or one landing on the striker) leaves the exchange's own look and plays on its fighter.
+  const gained = attack && arena?.status ? { status: arena.status } : {};
   if (attack) {
     const damage = Number(attack.damage);
     const blocked = damage <= 0;
@@ -873,7 +846,7 @@ function vfxFor(events: { type: string; [key: string]: unknown }[], game: Engine
     const attacker = side(attack.attacker); const defender = side(attack.defender);
     const kinds: Partial<Record<"human" | "computer", VfxKind>> = { [attacker]: "attack", [defender]: knockout ? "ko" : blocked ? "block" : "hit" };
     return {
-      ...kinds, impact: impactOf(attack, defender, Boolean(knockout)), screen: blocked ? undefined : "impact", cue: knockout ? "K.O.!" : blocked ? "BLOCK!" : word, cueScale: knockout ? 1.7 : blocked ? 1.1 : tier.scale,
+      ...kinds, ...gained, impact: impactOf(attack, defender, Boolean(knockout)), screen: blocked ? undefined : "impact", cue: knockout ? "K.O.!" : blocked ? "BLOCK!" : word, cueScale: knockout ? 1.7 : blocked ? 1.1 : tier.scale,
       tone: blocked ? "block" : "damage",
       announcement: knockout ? "The field test has reached a conclusive impact." : blocked ? "Defense filed. The hit has been redirected to the paperwork." : `${damage} damage certified.`,
     };
