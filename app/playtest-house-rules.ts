@@ -53,11 +53,6 @@ export function houseRulesForEdition(enabledIds: readonly string[], edition: str
   });
 }
 
-/** The chosen house rules the classic mat (the First Printing's retiring runtime) plays: those it runs. */
-export function classicMatHouseRules(enabledIds: readonly string[]) {
-  return houseRulesForEdition(enabledIds, "first-printing").filter((id) => QUICK_DUEL_HOUSE_RULES.find((rule) => rule.id === id)?.quickDuel.classicMat !== false);
-}
-
 export function effectiveBeltThresholds(belts: readonly BeltThreshold[], enabledIds: readonly string[]) {
   const thresholds = belts.map((belt) => Number(belt.xp) || 0);
   if (!hasQuickDuelHouseRule(enabledIds, "fast-belts")) return thresholds;
