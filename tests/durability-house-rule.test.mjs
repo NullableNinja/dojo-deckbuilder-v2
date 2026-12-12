@@ -5,7 +5,6 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { loadGameData } from "../engine/rules-loader.mjs";
-import { Game } from "../engine/core.mjs";
 import { createSecondPrintingData, SecondPrintingGame } from "../engine/second-printing-game.mjs";
 import { difficultyPolicy } from "../engine/difficulty.mjs";
 import { applyHouseRuleCosts, resolveTableOptions } from "../engine/table-options.mjs";
@@ -71,14 +70,9 @@ test("Durability is off by default and recorded in the setup only when a table t
   assert.equal(data.definition.equipment.durability.enabled, false, "the canonical definition is never mutated");
 });
 
-test("the First Printing refuses Durability; its own tables and data are untouched", () => {
-  const firstPrinting = base.definition;
-  assert.throws(() => resolveTableOptions(firstPrinting, DURABILITY), /durability is not part of the first-printing/);
-  assert.throws(() => new Game(base, { table: DURABILITY }), /not part of the first-printing/);
-  assert.deepEqual(resolveTableOptions(firstPrinting, DURABILITY, "second-printing").houseRules, ["durability"]);
-  const game = new Game(base, { seed: 3 });
-  assert.equal(game.data, base, "no house rule: the canonical First Printing data is played as is");
-  assert.equal(game.definition, base.definition);
+test("Durability is a Second Printing house rule: a table of another edition refuses it", () => {
+  assert.throws(() => resolveTableOptions(base.definition, DURABILITY), /durability is not part of the first-printing/);
+  assert.deepEqual(resolveTableOptions(base.definition, DURABILITY, "second-printing").houseRules, ["durability"]);
 });
 
 test("Durability sits in canonical order with the other house rules", () => {

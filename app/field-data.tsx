@@ -6,7 +6,7 @@ import { FIELD_DATA, fieldEntry } from "./field-data-files.ts";
 import { SECOND_PRINTING_CARDS } from "./search-second-printing.ts";
 import "./field-data.css";
 
-const DATA = FIELD_DATA["second-printing"];
+const DATA = FIELD_DATA;
 const percent = (value: number) => `${Math.round(value * 100)}%`;
 /** A card the data names (a pairing) by its current name; a fighter (best with) by the roster's. */
 const CARD_NAMES = new Map(SECOND_PRINTING_CARDS.map((card) => [card.sourceCatalogId, card.name]));
@@ -15,7 +15,7 @@ const cardName = (id: string | null | undefined) => (id && CARD_NAMES.get(id)) |
 const fighterName = (id: string | null | undefined) => (id && FIGHTER_NAMES.get(id)) || "—";
 
 export function FieldDataPanel({ catalogId }: { catalogId: string }) {
-  const entry = fieldEntry(catalogId, "second-printing");
+  const entry = fieldEntry(catalogId);
   if (!entry) return null;
   const edge = entry.winRate - 0.5;
   return <section className="field-data" aria-labelledby={`field-data-${catalogId}`}>

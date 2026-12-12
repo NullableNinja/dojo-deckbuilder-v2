@@ -1,7 +1,7 @@
 // Second Printing cut-over M7a (docs/second-printing-cutover-plan.md): a forged card is a Second Printing effect
 // program. Every Forge menu entry compiles, through content/card-forge.json's `secondPrinting` forms, to a program the
 // interpreter accepts, and plays in seeded Second Printing matches, in a deck (the test bench) or in the Market (the
-// Forge Five). The First Printing build of the same spec is unchanged.
+// Forge Five). Cut-over M12 retired the First Printing build: every design is a Second Printing card.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -11,7 +11,7 @@ import { inspectCardProgram } from "../engine/effect-program.mjs";
 import { applyPosition } from "../engine/positions.mjs";
 import { trialCard } from "../engine/card-trials.mjs";
 import { difficultyPolicy } from "../engine/difficulty.mjs";
-import { buildCustomCard, buildCustomProgramCard, customCardProgram, customCardProgramProblems, customCardProgramText } from "../engine/custom-cards.mjs";
+import { applyCustomCards, buildCustomCard, buildCustomProgramCard, customCardProgram, customCardProgramProblems, customCardProgramText } from "../engine/custom-cards.mjs";
 
 const dir = new URL("../content/editions/second-printing/", import.meta.url);
 const read = (file) => JSON.parse(readFileSync(new URL(file, dir), "utf8"));
@@ -35,7 +35,7 @@ test("every Forge menu entry compiles to a Second Printing program the interpret
   }
 });
 
-test("a two-effect spec is one ability doing both in order, written in the Second Printing's voice; the First Printing build is unchanged", () => {
+test("a two-effect spec is one ability doing both in order, written in the Second Printing's voice", () => {
   const spec = { catalogId: "FORGE-A1", name: "Overtime Uppercut", kind: "Attack", zone: "High", power: 3, effects: [{ id: "papercut", amount: 2 }, { id: "draw", amount: 1 }] };
   assert.deepEqual(customCardProgram(menu, spec), [{ id: "forge-ability", trigger: "onHit", action: "conditional", target: "self", then: [
     { action: "applyStatus", target: "opponent", status: "Paper Cut", amount: 2 }, { action: "draw", target: "self", amount: 1 }] }]);
@@ -43,7 +43,15 @@ test("a two-effect spec is one ability doing both in order, written in the Secon
   const weaken = { catalogId: "FORGE-A2", name: "Soft Jab", kind: "Attack", zone: "Low", power: 2, effects: [{ id: "weaken", amount: 2 }] };
   assert.equal(customCardProgram(menu, weaken)[0].then[0].amount, -2, "a penalty is negative");
   const { card } = buildCustomCard(menu, spec);
-  assert.equal(card.rulesText, "If this Hits, give the target 2 Paper Cuts and draw 1 card.", "the First Printing card keeps its own text");
+  assert.equal(card.rulesText, customCardProgramText(menu, spec), "the printed record carries the program's text");
+  assert.equal("effects" in buildCustomCard(menu, spec), false, "no First Printing effect records");
+});
+
+test("custom cards play only on Second Printing data: First Printing data is refused with a clear error", () => {
+  const spec = { catalogId: "FORGE-A3", name: "Probe", kind: "Attack", zone: "Mid", power: 2, effects: [{ id: "draw", amount: 1 }] };
+  assert.throws(() => applyCustomCards(base, [spec]), /only on Second Printing data/);
+  assert.equal(applyCustomCards(base, []), base, "no custom cards, nothing to refuse");
+  assert.ok(applyCustomCards(data, [spec]).byId.has("FORGE-A3"));
 });
 
 test("a Second Printing table plays a forged card from its program, in a deck or in the Market, and never from effect records", () => {
@@ -102,41 +110,33 @@ test("the bots buy Market-placed forged cards in full seeded Second Printing mat
 
 // ---------- M7b: the app deals the Second Printing for the Forge ----------
 
-test("M7b: a design records its printing; it moves to the Second Printing one to one and back again", async () => {
-  const { blankDesign, cleanDesign, faceOf, forPrinting, printingOf, reforgeReasons, rulesOf } = await import("../app/card-forge.ts");
-  const first = cleanDesign({ ...blankDesign(), effects: [{ id: "papercut", amount: 1 }, { id: "draw", amount: 1 }] });
-  assert.equal(printingOf(first), "first-printing", "every design before M7 is a First Printing card");
-  assert.deepEqual(reforgeReasons(first), [], "today's whole menu maps one to one");
-  const second = forPrinting(first, "second-printing");
-  assert.equal(printingOf(second), "second-printing");
-  assert.equal(rulesOf(second), "On Hit: give the opponent 1 Paper Cut; then draw 1 card.");
-  assert.equal(faceOf(second).triggerLabel, "ON HIT");
-  assert.equal(rulesOf(first), "If this Hits, give the target 1 Paper Cut and draw 1 card.");
-  assert.equal(cleanDesign(second).printing, "second-printing", "cleaning keeps it");
-  assert.equal(forPrinting(second, "first-printing").printing, undefined, "and back");
-  assert.equal(forPrinting(second, "second-printing"), second, "nothing to do: the same design");
+test("M12: every design is a Second Printing card; an older design's printing field is read past and dropped", async () => {
+  const { blankDesign, cleanDesign, faceOf, rulesOf } = await import("../app/card-forge.ts");
+  const design = cleanDesign({ ...blankDesign(), effects: [{ id: "papercut", amount: 1 }, { id: "draw", amount: 1 }] });
+  assert.equal(rulesOf(design), "On Hit: give the opponent 1 Paper Cut; then draw 1 card.");
+  assert.equal(faceOf(design).triggerLabel, "ON HIT");
+  for (const printing of ["first-printing", "second-printing"]) assert.deepEqual(cleanDesign({ ...design, printing }), design, `a saved ${printing} design cleans to the same card`);
+  assert.equal("printing" in cleanDesign({ ...design, printing: "second-printing" }), false);
   for (const effect of menu.effects) for (const kind of effect.kinds) {
-    const design = cleanDesign({ ...blankDesign(), kind, effects: [{ id: effect.id, amount: effect.min }], printing: "second-printing" });
-    assert.equal(printingOf(design), "second-printing", `${kind} ${effect.id}`);
-    assert.ok(rulesOf(design).length > 0);
+    const each = cleanDesign({ ...blankDesign(), kind, effects: [{ id: effect.id, amount: effect.min }] });
+    assert.match(rulesOf(each), new RegExp(`^${menu.kinds[kind].secondPrinting.label}: `), `${kind} ${effect.id}`);
   }
 });
 
-test("M7b: a short share code records the printing; a format-1 code still opens, as a First Printing card", async () => {
-  const { blankDesign, cleanDesign, forPrinting, printingOf } = await import("../app/card-forge.ts");
+test("M12: a short share code still carries a printing byte, read past; a format-2 First Printing code and a format-1 code open as the same card", async () => {
+  const { blankDesign, cleanDesign } = await import("../app/card-forge.ts");
   const { decodeShared, shortCode } = await import("../app/forge-code.ts");
-  const second = forPrinting(cleanDesign({ ...blankDesign(), effects: [{ id: "rush", amount: 1 }], kind: "Kata" }), "second-printing");
-  const code = shortCode(second, "https://example.test/#forge/").code;
-  assert.equal(printingOf(decodeShared(code)), "second-printing");
-  const firstCode = shortCode(forPrinting(second, "first-printing"), "https://example.test/#forge/").code;
-  assert.equal(printingOf(decodeShared(firstCode)), "first-printing");
+  const design = cleanDesign({ ...blankDesign(), effects: [{ id: "rush", amount: 1 }], kind: "Kata" });
+  const code = shortCode(design, "https://example.test/#forge/").code;
+  assert.deepEqual(decodeShared(code), design);
+  const bytes = Uint8Array.from(atob(code.slice(2).replace(/-/g, "+").replace(/_/g, "/")), (char) => char.charCodeAt(0));
+  assert.deepEqual([bytes[0], bytes[1]], [2, 1], "format 2, printing byte 1");
+  const encode = (list) => `c/${btoa(String.fromCharCode(...list)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "")}`;
+  // A format-2 code made for the First Printing (printing byte 0, before M12) opens as the same card.
+  assert.deepEqual(decodeShared(encode(Uint8Array.from([2, 0, ...bytes.slice(2)]))), design);
   // A format-1 code is the format-2 bytes without the printing byte.
-  const bytes = Uint8Array.from(atob(firstCode.slice(2).replace(/-/g, "+").replace(/_/g, "/")), (char) => char.charCodeAt(0));
-  const legacy = Uint8Array.from([1, ...bytes.slice(2)]);
-  const legacyCode = `c/${btoa(String.fromCharCode(...legacy)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "")}`;
-  const opened = decodeShared(legacyCode);
-  assert.equal(opened.name, second.name);
-  assert.equal(printingOf(opened), "first-printing");
+  assert.deepEqual(decodeShared(encode(Uint8Array.from([1, ...bytes.slice(2)]))), design);
+  assert.equal(decodeShared(encode(Uint8Array.from([2, 7, ...bytes.slice(2)]))), null, "an unknown printing byte is refused");
 });
 
 test("M7b: the Forge Five play in every Second Printing Play format, and either side can buy them", async () => {
@@ -164,13 +164,12 @@ test("M7b: the Forge Five play in every Second Printing Play format, and either 
   }
 });
 
-test("M7b: sparring deals the card's printing and compares it with that printing's printed peers (its Field Data)", async () => {
+test("sparring deals the Second Printing and compares the card with its printed peers (their Field Data)", async () => {
   const { printedPeers, runSparring } = await import("../app/forge-sparring.ts");
   const spec = { catalogId: "FORGE-X", name: "Probe", kind: "Attack", zone: "Mid", power: 3, effects: [{ id: "papercut", amount: 1 }] };
-  const report = runSparring(spec, 2, () => {}, "second-printing");
+  const report = runSparring(spec, 2, () => {});
   assert.equal(report.pairs, 2);
-  assert.deepEqual(report.peers, printedPeers(spec, "second-printing"));
+  assert.deepEqual(report.peers, printedPeers(spec));
   assert.ok(report.peers && report.peers.count >= 1, "Second Printing Attacks at that price have field data");
-  assert.notDeepEqual(printedPeers(spec, "second-printing"), printedPeers(spec, "first-printing"), "each printing has its own peers");
-  assert.deepEqual(runSparring(spec, 2, () => {}, "second-printing"), report, "the same rules, the same report");
+  assert.deepEqual(runSparring(spec, 2, () => {}), report, "the same rules, the same report");
 });

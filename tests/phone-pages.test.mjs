@@ -243,6 +243,7 @@ test("mobile audit batch 11: the tour holds the page between steps, the FFA ring
 
 test("mobile audit batch 12: coach call fits, Boss named, slimmer landscape bars, one clear button, Top steps aside", () => {
   assert.match(read("app/quarterly-review.css"), /\.bout-reel:has\(\.qr-call\) \.reel-standee img \{ height: clamp\(80px, 13vh, 120px\); \}/, "the three plans fit a short phone (ladder-5)");
+  assert.match(read("app/quarterly-review.css"), /@media \(max-height: 500px\) and \(orientation: landscape\) \{\n  \.qr-call-plans \{ grid-template-columns: repeat\(3, minmax\(0, 1fr\)\); \}/, "sideways, the plans sit side by side");
   assert.match(read("app/phone-mat.tsx"), /const seatLabel = seat\.isBoss \? bossTitle\(game\) : name === title \? kicker : name;/, "the Boss's strip names the Boss (modes-13)");
   assert.match(read("app/play-stepper.css"), /body \.play-ready \{ padding-block: 4px; gap: 10px; \}/, "a slim ready bar sideways (mat-6)");
   assert.match(read("app/globals.css"), /\.search-box input\[type="search"\]::-webkit-search-cancel-button \{ -webkit-appearance: none; appearance: none; \}/, "one clear button (reference-10)");
@@ -262,4 +263,13 @@ test("mobile audit batch 13: polish (labels, brass, hover, sheets, tour ring, bu
   assert.match(read("app/tour/spotlight-geometry.ts"), /export function clampBox\(/, "tour rings stay on screen (shell-11)");
   assert.match(read("app/bulletin-board.tsx"), /<BulletinSteps cork=\{cork\} \/>/, "the Bulletin says where you are and steps with buttons (shell-9)");
   for (const file of ["app/collection-page.css", "app/pack-counter.css"]) assert.doesNotMatch(read(file), /font(-size)?:[^;]*\b(9|10|11)px/, `${file}: 12px floor (collection-12)`);
+});
+
+test("mobile audit batch 14: ledger stamps match the picker, binder sheet says its name once, props are named", () => {
+  const ledger = read("app/saga-ledger.tsx");
+  assert.match(ledger, /import \{ sagaSpine \} from "\.\.\/engine\/story\/saga\.mjs";/, "the ledger reads the same open flags as the picker (story-11)");
+  assert.match(ledger, /open=\{arc\.open && \(opens\.get\(chapter\.id\) \?\? false\)\}/);
+  assert.match(read("app/series-binder.tsx"), /className=\{`series-binder-head\$\{preview \? "" : " is-in-sheet"\}`\}/, "the sheet's title is not repeated (collection-15)");
+  assert.match(read("app/forge-art-desk.tsx"), /<small aria-hidden="true">\{prop\.name\}<\/small>/, "props named under their pictures, not by tooltip (collection-14)");
+  assert.doesNotMatch(read("app/forge-art-desk.tsx"), /title=\{prop\.name\}/);
 });
