@@ -5,7 +5,7 @@
 // always play the same bout, so a run on orders replays exactly. The page hands in the table and the fighters' names,
 // so this module never reads the browser.
 import { coachedPolicy, difficultyPolicy } from "../engine/difficulty.mjs";
-import { AUTO_STYLES, autoStyleById } from "./auto-styles.ts";
+import { AUTO_STYLES, autoStyleById, ladderHabitsOf } from "./auto-styles.ts";
 import { matchReceipt } from "./career-match.ts";
 import type { MatchReceipt } from "./career.ts";
 import { EngineSession, type BotPolicy } from "./engine-session.ts";
@@ -26,11 +26,10 @@ function seatPolicy(mine: BotPolicy, theirs: BotPolicy): BotPolicy {
   };
 }
 
-/** Your seat's judgement: an Auto style by id (Standing Orders' "Fight on Auto in my style"), or Master when none. */
+/** Your seat's judgement: an Auto style by id, on its Ladder habits (Standing Orders' "Fight on Auto in my style"), or Master when none. */
 function yourPolicy(styleId: string | null): BotPolicy {
   if (!styleId) return difficultyPolicy("master") as BotPolicy;
-  const style = autoStyleById(styleId);
-  return coachedPolicy(AUTO_STYLES.base, style.habits, { peeksAtHand: AUTO_STYLES.peeksAtHand }) as BotPolicy;
+  return coachedPolicy(AUTO_STYLES.base, ladderHabitsOf(autoStyleById(styleId)), { peeksAtHand: AUTO_STYLES.peeksAtHand }) as BotPolicy;
 }
 
 export type AutoBout = ReturnType<typeof autoBattle>;

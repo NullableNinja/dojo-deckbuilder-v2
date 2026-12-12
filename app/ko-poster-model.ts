@@ -63,13 +63,15 @@ export function posterModel(input: PosterInput): PosterModel {
   const verdict = hl.winner === null ? "Double knockout" : you === null ? `${fighters[winner].short} wins` : won ? (auto ? "Won on Auto" : "You won") : (auto ? "Lost on Auto" : "You lost");
   const move = hl.finisher ? { name: cardName(hl.finisher.card), damage: hl.finisher.damage } : null;
   const where = place ?? "The dojo";
-  const summary = `${verdict}. ${hl.headline}. ${fighters[winner].short} knocked out ${fighters[loser].short} in round ${hl.rounds}${move ? ` with ${move.name} for ${move.damage}` : ""}${place ? ` at ${place}` : ""}. ${hl.deck}`;
+  // Told from the knockout alone, the whole-match totals are unknown: the deck says only what the knockout was.
+  const deck = input.partial && move ? `${fighters[winner].short} knocks out ${fighters[loser].short} with ${move.name} for ${move.damage} in round ${hl.rounds}.` : hl.deck;
+  const summary = `${verdict}. ${hl.headline}. ${fighters[winner].short} knocked out ${fighters[loser].short} in round ${hl.rounds}${move ? ` with ${move.name} for ${move.damage}` : ""}${place ? ` at ${place}` : ""}. ${deck}`;
   return {
     winnerSide: winner === 0 ? "left" : "right", winner, loser, you,
     band: { mode, place: where, round: `Round ${hl.rounds}` },
     verdict: { text: verdict, won },
     headline: hl.headline,
-    deck: hl.deck,
+    deck,
     move,
     quote: quote ? { text: quote, by: fighters[winner].short } : null,
     hp: [0, 1].map((seat) => ({ name: fighters[seat].short, hp: Math.max(0, hl.finish.hp[seat]), maxHp: fighters[seat].maxHp, you: you === seat })) as PosterModel["hp"],

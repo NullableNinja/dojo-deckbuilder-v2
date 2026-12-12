@@ -34,8 +34,6 @@
 }
 
 /* The fighters' last words on the result certificate (paper in both themes, like the certificate). */
-.victory-quote { margin: 0 0 10px; padding: 8px 12px; border-left: 5px solid var(--pf-action); color: #17263a; background: rgba(255, 250, 240, .7); font: 700 16px/1.35 var(--pf-sans); }
-.victory-quote cite { display: block; margin-top: 2px; color: #526157; font: 700 11px/1.2 var(--pf-mono); font-style: normal; letter-spacing: .06em; text-transform: uppercase; }
 .victory-retort { margin: 0 0 8px !important; color: #3b4a42 !important; font-style: italic; }
 
 /* LD-02: a conversation plays turn by turn; whoever is not speaking steps back a little. Written notes and captioned

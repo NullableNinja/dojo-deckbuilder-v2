@@ -23,6 +23,7 @@ import { KoComic } from "./ko-comic";
 import type { KoStory } from "./ko-story.ts";
 import { levelMeritOf } from "./payroll-reveal";
 import { eventLabel, eventReturn, eventReturnHash } from "./match-events";
+import { plainModeName } from "./play-stepper";
 import type { EngineGame, EngineSession, SavedSession } from "./engine-session";
 import type { FiledMatch } from "./match-filing";
 import { initialFlow, resultFlow, skipsBeat, type ResultSheet } from "./result-flow.ts";
@@ -122,6 +123,7 @@ function ResultSheetPage({ game, session, human, saved, filed, friendly = false,
   const returnTo = eventReturn(kind);
   const view = resultView({
     kind, eventName: eventLabel(kind), returnTo, won, friendly, allAuto,
+    // The K.O. Poster draws the knockout's two fighters at any seat count (app/ko-poster-model.ts posterSeats).
     comic: Boolean(story), sensei: hasReview, replay: Boolean(onWatch || code), round: game.round, opponent: them.character.name, caseNo: caseNumber(matchId),
   });
   const [claimed, setClaimed] = useState<ClaimedPrimary | null>(null);
@@ -253,7 +255,7 @@ function ResultSheetPage({ game, session, human, saved, filed, friendly = false,
     {sheet === "sensei" && saved && <ResultSheet kind="sensei" eyebrow="Sensei's Review" title="Notes on your play" onClose={close}>
       <SenseiReviewPanel saved={saved} />
     </ResultSheet>}
-    {sheet === "comic" && story && <TopLayer rank={LAYER.sheet}><KoComic game={game} story={story} still={still} onDone={close} saved={saved} human={human} mode={eventLabel(kind) ?? "Quick Duel"} auto={split.autoTurns > 0} onWatch={onWatch ? () => { close(); onWatch(); } : undefined} /></TopLayer>}
+    {sheet === "comic" && story && <TopLayer rank={LAYER.sheet}><KoComic game={game} story={story} still={still} onDone={close} saved={saved} human={human} mode={eventLabel(kind) ?? plainModeName(session.setup.mode, "Quick Duel")} auto={split.autoTurns > 0} onWatch={onWatch ? () => { close(); onWatch(); } : undefined} /></TopLayer>}
   </TopLayer>;
 }
 

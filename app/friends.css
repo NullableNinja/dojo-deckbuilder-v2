@@ -1,7 +1,7 @@
 /* The Friends desk (#duel) and the friend mat's overlays: the pass-and-play privacy cover and the postcard to
    send. Paper-Fu tokens only; the cover and postcard sit on the stage ink, which is dark in both themes. */
 @layer components {
-  .friends-page { display: grid; gap: 22px; padding-block: 28px 56px; color: var(--pf-ink); }
+  .friends-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; padding-block: 28px 56px; color: var(--pf-ink); }
   .friend-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
   .friend-panel { display: grid; gap: 14px; padding: 22px 24px; border: 1.5px solid var(--pf-line-strong); border-radius: 4px; background: var(--pf-surface-raised); box-shadow: var(--pf-shadow-paper); }
   .friend-panel .eyebrow { color: var(--pf-brass-text); }
@@ -48,7 +48,7 @@
   .friend-duel-status.is-their-move, .friend-duel-status.is-invited { color: var(--pf-ink-soft); }
   .friend-duel-status.is-finished { color: var(--pf-brass-text); }
 
-  @media (max-width: 860px) { .friend-columns, .friend-names { grid-template-columns: 1fr; } }
+  @media (max-width: 860px) { .friend-columns, .friend-names { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 600px) {
     .friends-page { gap: 14px; }
     .friend-columns { gap: 14px; }

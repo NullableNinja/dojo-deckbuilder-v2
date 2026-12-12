@@ -12,7 +12,8 @@
 //     Signing out revokes the session with the service and removes them.
 //   - Only the anon key is used; row-level security limits every request to the signed-in player's own row.
 import type { CloudConfig } from "./cloud-config.ts";
-import { CLOUD_SAVE_LIMIT, isCloudSave, type CloudBackend, type CloudRow, type CloudSave, type StoreResult } from "./cloud-sync.ts";
+import { isCloudSave, type CloudBackend, type CloudRow, type CloudSave, type StoreResult } from "./cloud-sync.ts";
+import { cloudSaveProblem } from "./cloud-save-rules.ts";
 import { saveKey, saveStorage, type StorageBackend } from "./save-store.ts";
 import { KNOWN_ENTITLEMENTS, entitlementsFromUser, photoFromUser, safePhotoUrl, type Entitlement } from "./account-identity.ts";
 
@@ -74,13 +75,24 @@ function sessionFrom(answer: unknown, now: number): CloudSession {
   };
 }
 
-/** What the database's save checks say, in the sync's words (docs/supabase-setup.md, `check_player_save`). */
-function failureOf(status: number, text: string): StoreResult {
-  if (status === 401 || status === 403) return { ok: false, reason: "signed-out" };
-  if (status === 409 || /duplicate key/.test(text)) return { ok: false, reason: "conflict" };
-  if (/paper_fu_save_rate_limited/.test(text)) return { ok: false, reason: "rate-limited" };
-  if (/paper_fu_save_too_large/.test(text) || status === 413) return { ok: false, reason: "too-large" };
-  return { ok: false, reason: "refused" };
+/**
+ * What the database's save checks say, in the sync's words (docs/supabase-setup.md, `check_player_save`). Every
+ * refusal the database names has its own reason; a shape refusal says which rule the save broke, found by checking it
+ * again here (app/cloud-save-rules.ts). Only an answer nobody expected reads as a plain "refused".
+ */
+export function failureOf(status: number, text: string, save?: CloudSave): StoreResult {
+  if (status === 401 || status === 403 || /paper_fu_save_not_yours/.test(text)) return { ok: false, reason: "signed-out" };
+  if (status === 409 || /duplicate key|paper_fu_save_conflict/.test(text)) return { ok: false, reason: "conflict" };
+  if (status === 429 || /paper_fu_save_rate_limited/.test(text)) return { ok: false, reason: "rate-limited" };
+  if (/paper_fu_save_too_large/.test(text) || status === 413) {
+    const problem = save && cloudSaveProblem(save)?.words;
+    return problem ? { ok: false, reason: "too-large", problem } : { ok: false, reason: "too-large" };
+  }
+  if (/paper_fu_save_invalid|player_saves_save_shape/.test(text)) {
+    return { ok: false, reason: "refused", problem: (save && cloudSaveProblem(save)?.words) || "The save service said the save is not in the shape it keeps." };
+  }
+  if (status >= 500) return { ok: false, reason: "offline" };
+  return { ok: false, reason: "refused", problem: `The save service turned the save down (answer ${status}).` };
 }
 
 export function createSupabaseCloud(config: CloudConfig, deps: Deps = browserDeps()) {
@@ -140,12 +152,14 @@ export function createSupabaseCloud(config: CloudConfig, deps: Deps = browserDep
       return { save: row.save, revision: row.revision, updatedAt: String(row.updated_at ?? "") };
     },
     async store(save: CloudSave, expectedRevision: number): Promise<StoreResult> {
-      if (JSON.stringify(save).length > CLOUD_SAVE_LIMIT) return { ok: false, reason: "too-large" };
+      // Never send a save the database would refuse (the sync checks too; this is the last door out).
+      const problem = cloudSaveProblem(save);
+      if (problem) return { ok: false, reason: problem.rule === "size" ? "too-large" : "refused", problem: problem.words };
       const { accessToken, userId } = await signedIn();
       const response = expectedRevision === 0
         ? await call("/rest/v1/player_saves?select=save,revision,updated_at", { method: "POST", token: accessToken, prefer: "return=representation", body: { user_id: userId, save, revision: 1 } })
         : await call(`/rest/v1/player_saves?select=save,revision,updated_at&user_id=eq.${userId}&revision=eq.${expectedRevision}`, { method: "PATCH", token: accessToken, prefer: "return=representation", body: { save, revision: expectedRevision + 1 } });
-      if (!response.ok) return failureOf(response.status, await response.text());
+      if (!response.ok) return failureOf(response.status, await response.text(), save);
       const rows = await response.json() as { save: CloudSave; revision: number; updated_at: string }[];
       // An update that matched no row means another device wrote first.
       if (!Array.isArray(rows) || !rows.length) return { ok: false, reason: "conflict" };

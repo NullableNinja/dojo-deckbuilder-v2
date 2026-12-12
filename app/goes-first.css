@@ -18,8 +18,8 @@
 .goes-first.is-you { border-left-color: var(--pf-blue); }
 .goes-first > span {
   color: var(--pf-muted);
-  font: 800 10px/1.2 var(--pf-mono);
-  letter-spacing: .08em;
+  font: 800 12px/1.2 var(--pf-mono);
+  letter-spacing: .02em;
   text-transform: uppercase;
   text-wrap: balance;
 }

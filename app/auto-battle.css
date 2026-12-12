@@ -93,6 +93,8 @@
   color: var(--pf-on-action); background: var(--pf-action); border: 2px solid var(--pf-action); border-radius: var(--pf-radius-small);
   box-shadow: 3px 4px 0 var(--pf-action-deep); font: 400 20px/1 var(--pf-display); letter-spacing: .03em; text-transform: uppercase; cursor: pointer;
 }
+/* `.phone-mat button { color: inherit }` outranks the bare class: cream on light ember in dark (mobile audit modes-4). */
+.phone-mat .auto-takeover { color: var(--pf-on-action); }
 .auto-takeover:active { translate: 1px 2px; box-shadow: 1px 2px 0 var(--pf-action-deep); }
 .auto-tools { grid-area: tools; display: flex; gap: 8px; }
 .auto-speed { display: flex; flex: 0 0 auto; }

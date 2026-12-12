@@ -158,3 +158,15 @@ test("raised PLAY is never covered by the open Desk sheet (the bar stacks over i
   assert.match(css, /\.shell-tab--play \{\s*height: calc\(var\(--pf-shell-bar\) - 4px\); transform: translateY\(-12px\);/, "PLAY is the one raised tab");
   assert.match(read("scripts/shell-check.mjs"), /PLAY covered at/, "the browser check samples PLAY's top edge at 360, 390 and 430");
 });
+
+test("the phone's Back closes the Desk and the ID card instead of changing the page behind them (mobile audit shell-1)", () => {
+  const hook = read("app/use-back-closes.ts");
+  assert.match(hook, /window\.history\.pushState\(\{ \.\.\.\(window\.history\.state \?\? \{\}\), \[OVERLAY_STATE_KEY\]: id \}, "", window\.location\.href\)/, "an open overlay owns one entry at the same address");
+  assert.match(hook, /if \(runs\.current === run && marked\(\)\) window\.history\.back\(\)/, "closing in place drops that entry, StrictMode-safe");
+  assert.match(hook, /openOverlays === 0\) window\.history\.back\(\)/, "an entry left behind by a navigation is stepped over");
+  assert.match(read("app/routing.ts"), /const \{ \[OVERLAY_STATE_KEY\]: _overlay, \.\.\.kept \}/, "a page reached from an open sheet does not inherit its mark");
+  const app = read("app/companion-app.tsx");
+  assert.match(app, /useBackCloses\("desk", deskOpen, closeDesk\);/);
+  assert.match(app, /useBackCloses\("agent-card", userMenuOpen, closeCard\);/);
+  assert.match(app, /useEffect\(\(\) => skipStaleOverlayEntries\(\), \[\]\);/);
+});

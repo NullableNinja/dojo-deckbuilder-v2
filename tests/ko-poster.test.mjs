@@ -70,6 +70,8 @@ test("a Free-for-All that ends on seats 2 and up gets a poster of that knockout 
     assert.equal(winner, session.game.players[story.attacker].character.name.split(",")[0], "the winner on the poster is the fighter who landed the knockout");
     assert.equal(model.hp[hl.loser].hp, 0);
     assert.ok(model.headline.length > 0 && !model.headline.includes("undefined"));
+    assert.doesNotMatch(model.deck, /out-hit|damage each|hits harder/, "no whole-match totals from the knockout alone");
+    assert.match(model.deck, /knocks out/);
     if (story.attacker >= 2 || story.defender >= 2) checked += 1;
   }
   assert.ok(checked > 0, "at least one match ended on seat 2 or later");
