@@ -36,3 +36,31 @@ test("a folder sheet on Home keeps the light and dark tokens (no hard-coded colo
   assert.doesNotMatch(css, /#[0-9a-f]{3,8}\b|rgba?\(/i);
   assert.doesNotMatch(css, /--pf-guard|green/i);
 });
+
+test("the roster strip moves focus with the arrows, Home and End, and stops at its ends", async () => {
+  const { stripStep } = await import("../app/roster-strip-step.ts");
+  assert.equal(stripStep("ArrowRight", 0, 5), 1);
+  assert.equal(stripStep("ArrowRight", 4, 5), 4);
+  assert.equal(stripStep("ArrowLeft", 0, 5), 0);
+  assert.equal(stripStep("Home", 3, 5), 0);
+  assert.equal(stripStep("End", 1, 5), 4);
+  assert.equal(stripStep("Enter", 1, 5), -1);
+  assert.equal(stripStep("ArrowRight", 0, 0), -1);
+});
+
+test("Personnel Files is one folder: Your files (one sideways strip), Seals said once, and the Archive with sealed cases in one closed drawer", () => {
+  const page = read("app/personnel-page.tsx");
+  assert.match(page, /\{ id: "files", label: "Your files"/);
+  assert.match(page, /\{ id: "seals", label: "Seals"/);
+  assert.match(page, /\{ id: "archive", label: "Archive"/);
+  assert.match(page, /<RosterStrip label=/);
+  // The repeated "win all of any one of these fighters' chapters" line is said once, in the Archive's header.
+  assert.equal(page.match(/Win all of any one of/g)?.length, 1);
+  assert.match(page, /<details className="archive-sealed" open=\{focusSealed \|\| undefined\}>/);
+  // A case opened from a file lands on the Archive tab; file addresses (#personnel/<catalog ID>) are unchanged.
+  assert.match(page, /if \(caseFocus\) setTab\("archive"\)/);
+  assert.match(page, /\{ page: "personnel", fighterId: id \}/);
+  // Seals are explained once, with the files closest to their next seal (eight at most).
+  assert.match(page, /function SealsGuide/);
+  assert.match(page, /\.slice\(0, 8\)/);
+});

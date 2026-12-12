@@ -86,6 +86,8 @@ export const SAVE_RECORDS: readonly SaveRecordSpec[] = [
     "desk-drawer",
     // The sign-in reminder has shown in this tab (it shows at most once per visit).
     "signin-reminder-shown",
+    // The phone pages' folder tabs (docs/design/pages/pages-plan.md): Home's lower folder, Personnel Files.
+    "paper-fu-home-folder", "paper-fu-personnel-tab",
   ]),
   ...visit(["ddb-reloaded-"], { family: true }),
 ];
