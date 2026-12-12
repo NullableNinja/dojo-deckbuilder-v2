@@ -18,9 +18,15 @@ export function OfferCard({ offer, disabled = false, disabledText, selected, onT
   </button></li>;
 }
 
-export type IncidentChoice = { label: string; summary: string };
+/** `disabled`: the run cannot take it now (on the Ladder, it costs more Petty Cash than the run holds). */
+export type IncidentChoice = { label: string; summary: string; disabled?: boolean };
 
-/** An Office Incident's choices: each a button with what it does in words. */
-export function IncidentChoices({ choices, onChoose }: { choices: IncidentChoice[]; onChoose: (index: number) => void }) {
-  return <ul className="field-choices">{choices.map((choice, index) => <li key={`${choice.label}-${index}`}><button type="button" className="field-choice" onClick={() => onChoose(index)}><b>{choice.label}</b><span>{choice.summary}</span></button></li>)}</ul>;
+/** An Office Incident's choices: each a button with what it does in words; one that cannot be taken says why. */
+export function IncidentChoices({ choices, onChoose, disabledText }: { choices: IncidentChoice[]; onChoose: (index: number) => void; disabledText?: string }) {
+  return <ul className="field-choices">{choices.map((choice, index) => <li key={`${choice.label}-${index}`}>
+    <button type="button" className="field-choice" disabled={choice.disabled} onClick={() => onChoose(index)}>
+      <b>{choice.label}</b><span>{choice.summary}</span>
+      {choice.disabled && disabledText && <small className="field-choice-note">{disabledText}</small>}
+    </button>
+  </li>)}</ul>;
 }
