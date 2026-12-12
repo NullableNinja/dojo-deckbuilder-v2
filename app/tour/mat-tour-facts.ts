@@ -5,7 +5,7 @@ import type { EngineEvent, EngineGame } from "../engine-session.ts";
 import { matPhase } from "../mat-view.ts";
 import type { Facts } from "./tour-script.ts";
 
-export type MatTourView = {
+type MatTourView = {
   /** The hand card standing up (selected), or null. */
   standingCardId: string | null;
   deskOpen: boolean;

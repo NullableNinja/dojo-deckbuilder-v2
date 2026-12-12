@@ -43,7 +43,7 @@ import "./match-result.css";
 
 const SENSEI_ART = fighterIllustrationUrl({ name: "Sensei Ducktape", catalogId: "" });
 
-export type MatchResultProps = {
+type MatchResultProps = {
   game: EngineGame;
   session: EngineSession;
   human: number;

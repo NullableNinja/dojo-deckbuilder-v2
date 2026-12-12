@@ -24,7 +24,7 @@ import { ShellIcon } from "./shell-icons";
 import type { ThemeChoice } from "./user-preferences";
 import "./agent-card.css";
 
-export type AgentCardProps = {
+type AgentCardProps = {
   open: boolean;
   variant: CardVariant;
   agent: AgentIdentity;

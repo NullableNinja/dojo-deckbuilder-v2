@@ -23,7 +23,7 @@ const PORTRAIT_WIDTH = 0.75;
 const boxOf = ([left, top, right, bottom]: Corners): Box => ({ left, top, right, bottom });
 
 /** Whether a layer is drawn on the shared 4:3 canvas (actor packs and props) or is an old portrait-shaped cast image. */
-export const onCanvas = (layer: SceneLayer) => layer.kind === "prop" || Object.hasOwn(ACTORS, layer.id);
+const onCanvas = (layer: SceneLayer) => layer.kind === "prop" || Object.hasOwn(ACTORS, layer.id);
 
 /** A layer's size as shares of the 4:3 stage: on a 4:3 stage a 4:3 picture is as wide (in %) as it is tall. */
 export function layerSize(layer: SceneLayer) {

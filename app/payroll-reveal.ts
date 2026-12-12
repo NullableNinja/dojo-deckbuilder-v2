@@ -3,7 +3,7 @@
 // without a browser. Presentation only: every number comes from the Payroll the engine already filed.
 import type { Payroll } from "./career.ts";
 
-export type MeterFrame = { pct: number; level: number; reset?: boolean };
+type MeterFrame = { pct: number; level: number; reset?: boolean };
 export type Beat =
   | { kind: "line"; index: number; merit: number; tickets: number; stubs: number; ms: number }
   | { kind: "exchange"; ms: number }

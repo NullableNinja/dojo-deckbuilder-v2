@@ -77,7 +77,7 @@ function buzz(still: boolean, pattern: number | number[] = 8) {
 
 // ---------- Props ----------
 
-export type PhoneHand = {
+type PhoneHand = {
   cards: EngineCard[];
   selectedId: string | null;
   select: (instanceId: string | null) => void;

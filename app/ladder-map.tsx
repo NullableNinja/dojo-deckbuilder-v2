@@ -7,10 +7,11 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { BoardToken, useTokenHop } from "./board-token";
 import { facingProps } from "./card-art";
 import { bossTitle, FLOORS, forkFor, halfFloorFor, opponentFor, stopsFor, twistFor, type FieldRun, type Stop, type StopKind } from "./field-test";
+import { rungStates } from "./ladder-rungs";
 import { HALF_FLOOR_ICONS, HalfFloorPath, HalfStep, NoticeSlip, type MapState, type PathLane, type PathStop } from "./ladder-stops-ui";
 import "./ladder-map.css";
 
-export const STOP_LABEL: Record<StopKind, string> = { bout: "Bout", elite: "Elite", boss: "Floor boss", boon: "Lucky find", supply: "Supply Closet", vending: "Vending", event: "Incident", infirmary: "Infirmary", rival: "Grudge match", shop: "Merchant", fork: "Fork" };
+const STOP_LABEL: Record<StopKind, string> = { bout: "Bout", elite: "Elite", boss: "Floor boss", boon: "Lucky find", supply: "Supply Closet", vending: "Vending", event: "Incident", infirmary: "Infirmary", rival: "Grudge match", shop: "Merchant", fork: "Fork" };
 /** What an event stop is called by the deck it deals from (a half floor's landing, door, Coffee Break, ...). */
 export const DECK_LABEL: Record<string, string> = { office: "Incident", landing: "Landing", door: "The door", "coffee-break": "Coffee Break", wager: "Office Pool", errand: "Errand", payoff: "Errand" };
 /** A stop's name on the map and the stage: its deck's name for an event stop, else its kind's. */
@@ -42,7 +43,7 @@ const LADDER_ICONS: Record<string, ReactNode> = {
  * Every path icon, by kind: the Ladder's stops and Story Mode's spaces (app/story-board.tsx). One drawing per meaning,
  * so a bout, an elite, a find or a vending machine looks the same on both boards.
  */
-export const PATH_ICONS: Record<string, ReactNode> = {
+const PATH_ICONS: Record<string, ReactNode> = {
   ...LADDER_ICONS,
   encounter: LADDER_ICONS.bout,
   "act-elite": LADDER_ICONS.boss,
@@ -73,13 +74,11 @@ export const StopIcon = ({ kind }: { kind: string }) => <svg className="ladder-i
 type Indexed = Stop & { at: number };
 
 /** The ladder's rungs, ground up: every floor, with each half floor's step after the floor it follows. */
-function Rungs({ run, stops, here }: { run: FieldRun; stops: readonly Indexed[]; here: Indexed | null }) {
-  const won = run.status === "won";
-  const halves = [...new Set(stops.filter((stop) => stop.segment === "half").map((stop) => stop.half!))];
-  const lastOf = (half: number) => Math.max(...stops.filter((stop) => stop.half === half).map((stop) => stop.at));
-  const atFloor = here?.floor ?? (won ? FLOORS.length : 0);
-  const floorState = (index: number): MapState => won || index < atFloor ? "done" : index === atFloor && here?.segment === "floor" ? "here" : "ahead";
-  const halfState = (half: number): MapState => won || run.stop > lastOf(half) ? "done" : here?.half === half && here.segment === "half" ? "here" : "ahead";
+function Rungs({ run, stops }: { run: FieldRun; stops: readonly Indexed[] }) {
+  const states = rungStates(run);
+  const halves = [...states.halves.keys()];
+  const floorState = (index: number): MapState => states.floors[index];
+  const halfState = (half: number): MapState => states.halves.get(half)!;
   return <ol className={`ladder-rungs${halves.length ? " ladder-rungs--with-halves" : ""}`} aria-label="Floors, from the ground up">
     {FLOORS.map((floor, index) => {
       const state = floorState(index);
@@ -134,7 +133,7 @@ export function LadderMap({ run, portrait }: { run: FieldRun; portrait: (catalog
   useTokenHop(pathRef, `floor-${floorIndex}`, `${run.status}:${run.stop}`);
   const half = onHalf ? halfFloorFor(run) : null;
   return <section className="ladder-map" aria-label="The Corporate Ladder">
-    <Rungs run={run} stops={stops} here={here} />
+    <Rungs run={run} stops={stops} />
     <div className="ladder-floor">
       <header>
         {half ? <><span className="eyebrow">Half floor · between Floors {floorIndex} and {floorIndex + 1}</span><b>{half.name}, Floor {half.number}</b></>

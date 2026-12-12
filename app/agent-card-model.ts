@@ -9,7 +9,7 @@ export type CardVariant = "a" | "b" | "c";
 export const CARD_VARIANT: CardVariant = "c";
 
 /** The rubber stamp on the photo: the account state at a glance. */
-export type PhotoStamp = { word: string; kind: "local" | "hold" | "onfile" | "attn" };
+type PhotoStamp = { word: string; kind: "local" | "hold" | "onfile" | "attn" };
 export function photoStamp(account: BadgeAccount, state: CloudState): PhotoStamp {
   switch (account) {
     case "local": return { word: "Saved here", kind: "local" };
@@ -21,7 +21,7 @@ export function photoStamp(account: BadgeAccount, state: CloudState): PhotoStamp
 }
 
 /** The account strip under the identity: what it says, and where its button goes (the back of the card, or nowhere). */
-export type AccountStrip = { title: string; line: string; action: string | null; goesTo: "sign-in" | "account" | null };
+type AccountStrip = { title: string; line: string; action: string | null; goesTo: "sign-in" | "account" | null };
 export function accountStrip(account: BadgeAccount, state: CloudState, lastSynced: string | null): AccountStrip {
   switch (account) {
     case "local": return { title: "Saved on this device", line: "This build has no sign-in · keep a save file", action: null, goesTo: null };
@@ -33,7 +33,7 @@ export function accountStrip(account: BadgeAccount, state: CloudState, lastSynce
 }
 
 /** The Packs quick button, or none while the Collection is still closed: a closed mode is never shown. */
-export type PacksButton = { label: string; note: string };
+type PacksButton = { label: string; note: string };
 export function packsButton(tickets: number, packsOpen: boolean): PacksButton | null {
   return packsOpen ? { label: "Packs", note: tickets ? `${tickets} ready` : "None waiting" } : null;
 }

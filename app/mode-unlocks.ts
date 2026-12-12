@@ -10,7 +10,7 @@
 import modesJson from "../content/modes.json" with { type: "json" };
 import type { SiteRoute } from "./routing.ts";
 
-export type ModeEvidence = { records?: string[]; career?: string[] };
+type ModeEvidence = { records?: string[]; career?: string[] };
 export type ModeInfo = { id: string; name: string; pitch: string; pages: string[]; play: string[]; invite?: boolean; evidence: ModeEvidence };
 export const MODES: readonly ModeInfo[] = (modesJson as { modes: ModeInfo[] }).modes;
 const BY_ID = new Map(MODES.map((mode) => [mode.id, mode]));
@@ -39,7 +39,7 @@ export type ModeAccess = {
 };
 
 /** The facts access depends on: the player's level, the modes they have played, and whether everything is open. */
-export type AccessFacts = { level: number; used: ReadonlySet<string>; everything: boolean; unlockLevel: (mode: string) => number | null };
+type AccessFacts = { level: number; used: ReadonlySet<string>; everything: boolean; unlockLevel: (mode: string) => number | null };
 
 /** Pure: whether one mode is open for a player with these facts. */
 export function modeAccess(mode: ModeInfo, facts: AccessFacts): ModeAccess {
@@ -60,6 +60,3 @@ export function modesEvidenced(career: { packHistory?: unknown[]; stats?: { byMo
   };
   return MODES.filter(({ evidence }) => (evidence.records ?? []).some(hasRecord) || (evidence.career ?? []).some(careerFact)).map((mode) => mode.id);
 }
-
-/** Every mode that opens at exactly this level (for the level-up celebration and the level track). */
-export const modesOpeningAt = (level: number, unlockLevel: (mode: string) => number | null) => MODES.filter((mode) => (unlockLevel(mode.id) ?? 1) === level);

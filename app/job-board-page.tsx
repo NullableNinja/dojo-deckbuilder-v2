@@ -28,7 +28,7 @@ export const shortName = fighterShortName;
 const cardName = jobCardName;
 type Fee = { merit?: number; "booster-ticket"?: number; "ticket-stub"?: number };
 const FEES = (economy.packs.earnRules as { jobBoard?: { fees: Record<string, Fee> } }).jobBoard?.fees ?? {};
-export function feeLabel(tier: string) {
+function feeLabel(tier: string) {
   const fee = FEES[tier] ?? {};
   return [fee.merit ? `${fee.merit} Merit` : "", fee["booster-ticket"] ? "a Booster Ticket" : "", fee["ticket-stub"] ? "a Ticket Stub" : ""].filter(Boolean).join(" + ") || "No fee";
 }

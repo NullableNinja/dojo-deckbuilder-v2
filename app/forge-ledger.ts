@@ -22,7 +22,7 @@ const STORAGE_PREFIX = SAVE_PREFIX;
 const REMEMBERED_MATCHES = 400;
 
 export type Split = { you: number; them: number };
-export type BestMatch = { damage: number; prevented: number; won: boolean; matchId: string; at: string };
+type BestMatch = { damage: number; prevented: number; won: boolean; matchId: string; at: string };
 /** One rules edition's record of a forged card. */
 export type ForgeField = {
   matches: number; wins: number; auto: number;
@@ -33,7 +33,7 @@ export type ForgeField = {
   best: BestMatch | null;
   stamps: string[]; firstSeenAt: string; lastAt: string;
 };
-export type ForgeCardRecord = { name: string; lines: Record<string, ForgeField> };
+type ForgeCardRecord = { name: string; lines: Record<string, ForgeField> };
 export type ForgeLedger = { v: 1; cards: Record<string, ForgeCardRecord>; recorded: string[] };
 /** What one forged card did in one match. */
 export type ForgeMatchLine = {
@@ -41,7 +41,7 @@ export type ForgeMatchLine = {
   buys: Split; plays: Split; hits: number; blocks: number; damage: number; prevented: number;
 };
 
-export type ForgeStamp = { id: string; label: string; ink: "ember" | "brass"; when: Record<string, number>; blurb: string };
+type ForgeStamp = { id: string; label: string; ink: "ember" | "brass"; when: Record<string, number>; blurb: string };
 export const FORGE_STAMPS = (stampsJson as unknown as { stamps: ForgeStamp[] }).stamps;
 
 export const emptyLedger = (): ForgeLedger => ({ v: 1, cards: {}, recorded: [] });
@@ -77,7 +77,7 @@ type SessionFacts = {
   game: { events: readonly { type: string; [key: string]: unknown }[]; cardStats?: Map<string, CardCounters> };
 };
 /** `seats`: the seats that are yours (seat 0 on a Ladder auto-battle); `won`: whether your side won; `auto`: an auto-battle. */
-export type MatchSide = { seats: number[]; won: boolean; auto: boolean };
+type MatchSide = { seats: number[]; won: boolean; auto: boolean };
 
 const PLAYS = new Set(["play-attack", "play-card", "practice"]);
 /**

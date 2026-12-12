@@ -17,7 +17,7 @@ function DieFace({ value, label, tumbling }: { value: number | null; label: stri
 const stopWords = (stop: string) => (stop === "halt" ? "story stop first" : stop === "gate" ? "stops at the gate" : stop === "branch" ? "then choose a way" : "");
 
 /** Auto-play in the dock (framework §7): the two switches, and whether it is running now (Roll becomes Stop). */
-export type DockAuto = { roll: boolean; steer: boolean; running: boolean; onChange: (next: { roll: boolean; steer: boolean }) => void };
+type DockAuto = { roll: boolean; steer: boolean; running: boolean; onChange: (next: { roll: boolean; steer: boolean }) => void };
 
 /** Auto-roll and Auto-steer switches; while auto-play runs, one tap on Stop turns it off. */
 function AutoControls({ auto, busy }: { auto: DockAuto; busy: boolean }) {

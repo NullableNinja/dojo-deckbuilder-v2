@@ -1,8 +1,8 @@
 // Presentation-only card motion: work out which cards changed zones between two renders.
 // Pure and DOM-free so it can be unit tested; see docs/paper-fu-card-motion-plan.md.
 
-export type CardZone = "deck" | "hand" | "discard" | "playArea" | "destroyed" | "market" | "filing";
-export type CardMotionName = "fold-in" | "crumple" | "draw" | "restock" | "destroy" | "move";
+type CardZone = "deck" | "hand" | "discard" | "playArea" | "destroyed" | "market" | "filing";
+type CardMotionName = "fold-in" | "crumple" | "draw" | "restock" | "destroy" | "move";
 export type ZoneSnapshot = Partial<Record<CardZone, readonly string[]>>;
 
 /** One physical card copy: the id plus which copy it is (two Bad Habits are two cards). */

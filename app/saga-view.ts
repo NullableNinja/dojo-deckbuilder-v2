@@ -23,7 +23,7 @@ export type Names = { fighter: (id: string) => string; card: (id: string) => str
 // ---------- Spaces ----------
 
 /** Each space kind's printed name and the glyph id the board draws (app/saga-board.tsx draws the glyphs). */
-export const SPACE_WORDS: Record<string, { name: string; short: string }> = {
+const SPACE_WORDS: Record<string, { name: string; short: string }> = {
   start: { name: "Front Desk", short: "Start" }, bout: { name: "Fight", short: "Fight" }, elite: { name: "Elite fight", short: "Elite" },
   "boss-gate": { name: "Boss Gate", short: "Boss" }, event: { name: "Event", short: "Event" }, shop: { name: "Shop", short: "Shop" },
   rest: { name: "Rest stop", short: "Rest" }, training: { name: "Training", short: "Train" }, story: { name: "Story stop", short: "Story" },
@@ -126,7 +126,7 @@ export function optionView(option: Option, names?: Names) {
 // ---------- A space's info sheet (the engine's spaceInfo, in words) ----------
 
 export type SpaceInfo = { id: string; kind: string; lap?: boolean; label: string | null; wing: string | null; land: any; extra: Effect[]; pass: Effect[]; passDeals: boolean; exact: Effect[]; objective: boolean; visited: number; passed: number; here: boolean };
-export type SpaceRow = { heading: string; lines: string[] };
+type SpaceRow = { heading: string; lines: string[] };
 
 const BOUT_KIND_WORDS: Record<string, string> = { fight: "a fight", elite: "an elite fight", boss: "the boss fight" };
 const listWords = (effects: Effect[], names?: Names) => effects.map((effect) => effectWords(effect, names)).filter(Boolean) as string[];
@@ -279,7 +279,7 @@ export function stageScene(env: RunEnv, state: RunState, sceneId: string) {
 
 // ---------- Perspective links (framework §1.2) ----------
 
-export type CrossedPath = { event: string; lead: string; arcTitle: string; arcNumber: number; chapterNumber: number; chapterTitle: string };
+type CrossedPath = { event: string; lead: string; arcTitle: string; arcNumber: number; chapterNumber: number; chapterTitle: string };
 
 /**
  * "Same event, other side": the other arcs' chapters that retell an event this chapter retells (`retells` on both), for
@@ -312,7 +312,7 @@ export function arcStars(arc: any): number {
   return (arc?.rewards?.onComplete ?? []).filter((reward: any) => reward.kind === "forgeMaterial").reduce((sum: number, reward: any) => sum + (reward.amount ?? 0), 0);
 }
 
-export type ChapterCard = { id: string; number: number; title: string; playable: boolean; won: boolean; current: boolean; goldStars: number; bossId: string | null };
+type ChapterCard = { id: string; number: number; title: string; playable: boolean; won: boolean; current: boolean; goldStars: number; bossId: string | null };
 
 /** An arc's chapters for the picker: playable when the chapter has a board; `won` and `current` from the save. */
 export function arcChapters(env: RunEnv, arcId: string, progress: { won?: string[]; current?: string | null } = {}): ChapterCard[] {
@@ -324,7 +324,7 @@ export function arcChapters(env: RunEnv, arcId: string, progress: { won?: string
 }
 
 /** The package's arcs in the Saga's order. */
-export const sagaArcs = (env: RunEnv): any[] => (env.pkg.meta?.saga?.arcs ?? [...env.pkg.arcs.keys()]).map((id: string) => env.pkg.arcs.get(id)).filter(Boolean);
+const sagaArcs = (env: RunEnv): any[] => (env.pkg.meta?.saga?.arcs ?? [...env.pkg.arcs.keys()]).map((id: string) => env.pkg.arcs.get(id)).filter(Boolean);
 
 /** The chapter receipt (framework S13): the engine's runReceipt, with the Gold Stars a win pays. */
 export function receiptView(env: RunEnv, state: RunState, names: Names) {

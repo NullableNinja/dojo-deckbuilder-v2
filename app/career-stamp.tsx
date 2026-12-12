@@ -15,7 +15,7 @@ import "./career-stamp.css";
 export const DOJO_RECORD_ROUTE: SiteRoute = { page: "collection", tab: "record" };
 
 /** "4,200 Merit · 175 to Clearance Level 15", or the last line once the track ends. */
-export function stampLine(summary: Pick<CareerSummary, "merit" | "level" | "progress" | "nextLevel">) {
+function stampLine(summary: Pick<CareerSummary, "merit" | "level" | "progress" | "nextLevel">) {
   const merit = `${summary.merit.toLocaleString()} Merit`;
   if (!summary.nextLevel || summary.progress.next === null) return merit;
   return `${merit} · ${(summary.progress.next - summary.merit).toLocaleString()} to Clearance Level ${summary.nextLevel.level}`;
@@ -36,7 +36,7 @@ export function CareerStamp({ summary = null, onOpen }: { summary?: CareerSummar
 
 /** What the Booster Ticket note says: nothing with no tickets; where to open them; or that they keep (while packs are
  *  still closed, without naming when or where they open: that place arrives with the unlock reveal). */
-export function ticketNoteText(tickets: number, packsAt: number | null) {
+function ticketNoteText(tickets: number, packsAt: number | null) {
   if (tickets <= 0) return null;
   const count = `${tickets} Booster ${tickets === 1 ? "Ticket" : "Tickets"}`;
   return packsAt !== null

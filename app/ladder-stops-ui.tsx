@@ -82,8 +82,8 @@ export function NoticeSlip({ title, line, compact = false }: { title: string; li
 
 /* ---------------------------------------------------------------- the fork's route cards */
 
-export type RouteStamp = "fight" | "quiet" | "risk";
-export type RouteStop = {
+type RouteStamp = "fight" | "quiet" | "risk";
+type RouteStop = {
   /** What the stop is, in a word or two ("Grudge match", "Office Pool"). */
   label: string;
   /** The short tag beside it ("Off the clock", "Pays off at the door"). */
@@ -93,7 +93,7 @@ export type RouteStop = {
   /** Its kind, for the icon (landing, rival, shop, errand, wager, …). */
   kind?: string;
 };
-export type RouteLane = { id: string; name: string; stamp: RouteStamp; stops: readonly RouteStop[]; prize: string };
+type RouteLane = { id: string; name: string; stamp: RouteStamp; stops: readonly RouteStop[]; prize: string };
 
 const STAMP_WORD: Record<RouteStamp, string> = { fight: "Fight", quiet: "Quiet", risk: "Risk" };
 const stopsWords = (count: number) => `${count} stop${count === 1 ? "" : "s"}`;
@@ -182,7 +182,7 @@ export function CashChip({ amount }: { amount: number }) {
   </span>;
 }
 
-export type MerchantOffer = { label: string; text: string; price: number; affordable: boolean; sold?: boolean };
+type MerchantOffer = { label: string; text: string; price: number; affordable: boolean; sold?: boolean };
 
 /** The merchant: offer cards priced in Petty Cash (an offer you cannot afford is shown, and disabled), and Leave. */
 export function MerchantPanel({ name, keeper, text, cash, offers, onBuy, onLeave, leaveLabel = "Leave" }: {
@@ -264,7 +264,7 @@ export function GrudgeResult({ won, text, onContinue, headingRef, continueLabel 
 
 /* ---------------------------------------------------------------- choices, twists and Cases */
 
-export type StopChoice = { label: string; summary: string; disabled?: boolean };
+type StopChoice = { label: string; summary: string; disabled?: boolean };
 
 /** A stop that asks for one of a few choices: the Coffee Break, the Infirmary (Rest, Stretch, Tidy), landings, doors. */
 export function ChoicePanel({ eyebrow, title, text, choices, onChoose, headingRef }: {

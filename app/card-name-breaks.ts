@@ -10,7 +10,7 @@ const LONG_WORD = /[A-Za-z]{9,}/g;
 const SOFT_HYPHEN = "­";
 
 /** The index nearest the middle of a word where it reads best broken: before a consonant that opens the next syllable. */
-export function breakIndex(word: string): number {
+function breakIndex(word: string): number {
   const middle = Math.floor(word.length / 2);
   const near = [0, 1, -1, 2, -2, 3, -3].map((step) => middle + step).filter((index) => index >= 3 && index <= word.length - 3);
   const isVowel = (index: number) => VOWEL.test(word[index] ?? "");

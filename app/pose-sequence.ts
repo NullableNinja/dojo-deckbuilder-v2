@@ -1,7 +1,7 @@
 // A moment on the mat as a few sprite frames (app/fighter-sprite.tsx plays them). Pure, so it is tested in Node.
 import type { PoseId, PoseMoment } from "./fighter-sprites";
 
-export type PoseFrame = { pose: PoseId; ms: number };
+type PoseFrame = { pose: PoseId; ms: number };
 
 /**
  * A moment as a few frames: a lead-in, the pose itself, and a follow-through. Lead-ins and follow-throughs are
@@ -35,7 +35,7 @@ export const REST_SETTLE_MS = 350;
 /** A pose held at least this long is a fresh look: the standee turns edge-on to change it. A shorter one is a frame of
  * a moment in progress (wind-up into strike, guard into impact), which snaps on with a pop instead. */
 export const TURN_AFTER_MS = 600;
-export type PoseChange = "turn" | "pop" | "cut";
+type PoseChange = "turn" | "pop" | "cut";
 /** How the standee changes pose: a paper turn, a quick pop, or a plain cut with reduced motion. */
 export function poseChange(heldMs: number, still: boolean): PoseChange {
   if (still) return "cut";
@@ -43,7 +43,7 @@ export function poseChange(heldMs: number, still: boolean): PoseChange {
 }
 
 /** What a mat moment shows: each fighter's reaction (attack, hit, block, ko, promotion) and whether a cue banner reads. */
-export type BeatMoment = { kinds: (PoseMoment["vfx"] | undefined)[]; damage?: number; cue?: boolean };
+type BeatMoment = { kinds: (PoseMoment["vfx"] | undefined)[]; damage?: number; cue?: boolean };
 /** The quiet gap after a moment before the computer makes its next move, so one beat never cuts into the next. */
 export const BEAT_GAP_MS = 250;
 /** The shortest a moment holds: long enough to read its cue banner. */

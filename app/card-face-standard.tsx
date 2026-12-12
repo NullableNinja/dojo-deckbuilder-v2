@@ -14,7 +14,7 @@ import { whyChip, type PlayState } from "./why-chip.ts";
 import type { CardLook, CardPrint } from "./card-style";
 import "./card-face-standard.css";
 
-export type StandardProps = {
+type StandardProps = {
   card: FaceCard; model: FaceModel; finish: "plain" | "foil"; print: CardPrint; look: CardLook | null; label: string;
   state?: PlayState; price: boolean; className: string; style?: CSSProperties;
 };

@@ -3,7 +3,7 @@
 import { careerStore, economy, type CareerSnapshot, type SeriesStatus } from "./career.ts";
 
 export type SeriesTally = { complete: ReadonlySet<string>; printings: ReadonlySet<string> };
-export const NO_SERIES: SeriesTally = { complete: new Set(), printings: new Set() };
+const NO_SERIES: SeriesTally = { complete: new Set(), printings: new Set() };
 
 /**
  * The completed series and the printings whose every series is complete. A retired First Printing booster a career

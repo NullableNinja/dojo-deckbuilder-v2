@@ -260,7 +260,3 @@ export function comboTimingAllows(combo, player) {
 export function comboEffects(data, combo, trigger) {
   return (data.cardEffectById.get(combo.catalogId)?.effects ?? []).filter((effect) => effect.trigger === trigger);
 }
-
-export function comboCardFamily(card) {
-  return card?.cardType === "Combo" || card?.subtype === "Learned Combo" ? "Combos" : "Other";
-}

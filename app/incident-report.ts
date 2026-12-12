@@ -6,13 +6,13 @@ import { EngineSession, type EngineEvent, type SavedSession } from "./engine-ses
 import { carePackageUsed } from "./care-package.ts";
 import { sessionCardName } from "./session-card-name.ts";
 
-export type RoundHp = { round: number; hp: number[] };
-export type SeatTotals = { dealt: number; hits: number; blocks: number; purchases: number; promotions: number; combos: number };
+type RoundHp = { round: number; hp: number[] };
+type SeatTotals = { dealt: number; hits: number; blocks: number; purchases: number; promotions: number; combos: number };
 /** Damage each seat dealt in one round (index = seat id). */
-export type RoundDamage = { round: number; dealt: number[] };
+type RoundDamage = { round: number; dealt: number[] };
 export const ZONES = ["High", "Mid", "Low"] as const;
 /** Damage each seat dealt to one zone, and how many hits landed there. */
-export type ZoneDamage = { zone: (typeof ZONES)[number]; damage: number[]; hits: number[] };
+type ZoneDamage = { zone: (typeof ZONES)[number]; damage: number[]; hits: number[] };
 export type IncidentReport = {
   seats: { id: number; fighterId: string; maxHp: number }[];
   /** HP after each round, with round 0 as the starting line. */
@@ -134,7 +134,7 @@ export function decidedItWords(report: Pick<IncidentReport, "winner" | "turningP
   return words || null;
 }
 
-export type TurningRow = { round: number; text: string; delta: string; key: boolean };
+type TurningRow = { round: number; text: string; delta: string; key: boolean };
 
 /**
  * Up to three rounds that tell the match, in order: the round the loser hit hardest (when it is not the turning point),
@@ -161,7 +161,7 @@ export function turningPointRows(report: Pick<IncidentReport, "winner" | "turnin
   });
 }
 
-export type TapeRow = { label: string; you: number; them: number; youPct: number; themPct: number };
+type TapeRow = { label: string; you: number; them: number; youPct: number; themPct: number };
 
 /** The tale of the tape, each row scaled to its own larger number: 0 against 28 draws no bar against a full bar. */
 export function tapeRows(totals: SeatTotals[], human: number, rows: readonly (readonly [string, keyof SeatTotals])[]): TapeRow[] {

@@ -23,7 +23,7 @@ export const MARK = Object.freeze({
 const lives = (mark, now) => mark.expires === "currentBossTurnEnd" ? mark.bossTurn !== null && mark.bossTurn === now.bossTurn : mark.round === now.round;
 
 /** The ledger without the markers that have expired. */
-export const liveMarks = (marks, now) => marks.filter((mark) => lives(mark, now));
+const liveMarks = (marks, now) => marks.filter((mark) => lives(mark, now));
 
 /** The ledger with this marker placed (replacing one with the same key). */
 export const placeMark = (marks, now, mark) => [...liveMarks(marks, now).filter((entry) => entry.key !== mark.key), { ...mark, round: now.round, bossTurn: now.bossTurn }];

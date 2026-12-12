@@ -16,7 +16,7 @@ import type { Scene } from "./forge-scene";
 import type { BinderEntry } from "./forge-binder";
 
 /** A step's question and the line under it. */
-export type StepCopy = { question: string; lead: string };
+type StepCopy = { question: string; lead: string };
 
 export function stepCopy(design: ForgeDesign, step: string): StepCopy {
   const kind = FORGE_MENU.kinds[design.kind];
@@ -192,7 +192,7 @@ export function LookStep({ design, nameRef, onName, onNewName, onPose, artDesk, 
 
 // ---------- 5 Finish ----------
 
-export type FinishProps = {
+type FinishProps = {
   design: ForgeDesign;
   plan: FinishPlan;
   dest: Destination;

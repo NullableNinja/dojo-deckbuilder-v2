@@ -7,7 +7,7 @@ import type { EngineCard } from "./clash-engine.ts";
 type Card = { cardType: string };
 const TEMPLATE = (cardsJson as unknown as { cards: Card[] }).cards.find((card) => card.cardType === "Character")! as unknown as Record<string, unknown>;
 
-export type PlainFighter = { catalogId: string; name: string; flavor: string; hp: number; stats: Record<string, string>; lineage: string };
+type PlainFighter = { catalogId: string; name: string; flavor: string; hp: number; stats: Record<string, string>; lineage: string };
 
 export function plainFighterCard({ catalogId, name, flavor, hp, stats, lineage }: PlainFighter): EngineCard {
   const details = { ...(TEMPLATE.details as Record<string, unknown>), "Card Name": name, "Rules Text": "", "Flavor Text": flavor };
