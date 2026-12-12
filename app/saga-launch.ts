@@ -7,6 +7,7 @@ import { editionFor } from "./edition-policy";
 import { EDITIONS, editionOf, withEdition } from "./editions";
 import type { EventContext, TableOptions } from "./engine-session";
 import { finishedBout } from "./finished-bouts";
+import { knockoutHp } from "./spare-uniform";
 import { queueLaunch, savedDuelEvent } from "./launch-queue";
 import { navigate } from "./routing";
 import { sagaNames } from "./saga-assets";
@@ -56,11 +57,11 @@ export function launchSagaBout(bout: SagaBout, key: string, context: EventContex
   navigate({ page: "playtest" });
 }
 
-/** The mat's result for a bout, once it has one: whether the protagonist won and the HP they finished on. */
-export function sagaBoutResult(key: string): { won: boolean; hpAfter: number } | null {
+/** The mat's result for a bout, once it has one: whether the protagonist won, the HP they finished on, and the opponent's. */
+export function sagaBoutResult(key: string): { won: boolean; hpAfter: number; opponentHpAfter: number } | null {
   const noted = finishedBout(SAGA_EVENT, key);
   if (!noted) return null;
-  return { won: noted.winner === noted.human, hpAfter: Math.max(0, noted.seats[noted.human]?.hp ?? 0) };
+  return { won: noted.winner === noted.human, hpAfter: Math.max(0, noted.seats[noted.human]?.hp ?? 0), opponentHpAfter: knockoutHp(noted.seats, noted.human) };
 }
 
 /** Whether the mat holds this bout mid-fight (a reload or a trip back to the board left it there). */

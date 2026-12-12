@@ -3,6 +3,7 @@
 // app/story-mode.ts, which re-exports it. No fighter, card or boss is named here.
 import type { FinishedSeat } from "./finished-bouts.ts";
 import type { Edition } from "./editions.ts";
+import { knockoutHp, opponentSeat } from "./spare-uniform.ts";
 import { FIGHTERS, afterBout, cardName, equipmentFor, keyedRng, seatPosition, stepUp } from "./run-kit.ts";
 import { addUnique, findSpace, unique, witnessesAvailable } from "./story-board-gen.ts";
 import { STORY, actById, campaignById, deskItem, pathCampaigns, type ActElite } from "./story-mode-data.ts";
@@ -56,6 +57,9 @@ export type EncounterSetup = {
 };
 
 export const boutKey = (run: StoryRun, spaceId: string, attempt: number) => `${run.id}:${run.page}:${spaceId}:${attempt}`;
+/** The opponent's HP when the last try at this space ended: a Spare Uniform retry starts them there (null on a first try). */
+const carriedHp = (run: StoryRun, spaceId: string, attempt: number): number | null =>
+  attempt > 0 ? run.bouts.find((bout) => bout.key === boutKey(run, spaceId, attempt - 1))?.opponentHpAfter ?? null : null;
 const boutSeed = (run: StoryRun, spaceId: string, attempt: number) =>
   (keyedRng(run.seed, dealtKey(run, spaceId, "bout"), attempt).next() * 2 ** 31) >>> 0 || 1;
 
@@ -76,7 +80,8 @@ export function encounterSetup(run: StoryRun, facts: Facts): EncounterSetup | nu
     mode: "quick-duel", fighterId: run.fighterId, opponentId, seed: boutSeed(run, spaceId, attempt),
     difficulty: elite ? stepUp(act.bouts.difficulty, BOARD.eliteCarbon.difficultySteps) : act.bouts.difficulty,
     edition: run.edition, carbon: true,
-    position: { seats: [seatPosition(run, boutExtra(run)), { hp, maxHp: hp }] },
+    // A Spare Uniform retry is the same fight going on: the Carbon keeps the damage from the last try.
+    position: { seats: [seatPosition(run, boutExtra(run)), opponentSeat(hp, carriedHp(run, spaceId, attempt))] },
     carePackage: carePackageAccepted(run),
     event: { kind: "story-mode", id: boutKey(run, spaceId, attempt), carbon: true },
   };
@@ -108,8 +113,10 @@ export function cornerFor(run: StoryRun, facts: Facts, picked: string[] = []): s
 
 export type EliteSetup = {
   mode: "dojo-drama"; team: string[]; bossProfiles: string[]; bossStages: string[]; encounters: ActElite["encounter"][]; seed: number; edition: Edition;
-  position: { seats: ReturnType<typeof seatPosition>[] }; carePackage: boolean; event: { kind: "story-mode"; id: string };
+  position: { seats: (ReturnType<typeof seatPosition> | { hp: number })[] }; carePackage: boolean; event: { kind: "story-mode"; id: string };
 };
+
+const retryBossSeat = (carried: number | null) => (carried === null ? [] : [{ hp: Math.max(1, carried) }]);
 
 /** The Boss Blitz launch for an act elite (M2 wires the engine's single-stage option): one Profile, its stage and encounter. */
 export function eliteSetup(run: StoryRun, corner: string[]): EliteSetup | null {
@@ -120,7 +127,9 @@ export function eliteSetup(run: StoryRun, corner: string[]): EliteSetup | null {
   return {
     mode: "dojo-drama", team: corner, bossProfiles: [elite.bossProfileId], bossStages: [elite.stage], encounters: [elite.encounter],
     seed: boutSeed(run, spaceId, attempt), edition: run.edition,
-    position: { seats: [seatPosition(run, boutExtra(run))] }, carePackage: carePackageAccepted(run),
+    // A Spare Uniform retry: the Boss (the seat after the corner) keeps the damage from the last try. Its full HP is the
+    // stage's own, so only the HP it was left on is carried (the engine keeps it within the stage's maximum).
+    position: { seats: [seatPosition(run, boutExtra(run)), ...retryBossSeat(carriedHp(run, spaceId, attempt))] }, carePackage: carePackageAccepted(run),
     event: { kind: "story-mode", id: boutKey(run, spaceId, attempt) },
   };
 }
@@ -175,7 +184,7 @@ function settleWin(kit: StoryRun, run: StoryRun, story: StoryProgress, spaceId: 
  * Outtake. Flags: a 1-HP win, the third retry on a page, a Witness who helped.
  */
 export function recordStoryBout(
-  run: StoryRun, story: StoryProgress, facts: Facts, result: { key: string; attempt: number; won: boolean; hpAfter: number },
+  run: StoryRun, story: StoryProgress, facts: Facts, result: { key: string; attempt: number; won: boolean; hpAfter: number; opponentHpAfter?: number },
 ): { run: StoryRun; story: StoryProgress } {
   if (run.status !== "active" || run.pending?.kind !== "bout") return { run, story };
   const { spaceId, attempt } = run.pending;
@@ -183,14 +192,15 @@ export function recordStoryBout(
   if (!here || result.attempt !== attempt || result.key !== boutKey(run, spaceId, attempt)) return { run, story };
   if (run.bouts.some((bout) => bout.key === result.key)) return { run, story };
   // A Care Package bout is filed as one, so its win never reads as a clean one.
-  const bouts = [...run.bouts, { key: result.key, won: result.won, hpAfter: result.hpAfter, attempt, ...(carePackageAccepted(run) ? { carePackage: true as const } : {}) }];
+  const kept = typeof result.opponentHpAfter === "number" && Number.isFinite(result.opponentHpAfter) ? { opponentHpAfter: Math.max(0, Math.round(result.opponentHpAfter)) } : {};
+  const bouts = [...run.bouts, { key: result.key, won: result.won, hpAfter: result.hpAfter, attempt, ...kept, ...(carePackageAccepted(run) ? { carePackage: true as const } : {}) }];
   const assisted = witnessReady(run);
   const witness = assisted && run.witness ? { ...run.witness, used: true } : run.witness;
   const { kit: filed, outcome } = afterBout({ ...run, bouts, witness }, { won: result.won, hpAfter: result.hpAfter }, RULES);
   // The Care Package offer is for this bout only: a Spare Uniform retry keeps it (or offers one), anything else spends it.
   const { carePackage: _spent, ...kit } = filed;
   if (outcome === "spare") {
-    const notice = { title: "Spare Uniform", text: "Back in, at half HP." };
+    const notice = { title: "Spare Uniform", text: "Back up at half HP, and they're still hurt." };
     const offer = carePackageForRetry(run);
     return { run: { ...kit, ...(offer ? { carePackage: offer } : {}), pending: { kind: "bout", spaceId, attempt: attempt + 1 }, notice }, story: countRetry(story, run.page) };
   }
@@ -211,16 +221,18 @@ export function recordStoryBout(
 /**
  * What a finished bout means for the run: won or lost, and the run fighter's HP after it. A Boss Blitz bout is won when
  * the Boss is not the winner; the run fighter is roster slot 0, carried out at 1 HP when knocked out in a win.
+ * `opponentHpAfter` is the opponent's (or the Boss's) HP at the end, where a Spare Uniform retry starts them.
  */
-export function storyBoutResult(game: { winner: number | null; players: FinishedSeat[] }, human: number): { won: boolean; hpAfter: number } {
+export function storyBoutResult(game: { winner: number | null; players: FinishedSeat[] }, human: number): { won: boolean; hpAfter: number; opponentHpAfter: number } {
   const bossSeat = game.players.findIndex((seat) => seat.isBoss);
   const seat = game.players[human];
-  if (bossSeat < 0) return { won: game.winner === human, hpAfter: Math.max(0, seat?.hp ?? 0) };
+  const opponentHpAfter = knockoutHp(game.players, human);
+  if (bossSeat < 0) return { won: game.winner === human, hpAfter: Math.max(0, seat?.hp ?? 0), opponentHpAfter };
   const won = game.winner !== null && game.winner !== bossSeat;
   const first = seat?.roster?.[0];
   const standing = first ? !first.knockedOut : (seat?.hp ?? 0) > 0;
   const hp = !first || (seat?.activeIndex ?? 0) === 0 ? seat?.hp ?? 0 : first.hp ?? 1;
-  return { won, hpAfter: standing && hp > 0 ? hp : won ? 1 : 0 };
+  return { won, hpAfter: standing && hp > 0 ? hp : won ? 1 : 0, opponentHpAfter };
 }
 
 /**
@@ -234,8 +246,8 @@ export function fileNotedBout(
   const key = boutKey(run, run.pending.spaceId, run.pending.attempt);
   const noted = finished(key);
   if (!noted) return { run, story };
-  const { won, hpAfter } = storyBoutResult({ winner: noted.winner, players: noted.seats }, noted.human);
-  return recordStoryBout(run, story, facts, { key, attempt: run.pending.attempt, won, hpAfter });
+  const { won, hpAfter, opponentHpAfter } = storyBoutResult({ winner: noted.winner, players: noted.seats }, noted.human);
+  return recordStoryBout(run, story, facts, { key, attempt: run.pending.attempt, won, hpAfter, opponentHpAfter });
 }
 
 /** The attempt a bout key names (its last part), or -1 for a key that is not a Story Mode bout key. */
