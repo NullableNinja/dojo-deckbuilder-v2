@@ -20,8 +20,17 @@ test("a page fault is caught: the guard swaps the page for the notice, and passe
 
 test("the shell guards each page inside the route-keyed stage, so the next page starts clean", () => {
   const shell = readFileSync(new URL("../app/companion-app.tsx", import.meta.url), "utf8");
-  assert.match(shell, /<div key=\{routeKey\} className="view-stage"><PageGuard><ModeGate route=\{route\}>/);
+  assert.match(shell, /<div key=\{routeKey\} className="view-stage"><PageGuard[^>]*><ModeGate route=\{route\}>/);
   assert.match(shell, /<\/ModeGate><\/PageGuard><\/div>/);
   const guard = readFileSync(new URL("../app/page-guard.tsx", import.meta.url), "utf8");
   assert.match(guard, /lazyWithRetry\(\(\) => import\("\.\/page-trouble"\)\)/, "the notice is its own chunk, not shell weight");
+});
+
+test("a fault on #play clears the pending launch request, so Reload starts clean", () => {
+  let faults = 0;
+  const guard = new PageGuard({ children: "the mat", onFault: () => { faults += 1; } });
+  guard.componentDidCatch(new Error("Unknown fighter nope"));
+  assert.equal(faults, 1);
+  const shell = readFileSync(new URL("../app/companion-app.tsx", import.meta.url), "utf8");
+  assert.match(shell, /<PageGuard onFault=\{route\.page === "playtest" \? clearLaunch : undefined\}>/);
 });
