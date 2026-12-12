@@ -9,7 +9,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
   _Fix:_ In app/saga-play.tsx move the early `if (decision.kind === "over" && !busy) return <SagaReceipt …>` (line 142) below every hook, in particular the auto-play `useEffect` at line 170 (compute autoNext and register the effect first, then return the receipt). Add a test that steps a run to 'over' while mounted. Consider an error boundary around the Saga board so a crash shows a recoverable message instead of an empty page.  
   _Where:_ all widths, both themes; seen at w360 dark veteran (twice); any run whose last action is filed while the board is mounted (Watch, Quick-file)  
   _Source:_ `app/saga-play.tsx:142 (early return before hook at app/saga-play.tsx:170)`
-- **[bad] Board spaces overlap on small phones** `story-2`  
+- **[bad] Board spaces overlap on small phones** `story-2` **Fixed in mobile-fix-11 (partly: worst overlap 48% -> 17% at 375x667).**  
   On a 375x667 phone the board is squeezed to about 228px tall between the run strip, the dice dock and the app's bottom bar, so the 44px space buttons pile on top of each other (start, crate, fork and story spaces stack in the top-left; a column on the right overlaps). Tapping a space to read it can hit the neighbour, and the lit landing spaces are hard to tell apart.  
   _Fix:_ Give the board more height during a run: hide the global .shell-bar (and shrink the sticky .shell-top) while #campaigns/story/board is active, or collapse the run strip's facts row into one line on max-height:700px (app/saga.css .saga-strip-facts, the existing @media (max-height: 760px) block at line 345). Alternatively let story-board-gen space positions keep a minimum gap at render time by scaling the board's aspect to the available height.  
   _Where:_ se 375x667 (41 overlapping pairs, worst 48% of a button), w360 (35 pairs), w390 (19 pairs, slight); both themes; tablet and w430 fine  
@@ -40,17 +40,17 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Free-for-All mat
 
-- **[bad] Free-for-All opponent ring clips seats, hides names and HP** `modes-1`  
+- **[bad] Free-for-All opponent ring clips seats, hides names and HP** `modes-1` **Fixed in mobile-fix-11.**  
   The strip of opponents at the top of the Free-for-All mat is a fixed 92px band that scrolls both sideways and up/down. When an opponent has a status line ("Modify Speed · this round"), their card grows to 83px and the bottom gets cut off, HP bar included. The TARGET and ATTACKING YOU tags sit on top of the name and HP, so while you are being attacked you cannot read who is attacking you or how hurt they are. The title is cut to "CHOOSE YOUR TA…". With 4-5 opponents only about 2.5 seats fit on screen and nothing shows that the strip scrolls sideways. Tapping a seat during your Defense window does nothing and gives no feedback (the seats still look tappable).  
   _Fix:_ phone-mat.css .pm-ring: drop max-height:92px (or set overflow-y: hidden and size seats to fit), and make seats a fixed 2-line layout: name + HP on one line, statuses as a single truncated line or an icon count. In ffa-ring.css move .ffa-seat-tag / .ffa-seat-tag.is-attacking out of the text area (e.g. a coloured top border + small corner badge, or put the tag where the HP line is and keep HP in the aria-label and the bar). Add a right-edge fade or a "+2 more" chip when ring scrollWidth > clientWidth. Shorten the title on phones ("3 standing · tap to target"). While retargeting is not allowed (defense window), set the seats aria-disabled and dim them, or show a one-line hint.  
   _Where:_ w360, se, w390, w430; light + dark; veteran (FFA). Worse with 4-5 opponents.  
   _Source:_ `app/phone-mat.css:77-81; app/ffa-ring.css:4-16; app/mat-parts.tsx:120-137 (OpponentRing)`
-- **[bad] Landscape phone: Free-for-All hides every opponent and target choice** `modes-2`  
+- **[bad] Landscape phone: Free-for-All hides every opponent and target choice** `modes-2` **Fixed in mobile-fix-11.**  
   Turning the phone sideways removes the opponent ring entirely. In a Free-for-All you then see only the current target: you cannot see the other fighters, their HP, who is attacking you, or change target. The only fix is to rotate back.  
   _Fix:_ phone-mat.css:325 hides .pm-ring in landscape (orientation: landscape and max-height: 520px). Instead give it a slot: e.g. a single compact row of portrait+HP chips (reuse TargetChips / .hud-targets from mat-parts.tsx) in the 'them' area of the left column, or as a strip along the top of the hand column. Keep 44px targets.  
   _Where:_ land (844x390), light + dark, any opponent count  
   _Source:_ `app/phone-mat.css:323-325`
-- **[bad] Free-for-All on small phones squeezes the fight stage to a strip** `modes-3`  
+- **[bad] Free-for-All on small phones squeezes the fight stage to a strip** `modes-3` **Fixed in mobile-fix-11 (partly: compact ring on short phones).**  
   On a 375x667 phone the opponent ring, the two fighter panels and the hand leave the fighting stage only about 115-125px tall. The fighters are mostly hidden behind the panels and the scene label/scene-change notes sit on top of them. When Auto is on, the bigger Auto dock removes the stage almost completely.  
   _Fix:_ phone-mat.css: in crowd mode on short screens (max-height: 700px) fold the opponent's full strip into the ring (the target seat already shows name/HP), or collapse the ring to a one-line chip row (~48px). Alternatively let the hand overlap shrink further when .pm-ring is present. Aim for the same ~170px arena the 1v1 mat gets at this height.  
   _Where:_ se (375x667) light + dark; partly w360 (arena 163-176px)  
@@ -302,7 +302,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Guided first match (fresh player, #play → Take the guided match)
 
-- **[bad] Guided match can strand you on a Buy you can't afford** `mat-8`  
+- **[bad] Guided match can strand you on a Buy you can't afford** `mat-8` **Fixed in mobile-fix-11.**  
   After the tour's first attack there is a pause of about a second with no tour note and no scrim, and 'Proceed to Ascend' is live. Tapping it in that pause skips steps 5-8 (damage, pick a zone, practice a Defense) and lands on step 9, 'You have 1 Focus. Buy Certified Palm Stamp'. That card's Buy reads 'Need 3 more' and is disabled, so the lit control can't be used. The only ways on are Pause or Skip tour. Waiting about 3 seconds between taps plays through normally (it reaches step 12).  
   _Fix:_ In the tour runner (app/tour/tour-runner.ts and app/tour/spotlight-overlay.tsx), keep the scrim or input lock up while the next step is pending after a lit action, so the dock can't be pressed between steps. Also guard step 9: if the lit market card isn't affordable, say so and light 'Finish turn' instead.  
   _Where:_ 375x667 light, fresh profile (the tour is fresh-only). Dark not run through to step 9.  
@@ -310,7 +310,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Home (#home)
 
-- **[bad] Home is 1.7-2.2 screens on phones (hub budget 1.5) and 4 in landscape; new player's Orientation is below the fold** `shell-5`  
+- **[bad] Home is 1.7-2.2 screens on phones (hub budget 1.5) and 4 in landscape; new player's Orientation is below the fold** `shell-5` **Fixed in mobile-fix-11 (partly: Orientation first for new players; Home length unchanged).**  
   Home runs past the hub budget at every phone size. For a brand-new player the first thing they should do (Orientation Day, the guided first match) is the 4th block down, under the Corporate Ladder poster, Story Mode and Quick Duel; its Start button is off the first screen at 360x780 and 375x667. In landscape Home is about 4 screens long.  
   _Fix:_ app/companion-app.tsx:491 (orientation-band) and app/mobile-dojo-home.tsx:144 (mobile-dojo-feature): while !oriented, render the Orientation band as the hero (replace the Ladder feature) or above TODAY; shrink the feature art on phones (cap the art at ~140px tall, and at ~35vh in landscape).  
   _Where:_ w360 1.96 fresh / 1.77 veteran; se 2.23 / 2.07; w390 1.75 / 1.66; w430 1.58 / 1.50; land 4.06 / 4.08; light + dark  
@@ -748,6 +748,18 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
   _Where:_ 820x1180 light and dark, veteran.  
   _Source:_ `app/quick-duel-hand.css; app/playtest.css`
 
+
+## Owner calls: long pages
+
+These pages run well past the phone length budget (task and hub 1.5 screens, reference 2.5, reading 4). Each needs a layout decision, so none was restructured in the fix batches. One proposal each:
+
+- **Corporate Ladder** (ladder-2, modes-10): Once a run is active on a phone, drop the page hero and Timesheet, fold the 1-7 floor row into the status strip, and show the fighter picker as compact 64px rows: each stop's choice then starts on the first screen (today 2.5-5 screens; picker 4.2).
+- **Card Library** (collection-10): Three columns of smaller tiles under 430px (or a list view): the first 24 cards fit in about 2.5 screens instead of 5+.
+- **Collection hubs and Forge home** (collection-10, collection-2): Fold Recently filed / Today's filing behind one More row; in the Forge builder show a mini card on steps 1-3 and fold the price into the Next row (dock 115 -> about 64px).
+- **Classic Story** (story-8, story-6): Collapse the six act cards into a compact list, put the 12-fighter grid in a sheet, and make the Classic action card a bottom sheet so the board stays in view after each move (home 4.8 screens, act map 3.2).
+- **Full Rules and Quick Start** (reference-5): One rules section per view with Next (chapters are 5-11 screens today), and a one-line Quick Start hero on phones.
+- **Play setup for Tag and Boss** (modes-15): Show the three picked-team slots first and the grid right after the search; title the top bar with the chosen format (it still says Quick Duel).
+- **Task pages (Fight a Friend, Daily Bout, Play)** (mat-11): Fold By link / Open an invite into tabs under Pass and Play, and the Daily Bout's record and history behind a Your record disclosure (3.3 and 2.3 screens today).
 
 ## Handed to other teams
 
