@@ -38,7 +38,7 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
 .phone-mat .pm-hud--ai { grid-area: them; }
 .phone-mat .pm-arena { grid-area: arena; }
 .phone-mat .pm-hud--player { grid-area: me; }
-.phone-mat .pm-hand { grid-area: hand; }
+.phone-mat .pm-hand { grid-area: hand; min-width: 0; } /* a sideways hand (the rail) scrolls inside the screen, never widens the mat */
 .phone-mat .pm-dock { grid-area: dock; }
 
 /* ---------- Top bar ---------- */
@@ -436,6 +436,34 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
 .phone-mat .auto-speed button { font: 800 13px/1 var(--pf-mono); }
 .phone-mat .auto-skip { font: 800 13px/1.1 var(--pf-label); }
 
+/* ---------- Hand layouts (app/hand-layouts.ts; docs/design/phone-hand/) ----------
+   The spotlight is the phone hand; the wide fan, the rail and the classic fan are the player's choice in Settings › Play
+   (app/hand-layout-setting.tsx). */
+/* Wide fan: the cards turn about a pivot below the hand, so their tops (badge, name, art) spread apart. */
+.phone-mat .pm-hand[data-hand="wide"] .pm-fan { height: calc(var(--pm-card-w) * 1.4 + 44px); }
+.phone-mat .pm-hand[data-hand="wide"] .pm-slot { transform-origin: 50% 210%; }
+.phone-mat .pm-hand[data-hand="wide"] .pm-slot,
+.phone-mat .pm-hand[data-hand="wide"] .pm-slot.is-digital.is-unplayable { transform: translateX(calc(-50% + var(--x))) translateY(calc(var(--drop) + 18px)) rotate(var(--r)); }
+.phone-mat .pm-hand[data-hand="wide"] .pm-slot.is-playable { transform: translateX(calc(-50% + var(--x))) translateY(calc(var(--drop) + 4px)) rotate(var(--r)); }
+
+/* Spotlight: one card upright and full size in the hand; the rest small and fanned behind it, in hand order. */
+.phone-mat .pm-hand[data-hand="spotlight"] .pm-fan { height: calc(var(--pm-card-w) * 1.4 + 20px); }
+.phone-mat .pm-hand[data-hand="spotlight"] .pm-slot,
+.phone-mat .pm-hand[data-hand="spotlight"] .pm-slot.is-playable,
+.phone-mat .pm-hand[data-hand="spotlight"] .pm-slot.is-digital.is-unplayable { transform-origin: 50% 100%; transform: translateX(calc(-50% + var(--x))) translateY(calc(var(--drop) + 4px)) rotate(var(--r)) scale(var(--s)); }
+/* The cards behind wait their turn: their why-chips and hints show when they stand up. */
+.phone-mat .pm-hand[data-hand="spotlight"] .pm-slot.is-behind :is(.sf-why, .pm-card-hint) { visibility: hidden; }
+.phone-mat.has-stand .pm-hand[data-hand="spotlight"] .pm-slot { transform: translateX(calc(-50% + var(--x))) translateY(calc(var(--drop) + 18px)) rotate(var(--r)) scale(var(--s)); }
+
+/* Rail: no overlap; one row of full cards that scrolls sideways (snap), the whole face of each card in view. */
+.phone-mat .pm-hand[data-hand="rail"] .pm-fan { display: flex; gap: 8px; height: auto; margin: 0 calc(0px - var(--pm-gutter)); padding: 30px var(--pm-gutter) 8px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: var(--pm-gutter); touch-action: pan-x pan-y; scrollbar-width: thin; }
+.phone-mat .pm-hand[data-hand="rail"] .pm-slot,
+.phone-mat .pm-hand[data-hand="rail"] .pm-slot.is-playable,
+.phone-mat .pm-hand[data-hand="rail"] .pm-slot.is-digital.is-unplayable,
+.phone-mat.has-stand .pm-hand[data-hand="rail"] .pm-slot { position: relative; left: auto; bottom: auto; flex: 0 0 var(--pm-card-w); transform: none; scroll-snap-align: start; }
+.phone-mat .pm-hand[data-hand="rail"] .pm-slot.is-digital.is-unplayable { translate: 0 8px; }
+.phone-mat .pm-hand[data-hand="rail"] .pm-piles { top: 2px; }
+
 /* A status landing on a fighter plays on that fighter (app/status-cues.ts reads its polarity from the status data):
    one that helps lifts them with a brass ring and rising chevrons, one that hurts washes them in ink with falling
    drops. Visible as a still mark when motion is reduced (the moment clears when the mat's beat ends). */
@@ -461,3 +489,8 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
 @keyframes pm-status-fade { 0% { opacity: 0; } 15% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes pm-status-rise { from { opacity: 0; translate: 0 60%; } 30% { opacity: 1; } to { opacity: 0; translate: 0 -90%; } }
 @keyframes pm-status-drip { from { opacity: 0; translate: 0 -40%; } 30% { opacity: 1; } to { opacity: 0; translate: 0 120%; } }
+
+/* Spotlight: the cards behind show only their outer edge, so each one's name runs down that edge on a paper strip. */
+.phone-mat .pm-card-name { position: absolute; z-index: 3; top: 6px; bottom: 26%; display: block; max-height: calc(100% - 32px); padding: 4px 2px; overflow: hidden; color: var(--pf-ink); background: var(--pf-surface-raised); border: 1px solid var(--pf-line-strong); border-radius: 3px; font: 800 13px/1.05 var(--pf-label); letter-spacing: .03em; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; writing-mode: vertical-rl; pointer-events: none; }
+.phone-mat .pm-card-name.is-right { right: 2px; }
+.phone-mat .pm-card-name.is-left { left: 2px; transform: rotate(180deg); }

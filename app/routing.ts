@@ -231,6 +231,9 @@ export function parseRoute(location: string): SiteRoute {
   // on it; readRoute() rewrites them to #play in the address bar.
   if (page === PLAY_HASH_PAGE || page === LEGACY_PLAY_HASH_PAGE) return { page: "playtest" };
 
+  // #wardrobe is the short address of the Wardrobe, the Collection's folder tab (the owner, Dec 12: "it's buried").
+  if (page === "wardrobe") return { page: "collection", tab: "wardrobe" };
+
   // The Glossary, the Official Rulings and the House Rules are tabs of the Field Manual now. Every old address lands on
   // its tab and entry; readRoute() rewrites it in the address bar. (#house-rules pre-dates the Rulings page.)
   if (page === "glossary") return manualRoute("terms", parts[0]);
@@ -331,6 +334,8 @@ export function serializeRoute(route: SiteRoute): string {
 
 /** Old addresses that land somewhere else now; the address bar is rewritten (replace, so Back does not bounce). */
 const LEGACY_MANUAL_HASH = /^#\/*(glossary|rulings|house-rules)(?:[/?].*)?$/i;
+/** Short addresses that land on a page's folder tab; readRoute() writes the full address in the bar (#collection/wardrobe). */
+const SHORT_HASH = /^#\/*wardrobe\/*$/i;
 
 export function readRoute(): SiteRoute {
   if (typeof window === "undefined") return fallbackRoute();
@@ -338,7 +343,7 @@ export function readRoute(): SiteRoute {
     window.history.replaceState(window.history.state, "", serializeRoute({ page: "playtest" }));
   }
   const route = parseRoute(window.location.hash);
-  if (LEGACY_MANUAL_HASH.test(window.location.hash)) window.history.replaceState(window.history.state, "", serializeRoute(route));
+  if (LEGACY_MANUAL_HASH.test(window.location.hash) || SHORT_HASH.test(window.location.hash)) window.history.replaceState(window.history.state, "", serializeRoute(route));
   return route;
 }
 

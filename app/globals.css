@@ -220,6 +220,11 @@
   /* A dialog opened without showModal (app/modal-dialog.ts, older mobile browsers): laid over the page with a scrim,
      since there is no ::backdrop or top layer. */
   dialog[data-fallback] { position: fixed; inset: 0; z-index: 1000; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; overflow: auto; background: var(--pf-scrim); }
+  /* The top layer that holds a full-screen overlay (app/top-layer.tsx): no box, no backdrop, the whole viewport; the
+     overlay inside draws its own scrim and keeps its own layout. The old-phone fallback gets no scrim of its own. */
+  dialog.top-layer { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; overflow: visible; color: inherit; background: none; border: 0; }
+  dialog.top-layer::backdrop { background: none; }
+  dialog.top-layer[data-fallback] { z-index: 2147483000; background: none; }
   body { color: var(--pf-ink); background: var(--pf-canvas); font-family: var(--pf-sans); }
   body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .34; background-image: repeating-linear-gradient(92deg, rgba(28, 42, 57, .025) 0 1px, transparent 1px 7px); }
   .site-frame { min-height: 100vh; overflow: clip; padding-bottom: var(--pf-dock-space); background: var(--pf-canvas); }

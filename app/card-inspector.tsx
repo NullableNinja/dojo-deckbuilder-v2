@@ -1,13 +1,13 @@
 "use client";
 
 import { Component, useEffect, useRef, useState, type ErrorInfo, type ReactNode } from "react";
-import { createPortal } from "react-dom";
 import type { Edition } from "./editions";
 import cardEffectsJson from "./data/card-effects.json";
 import { FieldDataPanel } from "./field-data";
 import { fieldEntry } from "./field-data-files.ts";
 import { PageTabs, type PageTab } from "./page-tabs";
 import { useShellHold } from "./shell-busy-hooks";
+import { LAYER, TopLayer } from "./top-layer";
 
 type CardEntry = {
   id: string;
@@ -354,8 +354,7 @@ class CardInspectorErrorBoundary extends Component<CardInspectorBoundaryProps, C
 
 function CardInspectorErrorDialog({ onClose }: { onClose: () => void }) {
   const dialogRef = useInspectorDialog(onClose);
-  return createPortal(
-    <div className="universal-card-inspector-backdrop" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
+  return <TopLayer rank={LAYER.sheet}><div className="universal-card-inspector-backdrop" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
       <article ref={dialogRef} className="universal-card-inspector" role="alertdialog" aria-modal="true" aria-labelledby="universal-card-inspector-error-title" tabIndex={-1}>
         <button className="card-inspector-close" type="button" onClick={onClose} aria-label="Close card inspector">×</button>
         <section className="card-inspector-details">
@@ -368,9 +367,7 @@ function CardInspectorErrorDialog({ onClose }: { onClose: () => void }) {
           <button type="button" className="button primary" onClick={onClose}>Return to the dojo</button>
         </section>
       </article>
-    </div>,
-    document.body,
-  );
+    </div></TopLayer>;
 }
 
 /** The Dossier's sections, one page each (app/page-tabs.tsx); the title, badges and provenance stay above them. */
@@ -444,7 +441,7 @@ function CardInspectorContent({
 
   const hint = <p>Use the star to {saved ? "remove this card from" : "save this card to"} your Dojo Binder.</p>;
   const star = <button type="button" className={`card-inspector-star${saved ? " is-saved" : ""}`} aria-pressed={saved} aria-label={saved ? `Remove ${card.name} from Dojo Binder` : `Add ${card.name} to Dojo Binder`} title={saved ? "Remove from Dojo Binder" : "Add to Dojo Binder"} onClick={onToggleSaved}>{saved ? "★" : "☆"}</button>;
-  return createPortal(<div className="universal-card-inspector-backdrop" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
+  return <TopLayer rank={LAYER.sheet}><div className="universal-card-inspector-backdrop" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
     <article ref={dialogRef} className="universal-card-inspector" role="dialog" aria-modal="true" aria-labelledby="universal-card-inspector-title" tabIndex={-1} data-edition={edition}>
       <button className="card-inspector-close" type="button" onClick={onClose} aria-label="Close card inspector">×</button>
       <nav className="card-inspector-nav" aria-label="Browse cards">
@@ -499,7 +496,7 @@ function CardInspectorContent({
         </section>
       </div>
     </article>
-  </div>, document.body);
+  </div></TopLayer>;
 }
 
 export function CardInspector(props: CardInspectorProps) {
