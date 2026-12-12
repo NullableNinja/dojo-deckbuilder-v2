@@ -12,6 +12,8 @@
 // app/run-kit.ts.
 import config from "../content/field-test.json" with { type: "json" };
 import ladderEvents from "../content/ladder-events.json" with { type: "json" };
+import ladderEventDropIns from "#drop-ins/ladder-events";
+import { mergeById } from "../engine/content/drop-ins.mjs";
 import { FIELD_TEST_KEY } from "./field-test-status.ts";
 import type { ForgeFiveHand, ForgeSpec } from "./forge-five.ts";
 import { opponentSeat } from "./spare-uniform.ts";
@@ -48,7 +50,8 @@ type Choice = { id: string; label: string; effects: RunEffect[] };
 
 // A World Change's event (requires.worldFlag) is never held back for pacing: the run began after the story set it,
 // and the change should show at once.
-const EVENTS = (ladderEvents as unknown as { events: LadderEvent[] }).events.map((event) => (event.requires?.worldFlag && event.heldBack === undefined ? { ...event, heldBack: 0 } : event));
+// The deck file plus every event dropped in content/additions/ladder-events/.
+const EVENTS = (mergeById((ladderEvents as unknown as { events: LadderEvent[] }).events, ladderEventDropIns) as LadderEvent[]).map((event) => (event.requires?.worldFlag && event.heldBack === undefined ? { ...event, heldBack: 0 } : event));
 const LAYOUTS = (config.halfFloorShape.layouts as unknown as Layout[]);
 const HALF_FLOORS = config.halfFloors as { id: string; name: string; number: string; after: number; intro: string }[];
 const SHOPS = config.shops as unknown as Shop[];

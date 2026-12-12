@@ -158,16 +158,36 @@ https://github.com/NullableNinja/dojo-deckbuilder/blob/main/docs/story/story-pac
 
 ## 5. How to deliver
 
-1. **Each kind of work has one delivery shape.** Put a heading above every file or block with its name.
+1. **Each kind of work has one delivery shape, and one drop-in folder.** Put a heading above every file or block with
+   its **full repository path**: the folder it drops into plus the file name. The owner saves each file at that path,
+   runs `npm run content:check`, and the game picks it up with no code change. The map of every folder, with a README,
+   a schema and an example for each, is
+   https://github.com/NullableNinja/dojo-deckbuilder/blob/main/docs/content/README.md. Read the folder's README
+   before your first file of that kind.
 
-   | Work | What you send | Name it |
+   | Work | What you send | Name it (heading = this path) |
    |---|---|---|
-   | Story package data (events, perks, Desk Items, dice, seasonal sets) | The whole file, or the entries the request asks for (for example `global.json` in three parts) | Its repository path, for example `content/story/packages/act-one-invoices/chapters/bento-2/events.json` |
+   | Story package data (chapter, act and general events) | The whole file, or the entries the request asks for (for example `global.json` in three parts) | Its path, for example `content/story/packages/act-one-invoices/chapters/bento-2/events.json` |
+   | Seasonal event sets (#7) | One set per file | `content/story/packages/act-one-invoices/events/sets/<set id>.json` |
+   | New Story perks, Desk Items, dice | A list per batch | `content/story/packages/act-one-invoices/perks/<batch>.json` (or `deskItems/`, `dice/`) |
    | Story strings in generated files | One copy sheet | `act-one-invoices.copy.json` (a hand-back file: Claude applies it, it is not committed) |
-   | Cards (#1, #8) | One JSON block per card, in the shape of [card-data-round-2.md](card-data-round-2.md) | The card's name and catalog ID |
-   | Signature moves (#6), examiners (#5) | JSON blocks in the request file's shape | The fighter's name |
-   | New-feature writing (#10) | A YAML brief, or JSON entries for "Exists" rows | The brief id |
-   | Art | PNG masters (SVG for the card frame) at the sizes and names the request lists | The request's file names; Claude converts to webp and places them |
+   | New Corporate Ladder events | One event per file | `content/additions/ladder-events/<event id>.json` |
+   | New Job Board contracts | One contract per file | `content/additions/job-board/<contract id>.json` |
+   | New Kata Problems | One problem per file | `content/additions/kata-problems/sp-kata-NN.json` |
+   | World banter lines | One line per file, or a list | `content/additions/banter/<line id>.json` |
+   | Voice lines for an existing fighter | One fighter's batch per file | `content/additions/voice-lines/<fighter-slug>-<batch>.json` |
+   | New cards | One card per file, in the shape of the folder's README (leave `catalogId` out) | `content/additions/cards/<card-name-slug>.json` |
+   | Changes to existing cards (#1, #8) | One JSON block per card, in the shape of [card-data-round-2.md](card-data-round-2.md) | The card's name and catalog ID (errata are not a drop-in yet: Claude applies them) |
+   | New statuses | A proposal per file | `content/additions/statuses/<status-slug>.json` |
+   | Examiners and other new fighters (#5) | `fighter.json` plus art in the fighter's folder | `content/additions/fighters/<slug>/fighter.json`, `…/<slug>/portrait.webp` |
+   | Signature moves (#6) | JSON blocks in the request file's shape | The fighter's name (they need a new engine rule first) |
+   | New-feature writing (#10) | A YAML brief, or JSON entries for "Exists" rows | The brief id, or the drop-in path when the row's kind has a folder above |
+   | Card art | PNG master 1536x1152 | `app/assets/editions/second-printing/<catalog id lowercase>.png` (Claude converts to the 640x480 webp) |
+   | Fighter sprites and portraits | PNG masters at the request's sizes | `app/assets/fighters/<fighter-slug>/sprites/NN-<pose>.png`, `…/portrait.png` |
+   | Location backdrops | PNG master, about 16:9, at least 1280x720 | `app/assets/locations/backdrops/<location-slug>.png` |
+   | Other art (card frame, backs, Story art) | PNG masters (SVG for the card frame) at the sizes and names the request lists | The request's file names; Claude converts to webp and places them |
+
+   If something you are asked for has no folder in this table, say so and name it by the request's file name.
 
 2. **Data must parse and keep its shape:** valid JSON or YAML, the same fields in the same order, the same entries in
    the same order, no comments inside JSON, no new fields and no removed fields. Pretty-printing does not need to be
