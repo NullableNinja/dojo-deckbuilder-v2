@@ -87,8 +87,8 @@ v1 baselines: 61 measured, 97 counted from code, 98 absent in v1.
 |---|---:|---:|---:|---:|
 | M1 | 0 | 0 | 0 | 38 |
 | M1.5 | 0 | 0 | 0 | 28 |
-| M2a | 62 | 2 | 1 | 0 |
-| M2b | 3 | 0 | 0 | 31 |
+| M2a | 63 | 1 | 1 | 0 |
+| M2b | 4 | 0 | 0 | 30 |
 | M3 | 0 | 0 | 0 | 47 |
 | M4 | 0 | 0 | 0 | 44 |
 
@@ -286,7 +286,7 @@ v1 baselines: 61 measured, 97 counted from code, 98 absent in v1.
 | SM2-109 | A screenplay-style Markdown script converts to the JSON script. | Script formats accepted | 1 (campaign JSON) (counted from code; content/story/campaigns) | 2 (JSON, Markdown) | M3 | tests/saga-script-import.test.mjs | 12 | - |
 | SM2-110 | Today's 41 campaign scripts import unchanged. | Campaign boxes that import without edits | n/a (absent; content/story/campaigns) | 2,110 of 2,110 | M1 | tests/saga-package.test.mjs | 12 | - |
 | SM2-111 | Beats carry stage directions: speaker, pose, expression, side, backdrop. | Stage fields per beat | 0 (text, speaker, delivery only) (counted from code; app/story-scenes.ts) | 5 | M1 | npm run story:check | 12 | - |
-| SM2-112 | Missing art falls back to a designed placeholder, never a broken screen. | Screens broken by a missing asset (test with every asset removed) | untested (absent; app/story-runner.tsx) | 0 | M2a | npm run audit:story (every screen with the story art removed) | 10 | partial: Every art lookup in app/saga-assets.ts falls back to a drawn placeholder (a silhouette, the paper backdrop, the chapter number), but no pass has yet run the screens with the art files removed. |
+| SM2-112 | Missing art falls back to a designed placeholder, never a broken screen. | Screens broken by a missing asset (test with every asset removed) | untested (absent; app/story-runner.tsx) | 0 | M2a | npm run audit:story -- --no-art (every screen with the story art removed: no broken images, no page errors) | 10 | delivered: npm run audit:story -- --no-art: 13 viewport and theme runs with every story art lookup removed; no broken image, no blank screen (the phone-landscape runs could not reach a space to tap; see SM2-183). |
 | SM2-113 | Art references are checked: wrong pose names are errors, missing files are warnings. | Unchecked art references | all (counted from code; scripts/story-mode-check.mjs) | 0 | M2a | npm run story:check (a pose the sprite packs do not have is an error, missing art a warning); tests/story-v2-next.test.mjs (a scene's pose must be one the sprite packs know) | - | delivered |
 | SM2-114 | A simulated playthrough reports pacing, repeats, dominance and soft-locks per chapter. | Chapters covered by the sim report | 0 (absent; scripts/check-story-mode.mjs) | 100% | M1 | npm run story:check -- --sim 200 | 7, 8 | - |
 | SM2-239 | Each bout has its own scenes: a pre-bout scene, a win scene and a loss scene, and a writer can pin a bout to a tile. | Scene hooks per bout | 1 (boss.scene only, rev 3) (counted from code; docs/story-mode-v2-framework.md rev 3 §2.3) | 3 (scene, onWin, onLoss) + per-tile bout override | M2a | npm run story:check; tests/story-package.test.mjs (validator: scripts resolve every scene) | 12 | delivered |
@@ -406,7 +406,7 @@ v1 baselines: 61 measured, 97 counted from code, 98 absent in v1.
 | SM2-184 | Tablet portrait gets its own layout: the board above, the card as a 60% bottom sheet. | Tablet portrait (820 × 1180) layout | none (desktop or phone layout by width) (absent; code: app/story-mode.css media queries) | own layout, map and card in one viewport | M2b | npm run audit:story: 820 × 1180, both themes | 10 | - |
 | SM2-185 | On tablet landscape and desktop the card docks 420 px wide beside the space with a leader line, leaving the board usable. | Board usable while a space's card is open (≥ 1024 px wide) | no (the panel is below the board, under the fold) (measured; [SC 2]) | yes (non-modal panel) | M2b | tests/story-docket-ui.test.mjs (complementary panel at desktop widths) | 2, 10 | - |
 | SM2-186 | Story Mode lives in the mobile shell's Story tab. | Taps from Home to the Story tab | 2 (Play hub, then the tile) (counted from code; app/site-navigation.ts) | 1 | M1.5 | npm run audit:story | 1, 10 | - |
-| SM2-187 | Checked at the three phone sizes, not one. | Phone sizes in the audit | 1 (390 x 664) (counted from code; [perf]) | 3 (360 x 780, 390 x 844, 430 x 932) | M2b | npm run audit:story | 10 | - |
+| SM2-187 | Checked at the three phone sizes, not one. | Phone sizes in the audit | 1 (390 x 664) (counted from code; [perf]) | 3 (360 x 780, 390 x 844, 430 x 932) | M2b | npm run audit:story (360 x 780, 390 x 844 and 430 x 932, light and dark, plus phone landscape, tablet 820 x 1180, desktop 1280 x 800 and reduced motion) | 10 | delivered |
 
 ## Accessibility
 

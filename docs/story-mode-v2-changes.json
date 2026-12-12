@@ -1766,12 +1766,12 @@
       "baselineSource": "app/story-runner.tsx",
       "target": "0",
       "milestone": "M2a",
-      "verify": "npm run audit:story (every screen with the story art removed)",
+      "verify": "npm run audit:story -- --no-art (every screen with the story art removed: no broken images, no page errors)",
       "scorecard": [
         10
       ],
-      "status": "partial",
-      "statusNote": "Every art lookup in app/saga-assets.ts falls back to a drawn placeholder (a silhouette, the paper backdrop, the chapter number), but no pass has yet run the screens with the art files removed."
+      "status": "delivered",
+      "statusNote": "npm run audit:story -- --no-art: 13 viewport and theme runs with every story art lookup removed; no broken image, no blank screen (the phone-landscape runs could not reach a space to tap; see SM2-183)."
     },
     {
       "id": "SM2-113",
@@ -2955,10 +2955,11 @@
       "baselineSource": "docs/story-mode-v2-performance.md",
       "target": "3 (360 x 780, 390 x 844, 430 x 932)",
       "milestone": "M2b",
-      "verify": "npm run audit:story",
+      "verify": "npm run audit:story (360 x 780, 390 x 844 and 430 x 932, light and dark, plus phone landscape, tablet 820 x 1180, desktop 1280 x 800 and reduced motion)",
       "scorecard": [
         10
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-188",

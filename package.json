@@ -39,6 +39,7 @@
     "story:schema": "node scripts/story-schema.mjs",
     "story:assets": "node scripts/story-asset-inventory.mjs --check",
     "measure:story": "node scripts/measure-story-mode.mjs",
+    "audit:story": "node scripts/audit-story.mjs",
     "auto:styles": "node --experimental-strip-types scripts/auto-styles-report.mjs"
   },
   "dependencies": {
