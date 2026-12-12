@@ -19,9 +19,9 @@ const SETTINGS_TABS: PageTab<SettingsTab>[] = [
   { id: "save", label: "Your saves", hint: "Back up, move" },
 ];
 /** A Settings tab named in the address, or nothing when the address names none (or one that is not a tab). */
-export const settingsTabOf = (named: string | undefined): SettingsTab | undefined => SETTINGS_TABS.find((entry) => entry.id === named)?.id;
+const settingsTabOf = (named: string | undefined): SettingsTab | undefined => SETTINGS_TABS.find((entry) => entry.id === named)?.id;
 /** Each tab's address. "Your saves" keeps its own, #save, which the Field Agent menu and transfer links use. */
-export const settingsRoute = (tab: SettingsTab): SiteRoute => (tab === "save" ? { page: "save" } : { page: "settings", tab });
+const settingsRoute = (tab: SettingsTab): SiteRoute => (tab === "save" ? { page: "save" } : { page: "settings", tab });
 import { AVATAR_IMAGES } from "./avatar-catalog";
 import { AgentAvatar } from "./agent-avatar";
 import type { AvatarPicture, PictureSource } from "./avatar-picture";
@@ -108,7 +108,7 @@ export default function SettingsPage({ theme, themeChoice, onThemeChoice, accent
   const handLayout = useHandLayout();
   // One tab at a time instead of eight sections in a row. Every tab has an address (#settings/look); #save (and a
   // #save/<code> link) is "Your saves". The address wins; with none, the tab is remembered for the visit.
-  const [tab, chooseTab] = usePageTab(SETTINGS_TABS, "dojo-deckbuilder-v2:paper-fu-settings-tab", saveCode || openSaves ? "save" : settingsTabOf(routeTab));
+  const [tab, chooseTab] = usePageTab(SETTINGS_TABS, "paper-fu-settings-tab", saveCode || openSaves ? "save" : settingsTabOf(routeTab));
   const selectedAccent = useMemo(() => ACCENT_OPTIONS.find((option) => option.id === accent) ?? ACCENT_OPTIONS[0], [accent]);
 
   useEffect(() => setSavedNotice("Saved locally · this dojo remembers"), [presentationPreferences]);

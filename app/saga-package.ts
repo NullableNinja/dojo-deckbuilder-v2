@@ -11,6 +11,8 @@ type Json = Record<string, unknown>;
 const OUTLINE = import.meta.glob<Json | Json[]>([
   "../content/story/packages/*/*.json", "../content/story/packages/*/arcs/*.json", "../content/story/packages/*/chapters/*/chapter.json",
   "../content/story/packages/*/events/global.json", "../content/story/packages/*/events/sets/*.json",
+  // Drop-in folders (content/story/packages/README.md): one file per batch of perks, Desk Items or dice, added after the main file.
+  "../content/story/packages/*/{perks,deskItems,dice}/*.json",
 ], { eager: true, import: "default" });
 const LATER = import.meta.glob<Json | Json[]>([
   "../content/story/packages/*/chapters/*/{script,board,events}.json", "../content/story/packages/*/events/act-*.json",
@@ -19,27 +21,27 @@ const LATER = import.meta.glob<Json | Json[]>([
 const fetched = new Map<string, Json | Json[]>();
 
 /** The engine's view of a package and the catalog it deals from (chapter-run.mjs `env`). */
-export type SagaEnv = { pkg: SagaPackage; catalog: { starterDeck: string[]; pools: Record<string, string[]> } };
+type SagaEnv = { pkg: SagaPackage; catalog: { starterDeck: string[]; pools: Record<string, string[]> } };
 /** The indexed package (engine/story/package.mjs indexPackage), typed as far as the screens read it. */
-export type SagaPackage = {
+type SagaPackage = {
   id: string; title: string; version: string; meta: Json & { aliases?: Record<string, string>; saga?: { arcs?: string[] } };
   rules: Json; arcs: Map<string, SagaArc>; chapters: Map<string, SagaChapter>; perks: Map<string, Json>; deskItems: Map<string, { id: string; name: string; text?: string }>;
   dice: Map<string, { id: string; name: string; text?: string; type?: string }>; curses: Record<string, { label: string; text?: string }>;
 };
-export type SagaArc = { id: string; title: string; protagonistId: string; act?: string; cover?: string; tease?: string; chapters: string[]; rewards?: { onComplete?: Reward[] } };
+type SagaArc = { id: string; title: string; protagonistId: string; act?: string; cover?: string; tease?: string; chapters: string[]; rewards?: { onComplete?: Reward[] } };
 export type Reward = { kind: string; id?: string; amount?: number; for?: string };
-export type SagaChapter = {
+type SagaChapter = {
   id: string; title: string; titleCard?: string; location?: string; status?: string; board: { start: string; tiles: Map<string, Json> } | null; playable: boolean;
   objective?: { label: string; count: number }; bouts?: { boss?: { opponentId?: string } }; rewards?: { firstClear?: Reward[] };
   script: { scenes?: Record<string, SagaScene> };
 };
-export type SagaBeat = { id: string; kind: string; text?: string; speaker?: string; delivery?: string; pose?: string; prompt?: string; when?: unknown; options?: { label: string; goto?: string }[]; art?: string };
-export type SagaScene = { backdrop?: string; cast?: { id: string; side?: "left" | "right"; pose?: string }[]; beats?: SagaBeat[]; variants?: unknown[] };
+type SagaBeat = { id: string; kind: string; text?: string; speaker?: string; delivery?: string; pose?: string; prompt?: string; when?: unknown; options?: { label: string; goto?: string }[]; art?: string };
+type SagaScene = { backdrop?: string; cast?: { id: string; side?: "left" | "right"; pose?: string }[]; beats?: SagaBeat[]; variants?: unknown[] };
 
 const ROOT = "../content/story/packages/";
 
 /** The package folders the build holds. */
-export const sagaPackageIds = (): string[] => [...new Set(Object.keys(OUTLINE).map((path) => path.slice(ROOT.length).split("/")[0]))].sort();
+const sagaPackageIds = (): string[] => [...new Set(Object.keys(OUTLINE).map((path) => path.slice(ROOT.length).split("/")[0]))].sort();
 
 const file = (id: string, rest: string) => OUTLINE[`${ROOT}${id}/${rest}`] ?? fetched.get(`${ROOT}${id}/${rest}`);
 function folder(id: string, dir: string) {
@@ -53,7 +55,7 @@ const chapterIdsOf = (id: string) => [...new Set(Object.keys(OUTLINE).filter((pa
  * A package folder as the raw object the engine indexes (the same shape scripts/story-package-fs.mjs builds), with the
  * chapters loaded so far in full and the others as their chapter.json (`boardLater`: playable once loaded).
  */
-export function loadSagaRaw(id: string) {
+function loadSagaRaw(id: string) {
   const acts: Record<string, unknown> = {};
   for (const { name, json } of folder(id, "events")) if (name.startsWith("act-")) acts[name.slice(4)] = json;
   return {
@@ -65,8 +67,14 @@ export function loadSagaRaw(id: string) {
       return { chapter, script: file(id, `chapters/${chapterId}/script.json`) ?? null, board, boardLater: !board && Boolean(chapter.board), events: file(id, `chapters/${chapterId}/events.json`) ?? [] };
     }),
     events: { acts, global: file(id, "events/global.json") ?? [], sets: Object.fromEntries(folder(id, "events/sets").map(({ name, json }) => [name, json])) },
-    perks: file(id, "perks.json") ?? [], deskItems: file(id, "deskItems.json") ?? [], dice: file(id, "dice.json") ?? [],
+    perks: withFolder(id, "perks"), deskItems: withFolder(id, "deskItems"), dice: withFolder(id, "dice"),
   };
+}
+
+/** A list kind's main file (perks.json) followed by every file dropped in its folder (perks/*.json), in name order. */
+function withFolder(id: string, kind: string): Json[] {
+  const listOf = (json: Json | Json[] | undefined) => (json === undefined ? [] : Array.isArray(json) ? json : [json]);
+  return [...listOf(file(id, `${kind}.json`)), ...folder(id, kind).flatMap(({ json }) => listOf(json))];
 }
 
 /**

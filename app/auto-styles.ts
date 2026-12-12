@@ -4,7 +4,7 @@ import data from "../content/auto-styles.json" with { type: "json" };
 import { autoStyle, validateAutoStyles } from "../engine/seat-control.mjs";
 
 export type AutoStyle = { id: string; name: string; line: string; gauges: { attack: number; guard: number; focus: number }; habits: Record<string, unknown>; ladderHabits?: Record<string, unknown> };
-export type AutoStyles = { base: string; peeksAtHand: boolean; default: string; styles: AutoStyle[] };
+type AutoStyles = { base: string; peeksAtHand: boolean; default: string; styles: AutoStyle[] };
 
 export const AUTO_STYLES = data as unknown as AutoStyles;
 const errors = validateAutoStyles(AUTO_STYLES);

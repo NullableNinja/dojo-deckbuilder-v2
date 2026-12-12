@@ -14,12 +14,13 @@ import { blankDesign, cleanDesign, type ForgeDesign } from "./card-forge.ts";
 import type { Binder, BinderOrigin } from "./forge-binder.ts";
 import { isForgeStep, type ForgeStep } from "./forge-flow.ts";
 
-export const DRAFT_KEY = "paper-fu-forge-draft-v2";
+import { SAVE_PREFIX } from "./save-manifest.ts";
+const DRAFT_KEY = "paper-fu-forge-draft-v2";
 /** The draft of one visit (sessionStorage): opened again without asking when the player comes back to the Forge. */
 export const VISIT_KEY = "paper-fu-forge-desk-v2";
 /** Where the earlier releases kept a visit's draft (sessionStorage, picture inline); read once, never written. */
-export const LEGACY_VISIT_KEY = "paper-fu-forge-draft";
-const STORAGE_PREFIX = "dojo-deckbuilder-v2:";
+const LEGACY_VISIT_KEY = "paper-fu-forge-draft";
+const STORAGE_PREFIX = SAVE_PREFIX;
 /** How long the page waits after an edit before writing the draft. */
 export const DRAFT_WRITE_MS = 500;
 const ORIGINS: BinderOrigin[] = ["share", "import", "template"];

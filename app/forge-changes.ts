@@ -6,7 +6,7 @@ import { costOf, FORGE_MENU, type ForgeDesign } from "./card-forge.ts";
 import { costPartsOf, formatFocus, type CostPart } from "./forge-pricing.ts";
 
 /** One change. `delta` is what it adds to the cost before rounding (null for a change the cost ignores). */
-export type ChangeLine = { id: string; text: string; delta: number | null };
+type ChangeLine = { id: string; text: string; delta: number | null };
 
 type Priced = { stat: string | null; power: number; powerValue: number; base: number; zone: string | null; zoneValue: number; effects: Map<string, { amount: number; value: number }> };
 

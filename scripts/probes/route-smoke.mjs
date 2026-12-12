@@ -3,10 +3,10 @@
 // (390 x 844), in light and in dark, with a veteran's career (every mode open). Each route must render its page with
 // its data and log no error. Screenshots go to --shots DIR when given.
 //
-//   node scripts/route-smoke.mjs [--dist dist] [--shots DIR]
+//   node scripts/probes/route-smoke.mjs [--dist dist] [--shots DIR]
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
-import { ROUTES, serveDist, loadPlaywright, veteranSave } from "./perf-audit.mjs";
+import { ROUTES, serveDist, loadPlaywright, veteranSave } from "../perf-audit.mjs";
 
 /** What each route must show once its data is in: a selector and how many of it at least. */
 const EXPECT = {
@@ -41,7 +41,7 @@ function parseArgs(argv) {
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
   const server = await serveDist(opts.dist);
-  const origin = `${server.origin}/dojo-deckbuilder-v2/`;
+  const origin = `${server.origin}/dojo-deckbuilder/`;
   const { chromium } = loadPlaywright();
   const browser = await chromium.launch();
   const save = veteranSave();

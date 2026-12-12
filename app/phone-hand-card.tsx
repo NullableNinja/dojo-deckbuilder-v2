@@ -62,7 +62,7 @@ export type { HandSlot };
  * While Auto plays the seat (app/auto-battle-ui.tsx), the hand is only to look at: no card is playable or wears a
  * why-chip, a press reads the card, and the card Auto is about to play (`auto.pick`) stands up out of the fan.
  */
-export type HandAuto = { pick: boolean };
+type HandAuto = { pick: boolean };
 
 export function PhoneHandCard({ card, index, count, slot, playable, why, answering, selected, action, preview, auto, onPress }: {
   card: EngineCard; index: number; count: number; slot: HandSlot; playable: boolean; why: WhyReason; answering: boolean; selected: boolean;

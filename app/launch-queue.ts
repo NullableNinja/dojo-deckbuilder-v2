@@ -7,6 +7,7 @@ import { saveStorage, visitStorage } from "./save-store.ts";
 import { FIGHTER_CARDS } from "./card-index.ts";
 import { DIFFICULTIES } from "../engine/difficulty-levels.mjs";
 
+import { saveKey } from "./save-manifest.ts";
 /**
  * A launch's say over Auto battle (docs/auto-battle-plan.md §3.9). `offer: false` hides Auto for this bout (a mode that
  * needs its player); `offer: true` states that the mode offers it (the default for a match against the computer);
@@ -16,7 +17,7 @@ import { DIFFICULTIES } from "../engine/difficulty-levels.mjs";
 export type AutoLaunch = { offer?: boolean; start?: { style?: string } };
 
 /** What kind of special match this is. The mat and the payroll read it; the engine never does. */
-export type MatchEvent = { kind: "daily"; day: number } | { kind: string; id?: string; day?: number; carbon?: boolean; context?: EventContext; chapter?: string; finishes?: boolean; finishedBefore?: number };
+type MatchEvent = { kind: "daily"; day: number } | { kind: string; id?: string; day?: number; carbon?: boolean; context?: EventContext; chapter?: string; finishes?: boolean; finishedBefore?: number };
 
 export type LaunchRequest = {
   mode?: SessionMode;
@@ -52,9 +53,9 @@ export const OFFERS_AUTO: AutoLaunch = { offer: true };
 /** The launch option of a mode that needs its player at the table (a puzzle, an exam, a lesson). */
 export const NEEDS_THE_PLAYER: AutoLaunch = { offer: false };
 
-const KEY = "dojo-deckbuilder-v2:paper-fu-launch-v1";
+const KEY = saveKey("paper-fu-launch-v1");
 /** Where the #play mat keeps the engine duel in progress (app/quick-duel-table.tsx), so a page can tell one is waiting. */
-export const ENGINE_DUEL_STORAGE_KEY = "dojo-deckbuilder-v2:ddb-engine-duel";
+export const ENGINE_DUEL_STORAGE_KEY = saveKey("ddb-engine-duel");
 
 /** The event of the engine duel the mat has saved mid-bout, if any (a mode offers "Back to the bout" for its own). */
 export function savedDuelEvent(): { kind?: string; id?: string } | null {
@@ -84,7 +85,7 @@ function knownFighters(value: Record<string, unknown>): (id: unknown) => boolean
  * Whether a stored request is one #play can start: the right shape, and fighters and a difficulty this build knows (a
  * damaged or hand-edited record, or one an older build queued, may not be).
  */
-export function isLaunchRequest(value: unknown): value is LaunchRequest {
+function isLaunchRequest(value: unknown): value is LaunchRequest {
   if (!isRecord(value) || !Number.isFinite(value.seed) || !isRecord(value.table) || !isRecord(value.event) || typeof value.event.kind !== "string") return false;
   const known = knownFighters(value);
   const teams = [value.team, value.opponentTeam].filter((team) => team !== undefined);

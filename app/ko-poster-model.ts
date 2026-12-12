@@ -7,7 +7,7 @@ import type { KoStory } from "./ko-story.ts";
 
 type Seat = 0 | 1;
 export type PosterFighter = { name: string; short: string; maxHp: number };
-export type PosterStat = { word: string; big: string; note: string };
+type PosterStat = { word: string; big: string; note: string };
 export type PosterModel = {
   /** Which side of the picture the winner stands on: the mat's sides, the person on the left. */
   winnerSide: "left" | "right";
@@ -28,7 +28,7 @@ export type PosterModel = {
   summary: string;
 };
 
-export type PosterInput = {
+type PosterInput = {
   hl: Highlights;
   fighters: readonly [PosterFighter, PosterFighter];
   you: Seat | null;
@@ -44,7 +44,7 @@ export type PosterInput = {
 };
 
 /** Up to three stat callouts, the strongest story first. */
-export function posterStats({ hl, fighters, cardName, place, partial }: PosterInput): PosterStat[] {
+function posterStats({ hl, fighters, cardName, place, partial }: PosterInput): PosterStat[] {
   const out: PosterStat[] = [];
   const winner = hl.winner ?? 0;
   if (!partial && hl.low?.comeback) out.push({ word: "Lowest point", big: `${hl.low.hp} HP`, note: `${fighters[winner].short}, round ${hl.low.round}` });
@@ -86,7 +86,7 @@ export function posterModel(input: PosterInput): PosterModel {
  * end on any seats; Tag Team's seats hold the fighters active at the end). The player stays on the left when they are
  * one of the two; otherwise the lower seat does. `whole` is a one-on-one match, whose replay tells the whole story.
  */
-export type PosterSeats = { seats: [number, number]; you: Seat | null; whole: boolean };
+type PosterSeats = { seats: [number, number]; you: Seat | null; whole: boolean };
 export function posterSeats(playerCount: number, story: Pick<KoStory, "attacker" | "defender">, human: number | null): PosterSeats {
   const whole = playerCount === 2;
   const { attacker: a, defender: d } = story;

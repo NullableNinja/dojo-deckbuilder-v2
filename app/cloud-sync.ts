@@ -22,13 +22,14 @@ import { CLOUD_RECORD_NAME, CLOUD_SAVE_MAX_BYTES, cloudSaveProblem } from "./clo
 
 export type CloudSave = { format: "paper-fu-profile"; version: 1; savedAt: string; keys: Record<string, string>; stamps: SaveStamps };
 export type CloudRow = { save: CloudSave; revision: number; updatedAt: string };
-export type StoreFailure = "conflict" | "rate-limited" | "too-large" | "offline" | "signed-out" | "refused" | "outdated";
+type StoreFailure = "conflict" | "rate-limited" | "too-large" | "offline" | "signed-out" | "refused" | "outdated";
 /** `problem`: what was wrong, in plain words, when the site knows (app/cloud-save-rules.ts). */
 export type StoreResult = { ok: true; row: CloudRow } | { ok: false; reason: StoreFailure; problem?: string };
 
 /** The service, as sync sees it: one row per signed-in player. */
 export interface CloudBackend {
-  load(): Promise<CloudRow | null>;
+  /** The row, or null when there is none. `save` is untrusted: a row this build cannot read still has its revision. */
+  load(): Promise<(Omit<CloudRow, "save"> & { save: unknown }) | null>;
   /** Write `save` if the row is still at `expectedRevision` (0: no row yet). */
   store(save: CloudSave, expectedRevision: number): Promise<StoreResult>;
 }
@@ -109,9 +110,12 @@ export function mergeSaves(local: CloudSave, remote: CloudSave | null, now = new
 }
 
 /** Records the device must write to hold the merged save (only the ones this build syncs). */
-export function recordsToApply(local: Record<string, string>, merged: CloudSave): Record<string, string> {
+function recordsToApply(local: Record<string, string>, merged: CloudSave): Record<string, string> {
   return Object.fromEntries(Object.entries(merged.keys).filter(([name, value]) => travelsToCloud(name) && local[name] !== value));
 }
+
+/** A thrown failure in the sync's words: the service saying the player is signed out, or else no connection. */
+const thrownFailure = (error: unknown): StoreFailure => ((error as { kind?: unknown } | null)?.kind === "signed-out" ? "signed-out" : "offline");
 
 const sameRecords = (left: CloudSave, right: CloudSave) => {
   const names = Object.keys(left.keys);
@@ -135,8 +139,8 @@ export type SyncDevice = {
 export async function syncOnce(backend: CloudBackend, device: SyncDevice, { attempts = 3, now = () => new Date() } = {}): Promise<SyncResult> {
   const applied = new Set<string>();
   for (let attempt = 0; attempt < attempts; attempt += 1) {
-    let remote: CloudRow | null;
-    try { remote = await backend.load(); } catch { return { status: "offline", applied: [...applied] }; }
+    let remote: Awaited<ReturnType<CloudBackend["load"]>>;
+    try { remote = await backend.load(); } catch (error) { return { status: thrownFailure(error), applied: [...applied] }; }
     const remoteSave = remote && isCloudSave(remote.save) ? remote.save : null;
     const { records, stamps } = device.read();
     if (isNewerCareer(records[CAREER]) || isNewerCareer(remoteSave?.keys[CAREER])) return { status: "outdated", applied: [...applied] };
@@ -151,7 +155,7 @@ export async function syncOnce(backend: CloudBackend, device: SyncDevice, { atte
     const problem = cloudSaveProblem(merged);
     if (problem) return { status: problem.rule === "size" ? "too-large" : "refused", applied: [...applied], problem: problem.words };
     let result: StoreResult;
-    try { result = await backend.store(merged, remote?.revision ?? 0); } catch { return { status: "offline", applied: [...applied] }; }
+    try { result = await backend.store(merged, remote?.revision ?? 0); } catch (error) { return { status: thrownFailure(error), applied: [...applied] }; }
     if (result.ok) return { status: "synced", revision: result.row.revision, applied: [...applied] };
     if (result.reason !== "conflict") return { status: result.reason, applied: [...applied], ...(result.problem ? { problem: result.problem } : {}) };
   }

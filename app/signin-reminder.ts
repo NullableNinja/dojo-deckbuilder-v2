@@ -5,11 +5,10 @@
 // then waits for a calm moment: never over a match, a tour, a pack opening, a dialog, the Desk or the ID card, never
 // while the player types or has just tapped, and 5 seconds after the last of those ends.
 import type { ShellHoldReason } from "./shell-busy.ts";
-
-export const REMINDER_RECORD = "signin-reminder-v1";
-export const REMINDER_KEY = "dojo-deckbuilder-v2:signin-reminder-v1";
+import { saveKey } from "./save-manifest.ts";
+export const REMINDER_KEY = saveKey("signin-reminder-v1");
 /** The visit flag: the reminder has shown in this tab already. */
-export const REMINDER_VISIT_KEY = "dojo-deckbuilder-v2:signin-reminder-shown";
+export const REMINDER_VISIT_KEY = saveKey("signin-reminder-shown");
 
 export const VISIBLE_MS = 30_000;
 export const SETTLE_MS = 5_000;
@@ -17,8 +16,8 @@ export const INPUT_QUIET_MS = 2_500;
 export const POLL_MS = 250;
 const DAY = 86_400_000;
 /** Not now, the 1st, 2nd and 3rd-and-later time. */
-export const SNOOZE_DAYS = [3, 7, 30] as const;
-export const SIGNED_OUT_DAYS = 3;
+const SNOOZE_DAYS = [3, 7, 30] as const;
+const SIGNED_OUT_DAYS = 3;
 
 /** Stored per device, in the save (app/save-manifest.ts lists it as a setting, so it travels with the save file). */
 export type ReminderRecord = { notNow: number; snoozedUntil: number | null; never: boolean };
@@ -38,7 +37,7 @@ export function parseReminderRecord(text: string | null): ReminderRecord {
   }
 }
 
-export type ReminderGate = {
+type ReminderGate = {
   /** readCloudConfig() is not null: VITE_SUPABASE_* set, a public key, not the offline package or file://. */
   configured: boolean;
   signedIn: boolean;
@@ -87,7 +86,7 @@ export class VisibleClock {
   get elapsed() { return this.visible; }
 }
 
-export type BlockerFacts = {
+type BlockerFacts = {
   holds: readonly ShellHoldReason[];
   /** An open <dialog> or aria-modal element the registry did not hear about. */
   domModal: boolean;
@@ -97,7 +96,7 @@ export type BlockerFacts = {
   lastInputAt: number;
   now: number;
 };
-export type ReminderBlocker = ShellHoldReason | "typing" | "input" | "hidden";
+type ReminderBlocker = ShellHoldReason | "typing" | "input" | "hidden";
 
 /** The first reason the reminder must wait right now, or null when the moment is calm. */
 export function reminderBlocker(facts: BlockerFacts): ReminderBlocker | null {

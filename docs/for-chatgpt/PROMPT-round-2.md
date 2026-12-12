@@ -2,7 +2,7 @@
 
 > **Owner's settings for this round** (the owner edits these two lines before pasting):
 > - Librarian Lin (request #1, item 4): **skip**. Write her only if this line says "Lin: yes".
-> - Repository: `NullableNinja/dojo-deckbuilder-v2`. If the owner says the repo has moved, use
+> - Repository: `NullableNinja/dojo-deckbuilder`. If the owner says the repo has moved, use
 >   `NullableNinja/dojo-deckbuilder` in every link instead; the `-v2` repo becomes a read-only archive.
 
 ## 1. Who you are on this team
@@ -26,27 +26,27 @@ The modes, each with one job (decided Dec 12; the Today page is being built and 
 ## 2. How to read the project
 
 The repository is public. Read any file at
-`https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/main/<path>`, or its raw text at
-`https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder-v2/main/<path>`.
+`https://github.com/NullableNinja/dojo-deckbuilder/blob/main/<path>`, or its raw text at
+`https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/main/<path>`.
 
 The new-feature prototypes live on another public branch, `ideas-10`:
-`https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/ideas-10/app/ideas-lab/<file>` (for example
+`https://github.com/NullableNinja/dojo-deckbuilder/blob/ideas-10/app/ideas-lab/<file>` (for example
 `pay-grades.tsx`). They are internal prototypes, not shipped screens: their wording and placeholders ("claim slip",
 "Perks", "Your memo") are not final.
 
 Read these first, in this order:
 1. The request list:
-   https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/main/docs/for-chatgpt/README.md
+   https://github.com/NullableNinja/dojo-deckbuilder/blob/main/docs/for-chatgpt/README.md
 2. Where every kind of file lives:
-   https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/main/docs/repo-map.md
-3. The project rules: https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/main/AGENTS.md
+   https://github.com/NullableNinja/dojo-deckbuilder/blob/main/docs/repo-map.md
+3. The project rules: https://github.com/NullableNinja/dojo-deckbuilder/blob/main/AGENTS.md
 4. Story canon, voice and reveal order:
-   https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/main/docs/story/BIBLE.md and
-   https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/main/docs/story/campaign-writing-guide.md
+   https://github.com/NullableNinja/dojo-deckbuilder/blob/main/docs/story/BIBLE.md and
+   https://github.com/NullableNinja/dojo-deckbuilder/blob/main/docs/story/campaign-writing-guide.md
 5. How to write a card:
-   https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/main/docs/card-writing-guidelines.md
+   https://github.com/NullableNinja/dojo-deckbuilder/blob/main/docs/card-writing-guidelines.md
 6. The current data of every card a request names (so you never open the card database):
-   https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/main/docs/for-chatgpt/card-data-round-2.md
+   https://github.com/NullableNinja/dojo-deckbuilder/blob/main/docs/for-chatgpt/card-data-round-2.md
 
 **Do not open** `content/editions/second-printing/cards.json` (1.7 MB on one line) or
 `content/living-dojo/source/personnel-v7/roster.json` (5.4 MB). They are too large to read. Each request links a
@@ -118,56 +118,76 @@ Work through these in order unless the owner tells you otherwise. Each has its o
 examples.
 
 1. **Story round 2, Batch 1: Act I** (request #9).
-   https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/main/docs/for-chatgpt/story-round-2.md
+   https://github.com/NullableNinja/dojo-deckbuilder/blob/main/docs/for-chatgpt/story-round-2.md
    **Our recommendation: yes, do the editing round now, act by act.** Start with Act I, which is stable: 145 chapter
    events, 60 general and 12 Act I events, 53 perks, 16 Desk Items and 5 dice in the `act-one-invoices` package.
    Start with sub-batch 1b, bento-2, bento-3 and bento-4 first (their 54 events are all `Draft:`), then 1a, then 1c.
    Polish the approved drafts; do not rewrite them.
 2. **Printing 2.5 errata** (#1). Three cards that cannot run. Librarian Lin only if the owner's settings above say
    "Lin: yes". One card per block.
-   https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/main/docs/for-chatgpt/printing-2.5-card-fixes.md
+   https://github.com/NullableNinja/dojo-deckbuilder/blob/main/docs/for-chatgpt/printing-2.5-card-fixes.md
 3. **Speed and Tempo tuning** (#8). Re-price the eleven Speed-4 fighters one at a time, and reword two cards. Do
    Disco Dojo Dan before Signature moves wave 1.
-   https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/main/docs/for-chatgpt/speed-tempo-tuning.md
+   https://github.com/NullableNinja/dojo-deckbuilder/blob/main/docs/for-chatgpt/speed-tempo-tuning.md
 4. **Signature moves, waves 0 and 1** (#6). Wave 0: the guard's rules name and the four school moves (a Guard and a
    Super for each of Hard Style, Iron Shell, Footwork and All-Round). Wave 1: the pilot four (Auntie Parry, Gramma
    Uppercut, Disco Dojo Dan, Ink Fist).
-   https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/main/docs/for-chatgpt/signature-moves.md
+   https://github.com/NullableNinja/dojo-deckbuilder/blob/main/docs/for-chatgpt/signature-moves.md
 5. **New-feature writing, items 2 to 7** (#10): Lost Property, Memo of the Day, Pay Grades, Hiring Round, Redo the
    Meeting, Lost & Found. Mostly YAML creative briefs; Claude converts them.
-   https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/main/docs/for-chatgpt/new-features-content.md
+   https://github.com/NullableNinja/dojo-deckbuilder/blob/main/docs/for-chatgpt/new-features-content.md
 6. **The four examiners as fighters** (#5): the Dummy, Alice, Bob and Formless, with Personnel Files and voice lines.
-   https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/main/docs/for-chatgpt/fundamentals-examiners-fighters.md
+   https://github.com/NullableNinja/dojo-deckbuilder/blob/main/docs/for-chatgpt/fundamentals-examiners-fighters.md
 7. **Story round 2, Batch 2:** the Act I copy sheet (Torn Pages, objectives, board labels, arc titles and the rest),
    in the same request file as item 1.
 8. **Seasonal event sets** (#7): winter party, spring clean, Halloween copier, summer picnic.
-   https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/main/docs/for-chatgpt/story-events-and-seasonal.md
+   https://github.com/NullableNinja/dojo-deckbuilder/blob/main/docs/for-chatgpt/story-events-and-seasonal.md
 9. **New-feature writing, items 8 to 15** (#10), one item per message.
 10. **Story art** (#2), Steve's sprite poses first.
-    https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/main/docs/story-mode-asset-requests.md
+    https://github.com/NullableNinja/dojo-deckbuilder/blob/main/docs/story-mode-asset-requests.md
 11. **Card frame art and 24 card backs** (#4), together with #10 item 16 (the optional Pay Grade stamp, department
     emblems and Lost Property sketch).
-    https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/main/docs/for-chatgpt/card-frame-and-backs.md
+    https://github.com/NullableNinja/dojo-deckbuilder/blob/main/docs/for-chatgpt/card-frame-and-backs.md
 
 **Later, when we send the inventory:** Story round 2 Batch 3 (the Classic arcs, one arc per message, act by act) and
 Batch 4 (the Renewal Hearing final arc, which keeps the Bible's Hearing lines word for word). Do not start these
 early: their ids do not exist yet.
 
 The story package format, for any Story work:
-https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/main/docs/story/story-package-guide.md
+https://github.com/NullableNinja/dojo-deckbuilder/blob/main/docs/story/story-package-guide.md
 
 ## 5. How to deliver
 
-1. **Each kind of work has one delivery shape.** Put a heading above every file or block with its name.
+1. **Each kind of work has one delivery shape, and one drop-in folder.** Put a heading above every file or block with
+   its **full repository path**: the folder it drops into plus the file name. The owner saves each file at that path,
+   runs `npm run content:check`, and the game picks it up with no code change. The map of every folder, with a README,
+   a schema and an example for each, is
+   https://github.com/NullableNinja/dojo-deckbuilder/blob/main/docs/content/README.md. Read the folder's README
+   before your first file of that kind.
 
-   | Work | What you send | Name it |
+   | Work | What you send | Name it (heading = this path) |
    |---|---|---|
-   | Story package data (events, perks, Desk Items, dice, seasonal sets) | The whole file, or the entries the request asks for (for example `global.json` in three parts) | Its repository path, for example `content/story/packages/act-one-invoices/chapters/bento-2/events.json` |
+   | Story package data (chapter, act and general events) | The whole file, or the entries the request asks for (for example `global.json` in three parts) | Its path, for example `content/story/packages/act-one-invoices/chapters/bento-2/events.json` |
+   | Seasonal event sets (#7) | One set per file | `content/story/packages/act-one-invoices/events/sets/<set id>.json` |
+   | New Story perks, Desk Items, dice | A list per batch | `content/story/packages/act-one-invoices/perks/<batch>.json` (or `deskItems/`, `dice/`) |
    | Story strings in generated files | One copy sheet | `act-one-invoices.copy.json` (a hand-back file: Claude applies it, it is not committed) |
-   | Cards (#1, #8) | One JSON block per card, in the shape of [card-data-round-2.md](card-data-round-2.md) | The card's name and catalog ID |
-   | Signature moves (#6), examiners (#5) | JSON blocks in the request file's shape | The fighter's name |
-   | New-feature writing (#10) | A YAML brief, or JSON entries for "Exists" rows | The brief id |
-   | Art | PNG masters (SVG for the card frame) at the sizes and names the request lists | The request's file names; Claude converts to webp and places them |
+   | New Corporate Ladder events | One event per file | `content/additions/ladder-events/<event id>.json` |
+   | New Job Board contracts | One contract per file | `content/additions/job-board/<contract id>.json` |
+   | New Kata Problems | One problem per file | `content/additions/kata-problems/sp-kata-NN.json` |
+   | World banter lines | One line per file, or a list | `content/additions/banter/<line id>.json` |
+   | Voice lines for an existing fighter | One fighter's batch per file | `content/additions/voice-lines/<fighter-slug>-<batch>.json` |
+   | New cards | One card per file, in the shape of the folder's README (leave `catalogId` out) | `content/additions/cards/<card-name-slug>.json` |
+   | Changes to existing cards (#1, #8) | One JSON block per card, in the shape of [card-data-round-2.md](card-data-round-2.md) | The card's name and catalog ID (errata are not a drop-in yet: Claude applies them) |
+   | New statuses | A proposal per file | `content/additions/statuses/<status-slug>.json` |
+   | Examiners and other new fighters (#5) | `fighter.json` plus art in the fighter's folder | `content/additions/fighters/<slug>/fighter.json`, `…/<slug>/portrait.webp` |
+   | Signature moves (#6) | JSON blocks in the request file's shape | The fighter's name (they need a new engine rule first) |
+   | New-feature writing (#10) | A YAML brief, or JSON entries for "Exists" rows | The brief id, or the drop-in path when the row's kind has a folder above |
+   | Card art | PNG master 1536x1152 | `app/assets/editions/second-printing/<catalog id lowercase>.png` (Claude converts to the 640x480 webp) |
+   | Fighter sprites and portraits | PNG masters at the request's sizes | `app/assets/fighters/<fighter-slug>/sprites/NN-<pose>.png`, `…/portrait.png` |
+   | Location backdrops | PNG master, about 16:9, at least 1280x720 | `app/assets/locations/backdrops/<location-slug>.png` |
+   | Other art (card frame, backs, Story art) | PNG masters (SVG for the card frame) at the sizes and names the request lists | The request's file names; Claude converts to webp and places them |
+
+   If something you are asked for has no folder in this table, say so and name it by the request's file name.
 
 2. **Data must parse and keep its shape:** valid JSON or YAML, the same fields in the same order, the same entries in
    the same order, no comments inside JSON, no new fields and no removed fields. Pretty-printing does not need to be

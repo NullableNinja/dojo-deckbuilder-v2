@@ -9,12 +9,12 @@
 export type Family =
   | "attack" | "defense" | "kata" | "weapon" | "armor" | "gear" | "consumable" | "reaction" | "junk"
   | "combo" | "location" | "fighter" | "boss";
-export type BadgeShape = "burst" | "shield" | "ribbon" | "tag" | "stub" | "seal" | "pin" | "crest" | "plain";
-export type Silhouette = "clipped" | "arched" | "scroll" | "ticket" | "torn-ticket" | "belt" | "id" | "sheet";
-export type SpinePattern = "slashes" | "double-rule" | "dots" | "stitches" | "belt-stripes" | "tatami" | "none";
+type BadgeShape = "burst" | "shield" | "ribbon" | "tag" | "stub" | "seal" | "pin" | "crest" | "plain";
+type Silhouette = "clipped" | "arched" | "scroll" | "ticket" | "torn-ticket" | "belt" | "id" | "sheet";
+type SpinePattern = "slashes" | "double-rule" | "dots" | "stitches" | "belt-stripes" | "tatami" | "none";
 /** The colour token group a family paints with (--pf-type-<colour> in app/globals.css). */
-export type TypeColour = "attack" | "defense" | "kata" | "item" | "combo" | "character" | "plain";
-export type FrameIcon = "enso" | "blade" | "plate" | "gear" | "cup" | "bolt" | "crumple" | "knot" | "pin" | "person" | "sheet";
+type TypeColour = "attack" | "defense" | "kata" | "item" | "combo" | "character" | "plain";
+type FrameIcon = "enso" | "blade" | "plate" | "gear" | "cup" | "bolt" | "crumple" | "knot" | "pin" | "person" | "sheet";
 
 export type CardFrame = {
   family: Family;
@@ -99,7 +99,7 @@ export const ICON_PATHS: Readonly<Record<FrameIcon, string>> = {
 };
 
 /** A shape as a CSS mask image (a data URL), so a delivered SVG file can take its place unchanged. */
-export function maskUrl(path: string, viewBox: string, fit: "stretch" | "contain" = "stretch") {
+function maskUrl(path: string, viewBox: string, fit: "stretch" | "contain" = "stretch") {
   const aspect = fit === "stretch" ? "none" : "xMidYMid meet";
   const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='${viewBox}' preserveAspectRatio='${aspect}'><path fill-rule='evenodd' d='${path}'/></svg>`;
   return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;

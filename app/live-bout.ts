@@ -15,12 +15,13 @@ import { BEAT_GAP_MS } from "./pose-sequence.ts";
 import { matchLabelOf } from "./saved-match.ts";
 import { saveStorage, visitStorage } from "./save-store.ts";
 
+import { saveKey } from "./save-manifest.ts";
 /** The calls these records need; app/save-store.ts provides them in the browser, a test hands in its own. */
 type Store = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 
-export type LiveStatus = "idle" | "playing" | "finished";
+type LiveStatus = "idle" | "playing" | "finished";
 /** Open: the pop-up. Small: the docked chip. */
-export type LiveView = "open" | "small";
+type LiveView = "open" | "small";
 /** How the bout reached the pop-up: the Leave sheet, leaving the mat another way, or a reload. */
 export type LiveOrigin = "leave" | "back" | "boot";
 /** How the bout goes back to the mat: the seat to the player at once, or Auto still playing. */
@@ -58,7 +59,7 @@ export type LiveSnapshot = {
 
 export type Clock = { schedule(run: () => void, ms: number): unknown; cancel(handle: unknown): void; now(): number };
 
-export type LiveBoutDeps = {
+type LiveBoutDeps = {
   clock: Clock;
   /** Where the duel save lives (the mat's `ddb-engine-duel`) and the result waits (`auto-finished-v1`). */
   storage: Store | null;
@@ -73,7 +74,7 @@ export type LiveBoutDeps = {
   writeSpeed: (speed: AutoSpeed) => void;
 };
 
-const VIEW_KEY = "dojo-deckbuilder-v2:live-bout-view";
+const VIEW_KEY = saveKey("live-bout-view");
 const NO_HP: readonly [number, number] = [0, 0];
 
 export const LIVE_WORDS = {
@@ -93,7 +94,7 @@ export const LIVE_WORDS = {
   back: "Back",
 } as const;
 
-export const movedInWords = (style: AutoStyle | null) =>
+const movedInWords = (style: AutoStyle | null) =>
   `Auto is playing your bout in the pop-up${style ? `, ${style.name} style` : ""}. Press Escape to make it small.`;
 
 /** The step's own line from the fight log, every fighter named (no "you"): "Gus buys Iron Palm at the Market." */
@@ -441,6 +442,3 @@ export function liveBout(): LiveBout {
     writeSpeed: (speed) => writeAutoSpeed(speed),
   });
 }
-
-/** Whether a bout is playing in the pop-up right now (without making the store). */
-export const liveBoutPlaying = () => Boolean(browserBout?.playing);

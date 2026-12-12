@@ -1,4 +1,4 @@
-// The lighting the player chose (outside UX review, point 7): one record, `dojo-deckbuilder-v2:paper-fu-theme`, holding
+// The lighting the player chose (outside UX review, point 7): one record, `paper-fu:paper-fu-theme`, holding
 // "light", "dark" or "system" ("follow the device"); no record also follows the device (the default). Choosing the device
 // is stored like any other choice, so it carries a change time and travels to the player's other devices (a sync never
 // removes a record, so a removed record lost to the cloud's old choice: decision 307). A choice still under the
@@ -7,10 +7,11 @@
 import { saveStorage } from "./save-store.ts";
 import { readWatched, watchRecord, writeWatched } from "./watched-record.ts";
 
+import { saveKey } from "./save-manifest.ts";
 export type Theme = "light" | "dark";
 export type ThemeChoice = Theme | "system";
 
-export const THEME_STORAGE_KEY = "dojo-deckbuilder-v2:paper-fu-theme";
+export const THEME_STORAGE_KEY = saveKey("paper-fu-theme");
 /** The record kept before Dec 3, without the site prefix (docs/platform-plan.md, cause 1). */
 export const LEGACY_THEME_STORAGE_KEY = "paper-fu-theme";
 
@@ -38,13 +39,13 @@ export function migrateThemeChoice(storage: ThemeStore): ThemeChoice {
   return themeChoiceOf(current);
 }
 
-export const systemTheme = (): Theme =>
+const systemTheme = (): Theme =>
   typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 
 export const resolveTheme = (choice: ThemeChoice): Theme => choice === "system" ? systemTheme() : choice;
 
 /** The choice this browser holds, after moving any pre-Dec-3 record over. */
-export const readThemeChoice = (): ThemeChoice => typeof window === "undefined" ? "system" : migrateThemeChoice(saveStorage);
+const readThemeChoice = (): ThemeChoice => typeof window === "undefined" ? "system" : migrateThemeChoice(saveStorage);
 
 /** The theme to paint now: the player's choice, or the device's when they left it to the device. */
 export const readInitialTheme = (): Theme => resolveTheme(readThemeChoice());

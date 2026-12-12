@@ -28,7 +28,7 @@ function CostCoin({ price }: { price: PriceTag }) {
   </>;
 }
 
-export type FaceProps = { card: FaceCard; finish: "plain" | "foil"; print: CardPrint; look: CardLook | null; label: string; size: "sm" | "md" | "lg"; className: string; style?: CSSProperties };
+type FaceProps = { card: FaceCard; finish: "plain" | "foil"; print: CardPrint; look: CardLook | null; label: string; size: "sm" | "md" | "lg"; className: string; style?: CSSProperties };
 
 export function CaseFileFace({ card, finish, print, look, label, size, className, style }: FaceProps) {
   const rail = (card.rail ?? []).filter((entry) => !RAIL_SKIP.has(entry.label)).slice(0, 3);

@@ -7,7 +7,8 @@
 // storage celebrates nothing rather than celebrating forever.
 import { saveStorage, type StorageBackend } from "./save-store.ts";
 
-export const CELEBRATED_KEY = "dojo-deckbuilder-v2:paper-fu-celebrated-series-v1";
+import { saveKey } from "./save-manifest.ts";
+export const CELEBRATED_KEY = saveKey("paper-fu-celebrated-series-v1");
 type Store = Pick<StorageBackend, "getItem" | "setItem">;
 
 /** The celebrated series, or null when this device has no record yet (or cannot keep one). */

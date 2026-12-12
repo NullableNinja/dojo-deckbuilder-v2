@@ -27,7 +27,7 @@ const V1_SAVE = {
 const WON = ["001-chapter-1", "001-chapter-2", "001-chapter-3", "023-chapter-1", "013-chapter-1"];
 
 test("the v2 keys sit beside v1's, which v2 only reads", () => {
-  assert.equal(V1_KEY, "dojo-deckbuilder-v2:paper-fu-story-mode-v1", "the retired Classic boards' save, read once to migrate");
+  assert.equal(V1_KEY, "paper-fu:paper-fu-story-mode-v1", "the retired Classic boards' save, read once to migrate");
   assert.notEqual(SAGA_KEY, V1_KEY);
   assert.notEqual(ARCHIVE_KEY, V1_KEY);
 });

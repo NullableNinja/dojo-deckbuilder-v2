@@ -17,9 +17,6 @@ export const fighterShortName = (id: string) => (BY_ID.get(id)?.name ?? id).spli
 /** A fighter's portrait illustration, if the card has one. */
 export const fighterPortrait = (id: string) => { const card = BY_ID.get(id); return card ? fighterIllustrationUrl(card) : undefined; };
 
-/** Whether an ID is a fighter or a card the Second Printing deals. */
-export const isCatalogCard = (id: string) => BY_ID.has(id);
-
 /** A fighter's or dealt card's full name, if there is such a card. */
 export const catalogCardName = (id: string): string | undefined => BY_ID.get(id)?.name;
 

@@ -32,8 +32,8 @@ export type ReelTalk = [string | null, string | null];
 type Fighter = ReelFighter;
 
 /** Ringside's playback rates (SM2-135): 0 is Step (one beat per press). Skip is its own button. */
-export const REEL_SPEEDS = [0, 1, 2, 4] as const;
-export type ReelSpeed = (typeof REEL_SPEEDS)[number];
+const REEL_SPEEDS = [0, 1, 2, 4] as const;
+type ReelSpeed = (typeof REEL_SPEEDS)[number];
 const SPEED_WORDS: Record<ReelSpeed, string> = { 0: "Step", 1: "1×", 2: "2×", 4: "4×" };
 
 export function BoutReelDialog({ beats, fighters, start, place, cardName, onClose, between, stamp, eyebrow, opening, closing, calls, finishLabel = "See the report", fastStart = false, closeAfterMs, ticker, startStatus, speed: initialSpeed, onSpeed, onSkip, onDismiss, onTakeOver, resumedAt }: {

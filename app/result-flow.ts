@@ -3,10 +3,10 @@
 // are sheets the player opens, one at a time, and closing one returns to the result. Pure, so node tests read it.
 
 export type ResultSheet = "pay" | "ir" | "comic" | "sensei";
-export type ResultPhase = "playing" | "beat" | "result";
-export type ResultFlow = { phase: ResultPhase; sheet: ResultSheet | null };
+type ResultPhase = "playing" | "beat" | "result";
+type ResultFlow = { phase: ResultPhase; sheet: ResultSheet | null };
 
-export type ResultEvent =
+type ResultEvent =
   | { type: "settled"; skipBeat: boolean }
   | { type: "beat-done" }
   | { type: "open"; sheet: ResultSheet }

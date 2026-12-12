@@ -77,8 +77,6 @@ const PERFORMED = {
   drawForRecordedDefendingController: (game, run, options) => game.drawFor(recordedTarget(run), options.amount),
 };
 
-export const isStrikeProcedure = (name) => Object.hasOwn(PERFORMED, name);
-
 /** The game performs a strike procedure for a run. Any other host procedure (a Boss host's) does nothing at a table
  * with no Boss seat. */
 export function performStrikeProcedure(game, run, options) {

@@ -8,21 +8,22 @@ import { readWatched, watchRecord, writeWatched } from "./watched-record.ts";
 export type AccentKey = "ember" | "crimson" | "hot-pink" | "cobalt" | "brass" | "plum" | "guard";
 import type { Theme } from "./theme-choice.ts";
 import { HAND_LAYOUTS, type HandLayout } from "./hand-layouts.ts";
+import { saveKey } from "./save-manifest.ts";
 export type { Theme } from "./theme-choice.ts";
 export type AvatarKey = "baron-von-backflip" | "blurry-monk" | "boo-fu" | "century-bob" | "coach-karen" | "crash-test-dummy" | "disco-dojo-dan" | "doodle-bopper" | "dopplebopper" | "flaming-monk-dude-broski" | "glitterpunch" | "honorable-trash-panda" | "ink-fist" | "janitor-joe" | "karatesaurus" | "master-mimefu" | "miss-direction" | "paper-crain" | "punchline-pete" | "sleepy-chad" | "the-belt-collector" | "the-nerfhammer" | "the-rebooter" | "el-pollo-rojo" | "mr-bobby" | "sensei-ducktape" | "wavey-davey";
 export type PreferenceDensity = "roomy" | "tight";
 export type ToastDuration = "1800" | "4200" | "9000";
 export type EffectIntensity = "quiet" | "standard" | "high";
-export type DisplayFace = "classic" | "condensed";
+type DisplayFace = "classic" | "condensed";
 
-export type LabProfile = {
+type LabProfile = {
   selections: Record<string, number>;
   shortlists: Record<string, number[]>;
   notes: Record<string, string>;
 };
 
 /** The screen name, where it came from and its seed (app/agent-identity.ts), then the player's choices. */
-export type UserPreferences = AgentIdentity & {
+type UserPreferences = AgentIdentity & {
   avatar: AvatarKey;
   accent: AccentKey;
   density: PreferenceDensity;
@@ -41,18 +42,18 @@ export type PresentationPreferences = Pick<UserPreferences, "density" | "reduced
 export const presentationOf = ({ density, reducedMotion, toastDuration, effectIntensity, displayFace }: UserPreferences): PresentationPreferences =>
   ({ density, reducedMotion, toastDuration, effectIntensity, displayFace });
 
-export const USER_PREFERENCES_STORAGE_KEY = "dojo-deckbuilder-v2:paper-fu-user-profile-v1";
-export const LEGACY_LAB_STORAGE_KEY = "dojo-deckbuilder-v2:paper-fu-design-lab-v2";
+export const USER_PREFERENCES_STORAGE_KEY = saveKey("paper-fu-user-profile-v1");
+const LEGACY_LAB_STORAGE_KEY = saveKey("paper-fu-design-lab-v2");
 export { THEME_STORAGE_KEY } from "./theme-choice.ts";
 
 /* Browser chrome colour per theme: the light header's --pf-surface-raised and the dark --pf-canvas-deep. index.html sets
    the same values before first paint; tests/theme-tokens.test.mjs keeps all three in step with app/globals.css. */
-export const THEME_COLORS: Record<Theme, string> = {
+const THEME_COLORS: Record<Theme, string> = {
   light: "#fffaf0",
   dark: "#181a1e",
 };
 
-export { LEGACY_THEME_STORAGE_KEY, migrateThemeChoice, readInitialTheme, readThemeChoice, resolveTheme, saveThemeChoice, storedThemeChoice, systemTheme, watchThemeChoice, type ThemeChoice } from "./theme-choice.ts";
+export { LEGACY_THEME_STORAGE_KEY, migrateThemeChoice, readInitialTheme, resolveTheme, saveThemeChoice, storedThemeChoice, watchThemeChoice, type ThemeChoice } from "./theme-choice.ts";
 
 export const applyThemeToDocument = (theme: Theme) => {
   if (typeof document === "undefined") return;

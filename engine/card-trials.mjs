@@ -18,7 +18,7 @@ export const TRIAL_SEEDS = [3, 11, 29];
 /** More seeded matches for a card whose circumstances did not come up in the standard ones, tried in order until it is played. */
 // A card whose circumstances are rare (a Combo that needs a Knee or Elbow Attack bought from the Market) can go dozens of
 // matches without them; the list stops at the first match that plays it, so cards that come up early cost nothing extra.
-export const RESERVE_SEEDS = [8, 13, 16, 19, 23, 31, ...Array.from({ length: 30 }, (_, index) => 41 + index)];
+const RESERVE_SEEDS = [8, 13, 16, 19, 23, 31, ...Array.from({ length: 30 }, (_, index) => 41 + index)];
 
 const usesCard = (catalogId) => (id) => typeof id === "string" && (id === catalogId || id.startsWith(`${catalogId}#`) || id.includes(`${catalogId}#`));
 
@@ -208,7 +208,7 @@ function stageFlowAttack(game, staged) {
 const sceneActed = (game, since, card) => game.events.slice(since).some((event) => event.type === "scene-effect" && event.location === card.catalogId);
 
 /** One seeded match with the card stacked for seat 0. */
-export function trialMatch(createGame, card, seed) {
+function trialMatch(createGame, card, seed) {
   const game = createGame(seed);
   stack(game, card);
   const policies = [trialPolicy(card.catalogId, difficultyPolicy("master"), seed), difficultyPolicy("master")];
@@ -247,7 +247,7 @@ export function trialMatch(createGame, card, seed) {
 }
 
 /** Every printed operation of a program, nested ones included (branches, choice options, modes, costs). */
-export function programOperations(program) {
+function programOperations(program) {
   const found = [];
   const visit = (op) => {
     if (!op || typeof op !== "object") return;

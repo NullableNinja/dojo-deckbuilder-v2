@@ -6,6 +6,7 @@
 import { useSyncExternalStore } from "react";
 import { saveStorage } from "./save-store.ts";
 
+import { saveKey } from "./save-manifest.ts";
 // ---------- Content shapes (scripts/project-living-dojo.mjs writes them from roster.json) ----------
 
 /** `speakerName` is set for speakers who are not fighters (supporting cast and content/story/speakers.json). */
@@ -16,7 +17,7 @@ export type CampaignNode = { id: string; order: number; title: string; opponentI
  * Mode falls back to content/story/story-mode.json). */
 export type Campaign = { id: string; title: string; format: string; template: string; style?: string; intertitles: { opening?: string; nodes?: Record<string, string>; ending?: string; postCredits?: string }; opening: Scene | null; ending: Scene | null; nodes: CampaignNode[]; postCredits: { id: string; beats: Beat[]; relatedCaseFileIds: string[] } | null; storyMode?: { tease?: string; bridge?: string } };
 export type Unlock = { kind: string; fighterId?: string; fighterIds?: string[]; requiresCampaignCompleted?: boolean };
-export type ClassifiedRecord = { id: string; classification: "confidential" | "highly_classified" | string; unlock: Unlock; text: string };
+type ClassifiedRecord = { id: string; classification: "confidential" | "highly_classified" | string; unlock: Unlock; text: string };
 export type Dossier = {
   schemaVersion: number; id: string; name: string; delivery: string; junior: boolean;
   biography: { origin?: string; innerLife?: string; offMat?: string; motivation?: string; flaw?: string; speechPattern?: string; signatureConcept?: string; arcTitle?: string; campaignArc?: string };
@@ -38,7 +39,7 @@ export type IndexEntry = { id: string; name: string; arcTitle?: string; motivati
 
 // ---------- Progress ----------
 
-export type CampaignProgress = { nodes: string[]; completedAt: string; startedAt: string };
+type CampaignProgress = { nodes: string[]; completedAt: string; startedAt: string };
 export type LivingSave = { version: 1; campaigns: Record<string, CampaignProgress>; seenPostCredits: string[] };
 export const emptyLivingSave = (): LivingSave => ({ version: 1, campaigns: {}, seenPostCredits: [] });
 
@@ -103,7 +104,7 @@ export function caseAccess(file: Pick<CaseFile, "unlock" | "partialReveal">, fac
 
 // ---------- Store ----------
 
-const KEY = "dojo-deckbuilder-v2:paper-fu-living-dojo-v1";
+const KEY = saveKey("paper-fu-living-dojo-v1");
 const listeners = new Set<() => void>();
 let cached: LivingSave | null = null;
 
@@ -135,7 +136,6 @@ function write(next: LivingSave) {
 }
 
 export const recordChapterWin = (fighterId: string, nodeId: string, chapters: Pick<CampaignNode, "id" | "requiresNode">[]) => write(completeNode(readLivingSave(), fighterId, nodeId, chapters, new Date().toISOString()));
-export const markPostCreditsSeen = (id: string) => { const save = readLivingSave(); return save.seenPostCredits.includes(id) ? save : write({ ...save, seenPostCredits: [...save.seenPostCredits, id] }); };
 
 export function useLivingSave() {
   return useSyncExternalStore((listener) => { listeners.add(listener); return () => { listeners.delete(listener); }; }, readLivingSave, emptyLivingSave);

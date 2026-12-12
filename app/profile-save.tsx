@@ -36,11 +36,22 @@ export function ProfileSave({ onToast, initialCode }: { onToast: (toast: ToastIn
   const [pending, setPending] = useState<{ bundle: ProfileBundle; source: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const section = useRef<HTMLElement>(null);
+  const confirm = useRef<HTMLDivElement>(null);
+  /** The control that asked for the save (a file pick or "Check this code"): focus goes back there on Cancel. */
+  const opener = useRef<HTMLElement | null>(null);
   useEffect(() => {
     if (!initialCode) return;
     setIncoming(initialCode);
     decodeTransfer(initialCode).then((bundle) => { setPending({ bundle, source: "scanned code" }); window.requestAnimationFrame(() => section.current?.querySelector(".save-confirm")?.scrollIntoView({ block: "center" })); }).catch(fail);
   }, [initialCode]); // eslint-disable-line react-hooks/exhaustive-deps
+  // The confirmation is an alert dialog: it takes focus when a save is waiting, so it is announced and in reach.
+  const waiting = Boolean(pending);
+  useEffect(() => {
+    if (!pending) return;
+    opener.current = document.activeElement as HTMLElement | null;
+    confirm.current?.focus();
+  }, [waiting]); // eslint-disable-line react-hooks/exhaustive-deps
+  const cancel = () => { setPending(null); opener.current?.focus(); };
   const fail = (error: unknown) => onToast({ kind: "warning", eyebrow: "Your saves", title: "That did not load", message: error instanceof Error ? error.message : "Try again.", duration: 4200 });
 
   const fileOf = () => new File([bundleToFile(collectBundle(saveStorage))], saveFileName(), { type: "application/json" });
@@ -115,10 +126,10 @@ export function ProfileSave({ onToast, initialCode }: { onToast: (toast: ToastIn
       <SettingsRows label={accountOnOffer ? "Back up without an account" : "Save file and transfer code"}>{withoutAccount}</SettingsRows>
     </details>
 
-    {pending && summary && <div className="save-confirm" role="alertdialog" aria-labelledby="save-confirm-title" aria-describedby="save-confirm-copy">
+    {pending && summary && <div ref={confirm} tabIndex={-1} className="save-confirm" role="alertdialog" aria-labelledby="save-confirm-title" aria-describedby="save-confirm-copy">
       <h3 id="save-confirm-title">Load this save?</h3>
       <p id="save-confirm-copy">From the {pending.source}, filed {when(summary.savedAt)}: {summary.items} records{summary.level !== null ? `, Clearance Level ${summary.level} (${summary.merit?.toLocaleString()} Merit, ${summary.wins} ${summary.wins === 1 ? "win" : "wins"})` : ""}. Your career is merged, so nothing in it is lost; everything else is replaced.</p>
-      <div className="save-actions"><button type="button" className="button primary" onClick={confirmLoad} disabled={busy}>{busy ? "Loading…" : "Load it"}</button><button type="button" className="button ghost" onClick={() => setPending(null)} disabled={busy}>Cancel</button></div>
+      <div className="save-actions"><button type="button" className="button primary" onClick={confirmLoad} disabled={busy}>{busy ? "Loading…" : "Load it"}</button><button type="button" className="button ghost" onClick={cancel} disabled={busy}>Cancel</button></div>
     </div>}
   </section>;
 }

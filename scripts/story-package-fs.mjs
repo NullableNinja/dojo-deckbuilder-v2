@@ -5,6 +5,8 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { basename, join } from "node:path";
 import { createSecondPrintingData } from "../engine/second-printing-game.mjs";
 import { storyCatalog } from "../engine/story/catalog.mjs";
+import { mergeById } from "../engine/content/drop-ins.mjs";
+import { readDropIns } from "./drop-ins/read.mjs";
 
 const readJson = (path) => JSON.parse(readFileSync(path, "utf8"));
 const readOptional = (path, fallback) => (existsSync(path) ? readJson(path) : fallback);
@@ -29,8 +31,15 @@ export function loadPackageDir(dir) {
     arcs: jsonFiles(join(dir, "arcs")).map((name) => readJson(join(dir, "arcs", name))),
     chapters,
     events: { acts, global: readOptional(join(dir, "events", "global.json"), []), sets: Object.fromEntries(jsonFiles(join(dir, "events", "sets")).map((name) => [basename(name, ".json"), readJson(join(dir, "events", "sets", name))])) },
-    perks: readOptional(join(dir, "perks.json"), []), deskItems: readOptional(join(dir, "deskItems.json"), []), dice: readOptional(join(dir, "dice.json"), []),
+    perks: withFolder(dir, "perks"), deskItems: withFolder(dir, "deskItems"), dice: withFolder(dir, "dice"),
   };
+}
+
+/** A list kind's main file (perks.json) followed by every file dropped in its folder (perks/*.json), in name order
+ * (the app's twin is app/saga-package.ts withFolder). */
+function withFolder(dir, kind) {
+  const listOf = (json) => (json === undefined || json === null ? [] : Array.isArray(json) ? json : [json]);
+  return [...listOf(readOptional(join(dir, `${kind}.json`), [])), ...jsonFiles(join(dir, kind)).flatMap((name) => listOf(readJson(join(dir, kind, name))))];
 }
 
 export const loadPackage = (id, root = ".") => loadPackageDir(join(root, PACKAGES_DIR, id));
@@ -95,9 +104,10 @@ export function loadRefs(root = ".") {
     cardPools: new Set(Object.keys(loadCatalog(root).pools)),
     poses: poseIds(root),
     // What a World Change may point at outside Story Mode (id -> its requires), and the location backdrops.
-    jobContracts: new Map(readJson(join(root, "content/job-board.json")).contracts.map((entry) => [entry.id, entry.requires ?? null])),
+    // Base files plus their drop-in folders (content/additions/job-board, content/additions/banter).
+    jobContracts: new Map(mergeById(readJson(join(root, "content/job-board.json")).contracts, readDropIns("job-board")).map((entry) => [entry.id, entry.requires ?? null])),
     ladderEvents: new Map(readJson(join(root, "content/field-test.json")).events.map((entry) => [entry.id, entry.requires ?? null])),
-    banterLines: new Map(readJson(join(root, "content/world-banter.json")).lines.map((entry) => [entry.id, entry.requires ?? null])),
+    banterLines: new Map(mergeById(readJson(join(root, "content/world-banter.json")).lines, readDropIns("banter")).map((entry) => [entry.id, entry.requires ?? null])),
     locations: new Set(readdirSync(join(root, "app/assets/locations/backdrops")).filter((name) => name.endsWith(".webp")).map((name) => basename(name, ".webp"))),
   };
 }

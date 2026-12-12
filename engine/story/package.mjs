@@ -56,7 +56,7 @@ export function mergeRules(overrides = {}) {
 }
 
 /** A board's tiles by id and each tile's exits, in edge order. */
-export function indexBoard(board) {
+function indexBoard(board) {
   const tiles = new Map((board?.tiles ?? []).map((tile) => [tile.id, tile]));
   const exits = new Map([...tiles.keys()].map((id) => [id, []]));
   for (const [from, to] of board?.edges ?? []) exits.get(from)?.push(to);

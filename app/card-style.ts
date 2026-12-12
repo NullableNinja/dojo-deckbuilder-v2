@@ -8,12 +8,13 @@ import { nextStamp, stampOf, stampsOf } from "../engine/card-stamps.mjs";
 import { saveStorage } from "./save-store.ts";
 import { CARD_PRINTS, faceUnlocked, migrateFaceRecord, parseFaceRecord, printOf, wornFace, type CardFaceStyle, type CardPrint, type FaceAccess, type FaceRecord } from "./card-style-rules.ts";
 
+import { saveKey } from "./save-manifest.ts";
 export { CARD_FACES, CARD_PRINTS, faceIdOf, faceRequirement, faceUnlocked, printOf, type CardFaceStyle, type CardPrint } from "./card-style-rules.ts";
 
-const FACE_KEY = "dojo-deckbuilder-v2:paper-fu-card-face-v1";
+const FACE_KEY = saveKey("paper-fu-card-face-v1");
 /** Kept from the one-tier setting: it now holds the default print ("proof" stays the plain print, for older builds). */
-const PRINT_KEY = "dojo-deckbuilder-v2:paper-fu-card-layout-v1";
-const PICK_KEY = "dojo-deckbuilder-v2:paper-fu-card-picks-v1";
+const PRINT_KEY = saveKey("paper-fu-card-layout-v1");
+const PICK_KEY = saveKey("paper-fu-card-picks-v1");
 /** What each print is written as, so an older build that reads the same save still understands it. */
 const STORED: Record<CardPrint, string> = { plain: "proof", index: "index", comic: "comic", poster: "poster" };
 
@@ -32,7 +33,7 @@ function hasHistory() {
   return Boolean(read(PRINT_KEY) || read(PICK_KEY) || (state && state.merit > 0));
 }
 /** The face record, migrating the save once (app/card-style-rules.ts, migrateFaceRecord). */
-export function readFaceRecord(): FaceRecord {
+function readFaceRecord(): FaceRecord {
   if (faceRecord) return faceRecord;
   const stored = parseFaceRecord(read(FACE_KEY));
   faceRecord = migrateFaceRecord(stored, stored ? false : hasHistory());
@@ -46,13 +47,13 @@ function saveFaceRecord(next: FaceRecord) {
 }
 
 /** Who is choosing: their level, the grandfathered Case File, and Open Dojo (or no records), where every face is open. */
-export function faceAccess(): FaceAccess {
+function faceAccess(): FaceAccess {
   const snapshot = careerStore.get();
   const state = snapshot.status === "career" ? snapshot.state : null;
   const everything = !state || Boolean(state.openDojo);
   return { level: state ? economy.levelFor(state.merit) : 1, caseFileGranted: readFaceRecord().caseFileGranted, everything };
 }
-export const readCardFace = () => readFaceRecord().face;
+const readCardFace = () => readFaceRecord().face;
 export function saveCardFace(face: CardFaceStyle) {
   if (!faceUnlocked(face, faceAccess())) return false;
   saveFaceRecord({ ...readFaceRecord(), face });
@@ -82,7 +83,7 @@ export function useFaceChoice() {
 // ---------- The print (per card, opened by card stamps) ----------
 
 let defaultPrint: CardPrint | null = null;
-export function readDefaultPrint(): CardPrint {
+function readDefaultPrint(): CardPrint {
   return defaultPrint ??= printOf(read(PRINT_KEY)) ?? "plain";
 }
 export function saveDefaultPrint(print: CardPrint) {
@@ -117,7 +118,7 @@ export type CardLook = { face: CardFaceStyle; print: CardPrint; foil: boolean; s
  * long as the card's stamps have opened that print (the plain print always is); the foil once it is held in foil.
  * Without a career (Open Dojo, or a browser that keeps no records) every print is open, and nothing is stamped.
  */
-export function cardLook(key: string, wanted: CardPrint = readDefaultPrint()): CardLook {
+function cardLook(key: string, wanted: CardPrint = readDefaultPrint()): CardLook {
   const face = wornFace(readCardFace(), faceAccess());
   const snapshot = careerStore.get();
   const state = snapshot.status === "career" ? snapshot.state : null;

@@ -73,10 +73,3 @@ export function revealedBy(pkg, chapterId, scenes = []) {
   const chapter = pkg.chapters.get(chapterId);
   return scenes.flatMap((id) => (chapter?.script?.scenes?.[id]?.beats ?? []).map((beat) => beat.reveals).filter(Boolean));
 }
-
-/** A Bulletin pinned on Home is read: it stays in the World Changes list, unpinned. */
-export function unpinBulletin(saga, id) {
-  const world = worldOf(saga);
-  if (!world.pinned.includes(id)) return saga;
-  return { ...saga, world: { ...world, pinned: world.pinned.filter((entry) => entry !== id) } };
-}

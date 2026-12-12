@@ -19,7 +19,7 @@ export const FORGE_MARKET = marketRules(menuJson) as { copiesEach: number; openi
 export type ForgeSpec = ReturnType<typeof entrySpec>;
 /** What a match may bring: the specs of the Forge Five in their open slots, and the player's Play switch. */
 export type ForgeFiveHand = { specs: ForgeSpec[]; on: boolean };
-export const NO_FORGE_FIVE: ForgeFiveHand = { specs: [], on: false };
+const NO_FORGE_FIVE: ForgeFiveHand = { specs: [], on: false };
 
 // ---------- Slots ----------
 
@@ -60,7 +60,7 @@ export function forgeFiveHand(binder: Binder, slots: ForgeSlots): ForgeFiveHand 
  * Why the Forge Five sit out a match, or null when they play. "printing": the table is not dealt by the Second Printing
  * engine, the only one that plays forged cards (as effect programs); every match deals it, so this is a guard only.
  */
-export type SitOut = "excluded" | "off" | "empty" | "printing" | null;
+type SitOut = "excluded" | "off" | "empty" | "printing" | null;
 
 export function forgeFiveSitsOut(activity: string, table: { printing?: unknown }, hand: ForgeFiveHand, mode = "quick-duel"): SitOut {
   if (!FORGE_FIVE_POLICY.activities.includes(activity) || FORGE_FIVE_POLICY.excluded.includes(activity)) return "excluded";
@@ -99,7 +99,7 @@ export function currentForgeFive(): ForgeFiveHand {
 // ---------- What the Forge says before you save ----------
 
 /** The Market line under Save: brass when the card joins your Market, ink when it stays on the test bench, ember to fix. */
-export type MarketLine = { text: string; tone: "brass" | "ink" | "fix" };
+type MarketLine = { text: string; tone: "brass" | "ink" | "fix" };
 
 /**
  * What saving this design means for the player's Market, said before they save: whether it can join (and how many

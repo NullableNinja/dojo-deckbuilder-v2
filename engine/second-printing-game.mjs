@@ -3457,5 +3457,3 @@ const isKataCard = (card) => Boolean(card) && (card.subtype === "Kata" || card.d
 
 /** Statuses that help their fighter: removing one is not "removing a negative status". */
 export const POSITIVE_STATUSES = new Set(["Barrier", "Rush Order"]);
-
-export const createSecondPrintingGame = (base, pack, config = {}) => new SecondPrintingGame(createSecondPrintingData(base, pack), config);

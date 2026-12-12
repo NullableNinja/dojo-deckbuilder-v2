@@ -14,11 +14,12 @@ import { recordPersonnel } from "./personnel.ts";
 import { saveStorage } from "./save-store.ts";
 import { knockoutHp } from "./spare-uniform.ts";
 
+import { saveKey } from "./save-manifest.ts";
 /** The calls these records need; app/save-store.ts provides them in the browser, a test hands in its own. */
 type Store = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 
 /** What the Forge Five did in the match (app/forge-ledger-record.ts), kept for the receipt. */
-export type FiledForge = { lines: unknown[]; awarded: unknown[] };
+type FiledForge = { lines: unknown[]; awarded: unknown[] };
 
 /**
  * What filing a match did: its payroll (null without a career or for a match that does not pay), the Forge Five's
@@ -27,7 +28,7 @@ export type FiledForge = { lines: unknown[]; awarded: unknown[] };
 export type FiledMatch = { resultId: string; payroll: Payroll | null; forge?: FiledForge; daily?: { official: boolean; assisted: boolean }; event?: unknown };
 
 /** The stores a filing writes to. The browser's are the defaults; Node tests hand in their own. */
-export type FilingDeps = {
+type FilingDeps = {
   storage: Store | null;
   recordResult: (session: EngineSession) => Payroll | null;
   recordForge: (session: EngineSession) => FiledForge | void;
@@ -37,7 +38,7 @@ export type FilingDeps = {
   fileEvent?: (kind: string, event: FinishedEvent) => unknown;
 };
 
-const LEDGER_KEY = "dojo-deckbuilder-v2:filed-matches-v1";
+const LEDGER_KEY = saveKey("filed-matches-v1");
 const KEEP = 30;
 const filedNow = new Map<string, FiledMatch>();
 

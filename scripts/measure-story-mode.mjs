@@ -6,7 +6,7 @@
 //
 //   npm run measure:story                        build, serve on a free port in 4800-4899, 5 runs, print the table
 //   npm run measure:story -- --runs 3 --no-build --dist /tmp/story-dist --out /tmp/story-perf.json --verbose
-//   npm run measure:story -- --base http://localhost:4800/dojo-deckbuilder-v2/   (an already running server)
+//   npm run measure:story -- --base http://localhost:4800/dojo-deckbuilder/   (an already running server)
 //
 // Seeded profile: an init script replaces Math.random with a fixed LCG (seed 7) before any app code runs, and re-seeds
 // it before every scripted tap, so the run's seed, its board and every bot choice repeat run to run. Service workers
@@ -130,7 +130,7 @@ const INSTRUMENT = ({ seed, ui }) => {
   // Harness-only rig: a bout starts with the opponent at 1 HP and a Baseball Bat on the player (see the header).
   const setItem = Storage.prototype.setItem;
   Storage.prototype.setItem = function patched(key, value) {
-    if (key === "dojo-deckbuilder-v2:paper-fu-launch-v1") {
+    if (key === "paper-fu:paper-fu-launch-v1") {
       try {
         const request = JSON.parse(value);
         const seats = request.position?.seats ? [...request.position.seats] : [];
@@ -250,7 +250,7 @@ async function startServer(dist, port, opts) {
   let output = "";
   child.stdout.on("data", (chunk) => { output += chunk; log(opts, String(chunk).trim()); });
   child.stderr.on("data", (chunk) => { output += chunk; });
-  const base = `http://localhost:${port}/dojo-deckbuilder-v2/`;
+  const base = `http://localhost:${port}/dojo-deckbuilder/`;
   for (let attempt = 0; attempt < 100; attempt += 1) {
     try { const response = await fetch(base); if (response.ok) return { child, base }; } catch { /* not up yet */ }
     if (child.exitCode !== null) throw new Error(`vite preview exited: ${output}`);

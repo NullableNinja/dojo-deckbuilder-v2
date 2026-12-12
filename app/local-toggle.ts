@@ -3,9 +3,10 @@
 import { useSyncExternalStore } from "react";
 import { saveStorage } from "./save-store.ts";
 
-export type ToggleStore = { get(): boolean; set(value: boolean): void; use(): boolean };
+import { saveKey } from "./save-manifest.ts";
+type ToggleStore = { get(): boolean; set(value: boolean): void; use(): boolean };
 
-export function toggleStore(key: string, fallback: boolean): ToggleStore {
+function toggleStore(key: string, fallback: boolean): ToggleStore {
   let value: boolean | null = null;
   const listeners = new Set<() => void>();
   const get = () => {
@@ -23,7 +24,7 @@ export function toggleStore(key: string, fallback: boolean): ToggleStore {
 }
 
 /** The Ringside Commentary Desk on the mat (on by default). */
-export const commentaryEnabled = toggleStore("dojo-deckbuilder-v2:paper-fu-commentary-v1", true);
+export const commentaryEnabled = toggleStore(saveKey("paper-fu-commentary-v1"), true);
 
 /** Second Printing Combo offers: a Breakthrough waits as a quiet chip (off, the default) or opens its sheet at once. */
-export const comboOffersOpenAtOnce = toggleStore("dojo-deckbuilder-v2:combo-offers-open-v1", false);
+export const comboOffersOpenAtOnce = toggleStore(saveKey("combo-offers-open-v1"), false);

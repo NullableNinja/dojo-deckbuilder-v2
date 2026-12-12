@@ -26,7 +26,7 @@ type Props = {
 
 const best = difficultyPolicy("certified") as { chooseChoice(game: EngineGame, pending: EnginePending): { optionId: string } };
 
-export function postcardLink(code: string) {
+function postcardLink(code: string) {
   return `${window.location.origin}${window.location.pathname}${serializeRoute({ page: "duel", code })}`;
 }
 

@@ -8,10 +8,11 @@ import { EngineSession } from "../app/engine-session.ts";
 import { clashData } from "../app/clash-engine.ts";
 import { fightLogEntries } from "../app/mat-view.ts";
 import {
-  AUTO_BEAT_MS, autoAllowed, autoFightLog, autoNextCard, autoStyleOf, autoWait, eventCounts, finishedFacts, finishedSummary, handToAuto, holderAt,
+  AUTO_BEAT_MS, autoAllowed, autoFightLog, autoNextCard, autoStyleOf, autoWait, eventCounts, handToAuto, holderAt,
   meritRate, meritSplitWords, percentWords, personToAct, readAutoSpeed, readAutoStyle, skipToResult, stepPaced, switchNow, switchesFromControl,
   takeSeatBack, turnSplitOf, writeAutoSpeed, writeAutoStyle,
 } from "../app/auto-battle-controls.ts";
+import { finishedFacts, finishedSummary } from "../app/auto-finished.ts";
 
 EngineSession.cardPoolSource = () => null;
 EngineSession.careerSource = () => false;
@@ -119,14 +120,14 @@ test("the speed is remembered per viewer and the style per player, and blocked s
   assert.equal(readAutoSpeed(storage), 1);
   writeAutoSpeed(4, storage);
   assert.equal(readAutoSpeed(storage), 4);
-  storage.setItem("dojo-deckbuilder-v2:auto-speed", "3");
+  storage.setItem("paper-fu:auto-speed", "3");
   assert.equal(readAutoSpeed(storage), 1, "only 1x, 2x and 4x");
   assert.equal(readAutoStyle("p1", storage).id, "balanced", "the styles file's default");
   writeAutoStyle("p1", "combo-hunter", storage);
   writeAutoStyle("p2", "defensive", storage);
   assert.equal(readAutoStyle("p1", storage).id, "combo-hunter");
   assert.equal(readAutoStyle("p2", storage).id, "defensive");
-  storage.setItem("dojo-deckbuilder-v2:auto-style:p3", "retired-style");
+  storage.setItem("paper-fu:auto-style:p3", "retired-style");
   assert.equal(readAutoStyle("p3", storage).id, "balanced", "a style no longer on file falls back to the default");
   assert.equal(readAutoSpeed(brokenStorage), 1);
   assert.equal(readAutoStyle("p1", brokenStorage).id, "balanced");

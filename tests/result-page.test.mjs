@@ -1,6 +1,6 @@
 // The match result (docs/design/result-page/plan.md §4): one primary per mode, the order after a knockout, the
 // deferred level-up ceremony, and the Incident Report's one-line answer. Pure modules only; the page itself is checked
-// in the browser (scripts/measure-result.mjs).
+// in the browser (scripts/probes/measure-result.mjs).
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -124,7 +124,7 @@ test("a level-up on the result is owed its ceremony, played later and only once"
 test("a ceremony still owed after a reload reads as the same snapshot each time (useSyncExternalStore never loops)", () => {
   resetCeremonyMemory();
   const storage = memoryStorage();
-  storage.setItem("dojo-deckbuilder-v2:paper-fu-ceremony-owed-v1", JSON.stringify({ level: 3, rewards: [], unlocks: [] }));
+  storage.setItem("paper-fu:paper-fu-ceremony-owed-v1", JSON.stringify({ level: 3, rewards: [], unlocks: [] }));
   const first = owedCeremony(storage);
   assert.equal(first.level, 3);
   assert.equal(owedCeremony(storage), first, "the same object until the owed ceremony changes");

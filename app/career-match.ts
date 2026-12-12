@@ -42,7 +42,7 @@ export function cardsPlayed(session: Pick<EngineSession, "setup" | "decisions" |
 }
 
 /** How much of the match Auto played for the player's seat (and how much of it unwatched), or null when they played every turn themself. */
-export function autoControl(session: EngineSession): { turns: number; autoTurns: number; unwatchedTurns?: number; watchedSpeeds?: Record<string, number> } | null {
+function autoControl(session: EngineSession): { turns: number; autoTurns: number; unwatchedTurns?: number; watchedSpeeds?: Record<string, number> } | null {
   const split = session.turnSplit?.();
   return split && split.autoTurns > 0 ? split : null;
 }

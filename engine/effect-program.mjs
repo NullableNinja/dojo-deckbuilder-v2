@@ -793,7 +793,7 @@ const GEAR_EVENTS = {
 };
 
 /** May this optional use be offered now? */
-export function optionalUseOpen(run, op) {
+function optionalUseOpen(run, op) {
   const options = op.options ?? {};
   if (options.kind === "optionalGearUse") return Boolean(GEAR_EVENTS[options.event]?.(run));
   return Boolean(WINDOWS[options.window]?.(run)) && (options.eligibility === undefined || Boolean(ELIGIBILITY[options.eligibility]?.(run)));
@@ -1459,7 +1459,7 @@ function starterKind(card) {
 /** A card's actual type: a starter by its playable function, any other card by its printed type. */
 export const actualCardType = (card) => starterKind(card) ?? card.designType ?? card.subtype;
 /** Picks in order, keeping only the first of each group when the request groups its cards (one per card type). */
-export function distinctPicks(ids, groups) {
+function distinctPicks(ids, groups) {
   if (!groups) return ids;
   const seen = new Set();
   return ids.filter((id) => { const group = groups[id]; if (seen.has(group)) return false; seen.add(group); return true; });
@@ -1498,7 +1498,7 @@ function resolverCandidates(run, op) {
 }
 
 /** Short words for what a mode does, for the choice label ("Draw 2, discard 1"). */
-export function describeOps(ops) {
+function describeOps(ops) {
   const words = [].concat(ops ?? []).map((op) => {
     const n = op.amount === "all" ? "all" : op.amount ?? 1;
     const whose = op.target === "opponent" ? " to the opponent" : "";

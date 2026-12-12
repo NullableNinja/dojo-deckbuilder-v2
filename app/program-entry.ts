@@ -11,7 +11,7 @@ export const PROGRAM_REVISION = "Current rules";
 
 /** One program operation, as content/editions/second-printing/effects.json writes it. */
 export type ProgramOp = Record<string, unknown> & { trigger?: string; action?: string };
-export type ProgramEntry = CardEffectEntry;
+type ProgramEntry = CardEffectEntry;
 
 /** The Dossier's entry for a card and its program (an empty breakdown while the program is not in hand). The Dossier
  * reads a program operation as a structured effect: its trigger, action, target and duration. */

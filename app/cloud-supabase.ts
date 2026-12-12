@@ -12,14 +12,14 @@
 //     Signing out revokes the session with the service and removes them.
 //   - Only the anon key is used; row-level security limits every request to the signed-in player's own row.
 import type { CloudConfig } from "./cloud-config.ts";
-import { isCloudSave, type CloudBackend, type CloudRow, type CloudSave, type StoreResult } from "./cloud-sync.ts";
+import { type CloudBackend, type CloudRow, type CloudSave, type StoreResult } from "./cloud-sync.ts";
 import { cloudSaveProblem } from "./cloud-save-rules.ts";
 import { saveKey, saveStorage, type StorageBackend } from "./save-store.ts";
 import { KNOWN_ENTITLEMENTS, entitlementsFromUser, photoFromUser, safePhotoUrl, type Entitlement } from "./account-identity.ts";
 
 export type Provider = "google" | "discord";
 /** `photo`: the sign-in photo (https, a known host); `entitlements`: from app_metadata, which only SQL can write. */
-export type CloudSession = { accessToken: string; refreshToken: string; expiresAt: number; userId: string; email: string | null; provider: string | null; photo?: string | null; entitlements?: Entitlement[] };
+type CloudSession = { accessToken: string; refreshToken: string; expiresAt: number; userId: string; email: string | null; provider: string | null; photo?: string | null; entitlements?: Entitlement[] };
 type Pkce = { verifier: string; createdAt: number; returnHash: string };
 
 type Deps = {
@@ -41,8 +41,8 @@ const SIGN_IN_FAILED = "The sign-in was cancelled or did not go through. Try aga
 
 const base64Url = (bytes: Uint8Array) => { let text = ""; for (const byte of bytes) text += String.fromCharCode(byte); return btoa(text).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };
 
-export type CloudErrorKind = "offline" | "signed-out" | "refused" | "rate-limited" | "too-large" | "conflict";
-export class CloudError extends Error {
+type CloudErrorKind = "offline" | "signed-out" | "refused" | "rate-limited" | "too-large" | "conflict";
+class CloudError extends Error {
   readonly kind: CloudErrorKind;
   constructor(message: string, kind: CloudErrorKind = "refused") { super(message); this.kind = kind; }
 }
@@ -84,6 +84,8 @@ function sessionFrom(answer: unknown, now: number): CloudSession {
  */
 export function failureOf(status: number, text: string, save?: CloudSave): StoreResult {
   if (status === 401 || status === 403 || /paper_fu_save_not_yours/.test(text)) return { ok: false, reason: "signed-out" };
+  // A foreign-key refusal (23503) on the insert: the account behind the token was deleted (on another device).
+  if (/"23503"|foreign key/.test(text)) return { ok: false, reason: "signed-out" };
   if (status === 409 || /duplicate key|paper_fu_save_conflict/.test(text)) return { ok: false, reason: "conflict" };
   if (status === 429 || /paper_fu_save_rate_limited/.test(text)) return { ok: false, reason: "rate-limited" };
   if (/paper_fu_save_too_large/.test(text) || status === 413) {
@@ -150,7 +152,8 @@ export function createSupabaseCloud(config: CloudConfig, deps: Deps = browserDep
       if (!response.ok) throw new CloudError("The save service is not answering right now.", "offline");
       const rows = await response.json() as { save?: unknown; revision?: unknown; updated_at?: unknown }[];
       const row = Array.isArray(rows) ? rows[0] : null;
-      if (!row || !isCloudSave(row.save) || typeof row.revision !== "number") return null;
+      // A row this build cannot read keeps its revision, so the sync overwrites it there instead of inserting a second.
+      if (!row || typeof row.revision !== "number") return null;
       return { save: row.save, revision: row.revision, updatedAt: String(row.updated_at ?? "") };
     },
     async store(save: CloudSave, expectedRevision: number): Promise<StoreResult> {

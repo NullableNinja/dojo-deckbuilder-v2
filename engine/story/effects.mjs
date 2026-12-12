@@ -160,9 +160,3 @@ export function applyEffects(env, state, effects, log) {
 
 /** The receipts an option costs (its negative receipts effects): an option the run cannot afford is not offered. */
 export const receiptCost = (effects) => -(effects ?? []).filter((effect) => effect.kind === "receipts" && effect.amount < 0).reduce((sum, effect) => sum + effect.amount, 0);
-
-/** The costs of an option, shown first: its negative numeric effects. */
-export const costsOf = (effects) => (effects ?? []).filter((effect) => NUMERIC_KINDS.includes(effect.kind) && effect.amount < 0);
-
-/** Whether an effect changes something other than a number (a board, a bout, a chain, a move, a card, a token). */
-export const nonNumeric = (effect) => !NUMERIC_KINDS.includes(effect.kind);

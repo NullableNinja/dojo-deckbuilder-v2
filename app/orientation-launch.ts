@@ -6,8 +6,9 @@ import { withMatchTable } from "./match-tables";
 import { navigate } from "./routing";
 import { saveStorage } from "./save-store.ts";
 
-const KEY = "dojo-deckbuilder-v2:paper-fu-orientation-v1";
-export type OrientationStatus = { completed: boolean; won: boolean };
+import { saveKey } from "./save-manifest.ts";
+const KEY = saveKey("paper-fu-orientation-v1");
+type OrientationStatus = { completed: boolean; won: boolean };
 
 export function orientationStatus(): OrientationStatus {
   try {

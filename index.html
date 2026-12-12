@@ -2,6 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <!-- The cascade-layer order, before any stylesheet: the build drops globals.css's order statement and may link a
+         shared chunk (an "@layer components" sheet) ahead of the main CSS, which would otherwise rank components
+         below reset and base in production only. Keep in step with the first line of app/globals.css. -->
+    <style>@layer reset, tokens, base, components, utilities, responsive, shell;</style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
@@ -18,9 +22,10 @@
       (function () {
         var root = document.documentElement, theme = null, accent = null;
         try {
-          // The pre-Dec-3 bare record counts until the app moves it under the prefix (migrateThemeChoice).
-          theme = localStorage.getItem("dojo-deckbuilder-v2:paper-fu-theme") || localStorage.getItem("paper-fu-theme");
-          accent = (JSON.parse(localStorage.getItem("dojo-deckbuilder-v2:paper-fu-user-profile-v1") || "null") || {}).accent;
+          // The record under the save prefix (app/save-manifest.ts saveKey), then its copy from before the repository move
+          // (moveSavePrefix copies it on the app's first start), then the pre-Dec-3 bare record (migrateThemeChoice).
+          theme = localStorage.getItem("paper-fu:paper-fu-theme") || localStorage.getItem("dojo-deckbuilder-v2:paper-fu-theme") || localStorage.getItem("paper-fu-theme");
+          accent = (JSON.parse(localStorage.getItem("paper-fu:paper-fu-user-profile-v1") || localStorage.getItem("dojo-deckbuilder-v2:paper-fu-user-profile-v1") || "null") || {}).accent;
         } catch (error) { /* storage blocked: use the system theme */ }
         if (theme !== "light" && theme !== "dark") theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         root.dataset.theme = theme;
@@ -36,7 +41,7 @@
       name="description"
       content="Paper-Fu is the official interactive companion for Dojo Deckbuilder: learn the rules, search the live card catalog, settle rulings, and fight a Quick Duel."
     />
-    <link rel="canonical" href="https://nullableninja.github.io/dojo-deckbuilder-v2/" />
+    <link rel="canonical" href="https://nullableninja.github.io%BASE_URL%" />
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
     <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
     <link rel="apple-touch-icon" href="%BASE_URL%icons/apple-touch-icon.png" />
@@ -48,13 +53,13 @@
     <meta property="og:site_name" content="Dojo Deckbuilder" />
     <meta property="og:title" content="Dojo Deckbuilder — Paper. Fists. Filing." />
     <meta property="og:description" content="Paper-Fu card combat with government forms, dramatic yelling, and a rules engine that keeps receipts." />
-    <meta property="og:url" content="https://nullableninja.github.io/dojo-deckbuilder-v2/" />
+    <meta property="og:url" content="https://nullableninja.github.io%BASE_URL%" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Dojo Deckbuilder — Paper. Fists. Filing." />
     <meta name="twitter:description" content="The official Paper-Fu companion for Dojo Deckbuilder." />
     <title>Dojo Deckbuilder — Paper. Fists. Filing.</title>
     <script type="application/ld+json">
-      {"@context":"https://schema.org","@type":"Game","name":"Dojo Deckbuilder","description":"A comedic martial-arts deckbuilding card game with the official interactive Paper-Fu companion.","url":"https://nullableninja.github.io/dojo-deckbuilder-v2/","genre":["Deck-building game","Card game"],"gamePlatform":"Tabletop"}
+      {"@context":"https://schema.org","@type":"Game","name":"Dojo Deckbuilder","description":"A comedic martial-arts deckbuilding card game with the official interactive Paper-Fu companion.","url":"https://nullableninja.github.io%BASE_URL%","genre":["Deck-building game","Card game"],"gamePlatform":"Tabletop"}
     </script>
   </head>
   <body>

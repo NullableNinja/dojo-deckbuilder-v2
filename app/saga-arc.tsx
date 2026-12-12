@@ -9,7 +9,7 @@ import { arcChapters, arcStars, deckRows, starterDeckOf, type RunEnv } from "./s
 import { LeadFile } from "./saga-card";
 import { WorldSoFar, type Bulletin } from "./saga-world";
 
-export type SagaProgress = { won: string[]; current: string | null };
+type SagaProgress = { won: string[]; current: string | null };
 /** An arc as the spine shows it (engine sagaSpine). */
 export type SpineArc = { id: string; open: boolean; complete: boolean; won: number; chapters: { id: string; won: boolean; playable: boolean; open: boolean }[] };
 /** What the arc screen reads from the Saga: the spine, each arc's Keepsake and kept card, and hand-off stamps by chapter. */

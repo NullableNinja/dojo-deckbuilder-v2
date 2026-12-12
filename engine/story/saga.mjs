@@ -9,11 +9,11 @@ import { nightsOf } from "./night-shift.mjs";
 import { conditionMet } from "./conditions.mjs";
 import { emptyWorld, fireWorldChanges, revealedBy, worldOf } from "./world.mjs";
 
-export const SAGA_KEY = "dojo-deckbuilder-v2:paper-fu-story-saga-v1";
-export const ARCHIVE_KEY = "dojo-deckbuilder-v2:paper-fu-story-archive-v1";
-export const V1_KEY = "dojo-deckbuilder-v2:paper-fu-story-mode-v1";
+export const SAGA_KEY = "paper-fu:paper-fu-story-saga-v1";
+export const ARCHIVE_KEY = "paper-fu:paper-fu-story-archive-v1";
+export const V1_KEY = "paper-fu:paper-fu-story-mode-v1";
 /** A copy of the v1 record, taken once before it is first carried in (the record itself is kept, and still read). */
-export const V1_BACKUP_KEY = "dojo-deckbuilder-v2:paper-fu-story-mode-v1-backup";
+export const V1_BACKUP_KEY = "paper-fu:paper-fu-story-mode-v1-backup";
 export const SAGA_VERSION = 2;
 /** Career reward kinds a chapter or arc may grant, through the career reward pipeline (app/career.ts Reward). */
 export const REWARD_KINDS = Object.freeze(["forgeMaterial", "booster-ticket", "unlock-character", "unlock-boss", "unlock-edition"]);
@@ -275,7 +275,7 @@ export function forgeMaterialTotals(saga) {
 // ---------- The spine, the hand-off and the Keepsake (framework S1, S2, S14; SM2-096, SM2-097, SM2-154) ----------
 
 /** The facts a Saga-level condition reads (an arc's `opensAfter`, a hand-off's `when`): chapters won and arcs complete. */
-export function sagaFacts(saga, worldFlags = worldOf(saga).flags) {
+function sagaFacts(saga, worldFlags = worldOf(saga).flags) {
   const arcs = Object.entries(saga.arcs ?? {});
   return {
     flags: new Set(arcs.flatMap(([, entry]) => entry.flags ?? [])), worldFlags: new Set(worldFlags), protagonistTags: new Set(),

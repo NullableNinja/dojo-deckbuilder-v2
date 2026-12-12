@@ -5,7 +5,7 @@ import { afterNext, fillText, guideFor, isDoStep, litTargets, stepIndex, tourPos
 import { fileTour, tourEntry, type TourStatus } from "./tour-progress.ts";
 import type { StorageBackend } from "../save-store.ts";
 
-export type RunStatus = "running" | "paused" | "outro" | "ended";
+type RunStatus = "running" | "paused" | "outro" | "ended";
 type Store = Pick<StorageBackend, "getItem" | "setItem">;
 
 /** What the overlay shows for the step in hand. */

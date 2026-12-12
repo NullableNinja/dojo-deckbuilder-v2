@@ -10,6 +10,7 @@ import { saveStorage } from "./save-store.ts";
 import { seriesName, seriesTally, type SeriesTally } from "./series-progress.ts";
 import { entitlements, hasEntitlement } from "./account-identity.ts";
 
+import { saveKey } from "./save-manifest.ts";
 /**
  * An item is paid by one of: a Clearance Level, Kata Problems solved, clean solves, different Job Board contracts
  * completed, a completed booster series (`series`), or every series of a printing (`printing`). A `retired` item can no
@@ -53,7 +54,7 @@ export function requirementLabel(item: Cosmetic) {
 }
 
 /** A track position in words: 7 is "Level 7", 7.75 is "Level 7, three quarters of the way to 8". */
-export function levelPositionLabel(position: number) {
+function levelPositionLabel(position: number) {
   const level = Math.floor(position);
   const quarter = Math.round((position - level) * 100);
   if (!quarter) return `Level ${level}`;
@@ -82,7 +83,7 @@ export function cosmeticLabel(id: string) {
   return found ? `${SLOT_NAME[found.slot]}: ${found.item.name}` : id;
 }
 
-const KEY = "dojo-deckbuilder-v2:paper-fu-cosmetics-v1";
+const KEY = saveKey("paper-fu-cosmetics-v1");
 /** The record's list of entitlements whose items were put on once already (see wearNewEntitlements). */
 const WORN_GRANTS = "wornGrants";
 const listeners = new Set<() => void>();

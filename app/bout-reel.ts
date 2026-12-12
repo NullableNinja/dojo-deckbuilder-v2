@@ -25,7 +25,7 @@ type ReelBeatCore =
 export const BEAT_MS: Record<ReelBeat["kind"], number> = { attack: 1050, promotion: 900, finish: 0, break: 450 };
 
 /** Beyond this many strikes, the ones that did no damage are left out so the reel stays short. */
-export const MOST_STRIKES = 24;
+const MOST_STRIKES = 24;
 
 const seat = (value: unknown): 0 | 1 => (Number(value) === 1 ? 1 : 0);
 
@@ -60,7 +60,7 @@ export function reelBeats({ events, snapshots, start, winner, reason, ongoing = 
 /** The left (0) or right (1) side of the stage. */
 export type ReelSideIndex = 0 | 1;
 /** What the words and poses need of a fighter on the stage. */
-export type ReelNamed = { name: string; maxHp: number };
+type ReelNamed = { name: string; maxHp: number };
 
 function strikePose(zone: string | null, reversal: boolean): PoseId {
   if (reversal) return "reversal";

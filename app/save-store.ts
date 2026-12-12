@@ -15,9 +15,9 @@
 //
 // Framework-free and synchronous, like the browser storage it wraps. Blocked storage behaves like the browser:
 // reads give null, writes throw, and every caller already catches.
-import { autoStyleRecord, isExported, isHeavy, isSynced, legacyAutoStyleRecord, recordName, recordSpec, SAVE_PREFIX, SAVE_RECORDS, type SaveArea } from "./save-manifest.ts";
+import { autoStyleRecord, isExported, isHeavy, isSynced, LEGACY_SAVE_PREFIX, legacyAutoStyleRecord, recordName, SAVE_PREFIX, SAVE_RECORDS, saveKey, type SaveArea } from "./save-manifest.ts";
 
-export { SAVE_PREFIX };
+export { SAVE_PREFIX, saveKey };
 export type StorageBackend = Pick<Storage, "getItem" | "setItem" | "removeItem" | "key" | "length">;
 type BackendProvider = () => StorageBackend | null;
 
@@ -38,7 +38,7 @@ export function resetSaveBackends() { providers.local = browserProvider("local")
 
 // ---------- Change notices ----------
 
-export type SaveChange = { name: string; removed: boolean };
+type SaveChange = { name: string; removed: boolean };
 type ChangeListener = (change: SaveChange) => void;
 const listeners = new Set<ChangeListener>();
 /** Hear about every write to a record kept on the device. Returns the unsubscribe function. */
@@ -151,9 +151,55 @@ export function noticeOutsideWrites(backend: StorageBackend | null = providers.l
   }
 }
 
+// ---------- The prefix move (repository move, Dec 12) ----------
+//
+// Releases before the move kept every record under LEGACY_SAVE_PREFIX (`dojo-deckbuilder-v2:`). The first start of this
+// release copies each one under SAVE_PREFIX (`paper-fu:`) when that name is still empty, raw (no change times or
+// notices: `save-stamps` and `save-prints` are copied like any record, so nothing reads as newly changed), then writes
+// `save-prefix-moved`. The old records are never removed in this release. Until the move has finished (storage full or
+// blocked part-way), reads of an empty record fall back to its old copy.
+
+const PREFIX_MOVED = `${SAVE_PREFIX}save-prefix-moved`;
+
+function legacyFallback(backend: StorageBackend, key: string): string | null {
+  if (!key.startsWith(SAVE_PREFIX) || key === PREFIX_MOVED) return null;
+  if (backend.getItem(PREFIX_MOVED) !== null) return null;
+  return backend.getItem(`${LEGACY_SAVE_PREFIX}${key.slice(SAVE_PREFIX.length)}`);
+}
+
+/**
+ * Copy every `dojo-deckbuilder-v2:*` record to `paper-fu:*` once (never overwriting, never removing). Returns the names
+ * copied. Safe to call on every start: once `save-prefix-moved` is written it does nothing.
+ */
+export function moveSavePrefix(backend: StorageBackend | null): string[] {
+  if (!backend) return [];
+  try {
+    if (backend.getItem(PREFIX_MOVED) !== null) return [];
+    const oldKeys: string[] = [];
+    for (let index = 0; index < backend.length; index += 1) {
+      const key = backend.key(index);
+      if (key?.startsWith(LEGACY_SAVE_PREFIX)) oldKeys.push(key);
+    }
+    const copied: string[] = [];
+    for (const oldKey of oldKeys) {
+      const name = oldKey.slice(LEGACY_SAVE_PREFIX.length), value = backend.getItem(oldKey);
+      if (value === null || backend.getItem(saveKey(name)) !== null) continue;
+      backend.setItem(saveKey(name), value);
+      copied.push(name);
+    }
+    backend.setItem(PREFIX_MOVED, "1");
+    return copied;
+  } catch {
+    return []; // storage full or blocked: not marked, so the next start finishes it; reads fall back meanwhile
+  }
+}
+
+/** The prefix move for both areas: the device's records and this tab's visit records (a reload across the update). */
+export function moveSavePrefixes() { moveSavePrefix(providers.local()); moveSavePrefix(providers.visit()); }
+
 // ---------- The two stores ----------
 
-export type SaveStorage = StorageBackend & { readonly available: boolean };
+type SaveStorage = StorageBackend & { readonly available: boolean };
 
 function areaStorage(area: SaveArea): SaveStorage {
   const backend = () => providers[area]();
@@ -166,7 +212,15 @@ function areaStorage(area: SaveArea): SaveStorage {
     get length() { try { return backend()?.length ?? 0; } catch { return 0; } },
     get available() { return backend() !== null; },
     key(index: number) { try { return backend()?.key(index) ?? null; } catch { return null; } },
-    getItem(key: string) { try { return backend()?.getItem(key) ?? null; } catch { return null; } },
+    getItem(key: string) {
+      try {
+        const target = backend();
+        if (!target) return null;
+        return target.getItem(key) ?? legacyFallback(target, key);
+      } catch {
+        return null;
+      }
+    },
     setItem(key: string, value: string) {
       const target = required();
       // Writing the text a record already holds is not a change: it keeps the change time of the last real one, so an
@@ -191,8 +245,6 @@ export const saveStorage = areaStorage("local");
 /** Records kept for this tab's visit only (sessionStorage). */
 export const visitStorage = areaStorage("visit");
 
-/** The full storage key of a record. */
-export const saveKey = (name: string) => `${SAVE_PREFIX}${name}`;
 
 /** Every record on the device under the prefix, by name. */
 export function listRecords(storage: Pick<StorageBackend, "key" | "length" | "getItem"> = saveStorage): Record<string, string> {
@@ -234,14 +286,6 @@ export function applyRecords(records: Record<string, string | null>, stamps: Sav
   for (const name of written) tell({ name, removed: records[name] === null });
   return written;
 }
-
-// ---------- Migrations ----------
-//
-// The save format number lives in `save-format`. Each migration runs once, in order, before any page reads. A
-// migration copies; it removes an old record only after the copy has been read back, so a failure part-way loses
-// nothing and the next start tries again.
-
-export const SAVE_FORMAT = 2;
 const FORMAT = `${SAVE_PREFIX}save-format`;
 type Migration = { to: number; run: (backend: StorageBackend) => void };
 
@@ -265,7 +309,7 @@ export function migrateRenamedRecords(backend: StorageBackend) {
  * `auto-style.<profile>`. Copies first, removes the old record only once the copy reads back, and never overwrites a
  * style already kept under the new name. The change time moves with it, so the record is not taken for new.
  */
-export function migrateAutoStyleNames(backend: StorageBackend) {
+function migrateAutoStyleNames(backend: StorageBackend) {
   const prefix = saveKey(legacyAutoStyleRecord("-")).slice(0, -1);
   const oldKeys: string[] = [];
   for (let index = 0; index < backend.length; index += 1) {
@@ -292,7 +336,7 @@ export function migrateAutoStyleNames(backend: StorageBackend) {
   backend.setItem(PRINTS, JSON.stringify(prints));
 }
 
-export const MIGRATIONS: readonly Migration[] = [
+const MIGRATIONS: readonly Migration[] = [
   // 1: the adapter arrives. Records written before change times existed read as the epoch (oldest), so any copy
   //    stamped later wins a merge; renamed records are carried over.
   { to: 1, run: migrateRenamedRecords },
@@ -303,6 +347,7 @@ export const MIGRATIONS: readonly Migration[] = [
 /** Run the migrations this device has not run yet. Returns the format reached. Safe to call on every start. */
 export function runSaveMigrations(backend: StorageBackend | null = providers.local(), migrations: readonly Migration[] = MIGRATIONS) {
   if (!backend) return 0;
+  moveSavePrefix(backend); // before the format number is read: it moves with the rest
   let format = 0;
   try { format = Number(backend.getItem(FORMAT) ?? 0) || 0; } catch { return 0; }
   for (const migration of migrations) {
@@ -318,5 +363,6 @@ export function runSaveMigrations(backend: StorageBackend | null = providers.loc
   return format;
 }
 
-/** True when a record name is one this build knows (the manifest lists it). */
-export const knownRecord = (name: string, area: SaveArea = "local") => recordSpec(name, area) !== null;
+// The prefix move runs as soon as the adapter loads, before any module that reads a save evaluates (startup runs it
+// again, which is a no-op once done). Outside a browser there is no store and nothing happens.
+moveSavePrefixes();

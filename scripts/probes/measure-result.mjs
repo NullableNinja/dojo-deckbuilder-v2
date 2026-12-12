@@ -6,7 +6,7 @@
 // Corporate Ladder bout. Each is shot and measured at 360, 390 and 430 phones, a tablet and a desktop, light and dark;
 // the K.O. beat is shot on a match whose last blow lands after the mat opens; the sheets are shot at 390.
 //
-//   node scripts/measure-result.mjs [--out DIR] [--only win,loss] [--sizes 390,1440] [--tall 1]
+//   node scripts/probes/measure-result.mjs [--out DIR] [--only win,loss] [--sizes 390,1440] [--tall 1]
 //
 // Checks per shot: exactly one primary (ember) button, the primary inside the viewport, no horizontal scroll, no
 // target under 44 px, no text under 12 px outside the card face, and the stamp clear of the result's text.
@@ -17,7 +17,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
 const arg = (name, fallback) => { const at = process.argv.indexOf(`--${name}`); return at > 0 ? process.argv[at + 1] : fallback; };
@@ -28,7 +28,7 @@ const SIZES = [[360, 780], [375, 667], [390, 844], [430, 932], [820, 1180], [144
   .map(([width, height]) => [width, arg("tall") ? 2600 : height]);
 const THEMES = ["light", "dark"];
 const PORT = 5190 + Math.floor(Math.random() * 40);
-const BASE = `http://localhost:${PORT}/dojo-deckbuilder-v2/`;
+const BASE = `http://localhost:${PORT}/dojo-deckbuilder/`;
 
 const SCENARIOS = {
   win: { want: "win" },
@@ -58,7 +58,7 @@ async function openResult(page, scenario, { trim = 0 } = {}) {
   await page.goto(`${BASE}#home`);
   await page.waitForSelector(".shell-top, main", { timeout: 30000 });
   const found = await page.evaluate(async ({ scenario, trim }) => {
-    const base = "/dojo-deckbuilder-v2/app/";
+    const base = "/dojo-deckbuilder/app/";
     const [{ newMatSession }, { queueLaunch }, controls, def, orientation] = await Promise.all([
       import(`${base}mat-session.ts`), import(`${base}launch-queue.ts`), import(`${base}auto-battle-controls.ts`), import(`${base}data/game-definition.json`), import(`${base}orientation.ts`),
     ]);

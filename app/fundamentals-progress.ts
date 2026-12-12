@@ -1,10 +1,11 @@
 // The Fundamentals' exams passed on this device. Kept apart from the exams so the Wardrobe can read the tally without
 // loading the Kata Problems. The store is localStorage (inside the save prefix, so save files carry it).
 import { saveStorage } from "./save-store.ts";
+import { saveKey } from "./save-manifest.ts";
 export type FundamentalsProgress = { version: 1; passed: Record<string, string>; attempts: Record<string, number> };
-const KEY = "dojo-deckbuilder-v2:paper-fu-fundamentals-v1";
+const KEY = saveKey("paper-fu-fundamentals-v1");
 export const emptyFundamentals = (): FundamentalsProgress => ({ version: 1, passed: {}, attempts: {} });
-export function parseFundamentals(raw: unknown): FundamentalsProgress {
+function parseFundamentals(raw: unknown): FundamentalsProgress {
   const value = raw as Partial<FundamentalsProgress> | null;
   if (!value || value.version !== 1 || typeof value.passed !== "object") return emptyFundamentals();
   return { version: 1, passed: { ...value.passed }, attempts: typeof value.attempts === "object" && value.attempts ? { ...value.attempts } : {} };
