@@ -221,8 +221,10 @@ test("the Instant Replay opened from a result leads back to it", () => {
   assert.match(read("app/match-result.tsx"), /<CardPicture card=\{bestCard/, "the best card wears the face the mat gives it");
 });
 
-test("the K.O. Poster tile is offered only for two fighters (a Free-for-All knockout can name a third seat)", () => {
+test("the K.O. Poster tile is offered at any seat count: the poster draws the knockout's two fighters", () => {
   const result = read("app/match-result.tsx");
-  assert.match(result, /comic: Boolean\(story\) && game\.players\.length === 2/);
-  assert.match(result, /sheet === "comic" && story && game\.players\.length === 2/);
+  assert.match(result, /comic: Boolean\(story\),/);
+  assert.match(result, /sheet === "comic" && story && <TopLayer/);
+  // A Free-for-All knockout can name seat 2 or later; the poster picks its seats (tests/ko-poster.test.mjs).
+  assert.match(read("app/ko-comic.tsx"), /posterSeats\(game\.players\.length, story, human\)/);
 });

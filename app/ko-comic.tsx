@@ -5,12 +5,12 @@
 // saved match it falls back to the K.O. alone (app/ko-story.ts). Presentation only: nothing here changes the match.
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { hasLocationBackdrop, locationBackdropUrl, type ArtCard } from "./card-art";
-import { posesFor, type ReelBeat } from "./bout-reel.ts";
+import { posesFor } from "./bout-reel.ts";
 import { buildReel } from "./replay-reel.ts";
 import type { EngineGame, SavedSession } from "./engine-session.ts";
 import type { KoStory } from "./ko-story.ts";
-import { matchHighlights, type HighlightSource, type Highlights, type Moment } from "./match-highlights.ts";
-import { posterModel, type PosterFighter, type PosterModel } from "./ko-poster-model.ts";
+import { matchHighlights, type Highlights, type Moment } from "./match-highlights.ts";
+import { koOnlySource, posterModel, posterSeats, type PosterFighter, type PosterModel } from "./ko-poster-model.ts";
 import { KoPoster, KoStandee, posterSprite } from "./ko-poster";
 import { renderPosterPng } from "./ko-poster-image.ts";
 import { sessionCardName, type CardNameSource } from "./session-card-name.ts";
@@ -40,14 +40,6 @@ export type KoComicProps = {
   /** The person's seat was played by Auto. */
   auto?: boolean;
 };
-
-/** The K.O. alone as a reel: the finishing strike and the finish, at the HP the match ended on. */
-function koOnly(game: EngineGame, story: KoStory, fighters: readonly [PosterFighter, PosterFighter], cardName: (id: string) => string): HighlightSource {
-  const hp = game.players.slice(0, 2).map((seat) => Math.max(0, seat.hp)) as [number, number];
-  const strike: ReelBeat = { kind: "attack", round: story.round, attacker: story.attacker === 1 ? 1 : 0, damage: story.damage, zone: story.zone, card: story.card, reversal: false, blocked: false, hp, at: 0 };
-  const finish: ReelBeat = { kind: "finish", round: story.round, winner: game.winner === 1 ? 1 : game.winner === 0 ? 0 : null, reason: game.reason || "knockout", hp };
-  return { beats: [strike, finish], start: [fighters[0].maxHp, fighters[1].maxHp], fighters, cardName };
-}
 
 /** Up to three moments for "How it happened": the finish and the two that mattered most before it, in match order. */
 function howItHappened(hl: Highlights): Moment[] {
@@ -92,16 +84,18 @@ const SHARE_WORDS: Record<ShareState, string> = { idle: "", working: "Printing t
 
 export function KoComic({ game, story, still, onDone, saved = null, human = 0, onWatch, mode = "Paper-Fu", auto = false }: KoComicProps) {
   useShellHold("reveal");
-  const you = (human === 1 ? 1 : 0) as Seat;
-  const cards = [game.players[0].character, game.players[1].character] as unknown as readonly [ArtCard, ArtCard];
-  const fighters = useMemo(() => game.players.slice(0, 2).map((seat) => ({ name: seat.character.name, short: seat.character.name.split(",")[0], maxHp: seat.maxHp })) as unknown as readonly [PosterFighter, PosterFighter], [game]);
-  const reel = useMemo(() => (saved ? buildReel(saved) : null), [saved]);
+  // The two fighters of the knockout, the player on the left when they are one of them (any seat count).
+  const { seats, you, whole } = useMemo(() => posterSeats(game.players.length, story, human), [game.players.length, story, human]);
+  const cards = useMemo(() => seats.map((seat) => game.players[seat].character) as unknown as readonly [ArtCard, ArtCard], [game, seats]);
+  const fighters = useMemo(() => seats.map((seat) => ({ name: game.players[seat].character.name, short: game.players[seat].character.name.split(",")[0], maxHp: game.players[seat].maxHp })) as unknown as readonly [PosterFighter, PosterFighter], [game, seats]);
+  const reel = useMemo(() => (saved && whole ? buildReel(saved) : null), [saved, whole]);
   const cardName = useMemo(() => reel?.cardName ?? ((id: string) => sessionCardName(game as unknown as CardNameSource, id)), [reel, game]);
-  const hl = useMemo(() => (reel ? matchHighlights(reel, you) : null) ?? matchHighlights(koOnly(game, story, fighters, cardName), you), [reel, game, story, fighters, cardName, you]);
+  const hl = useMemo(() => (reel ? matchHighlights(reel, you) : null)
+    ?? matchHighlights(koOnlySource(story, seats, [game.players[seats[0]].hp, game.players[seats[1]].hp], fighters, cardName), you), [reel, game, story, seats, fighters, cardName, you]);
   const partial = !reel;
   const location = game.currentLocation as ArtCard | null;
   const backdrop = hasLocationBackdrop(location) ? locationBackdropUrl(location) ?? null : null;
-  const winner = (hl?.winner ?? story.attacker) as Seat;
+  const winner = (hl?.winner ?? 0) as Seat;
   const quote = reel?.closing[winner] ?? voiceLine(String(cards[winner].catalogId), "win", game.seed ^ story.round);
   const model: PosterModel | null = useMemo(() => hl && posterModel({ hl, fighters, you, mode, place: location?.name ?? null, auto, cardName, quote, partial }), [hl, fighters, you, mode, location, auto, cardName, quote, partial]);
 
