@@ -5,7 +5,7 @@
 // here: every number is the engine's boutSetup.
 import { editionFor } from "./edition-policy";
 import { EDITIONS, editionOf, withEdition } from "./editions";
-import type { EventContext, TableOptions } from "./engine-session";
+import type { EventContext, SavedSession, TableOptions } from "./engine-session";
 import { finishedBout } from "./finished-bouts";
 import { knockoutHp } from "./spare-uniform";
 import { queueLaunch, savedDuelEvent } from "./launch-queue";
@@ -54,6 +54,20 @@ export function launchSagaBout(bout: SagaBout, key: string, context: EventContex
   queueLaunch({
     mode: "quick-duel", fighterId: bout.protagonistId, opponentId: bout.opponentId, seed: bout.seed, table: sagaTable(),
     difficulty: bout.difficulty, event: { kind: SAGA_EVENT, id: key, context, ...boutChapter(bout) }, position: { seats: bout.seats as never },
+  });
+  navigate({ page: "playtest" });
+}
+
+/**
+ * Take over (SM2-133): the watched bout continues on the #play mat from the beat it was stopped at, with the player in
+ * the protagonist's seat. The save carries the bout's own event (its key, run strip and chapter), so the mat files its
+ * result into the run like a bout fought by hand; the mat's Auto button hands it back (SM2-134).
+ */
+export function takeOverSagaBout(bout: SagaBout, key: string, context: EventContext, save: SavedSession) {
+  const event = { kind: SAGA_EVENT, id: key, context, ...boutChapter(bout) };
+  queueLaunch({
+    mode: "quick-duel", fighterId: bout.protagonistId, opponentId: bout.opponentId, seed: bout.seed, table: sagaTable(),
+    difficulty: bout.difficulty, event, position: { seats: bout.seats as never }, restore: { ...save, setup: { ...save.setup, event } },
   });
   navigate({ page: "playtest" });
 }
