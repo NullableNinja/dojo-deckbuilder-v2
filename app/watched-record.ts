@@ -1,6 +1,6 @@
 // A record the shell shows live (the profile, the theme): the page reads it from storage every time instead of keeping
 // its own copy, and hears every change to it, so an older copy held in memory can never be written back over the
-// player's newer choice (decision 299: the name, avatar and accent that reverted on the next page change).
+// player's newer choice (decision 303: the name, avatar and accent that reverted on the next page change).
 //
 // Changes come from three places: this tab's writes through the adapter, a cloud merge
 // (`applyRecords`, which sends the same notice), and another tab on this device (the browser's `storage` event).

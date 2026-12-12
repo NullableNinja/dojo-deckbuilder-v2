@@ -52,7 +52,7 @@ test("an upload is cropped to the centred square (a portrait keeps more of the t
   assert.match(settings, /context\.drawImage\(bitmap, x, y, side, side, 0, 0, PICTURE_SIZE, PICTURE_SIZE\)/, "redrawn, so metadata never comes along");
   assert.match(settings, /\["image\/webp", "image\/jpeg"\]/);
   assert.match(settings, /if \(isUploadedPicture\(data\)\) return data;/, "the same cap the save reads with");
-  assert.match(settings, /Only a one-way code of the address goes to Gravatar, and only after you press the button\. The address is not kept\./);
+  assert.match(settings, /Only a one-way code \(a hash\) of the address goes to Gravatar, and only after you press the button\. The address itself is not kept, but the code is, in your cloud save: anyone who already knows your address could work out the same code and match it\. Choosing another picture deletes it\./);
   assert.match(settings, /\{signInPhoto && choice\("sign-in"/, "the sign-in photo is offered only when there is one");
 });
 
@@ -70,7 +70,7 @@ test("pictures from other sites: https on named hosts only, allowed for images o
   }
 });
 
-test("the choice lives in the profile record (so it rides the save) and no storage bucket is used", () => {
-  assert.match(read("app/user-preferences.ts"), /picture: parsePicture\(saved\.picture\),/);
+test("no storage bucket is used, and the profile record no longer carries the picture", () => {
+  assert.doesNotMatch(read("app/user-preferences.ts"), /picture/i, "the picture has a record of its own (tests/picture-security.test.mjs)");
   for (const file of ["app/picture-settings.tsx", "app/avatar-picture.ts", "app/cloud-supabase.ts"]) assert.doesNotMatch(read(file), /storage\/v1|\.storage\.from\(/, `${file}: no Supabase Storage`);
 });

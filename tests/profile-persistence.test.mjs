@@ -1,4 +1,4 @@
-// The player's newest choice wins (decision 299): the owner filed "NullableNinja", a new avatar and an accent, and the
+// The player's newest choice wins (decision 303): the owner filed "NullableNinja", a new avatar and an accent, and the
 // next page change wrote the profile read at page load back over them, with a fresh change time that also won the
 // cloud merge on his other device. These tests hold the rules that stop that, at every layer:
 //   - the shell keeps no copy of the profile or the theme and files a choice only from its handler, never an effect,
@@ -74,9 +74,10 @@ test("the shell keeps no copy of the profile or theme, and never files a choice 
   for (const body of bodies) {
     assert.doesNotMatch(body, /updateUserPreferences|writeUserPreferences|saveThemeChoice/, `an effect files a choice:\n${body.slice(0, 200)}`);
   }
-  for (const handler of ["onAccentChange", "onAvatarChange", "onPictureChange"]) {
-    assert.match(app, new RegExp(`${handler}=\\{\\([^)]*\\) => \\{ updateUserPreferences\\(\\{ (accent|avatar|picture): next \\}\\)`), `${handler} files the choice itself`);
+  for (const handler of ["onAccentChange", "onAvatarChange"]) {
+    assert.match(app, new RegExp(`${handler}=\\{\\([^)]*\\) => \\{ updateUserPreferences\\(\\{ (accent|avatar): next \\}\\)`), `${handler} files the choice itself`);
   }
+  assert.match(app, /onPictureChange=\{\(next: AvatarPicture\) => \{ pictureStore\.set\(next\)/, "the picture is filed by its handler, in its own record");
 });
 
 test("filing a name, avatar and accent survives a later presentation change and a fresh read", () => {
@@ -176,6 +177,17 @@ test("a profile that arrives from the cloud reaches the page showing it", () => 
   assert.equal(readUserProfileText(), arrived);
   applyRecords({ [PROFILE]: "{}" });
   assert.equal(heard, 1, "unsubscribed");
+});
+
+test("back to the built-in avatar is stored as a choice, so it beats the cloud's older picture", async () => {
+  const device = withDevice({ [saveKey("paper-fu-picture-v1")]: JSON.stringify({ source: "sign-in" }) });
+  const { pictureStore } = await import("../app/picture-store.ts");
+  tick();
+  pictureStore.set({ source: "built-in" });
+  assert.equal(device.getItem(saveKey("paper-fu-picture-v1")), JSON.stringify({ source: "built-in" }), "stored, not removed: a sync never removes a record");
+  const local = cloudSaveOf({ "paper-fu-picture-v1": device.getItem(saveKey("paper-fu-picture-v1")) }, readStamps(device));
+  const remote = cloudSaveOf({ "paper-fu-picture-v1": JSON.stringify({ source: "sign-in" }) }, { "paper-fu-picture-v1": "2026-12-01T00:00:00Z" });
+  assert.equal(JSON.parse(mergeSaves(local, remote).keys["paper-fu-picture-v1"]).source, "built-in");
 });
 
 test("a choice the browser refuses to store is held for the visit, and the watchers hear it", () => {

@@ -92,7 +92,7 @@ test("every layout keeps the hand's keys, touch rules and reduced motion", () =>
 
 test("the chosen hand layout survives page changes: the app keeps no copy of the profile and writes none back", () => {
   // The app used to write its presentation state back on every page change; holding the whole saved record there undid a
-  // hand layout chosen in Settings > Play on the next page (decision 295). Since decision 299 the app reads the profile
+  // hand layout chosen in Settings > Play on the next page (decision 295). Since decision 303 the app reads the profile
   // from storage and files only the field the player chose (tests/profile-persistence.test.mjs).
   const app = source("app/companion-app.tsx");
   assert.doesNotMatch(app, /useState<PresentationPreferences>\(/, "no presentation state of its own");
