@@ -14,7 +14,9 @@ permissions:
 
 concurrency:
   group: dojo-ci-${{ github.ref }}
-  cancel-in-progress: true
+  # Pushes to main land every few minutes from several merge stations. Cancelling the run in progress meant no
+  # deploy ever finished; now the run in progress completes and only the newest waiting run is kept.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   verify:

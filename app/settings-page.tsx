@@ -31,6 +31,7 @@ import { ACCENT_OPTIONS, AVATAR_OPTIONS, DEFAULT_USER_PREFERENCES, type AccentKe
 import { AgentHandle, AgentNameForm } from "./agent-name-form";
 import type { AgentIdentity } from "./agent-identity.ts";
 import type { ScreenNameCheck } from "./screen-name.ts";
+import { cloudEnabled } from "./cloud-config";
 
 type Theme = "light" | "dark";
 
@@ -128,7 +129,7 @@ export default function SettingsPage({ theme, themeChoice, onThemeChoice, accent
         </details>
         <div className="settings-token-row"><WardrobeRow slot="boardToken" level={position} /><p>Your board token is the piece that hops along Story Mode's board and the Corporate Ladder. More are paid on the Clearance Level track.</p></div>
       </section>
-      <section className="settings-profile paper-stack" aria-labelledby="profile-title"><div><span className="eyebrow">Personal record</span><h2 id="profile-title">Your Paper-Fu profile</h2><p>Your record stays in this browser. No account. No backend. No committee minutes.</p></div><div className="settings-profile-stats settings-record">
+      <section className="settings-profile paper-stack" aria-labelledby="profile-title"><div><span className="eyebrow">Personal record</span><h2 id="profile-title">Your Paper-Fu profile</h2><p>{cloudEnabled ? "Saved in this browser. Sign in to keep it on every device." : "Your record stays in this browser. No account. No backend. No committee minutes."}</p></div><div className="settings-profile-stats settings-record">
         <button type="button" onClick={() => navigate({ page: "rules" })}><strong>{record.certifiedChapters}<small> / {RULE_CHAPTERS.length}</small></strong><span>rule chapters certified</span><i aria-hidden="true">→</i></button>
         <button type="button" onClick={() => navigate({ page: "cards", edition: "first-printing" })}><strong>{record.binderCards}</strong><span>cards in the Dojo Binder</span><i aria-hidden="true">→</i></button>
         <button type="button" onClick={() => navigate({ page: "search" })}><strong>{record.recentSearches}</strong><span>searches on file</span><i aria-hidden="true">→</i></button>

@@ -8,7 +8,7 @@ import { syncOnce, travelsToCloud, type SyncDevice, type SyncResult } from "./cl
 import type { Provider, SupabaseCloud } from "./cloud-supabase.ts";
 import { recordName } from "./save-manifest.ts";
 import { saveBackup } from "./profile-bundle.ts";
-import { applyRecords, listRecords, noticeOutsideWrites, onSaveChange, readStamps, saveKey, saveStorage } from "./save-store.ts";
+import { applyRecords, listRecords, noticeOutsideWrites, onSaveChange, readStamps, saveKey, saveStorage, visitStorage } from "./save-store.ts";
 import type { ToastInput } from "./paper-toast-context.ts";
 
 export type CloudState = "off" | "signed-out" | "working" | "synced" | "offline" | "attention";
@@ -132,6 +132,28 @@ export function startCloud(onToast: (input: ToastInput) => void) {
   else if (hasSession()) void syncNow().then(announce);
 }
 
+// ---------- Arrivals: how a sign-in link ended, for the ID card's Badge Office (docs/design/nav-shell/plan.md, M6) ----------
+
+/** "merged": the first sync merged this device with the account (the page reloads first); "welcome": a new file;
+    "failed": the link did not work. The ID card opens on the matching step, once. */
+export type CloudArrival = "merged" | "welcome" | "failed";
+const ARRIVAL_KEY = "dojo-deckbuilder-v2:cloud-arrival";
+const arrivalListeners = new Set<(arrival: CloudArrival) => void>();
+let pendingArrival: CloudArrival | null = null;
+function arrive(arrival: CloudArrival) {
+  if (!arrivalListeners.size) { pendingArrival = arrival; return; }
+  for (const listener of arrivalListeners) listener(arrival);
+}
+/** Listen for arrivals; one that happened before anyone listened (or before the reload) is delivered at once. */
+export function onCloudArrival(listener: (arrival: CloudArrival) => void) {
+  arrivalListeners.add(listener);
+  let carried: CloudArrival | null = pendingArrival;
+  pendingArrival = null;
+  try { const saved = visitStorage.getItem(ARRIVAL_KEY); if (saved === "merged") { carried = "merged"; visitStorage.removeItem(ARRIVAL_KEY); } } catch { /* storage blocked */ }
+  if (carried) listener(carried);
+  return () => { arrivalListeners.delete(listener); };
+}
+
 async function finishSignIn() {
   setStatus({ state: "working" });
   const api = await cloud();
@@ -140,13 +162,18 @@ async function finishSignIn() {
   window.history.replaceState(null, "", outcome.next);
   if (!outcome.session) {
     setStatus({ state: "signed-out", message: outcome.error });
-    toast({ kind: "warning", eyebrow: "Your saves", title: "Not signed in", message: outcome.error ?? "Try again.", duration: 6000 });
+    arrive("failed");
     return;
   }
   const result = await syncNow();
-  // The first sync merges this device's save with the account's; reload so every page reads the merged records.
-  if (result?.applied.length) { window.location.reload(); return; }
-  toast({ kind: "stamp", eyebrow: "Your saves", title: "Signed in", message: "Your progress now syncs to your account.", duration: 4200 });
+  // The first sync merges this device's save with the account's; reload so every page reads the merged records, and
+  // open the ID card on "Welcome back" after the reload (a one-shot flag for this tab).
+  if (result?.applied.length) {
+    try { visitStorage.setItem(ARRIVAL_KEY, "merged"); } catch { /* storage blocked: the reload simply shows the page */ }
+    window.location.reload();
+    return;
+  }
+  arrive("welcome");
 }
 
 // ---------- Account actions (the panel in Your saves) ----------

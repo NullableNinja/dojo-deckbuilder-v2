@@ -86,6 +86,8 @@ export const SAVE_RECORDS: readonly SaveRecordSpec[] = [
     "desk-drawer",
     // The sign-in reminder has shown in this tab (it shows at most once per visit).
     "signin-reminder-shown",
+    // A sign-in link merged this device with the account: the ID card opens on "Welcome back" after the reload, once.
+    "cloud-arrival",
   ]),
   ...visit(["ddb-reloaded-"], { family: true }),
 ];

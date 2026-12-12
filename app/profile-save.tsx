@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { bundleFromFile, bundleToFile, collectBundle, decodeTransfer, describeBundle, encodeTransfer, listBackups, loadBundle, saveBackup, saveFileName, type Backup, type ProfileBundle } from "./profile-bundle";
 import type { ToastInput } from "./paper-toast-context";
 import { CloudAccount } from "./cloud-account";
-import { cloudEnabled } from "./cloud-config";
+import { cloudEnabled, framedPage } from "./cloud-config";
 import { DeviceSaveStatus, LegacyRescue } from "./save-status";
 import "./profile-save.css";
 import { saveStorage } from "./save-store.ts";
@@ -83,6 +83,7 @@ export function ProfileSave({ onToast, initialCode }: { onToast: (toast: ToastIn
   };
   const backupNow = async () => { const made = await saveBackup("daily"); setBackups(await listBackups()); if (made) onToast({ kind: "stamp", eyebrow: "Your saves", title: "Backup filed", message: "Kept on this device.", duration: 2600 }); };
   const summary = pending ? describeBundle(pending.bundle) : null;
+  const accountOnOffer = cloudEnabled && !framedPage();
 
   return <section ref={section} className="settings-section paper-stack profile-save" aria-labelledby="profile-save-title">
     <div className="settings-section-heading"><div><span className="eyebrow">Your saves</span><h2 id="profile-save-title">Keep and move your progress</h2><p>Everything you have earned lives in this browser: your career, card stamps and foils, Personnel Files, Story Mode, Kata, Corporate Ladder runs, your Card Forge binder and settings. Pictures you uploaded to forged cards stay on this device. Save it to a file, or copy a transfer code, to move it to another browser or device or to keep it safe if this browser is cleared. {cloudEnabled ? "Nothing is uploaded unless you sign in." : "Nothing is uploaded anywhere."}</p></div></div>
@@ -90,9 +91,13 @@ export function ProfileSave({ onToast, initialCode }: { onToast: (toast: ToastIn
     <div className="save-grid save-grid--status">
       <LegacyRescue onToast={onToast} />
       <DeviceSaveStatus onToast={onToast} />
-      <CloudAccount onToast={onToast} />
+      <CloudAccount />
     </div>
 
+    {/* With sign-in on offer, the save file and transfer code wait behind one small link (the owner, Dec 12); without
+        it (an offline or local build, or a framed page) they are the backup and stay in view. */}
+    <details className="save-without-account" open={!accountOnOffer || Boolean(initialCode) || undefined}>
+      <summary hidden={!accountOnOffer}>Back up without an account</summary>
     <div className="save-grid">
       <article className="save-card">
         <h3>Save file</h3>
@@ -115,6 +120,10 @@ export function ProfileSave({ onToast, initialCode }: { onToast: (toast: ToastIn
         <label className="save-paste"><span>Paste a transfer code</span><textarea value={incoming} onChange={(event) => setIncoming(event.target.value)} rows={3} placeholder="PFP1.…" spellCheck={false} /></label>
         <div className="save-actions"><button type="button" className="button ghost" onClick={readCode} disabled={!incoming.trim()}>Check this code</button></div>
       </article>
+    </div>
+    </details>
+
+    <div className="save-grid">
 
       <article className="save-card">
         <h3>Automatic backups</h3>

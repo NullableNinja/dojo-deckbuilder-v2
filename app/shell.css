@@ -46,9 +46,9 @@
     border-bottom: 2px solid var(--pf-blue);
   }
   :root[data-theme="dark"] .shell-top { background: var(--pf-surface); border-bottom-color: var(--pf-line-strong); }
-  /* The ID card hangs from the top bar, so the bar rises while it is open: the auto-battle pop-up (z 50, later in the
-     page) would otherwise cover Settings, "Before you go" and Your saves. Still under the Thumb Tabs bar and notes. */
-  .shell-top:has(.user-menu-panel) { z-index: var(--pf-z-top-open); }
+  /* The ID card is a modal dialog in the top layer; where a browser lacks showModal it opens in the page, inside the top
+     bar, so the bar rises while it is open: the auto-battle pop-up (z 50, later in the page) would otherwise cover it. */
+  .shell-top:has(.agent-card[open]) { z-index: var(--pf-z-top-open); }
   .shell-brand, .shell-back, .shell-search {
     flex: none; min-width: 44px; min-height: 44px; display: grid; place-items: center;
     border: 0; border-radius: 50%; color: var(--pf-ink); background: transparent; text-decoration: none; cursor: pointer;
@@ -63,7 +63,7 @@
   .shell-title b { overflow: hidden; font: 400 21px/1.05 var(--pf-display); text-transform: uppercase; white-space: nowrap; text-overflow: ellipsis; }
 
   /* The Field Agent badge: a clipped mini ID that says where the file lives, in words. */
-  .user-menu-wrap { position: relative; flex: none; }
+  .agent-badge-wrap { position: relative; flex: none; }
   .agent-badge {
     position: relative; min-height: 46px; display: flex; align-items: center; gap: 8px; padding: 3px 12px 3px 4px;
     border: 1.5px solid var(--pf-line-strong); border-radius: 4px; color: var(--pf-ink); background: var(--pf-surface);
@@ -84,28 +84,6 @@
   .agent-badge[data-account="attention"] .agent-badge-text small { color: var(--pf-action-text); }
   .agent-badge-name { display: none; }
 
-  /* The Field Agent menu until the ID card replaces it (M5): a paper sheet under the badge. */
-  .user-menu-panel {
-    position: absolute; top: calc(100% + 10px); right: 0; z-index: 100; width: min(360px, calc(100vw - 16px));
-    max-height: calc(100dvh - var(--pf-mobile-header-space) - var(--pf-thumb-bar-space) - 16px); overflow-y: auto;
-    display: grid; gap: 12px; padding: 14px; color: var(--pf-ink); background: var(--pf-surface-raised);
-    border: 1.5px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); box-shadow: 4px 5px 0 var(--pf-shadow-ink-color);
-  }
-  .user-menu-panel > header { display: flex; align-items: center; gap: 12px; }
-  .user-menu-panel > header img { width: 56px; height: 56px; border-radius: 4px; object-fit: cover; object-position: top; background: var(--pf-manila); border: 2px solid var(--pf-brass); }
-  .user-menu-panel > header div { display: grid; gap: 2px; min-width: 0; }
-  .user-menu-panel > header span { color: var(--pf-muted); font: 700 11px/1.2 var(--pf-label); letter-spacing: .12em; text-transform: uppercase; }
-  .user-menu-panel > header strong { font: 400 22px/1 var(--pf-display); text-transform: uppercase; overflow-wrap: anywhere; }
-  .user-menu-panel > header small { color: var(--pf-ink-soft); font-size: 13px; }
-  .user-menu-links { display: grid; border: 1px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); background: var(--pf-surface); }
-  .user-menu-settings { min-height: 48px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; border: 0; border-bottom: 1px solid var(--pf-line); color: var(--pf-ink); background: transparent; font: 700 15px/1 var(--pf-label); letter-spacing: .05em; text-transform: uppercase; text-align: left; cursor: pointer; }
-  .user-menu-settings:last-child { border-bottom: 0; }
-  .user-menu-settings:hover { background: var(--pf-surface-raised); }
-  .user-menu-settings span { color: var(--pf-muted); }
-  .user-menu-install-note { margin: 0; padding: 10px 12px; color: var(--pf-ink-soft); font-size: 13px; }
-  .user-menu-lighting { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .user-menu-lighting > span { font: 700 13px/1 var(--pf-label); letter-spacing: .08em; text-transform: uppercase; }
-  .theme-toggle { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 12px; border: 1.5px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); color: var(--pf-ink); background: var(--pf-surface); font: 700 14px/1 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
 
   /* ---------- Thumb Tabs bar: Home · Story · PLAY · Cards · Desk ---------- */
   .shell-bar {

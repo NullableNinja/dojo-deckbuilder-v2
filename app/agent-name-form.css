@@ -3,11 +3,10 @@
 @layer components {
   .agent-handle { display: inline; overflow-wrap: anywhere; }
   .agent-handle-number { color: var(--pf-muted); font-family: var(--pf-mono); font-size: .62em; letter-spacing: .04em; white-space: nowrap; }
-  /* The menu header and the Settings badge style their own spans; the handle keeps the name's type and its number. */
-  .user-menu-panel header .agent-handle, .settings-profile-badge .agent-handle,
-  .user-menu-panel header .agent-handle-name, .settings-profile-badge .agent-handle-name { display: inline; max-width: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; }
-  .user-menu-panel header .agent-handle-number, .settings-profile-badge .agent-handle-number { display: inline; color: var(--pf-muted); font-family: var(--pf-mono); font-size: .58em; letter-spacing: .04em; text-transform: none; }
-  .user-menu-panel header strong:has(.agent-handle) { white-space: normal; line-height: 1; }
+  /* The Settings badge styles its own spans; the handle keeps the name's type and its number. */
+  .settings-profile-badge .agent-handle,
+  .settings-profile-badge .agent-handle-name { display: inline; max-width: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; }
+  .settings-profile-badge .agent-handle-number { display: inline; color: var(--pf-muted); font-family: var(--pf-mono); font-size: .58em; letter-spacing: .04em; text-transform: none; }
 
   .agent-name-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; max-width: 650px; margin-top: 22px; }
   .agent-name-form > label { color: var(--pf-action-text); font-family: var(--pf-mono); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
@@ -21,12 +20,6 @@
   .agent-name-status { color: var(--pf-ink-soft); font-size: 13px; line-height: 1.35; }
   .agent-name-status:empty { display: none; }
 
-  /* In the Field Agent menu: the form sits behind a "Change your name" disclosure and uses the panel's width. */
-  .user-menu-rename { border-bottom: 1px solid var(--pf-line); padding-bottom: 10px; }
-  .user-menu-rename > summary { display: flex; align-items: center; justify-content: space-between; min-height: 44px; cursor: pointer; color: var(--pf-ink); font-weight: 800; list-style: none; }
-  .user-menu-rename > summary::-webkit-details-marker { display: none; }
-  .user-menu-rename > summary::after { content: "+"; color: var(--pf-action-text); font-family: var(--pf-mono); }
-  .user-menu-rename[open] > summary::after { content: "−"; }
   .agent-name-form--compact { margin-top: 2px; }
   .agent-name-form--compact .agent-name-rule { font-size: 11px; }
 }
