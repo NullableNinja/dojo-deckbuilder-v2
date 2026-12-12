@@ -21,6 +21,7 @@ import { additionsDir as defaultAdditionsDir, readKindFiles } from "./drop-ins/r
 import { checkPackage } from "../engine/story/package-check.mjs";
 import { loadPackageDir, loadRefs, PACKAGES_DIR, poseIds } from "./story-package-fs.mjs";
 import { ladderCheck } from "./ladder-check.mjs";
+import { intakeRuleFor } from "./build/art-intake.mjs";
 
 const REPO = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const readJson = (path) => JSON.parse(readFileSync(path, "utf8"));
@@ -96,6 +97,8 @@ function checkArt(root, report, refs) {
       checked += 1;
       const name = basename(path);
       const say = (level, text, fix) => report(rel, level, text, fix);
+      const master = intakeRuleFor(rel);
+      if (master) { say("waiting", `converted on the next push (a ${master.kind} master; CI turns it into WebP).`, "Nothing to fix. npm run art:intake converts it now."); continue; }
       const info = imageInfo(path);
       if (!info) { say("error", `is not a PNG or WebP image (or the file is damaged).`, `Export it again as ${folder.formats.join(" or ")}.`); continue; }
       if (!folder.formats.includes(info.format)) { say("error", `is ${info.format}; ${folder.what} must be ${folder.formats.join(" or ")}.`, `Convert it to ${folder.formats[0]}.`); continue; }

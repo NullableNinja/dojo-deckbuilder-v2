@@ -31,7 +31,7 @@ for something it cannot do is reported as **needs a new engine rule: <what>**, n
 | Card errata (cards and fighters) | `content/additions/errata/<catalog-id-lowercase>.json` ([README](../../content/additions/errata/README.md)) | the changed fields of one existing card | after `editions:build` (cards) or `game:generate` (fighters) |
 | Statuses | `content/additions/statuses/<slug>.json` ([README](../../content/additions/statuses/README.md)) | a new status (proposal) | when the engine rule exists |
 | New fighters, Personnel Files | `content/additions/fighters/<slug>/fighter.json` + `portrait.webp`, `sprites/` ([README](../../content/additions/fighters/README.md)) | one playable fighter (card, ability effects, Personnel File, voice, banter, art) | after `content:check -- --assign` and `game:generate` |
-| Card art | `app/assets/editions/second-printing/<catalog id lowercase>.webp` ([art README](../../content/additions/art/README.md)) | 640x480 WebP | at once |
+| Card art | `app/assets/editions/second-printing/<catalog id lowercase>.webp` ([art README](../../content/additions/art/README.md)) | 640x480 WebP (or the PNG master: converted on the next push) | at once |
 | Fighter sprites, portraits | `app/assets/fighters/<slug>/sprites/NN-<pose>.webp`, `…/portrait.webp` | WebP/PNG | at once |
 | Location backdrops | `app/assets/locations/backdrops/<slug>.webp` | ~16:9 WebP, ≥1280x720 | at once |
 | Story art | `app/assets/story/{covers,boards,backdrops,events,vignettes,stamps,pegs}/<id>.webp`, chapter art `story/campaigns/NNN/` | sizes in the [art README](../../content/additions/art/README.md) | found by path (`sagaChapterArt`, `sagaStoryArt`); chapter title art shows at once |
@@ -40,6 +40,26 @@ Rules for every `content/additions/` folder: one entry per file, or a JSON list 
 files starting with `_` and `*.schema.json` are not content; a new entry never reuses an id (a repeat is an error, not
 an override). Existing content stays where it is (`content/ladder-events.json`, `content/job-board.json`…); drop-ins
 are added after it.
+
+## How to upload ChatGPT's files
+
+Repository names may differ: the game is moving to `NullableNinja/dojo-deckbuilder`. Every path here and in the
+ChatGPT brief is relative to the repository root, so it works in either home.
+
+1. On GitHub, open the repository and go to the folder named in the file's heading (for example
+   `app/assets/editions/second-printing/`). If the folder does not exist yet, open its parent instead and type the
+   rest of the path in front of the file name in step 4.
+2. Choose **Add file → Upload files**.
+3. Drag in the files. Text files (JSON, YAML) and art (PNG masters straight from ChatGPT, at whatever size it sent)
+   both go in as they are.
+4. Choose **Commit directly to the main branch** and commit.
+5. Watch the **Actions** tab. The run's first job, *art-intake*, turns each PNG in an art folder into the WebP the
+   game loads (at the shipped size, keeping transparency where the folder needs it), moves the full-size master to
+   `art-sources/<same path>` and commits that as "Art intake: N images". The same run then checks, builds and
+   deploys. A red run means a file needs fixing: the log names the file, the field and the fix
+   (`npm run content:check` shows the same locally, where a waiting PNG reads `WAIT: converted on the next push`).
+
+Text drop-ins go live with the deploy; nothing else to do.
 
 ## Not drop-ins (by design)
 

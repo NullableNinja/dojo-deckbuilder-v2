@@ -262,6 +262,7 @@ test("art drops are checked for format, size, name and reference", async () => {
   writeFileSync(join(sprites, "01-ready-stance.webp"), webp(1147, 1372));
   writeFileSync(join(sprites, "02-moonwalk.webp"), webp(1147, 1372));
   writeFileSync(join(backdrops, "copy-room.webp"), Buffer.from("\x89PNG\r\n\x1a\n0000IHDR\x00\x00\x06\x88\x00\x00\x03\xad", "latin1"));
+  writeFileSync(join(cards, "ddb-atk-core-003.png"), Buffer.from("\x89PNG\r\n\x1a\n0000IHDR\x00\x00\x06\x00\x00\x00\x04\x80", "latin1"));
   const result = await checkContent({ additionsDir: ADDITIONS, story: false, artRoot: art });
   const of = (path) => textOf(result, path);
   assert.equal(of("app/assets/editions/second-printing/ddb-atk-core-001.webp"), "");
@@ -270,6 +271,9 @@ test("art drops are checked for format, size, name and reference", async () => {
   assert.equal(of("app/assets/fighters/auntie-parry/sprites/01-ready-stance.webp"), "");
   assert.match(of("app/assets/fighters/auntie-parry/sprites/02-moonwalk.webp"), /pose "moonwalk"/);
   assert.match(of("app/assets/locations/backdrops/copy-room.webp"), /is png; location backdrop must be webp/);
+  // A PNG master waits for the art intake (scripts/build/art-intake.mjs), which CI runs on the next push to main.
+  assert.match(of("app/assets/editions/second-printing/ddb-atk-core-003.png"), /converted on the next push/);
+  assert.ok(result.files.get("app/assets/editions/second-printing/ddb-atk-core-003.png").every((item) => item.level === "waiting"));
 });
 
 test("the repository's own content passes content:check", async () => {

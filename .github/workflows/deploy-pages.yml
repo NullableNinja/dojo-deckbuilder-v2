@@ -19,7 +19,61 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # Art intake (scripts/build/art-intake.mjs): PNG masters uploaded to an art folder become the WebP files the game
+  # loads, and the result is committed back to main. Only on a push to main of this repository, never on a pull
+  # request or a fork. A push made with GITHUB_TOKEN starts no new run, so this same run verifies, builds and deploys
+  # the converted tree. If main moved meanwhile the push-back is refused and this run stops cleanly: the run for the
+  # newer push does the intake again. Never a force push.
+  art-intake:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository_owner == 'NullableNinja'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      sha: ${{ steps.intake.outputs.sha }}
+      stopped: ${{ steps.intake.outputs.stopped }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.12.0'
+
+      - name: Set up Python with Pillow (the WebP encoder)
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Pillow
+        run: python -m pip install --disable-pip-version-check 'pillow==11.3.0'
+
+      - name: Convert uploaded art and commit it back to main
+        id: intake
+        run: |
+          node scripts/build/art-intake.mjs --commit-message "$RUNNER_TEMP/art-intake-message.txt"
+          if [ -z "$(git status --porcelain -- app/assets content/additions/fighters art-sources)" ]; then
+            echo "Nothing to convert."
+            echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- app/assets content/additions/fighters art-sources
+          git commit --quiet --file "$RUNNER_TEMP/art-intake-message.txt"
+          if git push origin HEAD:refs/heads/main; then
+            echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::main moved while the art was converted; the run for the newer push converts it instead."
+            echo "stopped=true" >> "$GITHUB_OUTPUT"
+          fi
+
   verify:
+    needs: art-intake
+    # Runs after the intake, or without it (pull requests, other branches); not when the intake stopped or failed.
+    if: ${{ !cancelled() && (needs.art-intake.result == 'success' || needs.art-intake.result == 'skipped') && needs.art-intake.outputs.stopped != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -27,6 +81,17 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          # The commit the art intake made, when it made one; otherwise the event's own commit.
+          ref: ${{ needs.art-intake.outputs.sha || '' }}
+
+      - name: Set up Python with Pillow (tests/build/art-intake.test.mjs)
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Pillow
+        run: python -m pip install --disable-pip-version-check 'pillow==11.3.0'
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -55,7 +120,7 @@ jobs:
       - name: Stamp deployment and bust stale stylesheet caches
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         env:
-          DDB_BUILD: ${{ github.sha }}
+          DDB_BUILD: ${{ needs.art-intake.outputs.sha || github.sha }}
         run: node scripts/stamp-build.mjs
 
       - name: Upload GitHub Pages artifact
