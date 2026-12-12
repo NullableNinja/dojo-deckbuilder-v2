@@ -2,6 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <!-- The cascade-layer order, before any stylesheet: the build drops globals.css's order statement and may link a
+         shared chunk (an "@layer components" sheet) ahead of the main CSS, which would otherwise rank components
+         below reset and base in production only. Keep in step with the first line of app/globals.css. -->
+    <style>@layer reset, tokens, base, components, utilities, responsive, shell;</style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
