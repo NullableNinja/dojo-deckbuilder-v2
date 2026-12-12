@@ -147,3 +147,15 @@ How the knobs behaved:
   with the others; if playtests say the Floor 4 boss is a spike, take the Cases back to +2 Equipment (Middle Manager 3).
 - Grudge matches are won 90-93% of the time: low risk for their Equipment and Petty Cash.
 - The earlier pass's notes (90 runs a style has a standard error near 5 points) still hold.
+
+## Re-measured on main's Speed/Tempo rule (ladder-tune after merging origin/main dda16314)
+
+90 runs per style, `node --experimental-strip-types scripts/ladder-measure.mjs --runs=90 --seed=N`.
+
+| Style | Seed 1 pass (lost F1-F7) | Seed 2 pass (lost F1-F7) | Pooled 180 |
+|---|---|---|---|
+| balanced | 63.3% (2/9/13/8/1/0/0) | 53.3% (3/9/12/15/2/1/0) | **58.3%** |
+| defensive | 65.6% (3/9/7/9/0/2/1) | 56.7% (3/10/10/10/2/3/1) | 61.1% |
+| offensive | 66.7% (3/5/5/8/1/3/5) | 50.0% (0/8/11/16/4/5/1) | 58.3% |
+
+Pooled balanced losses: Floor 3 holds 25 of 75 (33%), Floors 4-6 hold 27 of 75 (36%). The defensive/offensive spread is 2.8 points pooled. The Speed/Tempo rule did not move the tuning outside its targets.
