@@ -22,6 +22,8 @@ Generated files are checked for drift by `npm run verify`. Application code must
 
 `content/effects.json` is the shared vocabulary. Family registries under `content/card-effects/` reference that vocabulary and may attach dedicated resolver names when generic actions are insufficient. `scripts/card-effect-registry.mjs` hydrates and validates those registries into one deterministic aggregate.
 
+Deck shuffles are reported on the event stream (`{ type: "shuffle", player, reason, cards }`) and `core.shuffle` is a generic effect; see `docs/deck-shuffle.md`.
+
 Family discovery is data-driven: adding a new family source file does not require editing a filename allow-list in the generator. The family declared by the registry is validated against the canonical cards it contains.
 
 ### Quick Duel host

@@ -38,8 +38,8 @@ const ROUTES = [
   ["replay", "task"], ["search", "task"], ["ladder", "hub"], ["campaigns/story", "hub"], ["cases", "hub"],
   ["collection", "hub"], ["personnel", "hub"], ["kata", "hub"], ["forge", "hub"], ["forge/binder", "hub"],
   ["forge/improve", "hub"], ["settings", "hub"], ["save", "hub"], ["fundamentals", "hub"], ["quickstart", "hub"],
-  ["cards", "reference"], ["manual", "reference"], ["glossary", "reference"], ["rulings/official", "reference"],
-  ["rulings/house", "reference"], ["rules", "reading"], ["story", "reading"],
+  // The Glossary, Official Rulings and House Rules are the Field Manual's tabs now (their old addresses redirect).
+  ["cards", "reference"], ["manual", "reference"], ["rules", "reading"], ["story", "reading"],
 ];
 
 const SIZES = quick ? [[390, 844]] : [[360, 780], [390, 844]];
@@ -105,8 +105,9 @@ try {
       } catch { /* storage blocked */ }
     }, { records: veteran, profile });
     const page = await context.newPage();
+    page.setDefaultTimeout(20000);
     page.on("pageerror", (error) => errors.push(`${width} ${theme} ${profile} ${page.url().split("#")[1] ?? ""}: ${error.message}`));
-    for (const [hash, kind] of routes) {
+    for (const [hash, kind] of routes) try {
       await page.goto(`${server.base}#${hash}`);
       await settle(page);
       const tabs = await page.$$eval(".view-stage .page-tabs-shell:not(.page-tabpanel *) > .page-tabs-bar [role=tab]", (found) => found.map((tab) => (tab.querySelector("b") ?? tab).textContent.trim()));
@@ -117,6 +118,9 @@ try {
         await page.waitForTimeout(250);
         rows.push({ ...base, tab: tabs[index], ...(await page.evaluate(measure)) });
       }
+    } catch (error) {
+      // One page that will not settle is reported and skipped; the rest of the walk goes on.
+      errors.push(`${width} ${theme} ${profile} #${hash}: not measured (${error.message.split("\n")[0]})`);
     }
     await context.close();
   }

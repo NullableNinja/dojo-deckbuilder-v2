@@ -6,6 +6,7 @@ import { MODE_META, type ModeMeta } from "./mode-card";
 import { ModeBoard, ReadyBar, SetupStep, plainModeName, type FormatCard, type SpecialCard } from "./play-stepper";
 import { launchDailyBout } from "./daily-launch";
 import { navigate, type StoryActId } from "./routing";
+import { Term } from "./term";
 import { useCardMotion } from "./use-card-motion";
 import { cardMotionDisabled } from "./card-motion";
 import { SceneReveal } from "./scene-reveal";
@@ -72,7 +73,8 @@ import { useCareer } from "./use-career";
 import { SetupPayroll } from "./career-ui";
 import { VictoryTape } from "./victory-tape";
 import { FirstMatchOffer } from "./tour/guided-tours";
-import { ChoiceCards, FighterStats, FighterTile, MysteryTile, RandomButton, SavedTeams, Segmented, SettingsTabs, SignatureAbility, Switch, fighterArt } from "./play-setup-parts";
+import { CharacterCard, type CharacterCardData } from "./character-card";
+import { ChoiceCards, FighterTile, MysteryTile, RandomButton, SavedTeams, Segmented, SettingsTabs, SignatureAbility, Switch, fighterArt } from "./play-setup-parts";
 import { loadExperimentSettings, saveExperimentSettings, visualOn } from "./experiment-settings";
 import { fieldTestPitch } from "./field-test-pitch";
 import { fieldTestStatus } from "./field-test-status";
@@ -3096,8 +3098,8 @@ function SetupView({ selectedId, setSelectedId, settings, setSettings, begin, mo
       </div>
       <aside className="play-ticket" aria-label="Your fight card">
         <article className="play-dossier" key={selected.id}>
-          <div className="play-dossier__art"><img src={fighterArt(selected as never)} alt={selected.name} /></div>
-          <div className="play-dossier__head"><span className="play-label">{tagMode ? "Last picked" : "Your fighter"}</span><h2>{selected.name}</h2><FighterStats fighter={selected as never} /></div>
+          <CharacterCard fighter={selected as unknown as CharacterCardData} className="play-dossier__card" lazy={false} />
+          <div className="play-dossier__head"><span className="play-label">{tagMode ? "Last picked" : "Your fighter"}</span><h2>{selected.name}</h2></div>
         </article>
         <SignatureAbility key={`sig-${selected.id}`} fighter={selected as never} />
         {tagMode && <div className="play-slots" aria-label="Your team"><span className="play-label">Your team · {team.length} / 3</span><ol>{[0, 1, 2].map((slot) => { const id = team[slot]; const card = id ? cardFor(id) : null; return <li key={slot} className={`play-slot${card ? " is-filled" : ""}${slot === 0 && card ? " is-starter" : ""}`}>{card ? <><button type="button" className="play-slot__face" onClick={() => { makeStarter(card.id); setSelectedId(card.id); }} aria-label={slot === 0 ? `${card.name} starts on the mat` : `Make ${card.name} the starter`}><img src={fighterArt(card as never)} alt="" /><span><b>{card.name}</b><small>{slot === 0 ? "Starts" : "Bench · tap to start"}</small></span></button><button type="button" className="play-slot__remove" onClick={() => chooseCharacter(card.id)} aria-label={`Remove ${card.name} from the team`}>×</button></> : <span className="play-slot__empty">{slot === 0 ? "Starter" : `Bench ${slot}`}</span>}</li>; })}</ol></div>}
@@ -3134,7 +3136,7 @@ function SetupView({ selectedId, setSelectedId, settings, setSettings, begin, mo
           </> },
           { id: "house", label: "House rules", badge: activeHouseRuleIds.length, content: <>
             <h3 className="play-panel-title">Optional house rules</h3>
-            <p className="play-field-hint">Only variants the engine can enforce for every fighter appear here.</p>
+            <p className="play-field-hint">Only variants the engine can enforce for every fighter appear here. Each one in full, in the Field Manual: <Term id="durability">Durability</Term>, <Term id="care-package">Care Package</Term> or <button type="button" className="text-link" onClick={() => navigate({ page: "manual", tab: "house" })}>every house rule</button>.</p>
             <div className="play-switch-list">{QUICK_DUEL_HOUSE_RULES.map((rule) => { const fits = houseRuleFitsEdition(rule, edition); const classicSkips = classicTable && rule.quickDuel.classicMat === false; const plays = fits && !classicSkips; const summary = rule.summary || rule.rule; return <Switch key={rule.id} label={rule.name} badge={rule.editions && fits ? printingNames(rule.editions) : rule.assist ? "Assist" : undefined} description={!fits ? `${summary} ${onlyIn(rule)}` : classicSkips ? `${summary} The classic mat does not run it: choose the Shared engine under Table.` : summary} checked={plays && settings.houseRuleIds.includes(rule.id)} disabled={!plays} onChange={() => toggleHouseRule(rule.id)} />; })}</div>
           </> },
           { id: "about", label: "About", content: <>
@@ -5227,7 +5229,6 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards" 
           : "The computer has initiative. Run its turn when you are ready to discover what it thinks strategy means.";
 
   const winnerFighter = match.winner === "ai" ? aiFighter : playerFighter;
-  const winnerArt = artistUrl(winnerFighter);
   const playerHpPercent = Math.max(0, Math.min(100, player.hp / player.maxHp * 100));
   const aiHpPercent = Math.max(0, Math.min(100, ai.hp / ai.maxHp * 100));
   // Presentation only: explain an Initiate phase with nothing to equip instead of silently dimming the hand.
@@ -5267,7 +5268,7 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards" 
       <div className="victory-certificate">
         <div className="victory-stamp"><span>{match.winner === "player" ? "VICTORY" : "CLOSED"}</span><b>{match.winner === "player" ? "CERTIFIED" : "FIELD TEST"}</b></div>
         <div className="victory-fighter">
-          <div className="victory-art-frame">{winnerArt ? <img src={winnerArt} alt={winnerFighter.name} /> : <NativeCardArt card={winnerFighter} />}<span>{match.winner === "player" ? "OFFICIAL WINNER" : "OFFICIAL PROBLEM"}</span></div>
+          <div className="victory-art-frame"><CharacterCard fighter={winnerFighter as unknown as CharacterCardData} lazy={false} stamps={[match.winner === "player" ? "Official winner" : "Official problem"]} /></div>
           <div className="victory-copy"><span className="eyebrow">Department of Questionably Regulated Martial Arts</span><h2>{match.winner === "player" ? `${winnerFighter.name} remains standing!` : `${winnerFighter.name} wins the field test.`}</h2><p>{match.winner === "player" ? "Confetti has been authorized, the clipboard has been impressed against its will, and your victory has been filed in triplicate." : "The result has been stamped, disputed, and filed beneath a suspicious vending-machine receipt. An immediate rematch remains irresponsibly available."}</p><strong>{match.winner === "player" ? "CERTIFICATE OF EXCESSIVE COMPETENCE" : "NOTICE OF TEMPORARY MARTIAL INCONVENIENCE"}</strong></div>
         </div>
         <dl className="match-report"><div><dt>{match.round}</dt><dd>Rounds survived</dd></div><div><dt>{player.damageDealt}</dt><dd>Damage dealt</dd></div><div><dt>{player.cardsBought}</dt><dd>Cards acquired</dd></div><div><dt>{player.learnedCombos.length}</dt><dd>Combos learned</dd></div></dl>
