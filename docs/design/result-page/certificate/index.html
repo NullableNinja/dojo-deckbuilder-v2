@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Certificate</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="styles.css">
+<script>
+  // Theme, motion and notes before first paint, so nothing flashes in the wrong theme.
+  (function () {
+    var q = new URLSearchParams(location.search), r = document.documentElement;
+    var dark = q.get("theme") ? q.get("theme") === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    r.dataset.theme = dark ? "dark" : "light";
+    if (q.get("motion") === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches) r.dataset.motion = "reduced";
+    if (q.get("notes") === "1") r.dataset.notes = "on";
+    if (q.get("bare") === "1") r.dataset.bare = "on";
+  })();
+</script>
+</head>
+<body>
+  <div class="page">
+    <main id="cert" class="sheet" aria-labelledby="verdict-title"></main>
+  </div>
+  <nav class="dock" aria-label="Next step"><div class="dock-in" id="dock"></div></nav>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <p class="sr-only" id="announce" aria-live="polite"></p>
+
+  <div class="study">
+    <button type="button" id="study-btn" aria-expanded="false" aria-controls="study-panel">Study</button>
+    <div class="study-panel" id="study-panel" hidden>
+      <label>Result
+        <select id="pick-s">
+          <option value="win">Quick Duel win (by hand)</option>
+          <option value="loss">Quick Duel loss</option>
+          <option value="auto">Quick Duel Auto win (split)</option>
+          <option value="story">Story bout</option>
+          <option value="orientation">Orientation Day (Tommy's screen)</option>
+        </select>
+      </label>
+      <label>Theme
+        <select id="pick-theme"><option value="light">Light</option><option value="dark">Dark</option></select>
+      </label>
+      <label><span><input type="checkbox" id="pick-motion"> Reduced motion</span></label>
+      <label><span><input type="checkbox" id="pick-notes"> Show placeholder note</span></label>
+    </div>
+  </div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-chev" viewBox="0 0 20 20"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor"/></symbol>
+    <symbol id="i-comic" viewBox="0 0 24 24"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 20h18M4 16l5-6 4 3 7-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sensei" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </svg>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

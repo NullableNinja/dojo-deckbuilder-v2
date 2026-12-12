@@ -1,0 +1,579 @@
+/* THE CERTIFICATE: the match result as one calm paper document (design study, not product code).
+   Every colour is a --pf-* token from tokens.css (copied from app/globals.css). The only literal values are
+   geometry. Light and dark come from the tokens; nothing here repaints one theme over the other. */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 31px, var(--pf-line) 31px 32px),
+    var(--pf-canvas);
+  color: var(--pf-ink);
+  font: 400 16px/1.45 var(--pf-sans);
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 3px; border-radius: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---------- Page and sheet ---------- */
+.page {
+  --gutter: 12px;
+  --sheet-pad: 16px;
+  --dock-h: 84px;
+  padding: var(--gutter) var(--gutter) calc(var(--dock-h) + 20px + env(safe-area-inset-bottom));
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.sheet {
+  position: relative;
+  background: var(--pf-surface-raised);
+  border: 1px solid var(--pf-line-strong);
+  border-top: 6px solid var(--pf-brass);
+  padding: 14px var(--sheet-pad) 24px;
+  box-shadow: 5px 6px 0 -1px var(--pf-surface-dim), 5px 6px 0 0 var(--pf-line-strong), var(--pf-shadow-paper);
+  /* a dog-eared top-right corner, drawn by ::before */
+}
+.sheet::before {
+  content: "";
+  position: absolute; top: -6px; right: -1px;
+  width: 24px; height: 24px;
+  background: linear-gradient(225deg, var(--pf-canvas) 0 50%, var(--pf-surface-dim) 50% 100%);
+  border-left: 1px solid var(--pf-line-strong);
+  border-bottom: 1px solid var(--pf-line-strong);
+}
+
+.eyebrow {
+  margin: 0;
+  font: 700 13px/1.2 var(--pf-label);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--pf-action-text);
+}
+.file-no { color: var(--pf-muted); font-weight: 700; }
+
+/* ---------- 1. Verdict ---------- */
+.verdict { padding-right: 18px; }
+.verdict h1 {
+  margin: 6px 0 4px;
+  font: 400 clamp(38px, 11vw, 64px)/.98 var(--pf-display);
+  letter-spacing: .005em;
+  color: var(--pf-ink);
+}
+.verdict h1:focus, .verdict h1:focus-visible { outline: none; } /* focus lands here on load so screen readers start at the verdict; it is not a control */
+.story-line { margin: 0; font-size: 16px; line-height: 1.4; color: var(--pf-ink-soft); max-width: 46ch; }
+.story-line b { color: var(--pf-ink); font-weight: 700; }
+
+/* ---------- 2. Hero: the fighter's card, the stamp it owns, the facts ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: var(--card-w) 1fr;
+  gap: 22px;
+  align-items: start;
+  margin-top: 16px;
+  --card-w: min(168px, 47%);
+}
+.facts { display: grid; gap: 12px; padding-top: 96px; margin: 0; }
+.fact.big { display: none; }
+.fact { margin: 0; }
+.fact dt { font: 700 12px/1.2 var(--pf-label); letter-spacing: .08em; text-transform: uppercase; color: var(--pf-muted); }
+.fact dd { margin: 2px 0 0; font: 400 26px/1.05 var(--pf-display); color: var(--pf-ink); }
+.fact dd small { font: 400 15px/1 var(--pf-display); color: var(--pf-muted); }
+.fact .sub { display: block; margin-top: 2px; font: 400 13px/1.3 var(--pf-sans); color: var(--pf-ink-soft); }
+.hp-bar { display: block; height: 8px; margin-top: 6px; background: var(--pf-surface-dim); border: 1px solid var(--pf-line-strong); }
+.hp-bar > i { display: block; height: 100%; background: var(--pf-blue); }
+.vs-chip {
+  display: flex; align-items: center; gap: 8px;
+  min-height: 48px; padding: 4px 8px 4px 4px;
+  border: 1px dashed var(--pf-line-strong);
+  background: var(--pf-surface);
+}
+.vs-chip img { width: 40px; height: 40px; object-fit: cover; object-position: 50% 8%; border: 1px solid var(--pf-line-strong); background: var(--pf-surface-dim); }
+.vs-chip .who { font: 700 14px/1.15 var(--pf-sans); color: var(--pf-ink); }
+.vs-chip .how { display: block; font: 700 12px/1.2 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; color: var(--pf-muted); }
+
+/* ---------- The NEW character card: placeholder for the shape-language Fighter face (decision 253) ----------
+   Fighter family per docs/card-faces-plan.md 2.1: plain square badge, standard sheet, no spine pattern,
+   today's rail with every number carrying its word. Width decides the version: shelf 140-209, read 210+. */
+.fcard-wrap { position: relative; width: var(--card-w); width: 100%; }
+.fcard {
+  position: relative;
+  aspect-ratio: 5 / 7;
+  container: fcard / inline-size;
+  filter: drop-shadow(3px 4px 0 var(--pf-shadow-ink-color));
+}
+.fcard-edge { position: absolute; inset: 0; background: var(--pf-type-edge); border-radius: 4px; }
+.fcard-paper {
+  position: absolute; inset: 1.5px;
+  display: flex; flex-direction: column; gap: 5px;
+  padding: 6px 7px 7px 23px;
+  background: color-mix(in srgb, var(--pf-type-plain) var(--pf-type-wash), var(--pf-surface-raised));
+  border-radius: 3px;
+  overflow: hidden;
+}
+.fcard-spine {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 16px;
+  background: var(--pf-type-plain);
+  display: grid; place-items: center;
+}
+.fcard-spine span {
+  writing-mode: vertical-rl; transform: rotate(180deg);
+  font: 700 11px/1 var(--pf-label); letter-spacing: .14em; color: var(--pf-type-plain-on);
+}
+.fcard-head { flex: 0 0 auto; display: flex; gap: 6px; align-items: flex-start; }
+.fcard-rail, .fcard-power { flex: 0 0 auto; }
+.fcard-badge {
+  flex: 0 0 auto;
+  width: 44px; height: 46px;
+  display: grid; place-content: center; text-align: center;
+  background: var(--pf-type-plain); color: var(--pf-type-plain-on);
+  border: 1.5px solid var(--pf-type-edge);
+  border-radius: 2px;
+}
+.fcard-badge b { font: 400 21px/1 var(--pf-display); }
+.fcard-badge small { font: 700 10px/1 var(--pf-label); letter-spacing: .1em; }
+.fcard-name { font: 400 15px/1.05 var(--pf-display); color: var(--pf-ink); hyphens: manual; overflow-wrap: normal; }
+/* the real face fits long names with soft hyphens, a 3-line clamp and a 1 px step down (card-faces-plan 1) */
+@container fcard (width < 160px) { .fcard-name { font-size: 13.5px; } .fcard-badge { width: 40px; } }
+.fcard-belt { display: block; margin-top: 3px; font: 700 10px/1 var(--pf-label); letter-spacing: .1em; text-transform: uppercase; color: var(--pf-muted); }
+.fcard-art {
+  flex: 1 1 auto; min-height: 0;
+  background: color-mix(in srgb, var(--pf-type-plain) 16%, var(--pf-surface-dim));
+  border: 1px solid var(--pf-line-strong);
+  overflow: hidden;
+}
+.fcard-art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 6%; }
+.fcard-rail { display: flex; gap: 3px; }
+.fcard-rail span {
+  flex: 1; text-align: center;
+  padding: 3px 0 2px;
+  border: 1px solid var(--pf-line-strong);
+  background: var(--pf-surface-raised);
+  font: 700 10px/1 var(--pf-label); letter-spacing: .06em; color: var(--pf-muted);
+}
+.fcard-rail b { display: block; font: 400 15px/1 var(--pf-display); color: var(--pf-ink); letter-spacing: 0; }
+.fcard-power { display: none; margin: 0; font-size: 11px; line-height: 1.3; color: var(--pf-ink-soft); }
+@container fcard (width >= 200px) {
+  .fcard-paper { padding: 9px 10px 10px 28px; gap: 7px; }
+  .fcard-spine { width: 18px; }
+  .fcard-badge { width: 56px; height: 61px; }
+  .fcard-badge b { font-size: 26px; }
+  .fcard-badge small { font-size: 11px; }
+  .fcard-name { font-size: 20px; }
+  .fcard-belt { font-size: 11px; }
+  .fcard-rail span { font-size: 11px; padding: 4px 0 3px; }
+  .fcard-rail b { font-size: 19px; }
+  .fcard-power { display: block; font-size: 12px; }
+}
+/* Auto had the seat: the ink-blue paper tape the mat already uses (--pf-auto-tape) */
+.auto-tape {
+  position: absolute; left: -8px; bottom: 26%;
+  transform: rotate(-8deg);
+  padding: 4px 12px;
+  background: var(--pf-auto-tape); color: var(--pf-auto-tape-ink);
+  border-top: 2px solid var(--pf-auto-tape-edge);
+  font: 700 12px/1 var(--pf-label); letter-spacing: .12em; text-transform: uppercase;
+  box-shadow: 2px 2px 0 var(--pf-shadow-ink-color);
+}
+/* the placeholder note (study only, ?notes=1) */
+.ph-note { display: none; }
+:root[data-notes="on"] .ph-note {
+  display: block; position: absolute; inset: -6px; z-index: 3;
+  border: 2px dashed var(--pf-action);
+  pointer-events: none;
+}
+:root[data-notes="on"] .ph-note span {
+  position: absolute; left: 50%; bottom: -12px; transform: translateX(-50%);
+  white-space: nowrap; padding: 2px 6px;
+  background: var(--pf-action); color: var(--pf-on-action);
+  font: 700 11px/1.2 var(--pf-label); letter-spacing: .06em; text-transform: uppercase;
+}
+
+/* The outcome stamp belongs to the card: it sits on the card's top-right corner and moves with it. */
+.stamp {
+  position: absolute; z-index: 2;
+  top: -8px; right: -92px;
+  width: 94px; height: 94px;
+  transform: rotate(11deg);
+  color: var(--stamp-ink, var(--pf-brass-text));
+  mix-blend-mode: normal;
+}
+.stamp svg { width: 100%; height: 100%; overflow: visible; }
+.stamp[data-tone="loss"] { --stamp-ink: var(--pf-blue); }
+.stamp[data-tone="win"] { --stamp-ink: var(--pf-action-text); }
+.stamp .ring { fill: color-mix(in srgb, var(--pf-surface-raised) 82%, transparent); stroke: currentColor; stroke-width: 3; }
+.stamp .ring-in { fill: none; stroke: currentColor; stroke-width: 1.2; }
+.stamp text { fill: currentColor; font: 700 12.5px var(--pf-label); letter-spacing: .14em; }
+.stamp .core { font: 400 15px var(--pf-impact); letter-spacing: .02em; }
+
+/* ---------- Quote ---------- */
+.quote {
+  margin: 18px 0 0;
+  padding: 10px 12px 10px 14px;
+  border-left: 4px solid var(--pf-brass);
+  background: var(--pf-surface);
+}
+.quote p { margin: 0; font: italic 400 16px/1.35 var(--pf-sans); color: var(--pf-ink); }
+.quote cite { display: block; margin-top: 4px; font: 700 12px/1.2 var(--pf-label); font-style: normal; letter-spacing: .08em; text-transform: uppercase; color: var(--pf-muted); }
+.tip {
+  margin: 12px 0 0;
+  display: grid; grid-template-columns: 40px 1fr; gap: 10px; align-items: center;
+  padding: 10px 12px;
+  border: 1px solid var(--pf-line-strong);
+  background: color-mix(in srgb, var(--pf-violet) 10%, var(--pf-surface-raised));
+}
+.tip img { width: 40px; height: 40px; object-fit: cover; object-position: 50% 6%; border: 1px solid var(--pf-line-strong); }
+.tip p { margin: 0; font-size: 15px; line-height: 1.35; }
+.tip b { display: block; font: 700 12px/1.2 var(--pf-label); letter-spacing: .08em; text-transform: uppercase; color: var(--pf-muted); }
+
+/* ---------- 3. Payroll receipt, stapled to the certificate ---------- */
+.receipt-wrap { position: relative; margin: 26px 6px 0; filter: drop-shadow(3px 4px 0 var(--pf-shadow-ink-color)); }
+.receipt {
+  --z: 7px;
+  position: relative;
+  padding: 18px 16px calc(16px + var(--z));
+  background: var(--pf-surface);
+  border-top: 1px solid var(--pf-line-strong);
+  transform: rotate(-.6deg);
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - var(--z)) no-repeat,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(2 * var(--z)) var(--z) repeat-x;
+          mask: linear-gradient(#000 0 0) top / 100% calc(100% - var(--z)) no-repeat,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(2 * var(--z)) var(--z) repeat-x;
+}
+.staple {
+  position: absolute; z-index: 2; top: -6px; left: 50%;
+  width: 46px; height: 7px; margin-left: -23px;
+  border: 2px solid var(--pf-object-steel); border-bottom: 0; border-radius: 2px 2px 0 0;
+  box-shadow: 0 1px 0 var(--pf-object-shadow);
+  transform: rotate(-3deg);
+}
+.receipt-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.receipt-head .eyebrow { color: var(--pf-muted); }
+.paid { font: 400 13px/1 var(--pf-impact); letter-spacing: .06em; color: var(--pf-action-text); border: 2px solid currentColor; padding: 3px 6px 2px; transform: rotate(-4deg); }
+.total { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin: 8px 0 2px; }
+.total .merit { font: 400 44px/1 var(--pf-display); color: var(--pf-ink); font-variant-numeric: tabular-nums; }
+.total .unit { font: 400 22px/1 var(--pf-display); color: var(--pf-ink-soft); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 30px; padding: 4px 9px;
+  border: 1px solid var(--pf-line-strong);
+  background: var(--pf-surface-raised);
+  font: 700 13px/1.1 var(--pf-sans); color: var(--pf-ink);
+}
+.chip::before { content: ""; width: 10px; height: 10px; background: var(--chip, var(--pf-brass)); border: 1px solid var(--pf-type-edge); transform: rotate(45deg); }
+.chip.ticket { --chip: var(--pf-action); }
+.chip.stub { --chip: var(--pf-manila); }
+.chip.foil { --chip: var(--pf-brass); }
+.chip.stamp-chip { --chip: var(--pf-blue); }
+
+.level { margin-top: 14px; }
+.level-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 14px; }
+.level-row b { font: 400 17px/1.1 var(--pf-display); }
+.level-row span { color: var(--pf-muted); font-variant-numeric: tabular-nums; }
+.meter { position: relative; height: 14px; margin-top: 6px; background: var(--pf-surface-dim); border: 1px solid var(--pf-line-strong); }
+.meter .before { position: absolute; inset: 0 auto 0 0; background: var(--pf-brass); }
+.meter .gain {
+  position: absolute; top: 0; bottom: 0;
+  background: repeating-linear-gradient(135deg, var(--pf-brass) 0 5px, color-mix(in srgb, var(--pf-brass) 55%, var(--pf-surface-raised)) 5px 8px);
+  outline: 2px solid var(--pf-ink); outline-offset: -2px;
+}
+.meter .tick { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--pf-line-strong); }
+.level-note { margin: 6px 0 0; font-size: 14px; color: var(--pf-ink-soft); }
+.level-note strong { color: var(--pf-ink); }
+
+.promoted {
+  display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: center;
+  margin-top: 12px; padding: 10px 12px;
+  border: 2px solid var(--pf-brass);
+  background: color-mix(in srgb, var(--pf-brass) 14%, var(--pf-surface-raised));
+}
+.promoted .medal { font: 400 13px/1 var(--pf-impact); color: var(--pf-brass-text); border: 2px solid currentColor; border-radius: 50%; width: 52px; height: 52px; display: grid; place-content: center; text-align: center; transform: rotate(-8deg); }
+.promoted p { margin: 0; font-size: 14px; line-height: 1.35; }
+.promoted b { display: block; font: 400 18px/1.1 var(--pf-display); }
+
+/* The Clearance split (decision 268): what moved the level vs Merit only */
+.split { margin-top: 14px; }
+.split-bar { display: flex; height: 18px; border: 1px solid var(--pf-line-strong); background: var(--pf-surface-dim); }
+.split-bar .counted { background: var(--pf-brass); border-right: 2px solid var(--pf-surface-raised); }
+.split-bar .only { flex: 1; background: repeating-linear-gradient(45deg, var(--pf-manila) 0 4px, color-mix(in srgb, var(--pf-manila) 40%, var(--pf-surface-raised)) 4px 8px); }
+.split-legend { display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; font-size: 14px; line-height: 1.25; }
+.split-legend b { font: 400 18px/1 var(--pf-display); display: block; }
+.split-legend .r { text-align: right; }
+.split-why { margin: 8px 0 0; font-size: 14px; line-height: 1.4; color: var(--pf-ink-soft); }
+.nudge { margin: 10px 0 0; padding: 8px 10px; border: 1px dashed var(--pf-line-strong); font-size: 14px; line-height: 1.35; }
+.nudge b { color: var(--pf-action-text); }
+
+.lines-toggle, .more-toggle {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  width: 100%; min-height: 44px; margin-top: 10px; padding: 0 2px;
+  background: none; border: 0; border-top: 1px dashed var(--pf-line-strong);
+  font: 700 14px/1 var(--pf-label); letter-spacing: .08em; text-transform: uppercase; color: var(--pf-ink);
+  cursor: pointer;
+}
+.lines-toggle svg, .more-toggle svg { width: 20px; height: 20px; flex: 0 0 auto; }
+.lines-toggle svg, .more-toggle svg, .fold-head .chev { transition: transform .2s ease; }
+[aria-expanded="true"] > svg, [aria-expanded="true"] .chev { transform: rotate(180deg); }
+.lines { margin: 0; padding: 0; list-style: none; font-size: 14px; }
+.lines li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px dotted var(--pf-line-strong); }
+.lines li span:last-child { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; }
+.lines li.charge span:last-child { color: var(--pf-muted); font-weight: 400; }
+.lines li.sum { border-bottom: 0; font-weight: 700; }
+
+/* ---------- 4. In the file: folded sections with index tabs on the paper's edge ---------- */
+.file { margin-top: 30px; }
+.file > .eyebrow { color: var(--pf-muted); margin-bottom: 6px; }
+.fold { position: relative; border-top: 1px solid var(--pf-line-strong); }
+.fold:last-child { border-bottom: 1px solid var(--pf-line-strong); }
+.fold-head {
+  position: relative;
+  display: grid; grid-template-columns: 36px 1fr 20px; gap: 12px; align-items: center;
+  width: 100%; min-height: 64px; padding: 10px 0;
+  background: none; border: 0; text-align: left; cursor: pointer;
+}
+.fold-head .ico { width: 36px; height: 36px; display: grid; place-items: center; background: var(--tab); color: var(--tab-on); border: 1.5px solid var(--pf-type-edge); }
+.fold-head .ico svg { width: 20px; height: 20px; }
+.fold-head .t { display: block; font: 400 19px/1.1 var(--pf-display); color: var(--pf-ink); }
+.fold-head .s { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 3px; font-size: 14px; line-height: 1.3; color: var(--pf-ink-soft); }
+.fold-head .chev { width: 20px; height: 20px; color: var(--pf-muted); }
+/* the index tab: sticks out past the paper's right edge, owned by its fold */
+.fold-head::after {
+  content: "";
+  position: absolute; top: 14px; right: calc(-1 * var(--sheet-pad) - 11px);
+  width: 11px; height: 36px;
+  background: var(--tab);
+  border: 1px solid var(--pf-type-edge); border-left: 0;
+  clip-path: polygon(0 0, 100% 4px, 100% calc(100% - 4px), 0 100%);
+}
+.fold-head:hover .t { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
+.fold[data-k="replay"] { --tab: var(--pf-blue); --tab-on: var(--pf-on-blue); }
+.fold[data-k="comic"] { --tab: var(--pf-action); --tab-on: var(--pf-on-action); }
+.fold[data-k="report"] { --tab: var(--pf-brass); --tab-on: var(--pf-type-combo-on); }
+.fold[data-k="review"] { --tab: var(--pf-violet); --tab-on: var(--pf-surface-raised); }
+.fold-body { padding: 2px 0 22px; }
+.fold-body[hidden] { display: none; }
+
+/* Replay */
+.reel {
+  position: relative; overflow: hidden;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: end;
+  height: 168px; padding: 0 12px;
+  background: linear-gradient(180deg, var(--pf-stage) 0 72%, var(--pf-floor-top) 72% 100%);
+  border: 1.5px solid var(--pf-type-edge);
+}
+.reel img { height: 150px; width: auto; justify-self: center; filter: drop-shadow(2px 3px 0 var(--pf-stage-edge)); }
+.reel img.flip { transform: scaleX(-1); }
+.reel .vs { align-self: center; font: 400 18px/1 var(--pf-impact); color: var(--pf-brass-on-ink); }
+.reel .play {
+  position: absolute; inset: 0; margin: auto; width: 64px; height: 64px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--pf-surface-raised); color: var(--pf-ink); border: 2px solid var(--pf-type-edge);
+  box-shadow: 3px 4px 0 var(--pf-shadow-ink-color); cursor: pointer;
+}
+.reel .play svg { width: 26px; height: 26px; margin-left: 4px; }
+.reel-meta { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 14px; color: var(--pf-ink-soft); }
+
+/* K.O. Comic: the same four panels, read at your own pace (no timer) */
+.comic { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.panel {
+  position: relative; overflow: hidden;
+  min-height: 150px; padding: 8px;
+  background: var(--pf-surface);
+  border: 2px solid var(--pf-type-edge);
+}
+.panel img { position: absolute; right: -6px; bottom: -4px; height: 112px; width: auto; }
+.panel img.flip { transform: scaleX(-1); }
+.panel .cap { position: relative; z-index: 1; display: inline-block; max-width: 92%; padding: 4px 6px; background: var(--pf-manila); color: var(--pf-manila-ink); font: 700 12px/1.25 var(--pf-sans); border: 1px solid var(--pf-type-edge); }
+.panel .sfx { position: absolute; z-index: 1; left: 8px; bottom: 8px; font: 400 26px/1 var(--pf-impact); color: var(--pf-action); -webkit-text-stroke: 1px var(--pf-type-edge); transform: rotate(-8deg); }
+.panel.closed { background: var(--pf-ink-panel); }
+.panel.closed .cap { background: var(--pf-brass); color: var(--pf-type-combo-on); }
+
+/* Incident Report */
+.decided {
+  margin: 0 0 16px; padding: 12px 14px;
+  border: 2px solid var(--pf-ink);
+  background: var(--pf-surface);
+}
+.decided .eyebrow { color: var(--pf-ink-soft); }
+.decided p { margin: 6px 0 0; font-size: 17px; line-height: 1.4; }
+.decided p b { font-weight: 700; }
+.ir-block { margin-top: 18px; }
+.ir-block h3 { margin: 0 0 4px; font: 400 18px/1.15 var(--pf-display); }
+.ir-block .cap { margin: 0 0 8px; font-size: 14px; color: var(--pf-ink-soft); }
+.legend { display: flex; gap: 14px; margin: 0 0 6px; padding: 0; list-style: none; font-size: 13px; color: var(--pf-ink-soft); }
+.legend li { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 20px; height: 0; border-top: 3px solid var(--c); }
+.legend i.dash { border-top-style: dashed; }
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart .grid line { stroke: var(--pf-line); }
+.chart .axis text, .chart .lab { fill: var(--pf-muted); font: 400 12px var(--pf-sans); }
+.chart .endlab { font: 700 13px var(--pf-sans); fill: var(--pf-ink); }
+.chart .tp line { stroke: var(--pf-ink); stroke-dasharray: 3 3; }
+.chart .tp rect { fill: var(--pf-ink); }
+.chart .tp text { fill: var(--pf-surface-raised); font: 700 12px var(--pf-label); letter-spacing: .06em; }
+.chart .hit { fill: transparent; }
+.chart .hover-line { stroke: var(--pf-line-strong); }
+.tooltip {
+  position: absolute; z-index: 4; pointer-events: none;
+  padding: 6px 8px; min-width: 120px;
+  background: var(--pf-surface-raised); border: 1px solid var(--pf-type-edge);
+  box-shadow: 2px 3px 0 var(--pf-shadow-ink-color);
+  font-size: 13px; line-height: 1.35;
+}
+.tooltip b { display: block; font: 700 12px var(--pf-label); letter-spacing: .06em; text-transform: uppercase; color: var(--pf-muted); }
+.tooltip .sw { display: inline-block; width: 10px; height: 3px; margin-right: 6px; vertical-align: middle; background: var(--c); }
+.table-toggle { min-height: 44px; padding: 0 12px; margin-top: 6px; background: none; border: 1px solid var(--pf-line-strong); font: 700 13px/1 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+table.data { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; font-variant-numeric: tabular-nums; }
+table.data th, table.data td { padding: 6px 4px; border-bottom: 1px solid var(--pf-line); text-align: right; }
+table.data th:first-child, table.data td:first-child { text-align: left; }
+table.data th { font: 700 12px var(--pf-label); letter-spacing: .06em; text-transform: uppercase; color: var(--pf-muted); }
+
+/* Tale of the tape: two numbers per row, a bar each from a centre line. A 0 draws no bar, and the number says so. */
+.tape { margin: 0; padding: 0; list-style: none; }
+.tape-head, .tape li { display: grid; grid-template-columns: 1fr 112px 1fr; align-items: center; gap: 8px; }
+.tape-head { font: 700 12px/1.2 var(--pf-label); letter-spacing: .08em; text-transform: uppercase; color: var(--pf-muted); margin-bottom: 4px; }
+.tape-head span:last-child { text-align: right; }
+.tape li { min-height: 34px; border-bottom: 1px dotted var(--pf-line-strong); }
+.tape .what { text-align: center; font-size: 13px; line-height: 1.2; color: var(--pf-ink-soft); }
+.tape .side { display: flex; align-items: center; gap: 6px; }
+.tape .side.you { justify-content: flex-end; }
+.tape .side.them { justify-content: flex-start; }
+.tape .bar { height: 10px; background: var(--c); }
+.tape .side.you .bar { border-radius: 4px 0 0 4px; }
+.tape .side.them .bar { border-radius: 0 4px 4px 0; background: repeating-linear-gradient(135deg, var(--c) 0 6px, color-mix(in srgb, var(--c) 70%, var(--pf-surface-raised)) 6px 8px); }
+.tape .n { flex: 0 0 auto; font: 400 18px/1 var(--pf-display); font-variant-numeric: tabular-nums; min-width: 22px; }
+.tape .side.you .n { text-align: right; }
+
+.cards-list { margin: 0; padding: 0; list-style: none; }
+.cards-list li { display: grid; grid-template-columns: 1fr 1fr 28px; gap: 10px; align-items: center; min-height: 34px; font-size: 14px; }
+.cards-list .b { height: 10px; background: var(--pf-chart-you); border-radius: 0 4px 4px 0; }
+.cards-list .v { font: 400 17px/1 var(--pf-display); text-align: right; }
+.ir-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+
+/* Sensei's Review */
+.review { display: grid; grid-template-columns: 56px 1fr; gap: 12px; }
+.review img { width: 56px; height: 56px; object-fit: cover; object-position: 50% 6%; border: 1.5px solid var(--pf-type-edge); }
+.review ol { margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.4; }
+.review li + li { margin-top: 8px; }
+.review .praise { margin: 10px 0 0; font-size: 14px; color: var(--pf-ink-soft); }
+
+.signoff { margin-top: 26px; display: flex; justify-content: space-between; align-items: end; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--pf-muted); }
+.signoff .sig { font: 400 20px/1 var(--pf-display); color: var(--pf-ink-soft); transform: rotate(-3deg); border-bottom: 1px solid var(--pf-line-strong); padding: 0 8px 4px; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 0 16px;
+  border: 1.5px solid var(--pf-line-strong);
+  background: var(--pf-surface-raised); color: var(--pf-ink);
+  font: 700 14px/1 var(--pf-label); letter-spacing: .08em; text-transform: uppercase;
+  cursor: pointer; text-decoration: none;
+}
+.btn:hover { border-color: var(--pf-ink); }
+.btn svg { width: 18px; height: 18px; flex: 0 0 auto; }
+.btn-primary {
+  min-height: 56px;
+  border: 0;
+  background: var(--pf-action); color: var(--pf-on-action);
+  font: 400 21px/1 var(--pf-display); letter-spacing: .01em; text-transform: none;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+}
+.btn-primary:hover { background: var(--pf-action-deep); color: var(--pf-on-action); }
+.btn-primary:focus-visible { outline: none; box-shadow: inset 0 0 0 3px var(--pf-on-action), inset 0 0 0 5px var(--pf-focus); }
+.primary-wrap { flex: 1 1 auto; display: flex; filter: drop-shadow(3px 4px 0 var(--pf-shadow-ink-color)); }
+.primary-wrap .btn-primary { flex: 1; }
+
+/* ---------- 5. The one pinned next step ---------- */
+.dock {
+  position: fixed; z-index: 10; left: 0; right: 0; bottom: 0;
+  padding: 12px var(--gutter, 12px) calc(14px + env(safe-area-inset-bottom));
+  background: color-mix(in srgb, var(--pf-surface-raised) 94%, transparent);
+  border-top: 2px solid var(--pf-type-edge);
+  box-shadow: 0 -8px 20px color-mix(in srgb, var(--pf-shadow-ink-color) 45%, transparent);
+  backdrop-filter: blur(6px);
+}
+.dock-in { max-width: 1120px; margin: 0 auto; display: flex; gap: 10px; align-items: center; }
+.dock .btn-secondary { flex: 0 0 auto; min-height: 56px; padding: 0 14px; max-width: 40%; text-align: center; line-height: 1.15; }
+
+/* ---------- Toast (prototype only: says where a tap would go) ---------- */
+.toast {
+  position: fixed; z-index: 20; left: 50%; bottom: calc(var(--dock-h, 84px) + 18px);
+  transform: translateX(-50%);
+  max-width: min(92vw, 420px);
+  padding: 10px 14px;
+  background: var(--pf-ink-panel); color: var(--pf-brass-on-ink);
+  border-left: 4px solid var(--pf-brass);
+  font-size: 14px; box-shadow: var(--pf-shadow-ink);
+}
+.toast[hidden] { display: none; }
+
+/* ---------- Desktop: the certificate gets two columns; the index tabs stand on the paper's right edge ---------- */
+.edge-index { display: none; }
+@media (min-width: 960px) {
+  .page { --gutter: 32px; --sheet-pad: 40px; padding-right: 80px; }
+  .sheet { padding: 28px var(--sheet-pad) 34px; display: grid; grid-template-columns: 300px 1fr; column-gap: 48px; }
+  .sheet > .left { grid-column: 1; grid-row: 1 / span 6; align-self: stretch; }
+  .sheet > .right { grid-column: 2; min-width: 0; }
+  .left-sticky { position: sticky; top: 24px; }
+  .hero { display: block; margin: 0; --card-w: 260px; }
+  .fcard-wrap { width: 260px; }
+  .stamp { top: 70px; right: -50px; width: 112px; height: 112px; }
+  .fact.big { display: block; }
+  .facts { padding-top: 20px; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+  .facts .vs-chip { grid-column: 1 / -1; }
+  .verdict h1 { font-size: 64px; margin-top: 8px; }
+  .story-line { font-size: 18px; }
+  .quote { margin-top: 18px; }
+  .receipt-wrap { margin: 28px 0 0; max-width: 560px; }
+  .fold-head::after { display: none; }
+  .edge-index {
+    display: block; position: absolute; top: 0; bottom: 0; left: calc(100% + 1px); width: 50px;
+  }
+  .edge-index ul { position: sticky; top: 90px; margin: 90px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+  .edge-index button {
+    writing-mode: vertical-rl;
+    width: 46px; min-height: 128px; padding: 12px 0;
+    background: var(--tab); color: var(--tab-on);
+    border: 1.5px solid var(--pf-type-edge); border-left: 0;
+    clip-path: polygon(0 0, 100% 8px, 100% calc(100% - 8px), 0 100%);
+    font: 700 14px/1 var(--pf-label); letter-spacing: .1em; text-transform: uppercase;
+    cursor: pointer;
+  }
+  .edge-index button[aria-expanded="true"] { width: 50px; box-shadow: inset 4px 0 0 var(--pf-ink); }
+  .edge-index li[data-k="replay"] { --tab: var(--pf-blue); --tab-on: var(--pf-on-blue); }
+  .edge-index li[data-k="comic"] { --tab: var(--pf-action); --tab-on: var(--pf-on-action); }
+  .edge-index li[data-k="report"] { --tab: var(--pf-brass); --tab-on: var(--pf-type-combo-on); }
+  .edge-index li[data-k="review"] { --tab: var(--pf-violet); --tab-on: var(--pf-surface-raised); }
+  .comic { grid-template-columns: repeat(4, 1fr); }
+  .panel { min-height: 200px; }
+  .panel img { height: 150px; }
+  .reel { height: 220px; }
+  .reel img { height: 200px; }
+  .dock-in { max-width: 1040px; justify-content: flex-end; padding-right: 0; }
+  .dock .primary-wrap { flex: 0 0 360px; }
+  .ir-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+}
+
+/* ---------- Motion: one entrance, no timers. Reduced motion removes all of it. ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="reduced"]) .stamp { animation: thunk .42s cubic-bezier(.2, 1.6, .4, 1) .25s both; }
+  :root:not([data-motion="reduced"]) .receipt-wrap { animation: slip .5s ease-out .45s both; }
+  :root:not([data-motion="reduced"]) .fold-body:not([hidden]) { animation: unfold .22s ease-out both; }
+}
+@keyframes thunk { from { opacity: 0; transform: rotate(-6deg) scale(1.7); } to { opacity: 1; transform: rotate(11deg) scale(1); } }
+@keyframes slip { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: none; } }
+@keyframes unfold { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+:root[data-motion="reduced"] *, :root[data-motion="reduced"] *::before { animation: none !important; transition: none !important; }
+
+/* ---------- Study bar (not part of the design; hidden with ?bare=1) ---------- */
+.study { position: fixed; z-index: 30; top: 8px; right: 8px; font: 13px/1.3 var(--pf-sans); }
+.study > button { min-height: 36px; padding: 0 10px; background: var(--pf-ink-panel); color: var(--pf-brass-on-ink); border: 0; cursor: pointer; font: 700 12px/1 var(--pf-label); letter-spacing: .1em; text-transform: uppercase; }
+.study-panel { margin-top: 4px; padding: 10px; width: 250px; background: var(--pf-surface-raised); border: 1.5px solid var(--pf-type-edge); box-shadow: var(--pf-shadow-paper); display: grid; gap: 8px; }
+.study-panel[hidden] { display: none; }
+.study-panel label { display: grid; gap: 2px; }
+.study-panel select { min-height: 36px; }
+:root[data-bare="on"] .study { display: none; }

@@ -1,0 +1,2140 @@
+[
+ {
+  "file": "win-1-ko--390-light.png",
+  "small": [],
+  "targets": [],
+  "over": false,
+  "primaryY": null,
+  "bodyScroll": null,
+  "focus": "skipBtn",
+  "errs": []
+ },
+ {
+  "file": "win-2-verdict--390-light.png",
+  "small": [
+   [
+    10,
+    "Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "Core · Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "ATK"
+   ],
+   [
+    10,
+    "DEF"
+   ],
+   [
+    10,
+    "SPD"
+   ],
+   [
+    11,
+    "Victory"
+   ]
+  ],
+  "targets": [],
+  "over": false,
+  "primaryY": null,
+  "bodyScroll": null,
+  "focus": "skipBtn",
+  "errs": []
+ },
+ {
+  "file": "win-3-rewards--390-light.png",
+  "small": [],
+  "targets": [],
+  "over": false,
+  "primaryY": null,
+  "bodyScroll": null,
+  "focus": "skipBtn",
+  "errs": []
+ },
+ {
+  "file": "win-4-summary--390-light.png",
+  "small": [
+   [
+    10,
+    "Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "Core · Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "ATK"
+   ],
+   [
+    10,
+    "DEF"
+   ],
+   [
+    10,
+    "SPD"
+   ],
+   [
+    10,
+    "Victory"
+   ]
+  ],
+  "targets": [],
+  "over": false,
+  "primaryY": 774,
+  "bodyScroll": 0,
+  "focus": "verdictH",
+  "errs": []
+ },
+ {
+  "file": "win-4-summary-reduced--390-light.png",
+  "small": [
+   [
+    10,
+    "Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "Core · Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "ATK"
+   ],
+   [
+    10,
+    "DEF"
+   ],
+   [
+    10,
+    "SPD"
+   ],
+   [
+    10,
+    "Victory"
+   ]
+  ],
+  "targets": [],
+  "over": false,
+  "primaryY": 774,
+  "bodyScroll": 0,
+  "focus": "verdictH",
+  "errs": []
+ },
+ {
+  "file": "win-4-summary--1440-light.png",
+  "small": [
+   [
+    10,
+    "Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "Core · Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "ATK"
+   ],
+   [
+    10,
+    "DEF"
+   ],
+   [
+    10,
+    "SPD"
+   ],
+   [
+    11,
+    "Victory"
+   ]
+  ],
+  "targets": [],
+  "over": false,
+  "primaryY": 703,
+  "bodyScroll": 0,
+  "focus": "verdictH",
+  "errs": []
+ },
+ {
+  "file": "loss-1-ko--390-light.png",
+  "small": [],
+  "targets": [],
+  "over": false,
+  "primaryY": null,
+  "bodyScroll": null,
+  "focus": "skipBtn",
+  "errs": []
+ },
+ {
+  "file": "loss-4-summary--390-light.png",
+  "small": [
+   [
+    10,
+    "Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "Core · Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "ATK"
+   ],
+   [
+    10,
+    "DEF"
+   ],
+   [
+    10,
+    "SPD"
+   ],
+   [
+    10,
+    "Match"
+   ]
+  ],
+  "targets": [],
+  "over": false,
+  "primaryY": 774,
+  "bodyScroll": 0,
+  "focus": "verdictH",
+  "errs": []
+ },
+ {
+  "file": "loss-4-summary--1440-light.png",
+  "small": [
+   [
+    10,
+    "Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "Core · Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "ATK"
+   ],
+   [
+    10,
+    "DEF"
+   ],
+   [
+    10,
+    "SPD"
+   ],
+   [
+    11,
+    "Match"
+   ]
+  ],
+  "targets": [],
+  "over": false,
+  "primaryY": 697,
+  "bodyScroll": 0,
+  "focus": "verdictH",
+  "errs": []
+ },
+ {
+  "file": "auto-3-rewards-split--390-light.png",
+  "small": [],
+  "targets": [],
+  "over": false,
+  "primaryY": null,
+  "bodyScroll": null,
+  "focus": "skipBtn",
+  "errs": []
+ },
+ {
+  "file": "auto-4-summary--390-light.png",
+  "small": [
+   [
+    10,
+    "Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "Core · Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "ATK"
+   ],
+   [
+    10,
+    "DEF"
+   ],
+   [
+    10,
+    "SPD"
+   ],
+   [
+    10,
+    "Victory"
+   ]
+  ],
+  "targets": [],
+  "over": false,
+  "primaryY": 774,
+  "bodyScroll": 0,
+  "focus": "verdictH",
+  "errs": []
+ },
+ {
+  "file": "auto-4-summary--1440-light.png",
+  "small": [
+   [
+    10,
+    "Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "Core · Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "ATK"
+   ],
+   [
+    10,
+    "DEF"
+   ],
+   [
+    10,
+    "SPD"
+   ],
+   [
+    11,
+    "Victory"
+   ]
+  ],
+  "targets": [],
+  "over": false,
+  "primaryY": 700,
+  "bodyScroll": 0,
+  "focus": "verdictH",
+  "errs": []
+ },
+ {
+  "file": "auto-5-payroll--390-light.png",
+  "small": [
+   [
+    10,
+    "Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "Core · Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "ATK"
+   ],
+   [
+    10,
+    "DEF"
+   ],
+   [
+    10,
+    "SPD"
+   ],
+   [
+    10,
+    "Victory"
+   ]
+  ],
+  "targets": [],
+  "over": false,
+  "primaryY": 774,
+  "bodyScroll": 0,
+  "focus": "sheetBack",
+  "errs": []
+ },
+ {
+  "file": "story-2-verdict--390-light.png",
+  "small": [
+   [
+    10,
+    "Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "Core · Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "ATK"
+   ],
+   [
+    10,
+    "DEF"
+   ],
+   [
+    10,
+    "SPD"
+   ],
+   [
+    11,
+    "Victory"
+   ]
+  ],
+  "targets": [],
+  "over": false,
+  "primaryY": null,
+  "bodyScroll": null,
+  "focus": "skipBtn",
+  "errs": []
+ },
+ {
+  "file": "story-4-summary--390-light.png",
+  "small": [
+   [
+    10,
+    "Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "Core · Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "ATK"
+   ],
+   [
+    10,
+    "DEF"
+   ],
+   [
+    10,
+    "SPD"
+   ],
+   [
+    10,
+    "Victory"
+   ]
+  ],
+  "targets": [],
+  "over": false,
+  "primaryY": 774,
+  "bodyScroll": 0,
+  "focus": "verdictH",
+  "errs": []
+ },
+ {
+  "file": "story-4-summary--1440-light.png",
+  "small": [
+   [
+    10,
+    "Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "Core · Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "ATK"
+   ],
+   [
+    10,
+    "DEF"
+   ],
+   [
+    10,
+    "SPD"
+   ],
+   [
+    11,
+    "Victory"
+   ]
+  ],
+  "targets": [],
+  "over": false,
+  "primaryY": 697,
+  "bodyScroll": 0,
+  "focus": "verdictH",
+  "errs": []
+ },
+ {
+  "file": "ladder-4-summary--390-light.png",
+  "small": [
+   [
+    10,
+    "Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "Core · Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "ATK"
+   ],
+   [
+    10,
+    "DEF"
+   ],
+   [
+    10,
+    "SPD"
+   ],
+   [
+    10,
+    "Victory"
+   ]
+  ],
+  "targets": [],
+  "over": false,
+  "primaryY": 774,
+  "bodyScroll": 0,
+  "focus": "verdictH",
+  "errs": []
+ },
+ {
+  "file": "orientation-4-summary--390-light.png",
+  "small": [
+   [
+    10,
+    "Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "Core · Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "ATK"
+   ],
+   [
+    10,
+    "DEF"
+   ],
+   [
+    10,
+    "SPD"
+   ],
+   [
+    10,
+    "Form OR-1"
+   ]
+  ],
+  "targets": [],
+  "over": false,
+  "primaryY": 774,
+  "bodyScroll": 0,
+  "focus": "verdictH",
+  "errs": []
+ },
+ {
+  "file": "orientation-4-summary--1440-light.png",
+  "small": [
+   [
+    10,
+    "Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "Core · Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "ATK"
+   ],
+   [
+    10,
+    "DEF"
+   ],
+   [
+    10,
+    "SPD"
+   ],
+   [
+    11,
+    "Form OR-1"
+   ]
+  ],
+  "targets": [],
+  "over": false,
+  "primaryY": 684,
+  "bodyScroll": 0,
+  "focus": "verdictH",
+  "errs": []
+ },
+ {
+  "file": "win-6-incident-report--390-light.png",
+  "small": [
+   [
+    10,
+    "Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "Core · Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "ATK"
+   ],
+   [
+    10,
+    "DEF"
+   ],
+   [
+    10,
+    "SPD"
+   ],
+   [
+    10,
+    "Victory"
+   ]
+  ],
+  "targets": [
+   [
+    22,
+    22,
+    ""
+   ]
+  ],
+  "over": false,
+  "primaryY": 774,
+  "bodyScroll": 0,
+  "focus": "sheetBack",
+  "errs": []
+ },
+ {
+  "file": "win-6-incident-report--1440-light.png",
+  "small": [
+   [
+    10,
+    "Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "Core · Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "ATK"
+   ],
+   [
+    10,
+    "DEF"
+   ],
+   [
+    10,
+    "SPD"
+   ],
+   [
+    11,
+    "Victory"
+   ]
+  ],
+  "targets": [
+   [
+    22,
+    22,
+    ""
+   ]
+  ],
+  "over": false,
+  "primaryY": 703,
+  "bodyScroll": 0,
+  "focus": "sheetBack",
+  "errs": []
+ },
+ {
+  "file": "win-6-incident-report-open--390-light.png",
+  "small": [
+   [
+    10,
+    "Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "Core · Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "ATK"
+   ],
+   [
+    10,
+    "DEF"
+   ],
+   [
+    10,
+    "SPD"
+   ],
+   [
+    10,
+    "Victory"
+   ]
+  ],
+  "targets": [
+   [
+    22,
+    22,
+    ""
+   ]
+  ],
+  "over": false,
+  "primaryY": 774,
+  "bodyScroll": 0,
+  "focus": "sheetBack",
+  "errs": []
+ },
+ {
+  "file": "loss-6-incident-report--390-light.png",
+  "small": [
+   [
+    10,
+    "Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "Core · Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "ATK"
+   ],
+   [
+    10,
+    "DEF"
+   ],
+   [
+    10,
+    "SPD"
+   ],
+   [
+    10,
+    "Match"
+   ]
+  ],
+  "targets": [
+   [
+    22,
+    22,
+    ""
+   ]
+  ],
+  "over": false,
+  "primaryY": 774,
+  "bodyScroll": 0,
+  "focus": "sheetBack",
+  "errs": []
+ },
+ {
+  "file": "win-6-incident-report-tables--390-light.png",
+  "small": [
+   [
+    10,
+    "Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "Core · Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "ATK"
+   ],
+   [
+    10,
+    "DEF"
+   ],
+   [
+    10,
+    "SPD"
+   ],
+   [
+    10,
+    "Victory"
+   ]
+  ],
+  "targets": [
+   [
+    22,
+    22,
+    ""
+   ]
+  ],
+  "over": false,
+  "primaryY": 774,
+  "bodyScroll": 0,
+  "focus": "sheetBack",
+  "errs": []
+ },
+ {
+  "file": "loss-7-sensei--390-light.png",
+  "small": [
+   [
+    10,
+    "Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "Core · Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "ATK"
+   ],
+   [
+    10,
+    "DEF"
+   ],
+   [
+    10,
+    "SPD"
+   ],
+   [
+    10,
+    "Match"
+   ]
+  ],
+  "targets": [],
+  "over": false,
+  "primaryY": 774,
+  "bodyScroll": 0,
+  "focus": "sheetBack",
+  "errs": []
+ },
+ {
+  "file": "win-7-comic--390-light.png",
+  "small": [
+   [
+    10,
+    "Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "Core · Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "ATK"
+   ],
+   [
+    10,
+    "DEF"
+   ],
+   [
+    10,
+    "SPD"
+   ],
+   [
+    10,
+    "Victory"
+   ]
+  ],
+  "targets": [],
+  "over": false,
+  "primaryY": 774,
+  "bodyScroll": 0,
+  "focus": "sheetBack",
+  "errs": []
+ },
+ {
+  "file": "win-5-payroll-levelup--390-light.png",
+  "small": [
+   [
+    10,
+    "Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "Core · Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "ATK"
+   ],
+   [
+    10,
+    "DEF"
+   ],
+   [
+    10,
+    "SPD"
+   ],
+   [
+    10,
+    "Victory"
+   ]
+  ],
+  "targets": [],
+  "over": false,
+  "primaryY": 774,
+  "bodyScroll": 0,
+  "focus": "sheetBack",
+  "errs": []
+ },
+ {
+  "file": "win-1-ko-desk--1440-light.png",
+  "small": [],
+  "targets": [],
+  "over": false,
+  "primaryY": null,
+  "bodyScroll": null,
+  "focus": "skipBtn",
+  "errs": []
+ },
+ {
+  "file": "win-1-ko--390-dark.png",
+  "small": [],
+  "targets": [],
+  "over": false,
+  "primaryY": null,
+  "bodyScroll": null,
+  "focus": "skipBtn",
+  "errs": []
+ },
+ {
+  "file": "win-2-verdict--390-dark.png",
+  "small": [
+   [
+    10,
+    "Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "Core · Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "ATK"
+   ],
+   [
+    10,
+    "DEF"
+   ],
+   [
+    10,
+    "SPD"
+   ],
+   [
+    11,
+    "Victory"
+   ]
+  ],
+  "targets": [],
+  "over": false,
+  "primaryY": null,
+  "bodyScroll": null,
+  "focus": "skipBtn",
+  "errs": []
+ },
+ {
+  "file": "win-3-rewards--390-dark.png",
+  "small": [],
+  "targets": [],
+  "over": false,
+  "primaryY": null,
+  "bodyScroll": null,
+  "focus": "skipBtn",
+  "errs": []
+ },
+ {
+  "file": "win-4-summary--390-dark.png",
+  "small": [
+   [
+    10,
+    "Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "Core · Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "ATK"
+   ],
+   [
+    10,
+    "DEF"
+   ],
+   [
+    10,
+    "SPD"
+   ],
+   [
+    10,
+    "Victory"
+   ]
+  ],
+  "targets": [],
+  "over": false,
+  "primaryY": 774,
+  "bodyScroll": 0,
+  "focus": "verdictH",
+  "errs": []
+ },
+ {
+  "file": "win-4-summary-reduced--390-dark.png",
+  "small": [
+   [
+    10,
+    "Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "Core · Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "ATK"
+   ],
+   [
+    10,
+    "DEF"
+   ],
+   [
+    10,
+    "SPD"
+   ],
+   [
+    10,
+    "Victory"
+   ]
+  ],
+  "targets": [],
+  "over": false,
+  "primaryY": 774,
+  "bodyScroll": 0,
+  "focus": "verdictH",
+  "errs": []
+ },
+ {
+  "file": "win-4-summary--1440-dark.png",
+  "small": [
+   [
+    10,
+    "Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "Core · Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "ATK"
+   ],
+   [
+    10,
+    "DEF"
+   ],
+   [
+    10,
+    "SPD"
+   ],
+   [
+    11,
+    "Victory"
+   ]
+  ],
+  "targets": [],
+  "over": false,
+  "primaryY": 703,
+  "bodyScroll": 0,
+  "focus": "verdictH",
+  "errs": []
+ },
+ {
+  "file": "loss-1-ko--390-dark.png",
+  "small": [],
+  "targets": [],
+  "over": false,
+  "primaryY": null,
+  "bodyScroll": null,
+  "focus": "skipBtn",
+  "errs": []
+ },
+ {
+  "file": "loss-4-summary--390-dark.png",
+  "small": [
+   [
+    10,
+    "Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "Core · Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "ATK"
+   ],
+   [
+    10,
+    "DEF"
+   ],
+   [
+    10,
+    "SPD"
+   ],
+   [
+    10,
+    "Match"
+   ]
+  ],
+  "targets": [],
+  "over": false,
+  "primaryY": 774,
+  "bodyScroll": 0,
+  "focus": "verdictH",
+  "errs": []
+ },
+ {
+  "file": "loss-4-summary--1440-dark.png",
+  "small": [
+   [
+    10,
+    "Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "Core · Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "ATK"
+   ],
+   [
+    10,
+    "DEF"
+   ],
+   [
+    10,
+    "SPD"
+   ],
+   [
+    11,
+    "Match"
+   ]
+  ],
+  "targets": [],
+  "over": false,
+  "primaryY": 697,
+  "bodyScroll": 0,
+  "focus": "verdictH",
+  "errs": []
+ },
+ {
+  "file": "auto-3-rewards-split--390-dark.png",
+  "small": [],
+  "targets": [],
+  "over": false,
+  "primaryY": null,
+  "bodyScroll": null,
+  "focus": "skipBtn",
+  "errs": []
+ },
+ {
+  "file": "auto-4-summary--390-dark.png",
+  "small": [
+   [
+    10,
+    "Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "Core · Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "ATK"
+   ],
+   [
+    10,
+    "DEF"
+   ],
+   [
+    10,
+    "SPD"
+   ],
+   [
+    10,
+    "Victory"
+   ]
+  ],
+  "targets": [],
+  "over": false,
+  "primaryY": 774,
+  "bodyScroll": 0,
+  "focus": "verdictH",
+  "errs": []
+ },
+ {
+  "file": "auto-4-summary--1440-dark.png",
+  "small": [
+   [
+    10,
+    "Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "Core · Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "ATK"
+   ],
+   [
+    10,
+    "DEF"
+   ],
+   [
+    10,
+    "SPD"
+   ],
+   [
+    11,
+    "Victory"
+   ]
+  ],
+  "targets": [],
+  "over": false,
+  "primaryY": 700,
+  "bodyScroll": 0,
+  "focus": "verdictH",
+  "errs": []
+ },
+ {
+  "file": "auto-5-payroll--390-dark.png",
+  "small": [
+   [
+    10,
+    "Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "Core · Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "ATK"
+   ],
+   [
+    10,
+    "DEF"
+   ],
+   [
+    10,
+    "SPD"
+   ],
+   [
+    10,
+    "Victory"
+   ]
+  ],
+  "targets": [],
+  "over": false,
+  "primaryY": 774,
+  "bodyScroll": 0,
+  "focus": "sheetBack",
+  "errs": []
+ },
+ {
+  "file": "story-2-verdict--390-dark.png",
+  "small": [
+   [
+    10,
+    "Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "Core · Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "ATK"
+   ],
+   [
+    10,
+    "DEF"
+   ],
+   [
+    10,
+    "SPD"
+   ],
+   [
+    11,
+    "Victory"
+   ]
+  ],
+  "targets": [],
+  "over": false,
+  "primaryY": null,
+  "bodyScroll": null,
+  "focus": "skipBtn",
+  "errs": []
+ },
+ {
+  "file": "story-4-summary--390-dark.png",
+  "small": [
+   [
+    10,
+    "Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "Core · Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "ATK"
+   ],
+   [
+    10,
+    "DEF"
+   ],
+   [
+    10,
+    "SPD"
+   ],
+   [
+    10,
+    "Victory"
+   ]
+  ],
+  "targets": [],
+  "over": false,
+  "primaryY": 774,
+  "bodyScroll": 0,
+  "focus": "verdictH",
+  "errs": []
+ },
+ {
+  "file": "story-4-summary--1440-dark.png",
+  "small": [
+   [
+    10,
+    "Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "Core · Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "ATK"
+   ],
+   [
+    10,
+    "DEF"
+   ],
+   [
+    10,
+    "SPD"
+   ],
+   [
+    11,
+    "Victory"
+   ]
+  ],
+  "targets": [],
+  "over": false,
+  "primaryY": 697,
+  "bodyScroll": 0,
+  "focus": "verdictH",
+  "errs": []
+ },
+ {
+  "file": "ladder-4-summary--390-dark.png",
+  "small": [
+   [
+    10,
+    "Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "Core · Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "ATK"
+   ],
+   [
+    10,
+    "DEF"
+   ],
+   [
+    10,
+    "SPD"
+   ],
+   [
+    10,
+    "Victory"
+   ]
+  ],
+  "targets": [],
+  "over": false,
+  "primaryY": 774,
+  "bodyScroll": 0,
+  "focus": "verdictH",
+  "errs": []
+ },
+ {
+  "file": "orientation-4-summary--390-dark.png",
+  "small": [
+   [
+    10,
+    "Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "Core · Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "ATK"
+   ],
+   [
+    10,
+    "DEF"
+   ],
+   [
+    10,
+    "SPD"
+   ],
+   [
+    10,
+    "Form OR-1"
+   ]
+  ],
+  "targets": [],
+  "over": false,
+  "primaryY": 774,
+  "bodyScroll": 0,
+  "focus": "verdictH",
+  "errs": []
+ },
+ {
+  "file": "orientation-4-summary--1440-dark.png",
+  "small": [
+   [
+    10,
+    "Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "Core · Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "ATK"
+   ],
+   [
+    10,
+    "DEF"
+   ],
+   [
+    10,
+    "SPD"
+   ],
+   [
+    11,
+    "Form OR-1"
+   ]
+  ],
+  "targets": [],
+  "over": false,
+  "primaryY": 684,
+  "bodyScroll": 0,
+  "focus": "verdictH",
+  "errs": []
+ },
+ {
+  "file": "win-6-incident-report--390-dark.png",
+  "small": [
+   [
+    10,
+    "Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "Core · Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "ATK"
+   ],
+   [
+    10,
+    "DEF"
+   ],
+   [
+    10,
+    "SPD"
+   ],
+   [
+    10,
+    "Victory"
+   ]
+  ],
+  "targets": [
+   [
+    22,
+    22,
+    ""
+   ]
+  ],
+  "over": false,
+  "primaryY": 774,
+  "bodyScroll": 0,
+  "focus": "sheetBack",
+  "errs": []
+ },
+ {
+  "file": "win-6-incident-report--1440-dark.png",
+  "small": [
+   [
+    10,
+    "Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "Core · Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "ATK"
+   ],
+   [
+    10,
+    "DEF"
+   ],
+   [
+    10,
+    "SPD"
+   ],
+   [
+    11,
+    "Victory"
+   ]
+  ],
+  "targets": [
+   [
+    22,
+    22,
+    ""
+   ]
+  ],
+  "over": false,
+  "primaryY": 703,
+  "bodyScroll": 0,
+  "focus": "sheetBack",
+  "errs": []
+ },
+ {
+  "file": "win-6-incident-report-open--390-dark.png",
+  "small": [
+   [
+    10,
+    "Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "Core · Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "ATK"
+   ],
+   [
+    10,
+    "DEF"
+   ],
+   [
+    10,
+    "SPD"
+   ],
+   [
+    10,
+    "Victory"
+   ]
+  ],
+  "targets": [
+   [
+    22,
+    22,
+    ""
+   ]
+  ],
+  "over": false,
+  "primaryY": 774,
+  "bodyScroll": 0,
+  "focus": "sheetBack",
+  "errs": []
+ },
+ {
+  "file": "loss-6-incident-report--390-dark.png",
+  "small": [
+   [
+    10,
+    "Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "Core · Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "ATK"
+   ],
+   [
+    10,
+    "DEF"
+   ],
+   [
+    10,
+    "SPD"
+   ],
+   [
+    10,
+    "Match"
+   ]
+  ],
+  "targets": [
+   [
+    22,
+    22,
+    ""
+   ]
+  ],
+  "over": false,
+  "primaryY": 774,
+  "bodyScroll": 0,
+  "focus": "sheetBack",
+  "errs": []
+ },
+ {
+  "file": "win-6-incident-report-tables--390-dark.png",
+  "small": [
+   [
+    10,
+    "Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "Core · Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "ATK"
+   ],
+   [
+    10,
+    "DEF"
+   ],
+   [
+    10,
+    "SPD"
+   ],
+   [
+    10,
+    "Victory"
+   ]
+  ],
+  "targets": [
+   [
+    22,
+    22,
+    ""
+   ]
+  ],
+  "over": false,
+  "primaryY": 774,
+  "bodyScroll": 0,
+  "focus": "sheetBack",
+  "errs": []
+ },
+ {
+  "file": "loss-7-sensei--390-dark.png",
+  "small": [
+   [
+    10,
+    "Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "Core · Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "ATK"
+   ],
+   [
+    10,
+    "DEF"
+   ],
+   [
+    10,
+    "SPD"
+   ],
+   [
+    10,
+    "Match"
+   ]
+  ],
+  "targets": [],
+  "over": false,
+  "primaryY": 774,
+  "bodyScroll": 0,
+  "focus": "sheetBack",
+  "errs": []
+ },
+ {
+  "file": "win-7-comic--390-dark.png",
+  "small": [
+   [
+    10,
+    "Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "Core · Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "ATK"
+   ],
+   [
+    10,
+    "DEF"
+   ],
+   [
+    10,
+    "SPD"
+   ],
+   [
+    10,
+    "Victory"
+   ]
+  ],
+  "targets": [],
+  "over": false,
+  "primaryY": 774,
+  "bodyScroll": 0,
+  "focus": "sheetBack",
+  "errs": []
+ },
+ {
+  "file": "win-5-payroll-levelup--390-dark.png",
+  "small": [
+   [
+    10,
+    "Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "Core · Fighter"
+   ],
+   [
+    10,
+    "HP"
+   ],
+   [
+    10,
+    "ATK"
+   ],
+   [
+    10,
+    "DEF"
+   ],
+   [
+    10,
+    "SPD"
+   ],
+   [
+    10,
+    "Victory"
+   ]
+  ],
+  "targets": [],
+  "over": false,
+  "primaryY": 774,
+  "bodyScroll": 0,
+  "focus": "sheetBack",
+  "errs": []
+ },
+ {
+  "file": "win-1-ko-desk--1440-dark.png",
+  "small": [],
+  "targets": [],
+  "over": false,
+  "primaryY": null,
+  "bodyScroll": null,
+  "focus": "skipBtn",
+  "errs": []
+ }
+]

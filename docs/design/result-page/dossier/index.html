@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Dossier: result study</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- Study controls: not part of the design. Hidden with ?bare=1 (used for screenshots). -->
+<nav class="study" aria-label="Prototype states">
+  <span class="study-title">Dossier study</span>
+  <div class="study-group" id="study-states"></div>
+  <div class="study-group">
+    <button type="button" data-open="report">Open Incident Report</button>
+    <button type="button" data-open="payroll">Open payroll</button>
+    <button type="button" id="study-theme">Theme</button>
+    <button type="button" id="study-notes">Notes</button>
+  </div>
+</nav>
+
+<div class="backdrop" aria-hidden="true"></div>
+
+<main class="dossier" id="dossier" aria-labelledby="ds-h1">
+  <header class="ds-top">
+    <p class="crumb"><span class="crumb-mode" id="ds-mode"></span><span class="crumb-detail" id="ds-detail"></span></p>
+    <p class="case-no" id="ds-case"></p>
+  </header>
+
+  <section class="hero">
+    <div class="fcard-host" id="ds-card"></div>
+    <div class="verdict">
+      <h1 id="ds-h1" tabindex="-1"></h1>
+      <p class="sub" id="ds-sub"></p>
+      <p class="vs" id="ds-vs"></p>
+    </div>
+  </section>
+
+  <figure class="banter" id="ds-banter">
+    <blockquote id="ds-banter-text"></blockquote>
+    <figcaption id="ds-banter-by"></figcaption>
+  </figure>
+
+  <section class="numbers" aria-labelledby="ds-numbers-h">
+    <h2 class="sr-only" id="ds-numbers-h">How it went</h2>
+    <dl id="ds-numbers"></dl>
+  </section>
+
+  <button type="button" class="slip" id="ds-slip" aria-haspopup="dialog" aria-controls="payroll"></button>
+
+  <button type="button" class="folder" id="ds-folder" aria-haspopup="dialog" aria-controls="report">
+    <span class="folder-tab">Incident Report</span>
+    <span class="folder-body">
+      <span class="folder-kicker" id="ds-folder-kicker">What decided it</span>
+      <span class="folder-teaser" id="ds-teaser"></span>
+    </span>
+    <span class="folder-open" aria-hidden="true">Open <svg viewBox="0 0 16 16" width="16" height="16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </button>
+
+  <div class="dock" id="ds-dock"></div>
+</main>
+
+<dialog class="sheet sheet-report" id="report" aria-labelledby="ir-h">
+  <div class="sheet-inner">
+    <header class="sheet-head">
+      <div>
+        <p class="sheet-eyebrow">Incident Report <span id="ir-code"></span></p>
+        <h2 id="ir-h">What decided it</h2>
+      </div>
+      <button type="button" class="close" data-close aria-label="Close the Incident Report"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    </header>
+    <div class="sheet-scroll">
+      <p class="lede" id="ir-decided"></p>
+
+      <section class="ir-sec" aria-labelledby="ir-turn-h">
+        <h3 id="ir-turn-h">Turning points</h3>
+        <ol class="turns" id="ir-turns"></ol>
+      </section>
+
+      <section class="ir-sec" aria-labelledby="ir-hp-h">
+        <div class="sec-head">
+          <h3 id="ir-hp-h">HP after each round</h3>
+          <button type="button" class="link-btn" id="ir-table-toggle" aria-expanded="false" aria-controls="ir-table">Show as a table</button>
+        </div>
+        <div class="chart" id="ir-chart"></div>
+        <p class="legend" id="ir-legend"></p>
+        <div class="table-wrap" id="ir-table" hidden></div>
+      </section>
+
+      <section class="ir-sec" aria-labelledby="ir-best-h">
+        <h3 id="ir-best-h">Best card</h3>
+        <div class="best" id="ir-best"></div>
+      </section>
+
+      <section class="ir-sec" aria-labelledby="ir-tape-h">
+        <h3 id="ir-tape-h">Tale of the tape</h3>
+        <div class="tape" id="ir-tape"></div>
+      </section>
+
+      <section class="ir-sec" aria-labelledby="ir-sensei-h" id="ir-sensei-sec">
+        <h3 id="ir-sensei-h">Sensei's Review</h3>
+        <ul class="sensei" id="ir-sensei"></ul>
+      </section>
+    </div>
+    <footer class="sheet-foot">
+      <button type="button" class="btn btn-primary" data-toast="Prototype: the Instant Replay reel opens here. Closing it comes back to this report.">Watch the replay</button>
+      <button type="button" class="btn btn-ghost" data-toast="Replay link copied.">Copy link</button>
+    </footer>
+  </div>
+</dialog>
+
+<dialog class="sheet sheet-payroll" id="payroll" aria-labelledby="pf-h">
+  <div class="sheet-inner">
+    <header class="sheet-head">
+      <div>
+        <p class="sheet-eyebrow">Department payroll</p>
+        <h2 id="pf-h"></h2>
+      </div>
+      <button type="button" class="close" data-close aria-label="Close the payroll"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    </header>
+    <div class="sheet-scroll" id="pf-body"></div>
+    <footer class="sheet-foot">
+      <button type="button" class="btn btn-primary" data-close>Done</button>
+    </footer>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

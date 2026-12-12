@@ -1,0 +1,1014 @@
+[
+ {
+  "file": "win-result--390-light.jpg",
+  "docH": 844,
+  "hScroll": false,
+  "primaryY": 776,
+  "primaries": [
+   "Rematch"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [
+   ""
+  ],
+  "tilesBottom": 747,
+  "dockTop": 765,
+  "focus": "verdict",
+  "errs": []
+ },
+ {
+  "file": "win-result--390-dark.jpg",
+  "docH": 844,
+  "hScroll": false,
+  "primaryY": 776,
+  "primaries": [
+   "Rematch"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [
+   ""
+  ],
+  "tilesBottom": 747,
+  "dockTop": 765,
+  "focus": "verdict",
+  "errs": []
+ },
+ {
+  "file": "win-result--1440-light.jpg",
+  "docH": 900,
+  "hScroll": false,
+  "primaryY": 714,
+  "primaries": [
+   "Rematch"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [],
+  "tilesBottom": 660,
+  "dockTop": 697,
+  "focus": "verdict",
+  "errs": []
+ },
+ {
+  "file": "win-result--1440-dark.jpg",
+  "docH": 900,
+  "hScroll": false,
+  "primaryY": 714,
+  "primaries": [
+   "Rematch"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [],
+  "tilesBottom": 660,
+  "dockTop": 697,
+  "focus": "verdict",
+  "errs": []
+ },
+ {
+  "file": "loss-result--390-light.jpg",
+  "docH": 844,
+  "hScroll": false,
+  "primaryY": 776,
+  "primaries": [
+   "Rematch"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [],
+  "tilesBottom": 723,
+  "dockTop": 765,
+  "focus": "verdict",
+  "errs": []
+ },
+ {
+  "file": "loss-result--390-dark.jpg",
+  "docH": 844,
+  "hScroll": false,
+  "primaryY": 776,
+  "primaries": [
+   "Rematch"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [],
+  "tilesBottom": 723,
+  "dockTop": 765,
+  "focus": "verdict",
+  "errs": []
+ },
+ {
+  "file": "loss-result--1440-light.jpg",
+  "docH": 900,
+  "hScroll": false,
+  "primaryY": 714,
+  "primaries": [
+   "Rematch"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [],
+  "tilesBottom": 659,
+  "dockTop": 697,
+  "focus": "verdict",
+  "errs": []
+ },
+ {
+  "file": "loss-result--1440-dark.jpg",
+  "docH": 900,
+  "hScroll": false,
+  "primaryY": 714,
+  "primaries": [
+   "Rematch"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [],
+  "tilesBottom": 659,
+  "dockTop": 697,
+  "focus": "verdict",
+  "errs": []
+ },
+ {
+  "file": "auto-result--390-light.jpg",
+  "docH": 844,
+  "hScroll": false,
+  "primaryY": 776,
+  "primaries": [
+   "Rematch"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [
+   ""
+  ],
+  "tilesBottom": 732,
+  "dockTop": 765,
+  "focus": "verdict",
+  "errs": []
+ },
+ {
+  "file": "auto-result--390-dark.jpg",
+  "docH": 844,
+  "hScroll": false,
+  "primaryY": 776,
+  "primaries": [
+   "Rematch"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [
+   ""
+  ],
+  "tilesBottom": 732,
+  "dockTop": 765,
+  "focus": "verdict",
+  "errs": []
+ },
+ {
+  "file": "auto-result--1440-light.jpg",
+  "docH": 900,
+  "hScroll": false,
+  "primaryY": 714,
+  "primaries": [
+   "Rematch"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [],
+  "tilesBottom": 668,
+  "dockTop": 697,
+  "focus": "verdict",
+  "errs": []
+ },
+ {
+  "file": "auto-result--1440-dark.jpg",
+  "docH": 900,
+  "hScroll": false,
+  "primaryY": 714,
+  "primaries": [
+   "Rematch"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [],
+  "tilesBottom": 668,
+  "dockTop": 697,
+  "focus": "verdict",
+  "errs": []
+ },
+ {
+  "file": "story-result--390-light.jpg",
+  "docH": 844,
+  "hScroll": false,
+  "primaryY": 776,
+  "primaries": [
+   "Back to the board →"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [],
+  "tilesBottom": 723,
+  "dockTop": 765,
+  "focus": "verdict",
+  "errs": []
+ },
+ {
+  "file": "story-result--390-dark.jpg",
+  "docH": 844,
+  "hScroll": false,
+  "primaryY": 776,
+  "primaries": [
+   "Back to the board →"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [],
+  "tilesBottom": 723,
+  "dockTop": 765,
+  "focus": "verdict",
+  "errs": []
+ },
+ {
+  "file": "story-result--1440-light.jpg",
+  "docH": 900,
+  "hScroll": false,
+  "primaryY": 714,
+  "primaries": [
+   "Back to the board →"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [],
+  "tilesBottom": 654,
+  "dockTop": 697,
+  "focus": "verdict",
+  "errs": []
+ },
+ {
+  "file": "story-result--1440-dark.jpg",
+  "docH": 900,
+  "hScroll": false,
+  "primaryY": 714,
+  "primaries": [
+   "Back to the board →"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [],
+  "tilesBottom": 654,
+  "dockTop": 697,
+  "focus": "verdict",
+  "errs": []
+ },
+ {
+  "file": "ladder-result--390-light.jpg",
+  "docH": 844,
+  "hScroll": false,
+  "primaryY": 776,
+  "primaries": [
+   "Back to the run →"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [],
+  "tilesBottom": 723,
+  "dockTop": 765,
+  "focus": "verdict",
+  "errs": []
+ },
+ {
+  "file": "ladder-result--390-dark.jpg",
+  "docH": 844,
+  "hScroll": false,
+  "primaryY": 776,
+  "primaries": [
+   "Back to the run →"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [],
+  "tilesBottom": 723,
+  "dockTop": 765,
+  "focus": "verdict",
+  "errs": []
+ },
+ {
+  "file": "ladder-result--1440-light.jpg",
+  "docH": 900,
+  "hScroll": false,
+  "primaryY": 714,
+  "primaries": [
+   "Back to the run →"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [],
+  "tilesBottom": 642,
+  "dockTop": 697,
+  "focus": "verdict",
+  "errs": []
+ },
+ {
+  "file": "ladder-result--1440-dark.jpg",
+  "docH": 900,
+  "hScroll": false,
+  "primaryY": 714,
+  "primaries": [
+   "Back to the run →"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [],
+  "tilesBottom": 642,
+  "dockTop": 697,
+  "focus": "verdict",
+  "errs": []
+ },
+ {
+  "file": "orientation-result--390-light.jpg",
+  "docH": 844,
+  "hScroll": false,
+  "primaryY": 776,
+  "primaries": [
+   "Play a real match →"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [],
+  "tilesBottom": 703,
+  "dockTop": 765,
+  "focus": "verdict",
+  "errs": []
+ },
+ {
+  "file": "orientation-result--390-dark.jpg",
+  "docH": 844,
+  "hScroll": false,
+  "primaryY": 776,
+  "primaries": [
+   "Play a real match →"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [],
+  "tilesBottom": 703,
+  "dockTop": 765,
+  "focus": "verdict",
+  "errs": []
+ },
+ {
+  "file": "orientation-result--1440-light.jpg",
+  "docH": 900,
+  "hScroll": false,
+  "primaryY": 714,
+  "primaries": [
+   "Play a real match →"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [],
+  "tilesBottom": 654,
+  "dockTop": 697,
+  "focus": "verdict",
+  "errs": []
+ },
+ {
+  "file": "orientation-result--1440-dark.jpg",
+  "docH": 900,
+  "hScroll": false,
+  "primaryY": 714,
+  "primaries": [
+   "Play a real match →"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [],
+  "tilesBottom": 654,
+  "dockTop": 697,
+  "focus": "verdict",
+  "errs": []
+ },
+ {
+  "file": "win-result--360-light.jpg",
+  "docH": 780,
+  "hScroll": false,
+  "primaryY": 712,
+  "primaries": [
+   "Rematch"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [
+   "",
+   ""
+  ],
+  "tilesBottom": 638,
+  "dockTop": 701,
+  "focus": "verdict",
+  "errs": []
+ },
+ {
+  "file": "win-result--360-dark.jpg",
+  "docH": 780,
+  "hScroll": false,
+  "primaryY": 712,
+  "primaries": [
+   "Rematch"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [
+   "",
+   ""
+  ],
+  "tilesBottom": 638,
+  "dockTop": 701,
+  "focus": "verdict",
+  "errs": []
+ },
+ {
+  "file": "orientation-result--360-light.jpg",
+  "docH": 780,
+  "hScroll": false,
+  "primaryY": 712,
+  "primaries": [
+   "Play a real match →"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [],
+  "tilesBottom": 598,
+  "dockTop": 701,
+  "focus": "verdict",
+  "errs": []
+ },
+ {
+  "file": "orientation-result--360-dark.jpg",
+  "docH": 780,
+  "hScroll": false,
+  "primaryY": 712,
+  "primaries": [
+   "Play a real match →"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [],
+  "tilesBottom": 598,
+  "dockTop": 701,
+  "focus": "verdict",
+  "errs": []
+ },
+ {
+  "file": "loss-result--360-light.jpg",
+  "docH": 780,
+  "hScroll": false,
+  "primaryY": 712,
+  "primaries": [
+   "Rematch"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [
+   ""
+  ],
+  "tilesBottom": 658,
+  "dockTop": 701,
+  "focus": "verdict",
+  "errs": []
+ },
+ {
+  "file": "loss-result--360-dark.jpg",
+  "docH": 780,
+  "hScroll": false,
+  "primaryY": 712,
+  "primaries": [
+   "Rematch"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [
+   ""
+  ],
+  "tilesBottom": 658,
+  "dockTop": 701,
+  "focus": "verdict",
+  "errs": []
+ },
+ {
+  "file": "win-ko--390-light.jpg",
+  "docH": 844,
+  "hScroll": false,
+  "primaryY": null,
+  "primaries": [],
+  "small": [],
+  "targets": [],
+  "stampHits": [],
+  "tilesBottom": null,
+  "dockTop": null,
+  "focus": "koSkip",
+  "errs": []
+ },
+ {
+  "file": "win-ko--390-dark.jpg",
+  "docH": 844,
+  "hScroll": false,
+  "primaryY": null,
+  "primaries": [],
+  "small": [],
+  "targets": [],
+  "stampHits": [],
+  "tilesBottom": null,
+  "dockTop": null,
+  "focus": "koSkip",
+  "errs": []
+ },
+ {
+  "file": "win-ko--1440-light.jpg",
+  "docH": 900,
+  "hScroll": false,
+  "primaryY": null,
+  "primaries": [],
+  "small": [],
+  "targets": [],
+  "stampHits": [],
+  "tilesBottom": null,
+  "dockTop": null,
+  "focus": "koSkip",
+  "errs": []
+ },
+ {
+  "file": "win-ko--1440-dark.jpg",
+  "docH": 900,
+  "hScroll": false,
+  "primaryY": null,
+  "primaries": [],
+  "small": [],
+  "targets": [],
+  "stampHits": [],
+  "tilesBottom": null,
+  "dockTop": null,
+  "focus": "koSkip",
+  "errs": []
+ },
+ {
+  "file": "loss-ko--390-light.jpg",
+  "docH": 844,
+  "hScroll": false,
+  "primaryY": null,
+  "primaries": [],
+  "small": [],
+  "targets": [],
+  "stampHits": [],
+  "tilesBottom": null,
+  "dockTop": null,
+  "focus": "koSkip",
+  "errs": []
+ },
+ {
+  "file": "loss-ko--390-dark.jpg",
+  "docH": 844,
+  "hScroll": false,
+  "primaryY": null,
+  "primaries": [],
+  "small": [],
+  "targets": [],
+  "stampHits": [],
+  "tilesBottom": null,
+  "dockTop": null,
+  "focus": "koSkip",
+  "errs": []
+ },
+ {
+  "file": "orientation-ko--390-dark.jpg",
+  "docH": 844,
+  "hScroll": false,
+  "primaryY": null,
+  "primaries": [],
+  "small": [],
+  "targets": [],
+  "stampHits": [],
+  "tilesBottom": null,
+  "dockTop": null,
+  "focus": "koSkip",
+  "errs": []
+ },
+ {
+  "file": "win-incident-report--390-light.jpg",
+  "docH": 844,
+  "hScroll": false,
+  "primaryY": 776,
+  "primaries": [
+   "Watch the replay ▶"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [
+   ""
+  ],
+  "tilesBottom": 747,
+  "dockTop": 765,
+  "focus": "sheetBack",
+  "errs": []
+ },
+ {
+  "file": "win-incident-report--390-dark.jpg",
+  "docH": 844,
+  "hScroll": false,
+  "primaryY": 776,
+  "primaries": [
+   "Watch the replay ▶"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [
+   ""
+  ],
+  "tilesBottom": 747,
+  "dockTop": 765,
+  "focus": "sheetBack",
+  "errs": []
+ },
+ {
+  "file": "win-incident-report--1440-light.jpg",
+  "docH": 900,
+  "hScroll": false,
+  "primaryY": 714,
+  "primaries": [
+   "Watch the replay ▶"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [],
+  "tilesBottom": 660,
+  "dockTop": 697,
+  "focus": "sheetBack",
+  "errs": []
+ },
+ {
+  "file": "win-incident-report--1440-dark.jpg",
+  "docH": 900,
+  "hScroll": false,
+  "primaryY": 714,
+  "primaries": [
+   "Watch the replay ▶"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [],
+  "tilesBottom": 660,
+  "dockTop": 697,
+  "focus": "sheetBack",
+  "errs": []
+ },
+ {
+  "file": "loss-incident-report--390-light.jpg",
+  "docH": 844,
+  "hScroll": false,
+  "primaryY": 776,
+  "primaries": [
+   "Watch the replay ▶"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [],
+  "tilesBottom": 723,
+  "dockTop": 765,
+  "focus": "sheetBack",
+  "errs": []
+ },
+ {
+  "file": "loss-incident-report--390-dark.jpg",
+  "docH": 844,
+  "hScroll": false,
+  "primaryY": 776,
+  "primaries": [
+   "Watch the replay ▶"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [],
+  "tilesBottom": 723,
+  "dockTop": 765,
+  "focus": "sheetBack",
+  "errs": []
+ },
+ {
+  "file": "win-incident-report-tables--390-light.jpg",
+  "docH": 844,
+  "hScroll": false,
+  "primaryY": 776,
+  "primaries": [
+   "Watch the replay ▶"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [
+   ""
+  ],
+  "tilesBottom": 747,
+  "dockTop": 765,
+  "focus": "sheetBack",
+  "errs": []
+ },
+ {
+  "file": "auto-incident-report-more--390-dark.jpg",
+  "docH": 844,
+  "hScroll": false,
+  "primaryY": 776,
+  "primaries": [
+   "Watch the replay ▶"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [
+   ""
+  ],
+  "tilesBottom": 732,
+  "dockTop": 765,
+  "focus": "sheetBack",
+  "errs": []
+ },
+ {
+  "file": "win-payroll-levelup--390-light.jpg",
+  "docH": 844,
+  "hScroll": false,
+  "primaryY": 776,
+  "primaries": [
+   "Done"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [
+   ""
+  ],
+  "tilesBottom": 747,
+  "dockTop": 765,
+  "focus": "sheetBack",
+  "errs": []
+ },
+ {
+  "file": "win-payroll-levelup--390-dark.jpg",
+  "docH": 844,
+  "hScroll": false,
+  "primaryY": 776,
+  "primaries": [
+   "Done"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [
+   ""
+  ],
+  "tilesBottom": 747,
+  "dockTop": 765,
+  "focus": "sheetBack",
+  "errs": []
+ },
+ {
+  "file": "auto-payroll-split--390-light.jpg",
+  "docH": 844,
+  "hScroll": false,
+  "primaryY": 776,
+  "primaries": [
+   "Done"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [
+   ""
+  ],
+  "tilesBottom": 732,
+  "dockTop": 765,
+  "focus": "sheetBack",
+  "errs": []
+ },
+ {
+  "file": "auto-payroll-split--390-dark.jpg",
+  "docH": 844,
+  "hScroll": false,
+  "primaryY": 776,
+  "primaries": [
+   "Done"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [
+   ""
+  ],
+  "tilesBottom": 732,
+  "dockTop": 765,
+  "focus": "sheetBack",
+  "errs": []
+ },
+ {
+  "file": "orientation-payroll--390-dark.jpg",
+  "docH": 844,
+  "hScroll": false,
+  "primaryY": 776,
+  "primaries": [
+   "Done"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [],
+  "tilesBottom": 703,
+  "dockTop": 765,
+  "focus": "sheetBack",
+  "errs": []
+ },
+ {
+  "file": "win-comic--390-light.jpg",
+  "docH": 844,
+  "hScroll": false,
+  "primaryY": 776,
+  "primaries": [
+   "Done"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [
+   ""
+  ],
+  "tilesBottom": 747,
+  "dockTop": 765,
+  "focus": "sheetBack",
+  "errs": []
+ },
+ {
+  "file": "win-comic--390-dark.jpg",
+  "docH": 844,
+  "hScroll": false,
+  "primaryY": 776,
+  "primaries": [
+   "Done"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [
+   ""
+  ],
+  "tilesBottom": 747,
+  "dockTop": 765,
+  "focus": "sheetBack",
+  "errs": []
+ },
+ {
+  "file": "loss-sensei--390-light.jpg",
+  "docH": 844,
+  "hScroll": false,
+  "primaryY": 776,
+  "primaries": [
+   "Done"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [],
+  "tilesBottom": 723,
+  "dockTop": 765,
+  "focus": "sheetBack",
+  "errs": []
+ },
+ {
+  "file": "loss-sensei--390-dark.jpg",
+  "docH": 844,
+  "hScroll": false,
+  "primaryY": 776,
+  "primaries": [
+   "Done"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [],
+  "tilesBottom": 723,
+  "dockTop": 765,
+  "focus": "sheetBack",
+  "errs": []
+ },
+ {
+  "file": "win-result-reduced--390-light.jpg",
+  "docH": 844,
+  "hScroll": false,
+  "primaryY": 776,
+  "primaries": [
+   "Rematch"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [
+   ""
+  ],
+  "tilesBottom": 747,
+  "dockTop": 765,
+  "focus": "verdict",
+  "errs": []
+ },
+ {
+  "file": "win-result-reduced--390-dark.jpg",
+  "docH": 844,
+  "hScroll": false,
+  "primaryY": 776,
+  "primaries": [
+   "Rematch"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [
+   ""
+  ],
+  "tilesBottom": 747,
+  "dockTop": 765,
+  "focus": "verdict",
+  "errs": []
+ },
+ {
+  "file": "auto-result-from-popup--390-dark.jpg",
+  "docH": 844,
+  "hScroll": false,
+  "primaryY": 776,
+  "primaries": [
+   "Rematch"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [
+   ""
+  ],
+  "tilesBottom": 732,
+  "dockTop": 765,
+  "focus": "verdict",
+  "errs": []
+ },
+ {
+  "file": "win-result-notes--390-light.jpg",
+  "docH": 844,
+  "hScroll": false,
+  "primaryY": 776,
+  "primaries": [
+   "Rematch"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [
+   ""
+  ],
+  "tilesBottom": 747,
+  "dockTop": 765,
+  "focus": "verdict",
+  "errs": []
+ },
+ {
+  "file": "win-result-notes--1440-light.jpg",
+  "docH": 900,
+  "hScroll": false,
+  "primaryY": 714,
+  "primaries": [
+   "Rematch"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [],
+  "tilesBottom": 660,
+  "dockTop": 697,
+  "focus": "verdict",
+  "errs": []
+ },
+ {
+  "file": "win-result-focus-primary--390-dark.jpg",
+  "docH": 844,
+  "hScroll": false,
+  "primaryY": 776,
+  "primaries": [
+   "Rematch"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [
+   ""
+  ],
+  "tilesBottom": 747,
+  "dockTop": 765,
+  "focus": "primaryBtn",
+  "errs": []
+ },
+ {
+  "file": "win-result-focus-folder--390-light.jpg",
+  "docH": 844,
+  "hScroll": false,
+  "primaryY": 776,
+  "primaries": [
+   "Rematch"
+  ],
+  "small": [],
+  "targets": [],
+  "stampHits": [
+   ""
+  ],
+  "tilesBottom": 747,
+  "dockTop": 765,
+  "focus": "folderBtn",
+  "errs": []
+ }
+]

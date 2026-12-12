@@ -1,0 +1,213 @@
+// Sample matches for the Dossier prototype. Every value here is what the real result already knows
+// (match log, payroll, Sensei's Review); nothing new has to be computed by the engine.
+// Fighter stats are the real Character data (content/cards.json); attack names, powers and zones are real
+// Second Printing cards (content/editions/second-printing/cards.json).
+
+const DUCKTAPE = { name: "Sensei Ducktape", art: "art/sensei-ducktape.webp", belt: "Brown Belt", level: 3, hp: 25, atk: 2, def: 4, speed: 3, power: "Patch Job" };
+
+window.DOSSIER = {
+  win: {
+    mode: "Quick Duel", modeDetail: "Core test", outcome: "won", by: "hand",
+    headline: "You won.",
+    sub: "K.O. in round 7. Crash Test Dummy hit the floor at 0 HP.",
+    you: { ...DUCKTAPE, hpLeft: 12 },
+    them: { name: "Crash Test Dummy", art: "art/crash-test-dummy.webp", hpLeft: 0, hp: 25 },
+    banter: { text: "Every concussion advances the literature. Mine, mostly.", by: "Crash Test Dummy" },
+    numbers: [
+      { value: "12", unit: "/25", label: "HP left", note: "you took 13" },
+      { value: "25", label: "Damage dealt", note: "they did 13" },
+      { value: "7", label: "Rounds", note: "your usual is 9" },
+      { value: "4", label: "Hits blocked", note: "they blocked 2" },
+    ],
+    pay: { merit: 145, lines: [["Match won · Certified ×1", 100], ["First win of the day", 30], ["Belt promotions ×3", 15]], extras: ["+1 Booster Ticket", "+1 Ticket Stub"], level: { name: "Clearance 2", now: 45, next: 500, gained: 145 }, split: null,
+      levelUp: { name: "Clearance Level 2", unlocks: ["Card Library · the Second Printing shelf", "Collection · Foil Sheets in the Supply Cabinet"], bonus: "+1 Booster Ticket · +1 Foil Sheet" } },
+    teaser: "Round 4 turned it: your Out-of-Office Back Kick went Low while they guarded High.",
+    primary: { label: "Rematch", hint: "Same fighters, same deck" },
+    secondary: [{ label: "Back to setup" }],
+    report: {
+      code: "IR-7 · 0412",
+      decided: "Round 4. Your Out-of-Office Back Kick went Low for 6 while Crash Test Dummy guarded High. You led for the rest of the match.",
+      turning: [
+        { round: 2, text: "Crash Test Dummy opened with Redundancy Axe Kick: 3 to you.", delta: "−3 you", who: "them" },
+        { round: 4, text: "Out-of-Office Back Kick, Low, past a High guard: 6 to them.", delta: "−6 them", who: "you", key: true },
+        { round: 7, text: "Follow-up Memo, Mid, for the last 3. K.O.", delta: "K.O.", who: "you" },
+      ],
+      hp: { you: [25, 25, 22, 20, 20, 16, 14, 12], them: [25, 22, 19, 15, 9, 6, 3, 0], turn: 4 },
+      best: { name: "Out-of-Office Back Kick", family: "attack", power: 3, word: "POWER", zone: "LOW", line: "11 damage in 3 plays. Two of them went past a guard.", art: "art/sensei-ducktape.webp" },
+      tape: [["Damage dealt", 25, 13], ["Hits landed", 9, 5], ["Hits blocked", 4, 2], ["Cards bought", 5, 4]],
+      sensei: [
+        { kind: "praise", text: "You read their High guard twice and went Low both times. Keep doing that." },
+        { kind: "note", text: "Round 6: you held 2 Focus at the end of your turn. Spend it or bank it on purpose." },
+      ],
+    },
+  },
+
+  loss: {
+    mode: "Quick Duel", modeDetail: "Core test", outcome: "lost", by: "hand",
+    headline: "Knocked out.",
+    sub: "Blurred Monk won in round 9. You got him down to 4 HP.",
+    you: { ...DUCKTAPE, hpLeft: 0 },
+    them: { name: "Blurred Monk", art: "art/blurred-monk.webp", hpLeft: 4, hp: 25 },
+    banter: { text: "Every witness agrees I was probably standing over there.", by: "Blurred Monk" },
+    numbers: [
+      { value: "4", unit: "/25", label: "Their HP left", note: "one good hit away" },
+      { value: "21", label: "Damage dealt", note: "they did 25" },
+      { value: "9", label: "Rounds", note: "your longest this week" },
+      { value: "1", label: "Hits blocked", note: "they blocked 5" },
+    ],
+    pay: { merit: 40, lines: [["Showing up · Certified ×1", 25], ["Belt promotions ×1", 15]], extras: [], level: { name: "Clearance 2", now: 250, next: 500, gained: 40 }, split: null },
+    teaser: "Sensei: you guarded High 5 times. Blurred Monk went Low on 4 of them.",
+    teaserIsSensei: true,
+    primary: { label: "Rematch", hint: "Same fighters, same deck" },
+    secondary: [{ label: "Back to setup" }],
+    report: {
+      code: "IR-7 · 0413",
+      decided: "Round 6. You guarded High; Blurred Monk's Margin Cutter went Low for 5. From there you were always one hit behind.",
+      turning: [
+        { round: 3, text: "Redundancy Axe Kick, High, landed clean: 5 to them.", delta: "−5 them", who: "you" },
+        { round: 6, text: "Margin Cutter, Low, under your High guard: 5 to you.", delta: "−5 you", who: "them", key: true },
+        { round: 9, text: "Swivel-Chair Side Kick finished it. K.O.", delta: "K.O.", who: "them" },
+      ],
+      hp: { you: [25, 22, 20, 18, 15, 13, 8, 6, 3, 0], them: [25, 23, 21, 16, 13, 11, 9, 7, 4, 4], turn: 6 },
+      best: { name: "Redundancy Axe Kick", family: "attack", power: 3, word: "POWER", zone: "HIGH", line: "9 damage in 2 plays. Your best card this match.", art: "art/sensei-ducktape.webp" },
+      tape: [["Damage dealt", 21, 25], ["Hits landed", 7, 9], ["Hits blocked", 1, 5], ["Cards bought", 4, 5]],
+      sensei: [
+        { kind: "note", text: "You guarded High 5 times. Blurred Monk went Low on 4 of them. Mix your guard." },
+        { kind: "note", text: "Rounds 7 and 8: you bought nothing with 4 Focus in hand." },
+        { kind: "praise", text: "Your Axe Kick timing in round 3 was spot on." },
+      ],
+    },
+  },
+
+  auto: {
+    mode: "Quick Duel", modeDetail: "Auto played it", outcome: "won", by: "auto",
+    headline: "You won.",
+    sub: "Auto played all 11 turns. Blurred Monk went down in round 11.",
+    you: { ...DUCKTAPE, hpLeft: 8 },
+    them: { name: "Blurred Monk", art: "art/blurred-monk.webp", hpLeft: 0, hp: 25 },
+    banter: { text: "I fixed the symptoms. Auto fixed the rest.", by: "Sensei Ducktape" },
+    numbers: [
+      { value: "8", unit: "/25", label: "HP left", note: "you took 17" },
+      { value: "25", label: "Damage dealt", note: "they did 17" },
+      { value: "11", label: "Rounds", note: "Auto plays it safe" },
+      { value: "6", label: "Hits blocked", note: "they blocked 3" },
+    ],
+    pay: {
+      merit: 38, lines: [["Match won · Certified ×1", 50], ["Auto played 11 of 11 turns: 75%", -12]], extras: [],
+      level: { name: "Clearance 2", now: 214, next: 500, gained: 4 },
+      split: { level: 4, only: 34, timesheet: "Timesheet: 38 of 750 Merit today" },
+    },
+    teaser: "Round 8 turned it: Auto blocked Mid twice in a row and countered for 5.",
+    primary: { label: "Rematch", hint: "Play this one yourself for full level credit" },
+    secondary: [{ label: "Back to setup" }],
+    report: {
+      code: "IR-7 · 0414",
+      decided: "Round 8. Auto blocked two Mid attacks in a row and countered with Service-Desk Knee for 5. Blurred Monk never caught up.",
+      turning: [
+        { round: 5, text: "Blurred Monk's Notarized Palm, High, landed: 4 to you.", delta: "−4 you", who: "them" },
+        { round: 8, text: "Two Mid blocks, then Service-Desk Knee: 5 to them.", delta: "−5 them", who: "you", key: true },
+        { round: 11, text: "Final Notice Knee for the last 2. K.O.", delta: "K.O.", who: "you" },
+      ],
+      hp: { you: [25, 23, 23, 20, 18, 14, 13, 12, 12, 10, 8, 8], them: [25, 24, 22, 20, 18, 16, 14, 13, 8, 5, 2, 0], turn: 8 },
+      best: { name: "Service-Desk Knee", family: "attack", power: 3, word: "POWER", zone: "MID", line: "10 damage in 3 plays, all after a block.", art: "art/sensei-ducktape.webp" },
+      tape: [["Damage dealt", 25, 17], ["Hits landed", 9, 7], ["Hits blocked", 6, 3], ["Cards bought", 6, 6]],
+      sensei: [],
+    },
+  },
+
+  story: {
+    mode: "Story", modeDetail: "Finding 1 of 3", outcome: "won", by: "hand",
+    headline: "Bout won.",
+    sub: "The Rebooter is down in round 6. The copier's warning light is still on.",
+    you: { ...DUCKTAPE, hpLeft: 14 },
+    them: { name: "The Rebooter", art: "art/the-rebooter.webp", hpLeft: 0, hp: 25 },
+    banter: { text: "No tape. For once.", by: "Sensei Ducktape" },
+    numbers: [
+      { value: "14", unit: "/25", label: "HP left", note: "you took 11" },
+      { value: "25", label: "Damage dealt", note: "they did 11" },
+      { value: "6", label: "Rounds", note: "the board waits" },
+      { value: "1", unit: "/3", label: "Findings filed", note: "2 left on this board" },
+    ],
+    pay: { merit: 60, lines: [["Story bout won", 60]], extras: ["Finding 1 filed"], level: { name: "Clearance 2", now: 310, next: 500, gained: 60 }, split: null },
+    teaser: "Round 3 turned it: Service-Desk Knee went Mid while The Rebooter rebooted.",
+    primary: { label: "Back to the board", arrow: true, hint: "Finding 2 · The Consent Checklist is open" },
+    secondary: [{ label: "Read the comic" }],
+    report: {
+      code: "IR-7 · S-030-1",
+      decided: "Round 3. Service-Desk Knee went Mid for 5 while The Rebooter spent its turn rebooting. It never got back above you.",
+      turning: [
+        { round: 1, text: "The Rebooter opened with a Priority Stamp: 2 to you.", delta: "−2 you", who: "them" },
+        { round: 3, text: "Service-Desk Knee, Mid, during the reboot: 5 to them.", delta: "−5 them", who: "you", key: true },
+        { round: 6, text: "Follow-up Memo for the last 3. K.O.", delta: "K.O.", who: "you" },
+      ],
+      hp: { you: [25, 23, 21, 21, 18, 16, 14], them: [25, 22, 19, 14, 9, 3, 0], turn: 3 },
+      best: { name: "Service-Desk Knee", family: "attack", power: 3, word: "POWER", zone: "MID", line: "10 damage in 2 plays.", art: "art/sensei-ducktape.webp" },
+      tape: [["Damage dealt", 25, 11], ["Hits landed", 8, 4], ["Hits blocked", 3, 1], ["Cards bought", 4, 3]],
+      sensei: [{ kind: "praise", text: "You attacked during the reboot. That is the whole trick to this fighter." }],
+    },
+  },
+
+  orientation: {
+    mode: "Orientation Day", modeDetail: "Your first match", outcome: "won", by: "hand", stamp: "ORIENTED",
+    headline: "You're oriented.",
+    sub: "First match, first K.O. The Orientation Dummy went down in round 3.",
+    you: { ...DUCKTAPE, belt: "White Belt", level: 1, hpLeft: 25 },
+    them: { name: "Orientation Dummy", art: "art/dummy.webp", hpLeft: 0, hp: 8 },
+    banter: { text: "First win. Try not to tape it to your forehead.", by: "Sensei Ducktape" },
+    numbers: [
+      { value: "25", unit: "/25", label: "HP left", note: "not a scratch" },
+      { value: "8", label: "Damage dealt", note: "all of it" },
+      { value: "3", label: "Rounds", note: "the tour's pace" },
+      { value: "1", label: "Card bought", note: "Certified Palm Stamp" },
+    ],
+    pay: { merit: 100, lines: [["Certificate of Orientation (one time)", 100]], extras: ["Certificate of Orientation filed"], level: { name: "Clearance 1", now: 100, next: 200, gained: 100 }, split: null },
+    teaser: "Round 2 turned it: Basic Shin Kick went Low for 3, exactly as the tour said.",
+    primary: { label: "Play a Quick Duel", arrow: true, hint: "Pick any fighter. No tour this time." },
+    secondary: [{ label: "Browse the cards" }],
+    report: {
+      code: "IR-7 · OR-1",
+      decided: "Round 2. Basic Shin Kick went Low for 3 and the Dummy has no Defense cards. Then you bought Certified Palm Stamp and finished it.",
+      turning: [
+        { round: 1, text: "You played your first card: 2 to the Dummy.", delta: "−2 them", who: "you" },
+        { round: 2, text: "Basic Shin Kick, Low: 3 to the Dummy.", delta: "−3 them", who: "you", key: true },
+        { round: 3, text: "Certified Palm Stamp for the last 3. K.O.", delta: "K.O.", who: "you" },
+      ],
+      hp: { you: [25, 25, 25, 25], them: [8, 6, 3, 0], turn: 2 },
+      best: { name: "Basic Shin Kick", family: "attack", power: 3, word: "POWER", zone: "LOW", line: "3 damage, 1 play. The first card you learned.", art: "art/sensei-ducktape.webp" },
+      tape: [["Damage dealt", 8, 0], ["Hits landed", 3, 0], ["Hits blocked", 0, 0], ["Cards bought", 1, 0]],
+      sensei: [{ kind: "praise", text: "You bought a card the turn you could afford it. Good habit." }],
+    },
+  },
+
+  ladder: {
+    mode: "Corporate Ladder", modeDetail: "The Mailroom · stop 3 of 8", outcome: "won", by: "hand",
+    headline: "Stop cleared.",
+    sub: "Blurred Monk is down in round 8. Your 9 HP carries to the next stop.",
+    you: { ...DUCKTAPE, hpLeft: 9 },
+    them: { name: "Blurred Monk", art: "art/blurred-monk.webp", hpLeft: 0, hp: 25 },
+    banter: { text: "Every witness agrees I was probably standing over there.", by: "Blurred Monk" },
+    numbers: [
+      { value: "9", unit: "/25", label: "HP carried", note: "to stop 4" },
+      { value: "25", label: "Damage dealt", note: "they did 16" },
+      { value: "8", label: "Rounds", note: "" },
+      { value: "+1", label: "Card for the run", note: "pick it on the path" },
+    ],
+    pay: { merit: 70, lines: [["Ladder stop cleared", 70]], extras: [], level: { name: "Clearance 2", now: 320, next: 500, gained: 70 }, split: null },
+    teaser: "Round 5 turned it: two blocks in a row, then Margin Cutter Low for 4.",
+    primary: { label: "Back to the run", arrow: true, hint: "Stop 4 · The Copy Room" },
+    secondary: [],
+    report: {
+      code: "IR-7 · L-03",
+      decided: "Round 5. You blocked twice, then Margin Cutter went Low for 4. You stayed ahead from there.",
+      turning: [
+        { round: 2, text: "Blurred Monk's Out of Focus cut your Axe Kick to 2.", delta: "−2 them", who: "them" },
+        { round: 5, text: "Two blocks, then Margin Cutter, Low: 4 to them.", delta: "−4 them", who: "you", key: true },
+        { round: 8, text: "Follow-up Memo for the last 3. K.O.", delta: "K.O.", who: "you" },
+      ],
+      hp: { you: [25, 23, 21, 19, 17, 15, 13, 11, 9], them: [25, 22, 20, 17, 15, 11, 8, 3, 0], turn: 5 },
+      best: { name: "Margin Cutter", family: "attack", power: 2, word: "POWER", zone: "LOW", line: "8 damage in 3 plays.", art: "art/sensei-ducktape.webp" },
+      tape: [["Damage dealt", 25, 16], ["Hits landed", 9, 6], ["Hits blocked", 4, 3], ["Cards bought", 5, 5]],
+      sensei: [],
+    },
+  },
+};

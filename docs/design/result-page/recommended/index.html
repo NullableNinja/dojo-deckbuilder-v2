@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Match result, recommended</title>
+<script>
+  // Theme before first paint: ?theme=, else the OS setting. The real app sets data-theme the same way.
+  (function () {
+    var q = new URLSearchParams(location.search).get("theme");
+    var dark = q ? q === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+  })();
+</script>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- The live mat the result arrives over: a still, dimmed stand-in drawn from the board tokens. -->
+  <div class="mat-behind" aria-hidden="true"><span></span></div>
+
+  <!-- The one K.O. beat. Visual only; the live region says the same in words. -->
+  <section class="ko" id="ko" aria-label="Knockout" hidden>
+    <button type="button" class="ko-skip" id="koSkip">Skip <span aria-hidden="true">»</span></button>
+    <div class="ko-stage" id="koStage">
+      <div class="ko-floor" aria-hidden="true"></div>
+      <img class="ko-winner" id="koWinner" alt="">
+      <img class="ko-loser" id="koLoser" alt="">
+      <span class="ko-word" aria-hidden="true">K.O.!</span>
+      <span class="ko-tape" id="koTape"></span>
+      <span class="ko-hint" aria-hidden="true">Tap to see the result</span>
+    </div>
+  </section>
+
+  <!-- The result: one settled sheet. Nothing opens over it by itself. -->
+  <main class="result" id="result" aria-labelledby="verdict" hidden>
+    <article class="sheet-paper">
+      <header class="r-top">
+        <p class="r-mode" id="rMode"></p>
+        <p class="r-case" id="rCase"></p>
+      </header>
+
+      <div class="r-grid">
+        <div class="r-headline">
+          <h1 id="verdict" tabindex="-1"></h1>
+          <p class="r-story" id="rStory"></p>
+        </div>
+
+        <section class="r-hero" aria-label="Your fighter">
+          <div class="card-host" id="cardHost"></div>
+          <div class="r-facts">
+            <dl class="hp-left" id="hpLeft"></dl>
+            <p class="vs" id="vsLine"></p>
+          </div>
+        </section>
+
+        <div class="r-side">
+          <figure class="r-quote" id="rQuote"></figure>
+
+          <button type="button" class="folder" id="folderBtn" data-open="ir" aria-describedby="folderText">
+            <span class="folder-tab">Incident Report</span>
+            <span class="folder-body">
+              <span class="folder-label">What decided it</span>
+              <span class="folder-text" id="folderText"></span>
+            </span>
+            <span class="folder-open">Open <span aria-hidden="true">›</span></span>
+          </button>
+
+          <button type="button" class="receipt" id="receiptBtn" data-open="pay"></button>
+
+          <nav class="r-tiles" id="rTiles" aria-label="More from this match"></nav>
+        </div>
+      </div>
+
+      <footer class="dock" id="dock"></footer>
+    </article>
+  </main>
+
+  <!-- One sheet at a time, opened only by the player. Native dialog: focus trap, Escape, focus returns to the opener. -->
+  <dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
+    <header class="sheet-head">
+      <button type="button" class="sheet-back" id="sheetBack"><span aria-hidden="true">‹</span> Result</button>
+      <div class="sheet-titles"><p class="sheet-eyebrow" id="sheetEyebrow"></p><h2 id="sheetTitle"></h2></div>
+    </header>
+    <div class="sheet-body" id="sheetBody"></div>
+    <footer class="sheet-foot" id="sheetFoot"></footer>
+  </dialog>
+
+  <p class="sr-only" aria-live="polite" id="live"></p>
+  <p class="toast" role="status" id="toast" hidden></p>
+
+  <!-- Study controls (not part of the design). -->
+  <aside class="study" id="study">
+    <button type="button" class="study-toggle" id="studyToggle" aria-expanded="false" aria-controls="studyPanel">Study</button>
+    <div class="study-panel" id="studyPanel" hidden>
+      <label>Result <select id="vSel"></select></label>
+      <label>Theme <select id="tSel"><option value="light">Light</option><option value="dark">Dark</option></select></label>
+      <label class="study-check"><input type="checkbox" id="rmChk"> Reduced motion</label>
+      <label class="study-check"><input type="checkbox" id="popChk"> Arrived from the Auto pop-up</label>
+      <label class="study-check"><input type="checkbox" id="notesChk"> Mark the card placeholder</label>
+      <button type="button" id="restart">Play the K.O. again</button>
+    </div>
+  </aside>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.5" height="6" fill="currentColor"/></pattern>
+    </defs>
+  </svg>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
