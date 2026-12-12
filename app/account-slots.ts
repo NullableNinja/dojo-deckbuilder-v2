@@ -104,7 +104,8 @@ function switchPlayers(from: string, to: string) {
 /**
  * Who the records in use belong to when no owner was written down: the account `cloud-sync-v1` last noted (signing
  * out keeps that note), or, for a device that synced under an older build, "someone": signed in before, account
- * unknown. Null only for a browser that was never signed in.
+ * unknown. Null only for a browser that was never signed in. `cloud-sync-v1` is this device's own bookkeeping, never
+ * in a save file (app/save-manifest.ts), so a save loaded from another browser never makes this one look signed in.
  */
 function lastAccountNoted(): { account: string | null } | null {
   try {
