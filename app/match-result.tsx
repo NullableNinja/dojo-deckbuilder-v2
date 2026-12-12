@@ -65,6 +65,8 @@ export type MatchResultProps = {
   verdict?: ReactNode;
   /** House-rule notes (Durability, a Care Package). */
   notes?: ReactNode;
+  /** Auto played the player's side from the first bell (the Corporate Ladder's auto-battle, which has no person seat). */
+  autoPlayed?: boolean;
   /** Watch the bout back as the bout reel, when it can be. */
   onWatch?: () => void;
   onRematch: () => void;
@@ -101,13 +103,13 @@ export function MatchResult(props: MatchResultProps) {
   return <ResultSheetPage {...props} human={human} sheet={flow.sheet} onOpen={(sheet) => dispatch({ type: "open", sheet })} onClose={() => dispatch({ type: "close" })} />;
 }
 
-function ResultSheetPage({ game, session, human, saved, filed, friendly = false, story, matchId, banterMode, personnelId, reportable, reviewable, still, motion, verdict, notes, onWatch, onRematch, onExit, sheet, onOpen, onClose }: MatchResultProps & { sheet: ResultSheet | null; onOpen: (sheet: ResultSheet) => void; onClose: () => void }) {
+function ResultSheetPage({ game, session, human, saved, filed, friendly = false, story, matchId, banterMode, personnelId, reportable, reviewable, still, motion, verdict, notes, autoPlayed = false, onWatch, onRematch, onExit, sheet, onOpen, onClose }: MatchResultProps & { sheet: ResultSheet | null; onOpen: (sheet: ResultSheet) => void; onClose: () => void }) {
   const kind = session.setup.event?.kind;
   const won = game.winner === human;
   const me = game.players[human];
   const them = game.players.find((seat) => seat.id !== human && (won ? true : seat.id === game.winner)) ?? game.players.find((seat) => seat.id !== human)!;
   const split = session.turnSplit(human);
-  const allAuto = split.turns > 0 && split.autoTurns >= split.turns;
+  const allAuto = autoPlayed || (split.turns > 0 && split.autoTurns >= split.turns);
   const report = useMemo(() => (reportable && saved ? incidentReport(saved, human) : null), [reportable, saved, human]);
   const code = useReplayArchive(reportable ? saved : null, report);
   const review = useMemo(() => (reviewable && reportable && saved && !allAuto ? senseiReview(saved, human) : null), [reviewable, reportable, saved, human, allAuto]);

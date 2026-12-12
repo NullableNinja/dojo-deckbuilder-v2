@@ -9,7 +9,12 @@ import cardsJson from "./data/cards.json";
 import { artistUrl, facingProps, fighterIllustrationUrl } from "./card-art";
 import { CharacterCard } from "./character-card";
 import { careerStore, economy, matchIdFor, type Payroll } from "./career";
-import { ForgeFiveReceipt, PayrollReceipt } from "./career-payroll";
+import { PayrollReceipt } from "./career-payroll";
+import { cardMotionDisabled } from "./card-motion";
+import type { EngineSession } from "./engine-session";
+import { koStory } from "./ko-story.ts";
+import { MatchResult } from "./match-result";
+import { LeadOn } from "./result-primary";
 import { recordForgeMatch, type ForgeMatchRecord } from "./forge-ledger-record";
 import { useFaceOffBanter } from "./banter-runtime";
 import { fighterShortName, ownedFighters } from "./fighter-roster";
@@ -17,7 +22,6 @@ import { matchEdition, matchTable } from "./match-edition";
 import { opponentHpWords } from "./spare-uniform";
 import { boutSetup, canAfford, eliteReward, runCardName, runEdition, chooseIncident, currentStop, endingFor, incidentFor, isFight, rerollOffers, rerollsLeft, flavorFor, floorsCleared, FLOORS, INFIRMARY_HEAL, newRun, offersFor, passStop, readFieldTest, recordBout, references, runForgeFive, STOPS, takeOffer, writeFieldTest, type FieldBest, type FieldRun } from "./field-test";
 import { currentForgeFive } from "./forge-five";
-import type { BoutStory } from "./field-test-story";
 import { autoBattle, type Reel } from "./ladder-bout";
 import { BoutReelDialog } from "./bout-reel-dialog";
 import type { ArtCard } from "./card-art";
@@ -62,7 +66,8 @@ const readWatch = () => { try { return saveStorage.getItem(WATCH_KEY) !== "off";
 const writeWatch = (on: boolean) => { try { saveStorage.setItem(WATCH_KEY, on ? "on" : "off"); } catch { /* a per-browser convenience only */ } };
 
 /** An auto-battled bout, already filed: what happened, the story, and what it paid. */
-type Report = { won: boolean; hpAfter: number; opponentHpAfter: number; rounds: number; boss: boolean; opponentId: string; story: BoutStory; payroll: Payroll | null; forge: ForgeMatchRecord; outcome: "advanced" | "spare" | "over" | "lost" };
+/** An auto-battled bout, filed: its finished session (the result page reads the match from it), pay and what comes next. */
+type Report = { session: EngineSession; watched: boolean; payroll: Payroll | null; forge: ForgeMatchRecord; outcome: "advanced" | "spare" | "over" | "lost" };
 
 function Kit({ run }: { run: FieldRun }) {
   const forge = run.forge?.specs.length ? [{ term: "Forge Five", text: `Forge Five on this run: ${run.forge.specs.length} (${run.forge.specs.map((spec) => spec.name).join(", ")}), in every bout's Market` }] : [];
@@ -159,31 +164,20 @@ function FieldOffers({ run, kind, compact, onSave }: { run: FieldRun; kind: "boo
   </>;
 }
 
-/** The story of an auto-battled bout and its payroll. */
-function BoutReport({ report, fighterId, onContinue }: { report: Report; fighterId: string; onContinue: () => void }) {
-  const headingRef = useRef<HTMLHeadingElement>(null);
-  // The report replaces the bout: bring its heading into view and focus, so the story starts where you are looking.
-  useEffect(() => {
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.motion === "reduced";
-    headingRef.current?.scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" });
-    headingRef.current?.focus({ preventScroll: true });
-  }, []);
-  const next = report.outcome === "spare" ? "Change into the Spare Uniform" : report.outcome === "over" || report.outcome === "lost" ? "See the run report" : "Continue";
-  const art = portrait(fighterId);
-  return <div className={`field-report ${report.won ? "is-won" : "is-lost"}`}>
-    <header className="field-report-lead">
-      <div><span className="field-stamp">{report.won ? "Bout won" : "Bout lost"}</span>
-        <h2 ref={headingRef} tabIndex={-1} className="field-report-title">{report.won ? `${shortName(report.opponentId)} is down${report.boss ? ": the floor is cleared" : ""}.` : `${shortName(report.opponentId)} wins this one.`}</h2>
-      </div>
-      {art && <img src={art} alt="" {...facingProps(art)} />}
-    </header>
-    <ol className="field-story">{report.story.beats.map((beat, index) => <li key={index} className={`is-${beat.kind}`}>{beat.round !== null && <span className="field-story-round">Round {beat.round}</span>}{beat.text}</li>)}</ol>
-    {report.story.quotes.length > 0 && <ul className="field-talk field-talk--after" aria-label="After the bell">{report.story.quotes.map((quote) => <li key={quote.speakerId} className={quote.won ? "is-you" : "is-them"}><img src={portrait(quote.speakerId)} alt="" {...facingProps(portrait(quote.speakerId))} /><p><b>{shortName(quote.speakerId)}</b>{quote.text}</p></li>)}</ul>}
-    <p className="field-report-summary">{report.won ? `Won in ${report.rounds} rounds with ${report.hpAfter} HP left.` : report.outcome === "spare" ? `Knocked out in round ${report.rounds}. You packed a Spare Uniform: you're back up at half HP, and they're still hurt (${Math.max(1, report.opponentHpAfter)} HP left).` : `Knocked out in round ${report.rounds}.`} The bout is filed in your fighter's Personnel File.</p>
-    <PayrollReceipt payroll={report.payroll} startDelay={250} />
-    <ForgeFiveReceipt record={report.forge} />
-    <button type="button" className="button primary field-continue pf-pinned-cta" onClick={onContinue}>{next} <span aria-hidden="true">→</span></button>
-  </div>;
+/**
+ * An auto-battled bout's result: the same result page as a bout fought on the mat (app/match-result.tsx), with the
+ * Auto tape on the fighter, the Incident Report and the payroll as sheets, and one way on, back to the run. The K.O.
+ * beat plays unless the bout reel already showed the ending (docs/design/result-page/plan.md M7).
+ */
+function BoutReport({ report, onContinue }: { report: Report; onContinue: () => void }) {
+  const { session, outcome } = report;
+  const saved = useMemo(() => session.save(), [session]);
+  const story = useMemo(() => koStory(session.game), [session]);
+  const next = outcome === "spare" ? "Change into the Spare Uniform" : outcome === "over" || outcome === "lost" ? "See the run report" : "Back to the run";
+  return <MatchResult game={session.game} session={session} human={0} saved={saved} filed={{ resultId: matchIdFor(session.setup), payroll: report.payroll, forge: report.forge }}
+    story={story} matchId={matchIdFor(session.setup)} banterMode="match" personnelId="" reportable reviewable={false} autoPlayed
+    arrivedFinished={report.watched} still={cardMotionDisabled()} verdict={<LeadOn label={next} onPress={onContinue} />}
+    onRematch={onContinue} onExit={onContinue} />;
 }
 
 /** A finished run: its ending, what it achieved, the fighter's record, and the commendation it filed. */
@@ -282,7 +276,7 @@ export function FieldTestPage() {
         const forge = recordForgeMatch(bout.session, { auto: true });
         save(next);
         setReel(watch ? bout.reel : null);
-        setReport({ won: bout.won, hpAfter: bout.hpAfter, opponentHpAfter: bout.opponentHpAfter, rounds: bout.rounds, boss: stop.kind === "boss", opponentId: bout.setup.opponentId, story: bout.story, payroll, forge, outcome: next.status === "won" ? "over" : next.status === "lost" ? "lost" : bout.won ? "advanced" : "spare" });
+        setReport({ session: bout.session, watched: watch, payroll, forge, outcome: next.status === "won" ? "over" : next.status === "lost" ? "lost" : bout.won ? "advanced" : "spare" });
         setAutoError(false);
       } catch (error) { console.error("Corporate Ladder auto-battle", error); setAutoError(true); }
       finally { setBattling(false); }
@@ -317,7 +311,7 @@ export function FieldTestPage() {
         {chain.reel && <BoutReelDialog beats={chain.reel.beats} start={chain.reel.start} place={chain.reel.place} cardName={runCardName(run ?? {})} fighters={[reelFighter(chain.reel, 0), reelFighter(chain.reel, 1)]} eyebrow={`Auto-continue · ${chain.reel.place}`} finishLabel="Carry on" fastStart closeAfterMs={1400} onClose={chain.reelDone}
           ticker={<ChainTicker compact entries={logBeforeReel(run.orderLog ?? [])} view={chain.view} handBack={chain.handBack} onStop={chain.stopNow} onHandBack={chain.toggleHandBack} />} />}
         {reel && <><p className="field-flavor">The bout is under way…</p><BoutReelDialog beats={reel.beats} start={reel.start} place={reel.place} cardName={runCardName(run ?? {})} fighters={[reelFighter(reel, 0), reelFighter(reel, 1)]} onClose={() => setReel(null)} /></>}
-        {report && !reel && <BoutReport report={report} fighterId={run.fighterId} onContinue={() => setReport(null)} />}
+        {report && !reel && <BoutReport report={report} onContinue={() => setReport(null)} />}
         {!report && run.status !== "active" && <RunReport run={run} best={saved.best} commendation={commendation} onNew={() => { setCommendation(null); save(null); }} onRunItBack={runItBack} />}
         {!report && !chain.running && run.status === "active" && stop && <>
           {stop.index === 0 ? <FloorBriefing floorIndex={stop.floor} compact={compact} /> : !compact && <span className="eyebrow">{FLOORS[stop.floor].name} · Floor {stop.floor + 1} of {FLOORS.length}</span>}
