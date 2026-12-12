@@ -124,6 +124,39 @@ World Change sets, that locations exist, and that ids are unique. Random events 
   tab on that character in that scene.
 - **Hand-off:** `arc.next` (above) plays the next lead's switch scene and files the stamp.
 
+## Seasonal and special event sets
+
+Extra events can ship as a **set** that is switched on in data, by a date window, or both, without code changes. Put
+each set in `events/sets/<set id>.json` inside the package:
+
+```json
+{
+  "id": "winter-party",
+  "label": "The office holiday party",
+  "tease": "Someone has hung tinsel on the fire extinguisher.",
+  "enabled": true,
+  "window": { "from": "12-01", "to": "01-06" },
+  "weight": 0.3,
+  "mode": "add",
+  "events": [ ... events in the usual shape ... ],
+  "perks": [ ... optional perks in the usual shape ... ]
+}
+```
+
+- `id` matches the file name. `enabled` (default `true`) is the switch: set it to `false` to ship a set dark.
+- `window` ("MM-DD" to "MM-DD", may run across New Year) limits it to a season; leave it out for a set that is on
+  whenever it is enabled.
+- `weight` is the set's share of the draws (default 0.3, more than 0 and at most 1); `mode` is `add` (on top of the
+  chapter, act and general pools) or `replace-global` (the general pool rests while the set runs).
+- A set's `perks` are offered only while the set is on.
+- Which sets are on is decided when a chapter starts (from the player's date) and kept with the run, so a replay or a
+  reload deals the same events. The same event rules apply as everywhere (free Walk away, costs first, no voice over
+  40% of the set, no world. flags).
+- `npm run story:check` validates each set; `npm run story:check -- --sim 200` also plays every chapter with all sets
+  on and fails a chapter that leaves its bands.
+
+To ship a season: add one file, check it, done. To retire it: set `"enabled": false` or delete the file.
+
 ## Perks
 
 `perks.json` lists perks: `id`, `name`, `text`, `rarity` (`common`, `uncommon`, `rare`), `tags`, `board: true` for a

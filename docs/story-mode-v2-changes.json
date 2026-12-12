@@ -4,6 +4,7 @@
   "plan": "docs/story-mode-v2-framework.md",
   "supersedes": "version 1 (Dec 7, docs/story-mode-v2-plan.md, milestones M1a-M4)",
   "status": [
+    "Dec 12, later: seasonal and special event sets (owner's ask) ship as data in events/sets/<id>.json, switched on in content or by a date window, layered on or replacing the general pool, with their own perks; fixed per run so replays match; validated and simulated by story:check; the writers' guide explains how to ship a season.",
     "Dec 12, story-v2-next: M3 under way. Bento's arc plays to the end (chapters 2-4 cut from his v1 campaign, generated boards, 18 draft events each marked 'Draft:'). World Changes fire once from data and reach the mat, the Job Board, the Corporate Ladder and Home through engine/world-flags.mjs; scenes show Crossed Paths notes and 'Lead in a later arc' tabs. Parry's chapter 1 is gentle (elite and boss at the lowest difficulty: a weak player wins it about four times in five, measured with real engine bouts). npm run audit:story checks six viewports in both themes and with all story art removed. M2a: all rows delivered except SM2-197 and SM2-210 (the owner's printing call). Open: banter gated on World Changes, the phone-landscape layout, and the app-wide bundle split the M2b budgets need (the front page loads 2.6 MB of card data for every page)."
   ],
   "areas": [
