@@ -14,6 +14,7 @@ content/story/packages/<packageId>/
     chapter.json             title, livingDojoNode, objective, laps, storyStops, bouts, rewards.firstClear, retells,
                              consolation.tornPage ({ id, title, text }: what a lost run still files on the Corkboard)
     script.json              scenes of beats (third person; a line or caption over 140 characters plays as continuation beats)
+    script.md                optional: the same script written screenplay style (see "Scripts in Markdown" below)
     board.json               spaces (x, y as % of a portrait board), edges, start, bossGate, wings
     events.json              the chapter's own events: at least 12 a first run can meet, plus 6 marked replayOnly
   events/act-<n>.json        the act's pool
@@ -28,6 +29,47 @@ A chapter that is not written yet can be listed with `{ "id", "title", "status":
 the arc's 4-6 chapters and shows as "coming soon".
 
 The JSON Schema for every file is `content/story/schema/story-package.schema.json`.
+
+## Scripts in Markdown
+
+A chapter's script may be written as `script.md` instead of by hand in JSON. Convert it with
+`npm run story:script -- <package id or chapter folder>`, which writes `script.json` (what the game reads); `npm run
+story:check` fails if the two ever disagree. To start from an existing chapter, `npm run story:script -- <chapter
+folder> --to-md` writes its `script.md`.
+
+```
+# parry-3.open @ first-aid-certification-classroom
+CAST: Gramma Uppercut (left), Auntie Parry (right)
+LEGACY: 001-chapter-3:preMatch
+
+NIGHT BOOK: Entry. Seven p.m. Mrs. Parry went into Mrs. Gramma's falling class with the dish under one arm.
+GRAMMA [taunt, flat]: Is this about the lid or the boy?
+PARRY [thinking] {reveals EVT-17}: Both.
+ACTION: Gramma holds up the lid.
+? What does Parry say?
+  - Admit she has been catching him {flag arc.parry-admitted; xp +3}
+  - Blame the invoice printer {flag arc.parry-blamed-printer; goto parry-3.printer}
+GRAMMA {when arc.parry-admitted}: Then fall properly once.
+MEMO: To all staff. The invoice printer is not to be blamed. Signed, C.
+
+# parry-3.printer
+VARIANT {when world.invoices}: parry-3.printer-taped
+VARIANT: parry-3.printer-plain
+```
+
+- `# <scene id> @ <backdrop>` starts a scene. `CAST:` lists who is on stage (`(left)` or `(right)`); `LEGACY:` lists the
+  v1 scene keys it replaces.
+- `NAME: text` is a spoken line. `[pose, expression]` after the name sets the stage. Names are the package's aliases
+  (`PARRY`), a speaker's aliases or name in `content/story/speakers.json`, or a fighter's full name (`Auntie Parry`); an
+  unknown name is an error that suggests the closest one.
+- Captions are `NIGHT BOOK:`, `MINUTES:`, `NARRATOR:`, `MEMO:`, `STICKY NOTE:` and `OVERHEARD:`; stage directions are
+  `ACTION:`, and `CUT:` and `ILLUSTRATION:` take their fields in braces (`CUT {backdrop break-room-sink}:`).
+- `? prompt` asks a choice; each option is a line starting `- `. In braces: `flag <name>` sets a flag, `xp +3` (also
+  `receipts`, `hp`, `maxHp`, `focus`) changes a number, `goto <scene>` jumps, and `effect { ...json }` is any other
+  effect from the one effect schema.
+- Any beat may carry `{when <flag>}` (or `{when { ...condition json }}`), `{reveals <canon event>}`, `{cue {"sfx": "..."}}`
+  or `{account ...}`; separate several with `;`. Lines over 140 characters are a warning: they play as continuation beats.
+- Beats are numbered `b1`, `b2`, ... in order; a beat that needs a fixed id writes `{id c1}`.
 
 ## The rules a package must follow (checked by `npm run story:check`)
 
