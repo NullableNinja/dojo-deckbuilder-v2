@@ -6,6 +6,7 @@ import { fillServiceWorker, shellAssets, supabaseHost, withContentSecurityPolicy
 import { routePreloads, withRoutePreload } from "./scripts/route-preload.mjs";
 import { loadSecondPrintingData } from "./scripts/story-package-fs.mjs";
 import { storyCardIndex } from "./engine/story/catalog.mjs";
+import { layerOrderPlugin } from "./scripts/layer-order.mjs";
 
 /**
  * `virtual:saga-cards`: the card faces and run catalog Story's board reads (engine/story/catalog.mjs storyCardIndex),
@@ -68,7 +69,7 @@ export default defineConfig(({ mode }) => {
 
   return {
     base: mode === "offline" ? "./" : pagesBase,
-    plugins: [react(), sagaCards(), ...(mode === "offline" ? [] : [routePreload(), appShell(supabaseHost(env.VITE_SUPABASE_URL))])],
+    plugins: [react(), sagaCards(), layerOrderPlugin(), ...(mode === "offline" ? [] : [routePreload(), appShell(supabaseHost(env.VITE_SUPABASE_URL))])],
     build: {
       outDir: "dist",
       emptyOutDir: true,
