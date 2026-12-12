@@ -133,7 +133,7 @@ test("the Story Mode v2 screens never read the player's collection (a save with 
 });
 
 test("a Story Mode v2 bout leads back to the board", async () => {
-  const { eventReturn, eventReturnHash, MATCH_EVENTS } = await import("../app/match-events.ts");
+  const { eventReturn, MATCH_EVENTS } = await import("../app/match-events.ts");
   assert.equal(MATCH_EVENTS.saga.banter, "campaign");
-  assert.equal(eventReturnHash(eventReturn("saga"), "II"), "#campaigns/story/board", "a Classic run elsewhere does not redirect it");
+  assert.equal(eventReturn("saga").hash, "#campaigns/story/board");
 });
