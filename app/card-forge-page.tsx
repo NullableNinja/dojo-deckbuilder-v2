@@ -41,12 +41,14 @@ import { navigate, replaceRoute, type SiteRoute } from "./routing";
 import { useMediaQuery } from "./use-media-query";
 import { useForgeSharing } from "./forge-sharing";
 import { ForgeSparring } from "./forge-sparring-panel";
-import { ForgeFighterScreen, ForgeImproveScreen, goldStars, useGoldStars } from "./forge-gold-stars";
+import { ForgeFighterScreen, ForgeImproveScreen, GoldHeader, useGoldStars } from "./forge-gold-stars";
+import type { GoldNotice } from "./forge-gold-notice";
 import { ForgeHome, isReturning, RecipeRow, startLabel, type DraftOffer } from "./forge-home";
 import { ForgeBuilder, type SaveAction } from "./forge-builder";
 import { EffectStep, FinishStep, LookStep, PowerStep, TypeStep } from "./forge-steps";
 import { ForgeCardScreen } from "./forge-card-screen";
-import { TOURS } from "./tour/tours";
+import { FIRST_MATCH_TOUR, TOURS } from "./tour/tours";
+import { holdOffer } from "./tour/offer-hold";
 import { TourOffer } from "./tour/guided-tours";
 import { ForgeHowToOverlay, useForgeHowTo } from "./forge-how-to";
 import "./card-forge.css";
@@ -550,12 +552,11 @@ export function CardForgePage({ route }: { route: ForgeRoute }) {
   const draft: DraftOffer | null = pending ? { design: pending.desk.design, step: pending.desk.step ?? "type" }
     : draftWorthKeeping(draftRecord(desk, ""), binder) ? { design: desk.design, step: desk.step ?? "type" } : null;
   const back = <button type="button" className="text-link forge-back" onClick={goHome}><span aria-hidden="true">‹ </span>Forge</button>;
-  const goldHeader = (title: string, crumbs: string[], at: number) => <header className="forge-screen-head">
-    <div className="forge-screen-bar">{back}<span className="forge-gold-chip"><span aria-hidden="true">★ </span>{goldStars(wallet.balance)}</span></div>
-    <span className="eyebrow">Gold Stars</span>
-    <h1>{title}</h1>
-    <ol className="forge-crumbs">{crumbs.map((crumb, index) => <li key={crumb} aria-current={index === at ? "step" : undefined}>{index + 1} {crumb}</li>)}</ol>
-  </header>;
+  const goldHeader = (title: string, crumbs: string[], at: number) => <GoldHeader back={back} balance={wallet.balance} title={title} crumbs={crumbs} at={at} />;
+  /** Gold Star news is a toast (and the status region): spending one is never silent. */
+  const goldReport = (notice: GoldNotice) => toast({ ...notice, duration: notice.kind === "stamp" ? 4200 : 5200 });
+  /** Play a Quick Duel with the card: the Play page's one-time guided-match offer waits (its match never deals the Forge Five). */
+  const playQuickDuel = () => { holdOffer(FIRST_MATCH_TOUR.id); navigate({ page: "playtest" }); };
 
   const five = fiveEntries(binder, slots.open);
   const changes = savedEntry ? changeList(savedEntry.design, design).map(changeText) : null;
@@ -595,7 +596,7 @@ export function CardForgePage({ route }: { route: ForgeRoute }) {
         const ready = forgeReadiness(shownEntry.design, shownEntry.uid);
         const sitsOut = !ready.ready ? `It sits out of matches until it is fixed: ${ready.reasons.join(". ")}.` : secondPrinting ? "Your matches deal the Second Printing, which leaves forged cards out for now." : slot >= 0 && !binder.fiveOn ? "Your Forge Five are switched off on the Play setup, so it sits out until you switch them back on." : null;
         return <ForgeCardScreen entry={shownEntry} pictures={pictures} slot={slot >= 0 ? slot + 1 : null} filled={five.length} sitsOut={sitsOut} fresh={justSaved === shownEntry.uid}
-          roster={roster} fighterId={fighterId} onFighter={setFighterId} onPlay={() => navigate({ page: "playtest" })} onAddToMarket={() => toggleStar(shownEntry)}
+          roster={roster} fighterId={fighterId} onFighter={setFighterId} onPlay={playQuickDuel} onAddToMarket={() => toggleStar(shownEntry)}
           onTest={() => testDesign(shownEntry.design, shownEntry.uid)} onEdit={() => editSaved(shownEntry)} onNew={startNew} onCards={() => navigate({ page: "forge", screen: "binder" })}
           share={shareActions!} sparring={<ForgeSparring design={shownEntry.design} />} />;
       }
@@ -613,8 +614,8 @@ export function CardForgePage({ route }: { route: ForgeRoute }) {
         <p className="forge-lead">Each one is a finished, fairly priced card. It opens on the last step: change anything, then save it.</p>
         <ul className="forge-recipes">{RECIPES.map((recipe) => <RecipeRow key={recipe.id} recipe={recipe} pictures={pictures} onPick={startRecipe} />)}</ul>
       </section>;
-      case "improve": return <ForgeImproveScreen say={say} header={goldHeader} />;
-      case "fighter": return <ForgeFighterScreen fighterId={route.fighterId} say={say} header={goldHeader} />;
+      case "improve": return <ForgeImproveScreen report={goldReport} header={goldHeader} />;
+      case "fighter": return <ForgeFighterScreen fighterId={route.fighterId} report={goldReport} header={goldHeader} />;
       default: return <ForgeHome binder={binder} slots={slots} pictures={pictures} draft={draft} recipes={RECIPES} recipesShown={HOME_RECIPES} showMeHow={showMeHow}
         onNew={startNew} onContinue={() => void continueDraft()} onRecipe={startRecipe} onAllRecipes={() => navigate({ page: "forge", screen: "recipes" })}
         onCards={() => navigate({ page: "forge", screen: "binder" })} onCard={openCard} onImprove={() => navigate({ page: "forge", screen: "improve" })} onFighter={() => navigate({ page: "forge", screen: "fighter" })} />;

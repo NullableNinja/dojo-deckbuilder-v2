@@ -3,7 +3,7 @@
 // one), then the recipes, the Forge Five slots (the cards that are in the player's matches) and the Gold Stars with
 // their two doors, Improve a card and Upgrade a fighter. Phones stack them in that order; wider screens put the
 // Forge Five and the Gold Stars in a second column.
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import { CardFace } from "./card-face";
 import { costOf, faceFor, type ForgeDesign } from "./card-forge";
 import { FORGE_STEPS, STEP_TITLES, type ForgeRecipe, type ForgeStep } from "./forge-flow";
@@ -12,6 +12,7 @@ import type { ForgeSlots } from "./forge-five";
 import { FiveMatches, ForgeTerm } from "./forge-words";
 import { goldStars, nextStampLine, useGoldStars } from "./forge-gold-stars";
 import { BrassStamp } from "./workshop-stamp";
+import { useLandFocus } from "./focus-landing";
 
 /** The draft the home offers to continue: its design and the step it stopped at. */
 export type DraftOffer = { design: ForgeDesign; step: ForgeStep };
@@ -68,8 +69,8 @@ function FiveSlotsStrip({ binder, slots, onCard }: Pick<HomeProps, "binder" | "s
   return <ol className="forge-five-strip" aria-label={`Forge Five: ${five.length} of ${slots.open} open slots filled`}>
     {slots.levels.map((level, index) => {
       const entry = five[index];
-      if (index >= slots.open) return <li key={index} className="is-locked"><span aria-hidden="true" className="forge-lock" /><small>Level {level}</small><span className="sr-only">Slot {index + 1} opens at Clearance Level {level}</span></li>;
-      if (!entry) return <li key={index} className="is-open"><small>Open slot</small></li>;
+      if (index >= slots.open) return <li key={index} className="is-locked"><span aria-hidden="true" className="forge-lock" /><small aria-hidden="true">Level {level}</small><span className="sr-only">Slot {index + 1} opens at Clearance Level {level}</span></li>;
+      if (!entry) return <li key={index} className="is-open"><small aria-hidden="true">Open slot</small><span className="sr-only">Slot {index + 1} is open</span></li>;
       return <li key={entry.uid} className="is-filled"><button type="button" onClick={() => onCard(entry.uid)}><span aria-hidden="true">★</span><small>{entry.design.name}</small></button></li>;
     })}
   </ol>;
@@ -98,11 +99,14 @@ export function ForgeHome(props: HomeProps) {
   const { binder, slots, pictures, draft, recipes, recipesShown, showMeHow, onNew, onContinue, onRecipe, onAllRecipes, onCards, onCard } = props;
   const returning = isReturning(binder, draft);
   const filled = fiveEntries(binder, slots.open).length;
+  const title = useRef<HTMLHeadingElement>(null);
+  // Closing the builder or leaving a Gold Star screen took the focused control away: the page's title gets it.
+  useLandFocus(title);
   return <div className="forge-home">
     <header className="forge-hero">
       <span className="forge-hero-stamp" aria-hidden="true">After hours</span>
       <span className="eyebrow">Department of Creative Requisitions</span>
-      <h1 id="forge-title">Card Forge</h1>
+      <h1 id="forge-title" ref={title} tabIndex={-1}>Card Forge</h1>
       <p>Make your own card. Put it in your <ForgeTerm word="Market" /> and it shows up in your matches.</p>
     </header>
     <div className="forge-home-grid">

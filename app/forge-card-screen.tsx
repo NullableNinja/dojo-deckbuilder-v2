@@ -1,12 +1,13 @@
 // A saved card's screen (#forge/card/<uid>), where making a card ends ("Slippery Sweep is in your Market", with Play a
 // Quick Duel with it) and where My cards opens a card: the card itself, where it plays, and what to do next (play it,
 // try it on the practice mat, edit it, share it, make another), with its sparring report folded away.
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import { CardFace } from "./card-face";
 import { costOf, faceFor } from "./card-forge";
 import { serialLabel, type BinderEntry } from "./forge-binder";
 import { FORGE_MARKET } from "./forge-five";
 import { ForgeTerm } from "./forge-words";
+import { useLandFocus } from "./focus-landing";
 
 type Fighter = { catalogId: string; name: string };
 export type ShareActions = { onShare: () => void; onCopyLink: () => void; onPostcard: () => void };
@@ -38,6 +39,9 @@ type CardScreenProps = {
 export function ForgeCardScreen({ entry, pictures, slot, filled, sitsOut, fresh, roster, fighterId, onFighter, onPlay, onAddToMarket, onTest, onEdit, onNew, onCards, share, sparring }: CardScreenProps) {
   const { design } = entry;
   const cost = costOf(design);
+  const title = useRef<HTMLHeadingElement>(null);
+  // Save (or a card tapped in My cards) took the focused button away: the headline gets it, so it is read out.
+  useLandFocus(title, [entry.uid]);
   const opening = filled <= FORGE_MARKET.openingRow ? "it is always in the opening Market row, so you can buy it on your first turn" : `${FORGE_MARKET.openingRow === 1 ? "one of them is" : `${FORGE_MARKET.openingRow} of them are`} always in the opening Market row`;
   return <article className="forge-card-screen" aria-labelledby="forge-card-title">
     <button type="button" className="text-link forge-back" onClick={onCards}><span aria-hidden="true">‹ </span>My cards</button>
@@ -50,7 +54,7 @@ export function ForgeCardScreen({ entry, pictures, slot, filled, sitsOut, fresh,
         <span className="forge-serial">Filed · {serialLabel(entry.serial)}</span>
       </div>
       <div className="forge-card-copy">
-        <h1 id="forge-card-title">{slot !== null ? <>{design.name} is in your Market</> : <>{design.name} is in My cards</>}</h1>
+        <h1 id="forge-card-title" ref={title} tabIndex={-1}>{slot !== null ? <>{design.name} is in your Market</> : <>{design.name} is in My cards</>}</h1>
         {slot !== null ? <p className="forge-next-match"><b>Next match:</b> one copy joins the <ForgeTerm word="Market" /> of your next Quick Duel. {filled === 1 ? `With one Forge Five card, ${opening}.` : `With ${filled} Forge Five cards, ${opening}.`} It costs {cost} <ForgeTerm word="Focus" /> to buy. The computer can buy it too.</p>
           : <p className="forge-next-match">It is saved, but it won't be in any match until you add it to your <ForgeTerm word="Market" />.</p>}
         {sitsOut && <p className="forge-heads-up">{sitsOut}</p>}

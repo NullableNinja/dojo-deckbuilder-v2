@@ -3,7 +3,7 @@
 // paid once with a Gold Star") with one brass button; and Upgrade a fighter (#forge/fighter[/<fighter>]), the Fighter
 // Upgrades screen for any fighter. The home's Gold Stars panel says how many there are to spend. Every change goes
 // through app/workshop.ts and is kept by app/workshop-store.ts.
-import { useId, useMemo, useState, type ReactNode } from "react";
+import { useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { careerStore, economy } from "./career";
 import { useCareer } from "./use-career";
 import { cardRefinement, carryFirst, fighterCards, fighterCommendation, refinableCards, refineCard, returnable, returnSpend, stampLevels, stampWallet, UPGRADE_RULES, type RefinableCard, type Workshop, type WorkshopResult } from "./workshop";
@@ -11,6 +11,8 @@ import { commitWorkshop, useWorkshop, WORKSHOP_VISIT } from "./workshop-store";
 import { FighterUpgrades } from "./fighter-upgrades-panel";
 import { BrassStamp } from "./workshop-stamp";
 import { readCollection } from "./collection";
+import { useLandFocus } from "./focus-landing";
+import { goldNotice, type GoldNotice } from "./forge-gold-notice";
 import "./workshop.css";
 
 const LIST_CHUNK = 12;
@@ -30,17 +32,27 @@ export function useGoldStars() {
   return { workshop, wallet: stampWallet(workshop, career.state), level: career.state ? economy.levelFor(career.state.merit) : 1 };
 }
 
-/** Keep a Workshop change, or say why it was not kept. */
-function useKeep(say: (message: string) => void) {
+/** Keep a Workshop change and report it (the page shows a notice): spending a Gold Star is never silent. */
+function useKeep(report: (notice: GoldNotice) => void) {
   return (result: WorkshopResult, message: string) => {
-    if (result.error) { say(result.error); return; }
-    if (!commitWorkshop(result.workshop).ok) { say("This browser would not keep that change, so nothing was spent."); return; }
-    say(message);
+    report(goldNotice(result, message, !result.error && commitWorkshop(result.workshop).ok));
   };
 }
 
 /** A Gold Star screen's top: back to the Forge, the Gold Star count, the title and where the player is (1 Pick › 2 Compare). */
 type Header = (title: string, crumbs: string[], at: number) => ReactNode;
+
+/** The Gold Star screens' header. Moving between Pick and Compare (or spending) takes the tapped button away: the title gets the focus. */
+export function GoldHeader({ back, balance, title, crumbs, at }: { back: ReactNode; balance: number; title: string; crumbs: string[]; at: number }) {
+  const heading = useRef<HTMLHeadingElement>(null);
+  useLandFocus(heading, [title, at]);
+  return <header className="forge-screen-head">
+    <div className="forge-screen-bar">{back}<span className="forge-gold-chip"><span aria-hidden="true">★ </span>{goldStars(balance)}</span></div>
+    <span className="eyebrow">Gold Stars</span>
+    <h1 ref={heading} tabIndex={-1}>{title}</h1>
+    <ol className="forge-crumbs">{crumbs.map((crumb, index) => <li key={crumb} aria-current={index === at ? "step" : undefined}>{index + 1} {crumb}</li>)}</ol>
+  </header>;
+}
 
 /** Earned, spent and returned, the next one to earn, and the receipts. */
 function StampLedger({ workshop }: { workshop: Workshop }) {
@@ -72,11 +84,11 @@ function RefineCompare({ entry, refined }: { entry: RefinableCard; refined: bool
 }
 
 /** Improve a card: pick one of your Market cards, then compare it with its improved copy and spend one Gold Star. */
-export function ForgeImproveScreen({ say, header }: { say: (message: string) => void; header: Header }) {
+export function ForgeImproveScreen({ report, header }: { report: (notice: GoldNotice) => void; header: Header }) {
   const id = useId();
   const { workshop, wallet, level } = useGoldStars();
   const career = useCareer();
-  const keep = useKeep(say);
+  const keep = useKeep(report);
   const owns = useMemo(() => readCollection("career", careerStore.get()).owns, [career]); // eslint-disable-line react-hooks/exhaustive-deps
   const [query, setQuery] = useState("");
   const [shown, setShown] = useState(LIST_CHUNK);
@@ -152,9 +164,9 @@ export function ForgeImproveScreen({ say, header }: { say: (message: string) => 
 }
 
 /** Upgrade a fighter: any fighter's Field Commendation, opened with one Gold Star and changeable for free. */
-export function ForgeFighterScreen({ fighterId, say, header }: { fighterId?: string; say: (message: string) => void; header: Header }) {
+export function ForgeFighterScreen({ fighterId, report, header }: { fighterId?: string; report: (notice: GoldNotice) => void; header: Header }) {
   const { workshop, wallet } = useGoldStars();
-  const keep = useKeep(say);
+  const keep = useKeep(report);
   const fighters = useMemo(() => fighterCards().slice().sort((left, right) => left.name.localeCompare(right.name)), []);
   const commended = fighters.filter((fighter) => fighterCommendation(workshop, fighter.catalogId));
   const [chosen, setChosen] = useState(() => fighters.find((fighter) => fighter.catalogId === fighterId)?.catalogId ?? commended[0]?.catalogId ?? fighters[0].catalogId);

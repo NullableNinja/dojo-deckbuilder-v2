@@ -12,6 +12,7 @@ import { DetailModal } from "./detail-modal";
 import { FORGE_STEPS, kindLine, STEP_TITLES, stepBeside, stepNumber, stepSummary, type ForgeStep } from "./forge-flow";
 import { PriceSlip } from "./forge-slip";
 import { stepCopy } from "./forge-steps";
+import { landFocus } from "./focus-landing";
 
 /** What the last step's button does: its words, why it cannot yet (or null), and the save itself. */
 export type SaveAction = { label: string; blocked: string | null; onSave: () => void };
@@ -160,9 +161,10 @@ export function ForgeBuilder(props: BuilderProps) {
   const [sheet, setSheet] = useState<"card" | "why" | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const first = useRef(true);
-  // A new step starts at the top with its question focused, so the next Tab is the step's first choice.
+  // A new step starts at the top with its question focused, so the next Tab is the step's first choice. Opening the
+  // builder (Start, + New card, a recipe, Continue) takes the button that was tapped away: the question gets the focus.
   useEffect(() => {
-    if (first.current) { first.current = false; return; }
+    if (first.current) { first.current = false; landFocus(heading.current); return; }
     window.scrollTo({ top: 0, behavior: "auto" });
     heading.current?.focus({ preventScroll: true });
   }, [step, onePage]);

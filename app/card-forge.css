@@ -5,6 +5,8 @@
 
 /* ---------- The page and its shared pieces ---------- */
 main.forge-page { min-width: 0; border: 0; background: transparent; padding-inline: 0; }
+/* The site header is sticky: a control reached with Tab or Shift+Tab scrolls into view below it, never under it. */
+html:has(main.forge-page) { scroll-padding-top: 88px; }
 /* The how-to's paused and waiting chip sits at the bottom, clear of the site's bottom bar (and, below, of the dock). */
 body:has(main.forge-page) { --pf-tour-chip-lift: calc(var(--pf-thumb-bar-space, 0px) + 12px); }
 .forge-page :is(h1, h2, h3) { margin: 0; color: var(--pf-ink); font-family: var(--pf-display); font-weight: 400; line-height: 1.05; text-transform: uppercase; }
@@ -93,6 +95,8 @@ body:has(main.forge-page) { --pf-tour-chip-lift: calc(var(--pf-thumb-bar-space, 
 .forge-five-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 4px 0; padding: 0; list-style: none; }
 .forge-five-strip li { display: grid; place-items: center; align-content: center; gap: 6px; min-height: 96px; padding: 6px 4px; color: var(--pf-muted); border: 1.5px dashed var(--pf-line-strong); border-radius: var(--pf-radius-small); font: 800 11px/1.25 var(--pf-mono); letter-spacing: .06em; text-align: center; text-transform: uppercase; }
 .forge-five-strip li.is-open { color: var(--pf-action-text); border-color: var(--pf-action); }
+/* The slot words stay 11 px (not the browser's "smaller"), wrapping in two lines on a 360 px phone. */
+.forge-five-strip li > small { font-size: 11px; letter-spacing: .02em; }
 .forge-five-strip li.is-filled { padding: 0; border: 1.5px solid var(--pf-brass); background: var(--pf-brass-soft); }
 .forge-five-strip li.is-filled button { display: grid; place-items: center; align-content: center; gap: 4px; width: 100%; height: 100%; min-height: 94px; padding: 6px 4px; color: var(--pf-ink); background: none; border: 0; font: inherit; cursor: pointer; }
 .forge-five-strip li.is-filled span { color: var(--pf-brass-text); font-size: 20px; }
@@ -415,6 +419,7 @@ body:has(main.forge-page) { --pf-tour-chip-lift: calc(var(--pf-thumb-bar-space, 
 .forge-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 6px; }
 .forge-swatches button { display: grid; gap: 4px; justify-items: center; min-height: 44px; padding: 5px; color: var(--pf-ink); background: var(--pf-surface); border: 1.5px solid var(--pf-line); border-radius: var(--pf-radius-small); font: 700 11px/1.2 var(--pf-sans); cursor: pointer; }
 .forge-swatches button[aria-checked="true"] { border: 2.5px solid var(--pf-action); }
+.forge-swatches button small { font-size: 11px; }
 .forge-swatch { display: block; width: 100%; aspect-ratio: 4 / 3; background: var(--pf-surface-raised); border: 1px solid var(--pf-line); border-radius: 3px; }
 .forge-layer-tools { display: flex; flex-wrap: wrap; align-items: end; gap: 8px 10px; padding: 10px 12px; background: var(--pf-surface); border: 1.5px solid var(--pf-action); border-radius: var(--pf-radius-small); }
 .forge-layer-name { flex-basis: 100%; font: 400 16px/1.2 var(--pf-display); }
@@ -557,6 +562,17 @@ body:has(main.forge-page) { --pf-tour-chip-lift: calc(var(--pf-thumb-bar-space, 
   .forge-pose-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 }
 @media (min-width: 420px) and (max-width: 860px) { .forge-pose-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* A phone sees its saved card, the headline and "Play a Quick Duel with it" on the first screen, without scrolling. */
+@media (max-width: 600px) {
+  .forge-card-screen { gap: 8px; }
+  .forge-card-layout { gap: 12px; }
+  .forge-card-show { gap: 8px; }
+  .forge-card-frame { max-width: 180px; }
+  .forge-market-stamp { padding: 4px 10px; border-width: 3px; font-size: 21px; }
+  .forge-card-copy { gap: 12px; }
+  .forge-card-copy h1 { font-size: 30px; }
+  .forge-next-match { padding: 10px 12px; font-size: 15px; line-height: 1.45; }
+}
 /* A tablet in portrait keeps the phone's layout, with the bench card at a size that leaves the question in view. */
 @media (min-width: 600px) and (max-width: 860px) { .forge-bench { grid-template-columns: 210px minmax(0, 1fr); } }
 @media (max-width: 379px) {
@@ -565,6 +581,8 @@ body:has(main.forge-page) { --pf-tour-chip-lift: calc(var(--pf-thumb-bar-space, 
   .forge-kinds button { grid-template-columns: 50px minmax(0, 1fr); }
   .forge-kind-badge { width: 50px; height: 50px; font-size: 16px; }
   .forge-five-strip { gap: 5px; }
+  .forge-card-frame { max-width: 164px; }
+  .forge-card-copy h1 { font-size: 26px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .forge-hero-stamp, .forge-market-stamp, .forge-serial { transform: none; rotate: none; }

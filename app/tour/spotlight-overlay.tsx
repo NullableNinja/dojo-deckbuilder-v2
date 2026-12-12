@@ -2,6 +2,7 @@
 // controls, a brass ring stands around each, and the guide's paper note (portrait and name) says what to do. Only the lit controls and
 // the note can be reached (the rest of the page is made inert), focus moves to the lit control, and each step is
 // announced. Presentation only: it reads a TourView (app/tour/tour-runner.ts) and never touches the game.
+import { focusDropped } from "../focus-landing";
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import type { StepView, TourView } from "./tour-runner.ts";
@@ -52,7 +53,8 @@ function useFocusReturn(active: boolean, fallback?: () => HTMLElement | null) {
     if (!active) return;
     before.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     return () => {
-      const target = before.current?.isConnected && !before.current.closest("[inert]") ? before.current : fallback?.() ?? null;
+      // <body> is no place to return to (the control that had focus was removed): the page's own heading is.
+      const target = before.current?.isConnected && !focusDropped(before.current, document.body) && !before.current.closest("[inert]") ? before.current : fallback?.() ?? null;
       window.requestAnimationFrame(() => target?.focus({ preventScroll: true }));
     };
   }, [active]); // eslint-disable-line react-hooks/exhaustive-deps

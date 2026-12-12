@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { useModalDialog } from "../modal-dialog";
 import { orientationStatus } from "../orientation-launch.ts";
 import { fileTour, readTours, tourEntry, type TourEntry } from "./tour-progress.ts";
+import { offerHeld, releaseOffer } from "./offer-hold.ts";
 import { TOUR_STARTERS } from "./tour-starters.ts";
 import { FIRST_MATCH_TOUR, TOURS } from "./tours.ts";
 import type { Tour } from "./tour-script.ts";
@@ -58,9 +59,13 @@ function OfferSheet({ id, words, onAccept, onDecline }: { id: string; words: Off
   </dialog>;
 }
 
-/** The Play page's one-time offer. "Play normally" is remembered on this device; it is never asked again. */
+/**
+ * The Play page's one-time offer. "Play normally" is remembered on this device; it is never asked again. A visit that
+ * another page sent for its own match (app/tour/offer-hold.ts) skips it without filing it, so it waits for the next one.
+ */
 export function FirstMatchOffer() {
-  const [open, setOpen] = useState(firstMatchOfferDue);
+  const [open, setOpen] = useState(() => firstMatchOfferDue() && !offerHeld(FIRST_MATCH_TOUR.id));
+  useEffect(() => () => releaseOffer(FIRST_MATCH_TOUR.id), []);
   if (!open) return null;
   const words: OfferWords = {
     eyebrow: "First match?", title: "Take the 2-minute guided match", text: `${FIRST_MATCH_TOUR.summary} Coach Karen lights up what to press, one step at a time.`,

@@ -128,3 +128,20 @@ The study's tour script (`forge-tour.md`) as data on the shared spotlight engine
   run with Bob), 360 × 780 dark, 820 × 1180 light and 1440 × 900 light: every step lit and ringed, the note never over
   a lit control and inside the screen, no control under 44 px, no sideways scroll, no page errors, ending `completed`
   with the card in the Market.
+
+## New-player review (Dec 12)
+
+A brand-new phone player's pass (390 x 844 and 360 x 780, light and dark, plus reduced motion), with an accessibility
+check. Fixed, presentation only (`tests/forge-review.test.mjs`):
+
+- **Play a Quick Duel with it** no longer stops on the Play page's one-time "First match?" offer: its guided match is
+  a seeded Orientation table that never deals the Forge Five. The offer waits for the next visit to Play, unfiled
+  (`app/tour/offer-hold.ts`).
+- **The saved card's screen** fits the card, the headline and Play a Quick Duel with it on a phone's first screen (a
+  smaller card under 600 px), so the how-to's last step also shows the card with its "In your Market" stamp.
+- **Gold Stars**: improving a card or filing a Field Commendation shows a toast (it was only spoken to screen readers).
+- **Focus**: Start, + New card, a recipe, Continue, Save, Pick and Improve no longer drop focus to the page: the new
+  screen's heading takes it (`app/focus-landing.ts`), and the how-to's end returns focus to the card's headline. A
+  fresh load keeps the browser's own start. Shift+Tab no longer leaves a focused control under the sticky header.
+- **Text**: the Forge Five slot words and the backdrop names were 9 px (the browser's `small`); now 11 px. Each
+  Forge Five slot is read once to a screen reader.
