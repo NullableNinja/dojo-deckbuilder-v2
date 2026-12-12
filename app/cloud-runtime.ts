@@ -85,12 +85,15 @@ let running: Promise<SyncResult | null> | null = null;
 let lastRun = 0;
 
 /** Sync now (or join the sync already running). */
+let identityRead = false;
 export function syncNow(): Promise<SyncResult | null> {
   running ??= (async () => {
     setStatus({ state: "working", message: null });
     try {
       const api = await cloud();
-      const session = await api.session();
+      // The first sync of a visit reads the account fresh (photo, entitlements); later ones use the kept session.
+      const session = identityRead ? await api.session() : await api.identity();
+      identityRead = true;
       if (!session) { entitlements.set([]); setStatus({ state: "signed-out", email: null, provider: null, photo: null }); return null; }
       entitlements.set(session.entitlements ?? []);
       setStatus({ email: session.email, provider: session.provider, photo: session.photo ?? null });
