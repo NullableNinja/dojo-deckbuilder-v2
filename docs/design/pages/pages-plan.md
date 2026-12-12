@@ -291,3 +291,7 @@ Specs only, handed to their teams: Story Mode acts as tabs (task 88), Forge Work
 - `audit.md`, `design.md`: the measurements and the system.
 - `audit/`: before screenshots (fold PNGs, full-page JPEGs). `proto/`: prototypes. `proto/shots/`: after screenshots. `review/`: review contact sheets.
 - Measured on origin/main 8f15b65e (audit) and checked against 4dae6286 (Dec 11, read-only) for routes, pager and search code.
+
+*Dec 12: the static prototypes (`prototype/`) and their screenshots (`shots/`) were removed from the repository once
+M1-M6 were built (they remain in git history at fc51bdf). The Field Manual is live at `#manual`; its data is
+`app/field-manual.ts` and `content/field-manual.json`, and `npm run budget` measures every page against Part 2.*
