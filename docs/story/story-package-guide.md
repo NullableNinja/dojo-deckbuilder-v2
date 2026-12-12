@@ -98,6 +98,7 @@ Saga screen keeps "World changes so far".
     { "kind": "location.variant", "location": "office-cubicle-maze", "variant": "invoices-taped" },
     { "kind": "jobBoard.add", "contracts": ["job-world-wx19-refund"], "flag": "world.wx19-everywhere" },
     { "kind": "ladder.eventAdd", "events": ["world-falling-class-audit"], "flag": "world.falling-class-audit" },
+    { "kind": "banter.add", "lines": ["world-wx19-parry-1", "world-wx19-bento-1"], "flag": "world.wx19-everywhere" },
     { "kind": "home.pin" }
   ]
 }]
@@ -109,11 +110,12 @@ Saga screen keeps "World changes so far".
 | `location.variant` | Quick Duel and the mat: that place shows its variant backdrop and a taped note | optional art `app/assets/locations/backdrops/<location>--<variant>.webp`; `location` is a backdrop's file name |
 | `jobBoard.add` | Job Board: the contract is posted every day, for this player only | the contract in `content/job-board.json` with `"requires": { "worldFlag": "<the flag>" }` |
 | `ladder.eventAdd` | Corporate Ladder: a new event stop in runs begun after it | the event in `content/field-test.json` with the same `requires` |
+| `banter.add` | Any non-story bout: the speaker may open with the line before the bell (after a line aimed at this opponent, before first-meeting and general lines), until it has been said recently | the line in `content/world-banter.json` (`id`, `speakerId`, `text` of 140 characters or fewer, `audience`) with the same `requires`; the speaker needs a voice file |
 | `home.pin` | Home: the Bulletin is pinned on the Department Bulletin until read | nothing |
 | `eventPool.add` | Story boards: new events | events in the package with `"requires": { "worldFlag": "<the flag>" }` |
 | `careerReward` | A career reward, once | `{ "reward": { "kind": ..., ... } }` |
 
-`npm run story:check` checks that every contract or event a World Change names exists and is gated on a flag that same
+`npm run story:check` checks that every contract, event or banter line a World Change names exists and is gated on a flag that same
 World Change sets, that locations exist, and that ids are unique. Random events never set `world.` flags.
 
 ## Perspective links between arcs

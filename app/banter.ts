@@ -21,7 +21,9 @@ export type Trigger = { id: string; event: "pre_match" | "in_match" | "post_win"
 /** Facts about one speaker. A missing fact is unknown, and an unknown fact never satisfies a condition. */
 export type Facts = Partial<Record<string, number | boolean>>;
 
-export type Said = { speakerId: string; text: string; delivery: Delivery; id: string; kind: "conversation" | "reactive" | "rivalry" | "targeted" | "meeting" | "general" | "combat" | "victory" | "defeat" | "legacy" };
+export type Said = { speakerId: string; text: string; delivery: Delivery; id: string; kind: "conversation" | "reactive" | "rivalry" | "targeted" | "world" | "meeting" | "general" | "combat" | "victory" | "defeat" | "legacy" };
+/** A line a World Change adds (content/world-banter.json, framework §1.3 `banter.add`): said only while the world allows. */
+export type WorldLine = { id: string; speakerId: string; text: string; targetId?: string; audience: string; delivery?: Delivery; weight?: number; requires?: unknown };
 /** In "lines", the first entry is the left fighter's and the second the right fighter's (null when silent). */
 /** A "conversation" is only ever turns authored together (an exact-pair exchange, or a named rivalry in its authored
  * order); "lines" holds at most one independent statement (Draft 7: a second fighter's line is never presented as a reply). */
@@ -62,6 +64,26 @@ export function conditionsMet(conditions: Condition[], facts: Facts): boolean {
       default: return false;
     }
   });
+}
+
+// ---------- World Changes ----------
+
+/** The voice-line context World Change lines are filed under: a pre-match tier of its own. */
+export const WORLD_CONTEXT = "world";
+
+/**
+ * The voices with the World Change lines the world allows added to their speakers' pools (`allows` is the one world
+ * reader's test, engine/world-flags.mjs). A speaker with no voice file says nothing new; no line names a flag in code.
+ */
+export function withWorldLines(voices: Record<string, Voice | undefined>, lines: WorldLine[], allows: (requires: unknown) => boolean): Record<string, Voice | undefined> {
+  const open = lines.filter((line) => voices[line.speakerId] && allows(line.requires));
+  if (!open.length) return voices;
+  const next = { ...voices };
+  for (const line of open) {
+    const voice = next[line.speakerId]!;
+    next[line.speakerId] = { ...voice, lines: [...voice.lines, { id: line.id, context: WORLD_CONTEXT, text: line.text, targetId: line.targetId, audience: line.audience, delivery: line.delivery ?? voice.delivery, weight: line.weight ?? 1 }] };
+  }
+  return next;
 }
 
 // ---------- Context shared by every selection ----------
@@ -116,6 +138,8 @@ function preMatchLine(context: BanterContext, speakerId: string, opponentId: str
   // Reply fragments ("rivalry_exchange") are never picked alone: only lines written to open a meeting.
   return lineFrom(context, speakerId, opponentId, ["rivalry_intro", "ally_intro"], key, "targeted", { targeted: true })
     ?? (speakerId === opponentId ? lineFrom(context, speakerId, opponentId, ["mirror_match"], key, "meeting") : null)
+    // What the story changed: a World Change's line, while it is fresh (said lines cool down like any other).
+    ?? lineFrom(context, speakerId, opponentId, [WORLD_CONTEXT], key, "world")
     ?? (priorPairMatches === undefined ? null : lineFrom(context, speakerId, opponentId, [priorPairMatches > 0 ? "rematch" : "first_meeting"], key, "meeting"))
     ?? lineFrom(context, speakerId, opponentId, ["general"], key, "general", { ignoreCooldown: true });
 }

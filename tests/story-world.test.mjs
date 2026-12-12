@@ -3,12 +3,16 @@
 // through one reader (engine/world-flags.mjs): the Job Board, the Corporate Ladder, the mat's backdrops and Home.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { demoEnv } from "./story-fixtures.mjs";
+import { demoEnv, demoRaw } from "./story-fixtures.mjs";
 import { emptySaga, parseSaga, recordChapterResult } from "../engine/story/saga.mjs";
 import { fireWorldChanges, packageWorldChanges, revealedBy } from "../engine/story/world.mjs";
 import { worldAllows, worldFlags, worldState, worldVariant } from "../engine/world-flags.mjs";
 import { boardFor } from "../app/job-board.ts";
 import { incidentFor, newRun } from "../app/field-test.ts";
+import { readFileSync } from "node:fs";
+import { selectPreMatch, withWorldLines, WORLD_CONTEXT } from "../app/banter.ts";
+import { checkPackage } from "../engine/story/package-check.mjs";
+import { loadRefs } from "../scripts/story-package-fs.mjs";
 
 const ENV = demoEnv();
 const PKG = ENV.pkg;
@@ -18,7 +22,7 @@ const winChapter = (saga, chapterId) => recordChapterResult(PKG, saga, { arcId: 
 test("the demo package carries World Changes that reach outside Story Mode", () => {
   assert.ok(changes.length >= 2);
   const kinds = new Set(changes.flatMap((change) => change.effects.map((effect) => effect.kind)));
-  for (const kind of ["location.variant", "jobBoard.add", "ladder.eventAdd", "home.pin"]) assert.ok(kinds.has(kind), kind);
+  for (const kind of ["location.variant", "jobBoard.add", "ladder.eventAdd", "banter.add", "home.pin"]) assert.ok(kinds.has(kind), kind);
 });
 
 test("a chapter's first win fires its World Changes once, with a Bulletin, and a reload or a replay never fires them again", () => {
@@ -99,4 +103,47 @@ test("perspective links come from data: the other side of a retold event, and a 
   const introduced = PKG.arcs.get("arc-bento").introducedIn;
   assert.ok(laterLeads(ENV, introduced.chapterId, introduced.scene).has(PKG.arcs.get("arc-bento").protagonistId));
   assert.equal(laterLeads(ENV, "parry-1", "parry-1.open").size, 0);
+});
+
+test("banter: a World Change's lines join the pre-match talk only once its flag is set, and every line it names is gated on that flag", () => {
+  const worldLines = JSON.parse(readFileSync(new URL("../content/world-banter.json", import.meta.url), "utf8")).lines;
+  const dir = new URL("../app/data/living-dojo/", import.meta.url);
+  const index = JSON.parse(readFileSync(new URL("index.json", dir), "utf8"));
+  const voice = (id) => JSON.parse(readFileSync(new URL(`voices/${id}.json`, dir), "utf8"));
+  const voices = Object.fromEntries(index.fighters.map((entry) => [entry.id, voice(entry.id)]));
+  const change = changes.find((entry) => entry.effects.some((effect) => effect.kind === "banter.add"));
+  const effect = change.effects.find((entry) => entry.kind === "banter.add");
+  for (const line of worldLines) {
+    assert.ok(voices[line.speakerId], `${line.id}: the speaker has a voice file`);
+    assert.ok(line.text.length <= 140 && line.requires?.worldFlag, `${line.id}: 140 characters or fewer, gated on the world`);
+  }
+  for (const id of effect.lines) assert.deepEqual(worldLines.find((line) => line.id === id)?.requires, { worldFlag: effect.flag }, id);
+  const said = (flags) => {
+    const allows = (requires) => worldAllows(requires, new Set(flags));
+    const ids = new Set();
+    for (const line of worldLines.filter((entry) => effect.lines.includes(entry.id))) {
+      for (const opponent of index.fighters.map((entry) => entry.id).filter((id) => id !== line.speakerId && !index.juniorFighterIds.includes(id))) for (let match = 0; match < 4; match += 1) {
+        const context = { matchId: `world-${match}`, mode: "match", voices: withWorldLines(voices, worldLines, allows), triggers: [], juniorIds: index.juniorFighterIds, recent: {}, legacyRivalry: null };
+        const talk = selectPreMatch(context, { left: line.speakerId, right: opponent, priorPairMatches: 1, facts: {} });
+        if (talk.kind === "lines") for (const entry of talk.lines) if (entry?.kind === "world") ids.add(entry.id);
+      }
+    }
+    return ids;
+  };
+  assert.equal(said([]).size, 0, "never before the World Change");
+  assert.ok(effect.lines.every((id) => said([effect.flag]).has(id)), "each line is said once the story has set the flag");
+  assert.equal(withWorldLines(voices, worldLines, () => false), voices, "no flag, no change to the voice files");
+  const parry = withWorldLines(voices, worldLines, () => true)[worldLines[0].speakerId];
+  assert.ok(parry.lines.some((line) => line.context === WORLD_CONTEXT));
+});
+
+test("banter: story:check rejects a banter.add line that is missing or not gated on the change's flag", () => {
+  const refs = { ...loadRefs("."), banterLines: new Map([["gated", { worldFlag: "world.other" }]]) };
+  const chapter = [...PKG.chapters.values()].find((entry) => entry.worldChanges?.length);
+  const raw = demoRaw();
+  const target = raw.chapters.find((entry) => entry.chapter.id === chapter.id);
+  target.chapter.worldChanges = [{ id: "wc-test", bulletin: { headline: "Test" }, effects: [{ kind: "flag.set", flag: "world.test" }, { kind: "banter.add", lines: ["gated", "missing"], flag: "world.test" }] }];
+  const report = checkPackage(raw, refs);
+  assert.ok(report.errors.some((line) => line.includes("\"missing\" is not in content/world-banter.json")), report.errors.join("\n"));
+  assert.ok(report.errors.some((line) => line.includes("\"gated\" in content/world-banter.json must be gated")), report.errors.join("\n"));
 });
