@@ -87,7 +87,7 @@ v1 baselines: 61 measured, 97 counted from code, 98 absent in v1.
 |---|---:|---:|---:|---:|
 | M1 | 0 | 0 | 0 | 38 |
 | M1.5 | 0 | 0 | 0 | 28 |
-| M2a | 61 | 3 | 1 | 0 |
+| M2a | 62 | 2 | 1 | 0 |
 | M2b | 0 | 0 | 0 | 34 |
 | M3 | 0 | 0 | 0 | 47 |
 | M4 | 0 | 0 | 0 | 44 |
@@ -330,7 +330,7 @@ v1 baselines: 61 measured, 97 counted from code, 98 absent in v1.
 | ID | Change | Metric | v1 | v2 target | M | Checked by | SC | Status |
 |---|---|---|---|---|---|---|---|---|
 | SM2-131 | Every kind of Story bout (fight, elite, boss) can be resolved without hand play. | Story bout kinds that can auto-battle; matches a page forces you to hand-play | 0 of 6; 7-10 a page (measured; [SC 5]; [SC 8]) | 6 of 6 (encounter, Carbon, Senior, Testimony, elite, Hearing); 0 forced | M2a | tests/story-m2a.test.mjs (Quick-file for routine fights); M2a browser audit (390 x 844, light and dark; scripted as audit:story in M2b): Watch on fights, elites and the boss through Parry's arc | 5, 8 | delivered |
-| SM2-132 | Watch any bout in Ringside, built on the Corporate Ladder's bout reel, with a status strip. | Facts on the watched bout's status strip | absent in Story (the Ladder reel shows HP and the round) (absent; code: app/bout-reel-dialog.tsx) | 6 (round, HP, Belt pips, Momentum, Location, opponent's hand count) | M2a | npm run audit:story: Ringside status strip, phone and desktop | 5 | partial: Watch plays the Corporate Ladder's bout reel; its six-fact status strip is not built yet. |
+| SM2-132 | Watch any bout in Ringside, built on the Corporate Ladder's bout reel, with a status strip. | Facts on the watched bout's status strip | absent in Story (the Ladder reel shows HP and the round) (absent; code: app/bout-reel-dialog.tsx) | 6 (round, HP, Belt pips, Momentum, Location, opponent's hand count) | M2a | tests/story-v2-next.test.mjs (a watched bout's reel carries the bout's status on each beat); M2b browser audit: the Ringside status strip at 390 x 844, light and dark | 5 | delivered: Round, both HPs, Belts with training stripes, Location and the opponent's hand count always; Momentum joins them in a printing that has it (the First Printing has none). |
 | SM2-133 | Stop any watched bout at any beat and take over on the real mat with the exact game state. | Beats at which you can take over | none (absent; [SC 5]) | every beat; exact state (watched-to-end equals taken-over-and-handed-back) | M4 | tests/story-live-bout.test.mjs (exactness, both printings, Care Package included) | 5 | - |
 | SM2-134 | Hand a bout back to your agent from the mat at any time. | Ways back from the mat to auto-play mid-bout | absent (absent; [SC 5]) | Hand back on Story bouts only; Ringside resumes "Handed back, round N" | M4 | tests/story-live-bout.test.mjs (handBack); match-events test that only story-mode and story render Hand back | 5 | - |
 | SM2-135 | Playback speeds go from Normal and 2× to Step, 1×, 2×, 4× and Skip, all free from the first bout. | Playback speeds | 2 + Skip (Ladder reel); none in Story (counted from code; code: app/bout-reel-dialog.tsx line 183) | 5 (Step, 1×, 2×, 4×, Skip) | M4 | tests/story-docket-ui.test.mjs (speed controls) | 5 | - |

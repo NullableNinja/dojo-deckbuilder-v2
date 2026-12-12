@@ -13,7 +13,7 @@ import { cardMotionDisabled } from "./card-motion";
 import { resolveSprite, type PoseId } from "./fighter-sprites";
 import { facingProps, type ArtCard } from "./card-art";
 import { playFoley } from "./paper-foley";
-import type { ReelBeat } from "./bout-reel";
+import type { ReelBeat, ReelStatus } from "./bout-reel";
 import { ANNOUNCERS, type CommentaryLine } from "./commentary";
 import { AVATAR_IMAGES } from "./avatar-catalog";
 import type { AvatarKey } from "./user-preferences";
@@ -77,7 +77,7 @@ function captionFor(beat: ReelBeat | null, fighters: [Fighter, Fighter], cardNam
   return `${loser} hits the carpet. ${winner} wins.`;
 }
 
-export function BoutReelDialog({ beats, fighters, start, place, cardName, onClose, between, stamp, eyebrow, opening, closing, calls, finishLabel = "See the report" }: {
+export function BoutReelDialog({ beats, fighters, start, place, cardName, onClose, between, stamp, eyebrow, opening, closing, calls, finishLabel = "See the report", startStatus }: {
   beats: ReelBeat[]; fighters: [Fighter, Fighter]; start: [number, number]; place: string; cardName: (id: string) => string; onClose: () => void;
   /** Shown while the reel waits on a break (a coached bout's call). */
   between?: ReactNode;
@@ -92,6 +92,8 @@ export function BoutReelDialog({ beats, fighters, start, place, cardName, onClos
   calls?: Record<number, CommentaryLine[]>;
   /** The closing button's words once the reel has finished (a reel watched back closes to what opened it). */
   finishLabel?: string;
+  /** The bout's status before the first beat: with it (and beats that carry theirs) a status strip runs under the stage. */
+  startStatus?: ReelStatus;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [still] = useState(() => cardMotionDisabled());
@@ -177,6 +179,7 @@ export function BoutReelDialog({ beats, fighters, start, place, cardName, onClos
       </p>)}</div>}
       {finished && beat?.kind === "finish" && <span className={`bout-reel__stamp${beat.winner === 0 ? " is-won" : " is-lost"}`} aria-hidden="true">{stamp ?? (beat.winner === 0 ? "Won" : "Lost")}</span>}
     </div>
+    {(beat?.status ?? startStatus) && <ReelStatusStrip status={(beat?.status ?? startStatus)!} round={beat?.round ?? 1} hp={hp} fighters={fighters} />}
     <p className="bout-reel__caption" aria-live="polite">{captionFor(beat, fighters, cardName)}
       {talk && <span className="sr-only">{talk.map((line, side) => line ? ` ${fighters[side].name}: “${line}”` : "").join("")}</span>}
       {called && <span className="sr-only">{called.map((line) => ` ${ANNOUNCERS[line.voice].name}: ${line.text}`).join("")}</span>}</p>
@@ -188,4 +191,22 @@ export function BoutReelDialog({ beats, fighters, start, place, cardName, onClos
       {finished && !onBreak && <button type="button" ref={finishRef} className="button primary" onClick={onClose}>{finishLabel} <span aria-hidden="true">→</span></button>}
     </footer>
   </dialog>;
+}
+
+/**
+ * The watched bout's status strip (Story Mode's Ringside, SM2-132): the round, both fighters' HP, Belt and training
+ * stripes, Momentum where the printing has it, the location in play and how many cards the opponent holds. It follows
+ * the beat on screen; a screen reader reads it as one line per change.
+ */
+function ReelStatusStrip({ status, round, hp, fighters }: { status: ReelStatus; round: number; hp: [number, number]; fighters: [Fighter, Fighter] }) {
+  const pips = (count: number) => (count > 0 ? ` ${"●".repeat(Math.min(count, 5))}` : "");
+  const facts: [string, string][] = [
+    ["Round", String(round)],
+    ["HP", `${hp[0]} · ${hp[1]}`],
+    ["Belt", `${status.belts[0]}${pips(status.stripes[0])} · ${status.belts[1]}${pips(status.stripes[1])}`],
+    ...(status.momentum ? [["Momentum", `${status.momentum[0]} · ${status.momentum[1]}${status.momentumCap ? ` / ${status.momentumCap}` : ""}`] as [string, string]] : []),
+    ["Location", status.location ?? "None in play"],
+    [`${fighters[1].name.split(",")[0]}'s hand`, `${status.hands[1]} card${status.hands[1] === 1 ? "" : "s"}`],
+  ];
+  return <dl className="reel-status" aria-label="Bout status">{facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>;
 }

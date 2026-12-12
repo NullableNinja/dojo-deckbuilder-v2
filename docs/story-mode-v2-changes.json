@@ -2087,12 +2087,12 @@
       "baselineSource": "code: app/bout-reel-dialog.tsx",
       "target": "6 (round, HP, Belt pips, Momentum, Location, opponent's hand count)",
       "milestone": "M2a",
-      "verify": "npm run audit:story: Ringside status strip, phone and desktop",
+      "verify": "tests/story-v2-next.test.mjs (a watched bout's reel carries the bout's status on each beat); M2b browser audit: the Ringside status strip at 390 x 844, light and dark",
       "scorecard": [
         5
       ],
-      "status": "partial",
-      "statusNote": "Watch plays the Corporate Ladder's bout reel; its six-fact status strip is not built yet."
+      "status": "delivered",
+      "statusNote": "Round, both HPs, Belts with training stripes, Location and the opponent's hand count always; Momentum joins them in a printing that has it (the First Printing has none)."
     },
     {
       "id": "SM2-133",

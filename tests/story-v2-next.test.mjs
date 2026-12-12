@@ -15,6 +15,7 @@ import { spaceInfo } from "../engine/story/spaces.mjs";
 import { bandFailures, simulateMany } from "../engine/story/sim.mjs";
 import { SPACE_KINDS } from "../engine/story/board.mjs";
 import { fileChapterWin } from "../app/saga-store.ts";
+import { reelBeats } from "../app/bout-reel.ts";
 import { deckRows, namedPrizes, spaceRows, starterDeckOf } from "../app/saga-view.ts";
 
 const ENV = demoEnv();
@@ -193,4 +194,14 @@ test("winning an arc's chapters files the Living Dojo campaign and pays the lead
   assert.equal(results[arc.chapters.indexOf(withNode.at(-1))], arc.protagonistId);
   assert.equal(fileChapterWin(ENV, { arcId: arc.id, chapterId: withNode.at(-1) }, deps), null, "a replayed win pays no second foil");
   assert.equal(foils.size, 1);
+});
+
+// SM2-132: a watched bout's reel carries the status strip's facts on every beat; reels without them are unchanged.
+test("a watched bout's reel carries the bout's status on each beat", () => {
+  const status = (n) => ({ belts: ["White", "Gold"], stripes: [n, 0], momentum: null, momentumCap: null, location: "Break room", hands: [5, 5 - n] });
+  const events = [{ type: "attack", round: 1, attacker: 0, damage: 3, card: "x" }, { type: "attack", round: 2, attacker: 1, damage: 2, card: "y" }];
+  const beats = reelBeats({ events, snapshots: [{ events: 1, hp: [25, 15], status: status(1) }, { events: 2, hp: [23, 15], status: status(2) }], start: [25, 18], winner: 0, reason: "knockout" });
+  assert.deepEqual(beats.map((beat) => beat.status?.hands[1]), [4, 3, 3]);
+  const plain = reelBeats({ events, snapshots: [{ events: 2, hp: [23, 15] }], start: [25, 18], winner: 0, reason: "knockout" });
+  assert.ok(plain.every((beat) => !("status" in beat)), "a reel without status is as before");
 });
