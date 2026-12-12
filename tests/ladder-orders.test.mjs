@@ -311,3 +311,10 @@ test("the orders' words match their numbers: the vending line names vendingAbove
   const vending = AUTO_CONTINUE.orders.find((row) => row.id === "vending");
   assert.ok(vending.options.some((option) => option.label.includes(`${Math.round(AUTO_CONTINUE.vendingAbove * 100)}%`)));
 });
+
+test("the bout reel names its place as the strip and stage do: the floor's name, then Floor N (Floor N½ on a half floor)", () => {
+  const run = newRun(RUN_FIGHTERS[0], 11, "2026-12-12T10:00:00.000Z");
+  const bout = autoBattle(run, { table: TABLE, names: String });
+  assert.equal(bout.reel.place, `${FLOORS[0].name}, Floor 1`);
+  assert.doesNotMatch(bout.reel.place, / of \d/, "no floor count that reads like the stop count");
+});

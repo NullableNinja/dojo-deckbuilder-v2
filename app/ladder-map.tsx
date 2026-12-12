@@ -137,7 +137,7 @@ export function LadderMap({ run, portrait }: { run: FieldRun; portrait: (catalog
     <div className="ladder-floor">
       <header>
         {half ? <><span className="eyebrow">Half floor · between Floors {floorIndex} and {floorIndex + 1}</span><b>{half.name}, Floor {half.number}</b></>
-          : <><span className="eyebrow">Floor {floorIndex + 1} of {FLOORS.length}</span><b>{FLOORS[floorIndex].name}</b></>}
+          : <><span className="eyebrow">Floor {floorIndex + 1}</span><b>{FLOORS[floorIndex].name}</b></>}
         {/* At the run's very start the stage shows the full slip; from then on the floor header carries it. */}
         {run.buildingNotice && run.status === "active" && (run.stop > 0 || run.bouts.length > 0) && <NoticeSlip compact title={run.buildingNotice.title} line={run.buildingNotice.line} />}
       </header>

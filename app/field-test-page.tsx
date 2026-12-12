@@ -159,7 +159,7 @@ function FloorBriefing({ floorIndex, compact }: { floorIndex: number; compact: b
   const floor = FLOORS[floorIndex];
   if (compact) return <details className="field-briefing-compact"><summary>Floor briefing</summary><p>{floor.intro}</p></details>;
   return <header className="field-briefing">
-    <span className="field-briefing-number">Floor {floorIndex + 1} of {FLOORS.length}</span>
+    <span className="field-briefing-number">Floor {floorIndex + 1}</span>
     <h2>{floor.name}</h2>
     {floor.intro && <p>{floor.intro}</p>}
   </header>;
@@ -173,7 +173,7 @@ function StopHeader({ run, stop, compact }: { run: FieldRun; stop: Stop; compact
     ? <details className="field-briefing-compact"><summary>Half floor {half.number}: {half.name}</summary><p>{half.intro}</p></details>
     : <header className="field-briefing field-briefing--half"><span className="field-briefing-number">Floor {half.number} · half floor</span><h2>{half.name}</h2><p>{half.intro}</p></header>;
   if (compact) return null;
-  return <span className="eyebrow">{half ? `${half.name}, Floor ${half.number}` : `${FLOORS[stop.floor].name} · Floor ${stop.floor + 1} of ${FLOORS.length}`}</span>;
+  return <span className="eyebrow">{half ? `${half.name}, Floor ${half.number}` : `${FLOORS[stop.floor].name}, Floor ${stop.floor + 1}`}</span>;
 }
 
 /** The half floors between the floors, in order (content/field-test.json), for the status strip's floor row. */
@@ -194,7 +194,7 @@ function RunStatusStrip({ run, floor }: { run: FieldRun; floor: number }) {
   return <section className="field-run-status" aria-label="Current run">
     {art && <img src={art} alt="" {...facingProps(art)} />}
     <div><h2>{shortName(run.fighterId)}</h2><div className="field-status-hp"><progress aria-label="Fighter HP" value={run.hp} max={run.maxHp} /><b>{run.hp}/{run.maxHp} HP</b></div></div>
-    <span>{half ? `Floor ${half.number}` : `Floor ${floor + 1} of ${FLOORS.length}`}</span>
+    <span>{half ? `Floor ${half.number}` : `Floor ${floor + 1}`}</span>
     <div className="field-run-status__track">
       <p>{where}</p>
       <ol aria-hidden="true">{steps.map((step) => <li key={step.key} className={`${step.at < here ? "is-done" : step.at === here ? "is-here" : ""}${step.at % 2 ? " is-half" : ""}`}>{step.at % 2 ? "" : step.label}</li>)}</ol>
