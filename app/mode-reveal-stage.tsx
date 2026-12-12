@@ -159,7 +159,8 @@ function RevealStage({ queue, onFile, onGo, onDone }: StageProps) {
     }
     onFile(ids);
     glow(all ? ids.map(homeTab) : [homeTab(entry.mode.id)], still);
-    if (!all && left > 0) { setIndex(index + 1); return; }
+    // The next tile starts taped shut: reset the stage in the same render, so it never mounts torn.
+    if (!all && left > 0) { setStage(still ? "ready" : "drop"); setIndex(index + 1); return; }
     onDone();
     restoreFocus(home);
   };
