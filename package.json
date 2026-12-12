@@ -31,6 +31,7 @@
     "simulate:modes": "node scripts/simulate-modes.mjs",
     "engine:fingerprint": "node scripts/engine-regression-fingerprint.mjs",
     "field-data": "node scripts/field-data.mjs 3000",
+    "field-data:second-printing": "node --experimental-strip-types scripts/field-data.mjs 3000 --printing second-printing",
     "balance": "node scripts/balance-report.mjs 2 certified",
     "editions:build": "node scripts/build-second-printing.mjs",
     "cards:trial": "node scripts/card-trials.mjs",

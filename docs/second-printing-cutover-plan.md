@@ -192,13 +192,17 @@ rethink retires dispatching, this milestone shrinks to the fought contracts.
   entries compile at every amount and pass seeded card trials on the Second Printing (`tests/forge-second-printing.test.mjs`).
 - *M7b:* `forge` is rule `"player"` (not `"main"`: with the switch off, "main" would deal the First Printing while the
   player's own matches, and so their Forge Five, are on the Second Printing preview; with the switch on both rules give
-  the main printing; the lead agreed, decision 289). The test bench, sparring (`app/forge-sparring.ts`, judged against an even match until Second
-  Printing field data exists) and the Forge Five in the Market deal the player's printing; the First Printing's
+  the main printing; the lead agreed, decision 289). The test bench, sparring (`app/forge-sparring.ts`) and the Forge Five in the Market deal the player's printing; the First Printing's
   status-effects module is added on First Printing tables only. A design records its printing (`printing`); the Forge
   page moves the desk and every binder design to the Forge's printing where its effects map one to one (all of today's
   menu: a toast says how many moved) and marks the rest "needs reforging" (`reforgeReasons`). Card faces and rules text
   follow the design's printing. Short share codes are format 2 (a printing byte); format-1 codes open as First Printing
   cards.
+- *Follow-up (Dec 12, branch `sp-field-data`):* Second Printing Field Data. `scripts/field-data.mjs --printing
+  second-printing` (`npm run field-data:second-printing`) plays 3000 seeded certified Quick Duels through `EngineSession`
+  at the current table and writes `app/data/field-data-second-printing.json`. Sparring now compares a Second Printing
+  card with printed Second Printing peers at its price (an even match only when none have data), and the Card Library's
+  Second Printing Dossier shows its Field Data panel (`app/field-data-files.ts` reads both printings).
 *Original brief:*
 - *M7a:* a forged card is a Second Printing effect program from the closed lists in `docs/card-writing-guidelines.md`
   (the same menu, written as triggers, conditions and effects); `SecondPrintingGame` accepts custom cards through the
