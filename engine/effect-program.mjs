@@ -1667,7 +1667,13 @@ function washesOffMissingStatus(run, option) {
 }
 
 /** Mandatory costs a play needs before it may be played (Kata preflight): every cost in its onPlay costs. */
-export function preflightPasses(run, program) {
+export function preflightPasses(run, program) { return preflightFailure(run, program) === null; }
+
+/**
+ * Why a play fails its preflight (the same checks as preflightPasses): "cost" when a mandatory cost cannot be paid,
+ * "condition" when a "play only if" requirement does not hold, or null when the play may go ahead. Read-only.
+ */
+export function preflightFailure(run, program) {
   const costs = [];
   const collect = (op) => {
     if (op.trigger !== undefined && op.trigger !== run.trigger) return;
@@ -1690,7 +1696,9 @@ export function preflightPasses(run, program) {
   };
   const required = [];
   program.forEach(collect);
-  return costs.every((op) => payable(run, op)) && required.every((condition) => condition.conditions ? conditionsPass(run, condition.conditions) : condition.status ? run.host.statusApplicable(targetId(run, condition.status.target), condition.status.status) : run.host.yellFact(run.actorId, condition.kind));
+  if (!costs.every((op) => payable(run, op))) return "cost";
+  const holds = (condition) => condition.conditions ? conditionsPass(run, condition.conditions) : condition.status ? run.host.statusApplicable(targetId(run, condition.status.target), condition.status.status) : run.host.yellFact(run.actorId, condition.kind);
+  return required.every(holds) ? null : "condition";
 }
 
 function cardRequest(run, op, candidates, count, prompt) {

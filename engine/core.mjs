@@ -2612,11 +2612,67 @@ export class Game {
     this.refineBought(player, card); this.refillMarketSlot(slot); this.emit({ type: "purchase", player: player.id, card: card.catalogId, cost: finalCost, printedCost: cost(card), focusRemaining: player.focus }); return true;
   }
 
-  canPlayCard(player, card) {
-    if (!card) return false;
-    if (card.subtype === "Consumable" && this.hasStatus(player, "restrictConsumable")) return false;
-    if (card.subtype === "Weapon" && this.hasStatus(player, "restrictWeapon")) return false;
-    return true;
+  canPlayCard(player, card) { return this.cardPlayBlock(player, card) === null; }
+
+  /**
+   * Why this card may not be played at all right now (the checks canPlayCard makes), as a why-not code
+   * (engine/why-not.mjs): "restricted" when an effect forbids it, or null when nothing does. Read-only.
+   */
+  cardPlayBlock(player, card) {
+    if (!card) return "not-now";
+    if (card.subtype === "Consumable" && this.hasStatus(player, "restrictConsumable")) return "restricted";
+    if (card.subtype === "Weapon" && this.hasStatus(player, "restrictWeapon")) return "restricted";
+    return null;
+  }
+
+  /**
+   * What forbids playing this card on its owner's own turn beyond canPlayCard, as getLegalActions applies it: an
+   * Attack ban, or "you cannot equip this turn". A why-not code (engine/why-not.mjs) or null. Read-only.
+   */
+  turnPlayRestriction(player, card) {
+    if (isAttack(card) && this.hasStatus(player, "restrictAttack")) return "restricted";
+    if (PERMANENT_EQUIPMENT.includes(card.subtype) && player.noEquipThisTurn) return "restricted";
+    return null;
+  }
+
+  /**
+   * Where a card in hand is used, from its card data through the checks getLegalActions makes: the phases of its
+   * owner's own turn ("Initiate" to equip, "Yell", "Ascend") and "Defense" for a card that answers a strike. Read-only.
+   */
+  playWindows(card) {
+    const windows = [];
+    if (PERMANENT_EQUIPMENT.includes(card.subtype)) windows.push("Initiate");
+    if (isAttack(card) || this.canPlayYellCard(card) || this.practicable(card) || this.isBadHabitCard(card)) windows.push("Yell");
+    if (this.consumablePlayableIn(card, "Ascend")) windows.push("Ascend");
+    if (isDefense(card) || card.subtype === "Reaction Item" || this.consumableAnswersAttack(card)) windows.push("Defense");
+    return windows;
+  }
+
+  /** A Defense may be practised in Yell where the table allows it (definition.economy.defensePractice). */
+  practicable(card) { return isDefense(card) && this.definition.economy.defensePractice.usesPerTurn > 0; }
+
+  /** The card the table's Bad Habit rule cashes for Focus (definition.economy.badHabitFocus). */
+  isBadHabitCard(card) { const rule = this.definition.economy.badHabitFocus; return Boolean(rule && rule.usesPerTurn >= 1 && card.catalogId === rule.catalogId); }
+
+  /**
+   * Why a card in hand has no legal play in the current phase of its owner's turn, when the phase is one of its
+   * playWindows: an effect forbids it, no fighter can be targeted, its preflight fails, or its once-per-turn use is
+   * spent. A why-not code (engine/why-not.mjs); "not-now" when none of these explains it. Read-only.
+   */
+  handPlayBlock(player, card) {
+    const restriction = this.turnPlayRestriction(player, card);
+    if (restriction) return restriction;
+    if (isAttack(card) && !this.legalTargets(player).length) return "no-target";
+    const blocked = this.cardPlayBlock(player, card);
+    if (blocked) return blocked;
+    if (this.phase === "Yell" && ((this.practicable(card) && player.practiceUsed) || (this.isBadHabitCard(card) && player.badHabitFocusUsed))) return "used";
+    return "not-now";
+  }
+
+  /** Does this Defense cover the strike's zone for this defender: its printed zones, or "your next Defense may defend
+   * that zone in addition to its printed zones"? */
+  defenseCovers(defender, card, zone) {
+    return coversZone(card, zone) || defender.statuses.find((status) => status.action === "extraDefenseZone")?.value === zone;
   }
 
   canPlayYellCard(card) {
@@ -2932,10 +2988,13 @@ export class Game {
 
   /** One Defense card covering the zone; a Reaction Item that is played "as a Defense card" counts as one. */
   defenseOptions(defender, window) {
-    const reactionDefense = (card) => !window.reactionsSuppressed && card.subtype === "Reaction Item" && this.cardEffects(card, "onDefenseDeclared").length > 0;
-    // "Your next Defense may defend that zone in addition to its printed zones."
-    const extraZone = defender.statuses.find((status) => status.action === "extraDefenseZone")?.value;
-    return defender.hand.filter((card) => (isDefense(card) || reactionDefense(card)) && (coversZone(card, window.zone) || extraZone === window.zone)).map((card) => ({ id: card.instanceId, label: card.name }));
+    return defender.hand.filter((card) => this.defendsWith(card, window) && this.defenseCovers(defender, card, window.zone)).map((card) => ({ id: card.instanceId, label: card.name }));
+  }
+
+  /** A card that may be this strike's Defense if it covers the zone: a Defense card, or a Reaction Item played "as a
+   * Defense card" while Reactions are allowed. */
+  defendsWith(card, window) {
+    return isDefense(card) || (!window.reactionsSuppressed && card.subtype === "Reaction Item" && this.cardEffects(card, "onDefenseDeclared").length > 0);
   }
 
   /** Reaction Items whose declaration trigger applies, Consumables whose timing allows it, and Equipment the defender may exhaust in answer. */
