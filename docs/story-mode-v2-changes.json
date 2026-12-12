@@ -2970,10 +2970,12 @@
       "baselineSource": "docs/story-mode-v2-scorecard.md, measure 11",
       "target": "≤ 2",
       "milestone": "M2b",
-      "verify": "tests/story-mode-ui.test.mjs (roving focus keys)",
+      "verify": "M2b browser audit (keyboard: the board is one tab stop, arrows walk the road, Home and End jump to the Front Desk and the boss gate, Enter opens the space's sheet and Escape returns focus to the space)",
       "scorecard": [
         11
-      ]
+      ],
+      "status": "delivered",
+      "statusNote": "The board is one tab stop; one Tab from it reaches Roll."
     },
     {
       "id": "SM2-189",

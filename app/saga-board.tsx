@@ -3,7 +3,7 @@
 // the dice in the thumb zone with each die's result beside it. Spaces are real buttons (44 px, keyboard-reachable) that
 // name what they are and how they stand (ahead, passed, landed). Every fact comes from the engine's describe(); the
 // board draws, it never decides.
-import { useMemo, type CSSProperties, type ReactNode } from "react";
+import { useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { boardEdges, boardSpaces, type RunEnv } from "./saga-view.ts";
 import { sagaPortrait } from "./saga-assets";
 
@@ -56,6 +56,30 @@ export function SagaBoard({ env, described, pegAt, hopMs, lights, protagonistId,
   const edges = useMemo(() => boardEdges(env, described.chapterId), [env, described.chapterId]);
   const lit = new Map(lights.map((light) => [light.id, light]));
   const peg = byId.get(pegAt);
+  // The board is one tab stop (SM2-188): the space under focus, else the peg's. Arrows walk the road (right and down to
+  // the next space, left and up to the one before), Home is the Front Desk, End the boss gate, Enter opens the sheet.
+  const [focusId, setFocusId] = useState<string | null>(null);
+  const list = useRef<HTMLOListElement>(null);
+  const roving = focusId && byId.has(focusId) ? focusId : described.peg;
+  const { ahead, behind } = useMemo(() => {
+    const next = new Map<string, string>(), previous = new Map<string, string>();
+    for (const [from, to] of edges) { if (!next.has(from)) next.set(from, to); if (!previous.has(to)) previous.set(to, from); }
+    return { ahead: next, behind: previous };
+  }, [edges]);
+  const board = env.pkg.chapters.get(described.chapterId)?.board;
+  const moveFocus = (id: string | undefined) => {
+    if (!id || !byId.has(id)) return;
+    setFocusId(id);
+    list.current?.querySelector<HTMLButtonElement>(`[data-space="${CSS.escape(id)}"]`)?.focus();
+  };
+  const onKey = (event: KeyboardEvent<HTMLOListElement>) => {
+    const at = (event.target as HTMLElement).closest<HTMLElement>("[data-space]")?.dataset.space;
+    if (!at) return;
+    const to = ({ ArrowRight: ahead.get(at), ArrowDown: ahead.get(at), ArrowLeft: behind.get(at), ArrowUp: behind.get(at), Home: board?.start, End: board?.bossGate } as Record<string, string | undefined>)[event.key];
+    if (to === undefined && !["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp", "Home", "End"].includes(event.key)) return;
+    event.preventDefault();
+    moveFocus(to);
+  };
   const portrait = sagaPortrait(protagonistId);
   return <div className="saga-board" role="group" aria-label={`The board: ${spaces.length} spaces`}>
     <svg className="saga-board-ink" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -66,13 +90,13 @@ export function SagaBoard({ env, described, pegAt, hopMs, lights, protagonistId,
         return <line key={`${from}-${to}`} className={walked ? "is-walked" : undefined} x1={a.x} y1={a.y} x2={b.x} y2={b.y} vectorEffect="non-scaling-stroke" />;
       })}
     </svg>
-    <ol className="saga-spaces">
+    <ol className="saga-spaces" ref={list} onKeyDown={onKey} aria-label="Spaces: arrow keys walk the road, Home and End jump to the Front Desk and the boss gate">
       {spaces.map((space) => {
         const light = lit.get(space.id);
         const objective = env.pkg.chapters.get(described.chapterId)?.board?.tiles?.get(space.id)?.objective;
         const label = `${space.name}${space.wing ? `, ${env.pkg.chapters.get(described.chapterId)?.board?.wings?.[space.wing]?.label ?? space.wing}` : ""}${space.story ? ", story stop" : ""}${objective ? ", goal space" : ""}: ${MARK_WORDS[space.mark as keyof typeof MARK_WORDS]}${light ? `. A ${light.die} lands here${light.stop === "halt" ? " (the story stops the move here)" : ""}` : ""}`;
         return <li key={space.id} className={`saga-space is-${space.kind} mark-${space.mark}${light ? " is-lit" : ""}${light?.focus ? " is-lit-focus" : ""}${objective ? " is-objective" : ""}`} style={{ "--x": `${space.x}%`, "--y": `${space.y}%` } as CSSProperties}>
-          <button type="button" aria-label={label} onClick={() => onSpace?.(space.id)} data-space={space.id}>
+          <button type="button" aria-label={label} onClick={() => onSpace?.(space.id)} data-space={space.id} tabIndex={space.id === roving ? 0 : -1} onFocus={() => setFocusId(space.id)}>
             <SpaceGlyph kind={space.kind} />
             {space.mark === "landed" && <i className="saga-stamp" aria-hidden="true" />}
             {space.mark === "passed" && <i className="saga-tick" aria-hidden="true" />}

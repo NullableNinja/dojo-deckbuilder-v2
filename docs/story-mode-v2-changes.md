@@ -88,7 +88,7 @@ v1 baselines: 61 measured, 97 counted from code, 98 absent in v1.
 | M1 | 0 | 0 | 0 | 38 |
 | M1.5 | 0 | 0 | 0 | 28 |
 | M2a | 62 | 2 | 1 | 0 |
-| M2b | 2 | 0 | 0 | 32 |
+| M2b | 3 | 0 | 0 | 31 |
 | M3 | 0 | 0 | 0 | 47 |
 | M4 | 0 | 0 | 0 | 44 |
 
@@ -412,7 +412,7 @@ v1 baselines: 61 measured, 97 counted from code, 98 absent in v1.
 
 | ID | Change | Metric | v1 | v2 target | M | Checked by | SC | Status |
 |---|---|---|---|---|---|---|---|---|
-| SM2-188 | The board is one tab stop with roving focus: arrows move along the road, Enter opens the card, Home and End jump. | Tab presses from the board to the current action | 7 (measured; [SC 11]) | ≤ 2 | M2b | tests/story-mode-ui.test.mjs (roving focus keys) | 11 | - |
+| SM2-188 | The board is one tab stop with roving focus: arrows move along the road, Enter opens the card, Home and End jump. | Tab presses from the board to the current action | 7 (measured; [SC 11]) | ≤ 2 | M2b | M2b browser audit (keyboard: the board is one tab stop, arrows walk the road, Home and End jump to the Front Desk and the boss gate, Enter opens the space's sheet and Escape returns focus to the space) | 11 | delivered: The board is one tab stop; one Tab from it reaches Roll. |
 | SM2-189 | "Spaces as a list" offers the board as an equivalent list for screen readers and 200% zoom. | Text-equivalent view of the board | absent (absent; absent in v1: no such feature in app/story-*.ts(x)) | 1 list view with every space's state | M2b | npm run audit:story: list view at 200% zoom | 11 | - |
 | SM2-190 | Space labels announce hopped and route-not-taken states. | Space states announced | 3 (position, kind, ahead/done) (measured; [SC 11]) | 5 (+ hopped, route not taken) | M2b | tests/story-mode-ui.test.mjs (space aria-labels) | 11 | - |
 | SM2-191 | Every label meets 4.5:1 contrast on both sheets. | Labels below 4.5:1 | 1 (dark "Risky" lane tag, 4.21:1) (measured; [SC 11]) | 0 in both themes | M2b | npm run audit:story: scripted contrast check, light and dark | 11 | - |
