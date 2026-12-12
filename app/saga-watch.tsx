@@ -9,7 +9,7 @@ import { BoutReelDialog } from "./bout-reel-dialog";
 import type { ArtCard } from "./card-art";
 import { sagaCard, sagaNames } from "./saga-assets";
 import { SAGA_EVENT, sagaTable, type SagaBout } from "./saga-launch";
-import { outcomeOf, playToEnd, sagaBoutSession } from "./saga-bout-play";
+import { autoReceipt, outcomeOf, playToEnd, sagaBoutSession, type AutoReceipt } from "./saga-bout-play";
 
 /** Plays the whole bout on the engine with the computer on both seats, in the run's printing; the reel and the result. */
 function watchBout(bout: SagaBout, key: string) {
@@ -22,7 +22,7 @@ function watchBout(bout: SagaBout, key: string) {
   return {
     beats: reelBeats({ events: game.events, snapshots, start, winner: game.winner, reason: game.reason }), start, startStatus,
     maxHp: [game.players[0].maxHp, game.players[1].maxHp] as [number, number],
-    result: outcomeOf(game),
+    result: { ...outcomeOf(game), receipt: autoReceipt(session, game, "watched") },
   };
 }
 
@@ -50,7 +50,7 @@ function statusOf(raw: unknown): ReelStatus {
 const reelFighter = (id: string, maxHp: number) => ({ card: sagaCard(id) as unknown as ArtCard, name: sagaNames.fighter(id), maxHp });
 
 /** The watched bout as the bout reel; closing it files the result. */
-export default function SagaWatch({ bout, boutKey, place, onDone }: { bout: SagaBout; boutKey: string; place: string; onDone: (result: { won: boolean; hpAfter: number; opponentHpAfter?: number }) => void }) {
+export default function SagaWatch({ bout, boutKey, place, onDone }: { bout: SagaBout; boutKey: string; place: string; onDone: (result: { won: boolean; hpAfter: number; opponentHpAfter?: number; receipt?: AutoReceipt | null }) => void }) {
   const watched = useMemo(() => watchBout(bout, boutKey), [bout, boutKey]);
   return <BoutReelDialog beats={watched.beats} start={watched.start} place={place} cardName={sagaNames.card} eyebrow={`Story Mode · watching · ${place}`}
     fighters={[reelFighter(bout.protagonistId, watched.maxHp[0]), reelFighter(bout.opponentId, watched.maxHp[1])]}

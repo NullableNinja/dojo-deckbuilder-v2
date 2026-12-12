@@ -18,6 +18,9 @@ import { GambleWheel, type WheelDraw } from "./saga-wheel";
 import { quickFileBout, useOddsList } from "./saga-odds";
 import { oddsChange } from "../engine/story/odds.mjs";
 import { sagaPrinting, sagaTable } from "./saga-launch";
+import { payNote, payStoryAuto } from "./saga-pay";
+import { wholeOpponentHp } from "./saga-store";
+import type { AutoReceipt } from "./saga-bout-play";
 import "./saga.css";
 
 export type BoutResult = { won: boolean; hpAfter: number; opponentHpAfter?: number; how?: "hand" | "watched" | "quick" | "sim" };
@@ -125,12 +128,22 @@ export function SagaChapterPlay({ env, arcId, chapterId, seed, actions: savedAct
     </main>;
   }
 
+  /**
+   * Files a bout the computer played (Watch, Quick-file): the result joins the run, and its receipt pays Merit in the
+   * career (Story Mode always pays; it is never charged to the Timesheet). The ticker says what was paid.
+   */
+  const fileAuto = (result: BoutResult & { receipt?: AutoReceipt | null }, how: "watched" | "quick", extra: { odds?: number } = {}) => {
+    if (decision.kind !== "bout" || busy) return;
+    const note = payNote(payStoryAuto(result.receipt));
+    act({ type: "boutResult", how, won: result.won, hpAfter: result.hpAfter, ...wholeOpponentHp(result.opponentHpAfter), ...extra });
+    if (note) setNotes((now) => [...now, note]);
+  };
   const sceneTitle = decision.kind === "scene" ? (decision.intro ? stamp ?? "A new lead" : decision.vs ? "Before the bell" : decision.halt ? "Story stop" : "Scene") : "";
   const quickFile = (odds: { win: number }) => {
     if (decision.kind !== "bout" || quickBusy) return;
     setQuickBusy(true);
     quickFileBout(decision.bout, sagaTable())
-      .then((result) => act({ type: "boutResult", how: "quick", won: result.won, hpAfter: result.hpAfter, odds: odds.win }))
+      .then((result) => fileAuto(result, "quick", { odds: odds.win }))
       .catch(() => setNotes(["Quick-file could not run here: fight it or watch it"]))
       .finally(() => setQuickBusy(false));
   };
@@ -153,7 +166,7 @@ export function SagaChapterPlay({ env, arcId, chapterId, seed, actions: savedAct
       pay={boutPay(decision.bout, goldStarsOf(chapter))} prizes={namedPrizes(env, decision.bout?.named, sagaNames)} printing={sagaPrinting()} quickBusy={quickBusy} onQuick={quickFile}
       onResume={boutOnMat ? onResumeBout : undefined}
       onFight={() => onBout(decision.bout, "hand", (result) => act({ type: "boutResult", how: "hand", ...result }))}
-      onWatch={() => onBout(decision.bout, "watched", (result) => act({ type: "boutResult", how: "watched", ...result }))} />}
+      onWatch={() => onBout(decision.bout, "watched", (result) => fileAuto(result, "watched"))} />}
     {sheetsOpen && decision.kind === "scene" && <SagaStage key={run.actions.length} env={env} state={run.state} sceneId={decision.scene} still={still} title={sceneTitle}
       onDone={(picks: ScenePick[]) => act({ type: "sceneDone", picks })} />}
     {wheel && !busy && <GambleWheel draw={wheel} still={still} onDone={() => setWheel(null)} />}

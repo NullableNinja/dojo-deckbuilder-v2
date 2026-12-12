@@ -39,6 +39,8 @@ export function meritOnlyReasons(lines: PayrollLine[]): string[] {
   }
   for (const line of lines) {
     if (line.id === "timesheet" && !line.unpaid && (line.charged ?? 0) > 0 && line.source) add(sourceLabel(line.source), line.source);
+    // An exempt match (Story Mode) is not charged, but what Auto played unwatched still counts at that source's weight.
+    if (line.id === "timesheet-exempt" && (line.asked ?? 0) > 0 && line.source) add(sourceLabel(line.source), line.source);
     if (line.id === "paid-time-off") add("the Paid Time Off bonus", "paid-time-off");
   }
   return [...new Set(reasons)];

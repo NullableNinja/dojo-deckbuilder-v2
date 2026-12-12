@@ -141,6 +141,15 @@ by playing; option (a) of decision 257 (a reduced share for a hand-off after the
 Dec 12** (below): a bout finished unwatched before half of it was played by hand charges its hand turns to the
 Timesheet too, and counts them as unwatched.
 
+**Story Mode is exempt (owner, Dec 12).** Story Mode is finite chapter content, not farmable, so its bouts (event kinds
+`story`, `story-mode` and `saga`, listed in `earnRules.timesheet.exempt`) always pay their Merit, however they were
+played: by hand, handed to Auto on the mat or in the pop-up, or watched or quick-filed on Story v2's board (both now
+file a receipt, `app/saga-bout-play.ts` `autoReceipt`). They are never charged to the Timesheet and never capped by it;
+the payroll says "Story Mode: not counted against your daily Timesheet". The Clearance weights still apply, so unwatched
+Auto in Story counts 10% toward the level and watched Auto by its speed. The simulator now treats Story as finite (about
+320 bouts on a first play-through, `SESSION.storyBouts`); the typical player is unchanged, and a player who hands every
+bout to Auto reaches Level 30 in 243 hours instead of 267.
+
 ## What counts toward your level (Dec 12)
 
 The owner, Dec 12: **"Stretch the curve we want online playing to be prioritized for level increases."** Online

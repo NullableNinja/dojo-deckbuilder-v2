@@ -4,7 +4,8 @@
 import packsJson from "../content/packs.json" with { type: "json" };
 import type { PayrollLine, TimesheetStatus } from "./career.ts";
 
-const SOURCES = (packsJson.earnRules as { timesheet?: { sources: Record<string, { label: string }> } }).timesheet?.sources ?? {};
+const TIMESHEET = (packsJson.earnRules as { timesheet?: { sources: Record<string, { label: string }>; exempt?: { label: string } } }).timesheet;
+const SOURCES = TIMESHEET?.sources ?? {};
 
 /** The source's name as the data gives it ("Ladder auto-battle"). */
 export const sourceLabel = (source: string | undefined) => (source && SOURCES[source]?.label) || "Unattended play";
@@ -30,6 +31,9 @@ export function timesheetLineWords(line: Pick<PayrollLine, "source" | "charged" 
   if ((line.short ?? 0) > 0) return `Timesheet full · ${label}: ${line.short} Merit not paid (${meter})`;
   return `Timesheet · ${label}: ${line.charged ?? 0} Merit charged (${meter})`;
 }
+
+/** The payroll's "timesheet-exempt" line: the data's own words ("Story Mode: not counted against your daily Timesheet"). */
+export const timesheetExemptWords = () => TIMESHEET?.exempt?.label ?? "Not counted against your daily Timesheet";
 
 /** The payroll's "paid-time-off" line: the bonus hand play drew from the bank, and what is left. */
 export const paidTimeOffLineWords = (line: Pick<PayrollLine, "bank">) => `Paid Time Off bonus · ${line.bank ?? 0} left in the bank`;
