@@ -642,10 +642,9 @@ test("corners and opponents never reach for someone the player has not met", () 
 
 test("one printing per run: runEdition asks the policy in the dojo-drama mode", () => {
   const second = { pick: "second-printing", firstPrintingCleared: false };
-  // The switch is off, but every Boss piece runs (the gate is open): a preview pick plays Story Mode on the Second
-  // Printing (decision 241); a newcomer stays on the First.
-  assert.equal(sm.runEdition(second), "second-printing", "a preview pick, now the gate is open");
-  assert.equal(sm.runEdition({ pick: null, firstPrintingCleared: false }), "first-printing", "the switch is off");
+  // The switch is on and every Boss piece runs: every run deals the Second Printing (cut-over M11).
+  assert.equal(sm.runEdition(second), "second-printing");
+  assert.equal(sm.runEdition({ pick: null, firstPrintingCleared: false }), "second-printing", "the switch is on");
   const waiting = { ...withSwitch(true), secondPrintingWaits: { "dojo-drama": ["a Boss piece that does not run"] } };
   assert.equal(sm.runEdition(second, waiting), "first-printing", "Boss Blitz waits for its whole ladder to run");
   const bossReady = { ...withSwitch(true), secondPrintingWaits: { ...EDITION_POLICY.secondPrintingWaits, "dojo-drama": [] } };

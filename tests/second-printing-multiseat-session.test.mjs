@@ -16,15 +16,15 @@ const newcomer = { pick: null, firstPrintingCleared: false };
 const picksSecond = { pick: "second-printing", firstPrintingCleared: false };
 const FIGHTERS = ["DDB-CHR-CORE-001", "DDB-CHR-CORE-006", "DDB-CHR-CORE-010", "DDB-CHR-CORE-012", "DDB-CHR-CORE-014", "DDB-CHR-CORE-016"];
 
-test("the policy deals the Second Printing for Tag Team and Free-for-All to a player who picked it, and nobody else while it is a preview", () => {
+test("the policy deals the Second Printing for Tag Team and Free-for-All to everyone (the switch is on)", () => {
   for (const mode of ["tag-team", "standard-clash"]) {
     assert.ok(EDITION_POLICY.secondPrintingModes.includes(mode), mode);
     assert.ok(secondPrintingRuns(mode), mode);
     assert.equal(editionFor("play", picksSecond, EDITION_POLICY, mode), "second-printing", mode);
-    assert.equal(editionFor("play", newcomer, EDITION_POLICY, mode), "first-printing", `${mode}: preview only`);
-    assert.equal(editionFor("play", newcomer, withSwitch(true), mode), "second-printing", `${mode}: everyone once the switch flips`);
+    assert.equal(editionFor("play", newcomer, EDITION_POLICY, mode), "second-printing", mode);
+    assert.equal(editionFor("play", newcomer, withSwitch(true), mode), "second-printing", mode);
   }
-  assert.equal(EDITION_POLICY.secondPrintingPlayable, false, "the switch stays the owner's");
+  assert.equal(EDITION_POLICY.secondPrintingPlayable, true, "the switch is on (cut-over M11)");
 });
 
 test("the mat's Tag Team and Free-for-All launches build the Second Printing game", () => {

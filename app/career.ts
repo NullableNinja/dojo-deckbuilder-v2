@@ -476,8 +476,11 @@ export function createCareerStore({ storage, now = () => new Date(), random = Ma
    */
   function settleStored(stored: CareerState): CareerState {
     const moved = (stored.curveRevision ?? 1) < economy.curveRevision;
-    const state = economy.settle(withModeHistory(stored)).state;
-    if (moved) writeRecord(state);
+    // One collection (cut-over M11): every owned First Printing card, foil and stamp moves onto its Second Printing
+    // twin once. Versioned and idempotent; the save before it stays as the backup record (writeRecord).
+    const migrated = economy.migrateToOneCollection(stored);
+    const state = economy.settle(withModeHistory(migrated.state)).state;
+    if (moved || !migrated.summary.already) writeRecord(state);
     return state;
   }
 
@@ -494,7 +497,8 @@ export function createCareerStore({ storage, now = () => new Date(), random = Ma
       writeRecord(restored);
       return { status: "career", state: restored, restoredFromBackup: true };
     }
-    const created = economy.newCareer({ profileId: Array.from({ length: 4 }, () => Math.floor(random() * 2 ** 32).toString(16).padStart(8, "0")).join(""), createdAt: now().toISOString(), rngSeed: Math.floor(random() * 2 ** 32) || 1 });
+    // A new career starts on one collection: the migration has nothing to move and is stamped done.
+    const created = economy.migrateToOneCollection(economy.newCareer({ profileId: Array.from({ length: 4 }, () => Math.floor(random() * 2 ** 32).toString(16).padStart(8, "0")).join(""), createdAt: now().toISOString(), rngSeed: Math.floor(random() * 2 ** 32) || 1 })).state;
     writeRecord(created);
     return { status: "career", state: created, restoredFromBackup: false };
   }

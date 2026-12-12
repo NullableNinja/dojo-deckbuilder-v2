@@ -193,6 +193,27 @@ test("the migration stamp survives the career store's reload and a Dojo Record c
   assert.equal(normalizeState(JSON.parse(JSON.stringify(oldCareer()))).collectionMigration, undefined);
 });
 
+test("the switch (M11) runs the migration once as the career store loads an older career, and keeps the old save as the backup", async () => {
+  const { createCareerStore, CAREER_KEY, CAREER_BACKUP_KEY, crc32 } = await import("../app/career.ts");
+  const map = new Map();
+  const storage = { getItem: (key) => (map.has(key) ? map.get(key) : null), setItem: (key, value) => map.set(key, String(value)), removeItem: (key) => map.delete(key) };
+  const old = oldCareer();
+  storage.setItem(CAREER_KEY, JSON.stringify({ checksum: crc32(JSON.stringify(old)), data: old }));
+  const storeOn = () => createCareerStore({ storage: () => storage, now: () => new Date("2026-12-12T12:00:00Z"), random: () => 0.42 });
+  const loaded = storeOn().get().state;
+  assert.equal(loaded.collectionMigration?.version, COLLECTION_MIGRATION);
+  const [first] = boosterIds("iron-wall");
+  assert.ok(loaded.opened.includes(`${prefix}${first}`), "the twin is owned");
+  assert.deepEqual(loaded.usage[`${prefix}${first}`], { plays: 7, wins: 4 });
+  assert.equal(JSON.parse(storage.getItem(CAREER_KEY)).data.collectionMigration?.version, COLLECTION_MIGRATION, "written back at once");
+  assert.equal(JSON.parse(storage.getItem(CAREER_BACKUP_KEY)).data.collectionMigration, undefined, "the save before the migration is the backup");
+  const again = storeOn().get().state;
+  assert.deepEqual(again.usage[`${prefix}${first}`], { plays: 7, wins: 4 }, "a reload does not add stamps again");
+  assert.equal(again.opened.length, loaded.opened.length);
+  const fresh = createCareerStore({ storage: () => ({ getItem: () => null, setItem: () => {}, removeItem: () => {} }), now: () => new Date("2026-12-12T12:00:00Z"), random: () => 0.42 }).get().state;
+  assert.equal(fresh.collectionMigration?.version, COLLECTION_MIGRATION, "a new career starts on one collection");
+});
+
 test("the series check catches a misnamed card, a card in two series, two series replacing one booster and a short list", () => {
   const edit = (change) => { const copy = structuredClone(series); change(copy.series); return seriesProblems(copy, packs, collectible); };
   assert.ok(edit((list) => { list[0].cards[0].name = "Wrong Name"; }).some((line) => /is named ".*" in the Second Printing, not "Wrong Name"/.test(line)));

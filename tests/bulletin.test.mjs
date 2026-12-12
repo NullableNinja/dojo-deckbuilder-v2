@@ -41,7 +41,7 @@ test("every Incident table deals a real Quick Duel", async () => {
   }
 });
 
-test("the featured Kata Problem draws from both printings' sets, the same one all week", async () => {
+test("the featured Kata Problem draws from the set, the same one all week", async () => {
   const { KATA_POOL, KATA_SETS } = await import("../app/kata-catalog.ts");
   assert.equal(KATA_POOL.length, KATA_SETS.reduce((count, set) => count + set.problems.length, 0), "the pool holds every set");
   const pool = { ...counts, problems: KATA_POOL.length };
@@ -50,5 +50,5 @@ test("the featured Kata Problem draws from both printings' sets, the same one al
   for (let day = monday; day < monday + 7; day += 1) assert.equal(featured(day).id, featured(monday).id, "one problem per week, the same for everyone");
   const printings = new Set();
   for (let week = 0; week < 52; week += 1) printings.add(featured(monday + week * 7).edition);
-  assert.deepEqual([...printings].sort(), ["first-printing", "second-printing"], "a year of Bulletins features both printings");
+  assert.deepEqual([...printings], ["second-printing"], "a year of Bulletins features the Second Printing set only");
 });

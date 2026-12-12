@@ -38,7 +38,7 @@ export function useMatchEdition(activity: Activity): Edition {
   return editionFor(activity, playerPrinting(pick, career));
 }
 
-export type PrintingOption = { edition: Edition; lock: "not-playable" | "clearance" | null; unlockLevel: number | null };
+export type PrintingOption = { edition: Edition; lock: "not-playable" | "retired" | null; unlockLevel: number | null };
 
 /** Each printing as the player may pick it for their own matches (open, waiting to be playable, or waiting for a level),
  * and whether the First Printing is cleared on this career. */
