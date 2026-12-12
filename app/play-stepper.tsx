@@ -37,7 +37,7 @@ export type SpecialCard = { id: string; title: string; kicker: string; hook: str
  * The four formats in plain words for someone who has never played: what you do, who is on the mat, and the
  * format's own name as a subtitle so the flavour is not lost. Quick Duel comes first and says "Start here".
  */
-const PLAIN: Record<string, { name: string; line: string; who: string; order: number; badge?: string }> = {
+export const PLAIN: Record<string, { name: string; line: string; who: string; order: number; badge?: string }> = {
   "quick-duel": { name: "Quick Duel", line: "You against the computer, one fighter each. The best place to start.", who: "You vs. 1 computer", order: 0, badge: "Start here" },
   "tag-team": { name: "Tag Team", line: "Bring three fighters and swap between them mid-fight.", who: "Teams of 3", order: 1 },
   "standard-clash": { name: "Free-for-All", line: "Up to six fighters on one mat, everyone for themselves.", who: "You vs. 2 to 5 computers", order: 2 },
