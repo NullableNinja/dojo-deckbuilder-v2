@@ -212,25 +212,27 @@ test("Defense Practice is not a played Defense: the first Defense card each roun
   assert.equal(Boolean(attacker.turnStats.playedDefenseSinceLastTurn), false);
 });
 
-test("Tempo gives +1 Attack Power only to the faster attacker", () => {
+const goesFirst = (game, first, second) => { game.turnOrder = [first.id, second.id]; game.turnOrderSpeeds = { [first.id]: game.currentSpeed(first), [second.id]: game.currentSpeed(second) }; };
+// Tempo (engine/tempo.mjs): whoever goes first in the order Honor locked holds it; +1 at a Speed lead of 0 or 1.
+test("Tempo gives +1 Attack Power only to the attacker who goes first", () => {
   const faster = table();
-  faster.attacker.tempo = true; faster.attacker.speed = faster.defender.speed + 1;
+  faster.attacker.tempo = true; faster.attacker.speed = faster.defender.speed + 1; goesFirst(faster.game, faster.attacker, faster.defender);
   const card = faster.game.cardInstance(highAttack); faster.attacker.hand.push(card);
   const result = faster.game.resolveAttack(faster.attacker, faster.defender, card, { zone: card.zone });
   assert.equal(part(result.breakdown.attackParts, "Tempo"), data.definition.turn.tempoAttackPower);
   assert.equal(faster.attacker.tempo, false, "Tempo is spent");
   for (const gap of [0, -1]) {
     const slower = table();
-    slower.attacker.tempo = true; slower.attacker.speed = slower.defender.speed + gap;
+    slower.attacker.tempo = true; slower.attacker.speed = slower.defender.speed + gap; goesFirst(slower.game, slower.defender, slower.attacker);
     const attack = slower.game.cardInstance(highAttack); slower.attacker.hand.push(attack);
-    assert.equal(part(slower.game.resolveAttack(slower.attacker, slower.defender, attack, { zone: attack.zone }).breakdown.attackParts, "Tempo"), 0, "a tie or a slower attacker gets no Tempo");
+    assert.equal(part(slower.game.resolveAttack(slower.attacker, slower.defender, attack, { zone: attack.zone }).breakdown.attackParts, "Tempo"), 0, "an attacker who goes second gets no Tempo, even at a tie");
     assert.equal(slower.attacker.tempo, true, "unused Tempo is kept");
   }
 });
 
-test("Tempo gives +1 Guard to the faster defender's Defense card", () => {
+test("Tempo gives +1 Guard to the Defense card of the defender who goes first", () => {
   const { game, attacker, defender } = table();
-  defender.tempo = true; defender.speed = attacker.speed + 1;
+  defender.tempo = true; defender.speed = attacker.speed + 1; goesFirst(game, defender, attacker);
   assert.equal(part(strike(game, attacker, defender, highAttack).breakdown.blockParts, "Tempo"), 0, "no Defense card, no Tempo Guard");
   assert.equal(defender.tempo, true);
   const result = strike(game, attacker, defender, highAttack, highGuard);
