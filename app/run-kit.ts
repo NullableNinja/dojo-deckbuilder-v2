@@ -217,7 +217,8 @@ export function settleGamble(effects: Dealt, lucky: boolean): { effects: Dealt; 
 
 /**
  * File a bout's result into the kit. A win keeps the HP you ended on (at least 1) and patches up a share of what the
- * bout cost; a loss spends a Spare Uniform (back in at half HP) or knocks the run out.
+ * bout cost; a loss spends a Spare Uniform (back in at half HP, against an opponent who keeps the damage:
+ * app/spare-uniform.ts) or knocks the run out.
  */
 export function afterBout<K extends RunKit>(kit: K, { won, hpAfter }: { won: boolean; hpAfter: number }, rules: { winHealShareOfLost: number }): { kit: K; outcome: "won" | "spare" | "out" } {
   if (!won && (kit.spares ?? 0) > 0) return { kit: { ...kit, spares: (kit.spares ?? 0) - 1, hp: Math.ceil(kit.maxHp / 2) }, outcome: "spare" };

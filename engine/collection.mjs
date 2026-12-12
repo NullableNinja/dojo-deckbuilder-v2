@@ -13,7 +13,7 @@ export const CAREER_SCHEMA = 2;
 /** The version of the one-collection migration (cut-over M10), kept on the career as `collectionMigration.version`. */
 export const COLLECTION_MIGRATION = 1;
 import { mergeUsage, recordPlays, stampLadder, stampsOf } from "./card-stamps.mjs";
-import { chargeTimesheet, mergeTimesheets, readTimesheet, timesheetStatus, validateTimesheetRules } from "./timesheet.mjs";
+import { chargeTimesheet, mergeTimesheets, readTimesheet, timesheetExempt, timesheetStatus, validateTimesheetRules } from "./timesheet.mjs";
 import { creditPaidTimeOff, mergePaidTimeOff, readPaidTimeOff, spendPaidTimeOff, validatePaidTimeOffRules } from "./paid-time-off.mjs";
 const TICKET = "booster-ticket";
 const STUB = "ticket-stub";
@@ -643,6 +643,11 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
     const line = { id: "timesheet", merit: 0, tickets: 0, stubs: 0, source, charged: charge.paid, asked, short: charge.short, ...(unpaid ? { unpaid: true } : {}), used: status.used, allowance: status.allowance, carried: status.carried };
     return { line, fields: { timesheet: charge.sheet }, paid: charge.paid };
   }
+  /** The payroll's "timesheet-exempt" line for an exempt match with Merit earned without the player (null when none was). */
+  function exemptLine(parts, source) {
+    const asked = parts.reduce((sum, part) => sum + part, 0);
+    return { line: asked > 0 ? { id: "timesheet-exempt", merit: 0, tickets: 0, stubs: 0, source, asked } : null, fields: {}, paid: asked };
+  }
   const modeRule = (mode) => earn.modes.find((entry) => entry.mode === mode) ?? {};
 
   /** Bonuses a receipt qualifies for, by the earn rules' `when` vocabulary. */
@@ -836,7 +841,10 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
     const parts = unwatchedParts(lines, shares);
     const before = lines.map((line) => line.merit);
     const source = unattended ?? "unwatched";
-    const charged = chargeLines(state, lines, parts, { day, source, unpaid: Boolean(unattended && receipt.timesheet?.unpaid) });
+    // An exempt event (earnRules.timesheet.exempt, Story Mode) pays every line in full and leaves the Timesheet alone;
+    // what was earned without the player still counts toward the level at its source's weight (countLines).
+    const exempt = timesheetExempt(timesheetRules, receipt.event);
+    const charged = exempt ? exemptLine(parts, source) : chargeLines(state, lines, parts, { day, source, unpaid: Boolean(unattended && receipt.timesheet?.unpaid) });
     countLines(lines, before, parts, shares, source);
     // Paid Time Off (engine/paid-time-off.mjs): a match played by hand draws its bonus from the bank, scaled by the
     // share of turns played by hand. A match played wholly without its player never touches it.

@@ -7,7 +7,7 @@ import { PACKAGES_DIR, loadCatalog, loadPackage, loadRefs, packageIds } from "./
 import { checkPackage, topologyReport } from "../engine/story/package-check.mjs";
 import { checkScriptMds } from "./story-script.mjs";
 import { indexPackage } from "../engine/story/package.mjs";
-import { bandFailures, simulateMany } from "../engine/story/sim.mjs";
+import { SIM_FLOORS, bandFailures, diceReport, simulateMany } from "../engine/story/sim.mjs";
 
 const plural = (count, word) => `${count} ${word}${count === 1 ? "" : "s"}`;
 let failed = false;
@@ -37,13 +37,15 @@ for (const id of packageIds(".")) {
   failed ||= errors.length > 0;
   if (!simRuns || errors.length) continue;
   const env = { pkg: indexPackage(raw), catalog: loadCatalog(".") };
+  const playable = [];
   for (const arc of env.pkg.arcs.values()) for (const chapterId of arc.chapters) {
     if (!env.pkg.chapters.get(chapterId)?.board) continue;
+    playable.push({ arcId: arc.id, chapterId });
     const summary = simulateMany(env, { arcId: arc.id, chapterId }, simRuns);
     const failures = bandFailures(summary);
     const median = (key) => summary[key].median;
     const percent = (value) => `${Math.round(value * 100)}%`;
-    console.log(`sim ${id}/${chapterId}: ${summary.runs} seeds, ${summary.reachedGate} reached the gate (${percent(summary.reachRate)}); median rolls ${median("rolls")}, laps ${median("laps")}, bouts ${median("bouts")}, level-ups ${median("levelUps")}, events ${median("events")} (${summary.events.min}-${summary.events.max}); top voice ${summary.voices.top} ${percent(summary.voices.topShare)}; ${summary.offers} perk offers, ${summary.perkRepeats} repeats, ${summary.unlockedOffered} with a stronger version; ${summary.lost} lost, ${summary.lost - summary.wasted} paid a consolation; win rate ${percent(summary.winRate)}; goal done ${percent(summary.objectiveRate)}; laps with nothing uncommon ${summary.plainLaps} of ${summary.lapsPlayed}.`);
+    console.log(`sim ${id}/${chapterId}: ${summary.runs} seeds, ${summary.reachedGate} reached the gate (${percent(summary.reachRate)}); median rolls ${median("rolls")}, laps ${median("laps")}, bouts ${median("bouts")}, level-ups ${median("levelUps")}, events ${median("events")} (${summary.events.min}-${summary.events.max}); top voice ${summary.voices.top} ${percent(summary.voices.topShare)}; ${summary.offers} perk offers, ${summary.perkRepeats} repeats, ${summary.unlockedOffered} with a stronger version; ${summary.lost} lost, ${summary.lost - summary.wasted} paid a consolation; win rate ${percent(summary.winRate)}; goal done ${percent(summary.objectiveRate)}; laps with nothing uncommon ${summary.plainLaps} of ${summary.lapsPlayed}; board changes a new lap ${summary.lapChanges.median} (under ${SIM_FLOORS.lapChanges}: ${summary.lapChanges.thin} of ${summary.lapChanges.laps}).`);
     for (const failure of failures) console.log(`error sim ${id}/${chapterId}: ${failure}.`);
     failed ||= failures.length > 0;
     // With every event set on (a season's pack layered in), the chapter must stay in band too.
@@ -53,6 +55,14 @@ for (const id of packageIds(".")) {
       for (const failure of seasonal) console.log(`error sim ${id}/${chapterId} with event sets ${sets.join(", ")}: ${failure}.`);
       failed ||= seasonal.length > 0;
     }
+  }
+  // Dice are build pieces with trade-offs (SM2-229): each die in the starting tray, pooled over every chapter.
+  if (env.pkg.dice.size && playable.length) {
+    const dice = diceReport(env, playable, Math.max(50, Math.round(simRuns / 2)));
+    const percent = (value) => `${Math.round(value * 100)}%`;
+    console.log(`dice ${id}: ${Object.entries(dice.measures).map(([die, measure]) => `${die} win ${percent(measure.winRate)}, XP ${measure.xpMean.toFixed(1)}, goal ${percent(measure.objectiveRate)}`).join("; ")}.`);
+    for (const { better, worse } of dice.dominated) console.log(`error dice ${id}: the ${better} die beats the ${worse} die on win rate, XP and goal rate; give one of them a trade-off.`);
+    failed ||= dice.dominated.length > 0;
   }
 }
 process.exitCode = failed ? 1 : 0;

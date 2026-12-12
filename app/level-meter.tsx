@@ -6,6 +6,7 @@ import { economy, type CareerState, type Milestone } from "./career";
 import { rewardLabel, surpriseLabels } from "./career-labels";
 import { meritOnlyNote } from "./clearance-words";
 import "./level-meter.css";
+import { Term } from "./term";
 
 const QUARTER_WORDS: Record<number, string> = { 25: "A quarter of the way", 50: "Halfway", 75: "Three quarters of the way" };
 
@@ -29,7 +30,7 @@ export function LevelMeter({ state, compact = false, underHeading = false }: { s
   return <div className={`level-meter${compact ? " is-compact" : ""}`}>
     <div className="level-meter-head">
       <b>{underHeading && !progress.maxed ? `Toward Level ${progress.level + 1}` : `Clearance Level ${progress.level}`}</b>
-      {progress.next !== null && <span>{Math.max(state.merit, progress.floor).toLocaleString()} / {progress.next.toLocaleString()} Merit toward level</span>}
+      {progress.next !== null && <span>{Math.max(state.merit, progress.floor).toLocaleString()} / {progress.next.toLocaleString()} <Term id="merit">Merit</Term> toward level</span>}
     </div>
     <div className="level-meter-bar" role="progressbar" aria-label={`Merit toward Clearance Level ${progress.level + 1}`} aria-valuemin={0} aria-valuemax={progress.span || 1} aria-valuenow={Math.min(progress.into, progress.span || 1)} aria-valuetext={`${Math.round(pct)} per cent of the way to Level ${progress.level + 1}`}>
       <i className="level-meter-fill" style={{ width: `${pct}%` }} />

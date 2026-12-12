@@ -25,6 +25,7 @@ import { PrintingBanner } from "./printing-choice";
 import { FoilDrawDesk } from "./foil-draw";
 import { LevelMeter } from "./level-meter";
 import { cashLabel, shop } from "./shop";
+import { Term } from "./term";
 
 type CollectionTab = "packs" | "supply" | "record" | "unlocks" | "cards" | "wardrobe";
 /** Unlocks shown before "Show all": the next two rows. */
@@ -152,7 +153,7 @@ export default function CollectionPage({ art, routeTab }: { art: CardArt; routeT
   return <main className="page-shell shell collection-page" aria-labelledby="collection-title">
     <header className="collection-heading">
       <h1 id="collection-title">Collection</h1>
-      <span>Clearance Level {summary.level} · <b className="collection-score" title="Your collection score: every card, foil, finished series and fighter adds to it">Collection {score.toLocaleString()}</b></span>
+      <span><Term id="clearance-level">Clearance Level</Term> {summary.level} · <b className="collection-score" title="Your collection score: every card, foil, finished series and fighter adds to it">Collection {score.toLocaleString()}</b></span>
       <button type="button" className="text-link collection-earn-link" onClick={showEarning}>How Merit is earned <span aria-hidden="true">›</span></button>
     </header>
     <div className="collection-printings" role="group" aria-label="Collection printing">

@@ -2,6 +2,7 @@
 // the Glossary behind it, and the Forge Five in one short line with "Which matches?" folded behind it. The word is a
 // real button with a 44 px tap area that does not change the line height around it.
 import { useState } from "react";
+import { slugOf } from "./slug.ts";
 import { DetailModal } from "./detail-modal";
 import { forgeTerm } from "./forge-flow";
 import { FORGE_FIVE_POLICY } from "./forge-five";
@@ -16,7 +17,7 @@ export function ForgeTerm({ word, children }: { word: string; children?: string 
     <button type="button" className="forge-term" aria-haspopup="dialog" onClick={() => setOpen(true)}>{children ?? word}</button>
     {open && <DetailModal eyebrow="What it means" title={word} accent="gold" variant="sheet" closeLabel={`Close: ${word}`} onClose={() => setOpen(false)}>
       <p className="forge-term-line">{term.line}</p>
-      <button type="button" className="text-link forge-term-more" onClick={() => { setOpen(false); navigate({ page: "glossary", term: term.glossary }); }}>Open the Glossary</button>
+      <button type="button" className="text-link forge-term-more" onClick={() => { setOpen(false); navigate({ page: "manual", tab: "terms", entry: slugOf(term.glossary) }); }}>Open the Field Manual</button>
     </DetailModal>}
   </>;
 }

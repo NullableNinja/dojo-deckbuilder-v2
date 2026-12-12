@@ -17,7 +17,7 @@ import type { EngineSession } from "./engine-session";
 import type { FiledMatch } from "./match-filing";
 import { navigate } from "./routing";
 import { payrollSplitWords } from "./merit-split";
-import { paidTimeOffLineWords, timesheetLineWords } from "./timesheet-words";
+import { paidTimeOffLineWords, timesheetExemptWords, timesheetLineWords } from "./timesheet-words";
 import { plural, rewardLabel, surpriseLabels, ticketActionLabel, titleCase } from "./career-labels";
 import { cardMotionDisabled } from "./card-motion";
 import { levelMeritOf, revealBeats, revealState, type RevealInput } from "./payroll-reveal";
@@ -48,6 +48,7 @@ function lineLabel(line: PayrollLine) {
   if (line.id === "punch-card") return `Job Board punch card #${line.times ?? 1} filled`;
   if (line.id === "weekly-milestone") return `Quarterly Review: ${line.times ?? 0} damage`;
   if (line.id === "timesheet") return timesheetLineWords(line);
+  if (line.id === "timesheet-exempt") return timesheetExemptWords();
   if (line.id === "paid-time-off") return paidTimeOffLineWords(line);
   if (line.id === "sparring-reports") return `Sparring reports ×${line.times ?? 0} · ${line.wins ?? 0} won`;
   // Slips filed before the Timesheet carried the old per-table cap.

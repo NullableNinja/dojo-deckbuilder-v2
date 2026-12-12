@@ -239,9 +239,10 @@ function Fighter({ sprite, portrait, name, hp, side }: { sprite: string | undefi
  * The chapter menu (the strip's menu button): back to the board, or back to the chapters with the run kept. A short
  * reminder of how the board works sits under the buttons.
  */
-export function MenuSheet({ chapterTitle, onResume, onExit }: { chapterTitle: string; onResume: () => void; onExit: () => void }) {
+export function MenuSheet({ chapterTitle, onResume, onExit, fast = false, onFast }: { chapterTitle: string; onResume: () => void; onExit: () => void; fast?: boolean; onFast?: (fast: boolean) => void }) {
   return <Sheet label={`Chapter menu: ${chapterTitle}`} onDismiss={onResume}>
     <header className="saga-sheet-head"><span className="saga-eyebrow">Chapter menu</span><h2>{chapterTitle}</h2></header>
+    {onFast && <label className="saga-check saga-menu-check"><input type="checkbox" checked={fast} onChange={(event) => onFast(event.target.checked)} /><span>Fast animations <small>(dice, hops and sheets at twice the speed)</small></span></label>}
     <div className="saga-sheet-actions">
       <button type="button" className="saga-primary" data-autofocus="" onClick={onResume}>Back to the board</button>
       <button type="button" className="saga-ghost" onClick={onExit}>Back to the chapters</button>
