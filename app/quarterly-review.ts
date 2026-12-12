@@ -5,17 +5,16 @@
 // in each printing, because the Second Printing reuses catalog IDs for different cards (plan question 6).
 import config from "../content/quarterly-review.json" with { type: "json" };
 import { seedFromText } from "./run-seeds.ts";
-import cardsJson from "./data/cards.json" with { type: "json" };
-import secondPrintingPack from "../content/editions/second-printing/runtime.json" with { type: "json" };
+import { FIRST_PRINTING_CARDS, SECOND_PRINTING_RUNTIME_CARDS } from "./card-index.ts";
 import { Rng } from "../engine/rng.mjs";
 import type { Edition } from "./editions.ts";
 import { saveStorage } from "./save-store.ts";
 
-type Card = { catalogId: string; name: string; cardType: string; subtype: string };
-const FIRST_CARDS = (cardsJson as unknown as { cards: Card[] }).cards;
+type Card = { catalogId: string; name: string; cardType?: string; subtype: string };
+const FIRST_CARDS = FIRST_PRINTING_CARDS as Card[];
 const FIGHTERS = FIRST_CARDS.filter((card) => card.cardType === "Character").map((card) => card.catalogId);
 /** The cards each printing deals: the First Printing catalog, or the Second Printing cards that run (the runtime pack). */
-const DEALT: Record<Edition, Card[]> = { "first-printing": FIRST_CARDS, "second-printing": (secondPrintingPack as unknown as { cards: Card[] }).cards };
+const DEALT: Record<Edition, Card[]> = { "first-printing": FIRST_CARDS, "second-printing": SECOND_PRINTING_RUNTIME_CARDS };
 /** The Equipment the Regional Manager may carry in a printing, in that printing's catalog order. */
 const EQUIPMENT: Record<Edition, string[]> = Object.fromEntries(Object.entries(DEALT).map(([edition, cards]) => [edition, cards.filter((card) => config.bossEquipment.subtypes.includes(card.subtype)).map((card) => card.catalogId)])) as Record<Edition, string[]>;
 const NAMES: Record<Edition, Map<string, string>> = Object.fromEntries(Object.entries(DEALT).map(([edition, cards]) => [edition, new Map(cards.map((card) => [card.catalogId, card.name]))])) as Record<Edition, Map<string, string>>;

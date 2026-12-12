@@ -1,6 +1,6 @@
 // Where the player stands in the career, as plain data (no React): read by the shell, Home, setup and the
 // Collection page, and unit tested. Numbers come from the career store and the level track in content/packs.json.
-import cardsJson from "./data/cards.json" with { type: "json" };
+import { FIRST_PRINTING_TOTAL } from "./card-index.ts";
 import { economy, walletOf, type CareerProgress, type CareerSnapshot, type Milestone, type Reward } from "./career.ts";
 
 export type CareerSummary = {
@@ -29,7 +29,7 @@ export type CareerSummary = {
   readOnly: boolean;
 };
 
-const CATALOG_SIZE = (cardsJson as unknown as { cards: unknown[] }).cards.length;
+const CATALOG_SIZE = FIRST_PRINTING_TOTAL;
 
 /** Where the player stands, or null when there is no career to show (everything unlocked, or storage blocked). */
 export function summarizeCareer(snapshot: CareerSnapshot): CareerSummary | null {

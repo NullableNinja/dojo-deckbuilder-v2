@@ -1,4 +1,4 @@
-import { facingProps, fighterIllustrationUrl } from "./card-art";
+import { facingProps, fighterIllustrationUrl } from "./fighter-art";
 import { fighterById, fighterName, todaysBout } from "./daily-launch";
 import { useDailyRecord } from "./daily-store";
 import { fieldTestStatus } from "./field-test-status";

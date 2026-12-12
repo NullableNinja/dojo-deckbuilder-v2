@@ -1,5 +1,6 @@
 // The sixteen numbered rulebook chapters as the website presents them (from app/data/rules.json).
-import { CANONICAL_RULES } from "./canonical-presentation";
+// The rulebook itself, not app/canonical-presentation.ts (which also reads the card database for its starter examples).
+import CANONICAL_RULES from "./data/rules.json";
 
 export type RuleBlock =
   | { kind: "paragraph"; text: string }

@@ -10,13 +10,13 @@
 // Synergy: allies and mentors in the crew help (+1 Focus at the start for each pair, up to +3); rivals bicker (−2
 // starting HP for each pair). Relationships are narrative ties from the Personnel Files, never factions.
 import packsJson from "../content/packs.json" with { type: "json" };
-import cardsJson from "./data/cards.json" with { type: "json" };
+import { FIRST_PRINTING_CARDS } from "./card-index.ts";
 import { Rng } from "../engine/rng.mjs";
 import { BOARD, contractSetup, tierOf, type Contract } from "./job-board.ts";
 import { readJobProgress, writeJobProgress, type JobProgress } from "./job-progress.ts";
 
 type Card = { catalogId: string; cardType: string; deck?: string };
-const CARDS = (cardsJson as unknown as { cards: Card[] }).cards;
+const CARDS: Card[] = FIRST_PRINTING_CARDS;
 const BY_ID = new Map(CARDS.map((card) => [card.catalogId, card]));
 const FIGHTERS = CARDS.filter((card) => card.cardType === "Character").map((card) => card.catalogId);
 const DECK_CARD = new Set(["Technique Deck", "Item Deck"]);
