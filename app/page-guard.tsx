@@ -7,8 +7,10 @@ import { lazyWithRetry } from "./lazy-with-retry";
 
 const PageTrouble = lazyWithRetry(() => import("./page-trouble"));
 
-export class PageGuard extends Component<{ children: ReactNode }, { failed: boolean }> {
+/** `onFault`: what the page leaves behind that would fail it again on a reload (#play's pending launch request). */
+export class PageGuard extends Component<{ children: ReactNode; onFault?: () => void }, { failed: boolean }> {
   state = { failed: false };
   static getDerivedStateFromError() { return { failed: true }; }
+  componentDidCatch() { this.props.onFault?.(); }
   render() { return this.state.failed ? <Suspense fallback={null}><PageTrouble /></Suspense> : this.props.children; }
 }
