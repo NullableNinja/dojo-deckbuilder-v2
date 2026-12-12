@@ -10,8 +10,8 @@ const BASE = { tempo: true, locations: true, balancedMarket: true, houseRules: [
 export const INCIDENTS: Incident[] = [
   { id: "market-scramble", title: "Market Scramble Week", notice: "A clerical error has the Market replaced every round. Buy what you see; it will not be there tomorrow.", table: { ...BASE, houseRules: ["market-scramble"] } },
   { id: "fast-belts", title: "Fast Belts Week", notice: "The exam board is short-staffed. Every promotion from Orange Belt up needs three XP less (two for Orange). Belt up early, belt up often.", table: { ...BASE, houseRules: ["fast-belts"] } },
-  { id: "no-tempo", title: "Slow Motion Week", notice: "Tempo has been suspended pending review. Nobody gets the speed bonus, so every exchange comes down to the cards.", table: { ...BASE, tempo: false } },
-  { id: "power-outage", title: "Power Outage", notice: "The lights are out. No Locations, no scene changes and no Tempo: just two fighters and their decks.", table: { ...BASE, tempo: false, locations: false } },
+  { id: "no-tempo", title: "Slow Motion Week", notice: "Tempo has been suspended pending review. The faster fighter still goes first, but nobody gets the bonus for it, so every exchange comes down to the cards.", table: { ...BASE, tempo: false } },
+  { id: "power-outage", title: "Power Outage", notice: "The lights are out. No Locations, no scene changes and no Tempo bonus for going first: just two fighters and their decks.", table: { ...BASE, tempo: false, locations: false } },
   { id: "open-market", title: "Open Market Week", notice: "The Market opens straight off the top of the deck: no balanced opening row. Whatever shows up is what you get.", table: { ...BASE, balancedMarket: false } },
 ];
 

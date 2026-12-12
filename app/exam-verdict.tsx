@@ -2,6 +2,7 @@
 // certification once all four are passed. Filed once per result, even when the result screen renders more than once.
 import { certified, EXAMINERS, examinerById, FUNDAMENTALS, fileExam } from "./fundamentals";
 import { navigate } from "./routing";
+import { LeadOn } from "./result-primary";
 
 const filed = new Map<string, { passedNow: boolean; certifiedNow: boolean }>();
 
@@ -20,6 +21,6 @@ export function ExamVerdict({ examinerId, won, resultId }: { examinerId: string;
     <p>{won ? examiner.victory : examiner.retry}</p>
     {result.passedNow && !result.certifiedNow && next && <p><b>Passed.</b> {next.name}'s exam is open.</p>}
     {result.certifiedNow && <p><b>{FUNDAMENTALS.finale.certification}</b> {FUNDAMENTALS.finale.narration}</p>}
-    <button type="button" className="button primary" onClick={() => navigate({ page: "fundamentals" })}>Back to The Fundamentals <span aria-hidden="true">→</span></button>
+    <LeadOn label="Back to The Fundamentals" onPress={() => navigate({ page: "fundamentals" })} />
   </section>;
 }

@@ -1,0 +1,126 @@
+{
+  "mode": "off",
+  "bouts": "real",
+  "style": "offensive",
+  "lane": "rich-above-line",
+  "shop": "style",
+  "bossFrom": 3,
+  "price": 1,
+  "twists": true,
+  "notice": true,
+  "infirmary": "choice",
+  "rivalStep": 1,
+  "stretch": 2,
+  "rep": 0,
+  "repFrom": 4,
+  "f1hp": 0,
+  "runs": 60,
+  "seconds": 189.4,
+  "plan": {
+    "floors": 7,
+    "stops": 57,
+    "eventPool": 12
+  },
+  "passRate": 60,
+  "floorReached": {
+    "mean": 4.9,
+    "median": 7
+  },
+  "lostOnFloor": {
+    "1": 13,
+    "2": 9,
+    "4": 1,
+    "5": 1
+  },
+  "lossesByKind": {
+    "bout": 24,
+    "elite": 17,
+    "boss": 15
+  },
+  "lossesAt": {
+    "F2 elite": 17,
+    "F1 bout": 17,
+    "F1 boss": 10,
+    "F2 bout": 6,
+    "F2 boss": 2,
+    "F3 boss": 1,
+    "F4 boss": 1,
+    "F5 bout": 1
+  },
+  "stopsSeen": {
+    "mean": 38,
+    "median": 57,
+    "passedRun": 57
+  },
+  "kindsSeenMean": {
+    "bout": 9.6,
+    "event": 6,
+    "boon": 4.8,
+    "supply": 2.7,
+    "infirmary": 4.6,
+    "boss": 4.6,
+    "elite": 3.9,
+    "vending": 1.9
+  },
+  "boutsPerRun": 18.5,
+  "boutsPassedRun": 27.2,
+  "floorBoutWinRate": 79,
+  "twistsPerRun": 0,
+  "bossCasesPerRun": 0,
+  "rivals": null,
+  "pettyCash": null,
+  "quests": null,
+  "decisions": {
+    "perRun": 15.4,
+    "passedRun": 23,
+    "perHandHour": 5.3
+  },
+  "distinctEventsPerRun": 6,
+  "distinctEventsPassedRun": 9,
+  "eventRepeatsInsideOneRun": 0,
+  "eventRepeatsPer10Runs": {
+    "windows": 6,
+    "shownPer10": 60,
+    "distinctPer10": 12,
+    "repeatsPer10": 48,
+    "repeatShare": 79.6
+  },
+  "officeIncidentsPer10Runs": {
+    "windows": 6,
+    "shownPer10": 60,
+    "distinctPer10": 12,
+    "repeatsPer10": 48,
+    "repeatShare": 79.6
+  },
+  "shareOfRunsEventsShownInPreviousRun": 51.4,
+  "newToYouPerRun": {
+    "runs1to10": 1.2,
+    "runs11to30": 0,
+    "runs31to60": 0,
+    "perHandHourRuns1to10": 0.5
+  },
+  "runsToSeeWholeEventPool": 6,
+  "coffeeBreak": null,
+  "minutes": {
+    "hand": 173.4,
+    "handPassedRun": 255.1,
+    "handPassedRunGrudgeAsReel": 255.1,
+    "autoWatch1x": 5.4,
+    "autoWatch1xPassed": 7.6,
+    "autoWatch2xPassed": 4.1,
+    "autoBriefSecondsPassed": 9.2
+  },
+  "merit": {
+    "handPerRun": 3100,
+    "handPassedRun": 4792,
+    "handPerHour": 1073,
+    "autoPerRun": 1311,
+    "autoPassedRun": 2030,
+    "timesheetDaysPerPassedAutoRun": 2.7
+  },
+  "endOfRunBuild": {
+    "maxHp": 33.2,
+    "cardsAdded": 5.2,
+    "equipment": 4.4
+  }
+}

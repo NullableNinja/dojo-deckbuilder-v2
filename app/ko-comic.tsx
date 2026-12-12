@@ -1,4 +1,4 @@
-// The K.O. comic, now a poster (decision 297; docs/design/ko-comic-v2/audit.md): a sheet the player opens from the
+// The K.O. comic, now a poster (decision 301; docs/design/ko-comic-v2/audit.md): a sheet the player opens from the
 // result, never on a timer. On it: the K.O. poster (app/ko-poster.tsx), Share (the poster as one picture,
 // app/ko-poster-image.ts), Watch the replay, "How it happened" (three moments that mattered, as stills with both HP)
 // and the box score. The story is read from Instant Replay's reel of the saved match (app/match-highlights.ts); with no
@@ -126,6 +126,8 @@ export function KoComic({ game, story, still, onDone, saved = null, human = 0, o
   }, []);
 
   const [share, setShare] = useState<ShareState>("idle");
+  const downloadUrl = useRef<string | null>(null);
+  useEffect(() => () => { if (downloadUrl.current) URL.revokeObjectURL(downloadUrl.current); }, []);
   const sharePoster = async () => {
     if (!model || !poster.current) return;
     setShare("working");
@@ -140,7 +142,9 @@ export function KoComic({ game, story, still, onDone, saved = null, human = 0, o
         const url = URL.createObjectURL(blob);
         const link = Object.assign(document.createElement("a"), { href: url, download: "paper-fu-ko.png" });
         link.click();
-        window.setTimeout(() => URL.revokeObjectURL(url), 4000);
+        // Released when the sheet closes (no timer: the sheet waits for the player).
+        if (downloadUrl.current) URL.revokeObjectURL(downloadUrl.current);
+        downloadUrl.current = url;
         setShare("saved");
         return;
       }

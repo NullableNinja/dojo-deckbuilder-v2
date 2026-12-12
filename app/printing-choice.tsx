@@ -2,7 +2,7 @@
 // and what opens it. The edition policy (app/edition-policy.ts) decides; these only say it.
 import { EDITION_POLICY, editionForMode, secondPrintingRuns, secondPrintingWaitsFor, type ActivityPolicy } from "./edition-policy.ts";
 import { EDITIONS, editionName, saveEdition, type Edition } from "./editions.ts";
-import { usePrintingOptions, useMatchEdition, type PrintingOption } from "./match-edition";
+import { usePrintingOptions, useMatchEdition, type PrintingOption } from "./match-printing";
 import { Segmented } from "./play-setup-parts";
 
 const labelsWhere = (test: (activity: ActivityPolicy) => boolean) => Object.values(EDITION_POLICY.activities).filter(test).map((activity) => activity.label);

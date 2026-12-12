@@ -61,9 +61,9 @@ const PLACES = {
     await page.evaluate(() => { const s = window.__ddbSession; for (const seat of s.setup.humanSeats) s.setController(seat, { kind: "auto", style: "default" }); s.runToEnd(); });
     await page.getByRole("button", { name: "Fight log" }).click().catch(() => {});
     await page.keyboard.press("Escape");
-    await page.waitForSelector(".victory-certificate");
-    await page.getByRole("button", { name: /See the result/ }).click({ timeout: 3000 }).catch(() => {});
-    return ".victory-fighter";
+    await page.getByRole("button", { name: /^Skip/ }).click({ timeout: 3000 }).catch(() => {});
+    await page.waitForSelector(".mr-paper");
+    return ".mr-hero";
   },
 };
 

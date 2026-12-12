@@ -128,7 +128,7 @@ export function loadoutLedger(game: EngineGame, seat: EngineSeat, { equipmentEff
     { label: "Equipment", value: equipmentSpeed },
     { label: "Active effects", value: speedEffects },
   ]);
-  return { atk, def, speed, effects: statusLabels(seat) };
+  return { atk, def, speed, effects: statusLabels(seat, game) };
 }
 
 const DURATION_LABEL: Record<string, string> = {
@@ -154,7 +154,11 @@ const STATUS_LABEL: Record<string, (amount: number, value: unknown) => string> =
 const signed = (amount: number) => `${amount >= 0 ? "+" : ""}${amount}`;
 const humanize = (value: string) => value.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/^./, (letter) => letter.toUpperCase());
 
-export function statusLabels(seat: EngineSeat): string[] {
+/**
+ * A seat's chips. "Tempo ready" shows only on a fighter who holds unspent Tempo this round (the engine deals it at Honor
+ * to whoever goes first); with the game, it names a bigger bonus ("Tempo +2 ready") when a Speed lead grows it.
+ */
+export function statusLabels(seat: EngineSeat, game?: EngineGame): string[] {
   const labels = (seat.statuses ?? []).map((status: EngineStatus) => {
     const label = STATUS_LABEL[status.action]?.(Number(status.amount ?? 0), status.value) ?? humanize(status.action);
     const duration = status.duration ? DURATION_LABEL[status.duration] : null;
@@ -166,9 +170,40 @@ export function statusLabels(seat: EngineSeat): string[] {
     const rule = ARENA_EFFECTS.find((effect) => effect.id === entry.id);
     labels.push(`${entry.name ?? rule?.name ?? entry.id}${entry.stacks > 1 ? ` ×${entry.stacks}` : ""}${entry.turns !== null ? ` · ${entry.turns} ${rule?.durationUnit === "ownTurns" ? "turn" : "rd"}` : ""}`);
   }
-  if (seat.tempo) labels.unshift("Tempo ready");
+  if (seat.tempo) labels.unshift(tempoChip(seat, game));
   return [...new Set(labels)].slice(0, 6);
 }
+
+/** Tempo's chip: its size against the opposing fighter, named only when it is more than +1. */
+function tempoChip(seat: EngineSeat, game?: EngineGame): string {
+  const team = (fighter: EngineSeat) => (fighter as EngineSeat & { team?: number }).team ?? fighter.id;
+  const opposing = game?.players.find((other) => team(other) !== team(seat) && !other.eliminated && game.turnOrder.includes(other.id));
+  const size = opposing && game?.tempoAmount ? game.tempoAmount(seat, opposing, "attack") : 1;
+  return size > 1 ? `Tempo +${size} ready` : "Tempo ready";
+}
+
+/** Whether a chip is the Tempo chip (any size). */
+export const isTempoChip = (label: string) => /^Tempo (\+\d+ )?ready$/.test(label);
+
+/** Who goes first this round between two seats, and why: the order Honor locked and the Speeds it read. */
+export type FirstSeat = { firstId: number; name: string; reason: string; spoken: string };
+export function goesFirst(game: EngineGame, me: number, them: number): FirstSeat | null {
+  const firstId = (game.turnOrder ?? []).find((id) => id === me || id === them);
+  const speeds = game.turnOrderSpeeds;
+  if (firstId === undefined || !speeds) return null;
+  const otherId = firstId === me ? them : me;
+  const [lead, trail] = [speeds[firstId], speeds[otherId]];
+  if (!Number.isFinite(lead) || !Number.isFinite(trail)) return null;
+  const first = game.players[firstId], other = game.players[otherId];
+  const name = first.isBoss ? "The Boss" : firstId === me ? "You" : fighterShortName(first);
+  const goes = firstId === me && !first.isBoss ? "go first" : "goes first";
+  if (lead !== trail) return { firstId, name, reason: `Speed ${lead} vs ${trail}`, spoken: `${name} ${goes} this round: Speed ${lead} against ${trail}.` };
+  // A player wins a Speed tie against a Boss; between players the first seat passes round by round.
+  const reason = other.isBoss ? "Speed tied: players go before a Boss" : "Speed tied: first seat alternates";
+  return { firstId, name, reason, spoken: `${name} ${goes} this round. ${reason}, at ${lead}.` };
+}
+
+const fighterShortName = (seat: EngineSeat) => String((seat.character as { name?: string })?.name ?? "Fighter").split(",")[0];
 
 /** The most recent attack, as a receipt for the combat stage. */
 export function latestExchange(game: EngineGame): Exchange | null {
