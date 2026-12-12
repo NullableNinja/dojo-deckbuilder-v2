@@ -71,6 +71,8 @@ export const SAVE_RECORDS: readonly SaveRecordSpec[] = [
   // The player's own picture (app/picture-store.ts): an upload, a Gravatar hash or "use my sign-in photo". It rides the
   // cloud save to the player's other devices, never a save file, a link, a code or the mirror.
   ...local("account", ["paper-fu-picture-v1"]),
+  // The "Coffee break?" slip on Home (app/support.ts): when this device first saw the profile, when the slip last showed.
+  ...local("device", ["paper-fu-coffee-v1"]),
   // The sign-in reminder's snooze (app/signin-reminder.ts): how many times "Not now", until when, or "Don't ask again".
   ...local("setting", ["signin-reminder-v1"]),
   // The Card Forge builder's layout: the five steps one at a time, or all on one page (docs/card-forge-v6-plan.md).
@@ -92,6 +94,8 @@ export const SAVE_RECORDS: readonly SaveRecordSpec[] = [
     "paper-fu-collection-printing", "paper-fu-collection-tab", "paper-fu-forge-draft",
     "paper-fu-forge-desk-v2", "paper-fu-collection-filter", "paper-fu-pack-counter-series",
     "dojo-backstory-chapter", "ddb-dev-service-worker-cleared", "save-rescue-toast", "live-bout-view",
+    // When this visit began, so the "Coffee break?" slip never shows in a profile's first visit (app/support-links.tsx).
+    "coffee-visit-start",
     // The Desk drawer the player had open (app/desk.tsx), for the rest of the visit.
     "desk-drawer",
     // The sign-in reminder has shown in this tab (it shows at most once per visit).

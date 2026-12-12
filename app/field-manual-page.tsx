@@ -3,6 +3,8 @@
 // thing (an index of chips, a pay table, the Two-Minute Table Judge), and every entry opens as a sheet with its own
 // address, so Back closes it. Entries whose wording waits for the owner carry a "draft" stamp. Every word and number
 // comes from app/field-manual.ts; nothing here is copy of its own beyond the page's labels.
+import { CoffeeLink } from "./support-links";
+import { SUPPORT_URL } from "./support";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { TABLE_JUDGE_STEPS } from "./canonical-presentation";
 import { FileSheet, OpenTheFile } from "./file-sheet";
@@ -48,6 +50,11 @@ export default function FieldManualPage({ tab: routeTab, entry: routeEntry }: { 
           : tab === "mat" ? <MatTab onOpen={open} />
           : <ModesTab onOpen={open} />}</TermScope>
       </PageTabs>}
+    {SUPPORT_URL && <aside className="manual-about" aria-labelledby="manual-about-title" id="support">
+      <h2 id="manual-about-title">About Paper-Fu</h2>
+      <p>Paper-Fu is free to play, with no ads and no tracking. If it made your day, you can buy the dojo a coffee.</p>
+      <CoffeeLink variant="manual" />
+    </aside>}
     <EntrySheet entry={named} onOpen={(entry) => replaceRoute({ page: "manual", tab: entry.tab, entry: entry.id })} onClose={close} />
   </main>;
 }

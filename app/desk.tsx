@@ -5,6 +5,7 @@
 //
 // It is a non-modal dialog: the page behind it is inert, the bar stays live so the Desk tab closes it again. Escape
 // clears the search, then closes; focus goes back to whatever opened it.
+import { CoffeeLink } from "./support-links";
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import type { CareerSummary } from "./career-summary";
 import { fighterPortraitUrl } from "./card-art";
@@ -191,6 +192,8 @@ export function Desk({ route, focusSearch, live, summary, sealOf, onNavigate, on
           <small>{summary.merit.toLocaleString()} Merit{summary.progress.next !== null ? ` · ${Math.max(0, summary.progress.next - summary.merit).toLocaleString()} to Level ${summary.level + 1}` : ""}</small>
         </span>
       </div>}
+      {/* Paper-Fu is free: a permanent, quiet way to support it (hidden while no support page is set). */}
+      {!searching && <CoffeeLink variant="desk" />}
       {/* Below the rail there is no site footer: its lines close the Desk instead. */}
       {!searching && !wide && <p className="desk-colophon"><b>DOJO · Paper-Fu // Deckbuilder</b><span>{COLOPHON.motto}</span><small>{COLOPHON.filing}</small></p>}
     </div>
