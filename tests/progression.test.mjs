@@ -172,7 +172,7 @@ test("the move to the new track happens once: a reload or a second settle pays n
 
 test("unspent foil-order progress converts to Foil Sheets: one per three stamped, non-foil cards of finished series", () => {
   const conversion = revisionOne.foilOrderConversion;
-  const series = economy.boosters.find((pack) => pack.kind === "booster" && !pack.edition);
+  const series = economy.boosters[0];
   const ids = series.cards.map((card) => card.catalogId);
   const usage = Object.fromEntries(ids.slice(0, 7).map((id) => [id, { plays: 3, wins: 1 }]));
   const base = revisionOneCareer(0, { opened: ids, usage, foils: [ids[0]] });

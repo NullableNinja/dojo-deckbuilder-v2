@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import { REVIEW, reviewCardName, reviewFor, reviewSetup, weekKey } from "../app/quarterly-review.ts";
 import { EngineSession } from "../app/engine-session.ts";
 import { withEdition } from "../app/editions.ts";
-import { createEconomy } from "../engine/collection.mjs";
+import { loadEconomy } from "../scripts/economy-inputs.mjs";
 
 const packs = JSON.parse(readFileSync(new URL("../content/packs.json", import.meta.url), "utf8"));
 const cards = JSON.parse(readFileSync(new URL("../app/data/cards.json", import.meta.url), "utf8")).cards;
@@ -80,7 +80,7 @@ test("every week of a year builds on the Second Printing, with the Manager holdi
 });
 
 test("milestones pay once a week each: a better attempt pays only the milestones it newly reaches", () => {
-  const economy = createEconomy(packs, cards);
+  const economy = loadEconomy({ packs, stamps: null });
   const milestones = packs.earnRules.weeklyBoss.milestones;
   let state = economy.newCareer({ profileId: "qr", createdAt: "2026-12-05T00:00:00Z", rngSeed: 2 });
   const first = economy.applyWeeklyBoss(state, { week: "2026-W49", damage: milestones[1].damage });

@@ -8,16 +8,17 @@ import { loadSecondPrintingGameData } from "../engine/rules-loader.mjs";
 import { SecondPrintingGame } from "../engine/second-printing-game.mjs";
 import { SecondPrintingBossGame } from "../engine/second-printing-boss.mjs";
 import { replayGame, replayMatches } from "../engine/replay.mjs";
-import { createEconomy } from "../engine/collection.mjs";
 import { pooledDecks } from "../engine/table-options.mjs";
 import { EngineSession } from "../app/engine-session.ts";
+import { loadEconomy } from "../scripts/economy-inputs.mjs";
 
 const data = await loadSecondPrintingGameData();
 const packs = JSON.parse(readFileSync(new URL("../content/packs.json", import.meta.url), "utf8"));
-const economy = createEconomy(packs, data.cards);
+const economy = loadEconomy();
 const recruit = economy.newCareer({ profileId: "pool-test", createdAt: "2026-11-27T00:00:00Z", rngSeed: 99 });
-// The career catalog still names a few First Printing-only cards; the Second Printing pools only the cards it deals.
-const recruitPool = economy.resolveMatchPool([economy.manifest(recruit)]).filter((id) => data.byId.has(id));
+// A career owns collection keys ("SP:" + catalog ID); the Second Printing deals by catalog ID and pools only the cards it deals.
+const prefix = packs.secondPrinting.keyPrefix;
+const recruitPool = economy.resolveMatchPool([economy.manifest(recruit)]).map((key) => (key.startsWith(prefix) ? key.slice(prefix.length) : key)).filter((id) => data.byId.has(id)).sort();
 const poolSet = new Set(recruitPool);
 const pooled = new Set(pooledDecks(data.definition));
 const fighters = data.cards.filter((card) => card.cardType === "Character");
