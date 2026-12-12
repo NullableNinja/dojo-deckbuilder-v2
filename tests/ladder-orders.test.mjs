@@ -13,6 +13,12 @@ import { loadEconomy } from "../scripts/economy-inputs.mjs";
 import { takeOfferInto } from "../app/run-kit.ts";
 import { FIELD_TEST_KEY } from "../app/field-test-status.ts";
 import { resetSaveBackends, saveStorage, setSaveBackend } from "../app/save-store.ts";
+import { FIGHTERS as RUN_FIGHTERS } from "../app/run-kit.ts";
+import { pinRoster } from "./fixtures/base-roster.mjs";
+
+// The fixture roster (the base 41): seeded Ladder runs deal opponents from it, so a fighter dropped in
+// content/additions/ never moves a recorded run. Real play deals every fighter.
+pinRoster(RUN_FIGHTERS);
 
 const FIGHTER = "DDB-CHR-CORE-001";
 const ALL_FLOORS = FLOORS.length;
