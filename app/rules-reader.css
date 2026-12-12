@@ -121,3 +121,16 @@
     .chapter-footer-links { margin-left: 0; }
   }
 }
+
+/* Phones (and a phone held sideways) read a chapter one section at a time (app/rules-reader.tsx SectionPager; owner
+   call LP-5, mobile audit reference-5): where you are, Back, and Next naming the section after. */
+@layer components {
+  .rule-section-pager { display: grid; gap: 10px; margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--pf-line); }
+  .rule-section-count { color: var(--pf-ink-soft); font: 800 12px/1.2 var(--pf-label); letter-spacing: .08em; text-transform: uppercase; }
+  .rule-section-pager > div { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; }
+  .rule-section-pager .button { min-height: 48px; }
+  .rule-section-pager .is-next { grid-column: 2; justify-content: space-between; text-align: left; overflow-wrap: anywhere; }
+  .rule-section-pager .button:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 3px; }
+  .rule-section-head h2:focus { outline: none; }
+  .rule-section-head h2:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 4px; }
+}

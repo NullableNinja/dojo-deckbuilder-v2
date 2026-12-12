@@ -114,3 +114,11 @@
 .universal-card-inspector .sp-detail-face { width: 100%; max-width: 360px; margin: 0 auto; }
 .sp-pack-meter.is-foil em { background: linear-gradient(90deg, var(--pf-brass), var(--pf-brass-soft) 50%, var(--pf-brass)); }
 .sp-packs li .sp-pack-state.is-gilded { color: var(--pf-brass-text); border-style: double; border-width: 3px; border-color: var(--pf-brass); }
+
+/* Narrow phones: three compact tiles per row (owner call LP-2, mobile audit collection-10). Each face picks its
+   small "pip" version from its own width (app/card-face-standard.css), and a tap still opens the card inspector. */
+@media (max-width: 430px) {
+  .sp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 8px; padding-top: 12px; }
+  .sp-tile { border-radius: 8px; }
+  .sp-tile-pending { max-width: 100%; margin-top: 6px; padding: 2px 5px; font-size: 12px; letter-spacing: .02em; text-align: center; white-space: normal; }
+}

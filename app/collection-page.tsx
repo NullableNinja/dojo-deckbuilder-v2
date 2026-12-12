@@ -22,6 +22,7 @@ import { FoilDrawDesk } from "./foil-draw";
 import { LevelMeter } from "./level-meter";
 import { cashLabel, shop } from "./shop";
 import { Term } from "./term";
+import { useMediaQuery } from "./use-media-query";
 
 type CollectionTab = "packs" | "supply" | "record" | "unlocks" | "cards" | "wardrobe";
 /** Unlocks shown before "Show all": the next two rows. */
@@ -82,6 +83,8 @@ function useUnlocks(roster: { characters: Set<string>; bosses: Set<string> } | n
 export default function CollectionPage({ routeTab }: { routeTab?: string }) {
   const career = useCareer();
   const summary = useCareerSummary();
+  // Phones fold the recent cards behind one More row, so the Pack Counter tab is the counter (owner call LP-3).
+  const phone = useMediaQuery("(max-width: 760px)");
   const state = career.state;
   const roster = useMemo(() => (state ? economy.unlockedRoster(state) : null), [state]);
   const unlocks = useUnlocks(roster);
@@ -154,7 +157,9 @@ export default function CollectionPage({ routeTab }: { routeTab?: string }) {
       {tab === "packs" && <>
         {state.openDojo && <aside className="collection-note" role="note"><p><b>Open Dojo is on.</b> The full catalog is on loan and matches pay nothing. Your record is safe.</p><button type="button" className="button ghost" onClick={() => careerStore.setOpenDojo(false)}>Back to My Collection</button></aside>}
         <PackCounter series={shownSeries} state={state} readOnly={summary.readOnly} />
-        <RecentCards opened={state.opened} faces={faces} />
+        {phone
+          ? <details className="collection-more"><summary>More <small>Recently filed</small></summary><RecentCards opened={state.opened} faces={faces} /></details>
+          : <RecentCards opened={state.opened} faces={faces} />}
         <button type="button" className="button ghost collection-browse" onClick={() => navigate({ page: "cards" })}>Browse all cards <span aria-hidden="true">→</span></button>
       </>}
       {tab === "supply" && <>
