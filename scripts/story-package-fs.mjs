@@ -26,7 +26,7 @@ export function loadPackageDir(dir) {
     package: readJson(join(dir, "package.json")),
     arcs: jsonFiles(join(dir, "arcs")).map((name) => readJson(join(dir, "arcs", name))),
     chapters,
-    events: { acts, global: readOptional(join(dir, "events", "global.json"), []) },
+    events: { acts, global: readOptional(join(dir, "events", "global.json"), []), sets: Object.fromEntries(jsonFiles(join(dir, "events", "sets")).map((name) => [basename(name, ".json"), readJson(join(dir, "events", "sets", name))])) },
     perks: readOptional(join(dir, "perks.json"), []), deskItems: readOptional(join(dir, "deskItems.json"), []), dice: readOptional(join(dir, "dice.json"), []),
   };
 }
@@ -83,6 +83,7 @@ export function loadRefs(root = ".") {
     // What a World Change may point at outside Story Mode (id -> its requires), and the location backdrops.
     jobContracts: new Map(readJson(join(root, "content/job-board.json")).contracts.map((entry) => [entry.id, entry.requires ?? null])),
     ladderEvents: new Map(readJson(join(root, "content/field-test.json")).events.map((entry) => [entry.id, entry.requires ?? null])),
+    banterLines: new Map(readJson(join(root, "content/world-banter.json")).lines.map((entry) => [entry.id, entry.requires ?? null])),
     locations: new Set(readdirSync(join(root, "app/assets/locations/backdrops")).filter((name) => name.endsWith(".webp")).map((name) => basename(name, ".webp"))),
   };
 }

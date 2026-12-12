@@ -10,6 +10,10 @@ import {
 import { createChapterRun, replay, runReceipt } from "../engine/story/chapter-run.mjs";
 import type { RunAction, RunEnv, RunState } from "./saga-view.ts";
 import { saveStorage } from "./save-store.ts";
+import { activeEventSets } from "../engine/story/event-sets.mjs";
+
+/** A local date as "YYYY-MM-DD". */
+const localDay = (date: Date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export type BoutHow = "hand" | "watched";
@@ -59,8 +63,9 @@ const snapshotOf = (state: RunState): RunSnapshot => ({ lap: state.lapsDone + 1,
  * Starts a chapter run: a fresh seed, the carry the Saga gives this chapter, no actions yet. `introScene` is the
  * perspective switch a hand-off opens the chapter with (it plays before the first roll).
  */
-export function startRun(env: RunEnv, saga: Saga, arcId: string, chapterId: string, seed: number, introScene: string | null = null): Saga {
-  const carry = { ...carryFor(env.pkg, saga, arcId, undefined, chapterId), ...(introScene ? { introScene } : {}) };
+export function startRun(env: RunEnv, saga: Saga, arcId: string, chapterId: string, seed: number, introScene: string | null = null, now: Date = new Date()): Saga {
+  // The event sets on today (a season's window, or switched on in the package), fixed for the run so a replay matches.
+  const carry = { ...carryFor(env.pkg, saga, arcId, undefined, chapterId), ...(introScene ? { introScene } : {}), eventSets: activeEventSets(env.pkg, { date: localDay(now) }) };
   const state = createChapterRun(env, { arcId, chapterId, seed, carry });
   return { ...saga, run: { arcId, chapterId, seed, actions: [], carry, snapshot: snapshotOf(state), bout: null } };
 }

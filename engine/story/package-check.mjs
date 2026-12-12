@@ -11,6 +11,7 @@ import { BOUT_KINDS } from "./bouts.mjs";
 import { QUIET_LANDINGS, packageEvents } from "./package.mjs";
 import { splitLine } from "./lines.mjs";
 import { OUTSIDE_KINDS, WORLD_EFFECT_KINDS } from "./world.mjs";
+import { setProblems } from "./event-sets.mjs";
 
 export const LIMITS = Object.freeze({ passingShare: 0.15, shortcuts: 1, topologies: 4, line: 140, arcChapters: [4, 6], boardTiles: [24, 40], chapterEvents: 12, replayOnly: 6, deliveryShare: 0.4, nonNumericShare: 0.5, gambleHp: -6, gambleReceipts: -5, junctionLook: 12, perks: 40 });
 export const BEAT_KINDS = Object.freeze(["caption", "line", "action", "choice", "cut", "illustration"]);
@@ -40,7 +41,7 @@ function checkPose(report, file, path, pose, context) {
 }
 
 /** Where each outside-Story kind's content lives, and the list on the effect that names it (framework §1.3). */
-const OUTSIDE_CONTENT = { "jobBoard.add": ["jobContracts", "contracts", "content/job-board.json"], "ladder.eventAdd": ["ladderEvents", "events", "content/field-test.json"] };
+const OUTSIDE_CONTENT = { "jobBoard.add": ["jobContracts", "contracts", "content/job-board.json"], "ladder.eventAdd": ["ladderEvents", "events", "content/field-test.json"], "banter.add": ["banterLines", "lines", "content/world-banter.json"] };
 
 /**
  * A chapter's World Changes: unique ids, `when` a win or a canon event reveal, known effect kinds, world. flags, and
@@ -456,7 +457,15 @@ export function checkPackage(raw, refs) {
   for (const [alias, id] of Object.entries(meta.aliases ?? {})) if (!refs.fighters.has(id) && !refs.speakers.has(id)) report.error("package.json", `aliases.${alias}`, `"${id}" is not a fighter or a speaker.`);
   for (const arc of arcs.values()) checkArc(report, context, arc);
   for (const entry of chapters.values()) { checkChapter(report, context, entry); if (!arcOfChapter.has(entry.chapter.id)) report.warn(`chapters/${entry.chapter.id}/chapter.json`, "", "no arc lists this chapter."); }
-  const fileOf = (pool) => (pool.startsWith("chapter:") ? `chapters/${pool.slice(8)}/events.json` : pool === "global" ? "events/global.json" : `events/act-${pool.slice(4)}.json`);
+  const fileOf = (pool) => (pool.startsWith("chapter:") ? `chapters/${pool.slice(8)}/events.json` : pool === "global" ? "events/global.json" : pool.startsWith("set:") ? `events/sets/${pool.slice(4)}.json` : `events/act-${pool.slice(4)}.json`);
+  // Event sets (seasonal or switched in data): their own fields, their perks, and each set's mix of voices.
+  for (const [file, set] of Object.entries(raw.events?.sets ?? {})) {
+    const where = `events/sets/${file}.json`;
+    for (const [path, message] of setProblems(set)) report.error(where, path, message);
+    if (set.id && set.id !== file) report.error(where, "id", `the set's id "${set.id}" must match its file name "${file}".`);
+    for (const [index, perk] of (set.perks ?? []).entries()) { if (!perk.id || !perk.name) report.error(where, `perks[${index}]`, "a perk needs an id and a name."); checkEffects(report, context, where, `perks[${index}].effects`, perk.effects); }
+    checkPool(report, where, set.events ?? []);
+  }
   for (const { pool, event } of events) checkEvent(report, context, fileOf(pool), event.id, event);
   for (const cycle of chainCycles(events)) report.error("events", cycle[0], `the event chain loops: ${cycle.join(" -> ")}.`);
   for (const [pool, list] of Object.entries({ global: raw.events?.global ?? [], ...Object.fromEntries(Object.entries(raw.events?.acts ?? {}).map(([act, entries]) => [`act:${act}`, entries])) })) checkPool(report, fileOf(pool), list);
