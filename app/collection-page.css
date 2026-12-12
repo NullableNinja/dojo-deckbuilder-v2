@@ -154,6 +154,9 @@
 @layer responsive {
   @media (max-width: 520px) {
     .collection-heading .collection-head-links { flex-basis: 100%; }
+    /* The two links share one row down to 360px (they did while production ranked base above components). */
+    .collection-heading .collection-head-links { gap: 0 14px; }
+    .collection-heading .collection-earn-link { font-size: 13px; }
     .collection-hero { gap: 10px 12px; padding: 14px 12px; box-shadow: 4px 5px 0 var(--pf-brass); }
     .collection-ring { transform: scale(.6); margin: -26px -52px -26px -26px; }
     .collection-wallet { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 10px 12px; }
