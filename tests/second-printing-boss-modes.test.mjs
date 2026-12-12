@@ -18,7 +18,6 @@ import { EDITION_POLICY, editionFor, editionForMode, secondPrintingRuns, secondP
 import { editionOf, playsSecondPrintingPack, withEdition } from "../app/editions.ts";
 import { EngineSession, playsSecondPrinting } from "../app/engine-session.ts";
 import { cardsPlayed } from "../app/career-match.ts";
-import { runEdition } from "../app/story-mode.ts";
 import { plannedBossFights, readPlannedBossFights } from "../scripts/planned-boss-fights.mjs";
 
 const read = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"));
@@ -145,7 +144,6 @@ test("dojo-drama is listed, but a Boss fight deals the First Printing while its 
   if (waits.length) {
     assert.equal(secondPrintingRuns("dojo-drama", ON), false);
     for (const activity of ["play", "story-mode", "case"]) assert.equal(editionFor(activity, newcomer, ON, "dojo-drama"), "first-printing", activity);
-    assert.equal(runEdition(picksSecond, ON), "first-printing", "a Story Mode run waits too");
   }
   assert.equal(editionFor("play", newcomer, ON, "quick-duel"), "second-printing", "Quick Duel never waits on Bosses");
 });
@@ -156,7 +154,6 @@ test("once the ladder runs, Boss Blitz, Story Mode and the Case Files follow the
     assert.equal(editionFor(activity, newcomer, ready(OFF), "dojo-drama"), "first-printing", `${activity}, switch off`);
     assert.equal(editionFor(activity, picksSecond, ready(OFF), "dojo-drama"), "first-printing", `${activity}: no preview pick any more`);
   }
-  assert.equal(runEdition(newcomer, ready(ON)), "second-printing");
   assert.equal(editionForMode("second-printing", "dojo-drama", ready(ON)), "second-printing");
   assert.equal(editionForMode("second-printing", "dojo-war", ready(ON)), "first-printing", "a mode the engine does not play still falls back");
   const unlisted = { ...ready(ON), secondPrintingModes: ["quick-duel"] };

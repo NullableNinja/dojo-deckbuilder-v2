@@ -7,7 +7,6 @@ import { ARCHIVE_KEY, SAGA_KEY, SAGA_VERSION, V1_KEY, arcGrantKey, canWrite, car
 import { createChapterRun } from "../engine/story/chapter-run.mjs";
 import { consolationFor } from "../engine/story/consolation.mjs";
 import { indexPackage } from "../engine/story/package.mjs";
-import { STORY_MODE_KEY } from "../app/story-mode-status.ts";
 import { loadV1Campaigns } from "../scripts/story-package-fs.mjs";
 import { demoEnv, demoRaw } from "./story-fixtures.mjs";
 
@@ -28,7 +27,7 @@ const V1_SAVE = {
 const WON = ["001-chapter-1", "001-chapter-2", "001-chapter-3", "023-chapter-1", "013-chapter-1"];
 
 test("the v2 keys sit beside v1's, which v2 only reads", () => {
-  assert.equal(V1_KEY, STORY_MODE_KEY);
+  assert.equal(V1_KEY, "dojo-deckbuilder-v2:paper-fu-story-mode-v1", "the retired Classic boards' save, read once to migrate");
   assert.notEqual(SAGA_KEY, V1_KEY);
   assert.notEqual(ARCHIVE_KEY, V1_KEY);
 });

@@ -380,7 +380,7 @@
   .saga-page.is-board { --saga-chrome-top: 96px; }
   .saga-page.is-board .saga-screen { max-width: 560px; height: min(900px, calc(100dvh - var(--saga-chrome-top))); margin: 0 auto; border-inline: 1.5px solid var(--pf-line-strong); }
 }
-.saga-classic { max-width: 560px; margin: -84px auto 0; padding: 0 var(--saga-gutter, 12px) calc(var(--pf-thumb-bar-space, 0px) + 110px); color: var(--pf-muted); font: 600 13px/1.4 var(--pf-sans); }
+.saga-footer { max-width: 560px; margin: -84px auto 0; padding: 0 var(--saga-gutter, 12px) calc(var(--pf-thumb-bar-space, 0px) + 110px); color: var(--pf-muted); font: 600 13px/1.4 var(--pf-sans); }
 .saga-link { min-height: 44px; margin-right: 6px; padding: 0 2px; color: var(--pf-action-text); background: none; border: 0; font: 800 14px/1 var(--pf-label); letter-spacing: .06em; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-transform: uppercase; cursor: pointer; }
 .saga-link:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
 

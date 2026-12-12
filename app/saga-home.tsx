@@ -3,8 +3,8 @@
 // action log (app/saga-store.ts), so a reload mid-board restores it. Bouts go to the real mat as the protagonist
 // (app/saga-launch.ts); a result the mat noted is filed into the run when the board is opened again, so a reload
 // mid-bout loses nothing. Watching a bout plays it on the engine and shows the bout reel (app/saga-watch.tsx, loaded on
-// demand). A finished run is filed once into the Saga, which pays its Gold Stars. The Classic boards (v1) stay one tap
-// away. Bookkeeping and wiring only: the rules are the engine's.
+// demand). A finished run is filed once into the Saga, which pays its Gold Stars. Bookkeeping and wiring only: the
+// rules are the engine's.
 import { Suspense, useCallback, useEffect, useState } from "react";
 import { lazyWithRetry } from "./lazy-with-retry";
 import { cardMotionDisabled } from "./card-motion";
@@ -296,10 +296,9 @@ function SagaHomeReady({ board, ledger = false, env, ensure }: { board: boolean;
 
   return <div className="saga-page">
     <SagaArcPicker env={env} progress={sagaProgress(saga)} shelf={shelfOf(env, saga)} initialArc={(saga.run?.night ? saga.parkedRun : saga.run)?.arcId} onPlay={play} />
-    <div className="saga-classic">
+    <div className="saga-footer">
       <NightShift env={env} saga={saga} now={new Date()} onWork={workNight} />
       <p><button type="button" className="saga-link" onClick={() => navigate({ page: "campaigns", story: { view: "ledger" } })}>Arc Ledger</button> Every arc's chapters, the Gold Stars they paid and your best runs.</p>
-      <p><button type="button" className="saga-link" onClick={() => navigate({ page: "campaigns", story: { view: "classic" } })}>Classic boards</button> The v1 Story Mode, its six acts and your runs there.</p>
     </div>
   </div>;
 }

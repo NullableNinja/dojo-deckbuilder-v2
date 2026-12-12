@@ -98,6 +98,28 @@ function scenesFromLegacy(pkg, seenLegacy) {
 }
 
 /**
+ * Marks won every chapter whose Living Dojo node is in `wonNodes` (a chapter won on the retired Classic boards, or in
+ * the Campaigns before them), keeping everything else the chapter holds. Idempotent: run on every load, it returns the
+ * same save when there is nothing new. No Gold Stars retroactively (owner question Q3).
+ */
+export function carryChapterWins(pkg, saga, wonNodes) {
+  const won = new Set(wonNodes);
+  let arcs = saga.arcs;
+  for (const arc of pkg.arcs.values()) {
+    const fresh = arc.chapters.filter((chapterId) => {
+      const node = pkg.chapters.get(chapterId)?.livingDojoNode;
+      return node && won.has(node) && !arcs[arc.id]?.chapters?.[chapterId]?.won;
+    });
+    if (!fresh.length) continue;
+    const before = arcs[arc.id] ?? { chapters: {}, complete: false, keepsake: null, card: null, flags: [] };
+    const chapters = { ...before.chapters };
+    for (const chapterId of fresh) chapters[chapterId] = { bestReceipt: null, ...chapters[chapterId], won: true, fromV1: true };
+    arcs = { ...arcs, [arc.id]: { ...before, chapters, complete: before.complete || arc.chapters.every((id) => chapters[id]?.won) } };
+  }
+  return arcs === saga.arcs ? saga : { ...saga, arcs };
+}
+
+/**
  * Carries a v1 save into the Saga (run once, on the first v2 load). `wonNodes` are the Living Dojo nodes won (v1's
  * chapter record); `campaigns` lists v1's campaigns as data ({ id, act, nodes }, from story-mode.json). Chapters won with the
  * same Living Dojo node are marked won (no Gold Stars retroactively: owner question Q3); acts and pages beyond the package
