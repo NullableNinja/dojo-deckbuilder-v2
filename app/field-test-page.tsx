@@ -14,6 +14,7 @@ import { useFaceOffBanter } from "./banter-runtime";
 import { fighterShortName, ownedFighters } from "./fighter-roster";
 import { matchEdition, matchTable } from "./match-edition";
 import { withEdition } from "./editions.ts";
+import { opponentHpWords } from "./spare-uniform";
 import { boutSetup, canAfford, eliteReward, runCardName, runEdition, chooseIncident, currentStop, endingFor, incidentFor, isFight, rerollOffers, rerollsLeft, flavorFor, floorsCleared, FLOORS, INFIRMARY_HEAL, newRun, offersFor, passStop, readFieldTest, recordBout, references, runForgeFive, STOPS, takeOffer, writeFieldTest, type FieldBest, type FieldRun } from "./field-test";
 import { currentForgeFive, forgeFiveSitsOut } from "./forge-five";
 import type { BoutStory } from "./field-test-story";
@@ -61,7 +62,7 @@ const readWatch = () => { try { return saveStorage.getItem(WATCH_KEY) !== "off";
 const writeWatch = (on: boolean) => { try { saveStorage.setItem(WATCH_KEY, on ? "on" : "off"); } catch { /* a per-browser convenience only */ } };
 
 /** An auto-battled bout, already filed: what happened, the story, and what it paid. */
-type Report = { won: boolean; hpAfter: number; rounds: number; boss: boolean; opponentId: string; story: BoutStory; payroll: Payroll | null; forge: ForgeMatchRecord; outcome: "advanced" | "spare" | "over" | "lost" };
+type Report = { won: boolean; hpAfter: number; opponentHpAfter: number; rounds: number; boss: boolean; opponentId: string; story: BoutStory; payroll: Payroll | null; forge: ForgeMatchRecord; outcome: "advanced" | "spare" | "over" | "lost" };
 
 function Kit({ run }: { run: FieldRun }) {
   const forge = run.forge?.specs.length ? [{ term: "Forge Five", text: `Forge Five on this run: ${run.forge.specs.length} (${run.forge.specs.map((spec) => spec.name).join(", ")}), in every bout's Market` }] : [];
@@ -176,7 +177,7 @@ function BoutReport({ report, fighterId, onContinue }: { report: Report; fighter
     </header>
     <ol className="field-story">{report.story.beats.map((beat, index) => <li key={index} className={`is-${beat.kind}`}>{beat.round !== null && <span className="field-story-round">Round {beat.round}</span>}{beat.text}</li>)}</ol>
     {report.story.quotes.length > 0 && <ul className="field-talk field-talk--after" aria-label="After the bell">{report.story.quotes.map((quote) => <li key={quote.speakerId} className={quote.won ? "is-you" : "is-them"}><img src={portrait(quote.speakerId)} alt="" {...facingProps(portrait(quote.speakerId))} /><p><b>{shortName(quote.speakerId)}</b>{quote.text}</p></li>)}</ul>}
-    <p className="field-report-summary">{report.won ? `Won in ${report.rounds} rounds with ${report.hpAfter} HP left.` : report.outcome === "spare" ? `Knocked out in round ${report.rounds}. You packed a Spare Uniform: back in at half HP for another go.` : `Knocked out in round ${report.rounds}.`} The bout is filed in your fighter's Personnel File.</p>
+    <p className="field-report-summary">{report.won ? `Won in ${report.rounds} rounds with ${report.hpAfter} HP left.` : report.outcome === "spare" ? `Knocked out in round ${report.rounds}. You packed a Spare Uniform: you're back up at half HP, and they're still hurt (${Math.max(1, report.opponentHpAfter)} HP left).` : `Knocked out in round ${report.rounds}.`} The bout is filed in your fighter's Personnel File.</p>
     <PayrollReceipt payroll={report.payroll} startDelay={250} />
     <ForgeFiveReceipt record={report.forge} />
     <button type="button" className="button primary field-continue pf-pinned-cta" onClick={onContinue}>{next} <span aria-hidden="true">→</span></button>
@@ -272,7 +273,7 @@ export function FieldTestPage() {
       try {
         const bout = autoBattle(run, { table: TABLE(run), names: shortName });
         // File at once: the run moves on, the bout counts for the fighter, and the payroll lands with the story.
-        const next = recordBout(run, { stop: run.stop, won: bout.won, hpAfter: bout.hpAfter, opponentId: bout.setup.opponentId, auto: true });
+        const next = recordBout(run, { stop: run.stop, won: bout.won, hpAfter: bout.hpAfter, opponentHpAfter: bout.opponentHpAfter, opponentId: bout.setup.opponentId, auto: true });
         const finished = bout.session.save();
         const game = bout.session.game;
         recordPersonnel({ id: `${matchIdFor(bout.session.setup)}:${finished.decisions.length}`, saved: finished, events: game.events, winner: game.winner, rounds: game.round, seat: 0, at: new Date().toISOString() });
@@ -281,7 +282,7 @@ export function FieldTestPage() {
         const forge = recordForgeMatch(bout.session, { auto: true });
         save(next);
         setReel(watch ? bout.reel : null);
-        setReport({ won: bout.won, hpAfter: bout.hpAfter, rounds: bout.rounds, boss: stop.kind === "boss", opponentId: bout.setup.opponentId, story: bout.story, payroll, forge, outcome: next.status === "won" ? "over" : next.status === "lost" ? "lost" : bout.won ? "advanced" : "spare" });
+        setReport({ won: bout.won, hpAfter: bout.hpAfter, opponentHpAfter: bout.opponentHpAfter, rounds: bout.rounds, boss: stop.kind === "boss", opponentId: bout.setup.opponentId, story: bout.story, payroll, forge, outcome: next.status === "won" ? "over" : next.status === "lost" ? "lost" : bout.won ? "advanced" : "spare" });
         setAutoError(false);
       } catch (error) { console.error("Corporate Ladder auto-battle", error); setAutoError(true); }
       finally { setBattling(false); }
@@ -326,11 +327,11 @@ export function FieldTestPage() {
           {isFight(stop.kind) && (() => {
             const setup = boutSetup(run);
             const opponent = BY_ID.get(setup.opponentId);
-            const hp = setup.position.seats[1].hp;
+            const hp = opponentHpWords(setup.position.seats[1]);
             return <div className="field-bout">
               <div className="field-versus"><img src={portrait(run.fighterId)} alt="" {...facingProps(portrait(run.fighterId))} /><span aria-hidden="true">vs</span><img src={portrait(setup.opponentId)} alt="" {...facingProps(portrait(setup.opponentId))} /></div>
               <h2>{opponent?.name}{stop.kind === "boss" ? ", floor boss" : stop.kind === "elite" ? ", elite" : ""}</h2>
-              <p>{hp} HP · {setup.difficulty} difficulty{stop.kind === "elite" ? ` · drops a Locker Key: ${runCardName(run)(eliteReward(run))}` : ""}</p>
+              <p>{hp} · {setup.difficulty} difficulty{stop.kind === "elite" ? ` · drops a Locker Key: ${runCardName(run)(eliteReward(run))}` : ""}</p>
               <BoutTalk matchId={setup.event.id} left={run.fighterId} right={setup.opponentId} />
               <div className="field-bout-controls pf-pinned-cta">
                 <button type="button" className="button primary" onClick={auto} disabled={battling}>{battling ? "Battling…" : "Auto-battle"}</button>

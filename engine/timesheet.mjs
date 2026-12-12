@@ -11,7 +11,10 @@
 //   carried   banked Merit still unspent: unused allowance from earlier days, at most carryDays x dailyMerit
 //   bySource  Merit charged on `day` by source, for receipts and per-source shares (offline takes at most a third)
 //
-// Rules (content/packs.json earnRules.timesheet): { dailyMerit, carryDays, sources: { [id]: { dayShare? } } }.
+// Rules (content/packs.json earnRules.timesheet): { dailyMerit, carryDays, sources: { [id]: { dayShare? } }, exempt? }.
+// `exempt.events` lists match event kinds never charged to the Timesheet (owner, Dec 12: Story Mode is finite chapter
+// content, not farmable, so its bouts always pay in full however they were played). An exempt match still counts toward
+// the Clearance Level by how it was played; only the daily allowance is not touched.
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const whole = (value) => Math.max(0, Math.floor(Number(value) || 0));
@@ -28,8 +31,16 @@ export function validateTimesheetRules(rules) {
     if (!/^[a-z][a-z-]*$/.test(id)) errors.push(`timesheet source ${id}: id must be lowercase words`);
     if (source?.dayShare !== undefined && !(source.dayShare > 0 && source.dayShare <= 1)) errors.push(`timesheet source ${id}: dayShare must be in (0, 1]`);
   }
+  if (rules.exempt !== undefined) {
+    const events = rules.exempt?.events;
+    if (!Array.isArray(events) || !events.every((kind) => typeof kind === "string" && /^[a-z][a-z-]*$/.test(kind))) errors.push("timesheet exempt.events: must be a list of event kinds");
+    if (typeof rules.exempt?.label !== "string" || !rules.exempt.label) errors.push("timesheet exempt.label: the payroll line's words");
+  }
   return errors;
 }
+
+/** Whether a match of this event kind is never charged to the Timesheet (rules.exempt.events). */
+export const timesheetExempt = (rules, event) => Boolean(event) && Boolean(rules?.exempt?.events?.includes(event));
 
 /** Whole days from `from` to `to` (negative when `to` is earlier). */
 export function daysBetween(from, to) {

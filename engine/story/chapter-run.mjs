@@ -40,7 +40,7 @@ export function createChapterRun(env, { arcId, chapterId, seed, replay = false, 
     seed: seed >>> 0 || 1, replay: Boolean(replay), counters: {}, peg: chapter.board.start, lapsDone: 0, rolls: 0, actions: 0,
     hp: rules.startingHp, maxHp: rules.startingHp, xp: 0, level: 0, levelUps: 0, receipts: rules.startingReceipts,
     tokens: { nudge: 0, reroll: rules.rerolls, pocket: rules.pocketSlots, spareUniform: rules.spareUniforms, offerRerolls: rules.offerRerolls },
-    pocket: [], tray: [...rules.startingTray], deck: { added: carry.card ? [carry.card] : [], removed: [] }, deskItems: [], perks: [], perksOffered: [],
+    pocket: [], tray: [...rules.startingTray, ...(carry.dice ?? []).filter((id) => id === "d6" || pkg.dice.has(id))], deck: { added: carry.card ? [carry.card] : [], removed: [] }, deskItems: [], perks: [], perksOffered: [],
     modifiers: { xpBonus: 0, receiptBonus: 0, healOnWin: 0, shopDiscount: 0, nextMovePips: 0, lapBonus: 0, boutFocus: 0, opponentHp: 0 },
     flags: [...(carry.arcFlags ?? [])], worldFlags: [...(carry.worldFlags ?? [])], protagonistTags: [...(protagonistTags ?? arc.protagonistTags ?? [])],
     chaptersWon: [...(carry.chaptersWon ?? [])], arcsComplete: [...(carry.arcsComplete ?? [])], arcDrawn: [...(carry.arcDrawn ?? [])],
@@ -82,8 +82,8 @@ export function legalActions(env, state) {
   if (pending?.kind === "scene") return [{ type: "sceneDone", picks: [] }];
   if (pending?.kind === "bout") return [{ type: "boutResult", won: true, hpAfter: state.hp }, { type: "boutResult", won: false, hpAfter: 0 }];
   if (pending?.kind === "choice") return pending.options.map((option, index) => ({ option, index })).filter(({ option }) => affordable(state, option)).map(({ index }) => ({ type: "choose", option: index }));
-  if (state.thrown) return [...keepActions(state), ...(state.tokens.reroll > 0 ? [{ type: "reroll" }] : [])];
-  return [...throwablePairs(state).map((pair) => ({ type: "roll", pair })), ...state.pocket.map((_, index) => ({ type: "usePocket", index }))];
+  if (state.thrown) return [...keepActions(env, state), ...(state.tokens.reroll > 0 ? [{ type: "reroll" }] : [])];
+  return [...throwablePairs(env, state).map((pair) => ({ type: "roll", pair })), ...state.pocket.map((_, index) => ({ type: "usePocket", index }))];
 }
 
 function requireListed(env, state, action) {
@@ -116,7 +116,10 @@ function chooseOption(env, state, pending, index, log) {
   if (option.internal === "retryBoss") {
     state.tokens.spareUniform -= 1;
     state.hp = Math.ceil(state.maxHp / 2);
-    enqueue(state, { kind: "bout", boutKind: "boss", tile: option.tile, attempt: option.attempt, opponentId: option.opponentId });
+    // The retry is the same fight going on: the boss keeps the damage it took before the knockout.
+    const carried = Number.isInteger(option.opponentHp) ? { opponentHp: option.opponentHp } : {};
+    log.push({ kind: "spareUniform", hp: state.hp, ...carried });
+    enqueue(state, { kind: "bout", boutKind: "boss", tile: option.tile, attempt: option.attempt, opponentId: option.opponentId, ...carried });
     return;
   }
   if (option.perk) takePerk(state, option.perk);
@@ -142,7 +145,7 @@ const ACTIONS = {
   roll(env, state, action, log) {
     state.rolls += 1;
     throwDice(env, state, action.pair, log);
-    if (trivialThrow(state)) { log.push({ kind: "autoKeep", reason: "Both dice show the same number." }); keep(env, state, { index: 0 }, log); }
+    if (trivialThrow(env, state)) { log.push({ kind: "autoKeep", reason: "Both dice show the same number." }); keep(env, state, { index: 0 }, log); }
   },
   usePocket(env, state, action, log) {
     state.rolls += 1;
@@ -209,7 +212,7 @@ export function describe(env, state) {
     objective: chapter.objective ? { label: chapter.objective.label, progress: state.objective.progress, count: chapter.objective.count, done: state.objective.done } : null,
     gate: { open: gateOpen(env, state), text: gateText(env, state), at: chapter.board.bossGate },
     peg: state.peg,
-    spaces: [...chapter.board.tiles.values()].map((tile) => ({ id: tile.id, x: tile.x, y: tile.y, kind: kindOf(env, state, tile.id), wing: tile.wing ?? null, label: tile.label ?? null, visited: state.visited[tile.id] ?? 0, passed: state.passed[tile.id] ?? 0, story: storyStopAt(env, state, tile.id), dealsOnPass: (tile.passing ?? []).some((effect) => effect.kind === "event.draw") })),
+    spaces: [...chapter.board.tiles.values()].map((tile) => ({ id: tile.id, x: tile.x, y: tile.y, kind: kindOf(env, state, tile.id), wing: tile.wing ?? null, label: state.tiles[tile.id]?.label ?? tile.label ?? null, fresh: state.tiles[tile.id]?.changedOnLap === state.lapsDone + 1, visited: state.visited[tile.id] ?? 0, passed: state.passed[tile.id] ?? 0, story: storyStopAt(env, state, tile.id), dealsOnPass: (tile.passing ?? []).some((effect) => effect.kind === "event.draw") })),
     pending: describePending(env, state, pending),
     bout: pending?.kind === "bout" ? { ...boutSetup(env, state), named: winPreview(env, state) } : null,
     thrown: state.thrown,

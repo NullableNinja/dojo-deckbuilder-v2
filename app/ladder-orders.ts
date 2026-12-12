@@ -193,7 +193,7 @@ export function decide(run: FieldRun, orders: StandingOrders, context: OrderCont
 }
 
 /** A bout's result as recordBout files it. */
-export type BoutResult = { won: boolean; hpAfter: number; opponentId: string };
+export type BoutResult = { won: boolean; hpAfter: number; opponentId: string; opponentHpAfter?: number };
 
 /**
  * Make a step on the run through the same calls a person's taps make. A fight needs its bout's result (filed as an auto
@@ -201,7 +201,7 @@ export type BoutResult = { won: boolean; hpAfter: number; opponentId: string };
  */
 export function applyStep(run: FieldRun, step: OrderStep, bout?: BoutResult): FieldRun {
   switch (step.kind) {
-    case "fight": return bout ? recordBout(run, { stop: run.stop, won: bout.won, hpAfter: bout.hpAfter, opponentId: bout.opponentId, auto: true }) : run;
+    case "fight": return bout ? recordBout(run, { stop: run.stop, won: bout.won, hpAfter: bout.hpAfter, opponentHpAfter: bout.opponentHpAfter, opponentId: bout.opponentId, auto: true }) : run;
     case "take": { const offer = offersFor(run)[step.index]; return offer ? takeOffer(run, offer) : run; }
     case "pass": return passStop(run);
     case "incident": return chooseIncident(run, step.index);
@@ -219,7 +219,7 @@ export const STOP_WORDS: Record<StopReason, { title: string; text: string }> = {
   "timesheet-full": { title: "Timesheet full", text: "Today's allowance and the bank are used up. Keep going unpaid to watch the run, or keep it for later." },
   ask: { title: "Your call", text: "The orders say to ask you here. Make this choice yourself, then auto-continue picks up again." },
   "hp-line": { title: "HP below your line", text: "Patch up or fight this one yourself, or press Auto-continue to carry on." },
-  "spare-used": { title: "Spare Uniform used", text: "The last bout was lost and the Spare Uniform is on. Press Auto-continue to go back in, or fight it yourself." },
+  "spare-used": { title: "Spare Uniform used", text: "Knocked out, and the Spare Uniform is on: you're back up at half HP, and they're still hurt. Press Auto-continue to go back in, or fight it yourself." },
   "before-boss": { title: "Floor boss ahead", text: "Your orders stop before a floor boss. Fight it yourself, or press Auto-continue to send your agent in." },
   "before-elite": { title: "Elite ahead", text: "Your orders stop before an elite. Fight it yourself, or press Auto-continue to send your agent in." },
   "rare-find": { title: "A rare find", text: "Your orders stop when a rare find is on offer. Pick it yourself, then auto-continue picks up again." },

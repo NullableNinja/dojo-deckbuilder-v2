@@ -27,6 +27,7 @@ const GLYPHS: Record<string, string> = {
   witness: "M4 5h16v10H10l-4 4v-4H4z",
   door: "M6 21V4h12v17M4 21h16m-6-9v1",
   key: "M14 10a4 4 0 1 0-1 2.7L21 21m-4-4 2-2m-5-1 2-2",
+  carbon: "M4 9h10v11H4zm4-5h12v11h-6M7 13h4m-4 3h4",
 };
 
 export function SpaceGlyph({ kind }: { kind: string }) {
@@ -94,12 +95,13 @@ export function SagaBoard({ env, described, pegAt, hopMs, lights, protagonistId,
       {spaces.map((space) => {
         const light = lit.get(space.id);
         const objective = env.pkg.chapters.get(described.chapterId)?.board?.tiles?.get(space.id)?.objective;
-        const label = `${space.name}${space.wing ? `, ${env.pkg.chapters.get(described.chapterId)?.board?.wings?.[space.wing]?.label ?? space.wing}` : ""}${space.story ? ", story stop" : ""}${objective ? ", goal space" : ""}: ${MARK_WORDS[space.mark as keyof typeof MARK_WORDS]}${light ? `. A ${light.die} lands here${light.stop === "halt" ? " (the story stops the move here)" : ""}` : ""}`;
-        return <li key={space.id} className={`saga-space is-${space.kind} mark-${space.mark}${light ? " is-lit" : ""}${light?.focus ? " is-lit-focus" : ""}${objective ? " is-objective" : ""}`} style={{ "--x": `${space.x}%`, "--y": `${space.y}%` } as CSSProperties}>
+        const label = `${space.name}${space.wing ? `, ${env.pkg.chapters.get(described.chapterId)?.board?.wings?.[space.wing]?.label ?? space.wing}` : ""}${space.story ? ", story stop" : ""}${objective ? ", goal space" : ""}${space.fresh ? ", new this lap" : ""}: ${MARK_WORDS[space.mark as keyof typeof MARK_WORDS]}${light ? `. A ${light.die} lands here${light.stop === "halt" ? " (the story stops the move here)" : ""}` : ""}`;
+        return <li key={space.id} className={`saga-space is-${space.kind} mark-${space.mark}${light ? " is-lit" : ""}${light?.focus ? " is-lit-focus" : ""}${objective ? " is-objective" : ""}${space.fresh ? " is-fresh" : ""}`} style={{ "--x": `${space.x}%`, "--y": `${space.y}%` } as CSSProperties}>
           <button type="button" aria-label={label} onClick={() => onSpace?.(space.id)} data-space={space.id} tabIndex={space.id === roving ? 0 : -1} onFocus={() => setFocusId(space.id)}>
             <SpaceGlyph kind={space.kind} />
             {space.mark === "landed" && <i className="saga-stamp" aria-hidden="true" />}
             {space.mark === "passed" && <i className="saga-tick" aria-hidden="true" />}
+            {space.fresh && <i className="saga-fresh" aria-hidden="true">New</i>}
           </button>
           {light && <b className="saga-light-die" aria-hidden="true">{light.die}</b>}
         </li>;

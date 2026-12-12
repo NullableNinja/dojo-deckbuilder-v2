@@ -8,7 +8,9 @@ import { enqueue, runFacts } from "./run-state.mjs";
 import { landOn, passOver, enterStart } from "./spaces.mjs";
 
 /** Space kinds a board may use (§3.2). */
-export const SPACE_KINDS = Object.freeze(["start", "bout", "elite", "boss-gate", "event", "shop", "rest", "training", "story", "treasure", "hazard", "crossroads", "shortcut", "witness", "door", "key"]);
+export const SPACE_KINDS = Object.freeze(["start", "bout", "elite", "boss-gate", "event", "shop", "rest", "training", "story", "treasure", "hazard", "crossroads", "shortcut", "witness", "door", "key", "carbon"]);
+/** Which spaces of a kind a lap mutation may turn into another (`board.transform`, §3.5). */
+export const TRANSFORM_WHERE = Object.freeze(["any", "visited", "won"]);
 /**
  * Board shapes (§3.1, SM2-222): `hand` (positions authored by hand over the board art), a ring with themed wings, a
  * figure-8 of two lobes crossing at the middle, two loops joined by one-way bridges, a ladder of switchbacks, and a hub
@@ -168,14 +170,15 @@ export function continueMove(env, state, log) {
 
 // ---------- Board-changing effects (§4.1) ----------
 
-const changeable = (env, state, id) => !FIXED_KINDS.includes(kindOf(env, state, id)) && !["bout", "elite"].includes(kindOf(env, state, id));
+/** A space an event or a mutation may plant over or swap: not the skeleton, not a bout, not changed already this lap. */
+const changeable = (env, state, id) => !FIXED_KINDS.includes(kindOf(env, state, id)) && !["bout", "elite", "carbon"].includes(kindOf(env, state, id)) && state.tiles[id]?.changedOnLap !== state.lapsDone + 1;
 
 /** Plants a kind on a changeable space ahead (`ahead: [min, max]` spaces, drawn on the board stream). */
 export function plantTile(env, state, { tileKind, ahead = [2, 6], label }, log) {
   const tiles = aheadOf(env, state, ahead[1]).slice(ahead[0] - 1).filter((id) => changeable(env, state, id));
   if (!tiles.length) { log.push({ kind: "plant", tileKind, at: null }); return; }
   const id = tiles[intBetween(nextRng(state, "board"), 0, tiles.length - 1)];
-  state.tiles[id] = { ...state.tiles[id], kind: tileKind, label: label ?? null, planted: true };
+  state.tiles[id] = { ...state.tiles[id], kind: tileKind, label: label ?? null, planted: true, changedOnLap: state.lapsDone + 1 };
   log.push({ kind: "plant", tileKind, at: id, label });
 }
 
@@ -192,10 +195,39 @@ export function swapAhead(env, state, { within = 6 }, log) {
   log.push({ kind: "swap", tiles: [first, second] });
 }
 
+/** Whether a space fits a transform's `where`: any, landed on, or a bout won there. */
+const fits = (state, id, where) => where === "visited" ? (state.visited[id] ?? 0) > 0 : where === "won" ? state.bouts.some((bout) => bout.tile === id && bout.won) : true;
+
+/**
+ * Turns spaces of one kind into another (a lap mutation, §3.5): a visited event becomes a Carbon challenge, a won fight
+ * becomes training. `count` spaces drawn on the board stream (1 by default), or every one with `all`. Never the
+ * board's skeleton, never the peg's own space.
+ */
+export function transformTiles(env, state, { from, tileKind, where = "any", count = 1, all = false, label }, log) {
+  if (FIXED_KINDS.includes(from) || FIXED_KINDS.includes(tileKind)) return;
+  const candidates = [...boardOf(env, state).tiles.keys()].filter((id) => id !== state.peg && kindOf(env, state, id) === from && fits(state, id, where));
+  const rng = nextRng(state, "board");
+  const chosen = all ? candidates : Array.from({ length: Math.min(count, candidates.length) }, () => candidates.splice(intBetween(rng, 0, candidates.length - 1), 1)[0]);
+  for (const id of chosen) {
+    state.tiles[id] = { ...state.tiles[id], kind: tileKind, label: label ?? null, changedOnLap: state.lapsDone + 1 };
+    log.push({ kind: "transform", at: id, from, to: tileKind });
+  }
+}
+
+/** Every shop on the board restocks (and reopens): a fresh stock is drawn on the next visit. */
+export function restockShops(env, state, effect, log) {
+  const shops = [...boardOf(env, state).tiles.keys()].filter((id) => kindOf(env, state, id) === "shop");
+  for (const id of shops) state.tiles[id] = { ...state.tiles[id], stock: null, bought: [], closedLap: undefined, changedOnLap: state.lapsDone + 1 };
+  if (shops.length) log.push({ kind: "restock", at: shops });
+}
+
 /** Opens or closes the board's doors (the nearest one, or all with `all`). */
 export function setDoor(env, state, { state: doorState = "open", all = false }, log) {
   const doors = [...boardOf(env, state).tiles.values()].filter((tile) => tile.kind === "door").map((tile) => tile.id);
-  for (const id of all ? doors : doors.slice(0, 1)) { state.tiles[id] = { ...state.tiles[id], open: doorState === "open" }; log.push({ kind: "door", at: id, open: doorState === "open" }); }
+  const open = doorState === "open";
+  // The first door that would change (the nearest one in board order), or every door with `all`.
+  const changing = doors.filter((id) => doorOpen(env, state, id) !== open);
+  for (const id of all ? changing : changing.slice(0, 1)) { state.tiles[id] = { ...state.tiles[id], open, changedOnLap: state.lapsDone + 1 }; log.push({ kind: "door", at: id, open }); }
 }
 
 /** Sets a state on the nearest space of a kind ahead: `closed` until the next lap, or `restock` (a fresh stock). */

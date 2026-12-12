@@ -28,7 +28,7 @@ export function RunKitPanel({ kit, fighterName, portrait, rerolls, rerollText, r
     <div className="field-hp" aria-label={`${kit.hp} of ${kit.maxHp} HP`}><span>HP</span><b>{kit.hp}</b><small>/ {kit.maxHp}</small><i style={{ width: `${(kit.hp / kit.maxHp) * 100}%` }} aria-hidden="true" /></div>
     <dl className="field-perks">
       <div><dt>Reroll</dt><dd>{rerolls ? `${rerolls} left: ${rerollText}` : "Used this run"}</dd></div>
-      <div><dt>Spare Uniform</dt><dd>{kit.spares ? `${kit.spares} packed: your next knockout sends you back in at half HP` : "None left: the next knockout ends the run"}</dd></div>
+      <div><dt>Spare Uniform</dt><dd>{kit.spares ? `${kit.spares} packed: after your next knockout you're back up at half HP, and the opponent keeps the damage` : "None left: the next knockout ends the run"}</dd></div>
       {rows.map((row) => <div key={row.term}><dt>{row.term}</dt><dd>{row.text}</dd></div>)}
       {kit.focus > 0 && <div><dt>Pep Talk</dt><dd>+{kit.focus} Focus at the start of each bout</dd></div>}
       {kit.equipment.length > 0 && <div><dt>Locker</dt><dd>{kit.equipment.map((id) => nameOf(id)).join(", ")}</dd></div>}

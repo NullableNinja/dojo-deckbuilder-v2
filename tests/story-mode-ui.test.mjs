@@ -60,12 +60,12 @@ test("boxes become the scene player's beats: narration in its register, transcri
 });
 
 test("a finished bout as the run sees it: Quick Duel by seat, Boss Blitz by the Boss losing, the run fighter carried out at 1 HP", () => {
-  assert.deepEqual(sm.storyBoutResult({ winner: 0, players: [{ hp: 9 }, { hp: 0 }] }, 0), { won: true, hpAfter: 9 });
-  assert.deepEqual(sm.storyBoutResult({ winner: 1, players: [{ hp: 0 }, { hp: 4 }] }, 0), { won: false, hpAfter: 0 });
+  assert.deepEqual(sm.storyBoutResult({ winner: 0, players: [{ hp: 9 }, { hp: 0 }] }, 0), { won: true, hpAfter: 9, opponentHpAfter: 0 });
+  assert.deepEqual(sm.storyBoutResult({ winner: 1, players: [{ hp: 0 }, { hp: 4 }] }, 0), { won: false, hpAfter: 0, opponentHpAfter: 4 }, "the opponent's HP at the knockout, where a Spare Uniform retry starts them");
   const boss = { hp: 0, isBoss: true };
-  assert.deepEqual(sm.storyBoutResult({ winner: 0, players: [{ hp: 12, activeIndex: 0, roster: [{ knockedOut: false }, { knockedOut: false }, { knockedOut: false }] }, boss] }, 0), { won: true, hpAfter: 12 });
-  assert.deepEqual(sm.storyBoutResult({ winner: 0, players: [{ hp: 20, activeIndex: 1, roster: [{ knockedOut: true }, { knockedOut: false }, { knockedOut: false }] }, boss] }, 0), { won: true, hpAfter: 1 });
-  assert.deepEqual(sm.storyBoutResult({ winner: 1, players: [{ hp: 0, activeIndex: 2, roster: [{ knockedOut: true }, { knockedOut: true }, { knockedOut: true }] }, { hp: 30, isBoss: true }] }, 0), { won: false, hpAfter: 0 });
+  assert.deepEqual(sm.storyBoutResult({ winner: 0, players: [{ hp: 12, activeIndex: 0, roster: [{ knockedOut: false }, { knockedOut: false }, { knockedOut: false }] }, boss] }, 0), { won: true, hpAfter: 12, opponentHpAfter: 0 });
+  assert.deepEqual(sm.storyBoutResult({ winner: 0, players: [{ hp: 20, activeIndex: 1, roster: [{ knockedOut: true }, { knockedOut: false }, { knockedOut: false }] }, boss] }, 0), { won: true, hpAfter: 1, opponentHpAfter: 0 });
+  assert.deepEqual(sm.storyBoutResult({ winner: 1, players: [{ hp: 0, activeIndex: 2, roster: [{ knockedOut: true }, { knockedOut: true }, { knockedOut: true }] }, { hp: 30, isBoss: true }] }, 0), { won: false, hpAfter: 0, opponentHpAfter: 30 }, "the Boss's seat, not the next one along");
   assert.equal(sm.attemptOfKey("story-I-42:DDB-CHR-CORE-001:f1-risky-2:3"), 3);
   assert.equal(sm.attemptOfKey("nonsense"), -1);
 });

@@ -3,6 +3,7 @@
 // decision the engine is waiting on, and asks the engine itself where a die would land (by stepping a copy of the run:
 // `step` is pure), so nothing here prices, scores or moves anything. It never branches on a story, chapter or fighter id.
 import { bossPreview, describe, legalActions, runReceipt, step } from "../engine/story/chapter-run.mjs";
+import { companionsOf } from "../engine/story/dice.mjs";
 import { gambleShares } from "../engine/story/events.mjs";
 import { sceneTree } from "../engine/story/scenes.mjs";
 import { conditionMet } from "../engine/story/conditions.mjs";
@@ -28,6 +29,7 @@ export const SPACE_WORDS: Record<string, { name: string; short: string }> = {
   rest: { name: "Rest stop", short: "Rest" }, training: { name: "Training", short: "Train" }, story: { name: "Story stop", short: "Story" },
   treasure: { name: "Supply Closet", short: "Closet" }, hazard: { name: "Hazard", short: "Hazard" }, crossroads: { name: "Crossroads", short: "Cross" },
   shortcut: { name: "Shortcut tube", short: "Tube" }, witness: { name: "Witness", short: "Witness" }, door: { name: "Door", short: "Door" }, key: { name: "Key", short: "Key" },
+  carbon: { name: "Carbon challenge", short: "Carbon" },
 };
 export const spaceName = (kind: string) => SPACE_WORDS[kind]?.name ?? kind.replace(/-/g, " ").replace(/^./, (letter) => letter.toUpperCase());
 
@@ -174,7 +176,8 @@ export function spaceRows(info: SpaceInfo, names?: Names, wingLabel?: string | n
 
 export type Decision =
   | { kind: "over"; status: string }
-  | { kind: "roll"; pairs: number[][]; pockets: number[] }
+  /** `companions`: tray positions thrown with every pair (a Third die). */
+  | { kind: "roll"; pairs: number[][]; pockets: number[]; companions: number[] }
   | { kind: "keep"; keeps: KeepChoice[]; reroll: boolean; nudges: number; pocketRoom: boolean }
   /** `ahead`: the spaces down each branch (the engine shows three), by the branch's first space. */
   | { kind: "branch"; at: string; options: string[]; ahead: Record<string, { id: string; kind: string }[]> }
@@ -185,7 +188,8 @@ export type Decision =
   | { kind: "levelUp"; pending: any; options: { option: Option; index: number; legal: boolean }[]; more: number }
   | { kind: "choice"; pending: any; options: { option: Option; index: number; legal: boolean }[] };
 
-export type KeepChoice = { index: number; die: string; steps: number | null; label: string | null; action: RunAction; landing: Landing };
+/** `faces`: a die whose face the player picks (a Loaded die, a wheel's "any 1-6"): each face with where it lands. */
+export type KeepChoice = { index: number; die: string; steps: number | null; label: string | null; action: RunAction; landing: Landing; faces: { steps: number; action: RunAction; landing: Landing }[] };
 
 /** The decision waiting now, read from the engine's queue and legal actions. */
 export function decisionOf(env: RunEnv, state: RunState): Decision {
@@ -205,11 +209,15 @@ export function decisionOf(env: RunEnv, state: RunState): Decision {
   if (state.thrown) {
     const keeps = state.thrown.results.map((result: any, index: number) => {
       const action = { type: "keep", index, pocket: false, nudge: 0, ...(result.choose ? { steps: result.choose[0] } : {}) };
-      return { index, die: result.die, steps: Number.isFinite(result.steps) ? result.steps : null, label: result.label ?? null, action, landing: landingOf(env, state, action) };
+      const faces = result.choose ? Array.from({ length: result.choose[1] - result.choose[0] + 1 }, (_, at) => {
+        const chosen = { ...action, steps: result.choose[0] + at };
+        return { steps: chosen.steps, action: chosen, landing: landingOf(env, state, chosen) };
+      }) : [];
+      return { index, die: result.die, steps: Number.isFinite(result.steps) ? result.steps : null, label: result.label ?? null, action, landing: landingOf(env, state, action), faces };
     });
     return { kind: "keep", keeps, reroll: legal.some((action) => action.type === "reroll"), nudges: state.tokens.nudge, pocketRoom: legal.some((action) => action.pocket) };
   }
-  return { kind: "roll", pairs: legal.filter((action) => action.type === "roll").map((action) => action.pair as number[]), pockets: legal.filter((action) => action.type === "usePocket").map((action) => action.index as number) };
+  return { kind: "roll", pairs: legal.filter((action) => action.type === "roll").map((action) => action.pair as number[]), pockets: legal.filter((action) => action.type === "usePocket").map((action) => action.index as number), companions: companionsOf(env, state) };
 }
 
 // ---------- Where a die would land (asked of the engine) ----------
@@ -356,11 +364,12 @@ export function logNotes(log: LogEntry[]): string[] {
     else if (entry.kind === "levelUp") notes.push(`Level ${entry.level}!`);
     else if (entry.kind === "lap") notes.push(`Lap ${Number(entry.lapsDone) + 1} begins`);
     else if (entry.kind === "mutation") notes.push(String(entry.label));
+    else if (entry.kind === "carbonLost") notes.push(`Carbon lost: down to ${entry.hp} HP`);
     else if (entry.kind === "objective") notes.push(`Goal ${entry.progress}/${entry.of}`);
     else if (entry.kind === "gamble") notes.push(`It came up: ${entry.label}`);
     else if (entry.kind === "iouDue") notes.push(`IOU due: ${entry.label}`);
     else if (entry.kind === "gateClosed") notes.push("The gate is still closed");
-    else if (entry.kind === "spareUniform") notes.push("Spare Uniform: back up at half HP");
+    else if (entry.kind === "spareUniform") notes.push(Number.isInteger(entry.opponentHp) ? `Spare Uniform: you're back up at half HP, and they're still hurt (${entry.opponentHp} HP)` : "Spare Uniform: back up at half HP");
     else if (entry.kind === "autoKeep") notes.push("Same number on both dice: kept");
     else if (entry.kind === "noRoute") notes.push("No way there from here: the peg stays put");
     else if (entry.kind === "stuck") notes.push("No way on: the move ends here");

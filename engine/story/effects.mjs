@@ -4,7 +4,7 @@
 import { gainXp } from "./growth.mjs";
 import { nextRng, sampleWeighted, intBetween } from "./streams.mjs";
 import { cardPool, clamp, deckChoices, enqueue } from "./run-state.mjs";
-import { plantTile, revealAhead, setDoor, setTileState, startMove, swapAhead } from "./board.mjs";
+import { plantTile, restockShops, revealAhead, setDoor, setTileState, startMove, swapAhead, transformTiles } from "./board.mjs";
 import { queueBout } from "./spaces.mjs";
 import { dealEvent } from "./events.mjs";
 
@@ -111,6 +111,8 @@ const HANDLERS = {
   "board.door": (env, state, effect, log) => setDoor(env, state, effect, log),
   "board.state": (env, state, effect, log) => setTileState(env, state, effect, log),
   "board.reveal": (env, state, effect, log) => revealAhead(env, state, effect, log),
+  "board.transform": (env, state, effect, log) => transformTiles(env, state, effect, log),
+  "board.restock": (env, state, effect, log) => restockShops(env, state, effect, log),
   "bout.next": (env, state, effect, log) => {
     const seat = state.boutNext[effect.seat === "opponent" ? "opponent" : "you"];
     for (const key of ["hp", "focus"]) if (Number.isFinite(effect[key])) seat[key] += effect[key];

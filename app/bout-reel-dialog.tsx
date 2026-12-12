@@ -31,7 +31,12 @@ export type ReelTalk = [string | null, string | null];
 
 type Fighter = ReelFighter;
 
-export function BoutReelDialog({ beats, fighters, start, place, cardName, onClose, between, stamp, eyebrow, opening, closing, calls, finishLabel = "See the report", fastStart = false, closeAfterMs, ticker, startStatus }: {
+/** Ringside's playback rates (SM2-135): 0 is Step (one beat per press). Skip is its own button. */
+export const REEL_SPEEDS = [0, 1, 2, 4] as const;
+export type ReelSpeed = (typeof REEL_SPEEDS)[number];
+const SPEED_WORDS: Record<ReelSpeed, string> = { 0: "Step", 1: "1×", 2: "2×", 4: "4×" };
+
+export function BoutReelDialog({ beats, fighters, start, place, cardName, onClose, between, stamp, eyebrow, opening, closing, calls, finishLabel = "See the report", fastStart = false, closeAfterMs, ticker, startStatus, speed: initialSpeed, onSpeed }: {
   beats: ReelBeat[]; fighters: [Fighter, Fighter]; start: [number, number]; place: string; cardName: (id: string) => string; onClose: () => void;
   /** Shown while the reel waits on a break (a coached bout's call). */
   between?: ReactNode;
@@ -54,10 +59,17 @@ export function BoutReelDialog({ beats, fighters, start, place, cardName, onClos
   ticker?: ReactNode;
   /** The bout's status before the first beat: with it (and beats that carry theirs) a status strip runs under the stage. */
   startStatus?: ReelStatus;
+  /** Ringside speeds (Story Mode): start at this rate and offer Step, 1×, 2× and 4×; without it, the 2× toggle. */
+  speed?: ReelSpeed;
+  /** The rate the player picked, for the host to remember. */
+  onSpeed?: (speed: ReelSpeed) => void;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [still] = useState(() => cardMotionDisabled());
   const [fast, setFast] = useState(fastStart);
+  const speeds = initialSpeed !== undefined;
+  const [rate, setRate] = useState<ReelSpeed>(initialSpeed ?? 1);
+  const pickRate = (next: ReelSpeed) => { setRate(next); onSpeed?.(next); };
   // -1: the opening face-off, before the first beat.
   const [index, setIndex] = useState(-1);
   const [impact, setImpact] = useState(false);
@@ -78,13 +90,15 @@ export function BoutReelDialog({ beats, fighters, start, place, cardName, onClos
   // Walk the beats on a timer: each strike winds up, lands at IMPACT, then the next beat starts.
   useEffect(() => {
     if (finished) return;
-    const scale = fast ? 0.5 : 1;
+    // Step: a beat plays its strike, then waits for Next beat.
+    const stepping = speeds && rate === 0 && index >= 0;
+    const scale = speeds ? (rate === 0 ? 0.5 : 1 / rate) : fast ? 0.5 : 1;
     const length = index < 0 ? (opening?.some(Boolean) ? TALKING_OPENING_MS : OPENING_MS) : BEAT_MS[beats[index].kind] + (calls?.[index]?.length ? CALL_MS : 0);
     const timers: number[] = [];
     if (beat?.kind === "attack" && !impact) timers.push(window.setTimeout(() => setImpact(true), length * IMPACT * scale));
-    timers.push(window.setTimeout(() => { setImpact(false); setIndex(index + 1); }, length * scale));
+    if (!stepping) timers.push(window.setTimeout(() => { setImpact(false); setIndex(index + 1); }, length * scale));
     return () => timers.forEach((timer) => window.clearTimeout(timer));
-  }, [index, fast, finished]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [index, fast, finished, rate]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Paper Foley for each beat (the player's sound settings apply); none with motion off.
   useEffect(() => {
@@ -96,6 +110,10 @@ export function BoutReelDialog({ beats, fighters, start, place, cardName, onClos
   }, [index, impact]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const skip = () => { setImpact(false); setIndex(last); };
+  const stepOn = () => { setImpact(false); setIndex((now) => Math.min(last, now + 1)); };
+  // At 2× and 4× a screen reader hears one line a round, not every beat (SM2-193).
+  const perRound = speeds && rate >= 2;
+  const roundLine = perRound && beat && (finished || beats[index + 1]?.round !== beat.round) ? `Round ${beat.round}: ${fighters[0].name} ${hp[0]}, ${fighters[1].name} ${hp[1]} HP.` : "";
   const finishRef = useRef<HTMLButtonElement>(null);
   useEffect(() => { if (finished && !onBreak) finishRef.current?.focus(); }, [finished, onBreak]);
   useEffect(() => {
@@ -124,13 +142,18 @@ export function BoutReelDialog({ beats, fighters, start, place, cardName, onClos
       {finished && beat?.kind === "finish" && <span className={`bout-reel__stamp${beat.winner === 0 ? " is-won" : " is-lost"}`} aria-hidden="true">{stamp ?? (beat.winner === 0 ? "Won" : "Lost")}</span>}
     </div>
     {(beat?.status ?? startStatus) && <ReelStatusStrip status={(beat?.status ?? startStatus)!} round={beat?.round ?? 1} hp={hp} fighters={fighters} />}
-    <p className="bout-reel__caption" aria-live="polite">{captionFor(beat, fighters, cardName)}
+    {speeds && <p className="sr-only" aria-live="polite">{roundLine}</p>}
+    <p className="bout-reel__caption" aria-live={perRound ? "off" : "polite"}>{captionFor(beat, fighters, cardName)}
       {talk && <span className="sr-only">{talk.map((line, side) => line ? ` ${fighters[side].name}: “${line}”` : "").join("")}</span>}
       {called && <span className="sr-only">{called.map((line) => ` ${ANNOUNCERS[line.voice].name}: ${line.text}`).join("")}</span>}</p>
     <div className="bout-reel__progress" aria-hidden="true"><i style={{ width: `${((index + 1) / beats.length) * 100}%` }} /></div>
     {ticker && <div className="bout-reel__ticker">{ticker}</div>}
     <footer className="bout-reel__controls">
-      {!finished && <button type="button" className="button ghost" aria-pressed={fast} onClick={() => setFast((value) => !value)}>{fast ? "Normal speed" : "2× speed"}</button>}
+      {!finished && !speeds && <button type="button" className="button ghost" aria-pressed={fast} onClick={() => setFast((value) => !value)}>{fast ? "Normal speed" : "2× speed"}</button>}
+      {!finished && speeds && <div className="bout-reel__speeds" role="radiogroup" aria-label="Playback speed">
+        {REEL_SPEEDS.map((value) => <button key={value} type="button" role="radio" aria-checked={rate === value} className="button ghost" onClick={() => pickRate(value)}>{SPEED_WORDS[value]}</button>)}
+      </div>}
+      {!finished && speeds && rate === 0 && <button type="button" className="button primary" onClick={stepOn}>Next beat</button>}
       {!finished && <button type="button" className="button ghost" onClick={skip}>Skip to the end</button>}
       {onBreak && between}
       {finished && !onBreak && <button type="button" ref={finishRef} className="button primary" onClick={onClose}>{finishLabel} <span aria-hidden="true">→</span></button>}
