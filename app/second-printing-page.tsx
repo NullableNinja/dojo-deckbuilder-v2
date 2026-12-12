@@ -19,6 +19,7 @@ import { EDITION_POLICY } from "./edition-policy";
 import { PriceExplainer, WearGlyph } from "./durability-parts";
 import { dossierEntry, usePrograms, type ProofCard } from "./second-printing-dossier";
 import "./second-printing-page.css";
+import { Term } from "./term";
 
 /** The Dojo Binder, shared with the First Printing tab; Second Printing cards are saved under `SP:<id>`. */
 export type Binder = { savedIds: Set<string>; toggle: (key: string) => void };
@@ -138,7 +139,7 @@ export function SecondPrintingPage({ embedded = false, cardId, binder }: { embed
       <span className="eyebrow">Second Printing</span>
       <Title id="sp-title">The redesigned cards</Title>
       <p>Every redesigned card as a digital card. {cards ? `${cards.length} cards${collected !== null ? `, ${collected} collected` : ""}${running ? `; ${cards.filter((card) => running.has(card.catalogId)).length} run on the engine, the rest are marked Not in play yet` : ""}; ${finished} with finished illustrations, the rest wait under a cast sketch.` : "Loading the cards…"} {whereItPlays()}</p>
-      <p className="sp-two-prices"><WearGlyph />Weapons and Armor print two prices: the coin is the normal price, for an item that lasts the whole match; the small <b>Wear</b> tag is the cheaper price it costs with the Durability house rule, when it can break. Open a card to see both explained.</p>
+      <p className="sp-two-prices"><WearGlyph />Weapons and Armor print two prices: the coin is the normal price, for an item that lasts the whole match; the small <b>Wear</b> tag is the cheaper price it costs with the <Term id="durability">Durability</Term> house rule, when it can break. Open a card to see both explained.</p>
     </header>
     <div className="sp-filters">
       <label className="sp-search"><span>Search the proofs</span><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Name, rules or tag" /></label>

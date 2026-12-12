@@ -6,6 +6,7 @@ import { MODE_META, type ModeMeta } from "./mode-card";
 import { ModeBoard, ReadyBar, SetupStep, plainModeName, type FormatCard, type SpecialCard } from "./play-stepper";
 import { launchDailyBout } from "./daily-launch";
 import { navigate, type StoryActId } from "./routing";
+import { Term } from "./term";
 import { useCardMotion } from "./use-card-motion";
 import { cardMotionDisabled } from "./card-motion";
 import { SceneReveal } from "./scene-reveal";
@@ -3134,7 +3135,7 @@ function SetupView({ selectedId, setSelectedId, settings, setSettings, begin, mo
           </> },
           { id: "house", label: "House rules", badge: activeHouseRuleIds.length, content: <>
             <h3 className="play-panel-title">Optional house rules</h3>
-            <p className="play-field-hint">Only variants the engine can enforce for every fighter appear here.</p>
+            <p className="play-field-hint">Only variants the engine can enforce for every fighter appear here. Each one in full, in the Field Manual: <Term id="durability">Durability</Term>, <Term id="care-package">Care Package</Term> or <button type="button" className="text-link" onClick={() => navigate({ page: "manual", tab: "house" })}>every house rule</button>.</p>
             <div className="play-switch-list">{QUICK_DUEL_HOUSE_RULES.map((rule) => { const fits = houseRuleFitsEdition(rule, edition); const classicSkips = classicTable && rule.quickDuel.classicMat === false; const plays = fits && !classicSkips; const summary = rule.summary || rule.rule; return <Switch key={rule.id} label={rule.name} badge={rule.editions && fits ? printingNames(rule.editions) : rule.assist ? "Assist" : undefined} description={!fits ? `${summary} ${onlyIn(rule)}` : classicSkips ? `${summary} The classic mat does not run it: choose the Shared engine under Table.` : summary} checked={plays && settings.houseRuleIds.includes(rule.id)} disabled={!plays} onChange={() => toggleHouseRule(rule.id)} />; })}</div>
           </> },
           { id: "about", label: "About", content: <>

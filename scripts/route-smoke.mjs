@@ -20,12 +20,12 @@ const EXPECT = {
   settings: { text: /Agent identity/ },
   rules: { text: /Golden|Chapter|chapter/ },
   quickstart: { text: /Learn the mat/ },
-  rulings: { text: /current rulings/ },
+  manual: { text: /Field Manual/ },
 };
 const EXTRA = [
   { key: "rules", label: "Full Rules", hash: "#rules" },
   { key: "quickstart", label: "Quick Start", hash: "#quickstart" },
-  { key: "rulings", label: "Rulings", hash: "#rulings/official" },
+  { key: "manual", label: "Field Manual", hash: "#manual" },
 ];
 
 function parseArgs(argv) {

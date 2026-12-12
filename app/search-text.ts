@@ -6,7 +6,7 @@ export function normalizeSearchQuery(value: string) {
   return value.normalize("NFKC").trim().replace(/\s+/g, " ").toLocaleLowerCase();
 }
 
-export type SearchResultType = "place" | "card" | "rule" | "glossary" | "ruling" | "house-rule";
+export type SearchResultType = "place" | "card" | "rule" | "manual";
 
 export type SearchResult = {
   type: SearchResultType;
@@ -17,22 +17,18 @@ export type SearchResult = {
   route: SiteRoute;
 };
 
-export const SEARCH_GROUP_ORDER: SearchResultType[] = ["place", "card", "rule", "glossary", "ruling", "house-rule"];
+export const SEARCH_GROUP_ORDER: SearchResultType[] = ["place", "card", "manual", "rule"];
 export const SEARCH_GROUP_LABELS: Record<SearchResultType, string> = {
   place: "Places",
   card: "Cards",
   rule: "Rules",
-  glossary: "Glossary",
-  ruling: "Official Rulings",
-  "house-rule": "House Rules",
+  manual: "Field Manual",
 };
 export const SEARCH_GROUP_NOTES: Record<SearchResultType, string> = {
   place: "Rooms of the dojo you can open",
   card: "Fighters, techniques, gear, locations & more",
   rule: "Canonical chapters and sections from the rulebook",
-  glossary: "Game terms and plain-language definitions",
-  ruling: "Official rulings, clarifications and errata",
-  "house-rule": "Optional variants for extra dojo chaos",
+  manual: "Terms, rewards, the mat, modes, house rules and rulings",
 };
 
 export const groupSearchResults = (results: SearchResult[]) => SEARCH_GROUP_ORDER

@@ -16,7 +16,7 @@ test("every preloaded module exists and is one the shell loads lazily", () => {
 });
 
 test("every page's own address has a preload, except Home (the shell) and internal pages", () => {
-  const pages = ["playtest", "campaigns", "cards", "collection", "forge", "fieldtest", "settings", "rules", "glossary", "quickstart", "rulings", "story", "search", "daily", "replay", "duel", "kata", "personnel", "cases", "jobs", "fundamentals", "review", "save"];
+  const pages = ["playtest", "campaigns", "cards", "collection", "forge", "fieldtest", "settings", "rules", "manual", "quickstart", "story", "search", "daily", "replay", "duel", "kata", "personnel", "cases", "jobs", "fundamentals", "review", "save"];
   for (const page of pages) {
     const route = page === "campaigns" ? { page, story: { view: "home" } } : { page };
     const key = routeKey(serializeRoute(route));

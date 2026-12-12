@@ -4,6 +4,7 @@ import { searchSecondPrinting } from "./search-second-printing.ts";
 import CANONICAL_RULES from "./data/rules.json";
 import type { SiteRoute } from "./routing";
 import { PLACES as SITE_PLACES, placeRoute } from "./site-navigation";
+import { MANUAL_TABS, searchManual } from "./field-manual";
 import { normalizeSearchQuery, SEARCH_GROUP_ORDER, type SearchResult } from "./search-text";
 
 // The light half (normalising a query, result groups) lives in app/search-text.ts, so the shell can use it without
@@ -190,40 +191,18 @@ export function searchDojo(query: string): SearchResult[] {
     }));
   const cards = [...secondPrinting, ...firstPrinting];
 
-  const glossary: SearchResult[] = ALL_GLOSSARY_ENTRIES
-    .filter((entry) => normalizeSearchQuery(`${entry.term} ${entry.meaning}`).includes(term))
-    .map((entry) => ({
-      type: "glossary",
-      title: entry.term,
-      detail: entry.meaning,
-      body: entry.meaning,
-      identifier: entry.term,
-      route: { page: "glossary", term: entry.term },
-    }));
+  // The Field Manual (app/field-manual.ts): every glossary term, ruling and house rule, and the words of the economy
+  // and the mat, each opening its entry in the Manual.
+  const manual: SearchResult[] = searchManual(query).map((entry) => ({
+    type: "manual",
+    title: entry.term,
+    detail: `${MANUAL_TABS.find((tab) => tab.id === entry.tab)?.label} · ${entry.topic}${entry.draft ? " · draft" : ""}`,
+    body: entry.gist,
+    identifier: entry.id,
+    route: { page: "manual", tab: entry.tab, entry: entry.id },
+  }));
 
-  const rulings: SearchResult[] = rulesData.officialRulings
-    .filter((entry) => normalizeSearchQuery(`${entry.id} ${entry.filed} ${entry.tag} ${entry.title} ${entry.ruling}`).includes(term))
-    .map((entry) => ({
-      type: "ruling",
-      title: entry.title,
-      detail: `${entry.id} · ${entry.tag} · ${entry.filed}`,
-      body: entry.ruling,
-      identifier: entry.id,
-      route: { page: "rulings", tab: "official", query: entry.id },
-    }));
-
-  const houseRules: SearchResult[] = rulesData.houseRules
-    .filter((entry) => normalizeSearchQuery(`${entry.id ?? ""} ${entry.name} ${entry.rule} ${entry.category ?? ""} ${entry.summary ?? ""} ${entry.notes ?? ""}`).includes(term))
-    .map((entry) => ({
-      type: "house-rule",
-      title: entry.name,
-      detail: entry.summary || entry.rule,
-      body: `${entry.rule} ${entry.notes ?? ""}`,
-      identifier: entry.id ?? entry.name,
-      route: { page: "rulings", tab: "house", query: entry.name },
-    }));
-
-  return [...placeResults(term), ...cards, ...ruleResults(term), ...glossary, ...rulings, ...houseRules]
+  return [...placeResults(term), ...cards, ...ruleResults(term), ...manual]
     .sort((a, b) => resultRank(a, term) - resultRank(b, term)
       || SEARCH_GROUP_ORDER.indexOf(a.type) - SEARCH_GROUP_ORDER.indexOf(b.type)
       || a.title.localeCompare(b.title));
