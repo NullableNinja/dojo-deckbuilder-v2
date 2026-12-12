@@ -72,7 +72,7 @@ export const SAVE_RECORDS: readonly SaveRecordSpec[] = [
     "paper-fu-quickstart-setup", "paper-fu-quickstart-step", "paper-fu-library-tab", "paper-fu-settings-tab",
     "paper-fu-collection-printing", "paper-fu-collection-tab", "paper-fu-forge-tab", "paper-fu-forge-draft",
     "paper-fu-forge-desk-v2", "paper-fu-collection-filter", "paper-fu-pack-counter-series",
-    "dojo-backstory-chapter", "ddb-dev-service-worker-cleared", "save-rescue-toast",
+    "dojo-backstory-chapter", "ddb-dev-service-worker-cleared", "save-rescue-toast", "live-bout-view",
     // The Desk drawer the player had open (app/desk.tsx), for the rest of the visit.
     "desk-drawer",
   ]),

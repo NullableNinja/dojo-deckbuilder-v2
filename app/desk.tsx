@@ -43,7 +43,7 @@ const readDrawer = (): DeskDrawer => {
 };
 
 /** The page behind the Desk: inert while it is open, so Tab and screen readers stay on the Desk and the bar. */
-const BEHIND = ".view-stage, .site-footer, .back-to-top, .auto-finished-lane";
+const BEHIND = ".view-stage, .site-footer, .back-to-top, .live-dock";
 
 export function Desk({ route, focusSearch, live, summary, sealOf, onNavigate, onClose }: Props) {
   const wide = useMediaQuery("(min-width: 1100px)");

@@ -69,8 +69,8 @@
     .rulings-tools .rulings-variant-tabs .active { color: var(--pf-on-action); background: var(--pf-action); }
     .rulings-tools .rulings-shared-search { position: relative; }
     .rulings-tools .rulings-shared-search > span { justify-self: end; }
-    .site-frame:not(:has(.playtest-shell--live, .forge-page)) .paper-toast-stack { top: auto; bottom: calc(var(--pf-thumb-bar-space) + 12px); }
-    .site-frame:has(.pf-pinned-cta, .play-ready):not(:has(.playtest-shell--live, .forge-page)) .paper-toast-stack { bottom: calc(var(--pf-thumb-bar-space) + 80px); }
+    .site-frame:not(:has(.playtest-shell--live, .forge-page)) .paper-toast-stack { top: auto; bottom: calc(var(--pf-thumb-bar-space) + 12px + var(--pf-dock-space)); }
+    .site-frame:has(.pf-pinned-cta, .play-ready):not(:has(.playtest-shell--live, .forge-page)) .paper-toast-stack { bottom: calc(var(--pf-thumb-bar-space) + 80px + var(--pf-dock-space)); }
   }
 
   @media (max-width: 860px) and (min-height: 640px) {

@@ -27,7 +27,12 @@
   /* A live match owns the whole screen: no bar, no rail, and the top bar folds to its pull tab. */
   :root:has(.site-frame--match) { --pf-shell-bar: 0px; --pf-shell-rail: 0px; --pf-mobile-header-space: 0px; }
 
-  .site-frame { padding-bottom: var(--pf-thumb-bar-space); }
+  /* The page's foot clears the bar and the auto-battle pop-up (--pf-dock-space, set by app/live-bout-dock.tsx). */
+  .site-frame { padding-bottom: calc(var(--pf-thumb-bar-space) + var(--pf-dock-space, 0px)); }
+  @media (max-width: 1099px) {
+    .back-to-top { bottom: calc(var(--pf-thumb-bar-space) + 16px + var(--pf-dock-space, 0px)); }
+    .pf-pinned-cta, .play-ready { bottom: calc(var(--pf-thumb-bar-space) + 12px + var(--pf-dock-space, 0px)); }
+  }
 
   /* ---------- Top bar: brand or back · title · search · badge ---------- */
   .shell-top {
