@@ -7,6 +7,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import cardsJson from "./data/cards.json";
 import { artistUrl, facingProps, fighterIllustrationUrl } from "./card-art";
+import { CharacterCard } from "./character-card";
 import { careerStore, economy, matchIdFor, type Payroll } from "./career";
 import { ForgeFiveReceipt, PayrollReceipt } from "./career-payroll";
 import { recordForgeMatch, type ForgeMatchRecord } from "./forge-ledger-record";
@@ -92,9 +93,11 @@ function FighterPick({ best, onPick }: { best: FieldBest; onPick: (id: string) =
     <ul aria-describedby="field-pick-hint">{roster.map((card) => {
       const record = best.byFighter[card.catalogId];
       const isChosen = card.catalogId === chosenId;
-      return <li key={card.catalogId}><button type="button" aria-pressed={isChosen} onClick={() => setChosenId(card.catalogId)} className={[record?.passed ? "is-passed" : "", isChosen ? "is-chosen" : ""].filter(Boolean).join(" ") || undefined}>
-        <img src={portrait(card.catalogId)} alt="" loading="lazy" /><b>{card.name}</b><small>{card.stats?.ATK ?? "?"} ATK · {card.stats?.DEF ?? "?"} DEF · {card.stats?.Speed ?? "?"} SPD</small>
-        <span className="field-pick-record">{record ? (record.passed ? `Passed ×${record.passed}` : `Best: Floor ${record.bestFloor}`) : "No runs yet"}</span>
+      const recordText = record ? (record.passed ? `Passed ×${record.passed}` : `Best: Floor ${record.bestFloor}`) : "No runs yet";
+      return <li key={card.catalogId}><button type="button" aria-pressed={isChosen} onClick={() => setChosenId(card.catalogId)} className={[record?.passed ? "is-passed" : "", isChosen ? "is-chosen" : ""].filter(Boolean).join(" ") || undefined}
+        aria-label={`${card.name}: ${card.stats?.ATK ?? "?"} ATK, ${card.stats?.DEF ?? "?"} DEF, ${card.stats?.Speed ?? "?"} Speed. ${recordText}.`}>
+        <CharacterCard fighter={card} decorative />
+        <span className="field-pick-record">{isChosen && <b aria-hidden="true">✓ </b>}{recordText}</span>
       </button></li>;
     })}</ul>
     <div className="field-clock-in pf-pinned-cta">

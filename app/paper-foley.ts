@@ -175,6 +175,18 @@ const SOUNDS: Record<FoleySound, (ctx: AudioContext, at: number, intensity: numb
   bell: (ctx, at) => bell(ctx, at, 1320, 0.22),
   card: (ctx, at, intensity) => noiseBurst(ctx, { at, filter: "highpass", freq: 2600, freqEnd: 5200, peak: 0.16 * intensity, attack: 0.02, decay: 0.08 }),
   shuffle: (ctx, at) => { for (let index = 0; index < 6; index += 1) noiseBurst(ctx, { at: at + index * 0.035, filter: "highpass", freq: 3000, peak: 0.1, decay: 0.03 }); },
+  riffle: (ctx, at, intensity) => {
+    // A deck riffled: two half-stacks flick down edge by edge (a quickening run of paper ticks, alternating sides),
+    // then the bridge cascades them together and a tap squares the deck.
+    const flicks = 16;
+    for (let index = 0; index < flicks; index += 1) {
+      const t = at + 0.3 * Math.pow(index / flicks, 0.8) + Math.random() * 0.006;
+      noiseBurst(ctx, { at: t, filter: "bandpass", freq: 2400 + (index % 2) * 1100 + Math.random() * 500, q: 2.4, peak: (0.07 + Math.random() * 0.05) * intensity, attack: 0.001, decay: 0.014 });
+    }
+    noiseBurst(ctx, { at: at + 0.32, filter: "lowpass", freq: 700, freqEnd: 2600, peak: 0.13 * intensity, attack: 0.04, decay: 0.16 });
+    noiseBurst(ctx, { at: at + 0.54, filter: "bandpass", freq: 1100, q: 1.6, peak: 0.14 * intensity, attack: 0.002, decay: 0.035 });
+    tone(ctx, { at: at + 0.54, type: "sine", freq: 180, freqEnd: 110, peak: 0.12 * intensity, decay: 0.05 });
+  },
   tick: (ctx, at) => noiseBurst(ctx, { at, filter: "bandpass", freq: 3200, q: 4, peak: 0.18, attack: 0.001, decay: 0.018 }),
   register: (ctx, at) => {
     noiseBurst(ctx, { at, filter: "bandpass", freq: 2800, q: 3, peak: 0.25, attack: 0.001, decay: 0.02 });

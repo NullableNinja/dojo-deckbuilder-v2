@@ -29,9 +29,7 @@ const SEARCH_GROUP_ICONS: Record<SearchResultType, string> = {
   place: "➜",
   card: "◇",
   rule: "§",
-  glossary: "Aa",
-  ruling: "!",
-  "house-rule": "⌂",
+  manual: "Aa",
 };
 
 const searchGroupId = (type: SearchResultType) => `search-${type.replace(/\s+/g, "-")}`;
@@ -49,7 +47,7 @@ export default function SearchPage({ query = "" }: { query?: string }) {
   const typeCounts = useMemo(() => SEARCH_GROUP_ORDER.reduce<Record<SearchResultType, number>>((counts, type) => {
     counts[type] = results.filter((result) => result.type === type).length;
     return counts;
-  }, { place: 0, card: 0, rule: 0, glossary: 0, ruling: 0, "house-rule": 0 }), [results]);
+  }, { place: 0, card: 0, rule: 0, manual: 0 }), [results]);
   const filteredResults = useMemo(() => results.filter((result) => activeTypes.includes(result.type)), [activeTypes, results]);
   const groups = useMemo(() => groupSearchResults(filteredResults), [filteredResults]);
   const allFiltersActive = activeTypes.length === SEARCH_GROUP_ORDER.length;
@@ -83,7 +81,7 @@ export default function SearchPage({ query = "" }: { query?: string }) {
         <div>
           <span className="eyebrow">Dojo search desk</span>
           <h1 id="dojo-search-title">Find it. File it. Fight about it.</h1>
-          <p>Search the whole dojo from one index: cards, canonical rules, glossary terms, official rulings, and optional variants.</p>
+          <p>Search the whole dojo from one index: cards, canonical rules and the Field Manual: terms, rewards, rulings and house rules.</p>
         </div>
         <div className="search-page-paper-art" aria-hidden="true">
           <span className="search-paper search-paper-one">RULES</span>
@@ -102,7 +100,7 @@ export default function SearchPage({ query = "" }: { query?: string }) {
     {normalizedQuery.length < 2 ? <section className="search-page-empty paper-stack" aria-live="polite">
       <span className="eyebrow">Search the filing cabinet</span>
       <h2>Type at least two characters.</h2>
-      <p>Try a card name, catalog ID, rules phrase, glossary term, ruling number, or house-rule name.</p>
+      <p>Try a card name, catalog ID, rules phrase, Field Manual term, ruling number, or house-rule name.</p>
       {recent.length > 0 && <div className="search-chip-row" role="group" aria-label="Recent searches"><span>Recently filed</span>{recent.map((entry) => <button type="button" className="search-chip is-recent" key={entry} onClick={() => updateQuery(entry)}>{entry}</button>)}<button type="button" className="search-chip-clear" onClick={clearRecent}>Shred</button></div>}
       <div className="search-chip-row" role="group" aria-label="Suggested searches"><span>Try</span>{SUGGESTIONS.map((entry) => <button type="button" className="search-chip" key={entry} onClick={() => updateQuery(entry)}>{entry}</button>)}</div>
     </section> : results.length === 0 ? <section className="search-page-empty paper-stack" aria-live="polite">

@@ -117,13 +117,13 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
 .phone-mat .pm-focus span { font: 400 20px/1 var(--pf-display); }
 .phone-mat .pm-focus small { font: 800 9px/1 var(--pf-mono); letter-spacing: .08em; }
 .phone-mat .pm-their-hand { position: relative; display: grid; place-items: center; width: 44px; height: 50px; }
-.phone-mat .pm-their-hand i { position: absolute; width: 26px; height: 36px; border-width: 1.5px; border-radius: 3px; box-shadow: 1px 1px 0 var(--pf-line-strong); }
-.phone-mat .pm-their-hand i:nth-child(1) { transform: rotate(-16deg) translateX(-8px); }
-.phone-mat .pm-their-hand i:nth-child(2) { transform: rotate(-6deg) translateX(-3px); }
-.phone-mat .pm-their-hand i:nth-child(3) { transform: rotate(4deg) translateX(2px); }
-.phone-mat .pm-their-hand i:nth-child(4) { transform: rotate(13deg) translateX(7px); }
-.phone-mat .pm-their-hand i:nth-child(5) { transform: rotate(21deg) translateX(11px); }
-.phone-mat .pm-their-hand b { position: relative; z-index: 1; display: grid; place-items: center; min-width: 22px; height: 22px; margin-top: 22px; color: var(--pm-dock-ink); background: var(--pf-ink-panel); border: 1.5px solid var(--pf-brass-on-ink); border-radius: 50%; font: 900 12px/1 var(--pf-mono); }
+.phone-mat .pm-their-hand > i { position: absolute; width: 26px; height: 36px; border-width: 1.5px; border-radius: 3px; box-shadow: 1px 1px 0 var(--pf-line-strong); }
+.phone-mat .pm-their-hand > i:nth-child(1) { transform: rotate(-16deg) translateX(-8px); }
+.phone-mat .pm-their-hand > i:nth-child(2) { transform: rotate(-6deg) translateX(-3px); }
+.phone-mat .pm-their-hand > i:nth-child(3) { transform: rotate(4deg) translateX(2px); }
+.phone-mat .pm-their-hand > i:nth-child(4) { transform: rotate(13deg) translateX(7px); }
+.phone-mat .pm-their-hand > i:nth-child(5) { transform: rotate(21deg) translateX(11px); }
+.phone-mat .pm-their-hand > b { position: relative; z-index: 1; display: grid; place-items: center; min-width: 22px; height: 22px; margin-top: 22px; color: var(--pm-dock-ink); background: var(--pf-ink-panel); border: 1.5px solid var(--pf-brass-on-ink); border-radius: 50%; font: 900 12px/1 var(--pf-mono); }
 .phone-mat .pm-combos { min-width: 44px; min-height: 44px; padding: 0 8px; color: var(--pf-ink); background: var(--pf-surface); border: 1.5px solid var(--pf-violet); border-radius: var(--pf-radius-small); font: 800 14px/1 var(--pf-mono); cursor: pointer; }
 .phone-mat .pm-combos b { font-size: 12px; }
 
@@ -203,8 +203,8 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
 /* ---------- Hand ---------- */
 .phone-mat .pm-hand { position: relative; z-index: 8; padding: 0 var(--pm-gutter); background: linear-gradient(var(--pf-canvas), var(--pf-canvas-deep)); }
 .phone-mat .pm-piles { position: absolute; z-index: 2; top: 6px; right: var(--pm-gutter); display: flex; gap: 6px; margin: 0; }
-.phone-mat .pm-piles span { display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px; color: var(--pf-muted); background: var(--pf-surface-raised); border: 1px solid var(--pf-line); border-radius: 999px; font: 800 11px/1.3 var(--pf-mono); }
-.phone-mat .pm-piles i { font-style: normal; }
+.phone-mat .pm-piles > span { display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px; color: var(--pf-muted); background: var(--pf-surface-raised); border: 1px solid var(--pf-line); border-radius: 999px; font: 800 11px/1.3 var(--pf-mono); }
+.phone-mat .pm-piles > span > i { font-style: normal; }
 /* The fan reaches to 4 px from the screen edges, so each card's uncovered strip stays at least a badge wide. */
 .phone-mat .pm-fan { position: relative; height: calc(var(--pm-card-w) * 1.4 + 30px); margin: 0 calc(4px - var(--pm-gutter)); padding: 0; list-style: none; touch-action: pan-y; }
 .phone-mat .pm-slot { position: absolute; bottom: 0; left: 50%; width: var(--pm-card-w); transform: translateX(calc(-50% + var(--x))) translateY(calc(var(--drop) + 6px)) rotate(var(--r)); transform-origin: 50% 100%; transition: transform .22s cubic-bezier(.2, .9, .3, 1.1), opacity .2s ease, filter .2s ease; }
