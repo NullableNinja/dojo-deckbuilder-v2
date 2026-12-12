@@ -9,18 +9,20 @@
 //     booked to this device's ledger source, which never travels in the record.
 //   - Every other record: the copy changed most recently wins (each record has its own change time); a tie goes to
 //     the cloud's copy.
-//   - Nothing is removed by a sync.
+//   - Nothing is removed by a sync. A record this build does not know (a newer build's) travels on untouched.
+//   - A career written by a newer build is never merged or replaced here: this build stops syncing until it is updated.
 //   - Writes say which revision they last saw; if another device wrote in between, download, merge and try again.
 //   - Before anything is sent, the save is checked against the database's own rules (app/cloud-save-rules.ts). A
 //     record whose name the database refuses stays on the device instead of blocking the whole save.
 import { CAREER_KEY, crc32, economy, parseStoredRecord, type CareerState } from "./career.ts";
-import { isHeavy, isSynced, recordName } from "./save-manifest.ts";
+import { CAREER_SCHEMA } from "../engine/collection.mjs";
+import { isHeavy, isSynced, recordName, recordSpec } from "./save-manifest.ts";
 import { stampOf, type SaveStamps } from "./save-store.ts";
 import { CLOUD_RECORD_NAME, CLOUD_SAVE_MAX_BYTES, cloudSaveProblem } from "./cloud-save-rules.ts";
 
 export type CloudSave = { format: "paper-fu-profile"; version: 1; savedAt: string; keys: Record<string, string>; stamps: SaveStamps };
 export type CloudRow = { save: CloudSave; revision: number; updatedAt: string };
-export type StoreFailure = "conflict" | "rate-limited" | "too-large" | "offline" | "signed-out" | "refused";
+export type StoreFailure = "conflict" | "rate-limited" | "too-large" | "offline" | "signed-out" | "refused" | "outdated";
 /** `problem`: what was wrong, in plain words, when the site knows (app/cloud-save-rules.ts). */
 export type StoreResult = { ok: true; row: CloudRow } | { ok: false; reason: StoreFailure; problem?: string };
 
@@ -58,11 +60,21 @@ export function isCloudSave(value: unknown): value is CloudSave {
 const careerRecord = ({ ledgerSource: _device, ...state }: CareerState) => JSON.stringify({ checksum: crc32(JSON.stringify(state)), data: state });
 const later = (left: string, right: string) => (Date.parse(left) >= Date.parse(right) ? left : right);
 
+/** True for an intact career record whose schema is newer than this build reads. */
+export function isNewerCareer(text: string | undefined): boolean {
+  try {
+    const record = JSON.parse(text ?? "null") as { checksum?: string; data?: { schema?: unknown } } | null;
+    return Boolean(record?.data) && record!.checksum === crc32(JSON.stringify(record!.data)) && Number(record!.data!.schema) > CAREER_SCHEMA;
+  } catch { return false; }
+}
+
 /**
- * Merge two career records. Either may be missing or unreadable; the readable one wins then. `ledgerSource`: this
- * device's wallet ledger source, which anything the merge itself pays is booked to.
+ * Merge two career records. Either may be missing or unreadable; the readable one wins then. A newer build's career
+ * always stays. `ledgerSource`: this device's wallet ledger source, which anything the merge itself pays is booked to.
  */
 export function mergeCareerRecords(local: string | undefined, remote: string | undefined, ledgerSource?: string): string | undefined {
+  if (isNewerCareer(remote)) return remote;
+  if (isNewerCareer(local)) return local;
   const mine = parseStoredRecord(local), theirs = parseStoredRecord(remote);
   if (!mine || !theirs) return theirs ? remote : mine ? local : remote ?? local;
   const merged = careerRecord(economy.mergeCareers(theirs, mine, { source: ledgerSource }));
@@ -70,10 +82,17 @@ export function mergeCareerRecords(local: string | undefined, remote: string | u
   return merged === careerRecord(theirs) ? remote : merged;
 }
 
+/** A record name this build has never heard of (a newer build's record). */
+const unknownRecord = (name: string) => recordSpec(name) === null;
+
 /** Merge this device's save with the cloud's, record by record. Nothing is removed. */
 export function mergeSaves(local: CloudSave, remote: CloudSave | null, now = new Date(), ledgerSource?: string): CloudSave {
   if (!remote) return { ...local, savedAt: now.toISOString() };
   const keys: Record<string, string> = {}, stamps: SaveStamps = {};
+  for (const name of Object.keys(remote.keys).filter(unknownRecord)) {
+    keys[name] = remote.keys[name];
+    if (remote.stamps?.[name]) stamps[name] = remote.stamps[name];
+  }
   const names = new Set([...Object.keys(local.keys), ...Object.keys(remote.keys)].filter(travelsToCloud));
   for (const name of names) {
     const mine = local.keys[name], theirs = remote.keys[name];
@@ -89,9 +108,9 @@ export function mergeSaves(local: CloudSave, remote: CloudSave | null, now = new
   return { format: "paper-fu-profile", version: 1, savedAt: now.toISOString(), keys, stamps };
 }
 
-/** Records the device must write to hold the merged save. */
+/** Records the device must write to hold the merged save (only the ones this build syncs). */
 export function recordsToApply(local: Record<string, string>, merged: CloudSave): Record<string, string> {
-  return Object.fromEntries(Object.entries(merged.keys).filter(([name, value]) => local[name] !== value));
+  return Object.fromEntries(Object.entries(merged.keys).filter(([name, value]) => travelsToCloud(name) && local[name] !== value));
 }
 
 const sameRecords = (left: CloudSave, right: CloudSave) => {
@@ -120,6 +139,7 @@ export async function syncOnce(backend: CloudBackend, device: SyncDevice, { atte
     try { remote = await backend.load(); } catch { return { status: "offline", applied: [...applied] }; }
     const remoteSave = remote && isCloudSave(remote.save) ? remote.save : null;
     const { records, stamps } = device.read();
+    if (isNewerCareer(records[CAREER]) || isNewerCareer(remoteSave?.keys[CAREER])) return { status: "outdated", applied: [...applied] };
     const merged = mergeSaves(cloudSaveOf(records, stamps, now()), remoteSave, now(), device.ledgerSource?.());
     const changes = recordsToApply(records, merged);
     if (Object.keys(changes).length) {
@@ -146,6 +166,7 @@ export const SYNC_MESSAGES: Record<StoreFailure, string> = {
   "too-large": "Your save is larger than the cloud allows. Use a save file for now.",
   "signed-out": "You were signed out. Sign in again to keep syncing.",
   refused: "The save service refused this save. Your progress is safe on this device.",
+  outdated: "Your save was made by a newer version of Paper-Fu. Reload this page to keep syncing. Your progress is safe.",
 };
 
 /** The Badge Office's words for a failed sync: the general line, with the reason when the site knows it. */
