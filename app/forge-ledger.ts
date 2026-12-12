@@ -15,8 +15,9 @@ import { specOf, type ForgeDesign } from "./card-forge.ts";
 import { uidOfCatalogId } from "./forge-binder.ts";
 import { marketForged } from "./forge-five.ts";
 
+import { SAVE_PREFIX } from "./save-manifest.ts";
 export const LEDGER_KEY = "paper-fu-forge-field-v1";
-const STORAGE_PREFIX = "dojo-deckbuilder-v2:";
+const STORAGE_PREFIX = SAVE_PREFIX;
 /** How many recent match ids the ledger remembers, so a result shown twice is recorded once. */
 const REMEMBERED_MATCHES = 400;
 

@@ -14,9 +14,10 @@ import { navigate } from "./routing";
 import { visitStorage } from "./save-store.ts";
 import { shortRewardLabel } from "./series-certificates";
 import { BLOCKER_TEXT, buyItem, cashLabel, shop } from "./shop";
+import { saveKey } from "./save-manifest.ts";
 import "./pack-counter.css";
 
-const SERIES_KEY = "dojo-deckbuilder-v2:paper-fu-pack-counter-series";
+const SERIES_KEY = saveKey("paper-fu-pack-counter-series");
 const PACK_ITEM = shop.items.find((item) => item.kind === TICKET);
 const SEGMENTS = 12;
 

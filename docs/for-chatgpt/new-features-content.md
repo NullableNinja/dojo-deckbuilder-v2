@@ -5,8 +5,8 @@
 
 The Dec 12 cleanup gave each mode one job and approved ten new ideas. The engine team builds the features; you write
 their words. Most of these features are **being built**, not on main yet: their prototypes are on the public branch
-`ideas-10`, at `https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/ideas-10/app/ideas-lab/<file>` (for example
-`https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/ideas-10/app/ideas-lab/pay-grades.tsx`). A `blob/main`
+`ideas-10`, at `https://github.com/NullableNinja/dojo-deckbuilder/blob/ideas-10/app/ideas-lab/<file>` (for example
+`https://github.com/NullableNinja/dojo-deckbuilder/blob/ideas-10/app/ideas-lab/pay-grades.tsx`). A `blob/main`
 link to these files returns 404. They are internal prototypes, not shipped screens: their wording and placeholders
 ("claim slip", "Perks", "Your memo") are not final, so improve on them freely.
 

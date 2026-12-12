@@ -3,9 +3,10 @@
 import { useSyncExternalStore } from "react";
 import { saveStorage } from "./save-store.ts";
 
+import { saveKey } from "./save-manifest.ts";
 /** `carePackage`: the player opened a Care Package (an assist house rule) for the match. */
 export type ArchivedMatch = { id: string; at: string; mode: string; fighters: string[]; human: number; winner: number | null; rounds: number; code: string; event?: string; carePackage?: true };
-const KEY = "dojo-deckbuilder-v2:paper-fu-replays-v1";
+const KEY = saveKey("paper-fu-replays-v1");
 const LIMIT = 12;
 const listeners = new Set<() => void>();
 let cached: ArchivedMatch[] | null = null;

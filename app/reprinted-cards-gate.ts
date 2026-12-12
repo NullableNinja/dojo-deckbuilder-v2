@@ -3,8 +3,9 @@
 // been read. Home's shell imports only this; the note's module and its data load when it can be owed.
 import { saveStorage } from "./save-store.ts";
 
-const BEFORE_ONE_COLLECTION_KEY = "dojo-deckbuilder-v2:paper-fu-career-v1-before-one-collection";
-const SEEN_KEY = "dojo-deckbuilder-v2:paper-fu-reprints-seen-v1";
+import { saveKey } from "./save-manifest.ts";
+const BEFORE_ONE_COLLECTION_KEY = saveKey("paper-fu-career-v1-before-one-collection");
+const SEEN_KEY = saveKey("paper-fu-reprints-seen-v1");
 
 export function reprintNoteMayBeOwed(storage: Pick<Storage, "getItem"> | null = saveStorage): boolean {
   try {

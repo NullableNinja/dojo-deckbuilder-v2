@@ -27,7 +27,7 @@ import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const BASE = "/dojo-deckbuilder-v2/";
+const BASE = "/dojo-deckbuilder/";
 const require = createRequire(import.meta.url);
 
 export const ROUTES = [

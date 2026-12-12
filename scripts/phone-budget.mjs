@@ -14,7 +14,7 @@
 //   npm run build && npm run budget
 //   npm run budget -- --quick                     (390x844, light, both profiles)
 //   npm run budget -- --routes manual,settings    (only these; a route is its hash without "#")
-//   npm run budget -- --base http://localhost:4700/dojo-deckbuilder-v2/   (an already running server)
+//   npm run budget -- --base http://localhost:4700/dojo-deckbuilder/   (an already running server)
 //   npm run budget -- --strict                    (exit 1 when anything is over its budget)
 import { spawn } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -58,7 +58,7 @@ async function serve() {
     child.stdout.on("data", (chunk) => { if (String(chunk).includes(String(port))) { clearTimeout(timer); resolve(); } });
     child.on("exit", (code) => reject(new Error(`vite preview exited ${code}`)));
   });
-  return { base: `http://localhost:${port}/dojo-deckbuilder-v2/`, stop: () => child.kill() };
+  return { base: `http://localhost:${port}/dojo-deckbuilder/`, stop: () => child.kill() };
 }
 
 /** Runs in the page: the heights of the page as it stands, and of the open tab when the route is paged. */

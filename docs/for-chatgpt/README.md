@@ -41,10 +41,10 @@ Every request above was checked against main on Dec 12 and corrected:
 - **Card data.** [card-data-round-2.md](card-data-round-2.md) holds the current fields of every card that #1 and #8
   name, so ChatGPT never opens the 1.7 MB `cards.json`.
 - **Links for ChatGPT.** The repository is public. Use
-  `https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/main/<path>` to read a file and
-  `https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder-v2/main/<path>` for its raw text. The #10
+  `https://github.com/NullableNinja/dojo-deckbuilder/blob/main/<path>` to read a file and
+  `https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/main/<path>` for its raw text. The #10
   prototypes are on the branch `ideas-10`:
-  `https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/ideas-10/app/ideas-lab/<file>`. If the repository moves
+  `https://github.com/NullableNinja/dojo-deckbuilder/blob/ideas-10/app/ideas-lab/<file>`. If the repository moves
   to `NullableNinja/dojo-deckbuilder`, change the links; the `-v2` repo becomes a read-only archive.
 
 **Suggested send order:** #9 Batch 1 (Story, Act I) → #1 → #8 → #6 waves 0-1 → #10 items 2-7 → #5 → #9 Batch 2 →

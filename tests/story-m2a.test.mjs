@@ -264,7 +264,7 @@ test("a run the package no longer replays closes as Case reassigned; a v1 save's
   assert.equal(reconcileSaga(ENV, saga), saga, "a run that replays is left alone");
   const v1 = { story: { corkboard: ["pin-1"], nightBook: { flags: [], seenScenes: [], outtakes: [], tally: {} } } };
   const living = { version: 1, campaigns: { "DDB-CHR-CORE-001": { nodes: [ENV.pkg.chapters.get("parry-1").livingDojoNode] } }, seenPostCredits: [] };
-  const store = memoryStorage({ [V1_KEY]: JSON.stringify(v1), "dojo-deckbuilder-v2:paper-fu-living-dojo-v1": JSON.stringify(living), [ARCHIVE_KEY]: JSON.stringify({ corkboard: ["pin-v2"] }) });
+  const store = memoryStorage({ [V1_KEY]: JSON.stringify(v1), "paper-fu:paper-fu-living-dojo-v1": JSON.stringify(living), [ARCHIVE_KEY]: JSON.stringify({ corkboard: ["pin-v2"] }) });
   const migrated = absorbV1(ENV, readSaga(store), store);
   assert.equal(migrated.arcs["arc-parry"].chapters["parry-1"].won, true, "v1's chapter won carries over");
   assert.deepEqual(JSON.parse(store.getItem(ARCHIVE_KEY)).corkboard.sort(), ["pin-1", "pin-v2"], "a v2 find survives an old tab's v1 write");

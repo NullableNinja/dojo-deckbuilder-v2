@@ -481,7 +481,7 @@ Functions (each with tests, 3.7):
 
 ### 3.6 Save: `app/story-mode-store.ts`
 
-Key `dojo-deckbuilder-v2:paper-fu-story-mode-v1`, one JSON object `StorySave`. `parseStorySave(raw)` mirrors
+Key `paper-fu:paper-fu-story-mode-v1`, one JSON object `StorySave`. `parseStorySave(raw)` mirrors
 `parseLivingSave`: tolerates partial or corrupt data field by field; `version !== 1` gives an empty save; a run whose
 `plan` differs from `STORY.plan` is dropped while `story` and `settings` are kept (the player restarts the page from its
 checkpoint). `readStorySave`, `writeStorySave(next)` (try/catch around storage), `useStorySave()` with
