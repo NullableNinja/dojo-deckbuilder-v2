@@ -24,7 +24,6 @@ export const forgeBadge = (binder: Binder, slots: ForgeSlots) => binder.designs.
 /** Why the switch cannot put them in this match, or null when it can. */
 function sitOutNote(reason: ReturnType<typeof forgeFiveSitsOut>, slots: ForgeSlots) {
   if (reason === "empty") return slots.open === 1 ? "Star a card in the Card Forge to fill your slot." : `Pick up to ${slots.open} in the Card Forge.`;
-  if (reason === "second-printing") return "Sits out Second Printing matches until that engine can deal forged cards.";
   if (reason === "excluded") return "This format keeps the table the same for everyone.";
   return null;
 }
@@ -35,7 +34,8 @@ export function ForgeFiveRow({ edition, mode }: { edition: Edition; mode: string
   const hand = forgeFiveHand(binder, slots);
   const printing = edition === "second-printing" ? { printing: "combat-v3" } : {};
   const reason = forgeFiveSitsOut("play", printing, { ...hand, on: true }, mode);
-  const statuses = !reason && fiveNeedsStatuses(hand.specs);
+  // The First Printing turns its status layer on for a forged status; the Second Printing has statuses built in.
+  const statuses = !reason && edition !== "second-printing" && fiveNeedsStatuses(hand.specs);
   const next = nextSlotLine(slots);
   const waiting = fiveEntries(binder, slots.open).length - hand.specs.length;
   const description = [
