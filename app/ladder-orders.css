@@ -79,3 +79,6 @@
 @media (prefers-reduced-motion: reduce) { .chain-stop__stamp { transform: none; } }
 :root[data-motion="reduced"] .chain-stop__stamp { transform: none; }
 .chain-stop + .orders-log { margin-bottom: 14px; }
+
+/* Ladder v2: a stop card that holds its choice (the fork's route cards). */
+.chain-stop__choice { margin: 10px 0 4px; }

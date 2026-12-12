@@ -29,6 +29,9 @@ test("Story Mode leads back to the board and the Ladder back to the run, never t
   const ladder = resultView({ ...base, kind: "field-test" });
   assert.equal(ladder.primary.label, "Back to the run");
   assert.equal(ladder.secondary, null);
+  const grudge = resultView({ ...base, kind: "ladder-grudge" });
+  assert.equal(grudge.primary.label, "Back to the run", "a grudge match taken over leads back into the Ladder run");
+  assert.equal(grudge.rematch, false);
   assert.equal(withClaimedPrimary(ladder, { label: "See the run report" }).secondary, null, "a claimed way back adds no Rematch inside a run");
 });
 

@@ -53,7 +53,9 @@ export type ResultView = {
 };
 
 /** Kinds whose result leads back into a run or board, never to a Rematch. */
-const RUN_KINDS = new Set(["story", "story-mode", "saga", "field-test"]);
+const RUN_KINDS = new Set(["story", "story-mode", "saga", "field-test", "ladder-grudge"]);
+/** The Corporate Ladder's bouts, its grudge matches (app/field-test.ts GRUDGE_EVENT_KIND) included. */
+const LADDER_KINDS = new Set(["field-test", "ladder-grudge"]);
 
 const tilesFor = (input: ResultInput): ResultTile[] => {
   const order: ResultTile[] = input.kind === "orientation" || input.allAuto
@@ -74,7 +76,7 @@ function stampFor(input: ResultInput, story: boolean, ladder: boolean): ResultSt
 export function resultView(input: ResultInput): ResultView {
   const kind = input.kind;
   const story = kind === "story" || kind === "story-mode" || kind === "saga";
-  const ladder = kind === "field-test";
+  const ladder = Boolean(kind && LADDER_KINDS.has(kind));
   const orientation = kind === "orientation";
   const rematch = !orientation && !(kind && RUN_KINDS.has(kind));
   const modeLine = input.friendly ? "Friendly" : input.eventName ?? "Quick Duel";

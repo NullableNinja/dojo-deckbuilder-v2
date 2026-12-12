@@ -4,7 +4,7 @@
 // choice is made by app/ladder-orders.ts, every step by app/auto-continue.ts.
 // The ticker is the seam for the floating bout reel (task #98): it needs only the log, the view and the two callbacks,
 // so a reel that floats across pages can host it as the Ladder's reel does.
-import { useEffect, useId, useRef, useState, type RefObject } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode, type RefObject } from "react";
 import { autoStyles } from "./auto-styles";
 import { careerStore } from "./career";
 import { useModalDialog } from "./modal-dialog";
@@ -56,7 +56,8 @@ export function OrdersSheet({ open, orders, view, fighterName, handFloor, onStar
           <span>{option.label}</span>
         </label>)}</div>
       </fieldset>)}
-      <p className="orders-fixed"><b>Infirmary:</b> {AUTO_CONTINUE.infirmary}.</p>
+      {/* Plan 3 gives the Infirmary its own row; the fixed line stays for data that has none. */}
+      {AUTO_CONTINUE.infirmary && !AUTO_CONTINUE.orders.some((row) => row.id === "infirmary") && <p className="orders-fixed"><b>Infirmary:</b> {AUTO_CONTINUE.infirmary}.</p>}
       <fieldset className="orders-row">
         <legend>Stop and hand it back when</legend>
         <ul className="orders-always">{AUTO_CONTINUE.fixedStops.map((line) => <li key={line}>{line} <small>(always)</small></li>)}</ul>
@@ -116,16 +117,23 @@ export function ChainTicker({ entries, view, handBack, onStop, onHandBack, compa
   </div>;
 }
 
-/** Why the chain stopped, with what to do next. Its heading takes focus when it appears (Stop moves focus here). */
-export function StopCard({ reason, headingRef, onResume, onUnpaid, onDismiss }: {
-  reason: StopReason; headingRef: RefObject<HTMLHeadingElement | null>; onResume: () => void; onUnpaid: () => void; onDismiss: () => void;
+/** Stop reasons that wait for a choice made by hand (auto-continue picks up again once it is made): no Auto-continue button. */
+const ASKS: ReadonlySet<StopReason> = new Set<StopReason>(["run-over", "new-ground", "timesheet-full", "ask", "fork"]);
+
+/**
+ * Why the chain stopped, with what to do next. Its heading takes focus when it appears (Stop moves focus here).
+ * `children`: the choice itself, when the card can hold it (the route cards at a fork).
+ */
+export function StopCard({ reason, headingRef, onResume, onUnpaid, onDismiss, children }: {
+  reason: StopReason; headingRef: RefObject<HTMLHeadingElement | null>; onResume: () => void; onUnpaid: () => void; onDismiss: () => void; children?: ReactNode;
 }) {
-  const words = STOP_WORDS[reason];
-  const canResume = reason !== "run-over" && reason !== "new-ground" && reason !== "timesheet-full" && reason !== "ask";
+  const words = STOP_WORDS[reason] ?? STOP_WORDS.you;
+  const canResume = !ASKS.has(reason);
   return <section className={`chain-stop is-${reason}`} aria-labelledby="chain-stop-title">
     <span className="chain-stop__stamp" aria-hidden="true">Handed back</span>
     <h2 id="chain-stop-title" ref={headingRef} tabIndex={-1}>{words.title}</h2>
     <p>{words.text}</p>
+    {children && <div className="chain-stop__choice">{children}</div>}
     <div className="chain-stop__actions">
       {reason === "timesheet-full" && <button type="button" className="button primary" onClick={onUnpaid}>Keep going unpaid</button>}
       {canResume && <button type="button" className="button primary" onClick={onResume}>Auto-continue</button>}
