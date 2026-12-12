@@ -242,7 +242,7 @@ test("importing merges and never loses progress", () => {
   const merged = economy.mergeCareers(local, other);
   for (const id of [...economy.ownedCards(local), ...economy.ownedCards(other)]) assert.ok(economy.ownedCards(merged).has(id));
   assert.equal(merged.merit, Math.max(local.merit, other.merit));
-  assert.equal(merged.wallet[TICKET], local.wallet[TICKET] + other.wallet[TICKET], "different profiles add wallets");
+  assert.equal(merged.wallet[TICKET], local.wallet[TICKET] + other.wallet[TICKET] - ticketsAt(1), "different profiles add wallets; the starter grant they share counts once");
   const self = economy.mergeCareers(local, local);
   assert.deepEqual(self.wallet, local.wallet, "the same profile keeps the larger of each currency");
   assert.deepEqual(self.opened, local.opened);
