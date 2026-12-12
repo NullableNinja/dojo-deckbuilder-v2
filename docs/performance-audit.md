@@ -166,6 +166,30 @@ the same kinds as before: the three simulation workers and the internal playgrou
 - The same 19 routes in the old and the new build with the same save and a seeded `Math.random` show the same text,
   except Settings' randomly rolled default agent name.
 
+## On main (merged 2026-12-12, decision 285)
+
+perf-split was merged after the new app shell (decision 271), the Field Agent ID card (272), the phone pages (273, 274),
+the one-collection cut-over (275 to 280), the Field Manual (281), the deck shuffle (282) and the Second Printing
+cut-over with the character cards (283, 284), which brought their own code into Home's first paint (309 KB gzip with
+the shell pieces static, 272 KB with the Field Manual's term slip). These now load on demand, so the budget holds with
+room to spare:
+
+- **The Desk** (the one menu): its own chunk, fetched once the page is idle; its search index loads on the first
+  keystroke (the old search palette did the same).
+- **The Field Agent ID card and the Badge Office** (its back), and **the series celebration**: their own chunks,
+  fetched right after first paint.
+- **Home's phone folder** (the Dojo Record line, then Bulletin · Card of the day · Forge Five) and **the stacked Home's
+  Bulletin** (it carries the Kata Problem sets and the rivalries): their own chunks, like the card panels beside them.
+- **The Field Manual** (it replaced the Glossary and Rulings): its own page chunk; the old #glossary, #rulings and
+  #house-rules addresses preload it. The level meter's Merit slip (app/term-lazy.tsx) reads as a plain word until the
+  slip's file (the Field Manual and the rulebook) arrives.
+
+Home's first-paint JS on main: **236.0 KB gzip**, 15 files (perf-split alone: 238.9 KB); CSS 86.0 KB gzip. The service
+worker still precaches every lazy chunk, and now matches kept files with `ignoreVary` (vite preview answers
+`Vary: Origin`, which made every kept module script miss offline). Not precached, as before: the three engine workers
+(Story odds, offline sparring, Forge sparring, about 590 KB gzip each) and card and fighter art, which is kept as it is
+first shown; offline, the Story odds and art not yet seen are missing, and the pages work without them.
+
 ## Budgets (CI)
 
 `npm run build` ends with `scripts/check-bundle-budget.mjs`, so `npm run verify` and the Pages deploy fail on a
