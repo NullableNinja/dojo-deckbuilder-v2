@@ -6,13 +6,13 @@
   "location": "canteen-tray-return-conveyor",
   "titleCard": "campaigns/001/001-chapter-2",
   "board": {
-    "topology": "hand",
+    "topology": "figure-8",
     "file": "board.json"
   },
   "objective": {
-    "kind": "collect",
+    "kind": "key",
     "count": 3,
-    "label": "Collect three unpaid invoices",
+    "label": "Find the archive key, then two invoices behind its door",
     "reward": [
       {
         "kind": "token.add",

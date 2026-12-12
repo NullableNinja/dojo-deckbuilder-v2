@@ -112,7 +112,7 @@ export function simulateChapter(env, options) {
   const perkRepeats = state.perksOffered.length - new Set(state.perksOffered).size;
   const thinOffers = offers.filter((offer) => offer.boutRelevant < 2).length;
   const wasted = state.status === "lost" && !state.consolation;
-  return { start, state, actions, stats: { rolls: state.rolls, laps: state.lapsDone, bouts: docket, levelUps: state.levelUps, xp: state.xp, events: state.eventsSeen.length, repeats, softLock, badOpponents, reachedGate, won: state.status === "won", voices, perkRepeats, offers: offers.length, thinOffers, unlockedOffered: offers.filter((offer) => offer.perks.length > offer.regular).length, wasted } };
+  return { start, state, actions, stats: { rolls: state.rolls, laps: state.lapsDone, bouts: docket, levelUps: state.levelUps, xp: state.xp, events: state.eventsSeen.length, repeats, softLock, badOpponents, reachedGate, won: state.status === "won", voices, perkRepeats, objectiveDone: state.objective.done, offers: offers.length, thinOffers, unlockedOffered: offers.filter((offer) => offer.perks.length > offer.regular).length, wasted } };
 }
 
 /**
@@ -132,7 +132,7 @@ export function simulateMany(env, options, count = 200) {
     repeats: sum("repeats"), badOpponents: sum("badOpponents"), softLocks: sum("softLock"), winRate: sum("won") / count,
     voices: voiceMix(runs.flatMap((run) => run.voices).map((delivery) => ({ delivery }))),
     perkRepeats: sum("perkRepeats"), offers: sum("offers"), thinOffers: sum("thinOffers"), unlockedOffered: sum("unlockedOffered"),
-    lost: runs.filter((run) => !run.won).length, wasted: sum("wasted"),
+    lost: runs.filter((run) => !run.won).length, wasted: sum("wasted"), objectiveRate: sum("objectiveDone") / count,
   };
 }
 

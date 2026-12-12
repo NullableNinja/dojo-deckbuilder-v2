@@ -39,7 +39,7 @@ test("a v1 save carries over: chapters won, the archive shelf, scenes read, and 
   assert.deepEqual(Object.keys(saga.arcs["arc-parry"].chapters).sort(), ["parry-1", "parry-2", "parry-3"]);
   assert.equal(saga.arcs["arc-parry"].complete, false, "parry-4 has no v1 chapter, so the arc is not complete");
   assert.ok(saga.arcs["arc-bento"].chapters["bento-1"].won);
-  assert.deepEqual(saga.grants, {}, "no stamps retroactively (owner question Q3)");
+  assert.deepEqual(saga.grants, {}, "no Gold Stars retroactively (owner question Q3)");
   assert.deepEqual(archive.corkboard, V1_SAVE.story.corkboard);
   assert.deepEqual(archive.recordAdded, [1, 2]);
   assert.deepEqual(archive.nightBook.tally, { "borrowed-pen": 3 });

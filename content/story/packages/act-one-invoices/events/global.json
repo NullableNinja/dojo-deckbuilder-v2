@@ -248,6 +248,16 @@
         ]
       },
       {
+        "label": "Report who skipped the drill",
+        "effects": [
+          {
+            "kind": "bout.next",
+            "seat": "opponent",
+            "hp": -2
+          }
+        ]
+      },
+      {
         "label": "Walk away",
         "walkAway": true
       }
@@ -452,6 +462,16 @@
           {
             "kind": "hp",
             "amount": 8
+          }
+        ]
+      },
+      {
+        "label": "Pack some for later",
+        "effects": [
+          {
+            "kind": "bout.next",
+            "seat": "you",
+            "hp": 3
           }
         ]
       },
@@ -696,6 +716,16 @@
           {
             "kind": "hp",
             "amount": 3
+          }
+        ]
+      },
+      {
+        "label": "Drill the opening",
+        "effects": [
+          {
+            "kind": "bout.next",
+            "seat": "you",
+            "focus": 1
           }
         ]
       },
@@ -1035,6 +1065,16 @@
           {
             "kind": "token.add",
             "token": "pocket"
+          }
+        ]
+      },
+      {
+        "label": "Wear the visitor lanyard into the bout",
+        "effects": [
+          {
+            "kind": "bout.next",
+            "seat": "opponent",
+            "focus": -1
           }
         ]
       },
@@ -1391,6 +1431,20 @@
           {
             "kind": "xp",
             "amount": 2
+          }
+        ]
+      },
+      {
+        "label": "Heat a hot lunch for the road",
+        "effects": [
+          {
+            "kind": "bout.next",
+            "seat": "you",
+            "hp": 2
+          },
+          {
+            "kind": "xp",
+            "amount": 1
           }
         ]
       },
@@ -2024,6 +2078,15 @@
         ]
       },
       {
+        "label": "Copy the kata onto your palm",
+        "effects": [
+          {
+            "kind": "card.fromDeck",
+            "to": "hand"
+          }
+        ]
+      },
+      {
         "label": "Walk away",
         "walkAway": true
       }
@@ -2194,6 +2257,20 @@
         ]
       },
       {
+        "label": "Stretch before the next bout",
+        "effects": [
+          {
+            "kind": "bout.next",
+            "seat": "you",
+            "focus": 1
+          },
+          {
+            "kind": "hp",
+            "amount": 1
+          }
+        ]
+      },
+      {
         "label": "Walk away",
         "walkAway": true
       }
@@ -2326,6 +2403,20 @@
             "kind": "board.state",
             "nearest": "shop",
             "state": "closed"
+          }
+        ]
+      },
+      {
+        "label": "Read tomorrow's fight card on the screens",
+        "effects": [
+          {
+            "kind": "bout.next",
+            "seat": "opponent",
+            "hp": -2
+          },
+          {
+            "kind": "curse.add",
+            "curse": "caught"
           }
         ]
       },

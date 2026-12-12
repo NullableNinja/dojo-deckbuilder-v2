@@ -27,6 +27,11 @@ test("the checks catch padding and gaps", () => {
   assert.ok(ledgerProblems(duplicate).some((problem) => problem.includes("same change")));
   const darkOnly = { ...ledger, changes: ledger.changes.map((entry, index) => index ? entry : { ...entry, change: "Works in dark mode." }) };
   assert.ok(ledgerProblems(darkOnly).some((problem) => problem.includes("dark mode")));
+  const unchecked = { ...ledger, changes: ledger.changes.map((entry, index) => index ? entry : { ...entry, status: "delivered", verify: "tests/not-written-yet.test.mjs and npm run audit:nothing" }) };
+  const missing = ledgerProblems(unchecked).filter((problem) => problem.startsWith("SM2-001: delivered, but"));
+  assert.equal(missing.length, 2, "a delivered row names only checks that exist");
+  const planned = { ...ledger, changes: ledger.changes.map((entry, index) => index ? entry : { ...entry, status: undefined, verify: "tests/not-written-yet.test.mjs" }) };
+  assert.deepEqual(ledgerProblems(planned), [], "a row whose build has not run may name a test it will write");
   const ids = ["SM2-001", "SM2-002", "SM2-003", "SM2-007"];
   assert.equal(idRanges(ids), "SM2-001 to SM2-003, SM2-007");
   assert.deepEqual(expandRanges(idRanges(ids)), ids);
