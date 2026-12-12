@@ -66,6 +66,7 @@
     "save-format",
     "save-prints",
     "save-rescue-v1",
-    "save-stamps"
+    "save-stamps",
+    "signin-reminder-v1"
   ]
 }

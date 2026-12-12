@@ -244,3 +244,30 @@ test("Auto watched faster than 1x is recorded by speed (decision 268): the sessi
   quick.runToEnd();
   assert.equal(quick.turnSplit().watchedSpeeds, undefined, "turns finished unwatched are not watched at any speed");
 });
+
+test("a reload keeps how Auto's turns were seen: watched at 4x, switched to 1x and reloaded, the 4x turns stay 4x (decision 268)", () => {
+  const session = handedToAuto(83);
+  session.watchSpeed = () => 4;
+  const startTurns = session.turnSplit().turns;
+  for (let guard = 0; guard < 3000 && !session.over && session.turnSplit().turns < startTurns + 4; guard += 1) session.stepBots({ maxSteps: 1 });
+  session.watchSpeed = () => 1;
+  const before = session.turnSplit();
+  assert.ok(before.watchedSpeeds?.[4] > 0, JSON.stringify(before));
+  const saved = JSON.parse(JSON.stringify(session.save()));
+  assert.ok(Object.values(saved.watched.speeds).every((speed) => speed === 4));
+  const restored = EngineSession.restore(saved);
+  restored.watchSpeed = () => 1;
+  assert.deepEqual(restored.turnSplit(), before, "replayed as recorded, not at the speed set now");
+  for (let guard = 0; guard < 3000 && !restored.over && !restored.personToAct(); guard += 1) restored.stepBots({ maxSteps: 1 });
+  const after = restored.turnSplit();
+  assert.ok(after.watchedSpeeds[4] >= before.watchedSpeeds[4], "the 4x turns are still counted at 4x");
+  assert.ok(after.autoTurns > (after.watchedSpeeds[4] ?? 0), "turns played after the switch count at 1x");
+  // Turns finished unwatched stay unwatched across a reload, and a damaged record replays as watched at 1x.
+  const skipped = handedToAuto(91);
+  skipped.watchSpeed = () => 2;
+  skipped.runToEnd();
+  assert.deepEqual(EngineSession.restore(JSON.parse(JSON.stringify(skipped.save()))).turnSplit(), skipped.turnSplit());
+  const damaged = EngineSession.restore({ ...saved, watched: { speeds: { 0: 3, "-1": 4, 99999: 4, x: 2 }, unwatched: ["a", 99999] } });
+  assert.equal(damaged.turnSplit().watchedSpeeds, undefined);
+  assert.equal(damaged.turnSplit().unwatchedTurns, undefined);
+});

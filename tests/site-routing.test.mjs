@@ -69,19 +69,15 @@ test("Story Mode keeps every #campaigns/story address: home, acts, the hearing a
   assert.deepEqual(parseRoute("#campaigns/Story/ii"), { page: "campaigns", story: { act: "II" } });
 });
 
-test("Story Mode leads the Story hub and follows Play in the Play hub; no hub offers the retired Campaigns", async () => {
-  const { NAVIGATION_HUBS, SITE_NAVIGATION, hubItems } = await import("../app/site-navigation.ts");
-  const hub = (id) => NAVIGATION_HUBS.find((entry) => entry.id === id);
-  assert.equal(hub("story").pages[0], "campaigns");
-  assert.match(hub("story").blurb, /Story Mode/);
-  assert.match(hub("play").blurb, /Story Mode/);
-  assert.deepEqual(hub("play").pages.slice(0, 2), ["playtest", "campaigns"]);
-  const item = SITE_NAVIGATION.find((entry) => entry.page === "campaigns");
-  assert.ok(item && item.label === "Story Mode" && item.shortLabel === "Story Mode" && item.description && !item.mobileBottom);
-  for (const text of [...NAVIGATION_HUBS.map((entry) => entry.blurb), `${item.label} ${item.description}`]) assert.doesNotMatch(text, /campaigns/i, text);
-  for (const entry of NAVIGATION_HUBS) assert.equal(hubItems(entry).length, entry.pages.length, `${entry.id}: every page has a nav item`);
-  // Personal Settings stay behind the Field Agent menu: no hub lists them.
-  assert.ok(NAVIGATION_HUBS.every((entry) => !entry.pages.includes("settings")));
+test("Story Mode leads the Story tab and follows Quick Duel in the Play drawer; nothing offers the retired Campaigns", async () => {
+  const { PLACES, SHELL_TABS, drawerPlaces, placeOfPage } = await import("../app/site-navigation.ts");
+  assert.equal(SHELL_TABS.find((tab) => tab.id === "story").page, "campaigns");
+  assert.deepEqual(drawerPlaces("play").slice(0, 2).map((place) => place.page), ["playtest", "campaigns"]);
+  const item = placeOfPage("campaigns");
+  assert.ok(item && item.label === "Story Mode" && item.note);
+  for (const place of PLACES) assert.doesNotMatch(`${place.label} ${place.note}`, /campaigns/i, place.id);
+  // Personal Settings stay behind the Field Agent menu: no drawer lists them.
+  assert.ok(PLACES.every((place) => place.page !== "settings" || !place.drawer));
 });
 
 test("a fighter's Personnel File has its own address", () => {

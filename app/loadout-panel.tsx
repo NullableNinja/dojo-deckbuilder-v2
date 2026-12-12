@@ -10,6 +10,7 @@ import { comboLimit, knownCombos, loadoutLedger, type LedgerLine } from "./mat-v
 import { commendationLoadout } from "./workshop-table.ts";
 import { MomentumMeter } from "./mat-parts";
 import "./loadout-panel.css";
+import { useShellHold } from "./shell-busy-hooks";
 
 const signed = (value: number) => (value > 0 ? `+${value}` : `${value}`);
 
@@ -40,6 +41,7 @@ function KnownCombos({ game, seat, onInspect }: { game: EngineGame; seat: Engine
 }
 
 export function LoadoutPanel({ game, seat, title, onInspect, onClose }: { game: EngineGame; seat: EngineSeat; title: string; onInspect: (card: EngineCard) => void; onClose: () => void }) {
+  useShellHold("modal");
   const closeRef = useRef<HTMLButtonElement>(null);
   const sheetRef = useRef<HTMLElement>(null);
   const ledger = loadoutLedger(game, seat, { equipmentEffects: true });

@@ -88,6 +88,7 @@ import { currentForgeFive, forgeSlots, withForgeFiveOnMat } from "./forge-five";
 import { withUpgradesOnMat } from "./workshop-table";
 import { currentUpgrades } from "./workshop-store";
 import { useForgeBinder } from "./forge-binder-store";
+import { ShellHold } from "./shell-busy-hooks";
 
 /**
  * QUICK DUEL REACT SHELL
@@ -5245,7 +5246,7 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards" 
     {match.phase === "ai-ready" && !settings.autoAi && <button onClick={runAiTurn}>Run computer turn →</button>}
   </nav>;
 
-  return <main ref={liveShellRef} className={`playtest-shell playtest-shell--live mat-v3 location-${locationTheme(currentLocation)} motion-${matMotion} ${settings.guided ? "playtest-shell--guided" : ""} ${match.winner ? "playtest-shell--finished" : ""}${matVfx?.screen === "impact" ? " ddb-vfx-screen-impact" : ""}${matVfx?.screen === "scene" ? " ddb-vfx-scene" : ""}${matVfx?.screen === "impact" ? ` ddb-vfx-screen-v${matVfx.id % 5}` : ""} shell`}>
+  return <main ref={liveShellRef} className={`playtest-shell playtest-shell--live mat-v3 location-${locationTheme(currentLocation)} motion-${matMotion} ${settings.guided ? "playtest-shell--guided" : ""} ${match.winner ? "playtest-shell--finished" : ""}${matVfx?.screen === "impact" ? " ddb-vfx-screen-impact" : ""}${matVfx?.screen === "scene" ? " ddb-vfx-scene" : ""}${matVfx?.screen === "impact" ? ` ddb-vfx-screen-v${matVfx.id % 5}` : ""} shell`}><ShellHold reason="match" />
     {sceneRevealElement}
     {matVfx && <><div className="playtest-vfx-layer" aria-hidden="true"><div className={`playtest-vfx-cue playtest-vfx-cue--combat playtest-vfx-cue--${matVfx.cueTone}`} style={{ "--cue-scale": matVfx.cueScale ?? 1 } as CSSProperties} key={matVfx.id}><strong>{matVfx.cue}</strong><small>{matVfx.announcement}</small></div>{matVfx.xp && <div className={`playtest-xp-pop playtest-xp-pop--${matVfx.xp.side}`} key={`xp-${matVfx.id}`}>+{matVfx.xp.amount} XP</div>}{matVfx.promotion && <div className={`playtest-belt-promotion playtest-belt-promotion--${matVfx.promotion.side}`} key={`promotion-${matVfx.id}`}><span>{matVfx.promotion.side === "player" ? "CERTIFICATION APPROVED" : "OPPONENT FILING"}</span><strong>{matVfx.promotion.belt} BELT</strong><small>{matVfx.promotion.previousBelt} → {matVfx.promotion.belt} · {matVfx.promotion.side === "player" ? "Your rank has advanced." : "The paperwork got taller."}</small></div>}</div><div className="playtest-vfx-announcer" role="status" aria-live="polite">{matVfx.announcement}</div></>}
 

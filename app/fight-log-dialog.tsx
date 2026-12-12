@@ -3,11 +3,13 @@
 // and hands focus back to the control that opened it.
 import { useEffect, useRef, type ReactNode } from "react";
 import { trapTab } from "./focus-trap";
+import { useShellHold } from "./shell-busy-hooks";
 
 /** `children` are the log's list items (plain lines, or Auto's marked plays). */
 type Props = { children: ReactNode; transcript?: ReactNode; onClose: () => void };
 
 export function FightLogDialog({ children, transcript, onClose }: Props) {
+  useShellHold("modal");
   const sheet = useRef<HTMLElement>(null);
   const close = useRef<HTMLButtonElement>(null);
   useEffect(() => {

@@ -14,6 +14,7 @@ import type { EngineGame } from "./engine-session.ts";
 import type { KoStory } from "./ko-story.ts";
 export { koStory } from "./ko-story.ts";
 import "./ko-comic.css";
+import { useShellHold } from "./shell-busy-hooks";
 
 /** Sound words by damage: bigger hits get bigger words. */
 const WORDS = [{ min: 7, words: ["KA-BLAM!", "OVERTIME!", "HIYAH!!"] }, { min: 4, words: ["WHAM!", "KRAK!", "STAMPED!"] }, { min: 0, words: ["POW!", "BONK!", "FILED!"] }];
@@ -37,6 +38,7 @@ function Balloon({ text, side, shout = false, className = "" }: { text: string; 
 }
 
 export function KoComic({ game, story, still, onDone }: { game: EngineGame; story: KoStory; still: boolean; onDone: () => void }) {
+  useShellHold("reveal");
   const attacker = game.players[story.attacker].character;
   const defender = game.players[story.defender].character;
   // The page keeps the mat's sides: seat 0 (you) on the left, the opponent on the right.

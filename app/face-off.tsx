@@ -10,6 +10,7 @@ import { playFoley } from "./paper-foley";
 import { trapTab } from "./focus-trap";
 import type { EngineSeat } from "./engine-session.ts";
 import "./face-off.css";
+import { useShellHold } from "./shell-busy-hooks";
 
 const HOLD_MS = 5200;
 const TURN_MS = 1900;
@@ -20,6 +21,7 @@ function Bubble({ said }: { said: Said }) {
 }
 
 export function FaceOff({ left, right, matchId, mode, still, onDone }: { left: EngineSeat; right: EngineSeat; matchId: string; mode: string; still: boolean; onDone: () => void }) {
+  useShellHold("reveal");
   const leftId = left.character.catalogId ?? "", rightId = right.character.catalogId ?? "";
   const talk = useFaceOffBanter({ matchId, mode, left: leftId, right: rightId, rightIsBoss: Boolean(right.isBoss) });
   const turns = talk?.kind === "conversation" ? talk.turns : [];

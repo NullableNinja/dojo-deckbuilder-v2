@@ -13,6 +13,7 @@ import { FORGE_STEPS, kindLine, STEP_TITLES, stepBeside, stepNumber, stepSummary
 import { PriceSlip } from "./forge-slip";
 import { stepCopy } from "./forge-steps";
 import { landFocus } from "./focus-landing";
+import { useShellHold } from "./shell-busy-hooks";
 
 /** What the last step's button does: its words, why it cannot yet (or null), and the save itself. */
 export type SaveAction = { label: string; blocked: string | null; onSave: () => void };
@@ -158,6 +159,8 @@ const ownsKeys = (event: KeyboardEvent) => event.ctrlKey || event.metaKey || eve
 
 export function ForgeBuilder(props: BuilderProps) {
   const { design, pictures, step, reached, onePage, narrow, title, steps, pulse, fresh, onStep, onOnePage, onClose } = props;
+  // Making a card holds the shell (app/shell-busy.ts): the sign-in reminder never drops in over a half-made card.
+  useShellHold("builder");
   const [sheet, setSheet] = useState<"card" | "why" | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const first = useRef(true);

@@ -7,6 +7,7 @@ import type { EngineCard } from "./clash-engine.ts";
 import type { ComboOfferSheet as Sheet } from "./mat-view.ts";
 import { CardPicture } from "./mat-parts";
 import "./combo-offer-sheet.css";
+import { useShellHold } from "./shell-busy-hooks";
 
 type Props<Answer> = {
   sheet: Sheet<Answer>; eyebrow: string; title: string; prompt: string;
@@ -16,6 +17,7 @@ type Props<Answer> = {
 };
 
 export function ComboOfferSheet<Answer>({ sheet, eyebrow, title, prompt, onAnswer, onLater }: Props<Answer>) {
+  useShellHold("modal");
   const sheetRef = useRef<HTMLElement>(null);
   const [offerId, setOfferId] = useState<string | null>(sheet.offers.length === 1 ? sheet.offers[0].instanceId ?? null : null);
   const [forgetId, setForgetId] = useState<string | null>(null);

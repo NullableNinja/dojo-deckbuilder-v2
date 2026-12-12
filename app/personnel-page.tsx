@@ -25,6 +25,7 @@ import { StoryPanel, storyPlace } from "./personnel-story";
 import { CommendationLine } from "./workshop-commendation-line";
 import "./personnel.css";
 import { HeroIntro } from "./hero-intro";
+import { useShellHold } from "./shell-busy-hooks";
 
 type Fighter = { catalogId: string; name: string; cardType: string; flavorText?: string | null; stats?: Record<string, string | number> };
 const FIGHTERS = (cardsJson as unknown as { cards: Fighter[] }).cards.filter((card) => card.cardType === "Character").sort((a, b) => a.name.localeCompare(b.name));
@@ -281,6 +282,7 @@ const FLIGHT_MS = 420, HINGE_MS = 520, CLOSE_MS = 200;
  * folder. Opening another file from inside flips the page instead. With reduced motion it simply fades.
  */
 function FileModal({ fighter, origin, onClose, children }: { fighter: Fighter; origin: Origin | null; onClose: () => void; children: (close: () => void) => ReactNode }) {
+  useShellHold("modal");
   const [phase, setPhase] = useState<"flying" | "hinging" | "open" | "closing">(() => origin && !reduceMotion() ? "flying" : "open");
   const frame = useRef<HTMLDivElement>(null);
   const cover = useRef<HTMLDivElement>(null);

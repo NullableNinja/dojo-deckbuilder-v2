@@ -63,6 +63,8 @@ export const SAVE_RECORDS: readonly SaveRecordSpec[] = [
   ]),
   // Second Printing Combo offers: a Breakthrough waits as a quiet chip or opens its draft sheet at once.
   ...local("setting", ["combo-offers-open-v1"]),
+  // The sign-in reminder's snooze (app/signin-reminder.ts): how many times "Not now", until when, or "Don't ask again".
+  ...local("setting", ["signin-reminder-v1"]),
   // The Card Forge builder's layout: the five steps one at a time, or all on one page (docs/card-forge-v6-plan.md).
   ...local("setting", ["paper-fu-forge-layout-v1"]),
   // Auto battle (docs/auto-battle-plan.md): the watch speed, and the style each career profile used last (`auto-style:<profile>`).
@@ -82,6 +84,10 @@ export const SAVE_RECORDS: readonly SaveRecordSpec[] = [
     "paper-fu-collection-printing", "paper-fu-collection-tab", "paper-fu-forge-draft",
     "paper-fu-forge-desk-v2", "paper-fu-collection-filter", "paper-fu-pack-counter-series",
     "dojo-backstory-chapter", "ddb-dev-service-worker-cleared", "save-rescue-toast", "live-bout-view",
+    // The Desk drawer the player had open (app/desk.tsx), for the rest of the visit.
+    "desk-drawer",
+    // The sign-in reminder has shown in this tab (it shows at most once per visit).
+    "signin-reminder-shown",
   ]),
   ...visit(["ddb-reloaded-"], { family: true }),
 ];
