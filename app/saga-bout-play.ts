@@ -9,9 +9,11 @@ import type { ReelEvent } from "./bout-reel";
 import { boutChapter } from "./saga-chapter.ts";
 export { boutChapter };
 import type { MatchReceipt } from "./career.ts";
+import { boutSeating, type BossFight } from "./saga-seating.ts";
 
 /** The engine's bout setup, as far as playing it reads it. */
-export type BoutToPlay = { protagonistId: string; opponentId: string; difficulty: string; seed: number; seats: Record<string, unknown>[]; kind?: string; chapterId?: string; chapterWon?: boolean };
+export type BoutToPlay = { protagonistId: string; opponentId: string; difficulty: string; seed: number; seats: Record<string, unknown>[]; kind?: string; chapterId?: string; chapterWon?: boolean; bossFight?: BossFight | null };
+
 /** `opponentHpAfter`: the opponent's HP at the end (a boss retry on a Spare Uniform starts the boss there). */
 export type BoutOutcome = { won: boolean; hpAfter: number; opponentHpAfter: number };
 
@@ -33,10 +35,11 @@ const watchPolicy = (difficulty: string) => seatPolicy(difficultyPolicy("master"
 
 export function sagaBoutSession(bout: BoutToPlay, table: TableOptions, event?: { kind: string; id: string; chapter?: string; finishes?: boolean; finishedBefore?: number }) {
   const policy = watchPolicy(bout.difficulty);
+  const { position, ...seating } = boutSeating(bout);
   const session = new EngineSession({
-    mode: "quick-duel", seed: bout.seed, fighters: [bout.protagonistId, bout.opponentId], humanSeats: [], rulesVersion: "saga-bout",
-    table, difficulty: bout.difficulty, position: { seats: bout.seats as never }, ...(event ? { event } : {}),
-  }, policy);
+    ...seating, seed: bout.seed, humanSeats: [], rulesVersion: "saga-bout",
+    table, difficulty: bout.difficulty, position: position as never, ...(event ? { event } : {}),
+  } as never, policy);
   return { session, game: session.game as EngineGame & { reason: string; events: ReelEvent[] } };
 }
 

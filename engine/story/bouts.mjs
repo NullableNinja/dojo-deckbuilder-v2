@@ -79,6 +79,13 @@ function setupFor(env, state, pending) {
     scene: data.scene ?? null, onWin: data.onWin ?? null, onLoss: data.onLoss ?? null, barks: data.barks ?? [], pinned: Boolean(pinned),
     quickFile: pending.boutKind === "fight" ? { minOdds: env.pkg.rules.quickFile.minOdds } : null, storyLoan: true, prizes: boutPrizes(env, pending.boutKind),
     seats: [you, { hp: opponentHp, maxHp: opponentMaxHp }],
+    // A Boss Blitz fight (a Boss profile on one stage, with its encounter: the Classic boards' act elites and the
+    // hearing's final bout) instead of a fighter: the protagonist leads a corner of three, the chapter's own fighters
+    // joining them (a Boss fight seats a roster of three).
+    bossFight: data.bossProfileId ? {
+      bossProfileId: data.bossProfileId, stage: data.stage ?? "rival", encounter: data.encounter ?? null,
+      corner: (chapter.bouts.fights?.opponents ?? []).filter((id) => id !== state.protagonistId).slice(0, 2),
+    } : null,
     // Both decks as the bout deals them (the bout card lists them): the run's deck, and the opponent's starter deck.
     decks: [runDeck(env, state), [...env.catalog.starterDeck]],
   };

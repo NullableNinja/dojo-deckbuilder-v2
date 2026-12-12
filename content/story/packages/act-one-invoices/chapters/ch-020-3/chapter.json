@@ -78,7 +78,40 @@
       "difficulty": "master"
     },
     "elite": {
-      "opponentId": "DDB-CHR-CORE-008",
+      "opponentId": "DDB-BPR-CORE-004",
+      "bossProfileId": "DDB-BPR-CORE-004",
+      "stage": "rival",
+      "encounter": {
+        "id": "story-vi-buffer",
+        "title": "Chief Inspector Buffer",
+        "phases": [
+          {
+            "id": "patrol",
+            "name": "Patrol",
+            "intents": [
+              {
+                "id": "press",
+                "name": "Pressing",
+                "telegraph": "Winds up."
+              }
+            ]
+          },
+          {
+            "id": "phantom-mess",
+            "name": "Phantom Mess",
+            "at": {
+              "hpFractionAtMost": 0.5
+            },
+            "intents": [
+              {
+                "id": "press",
+                "name": "Pressing",
+                "telegraph": "Winds up."
+              }
+            ]
+          }
+        ]
+      },
       "difficultySteps": 1
     },
     "boss": {

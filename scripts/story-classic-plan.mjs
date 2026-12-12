@@ -57,6 +57,10 @@ function pick(list, key) {
  */
 export function classicArcs(story, { planned, titleOf, backdrops, titleCardFor }) {
   const acts = story.acts.map((act) => act.id);
+  // Each act's elites (a Boss profile on one stage, with its encounter), by the Classic chapter they stood before: that
+  // chapter's elite bout is the Boss fight.
+  const eliteBefore = new Map(story.acts.flatMap((act) => act.elites ?? []).filter((elite) => elite.placement?.type === "beforeNode")
+    .map((elite) => [elite.placement.node, { bossProfileId: elite.bossProfileId, stage: elite.stage, encounter: elite.encounter }]));
   const byOrder = [...story.campaigns].sort((a, b) => acts.indexOf(a.act) - acts.indexOf(b.act) || a.order - b.order);
   const arcIdOf = (fighterId) => planned.get(fighterId) ?? `arc-${numberOf(fighterId)}`;
   // An act's arcs open once every key arc of the act before is complete (the Classic boards opened an act once the act
@@ -91,7 +95,8 @@ export function classicArcs(story, { planned, titleOf, backdrops, titleCardFor }
         noticeboard: "Draft: noticeboard",
         tornPage: { id: `torn-${chapterId}`, title: `Draft: ${campaign.title}, page ${index + 1}`, text: `Draft: a page torn from ${campaign.title}. The rest of it is still on file.` },
         ...(closing ? { defeat: [{ kind: "narration", delivery: "night_book", text: "Draft: Entry. Not tonight. The file stays open on the desk." }] } : {}),
-        fights: [from(0), from(1)], elite: from(2), boss, bossDifficulty: act.chapters.difficulty,
+        // An act elite's opponent is its Boss profile (a card the screens name and show like a fighter).
+        fights: [from(0), from(1)], elite: eliteBefore.get(step.node)?.bossProfileId ?? from(2), ...(eliteBefore.has(step.node) ? { eliteBoss: eliteBefore.get(step.node) } : {}), boss, bossDifficulty: act.chapters.difficulty,
         objective: board.objective, mutations: board.mutations,
         board: {
           topology: board.topology,
@@ -112,4 +117,130 @@ export function classicArcs(story, { planned, titleOf, backdrops, titleCardFor }
       chapters,
     };
   });
+}
+
+// ---------- The Renewal Hearing ----------
+
+/** A Classic box ({ text, delivery, speakerId }) as Story beats: spoken lines are said, the rest are captions. */
+function beatsOf(boxes, prefix, splitLine) {
+  let count = 0;
+  return boxes.flatMap((box) => splitLine(box.text).map((text) => {
+    count += 1;
+    const id = `${prefix}${count}`;
+    if (box.delivery === "spoken" && box.speakerId) return { id, kind: "line", speaker: box.speakerId, text };
+    if (box.delivery === "stage_direction") return { id, kind: "action", text };
+    return { id, kind: "caption", delivery: box.delivery === "minutes" ? "minutes" : "night_book", text };
+  }));
+}
+
+/**
+ * The Renewal Hearing (the Classic boards' finale, story-mode.json `finale`) as the Saga's last arc: the Board's claims,
+ * each answered by presenting one of the exhibits (a choice: the right exhibit takes the ruling, a wrong one the dry
+ * line and a second try), the contest, the final bout against the finale's Boss profile, then the coda. It opens once
+ * every key arc of the finale's act is complete (the Classic boards called the hearing when that act was filed). Its
+ * lead is the lead of that act's last key arc. Returns null when the data has no finale.
+ */
+export function hearingArc(story, { planned, backdrops, splitLine }) {
+  const finale = story.finale;
+  if (!finale?.claims?.length || !finale.boss) return null;
+  const keyCampaigns = story.campaigns.filter((campaign) => campaign.act === finale.act && campaign.path === "key").sort((a, b) => a.order - b.order);
+  const arcIdOf = (fighterId) => planned.get(fighterId) ?? `arc-${numberOf(fighterId)}`;
+  const lead = keyCampaigns.at(-1).id;
+  const roster = story.campaigns.filter((campaign) => campaign.act === finale.act && campaign.id !== lead).map((campaign) => campaign.id);
+  const exhibits = (story.corkboard ?? []).filter((item) => item.exhibit).sort((a, b) => a.exhibit - b.exhibit);
+  const board = finale.speakerId;
+  const backdrop = backdrops.find((id) => id.includes("hearing")) ?? pick(backdrops, "arc-hearing");
+  const caption = (id, text, delivery = "minutes") => splitLine(text).map((part, index) => ({ id: `${id}${index + 1}`, kind: "caption", delivery, text: part }));
+
+  /** A claim's scenes: the claim, the exhibits to present, the ruling, and a second try after a wrong exhibit. */
+  const claimScenes = (sceneId, claim, cast) => {
+    const ruled = `${sceneId}-ruled`;
+    const again = `${sceneId}-again`;
+    const flag = `arc.hearing-${claim.id}`;
+    // A story choice offers 2 or 3 options: the right exhibit and two others, a different two on the second try, in
+    // exhibit order.
+    const others = exhibits.filter((exhibit) => exhibit.exhibit !== claim.exhibit);
+    const offered = (shift) => exhibits.filter((exhibit) => exhibit.exhibit === claim.exhibit || [0, 1].some((n) => others[(claim.exhibit + shift + n) % others.length] === exhibit));
+    const present = (prompt, beatId, right, wrong, shift) => ({
+      id: beatId, kind: "choice", prompt,
+      options: offered(shift).map((exhibit) => (exhibit.exhibit === claim.exhibit
+        ? { label: exhibit.title, goto: ruled, effects: right }
+        : { label: exhibit.title, goto: wrong })),
+    });
+    return {
+      [sceneId]: { backdrop, cast, legacyIds: [`finale:claim:${claim.id}`], beats: [
+        ...splitLine(claim.claim).map((text, index) => ({ id: `c${index + 1}`, kind: "line", speaker: board, text })),
+        present("Present an exhibit", "present", [{ kind: "flag.set", flag }, { kind: "xp", amount: 3 }], again, 0),
+      ] },
+      [again]: { backdrop, cast, beats: [
+        ...splitLine(finale.dryLine?.line ?? "Not that one.").map((text, index) => ({ id: `d${index + 1}`, kind: "line", speaker: board, text })),
+        present("Present another exhibit", "present-again", [{ kind: "flag.set", flag }, { kind: "xp", amount: 1 }], ruled, 2),
+      ] },
+      [ruled]: { backdrop, cast, beats: [...(claim.extraLine ? beatsOf([claim.extraLine], "x", splitLine) : []), ...caption("r", claim.ruling)] },
+    };
+  };
+  const scene = (beats, cast) => ({ backdrop, cast, beats });
+  const [first, second, third, fourth, fifth] = finale.claims;
+  const fighter = (index) => roster[index % roster.length];
+  const castOf = (opponent) => [{ id: lead, side: "right" }, { id: opponent, side: "left" }];
+
+  const chapters = [
+    { title: "The Claims", claims: [first, second, third], preBoss: null },
+    { title: "The Exhibits", claims: [fourth, fifth].filter(Boolean), preBoss: finale.contest?.line ?? null },
+    { title: "The Final Bout", claims: [], finalBout: true },
+    { title: "Coda", claims: [], coda: true },
+  ].map((plan, index) => {
+    const id = `ch-hearing-${index + 1}`;
+    const tokens = BOARDS[index % BOARDS.length];
+    const key = `run.${id}-key`;
+    const boss = plan.finalBout ? finale.boss.bossProfileId : fighter(index);
+    const cast = castOf(plan.finalBout ? fighter(index) : boss);
+    const stops = ["open", "mid", "pre-boss"];
+    const scenes = {};
+    stops.forEach((stop, at) => {
+      const claim = plan.claims[at];
+      if (claim) Object.assign(scenes, claimScenes(`${id}.${stop}`, claim, cast));
+    });
+    if (plan.preBoss) scenes[`${id}.pre-boss`] = scene(splitLine(plan.preBoss).map((text, at) => ({ id: `p${at + 1}`, kind: "line", speaker: board, text })), cast);
+    if (plan.finalBout) {
+      const ruling = finale.fullRuling ?? {};
+      scenes[`${id}.open`] = scene(caption("e", (ruling.exhibits ?? []).join(" ") || "The exhibits are entered into the record."), cast);
+      scenes[`${id}.mid`] = scene(caption("f", (ruling.findings ?? []).join(" ") || "The Board considers its findings."), cast);
+      scenes[`${id}.pre-boss`] = scene(caption("a", [ruling.admission].flat().filter(Boolean).join(" ") || "The Board calls its last witness."), cast);
+    }
+    if (plan.coda) {
+      const panels = finale.coda ?? [];
+      stops.forEach((stop, at) => { scenes[`${id}.${stop}`] = scene(panels.slice(at, at + (at === 2 ? panels.length : 1)).flatMap((panel, n) => caption(`k${n}-`, panel.line || panel.caption, "night_book")), cast); });
+    }
+    for (const stop of stops) scenes[`${id}.${stop}`] ??= scene(caption("s", "The hearing continues.", "minutes"), cast);
+    scenes[`${id}.vs`] = scene(plan.finalBout ? beatsOf([{ text: finale.contest?.line ?? "The Board rises.", delivery: "spoken", speakerId: board }], "v", splitLine) : caption("v", "The Board calls a witness.", "minutes"), cast);
+    scenes[`${id}.won`] = scene(plan.finalBout ? beatsOf([...(finale.victory ?? []), ...(finale.signature ? [{ text: finale.signature, delivery: "spoken", speakerId: lead }] : [])], "w", splitLine)
+      : plan.coda ? beatsOf(finale.postCredits ?? [], "w", splitLine) : caption("w", "Noted in the Minutes.", "minutes"), cast);
+    scenes[`${id}.lost`] = scene(caption("l", "The Board adjourns. The hearing will sit again.", "minutes"), cast);
+    return {
+      id, title: plan.title, campaign: null, node: null, canonId: `hearing-${index + 1}`, backdrop, cast: [lead, boss],
+      noticeboard: "The Board's noticeboard",
+      tornPage: { id: `torn-${id}`, title: `Draft: the Minutes, page ${index + 1}`, text: "Draft: a page of the Minutes. Somebody has underlined 'renewed' in pencil." },
+      fights: [fighter(index + 1), fighter(index + 2)], elite: plan.finalBout ? fighter(index + 3) : (finale.cameos?.[index] ?? fighter(index + 3)),
+      ...(!plan.finalBout && finale.cameos?.[index] ? { eliteBoss: { bossProfileId: finale.cameos[index], stage: "rival", encounter: null } } : {}),
+      boss, ...(plan.finalBout ? { bossBoss: { bossProfileId: finale.boss.bossProfileId, stage: finale.boss.stage, encounter: finale.boss.encounter } } : {}),
+      bossDifficulty: story.acts.find((act) => act.id === finale.act)?.chapters?.difficulty,
+      objective: tokens.objective, mutations: tokens.mutations,
+      board: {
+        topology: tokens.topology, ring: tokens.ring.map((token) => token.replace("{key}", key)),
+        wings: tokens.wings.map((wing) => ({ ...wing, theme: wing.label.toLowerCase().replace(/^the /, "").replace(/[^a-z]+/g, "-"), tiles: wing.tiles.map((token) => token.replace("{key}", key)) })),
+      },
+      script: scenes, generated: true,
+    };
+  });
+  return {
+    id: "arc-hearing", act: finale.act, difficulty: story.acts.find((act) => act.id === finale.act)?.bouts?.difficulty,
+    file: {
+      id: "arc-hearing", title: "The Renewal Hearing", protagonistId: lead, protagonistTags: [], act: finale.act, cover: "covers/arc-hearing",
+      tease: "The Board is sitting. The license is up for renewal.", introducedIn: null, next: [],
+      opensAfter: { allOf: keyCampaigns.map((campaign) => ({ arcComplete: arcIdOf(campaign.id) })) },
+      chapters: chapters.map((chapter) => chapter.id), keepsake: { offer: 3 }, rewards: { onComplete: GOLD_STARS(10) }, path: "finale",
+    },
+    chapters,
+  };
 }

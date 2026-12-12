@@ -78,7 +78,54 @@
       "difficulty": "master"
     },
     "elite": {
-      "opponentId": "DDB-CHR-CORE-008",
+      "opponentId": "DDB-BPR-CORE-010",
+      "bossProfileId": "DDB-BPR-CORE-010",
+      "stage": "final-boss",
+      "encounter": {
+        "id": "story-vi-warranty-void",
+        "title": "The Warranty Void",
+        "phases": [
+          {
+            "id": "assembly",
+            "name": "Assembly Required",
+            "intents": [
+              {
+                "id": "press",
+                "name": "Pressing",
+                "telegraph": "Winds up."
+              }
+            ]
+          },
+          {
+            "id": "first-visit",
+            "name": "First Visit",
+            "at": {
+              "hpFractionAtMost": 0.6
+            },
+            "intents": [
+              {
+                "id": "press",
+                "name": "Pressing",
+                "telegraph": "Winds up."
+              }
+            ]
+          },
+          {
+            "id": "defect",
+            "name": "A Defect It Did Not Choose",
+            "at": {
+              "hpFractionAtMost": 0.3
+            },
+            "intents": [
+              {
+                "id": "press",
+                "name": "Pressing",
+                "telegraph": "Winds up."
+              }
+            ]
+          }
+        ]
+      },
       "difficultySteps": 1
     },
     "boss": {

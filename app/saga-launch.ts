@@ -8,6 +8,7 @@ import { withEdition } from "./editions";
 import type { EventContext, SavedSession, TableOptions } from "./engine-session";
 import { finishedBout } from "./finished-bouts";
 import { knockoutHp } from "./spare-uniform";
+import { boutSeating, type BossFight } from "./saga-seating.ts";
 import { queueLaunch, savedDuelEvent } from "./launch-queue";
 import { navigate } from "./routing";
 import { sagaNames } from "./saga-assets";
@@ -27,8 +28,14 @@ export const sagaTable = (): TableOptions => withEdition({ tempo: true, location
 /** The engine's bout setup, as far as the launch reads it. */
 export type SagaBout = {
   kind: string; protagonistId: string; opponentId: string; difficulty: string; seed: number; opponentHp: number; chapterId?: string; chapterWon?: boolean;
-  seats: Record<string, unknown>[];
+  seats: Record<string, unknown>[]; bossFight?: BossFight | null;
 };
+
+/** The launch fields that seat a bout: Quick Duel against a fighter, or Boss Blitz against a Boss profile. */
+function seatingRequest(bout: SagaBout) {
+  const { mode, fighters, position, rosters, ...boss } = boutSeating(bout) as ReturnType<typeof boutSeating> & { rosters?: string[][] };
+  return { mode, fighterId: fighters[0], opponentId: mode === "dojo-drama" ? fighters[0] : bout.opponentId, ...(rosters ? { team: rosters[0] } : {}), position: position as never, ...boss } as const;
+}
 
 const BOUT_WORDS: Record<string, string> = { fight: "Fight", elite: "Elite fight", boss: "Boss fight", carbon: "Fight" };
 const signed = (amount: number) => `${amount >= 0 ? "+" : "−"}${Math.abs(amount)}`;
@@ -53,9 +60,9 @@ export function boutContext(env: RunEnv, state: RunState, bout: SagaBout): Event
 /** Sends the bout to the #play mat as the protagonist; `key` names the bout so its result is filed into it once. */
 export function launchSagaBout(bout: SagaBout, key: string, context: EventContext) {
   queueLaunch({
-    mode: "quick-duel", fighterId: bout.protagonistId, opponentId: bout.opponentId, seed: bout.seed, table: sagaTable(),
-    difficulty: bout.difficulty, event: { kind: SAGA_EVENT, id: key, context, ...boutChapter(bout) }, position: { seats: bout.seats as never },
-  });
+    ...seatingRequest(bout), seed: bout.seed, table: sagaTable(),
+    difficulty: bout.difficulty, event: { kind: SAGA_EVENT, id: key, context, ...boutChapter(bout) },
+  } as never);
   navigate({ page: "playtest" });
 }
 
@@ -67,9 +74,9 @@ export function launchSagaBout(bout: SagaBout, key: string, context: EventContex
 export function takeOverSagaBout(bout: SagaBout, key: string, context: EventContext, save: SavedSession) {
   const event = { kind: SAGA_EVENT, id: key, context, ...boutChapter(bout) };
   queueLaunch({
-    mode: "quick-duel", fighterId: bout.protagonistId, opponentId: bout.opponentId, seed: bout.seed, table: sagaTable(),
-    difficulty: bout.difficulty, event, position: { seats: bout.seats as never }, restore: { ...save, setup: { ...save.setup, event } },
-  });
+    ...seatingRequest(bout), seed: bout.seed, table: sagaTable(),
+    difficulty: bout.difficulty, event, restore: { ...save, setup: { ...save.setup, event } },
+  } as never);
   navigate({ page: "playtest" });
 }
 

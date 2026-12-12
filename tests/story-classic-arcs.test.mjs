@@ -14,7 +14,8 @@ const PKG = ENV.pkg;
 const arcOf = (fighterId) => [...PKG.arcs.values()].find((arc) => arc.protagonistId === fighterId);
 
 test("every fighter the Classic boards held has an arc, with every Living Dojo chapter on it", () => {
-  assert.equal(PKG.arcs.size, STORY.campaigns.length);
+  // One arc per fighter, and the Renewal Hearing (tests/story-hearing.test.mjs).
+  assert.equal(PKG.arcs.size, STORY.campaigns.length + 1);
   for (const campaign of STORY.campaigns) {
     const arc = arcOf(campaign.id);
     assert.ok(arc, campaign.id);
