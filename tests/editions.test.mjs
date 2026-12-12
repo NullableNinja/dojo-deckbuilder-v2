@@ -28,17 +28,13 @@ test("no edition switches on a v1.7 module: First Printing is canonical, Second 
   assert.equal(withEdition(base, "second-printing").tempo, true, "other table options are kept");
 });
 
-test("a Second Printing table the engine does not run (the Test Arena variant) plays the canonical First Printing, labelled so", () => {
-  const arena = (table) => ({ mode: "quick-duel", variant: "arena", seed: 9, fighters: ["DDB-CHR-CORE-001", "DDB-CHR-CORE-006"], humanSeats: [], rulesVersion: "test", table, difficulty: "certified" });
-  const play = (table) => {
-    const session = new EngineSession(arena(table));
-    for (let step = 0; step < 60 && session.game.winner === null; step += 1) session.stepBots(50);
-    return { edition: session.setup.edition, log: JSON.stringify(session.game.events.map((event) => [event.type, event.damage ?? null])) };
-  };
-  const second = play(withEdition(base, "second-printing"));
-  const first = play(withEdition(base, "first-printing"));
-  assert.equal(second.edition, "first-printing");
-  assert.equal(second.log, first.log, "no modules ride along with the Second Printing label");
+test("a new setup that asks for the First Printing is refused: its stamp, the Test Arena variant, v1.7 modules (cut-over M12)", () => {
+  const refused = /The First Printing is retired/;
+  assert.throws(() => new EngineSession({ ...setup(withEdition(base, "second-printing")), variant: "arena" }), refused, "the Test Arena variant");
+  assert.throws(() => new EngineSession({ ...setup(withEdition(base, "first-printing")), variant: "arena" }), refused, "the Test Arena variant, no pack");
+  assert.throws(() => new EngineSession({ ...setup(withEdition(base, "first-printing")), edition: "first-printing" }), refused, "a First Printing stamp");
+  assert.throws(() => new EngineSession({ ...setup(withEdition(base, "second-printing")), edition: "first-printing" }), refused, "a First Printing stamp on the pack");
+  assert.throws(() => new EngineSession(setup({ ...base, experiments: { modules: ["status-effects"] } })), refused, "a v1.7 module");
 });
 
 test("a Second Printing table in Tag Team or Free-for-All plays the Second Printing engine, labelled so (cut-over M9)", () => {
@@ -55,10 +51,10 @@ test("a Second Printing table in Tag Team or Free-for-All plays the Second Print
 test("an older module-preview save (full v1.7 module set on its table) keeps its label but is retired: it no longer restores", () => {
   const preview = { ...base, experiments: { modules: [...STANDARD_EXPERIMENTS.modules] } };
   const legacy = { mode: "tag-team", seed: 12, fighters: ["DDB-CHR-CORE-001", "DDB-CHR-CORE-006"], rosters: [["DDB-CHR-CORE-001", "DDB-CHR-CORE-002", "DDB-CHR-CORE-003"], ["DDB-CHR-CORE-006", "DDB-CHR-CORE-007", "DDB-CHR-CORE-008"]], humanSeats: [], rulesVersion: "test", table: preview, difficulty: "certified", edition: "second-printing" };
-  const session = new EngineSession(legacy);
-  for (let step = 0; step < 60 && session.game.winner === null; step += 1) session.stepBots(50);
-  const saved = JSON.parse(JSON.stringify(session.save()));
-  assert.deepEqual(saved.setup.table.experiments.modules, STANDARD_EXPERIMENTS.modules, "the save carries its modules");
+  // No module-preview table can be dealt any more (a new one is refused), so the save is written as it was stored.
+  assert.throws(() => new EngineSession(legacy), /The First Printing is retired/);
+  const saved = { format: 1, setup: legacy, decisions: [] };
+  assert.equal(editionOf(saved.setup), "second-printing", "the save keeps its label");
   // First Printing cards with v1.7 modules: the Second Printing engine never played it, so it is retired (cut-over M12).
   assert.equal(isRetiredSave(saved), true);
   assert.equal(EngineSession.restore(saved), null);

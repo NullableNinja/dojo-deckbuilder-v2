@@ -2,7 +2,7 @@
 //   1. File Tabs: one index tab per effect on the card's inner edge, with stack pips and a countdown (the exact facts).
 //   2. Conditions: each effect owns one region of the card and escalates in stages as it stacks (never copies).
 //   3. Moments: a one-second, prop-specific scene each time an effect lands, stacks, ticks or triggers.
-// Moments replay from the engine's `arena-effect` events (engine/arena-rules.mjs); nothing here decides a rule.
+// Moments replay from the engine's `arena-effect` events (engine/second-printing-game.mjs); nothing here decides a rule.
 import type { CSSProperties, ReactNode } from "react";
 import effectsJson from "../content/experimental/status-effects.json";
 import "./arena-card-fx.css";

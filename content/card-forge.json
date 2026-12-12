@@ -1,5 +1,5 @@
 {
-  "description": "The Card Forge's menu: what a forged card may be, and how its Focus cost is set. A forged card is built from these pieces only, so the engine can play it (engine/custom-cards.mjs). Effects are the exact records printed cards (and, for statuses, the status-effects experiment's cards) already use with no conditions. Cost = power + the kind's baseCost + the zone's cost (Any adds 0.5: printed Any cards cost about that much more) + each effect's weight x amount, rounded up, at most maxCost; printed cards price the same way on average. Status effects need the status layer on the table (the status-effects experiment), which the Forge's test bench turns on. Presentation only, and never read by the engine: `help` (what an effect does, shown before you choose it; status effects use their status summary), `backdrops` (papers behind the art, drawn by the app from its colour tokens) and `stagePresets` (one-tap compositions of the cast and props). `market` is read by the engine when a table places its custom cards in the Market (customCardPlacement \"market\", the Forge Five): copiesEach copies of each card join the Market Deck, openingRow of them are guaranteed in the opening row, and a market table brings at most maxCards. `forgeFive` is read by the app (app/forge-five.ts): the activities whose matches add the player's Forge Five to the Market, and the shared or competitive ones that never do. Each kind and effect also carries `secondPrinting`: the trigger and label a forged card prints in the Second Printing, and the effect-program operation and text each effect compiles to there (engine/custom-cards.mjs customCardProgram; cut-over M7), so a forged card plays the same menu in either printing.",
+  "description": "The Card Forge's menu: what a forged card may be, and how its Focus cost is set. A forged card is built from these pieces only, so the engine can play it (engine/custom-cards.mjs). Cost = power + the kind's baseCost + the zone's cost (Any adds 0.5: printed Any cards cost about that much more) + each effect's weight x amount, rounded up, at most maxCost; printed cards price the same way on average. Each kind and effect carries `secondPrinting`: the trigger, label and timing a forged card prints, and the effect-program operation and text each effect compiles to (engine/custom-cards.mjs customCardProgram), so a forged card runs on the same rules printed cards run on. `status` names an effect's status (the Forge groups status effects; their help is the status summary). Presentation only, and never read by the engine: `help` (what an effect does, shown before you choose it; status effects use their status summary), `backdrops` (papers behind the art, drawn by the app from its colour tokens) and `stagePresets` (one-tap compositions of the cast and props). `market` is read by the engine when a table places its custom cards in the Market (customCardPlacement \"market\", the Forge Five): copiesEach copies of each card join the Market Deck, openingRow of them are guaranteed in the opening row, and a market table brings at most maxCards. `forgeFive` is read by the app (app/forge-five.ts): the activities whose matches add the player's Forge Five to the Market, and the shared or competitive ones that never do.",
   "kinds": {
     "Attack": {
       "stat": "Attack Power",
@@ -7,10 +7,6 @@
       "max": 5,
       "zone": true,
       "baseCost": 1,
-      "trigger": "onHit",
-      "triggerLabel": "ON HIT",
-      "timing": "Turn",
-      "verb": "If this Hits",
       "secondPrinting": {
         "trigger": "onHit",
         "label": "On Hit",
@@ -23,10 +19,6 @@
       "max": 5,
       "zone": true,
       "baseCost": 1,
-      "trigger": "onBlock",
-      "triggerLabel": "IF THIS BLOCKS",
-      "timing": "Reaction",
-      "verb": "If this Blocks",
       "secondPrinting": {
         "trigger": "onBlock",
         "label": "On Block",
@@ -40,10 +32,6 @@
       "zone": false,
       "baseCost": 2,
       "minEffects": 1,
-      "trigger": "onPlay",
-      "triggerLabel": "WHEN PLAYED",
-      "timing": "Turn",
-      "verb": "When you play this",
       "secondPrinting": {
         "trigger": "onPlay",
         "label": "As you play this",
@@ -73,13 +61,6 @@
       "min": 1,
       "max": 2,
       "weight": 1,
-      "text": "draw {n} {cards}",
-      "record": {
-        "target": "self",
-        "duration": "immediate",
-        "effect": "core.draw",
-        "action": "draw"
-      },
       "help": "Take cards from your deck into your hand.",
       "secondPrinting": {
         "op": {
@@ -99,13 +80,6 @@
       "min": 1,
       "max": 2,
       "weight": 0.5,
-      "text": "gain {n} Focus",
-      "record": {
-        "target": "self",
-        "duration": "immediate",
-        "effect": "core.gainFocus",
-        "action": "gainFocus"
-      },
       "help": "Gain Focus to spend this turn on cards and plays.",
       "secondPrinting": {
         "op": {
@@ -125,14 +99,6 @@
       "max": 2,
       "weight": 0.5,
       "negative": true,
-      "text": "the target's next Attack this round gets −{n} Attack Power",
-      "record": {
-        "target": "opponent",
-        "duration": "nextAttack",
-        "resolver": "attack.targetNextAttackPenalty",
-        "effect": "combat.modifyAttackPower",
-        "action": "modifyAttackPower"
-      },
       "help": "Their next Attack this round lands softer, so it is easier to block or survive.",
       "secondPrinting": {
         "op": {
@@ -152,13 +118,6 @@
       "min": 1,
       "max": 2,
       "weight": 1,
-      "text": "deal {n} direct damage to the attacker",
-      "record": {
-        "target": "opponent",
-        "duration": "immediate",
-        "effect": "combat.dealDamage",
-        "action": "dealDamage"
-      },
       "help": "Damage straight to the attacker; Guard and armor do not stop it.",
       "secondPrinting": {
         "op": {
@@ -177,14 +136,6 @@
       "min": 1,
       "max": 2,
       "weight": 0.5,
-      "text": "your next Attack against that attacker this round gets +{n} Attack Power",
-      "record": {
-        "target": "self",
-        "duration": "endOfRound",
-        "resolver": "defense.delayedAttackModifier",
-        "effect": "combat.modifyAttackPower",
-        "action": "modifyAttackPower"
-      },
       "help": "Block, then hit back harder against the same fighter this round.",
       "secondPrinting": {
         "op": {
@@ -204,12 +155,6 @@
       "min": 1,
       "max": 2,
       "weight": 0.5,
-      "text": "your next Attack this turn gets +{n} Attack Power",
-      "record": {
-        "target": "source",
-        "duration": "nextAttack",
-        "action": "modifyAttackPower"
-      },
       "help": "Your next Attack this turn hits harder.",
       "secondPrinting": {
         "op": {
@@ -229,12 +174,6 @@
       "min": 1,
       "max": 2,
       "weight": 0.5,
-      "text": "gain +{n} Speed until end of round",
-      "record": {
-        "target": "self",
-        "duration": "endOfRound",
-        "action": "modifySpeed"
-      },
       "help": "Faster fighters act first in a clash until the round ends.",
       "secondPrinting": {
         "op": {
@@ -256,15 +195,6 @@
       "min": 1,
       "max": 2,
       "weight": 1,
-      "text": "Ink Blot the target ×{n}",
-      "textByKind": {
-        "Kata": "Ink Blot your opponent ×{n}"
-      },
-      "record": {
-        "target": "opponent",
-        "action": "status.apply",
-        "status": "poison"
-      },
       "secondPrinting": {
         "op": {
           "action": "applyStatus",
@@ -284,12 +214,6 @@
       "min": 1,
       "max": 2,
       "weight": 1.5,
-      "text": "Scorch the target ×{n}",
-      "record": {
-        "target": "opponent",
-        "action": "status.apply",
-        "status": "burn"
-      },
       "secondPrinting": {
         "op": {
           "action": "applyStatus",
@@ -310,15 +234,6 @@
       "min": 1,
       "max": 2,
       "weight": 1,
-      "text": "give the target {n} Paper {cuts}",
-      "textByKind": {
-        "Defense": "give the attacker {n} Paper {cuts}"
-      },
-      "record": {
-        "target": "opponent",
-        "action": "status.apply",
-        "status": "papercut"
-      },
       "secondPrinting": {
         "op": {
           "action": "applyStatus",
@@ -339,15 +254,6 @@
       "min": 1,
       "max": 1,
       "weight": 1,
-      "text": "put the target on a Wet Floor",
-      "textByKind": {
-        "Defense": "put the attacker on a Wet Floor"
-      },
-      "record": {
-        "target": "opponent",
-        "action": "status.apply",
-        "status": "wetfloor"
-      },
       "secondPrinting": {
         "op": {
           "action": "applyStatus",
@@ -367,12 +273,6 @@
       "min": 1,
       "max": 2,
       "weight": 1,
-      "text": "Crumple the target ×{n}",
-      "record": {
-        "target": "opponent",
-        "action": "status.apply",
-        "status": "brittle"
-      },
       "secondPrinting": {
         "op": {
           "action": "applyStatus",
@@ -392,12 +292,6 @@
       "min": 1,
       "max": 1,
       "weight": 2,
-      "text": "Laminate the target",
-      "record": {
-        "target": "opponent",
-        "action": "status.apply",
-        "status": "freeze"
-      },
       "secondPrinting": {
         "op": {
           "action": "applyStatus",
@@ -418,12 +312,6 @@
       "min": 1,
       "max": 2,
       "weight": 1,
-      "text": "gain {n} Barrier",
-      "record": {
-        "target": "self",
-        "action": "status.apply",
-        "status": "barrier"
-      },
       "secondPrinting": {
         "op": {
           "action": "applyStatus",
@@ -443,12 +331,6 @@
       "min": 1,
       "max": 1,
       "weight": 1.5,
-      "text": "gain a Rush Order",
-      "record": {
-        "target": "self",
-        "action": "status.apply",
-        "status": "haste"
-      },
       "secondPrinting": {
         "op": {
           "action": "applyStatus",

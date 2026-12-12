@@ -5,7 +5,7 @@
 // slot 1 from the start and more as Clearance Level rewards (content/packs.json `forge-slot`). The binder may hold any
 // number of designs; only the open slots play. Pure, apart from `currentForgeFive`, which reads this device.
 import menuJson from "../content/card-forge.json" with { type: "json" };
-import { customCardProgramProblems, customCardsNeedStatuses, marketRules } from "../engine/custom-cards.mjs";
+import { marketRules } from "../engine/custom-cards.mjs";
 import { careerStore, economy, type CareerState } from "./career.ts";
 import { playsSecondPrintingPack } from "./editions.ts";
 import { activeFive, fiveEntries, entrySpec, readBinderFrom, type Binder } from "./forge-binder.ts";
@@ -15,7 +15,6 @@ import { forgeReadiness } from "./forge-readiness.ts";
 type ForgePolicy = { activities: string[]; excluded: string[] };
 export const FORGE_FIVE_POLICY = (menuJson as unknown as { forgeFive: ForgePolicy }).forgeFive;
 export const FORGE_MARKET = marketRules(menuJson) as { copiesEach: number; openingRow: number; maxCards: number };
-const STATUS_MODULE = "status-effects";
 
 export type ForgeSpec = ReturnType<typeof entrySpec>;
 /** What a match may bring: the specs of the Forge Five in their open slots, and the player's Play switch. */
@@ -57,38 +56,28 @@ export function forgeFiveHand(binder: Binder, slots: ForgeSlots): ForgeFiveHand 
   return { specs: fiveEntries(binder, slots.open).filter((entry) => forgeReadiness(entry.design, entry.uid).ready).map(entrySpec), on: binder.fiveOn };
 }
 
-/** Why the Forge Five sit out a match, or null when they play. */
-export type SitOut = "excluded" | "off" | "empty" | null;
-
 /**
- * The specs a table of this printing can deal: on a Second Printing table (cut-over M7) only those whose every effect
- * has a Second Printing form (all of today's menu); a First Printing table takes them all.
+ * Why the Forge Five sit out a match, or null when they play. "printing": the table is not dealt by the Second Printing
+ * engine, the only one that plays forged cards (as effect programs); every match deals it, so this is a guard only.
  */
-const dealable = (specs: ForgeSpec[], table: { printing?: unknown }, mode: string) =>
-  playsSecondPrintingPack({ table, mode }) ? specs.filter((spec) => !(customCardProgramProblems(menuJson, spec) as string[]).length) : specs;
+export type SitOut = "excluded" | "off" | "empty" | "printing" | null;
 
 export function forgeFiveSitsOut(activity: string, table: { printing?: unknown }, hand: ForgeFiveHand, mode = "quick-duel"): SitOut {
   if (!FORGE_FIVE_POLICY.activities.includes(activity) || FORGE_FIVE_POLICY.excluded.includes(activity)) return "excluded";
   if (!hand.on) return "off";
-  if (!dealable(hand.specs, table, mode).length) return "empty";
+  if (!hand.specs.length) return "empty";
+  if (!playsSecondPrintingPack({ table, mode })) return "printing";
   return null;
 }
 
 /**
- * The table with the Forge Five in its Market: their specs as `customCards`, placed in the Market. A First Printing
- * table also gets the status layer when one of them applies a status (the Second Printing has statuses built in).
- * Unchanged when they sit out (an excluded activity, the switch off, nothing starred). Run it after the printing is
- * decided (app/match-edition.ts): a Second Printing table plays each forged card as its effect program.
+ * The table with the Forge Five in its Market: their specs as `customCards`, placed in the Market. Unchanged when they
+ * sit out (an excluded activity, the switch off, nothing starred, a table the Second Printing does not deal). Run it
+ * after the printing is decided (app/match-edition.ts): the table plays each forged card as its effect program.
  */
-type ForgeTable = { experiments?: { modules: string[]; exclude?: string[] }; printing?: unknown };
 export function withForgeFive<T extends object>(activity: string, table: T, hand: ForgeFiveHand, mode = "quick-duel"): T {
-  const current = table as T & ForgeTable;
-  if (forgeFiveSitsOut(activity, current, hand, mode)) return table;
-  const specs = dealable(hand.specs, current, mode).slice(0, FORGE_MARKET.maxCards);
-  const modules = current.experiments?.modules ?? [];
-  const firstPrinting = !playsSecondPrintingPack({ table: current, mode });
-  const experiments = firstPrinting && fiveNeedsStatuses(specs) && !modules.includes(STATUS_MODULE) ? { experiments: { ...current.experiments, modules: [...modules, STATUS_MODULE] } } : {};
-  return { ...table, customCards: specs, customCardPlacement: "market", ...experiments };
+  if (forgeFiveSitsOut(activity, table as T & { printing?: unknown }, hand, mode)) return table;
+  return { ...table, customCards: hand.specs.slice(0, FORGE_MARKET.maxCards), customCardPlacement: "market" };
 }
 
 /**
@@ -99,9 +88,6 @@ export function withForgeFiveOnMat<T extends object>(table: T, start: { event?: 
   if (start === "resume" || start.event) return table;
   return withForgeFive("play", table, hand, start.mode ?? "quick-duel");
 }
-
-/** Whether these forged cards need the status layer on (one of them applies a status). */
-export const fiveNeedsStatuses = (specs: ForgeSpec[]) => customCardsNeedStatuses(menuJson, specs) as boolean;
 
 /** The Forge Five on this device right now: the binder's open slots and the Play switch. Never throws. */
 export function currentForgeFive(): ForgeFiveHand {

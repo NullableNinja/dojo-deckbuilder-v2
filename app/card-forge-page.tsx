@@ -13,7 +13,7 @@
 // (app/forge-code.ts) and a postcard image (app/forge-postcard.ts). Forged cards are unofficial and for fun.
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import cardsJson from "./data/cards.json";
-import { BINDER_MATCH, blankDesign, cleanDesign, costOf, forPrinting, needsStatuses, reforgeReasons, rulesOf, specOf, type ForgeDesign, type ForgePrinting } from "./card-forge";
+import { BINDER_MATCH, blankDesign, cleanDesign, costOf, rulesOf, specOf, type ForgeDesign } from "./card-forge";
 import { decodeShared } from "./forge-code";
 import { activeFive, binderFileName, clearNotice, exportBinder, fiveEntries, importBinder, importMessage, isPictureRef, MAX_FILE_BYTES, moveFive, pictureRef, removeDesign, restoreDesign, saveDesign, serialLabel, setPicture, swapFive, toggleFive, type Binder, type BinderEntry, type Removal } from "./forge-binder";
 import { binderNow, commitBinder, useForgeBinder } from "./forge-binder-store";
@@ -24,7 +24,6 @@ import { clearDraftFrom, draftOffer, draftRecord, draftWorthKeeping, DRAFT_WRITE
 import { ALL_AUTO, FORGE_STEPS, finishPlan, freshName, newDesign, NO_AUTO, RECIPES, recipeDesign, withChange, type AutoParts, type Destination, type ForgeRecipe, type ForgeStep } from "./forge-flow";
 import { changeList, changeText } from "./forge-changes";
 import { forgeReadiness } from "./forge-readiness";
-import { useMatchEdition } from "./match-edition";
 import { ForgeFiveSwapSheet, ForgeBinderPanel, type BinderFocus } from "./forge-binder-panel";
 import { useCareer } from "./use-career";
 import { saveKey, saveStorage, visitStorage } from "./save-store.ts";
@@ -35,7 +34,6 @@ import { careerStore } from "./career";
 import { readCollection } from "./collection";
 import { matchTable } from "./match-edition";
 import { newSeed } from "./engine-session";
-import { playsSecondPrintingPack } from "./editions";
 import { queueLaunch } from "./launch-queue";
 import { usePaperToast, type ToastInput } from "./paper-toast-context";
 import { navigate, replaceRoute, type SiteRoute } from "./routing";
@@ -95,39 +93,18 @@ function launchForgeMatch(designs: ForgeDesign[], copies: number, fighterId: str
   const opponentId = opponents[Math.floor(Math.random() * opponents.length)].catalogId;
   queueLaunch({
     mode: "quick-duel", fighterId, opponentId, seed: newSeed(), difficulty: "certified",
-    // Dealt in the printing the edition policy names for the Forge (the player's own printing) with the forged cards on
-    // the table; they go into your deck and the opening hand is redealt. On the First Printing a status effect among
-    // them turns on the status layer (the status-effects experiment); the Second Printing has statuses built in and
-    // plays each forged card as its effect program (engine/custom-cards.mjs).
-    table: forgeTestTable(designs, specs),
+    // Dealt in the printing the edition policy names for the Forge (the Second Printing) with the forged cards on the
+    // table, each played as its effect program (engine/custom-cards.mjs); they go into your deck and the opening hand is
+    // redealt.
+    table: forgeTestTable(specs),
     position: { seats: [{ deck: specs.flatMap((spec) => Array.from({ length: copies }, () => spec.catalogId)), redeal: true }] },
     event: { kind: "forge", id: "test" },
   });
   navigate({ page: "playtest" });
 }
 
-/** The test bench's table: the Forge's printing, the forged cards on it, and the First Printing's status layer if needed. */
-function forgeTestTable(designs: ForgeDesign[], specs: ReturnType<typeof specOf>[]) {
-  const table = matchTable("forge", { tempo: true, locations: true, balancedMarket: true, houseRules: [] as string[], customCards: specs });
-  const firstPrinting = !playsSecondPrintingPack({ table: table as { printing?: unknown }, mode: "quick-duel" });
-  return { ...table, ...(firstPrinting && needsStatuses(designs) ? { experiments: { modules: ["status-effects"] } } : {}) };
-}
-
-/**
- * Every binder design forged for this printing (cut-over M7): a First Printing design moves to the Second Printing
- * when its effects map one to one (today, all of them), and is left as it is, to be reforged, otherwise. The same
- * binder when nothing moves.
- */
-function binderFor(binder: Binder, printing: ForgePrinting): { binder: Binder; moved: number } {
-  let moved = 0;
-  const designs = binder.designs.map((entry) => {
-    const design = forPrinting(entry.design, printing);
-    if (design === entry.design) return entry;
-    moved += 1;
-    return { ...entry, design };
-  });
-  return moved ? { binder: { ...binder, designs }, moved } : { binder, moved: 0 };
-}
+/** The test bench's table: the Forge's printing with the forged cards on it. */
+const forgeTestTable = (specs: ReturnType<typeof specOf>[]) => matchTable("forge", { tempo: true, locations: true, balancedMarket: true, houseRules: [] as string[], customCards: specs });
 
 /** The adapter's device or visit store (app/save-store.ts), or null where browser storage is blocked. */
 const storageOf = (kind: "local" | "session") => { const store = kind === "local" ? saveStorage : visitStorage; return store.available ? store : null; };
@@ -280,19 +257,7 @@ export function CardForgePage({ route }: { route: ForgeRoute }) {
   const { pictures, remember } = usePictures([design, desk.original, ...binder.designs.map((entry) => entry.design)]);
   const nameRef = useRef<HTMLInputElement>(null);
   const narrow = useMediaQuery(NARROW_MEDIA);
-  /** The printing the Forge forges for: the one its test bench and the player's own matches deal. */
-  const printing: ForgePrinting = useMatchEdition("forge");
   useMovePicturesOut();
-  // The desk and the binder follow the Forge's printing: each design is forged for it where it maps one to one (the
-  // desk's original too, so moving is not an unsaved change). Moving binder designs is said once, in a toast.
-  useEffect(() => {
-    setDesk((current) => {
-      const design = forPrinting(current.design, printing), original = forPrinting(current.original, printing);
-      return design === current.design && original === current.original ? current : { ...current, design, original };
-    });
-    const { binder: next, moved } = binderFor(binderNow(), printing);
-    if (moved && commitBinder(next).ok && printing === "second-printing") toast({ title: `${moved === 1 ? "Your forged card is" : `Your ${moved} forged cards are`} up to date`, message: "Same menu, same cost: each one's effects are written in the current rules." });
-  }, [printing, desk.design, desk.original, binder]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const taken = namesBesides(binder, openUid);
   const update = (patch: Partial<ForgeDesign>, parts: AutoParts = auto) => setDesk((current) => ({ ...current, design: withChange(current.design, patch, parts, taken) }));
@@ -447,9 +412,7 @@ export function CardForgePage({ route }: { route: ForgeRoute }) {
   };
   const savedEntry = binder.designs.find((entry) => entry.uid === openUid);
   const readiness = forgeReadiness(design, openUid ?? 1);
-  const reforge = printing === "second-printing" ? reforgeReasons(design) : [];
-  const blockedBy = !readiness.ready ? `It can't join your Market yet: ${readiness.reasons[0]}. It saves to My cards.`
-    : reforge.length ? `It needs reforging: swap out ${reforge.join(" and ")}. It saves to My cards.` : null;
+  const blockedBy = !readiness.ready ? `It can't join your Market yet: ${readiness.reasons[0]}. It saves to My cards.` : null;
   const plan = finishPlan({ dest, binder, slots: slots.open, uid: openUid, swapOut, blockedBy });
   const unchanged = Boolean(savedEntry && sameDesign(savedEntry.design, design));
 
@@ -632,8 +595,7 @@ export function CardForgePage({ route }: { route: ForgeRoute }) {
         if (!shownEntry) return <section className="forge-screen" aria-labelledby="forge-missing-title">{back}<h1 id="forge-missing-title">That card is not in My cards</h1><p className="forge-hint">It may have been removed. Your other cards are in My cards.</p><button type="button" className="button ghost" onClick={() => navigate({ page: "forge", screen: "binder" })}>My cards</button></section>;
         const slot = activeFive(binder, slots.open).indexOf(shownEntry.uid);
         const ready = forgeReadiness(shownEntry.design, shownEntry.uid);
-        const unmapped = printing === "second-printing" ? reforgeReasons(shownEntry.design) : [];
-        const sitsOut = !ready.ready ? `It sits out of matches until it is fixed: ${ready.reasons.join(". ")}.` : unmapped.length ? `It needs reforging: swap out ${unmapped.join(" and ")}.` : slot >= 0 && !binder.fiveOn ? "Your Forge Five are switched off on the Play setup, so it sits out until you switch them back on." : null;
+        const sitsOut = !ready.ready ? `It sits out of matches until it is fixed: ${ready.reasons.join(". ")}.` : slot >= 0 && !binder.fiveOn ? "Your Forge Five are switched off on the Play setup, so it sits out until you switch them back on." : null;
         return <ForgeCardScreen entry={shownEntry} pictures={pictures} slot={slot >= 0 ? slot + 1 : null} filled={five.length} sitsOut={sitsOut} fresh={justSaved === shownEntry.uid}
           roster={roster} fighterId={fighterId} onFighter={setFighterId} onPlay={playQuickDuel} onAddToMarket={() => toggleStar(shownEntry)}
           onTest={() => testDesign(shownEntry.design, shownEntry.uid)} onEdit={() => editSaved(shownEntry)} onNew={startNew} onCards={() => navigate({ page: "forge", screen: "binder" })}

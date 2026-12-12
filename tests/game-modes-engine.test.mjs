@@ -2,12 +2,12 @@
 // rulings DDB-RUL-101..115). Fixtures pick cards by canonical properties, not by name.
 import assert from "node:assert/strict";
 import test from "node:test";
-import { loadGameData } from "../engine/rules-loader.mjs";
-import { Game } from "../engine/core.mjs";
+import { loadSecondPrintingGameData } from "../engine/rules-loader.mjs";
+import { SecondPrintingGame } from "../engine/second-printing-game.mjs";
 import { executableModes } from "../engine/modes.mjs";
 import { baselinePolicy } from "../engine/policies.mjs";
 
-const data = await loadGameData();
+const data = await loadSecondPrintingGameData();
 const fighters = data.cards.filter((card) => card.cardType === "Character");
 const roster = (offset) => fighters.slice(offset, offset + 3).map((card) => card.catalogId);
 const permanentEquipment = data.cards.find((card) => ["Gear", "Defense Equipment"].includes(card.subtype) && card.deck !== "Combo Deck");
@@ -23,14 +23,14 @@ test("canonical modes declare which ones the engine can run", () => {
 });
 
 test("player counts are validated against the mode", () => {
-  assert.throws(() => new Game(data, { mode: "quick-duel", players: 3 }), /does not support 3 players/);
-  assert.throws(() => new Game(data, { mode: "standard-clash", players: 7 }), /does not support 7 players/);
-  assert.equal(new Game(data, { mode: "standard-clash", players: 6 }).players.length, 6);
+  assert.throws(() => new SecondPrintingGame(data, { mode: "quick-duel", players: 3 }), /does not support 3 players/);
+  assert.throws(() => new SecondPrintingGame(data, { mode: "standard-clash", players: 7 }), /does not support 7 players/);
+  assert.equal(new SecondPrintingGame(data, { mode: "standard-clash", players: 6 }).players.length, 6);
 });
 
 test("Standard Clash plays to a last-fighter-standing winner with eliminations", () => {
   for (const seed of [3, 11, 27]) {
-    const result = new Game(data, { seed, mode: "standard-clash", players: 4 }).run({ policy: baselinePolicy });
+    const result = new SecondPrintingGame(data, { seed, mode: "standard-clash", players: 4 }).run({ policy: baselinePolicy });
     assert.notEqual(result.winner, null);
     assert.deepEqual(result.invariantFailures, []);
     if (result.reason === "last-fighter-standing") assert.equal(result.events.filter((event) => event.type === "elimination").length, 3);
@@ -38,18 +38,18 @@ test("Standard Clash plays to a last-fighter-standing winner with eliminations",
 });
 
 test("attacks name any legal opposing fighter, never yourself, an eliminated player, or a teammate", () => {
-  const clash = new Game(data, { seed: 5, mode: "standard-clash", players: 3 });
+  const clash = new SecondPrintingGame(data, { seed: 5, mode: "standard-clash", players: 3 });
   const attacker = clash.players[0];
   assert.deepEqual(clash.legalTargets(attacker).map((player) => player.id), [1, 2]);
   clash.players[2].eliminated = true; clash.players[2].hp = 0;
   assert.deepEqual(clash.legalTargets(attacker).map((player) => player.id), [1]);
-  const war = new Game(data, { seed: 5, mode: "tag-team", teams: [[0, 2], [1, 3]] });
+  const war = new SecondPrintingGame(data, { seed: 5, mode: "tag-team", teams: [[0, 2], [1, 3]] });
   assert.deepEqual(war.legalTargets(war.players[0]).map((player) => player.id), [1, 3]);
   assert.equal(war.players[0].team, war.players[2].team);
 });
 
 test("Tag Team: tag once during Initiate, before equipping; Equipment stays with its Character", () => {
-  const game = new Game(data, { seed: 8, mode: "tag-team", rosters: [roster(0), roster(3)] });
+  const game = new SecondPrintingGame(data, { seed: 8, mode: "tag-team", rosters: [roster(0), roster(3)] });
   toInitiate(game);
   const player = game.players[game.activePlayer];
   const gear = instance(game, permanentEquipment);
@@ -69,7 +69,7 @@ test("Tag Team: tag once during Initiate, before equipping; Equipment stays with
 });
 
 test("Tag Team: no tagging after equipping this Initiate", () => {
-  const game = new Game(data, { seed: 9, mode: "tag-team", rosters: [roster(0), roster(3)] });
+  const game = new SecondPrintingGame(data, { seed: 9, mode: "tag-team", rosters: [roster(0), roster(3)] });
   toInitiate(game);
   const player = game.players[game.activePlayer];
   player.equippedThisInitiate = true;
@@ -77,7 +77,7 @@ test("Tag Team: no tagging after equipping this Initiate", () => {
 });
 
 test("Belt stat rewards belong to the player and follow every active fighter", () => {
-  const game = new Game(data, { seed: 10, mode: "tag-team", rosters: [roster(0), roster(3)] });
+  const game = new SecondPrintingGame(data, { seed: 10, mode: "tag-team", rosters: [roster(0), roster(3)] });
   const player = game.players[0];
   const baseAtk = player.atk; const benchAtk = player.roster[1].atkBase;
   const orange = data.definition.progression.belts.findIndex((belt) => belt.reward?.stat === "ATK");
@@ -92,7 +92,7 @@ test("Belt stat rewards belong to the player and follow every active fighter", (
 });
 
 test("Knockout procedure: +2 XP to the responsible player, Equipment discarded, owner's replacement, then elimination", () => {
-  const game = new Game(data, { seed: 12, mode: "tag-team", rosters: [roster(0), roster(3)] });
+  const game = new SecondPrintingGame(data, { seed: 12, mode: "tag-team", rosters: [roster(0), roster(3)] });
   const [attacker, victim] = game.players;
   const gear = instance(game, permanentEquipment);
   victim.equipment.push(gear); victim.played.push(gear);
@@ -111,7 +111,7 @@ test("Knockout procedure: +2 XP to the responsible player, Equipment discarded, 
 });
 
 test("a Location KO awards no KO XP", () => {
-  const game = new Game(data, { seed: 13, mode: "standard-clash", players: 3 });
+  const game = new SecondPrintingGame(data, { seed: 13, mode: "standard-clash", players: 3 });
   const xp = game.players.map((player) => player.xp);
   game.players[1].hp = 0; game.players[1].lastDamagedBy = null;
   game.checkWinner();
@@ -121,7 +121,7 @@ test("a Location KO awards no KO XP", () => {
 
 test("Black Belt Victory ends Standard Clash and Tag Team but never Quick Duel", () => {
   for (const mode of ["standard-clash", "tag-team"]) {
-    const game = new Game(data, { seed: 14, mode, players: 2 });
+    const game = new SecondPrintingGame(data, { seed: 14, mode, players: 2 });
     const player = game.players[0];
     const black = data.definition.progression.belts.length - 1;
     player.beltIndex = black - 1; player.xp = 99;
@@ -130,7 +130,7 @@ test("Black Belt Victory ends Standard Clash and Tag Team but never Quick Duel",
     assert.equal(game.winner, 0);
     assert.equal(game.reason, "black-belt");
   }
-  const duel = new Game(data, { seed: 14 });
+  const duel = new SecondPrintingGame(data, { seed: 14 });
   const player = duel.players[0];
   player.beltIndex = data.definition.progression.belts.length - 2; player.xp = 99;
   duel.canPromote = () => true; duel.phase = "Ascend";
@@ -139,16 +139,16 @@ test("Black Belt Victory ends Standard Clash and Tag Team but never Quick Duel",
 });
 
 test("2v2 Dojo War: one team survives, victory is shared", () => {
-  const result = new Game(data, { seed: 21, mode: "tag-team", teams: [[0, 2], [1, 3]] }).run({ policy: baselinePolicy });
+  const result = new SecondPrintingGame(data, { seed: 21, mode: "tag-team", teams: [[0, 2], [1, 3]] }).run({ policy: baselinePolicy });
   assert.deepEqual(result.invariantFailures, []);
-  const game = new Game(data, { seed: 21, mode: "tag-team", teams: [[0, 2], [1, 3]] });
+  const game = new SecondPrintingGame(data, { seed: 21, mode: "tag-team", teams: [[0, 2], [1, 3]] });
   const final = game.run({ policy: baselinePolicy });
   assert.equal(final.winner, result.winner);
   assert.ok([0, 1].includes(game.winningTeam));
 });
 
 test("round cap ranks by conscious fighters, then total HP (DDB-RUL-102)", () => {
-  const game = new Game(data, { seed: 30, mode: "tag-team", players: 2 });
+  const game = new SecondPrintingGame(data, { seed: 30, mode: "tag-team", players: 2 });
   const [left, right] = game.players;
   right.roster[1].knockedOut = true; right.roster[1].hp = 0;
   assert.equal(game.rankByTiebreakers([left, right]).id, left.id);
@@ -157,10 +157,10 @@ test("round cap ranks by conscious fighters, then total HP (DDB-RUL-102)", () =>
 });
 
 test("Speed ties pass the referee marker in every mode, Quick Duel included (DDB-RUL-112)", () => {
-  const clash = new Game(data, { seed: 31, mode: "standard-clash", players: 3 });
+  const clash = new SecondPrintingGame(data, { seed: 31, mode: "standard-clash", players: 3 });
   clash.referee = 2;
   assert.deepEqual(clash.players.map((player) => clash.seatTiebreak(player)), [1, 2, 0]);
-  const duel = new Game(data, { seed: 31 });
+  const duel = new SecondPrintingGame(data, { seed: 31 });
   duel.referee = 1;
   assert.deepEqual(duel.players.map((player) => duel.seatTiebreak(player)), [1, 0]);
 });
