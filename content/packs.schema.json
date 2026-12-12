@@ -369,6 +369,17 @@
             "punchCard": { "type": "object", "additionalProperties": false, "properties": { "label": { "type": "string" }, "merit": { "type": "integer", "minimum": 0 }, "booster-ticket": { "type": "integer", "minimum": 0 }, "ticket-stub": { "type": "integer", "minimum": 0 } } }
           }
         },
+        "orientation": {
+          "type": "object",
+          "description": "Orientation Day's one-time welcome bonus, paid once per career as receiptId when the guided match is finished (app/match-kind-filers.ts, through grantRewards).",
+          "required": ["summary", "receiptId", "welcomeMerit"],
+          "additionalProperties": false,
+          "properties": {
+            "summary": { "type": "string" },
+            "receiptId": { "type": "string" },
+            "welcomeMerit": { "type": "integer", "minimum": 0 }
+          }
+        },
         "weeklyBoss": {
           "type": "object",
           "description": "The Quarterly Review's weekly damage milestones (engine/collection.mjs applyWeeklyBoss).",
