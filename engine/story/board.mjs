@@ -42,6 +42,22 @@ export function gateOpen(env, state) {
   return state.lapsDone + 1 >= laps.max || conditionMet(laps.gateOpens, runFacts(env, state));
 }
 
+/** The laps the gate waits for: the `lapsDone` its condition asks (read from the data), or every lap but the last. */
+function lapsForGate(laps) {
+  const asked = (condition) => (condition ? Math.max(condition.lapsDone ?? 0, ...(condition.allOf ?? []).map(asked)) : 0);
+  return asked(laps.gateOpens) || laps.max - 1;
+}
+
+/** The gate in words: open, or what it still waits for. */
+export const gateText = (env, state) => {
+  const chapter = env.pkg.chapters.get(state.chapterId);
+  if (gateOpen(env, state)) return "Gate open: the boss is waiting.";
+  const stopsLeft = (chapter.storyStops ?? []).filter((stop) => !state.seenScenes.includes(stop.scene)).length;
+  const lapsLeft = Math.max(0, lapsForGate({ ...env.pkg.rules.laps, ...chapter.laps }) - state.lapsDone);
+  const parts = [stopsLeft ? `${stopsLeft} story stop${stopsLeft === 1 ? "" : "s"}` : "", lapsLeft ? `${lapsLeft} lap${lapsLeft === 1 ? "" : "s"}` : ""].filter(Boolean);
+  return `Gate closed: ${parts.join(" and ") || "almost there"} to go.`;
+};
+
 /** The story stop on a space, when it is one: its scene and the lap it opens on. */
 export function storyStopAt(env, state, id) {
   const tile = tileOf(env, state, id);

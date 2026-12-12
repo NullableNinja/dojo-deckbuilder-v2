@@ -1,11 +1,11 @@
 // Story Mode v2 art lookup (framework §2.6): fighters' names and sprites, scene backdrops and chapter title art, each with
 // a placeholder when the art is missing, so every screen works with no story art at all. Presentation only.
 import cardsJson from "./data/cards.json";
-import { fighterIllustrationUrl, type ArtCard } from "./card-art";
+import { artistUrl, fighterIllustrationUrl, type ArtCard } from "./card-art";
 import { resolveSprite, type PoseId, type ResolvedSprite } from "./fighter-sprites";
 import type { Names } from "./saga-view.ts";
 
-type CatalogCard = ArtCard & { cardType?: string };
+type CatalogCard = ArtCard & { cardType?: string; subtype?: string | null; fpCost?: number | null; focusValue?: number | null; zone?: string | null; timing?: string | null; rulesText?: string | null; flavorText?: string | null; stats?: Record<string, unknown> | null };
 const CARDS = new Map((cardsJson as unknown as { cards: CatalogCard[] }).cards.map((card) => [card.catalogId, card]));
 const BACKDROPS = import.meta.glob<string>("./assets/locations/backdrops/*.webp", { eager: true, query: "?url&no-inline", import: "default" });
 const CHAPTER_ART = import.meta.glob<string>("./assets/story/campaigns/*/*.webp", { eager: true, query: "?url&no-inline", import: "default" });
@@ -43,3 +43,28 @@ export const sagaChapterArt = (id: string | null | undefined) => (id ? CHAPTER_A
 
 /** A location id as words, for a placeholder or a caption ("first-aid-classroom" → "First aid classroom"). */
 export const sagaPlaceName = (id: string) => id.replace(/-/g, " ").replace(/^./, (letter) => letter.toUpperCase());
+
+/** A card's printed picture (the First Printing card image), or undefined for the paper stand-in. */
+export const sagaCardArt = (id: string): string | undefined => {
+  const card = sagaCard(id);
+  return card ? artistUrl(card) : undefined;
+};
+
+export type SagaCardFacts = { id: string; name: string; typeLine: string; stats: { label: string; value: string }[]; rules: string | null; flavor: string | null };
+
+/** What a card says, as text: its type line, cost, Focus, zone and timing, rules text and flavour (from the catalog). */
+export function sagaCardFacts(id: string): SagaCardFacts {
+  const card = sagaCard(id);
+  if (!card) return { id, name: sagaNames.card(id), typeLine: "Card", stats: [], rules: null, flavor: null };
+  const given = (value: unknown) => value != null && value !== "" && value !== "—";
+  const fighter = card.cardType === "Character" && card.stats ? Object.entries(card.stats).filter(([, value]) => given(value)).map(([label, value]) => ({ label: label.replace(/^Starting /, ""), value: String(value) })) : [];
+  const stats = [
+    ...fighter,
+    given(card.fpCost) ? { label: "Cost", value: `${card.fpCost} FP` } : null,
+    given(card.focusValue) ? { label: "Focus", value: String(card.focusValue) } : null,
+    given(card.zone) ? { label: "Zone", value: String(card.zone) } : null,
+    given(card.timing) && !fighter.length ? { label: "Timing", value: String(card.timing) } : null,
+  ].filter(Boolean) as { label: string; value: string }[];
+  const typeLine = [card.cardType, card.subtype && card.subtype !== card.cardType ? card.subtype : null].filter(Boolean).join(" · ") || "Card";
+  return { id, name: card.name, typeLine, stats, rules: card.rulesText?.trim() || null, flavor: card.flavorText?.trim() || null };
+}

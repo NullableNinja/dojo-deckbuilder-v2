@@ -121,6 +121,55 @@ export function optionView(option: Option, names?: Names) {
   return { label, text: option.text ?? null, costs, gains, gamble, walkAway: Boolean(option.walkAway), nothing: !costs.length && !gains.length && !gamble.length };
 }
 
+// ---------- A space's info sheet (the engine's spaceInfo, in words) ----------
+
+export type SpaceInfo = { id: string; kind: string; lap?: boolean; label: string | null; wing: string | null; land: any; extra: Effect[]; pass: Effect[]; passDeals: boolean; exact: Effect[]; objective: boolean; visited: number; passed: number; here: boolean };
+export type SpaceRow = { heading: string; lines: string[] };
+
+const BOUT_KIND_WORDS: Record<string, string> = { fight: "a fight", elite: "an elite fight", boss: "the boss fight" };
+const listWords = (effects: Effect[], names?: Names) => effects.map((effect) => effectWords(effect, names)).filter(Boolean) as string[];
+
+/** What landing on the space does now, in a line or two. */
+function landingLines(land: any, names?: Names): string[] {
+  switch (land?.does) {
+    case "bout": return [`Starts ${BOUT_KIND_WORDS[land.boutKind] ?? "a fight"}${land.opponentId && names ? ` against ${names.fighter(land.opponentId)}` : ""}.`];
+    case "event": return [land.closed ? "Closed this lap." : "Deals an event card."];
+    case "scene": return ["The story plays here: the peg stops, the scene plays, the move carries on."];
+    case "gateClosed": return [land.gate ?? "Gate closed.", land.effects ? `Meanwhile: ${listWords(land.effects, names).join(", ")}.` : "Meanwhile it deals an event card."];
+    case "shop": return [`Buy with Receipts: cards ${land.prices.card}, a Desk Item ${land.prices.deskItem}, a meal ${land.prices.heal} (heals ${land.prices.healAmount}), shred ${land.prices.remove}, copy ${land.prices.copy}${land.discount ? ` (${land.discount} off each)` : ""}.`];
+    case "pick": return [`Take one: a card, a Desk Item or ${listWords(land.effects, names).join(", ")}.`];
+    case "choice": return [
+      ...(land.spent ? ["No fights left on the docket: a training spar instead."] : []),
+      `${land.title}${land.exit ? " (to the far wing)" : ""}, pick one:`,
+      ...(land.options ?? []).map((option: Option) => {
+        const view = optionView(option, names);
+        const terms = [...view.costs, ...view.gains].filter((term) => term !== view.label);
+        return terms.length ? `${view.label}: ${terms.join(", ")}.` : `${view.label}.`;
+      }),
+    ];
+    case "effects": {
+      const words = listWords(land.effects ?? [], names);
+      if (land.closed) return ["Closed this lap.", ...words];
+      return words.length ? [words.join(", ") + "."] : ["Nothing."];
+    }
+    default: return [];
+  }
+}
+
+/** The rows a space's info sheet prints: what it is, landing, passing, an exact landing, the goal, the record. */
+export function spaceRows(info: SpaceInfo, names?: Names, wingLabel?: string | null): SpaceRow[] {
+  const rows: SpaceRow[] = [];
+  const kindLine = info.kind === "story" && info.land?.opensOnLap > 1 && info.land?.does !== "scene" && !info.land?.seen ? [`Opens on lap ${info.land.opensOnLap}.`] : [];
+  rows.push({ heading: "Land here", lines: [...landingLines(info.land, names), ...kindLine, ...(info.extra.length ? [`Also: ${listWords(info.extra, names).join(", ")}.`] : [])] });
+  const passing = [...(info.lap ? ["starts a new lap and pays the lap bonus (twice on an exact landing)"] : []), ...listWords(info.pass, names), ...(info.passDeals ? ["deals an event card"] : [])];
+  if (passing.length) rows.push({ heading: "Pass by", lines: [`${passing.join(", ").replace(/^./, (letter) => letter.toUpperCase())}.`] });
+  if (info.exact.length) rows.push({ heading: "Exact landing", lines: [`${listWords(info.exact, names).join(", ")}.`] });
+  if (info.objective) rows.push({ heading: "Goal", lines: ["Landing here counts toward the board goal."] });
+  rows.push({ heading: "So far", lines: [info.here ? "The peg is here." : info.visited ? `Landed ${info.visited === 1 ? "once" : `${info.visited} times`}.` : info.passed ? `Passed ${info.passed === 1 ? "once" : `${info.passed} times`}.` : "Not reached yet."] });
+  if (wingLabel) rows[0].lines.unshift(`In the ${wingLabel}.`);
+  return rows;
+}
+
 // ---------- What the engine is waiting on ----------
 
 export type Decision =
@@ -312,6 +361,30 @@ export function levelUpPreviews(env: RunEnv, state: RunState, options: { option:
 }
 
 export type BoutPay = { fight: string; watch: string; quick: string | null };
+
+/** What a win hands over, by name (the engine's winPreview): "Laminated Badge, Stapler Nunchaku or Overtime (rare perk)". */
+export function namedPrizes(env: RunEnv, named: { deskItems: string[]; perks: string[]; cards: string[] } | null | undefined, names: Names): string | null {
+  if (!named) return null;
+  const items = [
+    ...named.deskItems.map((id) => env.pkg.deskItems.get(id)?.name ?? id),
+    ...named.perks.map((id) => `${env.pkg.perks.get(id)?.name ?? id} (rare perk)`),
+    ...named.cards.map((id) => names.card(id)),
+  ];
+  if (!items.length) return null;
+  return items.length === 1 ? items[0] : `${items.slice(0, -1).join(", ")} or ${items.at(-1)}`;
+}
+
+/** The starter deck every chapter of an arc begins with (the catalog the run deals from). */
+export const starterDeckOf = (env: RunEnv): string[] => (env.catalog as { starterDeck?: string[] } | null)?.starterDeck ?? [];
+
+/** A deck as rows of a card and its copies, the rarest first (the cards that make this deck itself before the basics). */
+export function deckRows(deck: string[], added: string[] = []): { cardId: string; copies: number; added: boolean }[] {
+  const counts = new Map<string, number>();
+  for (const id of deck) counts.set(id, (counts.get(id) ?? 0) + 1);
+  const extra = new Set(added);
+  return [...counts].map(([cardId, copies]) => ({ cardId, copies, added: extra.has(cardId) }))
+    .sort((a, b) => Number(b.added) - Number(a.added) || a.copies - b.copies || a.cardId.localeCompare(b.cardId));
+}
 
 /**
  * What each way into a bout pays, printed on its button before you choose (SM2-128): the engine's prizes for the bout
