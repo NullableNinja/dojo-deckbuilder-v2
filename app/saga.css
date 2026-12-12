@@ -408,8 +408,14 @@
 .saga-odds-line b { color: var(--pf-brass-text); font: 900 16px/1 var(--pf-mono); }
 .saga-sheet-actions.is-ways { grid-template-columns: 1fr 1fr; }
 .saga-sheet-actions.is-ways > :first-child { grid-column: 1 / -1; }
+/* The three ways in stay on screen while the fighters, scene and decks scroll under them (mobile audit story-4). */
+.saga-sheet-paper > .saga-sheet-actions.is-ways {
+  position: sticky; bottom: calc(-16px - env(safe-area-inset-bottom)); z-index: 1;
+  margin: 0 -16px calc(-16px - env(safe-area-inset-bottom)); padding: 10px 16px calc(16px + env(safe-area-inset-bottom));
+  background: var(--pf-surface-raised); border-top: 1.5px solid var(--pf-line-strong);
+}
 .saga-way { display: grid; align-content: center; justify-items: center; gap: 3px; min-height: 52px; padding: 6px 8px; }
-.saga-way small { font: 700 11px/1.25 var(--pf-sans) !important; letter-spacing: 0; text-transform: none; opacity: .92; }
+.saga-way small { font: 700 12px/1.25 var(--pf-sans) !important; letter-spacing: 0; text-transform: none; opacity: .92; }
 .saga-primary.saga-way small { font-size: 12px !important; }
 .saga-ghost.saga-way:disabled { opacity: .62; }
 
