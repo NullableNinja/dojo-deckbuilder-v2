@@ -16,7 +16,7 @@ const SETTINGS_TABS: PageTab<SettingsTab>[] = [
   { id: "you", label: "You", hint: "Name, avatar, record" },
   { id: "look", label: "Look", hint: "Cards, colour, light" },
   { id: "play", label: "Play", hint: "Printing, motion, sound, tours" },
-  { id: "save", label: "Your saves", hint: "Protect, back up, move" },
+  { id: "save", label: "Your saves", hint: "Back up, move" },
 ];
 /** A Settings tab named in the address, or nothing when the address names none (or one that is not a tab). */
 export const settingsTabOf = (named: string | undefined): SettingsTab | undefined => SETTINGS_TABS.find((entry) => entry.id === named)?.id;

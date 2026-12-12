@@ -59,9 +59,7 @@ import { COLOPHON, SHELL_RAIL_QUERY, pageLabel, type Place } from "./site-naviga
 import { Desk, type DeskLive } from "./desk";
 import { applyThemeToDocument, presentationOf, readUserPreferences, readUserProfileText, resolveTheme, saveThemeChoice, storedThemeChoice, updateUserPreferences, watchThemeChoice, watchUserProfile, type AccentKey, type AvatarKey, type PresentationPreferences, type ThemeChoice } from "./user-preferences";
 import { useMediaQuery } from "./use-media-query";
-import { saveStorage, visitStorage } from "./save-store.ts";
-import { restoredOnStart } from "./save-startup.ts";
-import { findLegacySave } from "./save-rescue.ts";
+import { saveStorage } from "./save-store.ts";
 import { readSavedMatch } from "./saved-match.ts";
 import { AUTO_FINISHED_EVENT, LIVE_BOUT_EVENT } from "./auto-finished.ts";
 import { startCloud } from "./cloud-runtime.ts";
@@ -277,7 +275,7 @@ const GOLDEN_RULE = ruleChapters.flatMap((chapter) => [...chapter.intro, ...chap
 /**
  * The profile as stored now, re-read whenever it changes (this tab's choices, a cloud merge, another tab). The shell
  * keeps no copy of its own: a copy read at page load and written back later undid every choice filed since
- * (decision 292). Choices are filed with `updateUserPreferences`, one field at a time, and show from here.
+ * (decision 295). Choices are filed with `updateUserPreferences`, one field at a time, and show from here.
  */
 function useStoredProfile() {
   const text = useSyncExternalStore(watchUserProfile, readUserProfileText, readUserProfileText);
@@ -584,8 +582,8 @@ const samePage = (page: SitePage) => (page === "save" ? "settings" : page);
 /** "Install the app" on the Field Agent ID card: the browser's prompt where there is one, the Home Screen steps on iOS. */
 function InstallAppRow() {
   const offer = useInstallOffer();
-  if (offer === "prompt") return <button type="button" className="agent-card-link" onClick={() => { void promptInstall(); }}>Install the app <small>Keeps your save safer on this device</small> <span aria-hidden="true">↓</span></button>;
-  if (offer === "ios") return <p className="agent-card-note">Install the app: tap Share, then <b>Add to Home Screen</b>. It keeps your save safer on this device.</p>;
+  if (offer === "prompt") return <button type="button" className="agent-card-link" onClick={() => { void promptInstall(); }}>Install the app <small>Its own icon and window</small> <span aria-hidden="true">↓</span></button>;
+  if (offer === "ios") return <p className="agent-card-note">Install the app: tap Share, then <b>Add to Home Screen</b>.</p>;
   return null;
 }
 
@@ -602,11 +600,10 @@ function deskReturnTarget(opener: HTMLElement | null): HTMLElement | null {
 
 export default function CompanionApp() {
   const [route, setRoute] = useState<SiteRoute>(() => publicRoute(readRoute()));
-  // A quiet daily backup of everything this browser keeps (app/profile-bundle.ts), once the site is idle.
+  // A Story Mode run is waiting (Home's Continue): once the site is idle, fetch its screens, so the board opens at
+  // once (SM2-009).
   useEffect(() => {
     const run = () => {
-      import("./profile-bundle").then((module) => module.dailyBackup()).catch(() => undefined);
-      // A Story Mode run is waiting (Home's Continue): fetch its screens now, so the board opens at once (SM2-009).
       if (/"run":\{/.test(saveStorage.getItem(SAGA_SAVE_KEY) ?? "")) import("./saga-home").catch(() => undefined);
     };
     const idle = (window as Window & { requestIdleCallback?: (callback: () => void) => number }).requestIdleCallback;
@@ -657,14 +654,8 @@ export default function CompanionApp() {
   // Booster Tickets waiting are lasting state, not an event (docs/design/pages/design.md, B10): no toast over the first
   // screen. The Field Agent badge carries a dot, the ID card says how many, and Home shows the note.
   const ticketsWaiting = careerSummary?.tickets ?? 0;
-  // Saves (app/save-startup.ts): say when the device copy brought a cleared save back, point once per visit to an
-  // older save from before the Dec 3 update, and start cloud sync (inert unless this build has sign-in settings).
+  // Start cloud sync (inert unless this build has sign-in settings) and say once that the card faces changed.
   useEffect(() => {
-    if (restoredOnStart().length) pushToast({ kind: "stamp", eyebrow: "Your saves", title: "Your save was restored", message: "This browser had cleared it. The copy kept on this device brought it back.", duration: 7000 });
-    else if (findLegacySave(saveStorage) && !visitStorage.getItem("dojo-deckbuilder-v2:save-rescue-toast")) {
-      try { visitStorage.setItem("dojo-deckbuilder-v2:save-rescue-toast", "1"); } catch { /* storage blocked */ }
-      pushToast({ kind: "note", eyebrow: "Your saves", title: "We found an older save", message: "From before the December 3 update. Nothing changes unless you say so.", action: { label: "Review", onAct: () => navigate({ page: "save" }) }, duration: 9000 });
-    }
     startCloud(pushToast);
     // The shape-language card face became standard (docs/card-faces-plan.md, 4.3): once, point players who had the
     // old face to it. Settings keeps the way back; the toast is never the only route.
@@ -738,7 +729,7 @@ export default function CompanionApp() {
 
   useEffect(() => { applyThemeToDocument(theme); }, [theme]);
 
-  // Effects only paint the stored choices; a choice is filed by its handler, never from an effect (decision 292).
+  // Effects only paint the stored choices; a choice is filed by its handler, never from an effect (decision 295).
   useEffect(() => { document.documentElement.dataset.accent = accent; }, [accent]);
 
   useEffect(() => {
@@ -866,7 +857,7 @@ export default function CompanionApp() {
   return <ToastContext.Provider value={pushToast}><div className={`site-frame${shellMatch ? " site-frame--match" : ""}`}>
     <ShellTop route={route} match={shellMatch} deskOpen={deskOpen} brand={<BrandMark />} onNavigate={goRoute} onDesk={toggleDesk} onSearch={openDeskSearch}
       badge={<div className="agent-badge-wrap"><AgentBadge ref={userMenuButtonRef} name={agent.displayName} avatarSrc={AVATAR_IMAGES[avatar]} pictureSrc={pictureSrc} level={careerSummary?.level ?? null} ticketsWaiting={ticketsWaiting} open={userMenuOpen} controls="agent-card" onToggle={() => (userMenuOpen ? closeCard() : openCard("front"))} />
-        <AgentCard open={userMenuOpen} variant={CARD_VARIANT} title={wornTitle} founderTitle={wornNow.title === "title:founder"} founderFrame={wornNow.matFrame === "mat-frame:founder"} agent={agent} avatarSrc={AVATAR_IMAGES[avatar]} pictureSrc={pictureSrc} summary={careerSummary} career={careerNow.state ?? null} packsOpen={packsLockedAt() === null}
+        <AgentCard open={userMenuOpen} variant={CARD_VARIANT} title={wornTitle} founderTitle={wornNow.title === "title:founder"} founderFrame={wornNow.matFrame === "mat-frame:founder"} onWardrobe={hidden(modeAccessNow.forMode("collection")) ? undefined : () => goRoute({ page: "collection", tab: "wardrobe" })} agent={agent} avatarSrc={AVATAR_IMAGES[avatar]} pictureSrc={pictureSrc} summary={careerSummary} career={careerNow.state ?? null} packsOpen={packsLockedAt() === null}
           account={cardAccount} cloudState={cloud.state} lastSynced={cloud.lastSynced ? new Date(cloud.lastSynced).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }) : null}
           themeChoice={themeChoice} onThemeChoice={chooseTheme} onClose={closeCard}
           onSettings={() => goTo("settings")} onPacks={() => goTo("collection")} onSaves={() => goTo("save")}

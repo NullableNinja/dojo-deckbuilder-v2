@@ -5,12 +5,12 @@
 // try/catch. What the adapter adds:
 //   - one place to change where records live (a native store in an Android app later: `setSaveBackend`),
 //   - a change time per synced record (`save-stamps`), which the "newest copy wins" rule and cloud sync read,
-//   - change notices, which the device mirror and cloud sync listen to,
+//   - change notices, which cloud sync listens to,
 //   - ordered migrations that run before any page reads (`runSaveMigrations`).
 //
 // A few modules still write browser storage directly (Story Mode and the Forge, owned elsewhere). Their records carry
 // no change time and send no notice by themselves, so `noticeOutsideWrites` compares every synced record with the
-// fingerprint the adapter last saw and treats a difference as a change made now. The mirror and cloud sync call it
+// fingerprint the adapter last saw and treats a difference as a change made now. Startup and cloud sync call it
 // before they read, so newer Story Mode progress is never treated as older than a cloud copy.
 //
 // Framework-free and synchronous, like the browser storage it wraps. Blocked storage behaves like the browser:
@@ -171,7 +171,7 @@ function areaStorage(area: SaveArea): SaveStorage {
       const target = required();
       // Writing the text a record already holds is not a change: it keeps the change time of the last real one, so an
       // older choice written again (a page saving what it loaded) never reads as newer than a choice made on another
-      // device (decision 292).
+      // device (decision 295).
       const unchanged = target.getItem(key) === value;
       // Call the method on the store itself: the live mat's effects watch `localStorage.setItem` for the match record.
       target.setItem(key, value);
@@ -213,7 +213,7 @@ export function exportableRecords(storage: Pick<StorageBackend, "key" | "length"
 }
 
 /**
- * Write a set of records with the change times they carry (a cloud merge, a mirror restore) instead of "now". A null
+ * Write a set of records with the change times they carry (a cloud merge) instead of "now". A null
  * value removes the record. Returns the names written. Change notices go out as for any write.
  */
 export function applyRecords(records: Record<string, string | null>, stamps: SaveStamps = {}) {
