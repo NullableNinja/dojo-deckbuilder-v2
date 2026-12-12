@@ -16,7 +16,7 @@ const currentPack = { cards: read("cards.json").cards, programs: read("effects.j
 // Fixed examples test interpreter behavior as the live card designs are rewritten.
 // Current-pack coverage is checked below; rewritten cards also get their own trials.
 const frozenPack = JSON.parse(readFileSync(new URL("./fixtures/second-printing-programs-2026-12-05.json", import.meta.url), "utf8"));
-const rewrittenIds = new Set(JSON.parse(readFileSync(new URL("../redesign/shared-effects/cards.json", import.meta.url), "utf8")).filter(card => !card.starterCopies).map(card => card.catalogId));
+const rewrittenIds = new Set(JSON.parse(readFileSync(new URL("../content/editions/second-printing/source/shared-effects-cards.json", import.meta.url), "utf8")).filter(card => !card.starterCopies).map(card => card.catalogId));
 const frozenCards = new Map(frozenPack.cards.map(card => [card.catalogId, card]));
 const pack = { ...currentPack,
   cards: currentPack.cards.map(card => rewrittenIds.has(card.catalogId) ? frozenCards.get(card.catalogId) : card),

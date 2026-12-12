@@ -2,7 +2,7 @@
 
 Status: **draft, for testing in the Test Arena (`#arena`)**. None of this is in the printed rules or normal play.
 All thirteen effects (and the Reimburse keyword) are built and playable in the arena (`engine/arena-rules.mjs`, data in
-`content/experimental/status-effects.json`). Revised for the **v1.7 audit** (`docs/v1.7-audit-response.md`): the balance
+`content/experimental/status-effects.json`). Revised for the **v1.7 audit** (decision 89): the balance
 guardrails in section 6 now apply, Barrier caps at 3, Laminate shuts only the Attack lane, and Rush Order's extra card is paid once.
 
 Every effect is a thing that happens to paper: it burns, smudges, gets laminated, stapled, cut, taped, stamped, soaked.

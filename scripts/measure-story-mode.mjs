@@ -698,7 +698,7 @@ const ROWS = [
   ["Page height on the phone (px)", (run) => run.load.scroll.pageHeight, 0],
   ["JS heap after GC (MB)", (run) => run.load.heap.usedSize / 1024 / 1024, 1],
   ["Story Mode save in localStorage (KB)", (run) => run.load.save.bytes / 1024, 2],
-  ["Match runtime fetched before the board (KB)", (run) => sum(run.load.cold.files.filter((file) => file.beforeBoard && /^(playtest|playground)-/.test(file.file)).map((file) => file.raw)) / 1024, 1],
+  ["Match runtime fetched before the board (KB)", (run) => sum(run.load.cold.files.filter((file) => file.beforeBoard && /^playtest-/.test(file.file)).map((file) => file.raw)) / 1024, 1],
   ["All localStorage (KB)", (run) => run.load.save.allBytes / 1024, 2],
   ["Pacing (scripted quickest path)", null],
   ["Open Story Mode to first playable turn (s)", (run) => run.journey.firstTurn.ms / 1000, 1],

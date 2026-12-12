@@ -8,7 +8,6 @@ the game reads them. Approved parts are integrated into canonical content one pi
 | File | What it is |
 |---|---|
 | `source-briefing.txt` | The founder's complete briefing for the universe expansion. |
-| `README.md` | The package's own summary and integration rules. |
 | `canon.json` | Canon register: verified facts, approved directions, proposals and unresolved items (C-01–C-15). |
 | `expansion.json` (+ schema) | Structural development data: backstory, timeline, training, kata links, campaigns, bosses, legends, Corporate Ladder, issues, projects, reward and art policy. |
 | `World_Backstory.md` | The expanded world backstory (approved, decision 157). |
