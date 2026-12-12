@@ -3,6 +3,7 @@ import { identityFromRecord, type AgentIdentity } from "./agent-identity.ts";
 import { newAgentSeed } from "./agent-name.ts";
 import { recordName } from "./save-manifest.ts";
 import { applyRecords, saveStorage } from "./save-store.ts";
+import { BUILT_IN, parsePicture, type AvatarPicture } from "./avatar-picture.ts";
 
 export type AccentKey = "ember" | "crimson" | "hot-pink" | "cobalt" | "brass" | "plum" | "guard";
 import type { Theme } from "./theme-choice.ts";
@@ -22,6 +23,8 @@ export type LabProfile = {
 /** The screen name, where it came from and its seed (app/agent-identity.ts), then the player's choices. */
 export type UserPreferences = AgentIdentity & {
   avatar: AvatarKey;
+  /** The player's own picture over the built-in avatar (app/avatar-picture.ts); the built-in avatar stays underneath. */
+  picture: AvatarPicture;
   accent: AccentKey;
   density: PreferenceDensity;
   reducedMotion: boolean;
@@ -69,6 +72,7 @@ export { AVATAR_OPTIONS } from "./avatar-catalog";
 /** Every choice's default. A profile's name is dealt from its own seed instead (app/agent-name.ts). */
 export const DEFAULT_USER_PREFERENCES: Omit<UserPreferences, keyof AgentIdentity> = {
   avatar: "honorable-trash-panda",
+  picture: BUILT_IN,
   accent: "ember",
   density: "roomy",
   reducedMotion: false,
@@ -115,6 +119,7 @@ export const readUserPreferences = (): UserPreferences => {
   return {
     ...identityFromRecord(saved, seedForNewProfile()),
     avatar: isAvatar(saved.avatar) ? saved.avatar : DEFAULT_USER_PREFERENCES.avatar,
+    picture: parsePicture(saved.picture),
     accent: isAccent(saved.accent) ? saved.accent : DEFAULT_USER_PREFERENCES.accent,
     density: isDensity(saved.density) ? saved.density : isDensity(legacySettings.density) ? legacySettings.density : DEFAULT_USER_PREFERENCES.density,
     reducedMotion: typeof saved.reducedMotion === "boolean" ? saved.reducedMotion : typeof legacySettings.reducedMotion === "boolean" ? legacySettings.reducedMotion : DEFAULT_USER_PREFERENCES.reducedMotion,

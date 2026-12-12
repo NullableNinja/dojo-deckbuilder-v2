@@ -6,8 +6,11 @@
 //   - every shell control is at least 44 x 44 px;
 //   - no page scrolls sideways;
 //   - a note (toast) drops in under the top bar, never in the bottom lane over the bar;
-//   - the Desk opens from its tab with focus on the open drawer's tab (phones) or its title (desktop), shows one
-//     sealed tile per drawer for a new player, keeps its controls at 44px, and Escape closes it back to the Desk tab;
+//   - the Desk opens from its tab with focus on the open drawer's tab (phones) or its title (desktop), shows a new
+//     player no closed mode at all (no sealed tiles, no Card Library), keeps its controls at 44px, and Escape closes
+//     it back to the Desk tab; the bar shows a new player Learn in the Cards slot;
+//   - on phones (360, 390, 430) the raised PLAY tab is never covered: not by a current tab's chip, not by the open
+//     Desk sheet (the owner, Dec 12: "it covers part of the play button");
 //   - the Field Agent ID card opens from the badge with focus on its title, keeps 30 Tabs inside, shows Settings
 //     without scrolling, and Escape closes it back to the badge.
 //
@@ -24,12 +27,16 @@ const flag = (name) => { const index = args.indexOf(name); return index >= 0 ? a
 
 const SIZES = [[320, 700], [390, 844], [820, 1180], [1440, 900]];
 const THEMES = ["light", "dark"];
-// [hash, the tab that must be current, its aria-current]
+// [hash, the tab that must be current, its aria-current]. The check runs as a new player (Level 1): the Card Library
+// is closed, so the Cards slot reads Learn (The Fundamentals), and a direct link to #cards lights no tab at all.
 const PAGES = [
   ["#home", "Home", "page"], ["#play", "Play", "page"], ["#fieldtest", "Play", "true"], ["#campaigns", "Story", "page"],
-  ["#personnel", "Story", "true"], ["#cards", "Cards", "page"], ["#collection", "Cards", "true"], ["#daily", "Home", "true"],
+  ["#personnel", "Story", "true"], ["#fundamentals", "Learn", "page"], ["#cards", null, null], ["#collection", null, null], ["#daily", "Home", "true"],
   ["#rules", "Desk", "true"], ["#settings", null, null],
 ];
+
+// Pages with the phone folder strip, checked tab by tab at 360 and 390 (the Manual has six tabs).
+const STRIP_PAGES = ["#manual", "#settings", "#personnel", "#kata"];
 
 const freePort = () => new Promise((resolve) => { const server = createServer(); server.listen(0, () => { const { port } = server.address(); server.close(() => resolve(port)); }); });
 
@@ -84,7 +91,9 @@ try {
     await page.evaluate(() => Promise.all(document.getAnimations().filter((animation) => animation.effect?.getTiming().iterations !== Infinity).map((animation) => animation.finished.catch(() => null))));
     const desk = await page.evaluate(() => ({
       focus: document.activeElement?.id ?? "",
-      sealedTiles: document.querySelectorAll(".desk-tile--sealed").length,
+      sealedTiles: document.querySelectorAll(".desk-tile--sealed, .desk-chip").length,
+      closedNamed: /Card Library|Boss Blitz|Daily Bout|Quarterly Review/.test(document.querySelector(".desk")?.textContent ?? ""),
+      bar: [...document.querySelectorAll(".shell-tab b")].map((label) => label.textContent).join(" "),
       small: [...document.querySelectorAll(".desk :is(a, button, input)")].filter((element) => { const box = element.getBoundingClientRect(); return box.width > 0 && (Math.round(box.width) < 44 || Math.round(box.height) < 44); }).map((element) => element.className),
       sideways: document.documentElement.scrollWidth > window.innerWidth + 1,
       inert: document.querySelector(".view-stage")?.inert === true,
@@ -92,7 +101,9 @@ try {
     const where = `${width} ${theme} Desk`;
     const wide = width >= 1100;
     if (desk.focus !== (wide ? "desk-title" : "desk-drawers-tab-play")) failures.push(`${where}: focus on "${desk.focus}"`);
-    if (desk.sealedTiles !== (wide ? 4 : 1)) failures.push(`${where}: ${desk.sealedTiles} sealed tiles`);
+    if (desk.sealedTiles) failures.push(`${where}: ${desk.sealedTiles} sealed tiles or chips`);
+    if (desk.closedNamed) failures.push(`${where}: names a mode a new player has not opened`);
+    if (desk.bar !== "Home Story Play Learn Desk") failures.push(`${where}: the bar reads "${desk.bar}"`);
     if (desk.small.length) failures.push(`${where}: controls under 44px: ${desk.small.join(", ")}`);
     if (desk.sideways) failures.push(`${where}: scrolls sideways`);
     if (!desk.inert) failures.push(`${where}: the page behind is not inert`);
@@ -124,9 +135,65 @@ try {
     if (shut.open || !shut.badge) failures.push(`${width} ${theme} ID card: Escape left ${JSON.stringify(shut)}`);
     await context.close();
   }
+  // The phone folder strip (PageTabs `sticky`): at 360 and 390, whichever tab is open sits whole inside the strip,
+  // clear of the ‹ › steps and of the fading trailing edge, so its label is never read cut short (decision 201).
+  let stripTurns = 0;
+  for (const [width, height] of [[360, 780], [390, 844]]) for (const theme of THEMES) {
+    const context = await browser.newContext({ viewport: { width, height }, colorScheme: theme, isMobile: true, hasTouch: true, serviceWorkers: "block" });
+    const page = await context.newPage();
+    for (const hash of STRIP_PAGES) {
+      await page.goto(server.base + hash);
+      await page.waitForSelector(".shell-top");
+      await page.waitForTimeout(300);
+      const tabs = page.locator(".page-tabs-shell.is-sticky > .page-tabs-bar [role=tab]");
+      const count = await tabs.count();
+      for (let index = 0; index < count; index += 1) {
+        await tabs.nth(index).click();
+        await page.waitForTimeout(150);
+        stripTurns += 1;
+        const fit = await page.evaluate(() => {
+          const row = document.querySelector(".page-tabs-shell.is-sticky > .page-tabs-bar > .page-tabs");
+          const open = row?.querySelector("[aria-selected=true]");
+          if (!row || !open) return null;
+          const masked = getComputedStyle(row).maskImage?.startsWith("linear-gradient") || getComputedStyle(row).getPropertyValue("-webkit-mask-image").startsWith("linear-gradient");
+          const rowBox = row.getBoundingClientRect();
+          const tab = open.getBoundingClientRect();
+          return { label: open.querySelector("b")?.textContent ?? "", left: Math.round(tab.left - rowBox.left), right: Math.round(rowBox.right - (masked ? 22 : 0) - tab.right) };
+        });
+        if (!fit || fit.left < -1 || fit.right < -1) failures.push(`${width} ${theme} ${hash}: the open tab "${fit?.label}" is cut by the strip (${JSON.stringify(fit)})`);
+      }
+    }
+    await context.close();
+  }
+  if (!stripTurns) failures.push("no sticky folder strip was found to check");
+  // Raised PLAY stays on top: sample its top edge and corners with every tab current, then with the Desk open.
+  const PLAY_ROUTES = ["#home", "#campaigns", "#play", "#cards", "#fundamentals", "#rules"];
+  for (const width of [360, 390, 430]) for (const theme of THEMES) {
+    const context = await browser.newContext({ viewport: { width, height: 800 }, colorScheme: theme, serviceWorkers: "block" });
+    const page = await context.newPage();
+    const covered = () => page.evaluate(() => {
+      const play = document.querySelector(".shell-tab--play");
+      const box = play.getBoundingClientRect();
+      const points = [[box.left + box.width / 2, box.top + 2], [box.left + 4, box.top + 4], [box.right - 8, box.top + 8], [box.right - 4, box.top + box.height / 2]];
+      return points.filter(([x, y]) => !play.contains(document.elementFromPoint(x, y))).map(([x, y]) => `${Math.round(x)},${Math.round(y)} ${document.elementFromPoint(x, y)?.className ?? "nothing"}`);
+    });
+    for (const hash of PLAY_ROUTES) {
+      await page.goto(server.base + hash);
+      await page.waitForSelector(".shell-tab--play");
+      await page.waitForTimeout(200);
+      const hits = await covered();
+      if (hits.length) failures.push(`${width} ${theme} ${hash}: PLAY covered at ${hits.join("; ")}`);
+    }
+    await page.locator(".shell-tab--desk").click();
+    await page.waitForSelector(".desk");
+    await page.evaluate(() => Promise.all(document.getAnimations().filter((animation) => animation.effect?.getTiming().iterations !== Infinity).map((animation) => animation.finished.catch(() => null))));
+    const hits = await covered();
+    if (hits.length) failures.push(`${width} ${theme} Desk open: PLAY covered at ${hits.join("; ")}`);
+    await context.close();
+  }
 } finally {
   await browser.close();
   server.stop();
 }
 if (failures.length) { console.error(failures.join("\n")); process.exit(1); }
-console.log(`shell check: ${SIZES.length * THEMES.length * PAGES.length} page views, ${SIZES.length * THEMES.length} Desk and ID card openings, all clear`);
+console.log(`shell check: ${SIZES.length * THEMES.length * PAGES.length} page views, ${SIZES.length * THEMES.length} Desk and ID card openings, PLAY on top at 3 phone widths, all clear`);

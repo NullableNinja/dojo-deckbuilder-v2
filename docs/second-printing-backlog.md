@@ -70,6 +70,8 @@ printing with real bouts; an older run finishes in the First Printing).
 <a id="card-forge"></a>
 ## 7. The Card Forge test bench
 
+**Status (Dec 12, branch `sp-m7-forge`, cut-over M7): built.** See the M7 entry in `docs/second-printing-cutover-plan.md`.
+
 - **Where:** `app/card-forge-page.tsx` (test bench table with `customCards` and the `status-effects` module), `app/forge-*.ts`, `engine/custom-cards.mjs`, `content/card-forge.json`.
 - **Depends on:** a decision on what a forged Second Printing card is: an effect program from the closed lists in `docs/card-writing-guidelines.md`, run by `engine/effect-program.mjs`. It also needs `SecondPrintingGame` to accept custom cards.
 - **Done looks like:** the Forge builds Second Printing card programs (the same menu, written as triggers, conditions and effects), the test bench deals them on the Second Printing engine, and forged codes record their printing. Then `forge` changes to rule `"main"`. First Printing forged codes keep opening on the First Printing.

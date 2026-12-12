@@ -3,7 +3,6 @@
 // docs/collection-packs-plan.md, section 4). Packs are opened at the Collection's Pack Counter. Collecting, not gating. Cards the Second Printing engine does not run yet are marked "Not in play yet"; the runtime pack
 // (content/editions/second-printing/runtime.json, written by the build) is the list of cards that run.
 import { Suspense, useEffect, useMemo, useState } from "react";
-import { PrintingBadge } from "./printing-choice";
 import { lazyWithRetry } from "./lazy-with-retry";
 import { CardFace, familyOf, hasFinishedArt } from "./card-face";
 import { economy } from "./career";
@@ -19,6 +18,7 @@ import { EDITION_POLICY } from "./edition-policy";
 import { PriceExplainer, WearGlyph } from "./durability-parts";
 import { dossierEntry, usePrograms, type ProofCard } from "./second-printing-dossier";
 import "./second-printing-page.css";
+import { Term } from "./term";
 
 /** The Dojo Binder, shared with the First Printing tab; Second Printing cards are saved under `SP:<id>`. */
 export type Binder = { savedIds: Set<string>; toggle: (key: string) => void };
@@ -138,7 +138,7 @@ export function SecondPrintingPage({ embedded = false, cardId, binder }: { embed
       <span className="eyebrow">Second Printing</span>
       <Title id="sp-title">The redesigned cards</Title>
       <p>Every redesigned card as a digital card. {cards ? `${cards.length} cards${collected !== null ? `, ${collected} collected` : ""}${running ? `; ${cards.filter((card) => running.has(card.catalogId)).length} run on the engine, the rest are marked Not in play yet` : ""}; ${finished} with finished illustrations, the rest wait under a cast sketch.` : "Loading the cards…"} {whereItPlays()}</p>
-      <p className="sp-two-prices"><WearGlyph />Weapons and Armor print two prices: the coin is the normal price, for an item that lasts the whole match; the small <b>Wear</b> tag is the cheaper price it costs with the Durability house rule, when it can break. Open a card to see both explained.</p>
+      <p className="sp-two-prices"><WearGlyph />Weapons and Armor print two prices: the coin is the normal price, for an item that lasts the whole match; the small <b>Wear</b> tag is the cheaper price it costs with the <Term id="durability">Durability</Term> house rule, when it can break. Open a card to see both explained.</p>
     </header>
     <div className="sp-filters">
       <label className="sp-search"><span>Search the proofs</span><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Name, rules or tag" /></label>
@@ -154,7 +154,6 @@ export function SecondPrintingPage({ embedded = false, cardId, binder }: { embed
         <button type="button" className={`sp-tile ${ownershipClass(look)}`} onClick={() => setOpen(card)} aria-label={`Open ${card.name}, Second Printing. ${ownershipLabel(look, series)}${runs(card) === false ? " Not in play yet." : ""}`}>
           <CardFace card={card} stampKey={stampKeyOf(card)} finish={look === "unfiled" ? "plain" : foils?.has(KEY(card.catalogId)) ? "foil" : undefined} price />
           <OwnershipMark look={look} seriesName={series} />
-          <PrintingBadge edition="second-printing" onCard />
           {runs(card) === false && <span className="sp-tile-pending">Not in play yet</span>}
         </button>
       </li>; })}

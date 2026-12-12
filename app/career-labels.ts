@@ -26,6 +26,16 @@ export function rewardLabel(reward: Reward) {
   return cosmeticLabel(reward.id ?? "");
 }
 
+/** What stands in for a mode that has not opened yet, on every list of rewards to come: a new mode is never named
+ *  before it opens. It arrives as a surprise, with the unlock reveal on Home (app/mode-reveal.tsx). */
+export const SURPRISE_LABEL = "Something new opens";
+
+/** Reward labels with the modes folded into one unnamed "Something new opens" (first, where the modes were). */
+export function surpriseLabels(rewards: readonly Reward[]): string[] {
+  const modes = rewards.some((reward) => reward.kind === "unlock-mode");
+  return [...(modes ? [SURPRISE_LABEL] : []), ...rewards.filter((reward) => reward.kind !== "unlock-mode").map(rewardLabel)];
+}
+
 /** What a ticket button should say. Tickets open packs; foils come from Foil Sheets. */
 export function ticketActionLabel(_state: CareerState | null, tickets: number) {
   return tickets === 1 ? "Open your pack" : `Open ${tickets} packs`;

@@ -8,11 +8,11 @@ import { PagerSteps, PageTabs, usePager, usePageTab, type PageTab } from "./page
 import { RosterStrip } from "./roster-strip";
 import { jobsByFighter, jobsForClient, readJobProgress, trusts, TRUST_JOBS, type JobProgress } from "./job-progress";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
-import { createPortal } from "react-dom";
 import { playFoley } from "./paper-foley";
 import cardsJson from "./data/cards.json";
 import secondPrintingPack from "../content/editions/second-printing/runtime.json";
 import { artistUrl, fighterIllustrationUrl } from "./card-art";
+import { CharacterCard } from "./character-card";
 import { favouriteCards, sealsFor, sealTitle, usePersonnel, type FighterRecord, type Personnel } from "./personnel.ts";
 import { voiceLine } from "./fighter-voices.ts";
 import { fighterPowers } from "./fighter-abilities";
@@ -27,8 +27,9 @@ import { CommendationLine } from "./workshop-commendation-line";
 import "./personnel.css";
 import { HeroIntro } from "./hero-intro";
 import { useShellHold } from "./shell-busy-hooks";
+import { LAYER, TopLayer } from "./top-layer";
 
-type Fighter = { catalogId: string; name: string; cardType: string; flavorText?: string | null; stats?: Record<string, string | number> };
+type Fighter = { catalogId: string; name: string; cardType: string; flavorText?: string | null; rulesText?: string | null; image?: string | null; stats?: Record<string, string | number> };
 const FIGHTERS = (cardsJson as unknown as { cards: Fighter[] }).cards.filter((card) => card.cardType === "Character").sort((a, b) => a.name.localeCompare(b.name));
 const byId = new Map(FIGHTERS.map((card) => [card.catalogId, card]));
 type PlayedCard = { catalogId: string; name: string; edition?: string };
@@ -241,7 +242,7 @@ function FileDetail({ fighter, record, save, facts, onClose, onOpen, onOpenCase,
     </nav>
     <div className="pf-open-spread">
       <aside className="pf-open-left" aria-label={`${fighter.name}'s photo and actions`}>
-        <figure className="pf-photo"><i className="pf-clip" aria-hidden="true" /><img src={fighterIllustrationUrl(fighter)} alt="" /><figcaption>{title ?? "No seal yet"}</figcaption></figure>
+        <figure className="pf-photo"><i className="pf-clip" aria-hidden="true" /><CharacterCard fighter={fighter} lazy={false} /><figcaption>{title ?? "No seal yet"}</figcaption></figure>
         <SealRow record={record} />
         <p className="pf-file-number"><span>File no.</span> {fighter.catalogId}</p>
         <div className="pf-open-actions">
@@ -335,7 +336,7 @@ function FileModal({ fighter, origin, onClose, children }: { fighter: Fighter; o
     if (event.shiftKey && (document.activeElement === first || document.activeElement === dialog.current)) { event.preventDefault(); last.focus(); }
     else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
   };
-  return createPortal(<div className={`file-modal is-${phase}`} onMouseDown={(event) => { if (event.target === event.currentTarget) close(); }}>
+  return <TopLayer rank={LAYER.page}><div className={`file-modal is-${phase}`} onMouseDown={(event) => { if (event.target === event.currentTarget) close(); }}>
     <div ref={dialog} className="file-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="personnel-file-title" tabIndex={-1} onKeyDown={onKey}>
       <div ref={frame} className="file-modal-frame">
         <div className="file-modal-sheet">{children(close)}</div>
@@ -346,7 +347,7 @@ function FileModal({ fighter, origin, onClose, children }: { fighter: Fighter; o
         </div>}
       </div>
     </div>
-  </div>, document.body);
+  </div></TopLayer>;
 }
 
 // ---------- The Investigation Archive ----------

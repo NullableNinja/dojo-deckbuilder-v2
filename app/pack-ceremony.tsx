@@ -14,7 +14,6 @@
 // cards that are up. Closing it (Escape, the close button, the scrim) leaves the reveal exactly as it was and puts focus
 // back on the card that was read; while it is open the ceremony's own Escape and focus trap stand aside.
 import { Suspense, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { createPortal } from "react-dom";
 import type { RevealPlan, Teaser } from "./career";
 import type { UnlockSource } from "./collection";
 import { lazyWithRetry } from "./lazy-with-retry";
@@ -30,6 +29,7 @@ import { completionAnnouncement, SeriesCertificates } from "./series-certificate
 import "./foil.css";
 import "./pack-ceremony.css";
 import { useShellHold } from "./shell-busy-hooks";
+import { LAYER, TopLayer } from "./top-layer";
 
 const PackCardDossier = lazyWithRetry(() => import("./pack-card-dossier"));
 
@@ -249,7 +249,7 @@ export function PackCeremony({ source, cards, packNumber, remaining, mode, ticke
   const neighbours = readingNeighbours({ faceUp: flipped, reading }, slots.length);
   const footNote = phase === "summary" ? summaryLine : phase === "dealt" ? (allUp ? "" : `${faceDown.length} face down · tap a card or press Enter`) : career && !daily ? "Already filed: leaving early loses nothing" : "";
 
-  return createPortal(<div className="pack-ceremony-backdrop" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && onDone()}>
+  return <TopLayer rank={LAYER.sheet}><div className="pack-ceremony-backdrop" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && onDone()}>
     <div ref={dialogRef} className={`pack-ceremony is-${phase}${daily ? " pack-ceremony--daily" : ""}${reduced ? " is-still" : ""}`} role="dialog" aria-modal="true" aria-labelledby="pack-ceremony-title" aria-describedby="pack-ceremony-reveal">
       <header className="pack-ceremony-head">
         <span className="eyebrow">{eyebrowFor({ mode, daily, packNumber })}</span>
@@ -258,7 +258,7 @@ export function PackCeremony({ source, cards, packNumber, remaining, mode, ticke
       </header>
       <div className={`pack-ceremony-stage${shown ? " has-spotlight" : ""}`} key={packNumber}>
         {phase === "sealed" && <button type="button" className="pack-bag-button" onClick={tear} aria-label={`Tear open ${source.name}`}>
-          <PaperBag name={source.name} note={daily ? "Today's special issue" : `${slots.length} ${slots.length === 1 ? "card" : "cards"} inside`} size="lg" />
+          <PaperBag name={source.name} note={daily ? "Today's special issue" : `${slots.length} ${slots.length === 1 ? "card" : "cards"} inside`} size="lg" look={source.look} />
           <span className="pack-sealed-hint">Tap to tear it open</span>
         </button>}
         {phase !== "sealed" && <>
@@ -311,5 +311,5 @@ export function PackCeremony({ source, cards, packNumber, remaining, mode, ticke
       onPrevious={neighbours.previous !== null ? () => setReading(neighbours.previous) : undefined}
       onNext={neighbours.next !== null ? () => setReading(neighbours.next) : undefined}
       onClose={stopReading} still={reduced} /></Suspense>}
-  </div>, document.body);
+  </div></TopLayer>;
 }

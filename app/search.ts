@@ -1,8 +1,9 @@
 import cardsJson from "./data/cards.json";
-import { searchSecondPrinting } from "./search-second-printing.ts";
+import { searchSecondPrinting, searchSecondPrintingSeries, secondPrintingSeriesOf, seriesShortName } from "./search-second-printing.ts";
 import { CANONICAL_RULES } from "./canonical-presentation";
 import type { SiteRoute } from "./routing";
 import { PLACES as SITE_PLACES, placeRoute } from "./site-navigation";
+import { MANUAL_TABS, searchManual } from "./field-manual";
 
 export type CardEntry = {
   id: string;
@@ -51,7 +52,7 @@ type SearchRulesData = {
   houseRules: HouseRule[];
 };
 
-export type SearchResultType = "place" | "card" | "rule" | "glossary" | "ruling" | "house-rule";
+export type SearchResultType = "place" | "card" | "rule" | "manual";
 
 export type SearchResult = {
   type: SearchResultType;
@@ -62,22 +63,18 @@ export type SearchResult = {
   route: SiteRoute;
 };
 
-export const SEARCH_GROUP_ORDER: SearchResultType[] = ["place", "card", "rule", "glossary", "ruling", "house-rule"];
+export const SEARCH_GROUP_ORDER: SearchResultType[] = ["place", "card", "manual", "rule"];
 export const SEARCH_GROUP_LABELS: Record<SearchResultType, string> = {
   place: "Places",
   card: "Cards",
   rule: "Rules",
-  glossary: "Glossary",
-  ruling: "Official Rulings",
-  "house-rule": "House Rules",
+  manual: "Field Manual",
 };
 export const SEARCH_GROUP_NOTES: Record<SearchResultType, string> = {
   place: "Rooms of the dojo you can open",
   card: "Fighters, techniques, gear, locations & more",
   rule: "Canonical chapters and sections from the rulebook",
-  glossary: "Game terms and plain-language definitions",
-  ruling: "Official rulings, clarifications and errata",
-  "house-rule": "Optional variants for extra dojo chaos",
+  manual: "Terms, rewards, the mat, modes, house rules and rulings",
 };
 
 const cardData = cardsJson as unknown as { cards: CardEntry[] };
@@ -199,7 +196,7 @@ export function searchDojo(query: string): SearchResult[] {
     .map((card) => ({
       type: "card",
       title: card.name,
-      detail: `Second Printing · ${card.sourceCatalogId} · ${card.designType}`,
+      detail: `Second Printing · ${card.sourceCatalogId} · ${card.designType}${secondPrintingSeriesOf(card.sourceCatalogId) ? ` · ${secondPrintingSeriesOf(card.sourceCatalogId)} series` : ""}`,
       body: card.rulesText || `${card.name} ${card.designType}`,
       identifier: `second-printing/${card.sourceCatalogId}`,
       route: { page: "cards", edition: "second-printing", cardId: card.sourceCatalogId },
@@ -216,40 +213,28 @@ export function searchDojo(query: string): SearchResult[] {
     }));
   const cards = [...secondPrinting, ...firstPrinting];
 
-  const glossary: SearchResult[] = ALL_GLOSSARY_ENTRIES
-    .filter((entry) => normalizeSearchQuery(`${entry.term} ${entry.meaning}`).includes(term))
-    .map((entry) => ({
-      type: "glossary",
-      title: entry.term,
-      detail: entry.meaning,
-      body: entry.meaning,
-      identifier: entry.term,
-      route: { page: "glossary", term: entry.term },
-    }));
+  // The Field Manual (app/field-manual.ts): every glossary term, ruling and house rule, and the words of the economy
+  // and the mat, each opening its entry in the Manual.
+  const manual: SearchResult[] = searchManual(query).map((entry) => ({
+    type: "manual",
+    title: entry.term,
+    detail: `${MANUAL_TABS.find((tab) => tab.id === entry.tab)?.label} · ${entry.topic}${entry.draft ? " · draft" : ""}`,
+    body: entry.gist,
+    identifier: entry.id,
+    route: { page: "manual", tab: entry.tab, entry: entry.id },
+  }));
 
-  const rulings: SearchResult[] = rulesData.officialRulings
-    .filter((entry) => normalizeSearchQuery(`${entry.id} ${entry.filed} ${entry.tag} ${entry.title} ${entry.ruling}`).includes(term))
-    .map((entry) => ({
-      type: "ruling",
-      title: entry.title,
-      detail: `${entry.id} · ${entry.tag} · ${entry.filed}`,
-      body: entry.ruling,
-      identifier: entry.id,
-      route: { page: "rulings", tab: "official", query: entry.id },
-    }));
+  // Each Second Printing booster series is a place: the Pack Counter, where its packs are opened.
+  const series: SearchResult[] = searchSecondPrintingSeries(term).map((entry) => ({
+    type: "place",
+    title: seriesShortName(entry.name),
+    detail: `Booster series · ${entry.cards.length} cards · ${entry.tagline}`,
+    body: entry.description,
+    identifier: `series/${entry.id}`,
+    route: { page: "collection", tab: "packs" },
+  }));
 
-  const houseRules: SearchResult[] = rulesData.houseRules
-    .filter((entry) => normalizeSearchQuery(`${entry.id ?? ""} ${entry.name} ${entry.rule} ${entry.category ?? ""} ${entry.summary ?? ""} ${entry.notes ?? ""}`).includes(term))
-    .map((entry) => ({
-      type: "house-rule",
-      title: entry.name,
-      detail: entry.summary || entry.rule,
-      body: `${entry.rule} ${entry.notes ?? ""}`,
-      identifier: entry.id ?? entry.name,
-      route: { page: "rulings", tab: "house", query: entry.name },
-    }));
-
-  return [...placeResults(term), ...cards, ...ruleResults(term), ...glossary, ...rulings, ...houseRules]
+  return [...placeResults(term), ...series, ...cards, ...ruleResults(term), ...manual]
     .sort((a, b) => resultRank(a, term) - resultRank(b, term)
       || SEARCH_GROUP_ORDER.indexOf(a.type) - SEARCH_GROUP_ORDER.indexOf(b.type)
       || a.title.localeCompare(b.title));

@@ -1,4 +1,5 @@
 import type { Edition } from "./editions.ts";
+import { slugOf } from "./slug.ts";
 export type SitePage =
   | "home"
   | "playtest"
@@ -7,8 +8,7 @@ export type SitePage =
   | "story"
   | "rules"
   | "cards"
-  | "rulings"
-  | "glossary"
+  | "manual"
   | "lab"
   | "settings"
   | "collection"
@@ -26,7 +26,12 @@ export type SitePage =
   | "fundamentals"
   | "review";
 
-export type RulingsTab = "official" | "house";
+/**
+ * The Field Manual's tabs (content/field-manual.json). The Manual replaces the Glossary, the Official Rulings and the
+ * House Rules; every old address lands on its tab and entry (docs/design/pages/pages-plan.md, M4).
+ */
+export type ManualTabId = "terms" | "house" | "rulings" | "rewards" | "mat" | "modes";
+const MANUAL_TAB_IDS: readonly string[] = ["terms", "house", "rulings", "rewards", "mat", "modes"];
 
 /** Story Mode's acts, by their Roman numeral (app/story-mode-data.ts ActId; written lowercase in the address). */
 export type StoryActId = "I" | "II" | "III" | "IV" | "V" | "VI";
@@ -73,6 +78,12 @@ function campaignsRoute(parts: string[]): StoryRoute {
   return fighter ? { fighter } : {};
 }
 
+/** A Field Manual address: a tab and, when the old or new link named one, an entry (by its id or its name). */
+function manualRoute(tab: ManualTabId, entry: string | undefined): SiteRoute {
+  const id = entry ? slugOf(entry) : "";
+  return id ? { page: "manual", tab, entry: id } : { page: "manual", tab };
+}
+
 const storyPath = (story: StoryRoute) => story.view ? `/${story.view}` : story.act ? `/${story.act.toLocaleLowerCase()}` : "";
 
 export type SiteRoute =
@@ -86,8 +97,8 @@ export type SiteRoute =
   /** The Card Library. `edition` picks the printing tab; without it the Library opens on its main printing, and a bare
    * card ID (every existing #cards/<id> link, the mat's card inspector) opens that card in the First Printing. */
   | { page: "cards"; cardId?: string; edition?: Edition }
-  | { page: "rulings"; tab?: RulingsTab; query?: string }
-  | { page: "glossary"; term?: string }
+  /** The Field Manual: a tab (#manual/rewards) and an entry in it (#manual/rewards/merit), opened as a sheet. */
+  | { page: "manual"; tab?: ManualTabId; entry?: string }
   | { page: "lab" }
   /** Settings. `tab` names the open tab (#settings/look); the page checks it against its tabs. */
   | { page: "settings"; tab?: string }
@@ -123,8 +134,7 @@ const SITE_PAGES = new Set<SitePage>([
   "story",
   "rules",
   "cards",
-  "rulings",
-  "glossary",
+  "manual",
   "lab",
   "settings",
   "collection",
@@ -221,9 +231,18 @@ export function parseRoute(location: string): SiteRoute {
   // on it; readRoute() rewrites them to #play in the address bar.
   if (page === PLAY_HASH_PAGE || page === LEGACY_PLAY_HASH_PAGE) return { page: "playtest" };
 
-  // Legacy House Rules links pre-date the unified Rulings view.
-  if (page === "house-rules") {
-    return { page: "rulings", tab: "house", query: nonEmpty(parts[0]) };
+  // #wardrobe is the short address of the Wardrobe, the Collection's folder tab (the owner, Dec 12: "it's buried").
+  if (page === "wardrobe") return { page: "collection", tab: "wardrobe" };
+
+  // The Glossary, the Official Rulings and the House Rules are tabs of the Field Manual now. Every old address lands on
+  // its tab and entry; readRoute() rewrites it in the address bar. (#house-rules pre-dates the Rulings page.)
+  if (page === "glossary") return manualRoute("terms", parts[0]);
+  if (page === "house-rules") return manualRoute("house", parts[0]);
+  if (page === "rulings") {
+    const first = nonEmpty(parts[0]);
+    if (first === "house") return manualRoute("house", parts[1]);
+    // #rulings/official[/<id>], and the older #rulings/<id>, are the official rulings.
+    return manualRoute("rulings", first === "official" ? parts[1] : first);
   }
 
   // The Second Printing proofs were #printing; they are now the Card Library's opening tab.
@@ -245,18 +264,9 @@ export function parseRoute(location: string): SiteRoute {
       const cardId = nonEmpty(edition ? parts[1] : parts[0]);
       return { page: "cards", ...(cardId ? { cardId } : {}), ...(edition ? { edition } : {}) };
     }
-    case "rulings": {
-      const first = nonEmpty(parts[0]);
-      const second = nonEmpty(parts[1]);
-      if (first === "official" || first === "house") {
-        return { page: "rulings", tab: first, ...(second ? { query: second } : {}) };
-      }
-      // Legacy #rulings/<query> links implied the official tab.
-      return first ? { page: "rulings", tab: "official", query: first } : { page: "rulings", tab: "official" };
-    }
-    case "glossary": {
-      const term = nonEmpty(parts[0]);
-      return term ? { page: "glossary", term } : { page: "glossary" };
+    case "manual": {
+      const tab = nonEmpty(parts[0])?.toLocaleLowerCase();
+      return MANUAL_TAB_IDS.includes(tab ?? "") ? manualRoute(tab as ManualTabId, parts[1]) : { page: "manual" };
     }
     case "lab": return { page: "lab" };
     case "settings": { const tab = nonEmpty(parts[0])?.toLocaleLowerCase(); return tab ? { page: "settings", tab } : { page: "settings" }; }
@@ -301,11 +311,7 @@ export function serializeRoute(route: SiteRoute): string {
     case "story": return "#story";
     case "rules": return `#rules${route.chapterId ? `/${encodePart(route.chapterId)}` : ""}${route.chapterId && route.sectionId ? `/${encodePart(route.sectionId)}` : ""}`;
     case "cards": return `#cards${cardsPath(route)}`;
-    case "rulings": {
-      const tab = route.tab ?? "official";
-      return `#rulings/${tab}${route.query ? `/${encodePart(route.query)}` : ""}`;
-    }
-    case "glossary": return `#glossary${route.term ? `/${encodePart(route.term)}` : ""}`;
+    case "manual": return `#manual${route.tab ? `/${route.tab}${route.entry ? `/${encodePart(route.entry)}` : ""}` : ""}`;
     case "lab": return "#lab";
     case "settings": return `#settings${route.tab ? `/${encodePart(route.tab)}` : ""}`;
     case "collection": return `#collection${route.tab ? `/${encodePart(route.tab)}` : ""}`;
@@ -326,12 +332,19 @@ export function serializeRoute(route: SiteRoute): string {
   }
 }
 
+/** Old addresses that land somewhere else now; the address bar is rewritten (replace, so Back does not bounce). */
+const LEGACY_MANUAL_HASH = /^#\/*(glossary|rulings|house-rules)(?:[/?].*)?$/i;
+/** Short addresses that land on a page's folder tab; readRoute() writes the full address in the bar (#collection/wardrobe). */
+const SHORT_HASH = /^#\/*wardrobe\/*$/i;
+
 export function readRoute(): SiteRoute {
   if (typeof window === "undefined") return fallbackRoute();
   if (LEGACY_PLAY_HASH.test(window.location.hash)) {
     window.history.replaceState(window.history.state, "", serializeRoute({ page: "playtest" }));
   }
-  return parseRoute(window.location.hash);
+  const route = parseRoute(window.location.hash);
+  if (LEGACY_MANUAL_HASH.test(window.location.hash) || SHORT_HASH.test(window.location.hash)) window.history.replaceState(window.history.state, "", serializeRoute(route));
+  return route;
 }
 
 const notify = () => {
@@ -407,8 +420,7 @@ export const topLevelRoute = (page: SitePage): SiteRoute => {
     case "story": return { page: "story" };
     case "rules": return { page: "rules" };
     case "cards": return { page: "cards" };
-    case "rulings": return { page: "rulings", tab: "official" };
-    case "glossary": return { page: "glossary" };
+    case "manual": return { page: "manual" };
     case "lab": return { page: "lab" };
     case "settings": return { page: "settings" };
     case "collection": return { page: "collection" };

@@ -38,8 +38,8 @@ const ROUTES = [
   ["replay", "task"], ["search", "task"], ["ladder", "hub"], ["campaigns/story", "hub"], ["cases", "hub"],
   ["collection", "hub"], ["personnel", "hub"], ["kata", "hub"], ["forge", "hub"], ["forge/binder", "hub"],
   ["forge/improve", "hub"], ["settings", "hub"], ["save", "hub"], ["fundamentals", "hub"], ["quickstart", "hub"],
-  ["cards", "reference"], ["manual", "reference"], ["glossary", "reference"], ["rulings/official", "reference"],
-  ["rulings/house", "reference"], ["rules", "reading"], ["story", "reading"],
+  // The Glossary, Official Rulings and House Rules are the Field Manual's tabs now (their old addresses redirect).
+  ["cards", "reference"], ["manual", "reference"], ["rules", "reading"], ["story", "reading"],
 ];
 
 const SIZES = quick ? [[390, 844]] : [[360, 780], [390, 844]];
@@ -77,15 +77,34 @@ function measure() {
   };
 }
 
+/**
+ * Waits until the page holds still: fonts loaded, and the document's height unchanged for `quietMs` (late pieces such as
+ * Home's Card of the day, a note or lazy art land first). Gives up after `maxMs` and measures what is there.
+ */
+async function holdStill(page, quietMs = 700, maxMs = 8000) {
+  await page.evaluate(async ({ quietMs, maxMs }) => {
+    await document.fonts?.ready;
+    const started = performance.now();
+    let height = document.documentElement.scrollHeight;
+    let since = performance.now();
+    while (performance.now() - started < maxMs) {
+      await new Promise((done) => setTimeout(done, 100));
+      const now = document.documentElement.scrollHeight;
+      if (now !== height) { height = now; since = performance.now(); }
+      else if (performance.now() - since >= quietMs && [...document.images].every((image) => image.complete)) return;
+    }
+  }, { quietMs, maxMs });
+}
+
 async function settle(page) {
   await page.waitForSelector(".shell-top", { timeout: 15000 });
-  await page.waitForTimeout(350);
+  await holdStill(page);
   // Scroll once through the page so lazy art and late sections are in before measuring.
   await page.evaluate(async () => {
-    for (let y = 0; y < document.documentElement.scrollHeight; y += window.innerHeight) { window.scrollTo(0, y); await new Promise((done) => setTimeout(done, 40)); }
+    for (let y = 0; y < document.documentElement.scrollHeight; y += window.innerHeight) { window.scrollTo(0, y); await new Promise((done) => setTimeout(done, 60)); }
     window.scrollTo(0, 0);
   });
-  await page.waitForTimeout(150);
+  await holdStill(page);
 }
 
 const server = flag("--base") ? { base: flag("--base"), stop: () => {} } : await serve();
@@ -105,8 +124,9 @@ try {
       } catch { /* storage blocked */ }
     }, { records: veteran, profile });
     const page = await context.newPage();
+    page.setDefaultTimeout(20000);
     page.on("pageerror", (error) => errors.push(`${width} ${theme} ${profile} ${page.url().split("#")[1] ?? ""}: ${error.message}`));
-    for (const [hash, kind] of routes) {
+    for (const [hash, kind] of routes) try {
       await page.goto(`${server.base}#${hash}`);
       await settle(page);
       const tabs = await page.$$eval(".view-stage .page-tabs-shell:not(.page-tabpanel *) > .page-tabs-bar [role=tab]", (found) => found.map((tab) => (tab.querySelector("b") ?? tab).textContent.trim()));
@@ -114,9 +134,12 @@ try {
       if (!tabs.length) { rows.push({ ...base, tab: null, ...(await page.evaluate(measure)) }); continue; }
       for (let index = 0; index < tabs.length; index += 1) {
         await page.locator(".view-stage .page-tabs-shell:not(.page-tabpanel *) > .page-tabs-bar [role=tab]").nth(index).click();
-        await page.waitForTimeout(250);
+        await holdStill(page, 400);
         rows.push({ ...base, tab: tabs[index], ...(await page.evaluate(measure)) });
       }
+    } catch (error) {
+      // One page that will not settle is reported and skipped; the rest of the walk goes on.
+      errors.push(`${width} ${theme} ${profile} #${hash}: not measured (${error.message.split("\n")[0]})`);
     }
     await context.close();
   }

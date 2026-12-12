@@ -117,13 +117,13 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
 .phone-mat .pm-focus span { font: 400 20px/1 var(--pf-display); }
 .phone-mat .pm-focus small { font: 800 9px/1 var(--pf-mono); letter-spacing: .08em; }
 .phone-mat .pm-their-hand { position: relative; display: grid; place-items: center; width: 44px; height: 50px; }
-.phone-mat .pm-their-hand i { position: absolute; width: 26px; height: 36px; border-width: 1.5px; border-radius: 3px; box-shadow: 1px 1px 0 var(--pf-line-strong); }
-.phone-mat .pm-their-hand i:nth-child(1) { transform: rotate(-16deg) translateX(-8px); }
-.phone-mat .pm-their-hand i:nth-child(2) { transform: rotate(-6deg) translateX(-3px); }
-.phone-mat .pm-their-hand i:nth-child(3) { transform: rotate(4deg) translateX(2px); }
-.phone-mat .pm-their-hand i:nth-child(4) { transform: rotate(13deg) translateX(7px); }
-.phone-mat .pm-their-hand i:nth-child(5) { transform: rotate(21deg) translateX(11px); }
-.phone-mat .pm-their-hand b { position: relative; z-index: 1; display: grid; place-items: center; min-width: 22px; height: 22px; margin-top: 22px; color: var(--pm-dock-ink); background: var(--pf-ink-panel); border: 1.5px solid var(--pf-brass-on-ink); border-radius: 50%; font: 900 12px/1 var(--pf-mono); }
+.phone-mat .pm-their-hand > i { position: absolute; width: 26px; height: 36px; border-width: 1.5px; border-radius: 3px; box-shadow: 1px 1px 0 var(--pf-line-strong); }
+.phone-mat .pm-their-hand > i:nth-child(1) { transform: rotate(-16deg) translateX(-8px); }
+.phone-mat .pm-their-hand > i:nth-child(2) { transform: rotate(-6deg) translateX(-3px); }
+.phone-mat .pm-their-hand > i:nth-child(3) { transform: rotate(4deg) translateX(2px); }
+.phone-mat .pm-their-hand > i:nth-child(4) { transform: rotate(13deg) translateX(7px); }
+.phone-mat .pm-their-hand > i:nth-child(5) { transform: rotate(21deg) translateX(11px); }
+.phone-mat .pm-their-hand > b { position: relative; z-index: 1; display: grid; place-items: center; min-width: 22px; height: 22px; margin-top: 22px; color: var(--pm-dock-ink); background: var(--pf-ink-panel); border: 1.5px solid var(--pf-brass-on-ink); border-radius: 50%; font: 900 12px/1 var(--pf-mono); }
 .phone-mat .pm-combos { min-width: 44px; min-height: 44px; padding: 0 8px; color: var(--pf-ink); background: var(--pf-surface); border: 1.5px solid var(--pf-violet); border-radius: var(--pf-radius-small); font: 800 14px/1 var(--pf-mono); cursor: pointer; }
 .phone-mat .pm-combos b { font-size: 12px; }
 
@@ -203,8 +203,8 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
 /* ---------- Hand ---------- */
 .phone-mat .pm-hand { position: relative; z-index: 8; padding: 0 var(--pm-gutter); background: linear-gradient(var(--pf-canvas), var(--pf-canvas-deep)); }
 .phone-mat .pm-piles { position: absolute; z-index: 2; top: 6px; right: var(--pm-gutter); display: flex; gap: 6px; margin: 0; }
-.phone-mat .pm-piles span { display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px; color: var(--pf-muted); background: var(--pf-surface-raised); border: 1px solid var(--pf-line); border-radius: 999px; font: 800 11px/1.3 var(--pf-mono); }
-.phone-mat .pm-piles i { font-style: normal; }
+.phone-mat .pm-piles > span { display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px; color: var(--pf-muted); background: var(--pf-surface-raised); border: 1px solid var(--pf-line); border-radius: 999px; font: 800 11px/1.3 var(--pf-mono); }
+.phone-mat .pm-piles > span > i { font-style: normal; }
 /* The fan reaches to 4 px from the screen edges, so each card's uncovered strip stays at least a badge wide. */
 .phone-mat .pm-fan { position: relative; height: calc(var(--pm-card-w) * 1.4 + 30px); margin: 0 calc(4px - var(--pm-gutter)); padding: 0; list-style: none; touch-action: pan-y; }
 .phone-mat .pm-slot { position: absolute; bottom: 0; left: 50%; width: var(--pm-card-w); transform: translateX(calc(-50% + var(--x))) translateY(calc(var(--drop) + 6px)) rotate(var(--r)); transform-origin: 50% 100%; transition: transform .22s cubic-bezier(.2, .9, .3, 1.1), opacity .2s ease, filter .2s ease; }
@@ -435,3 +435,56 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
 .phone-mat .auto-takeover { font: 400 20px/1 var(--pf-display); }
 .phone-mat .auto-speed button { font: 800 13px/1 var(--pf-mono); }
 .phone-mat .auto-skip { font: 800 13px/1.1 var(--pf-label); }
+
+/* ---------- Hand layouts (app/hand-layouts.ts; docs/design/phone-hand/) ----------
+   The spotlight is the phone hand. ?hand=fan|wide|rail on the address keeps the other layouts for comparison. */
+/* Wide fan: the cards turn about a pivot below the hand, so their tops (badge, name, art) spread apart. */
+.phone-mat .pm-hand[data-hand="wide"] .pm-fan { height: calc(var(--pm-card-w) * 1.4 + 44px); }
+.phone-mat .pm-hand[data-hand="wide"] .pm-slot { transform-origin: 50% 210%; }
+.phone-mat .pm-hand[data-hand="wide"] .pm-slot,
+.phone-mat .pm-hand[data-hand="wide"] .pm-slot.is-digital.is-unplayable { transform: translateX(calc(-50% + var(--x))) translateY(calc(var(--drop) + 18px)) rotate(var(--r)); }
+.phone-mat .pm-hand[data-hand="wide"] .pm-slot.is-playable { transform: translateX(calc(-50% + var(--x))) translateY(calc(var(--drop) + 4px)) rotate(var(--r)); }
+
+/* Spotlight: one card upright and full size in the hand; the rest small and fanned behind it, in hand order. */
+.phone-mat .pm-hand[data-hand="spotlight"] .pm-fan { height: calc(var(--pm-card-w) * 1.4 + 20px); }
+.phone-mat .pm-hand[data-hand="spotlight"] .pm-slot,
+.phone-mat .pm-hand[data-hand="spotlight"] .pm-slot.is-playable,
+.phone-mat .pm-hand[data-hand="spotlight"] .pm-slot.is-digital.is-unplayable { transform-origin: 50% 100%; transform: translateX(calc(-50% + var(--x))) translateY(calc(var(--drop) + 4px)) rotate(var(--r)) scale(var(--s)); }
+/* The cards behind wait their turn: their why-chips and hints show when they stand up. */
+.phone-mat .pm-hand[data-hand="spotlight"] .pm-slot.is-behind :is(.sf-why, .pm-card-hint) { visibility: hidden; }
+.phone-mat.has-stand .pm-hand[data-hand="spotlight"] .pm-slot { transform: translateX(calc(-50% + var(--x))) translateY(calc(var(--drop) + 18px)) rotate(var(--r)) scale(var(--s)); }
+
+/* Rail: no overlap; one row of full cards that scrolls sideways (snap), the whole face of each card in view. */
+.phone-mat .pm-hand[data-hand="rail"] .pm-fan { display: flex; gap: 8px; height: auto; margin: 0 calc(0px - var(--pm-gutter)); padding: 22px var(--pm-gutter) 8px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: var(--pm-gutter); touch-action: pan-x pan-y; scrollbar-width: thin; }
+.phone-mat .pm-hand[data-hand="rail"] .pm-slot,
+.phone-mat .pm-hand[data-hand="rail"] .pm-slot.is-playable,
+.phone-mat .pm-hand[data-hand="rail"] .pm-slot.is-digital.is-unplayable,
+.phone-mat.has-stand .pm-hand[data-hand="rail"] .pm-slot { position: relative; left: auto; bottom: auto; flex: 0 0 var(--pm-card-w); transform: none; scroll-snap-align: start; }
+.phone-mat .pm-hand[data-hand="rail"] .pm-slot.is-digital.is-unplayable { translate: 0 8px; }
+.phone-mat .pm-hand[data-hand="rail"] .pm-piles { top: 2px; }
+
+/* A status landing on a fighter plays on that fighter (app/status-cues.ts reads its polarity from the status data):
+   one that helps lifts them with a brass ring and rising chevrons, one that hurts washes them in ink with falling
+   drops. Visible as a still mark when motion is reduced (the moment clears when the mat's beat ends). */
+.phone-mat .pm-status-moment { position: absolute; z-index: 3; inset: 18% 14% 0; pointer-events: none; }
+.phone-mat .pm-status-moment::before { content: ""; position: absolute; left: 8%; right: 8%; bottom: 0; height: 16%; border-radius: 50%; border: 3px solid var(--pf-status-ink); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pf-status-ink) 28%, transparent); }
+.phone-mat .pm-status-moment i { position: absolute; width: 18%; aspect-ratio: 1; background: var(--pf-status-ink); filter: drop-shadow(1px 2px 0 var(--pf-shadow-ink-color)); }
+.phone-mat .pm-status-moment i:nth-child(1) { left: 10%; top: 30%; }
+.phone-mat .pm-status-moment i:nth-child(2) { left: 41%; top: 10%; }
+.phone-mat .pm-status-moment i:nth-child(3) { right: 10%; top: 36%; }
+.phone-mat .pm-status-moment.is-positive { --pf-status-ink: var(--pf-brass); }
+.phone-mat .pm-status-moment.is-positive i { clip-path: polygon(50% 0, 100% 60%, 72% 60%, 72% 100%, 28% 100%, 28% 60%, 0 60%); }
+.phone-mat .pm-status-moment.is-negative { --pf-status-ink: var(--pf-danger); }
+.phone-mat .pm-status-moment.is-negative::after { content: ""; position: absolute; inset: 0 0 8%; border-radius: 40% 40% 12% 12%; background: color-mix(in srgb, var(--pf-ink) 22%, transparent); mix-blend-mode: multiply; }
+.phone-mat .pm-status-moment.is-negative i { width: 12%; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); }
+:root[data-theme="dark"] .phone-mat .pm-status-moment.is-negative::after { background: color-mix(in srgb, var(--pf-canvas-deep) 45%, transparent); mix-blend-mode: normal; }
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="reduced"]) .phone-mat:not(.is-still) .pm-status-moment { animation: pm-status-fade 1s ease-out both; }
+  :root:not([data-motion="reduced"]) .phone-mat:not(.is-still) .pm-status-moment.is-positive i { animation: pm-status-rise .9s ease-out both; }
+  :root:not([data-motion="reduced"]) .phone-mat:not(.is-still) .pm-status-moment.is-negative i { animation: pm-status-drip .9s ease-in both; }
+  :root:not([data-motion="reduced"]) .phone-mat:not(.is-still) .pm-status-moment i:nth-child(2) { animation-delay: .12s; }
+  :root:not([data-motion="reduced"]) .phone-mat:not(.is-still) .pm-status-moment i:nth-child(3) { animation-delay: .24s; }
+}
+@keyframes pm-status-fade { 0% { opacity: 0; } 15% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes pm-status-rise { from { opacity: 0; translate: 0 60%; } 30% { opacity: 1; } to { opacity: 0; translate: 0 -90%; } }
+@keyframes pm-status-drip { from { opacity: 0; translate: 0 -40%; } 30% { opacity: 1; } to { opacity: 0; translate: 0 120%; } }

@@ -11,6 +11,7 @@ import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type Poin
 import { replaceRoute, type SiteRoute } from "./routing";
 import { keyedTab, NO_WHEEL_GESTURE, showsSteps, startsGesture, swipeDirection, turnPage, wheelPixels, wheelTurn } from "./pager-swipe";
 import { prefersReducedMotion } from "./paper-toast-context";
+import { useMediaQuery } from "./use-media-query";
 import { SAVE_PREFIX, visitStorage } from "./save-store.ts";
 
 export type PageTab<T extends string> = { id: T; label: string; hint?: string };
@@ -180,17 +181,6 @@ export function PageTabs<T extends string>({ id, label, tabs, value, onChange, c
   const labels = tabs.map((entry) => entry.label);
   const change = (tab: T) => { onChange(tab); if (route) replaceRoute(route(tab)); };
   const { turnTo, panelProps, slideClass, announcement } = usePager({ labels, at, onTurn: (index) => change(tabs[index].id), enabled: pager });
-  // When the tab row scrolls sideways (phones), keep the chosen tab in it without moving the page.
-  const activeTabId = `${id}-tab-${tabs[at]?.id ?? value}`;
-  useEffect(() => {
-    const tab = document.getElementById(activeTabId);
-    const row = tab?.parentElement;
-    if (!tab || !row || row.scrollWidth <= row.clientWidth) return;
-    const tabBounds = tab.getBoundingClientRect();
-    const rowBounds = row.getBoundingClientRect();
-    if (tabBounds.left < rowBounds.left) row.scrollLeft += tabBounds.left - rowBounds.left - 8;
-    else if (tabBounds.right > rowBounds.right) row.scrollLeft += tabBounds.right - rowBounds.right + 8;
-  }, [activeTabId]);
   // The ‹ › steps show only when the tab row does not fit on one line (docs/design/nav-shell/plan.md, M8).
   const rowRef = useRef<HTMLDivElement>(null);
   const [overflowing, setOverflowing] = useState(false);
@@ -204,6 +194,22 @@ export function PageTabs<T extends string>({ id, label, tabs, value, onChange, c
     observer.observe(row);
     return () => observer.disconnect();
   }, [tabs.length]);
+  // When the tab row scrolls sideways (phones), keep the chosen tab in it without moving the page.
+  const activeTabId = `${id}-tab-${tabs[at]?.id ?? value}`;
+  useEffect(() => {
+    const tab = document.getElementById(activeTabId);
+    const row = tab?.parentElement;
+    if (!tab || !row || row.scrollWidth <= row.clientWidth) return;
+    const tabBounds = tab.getBoundingClientRect();
+    const rowBounds = row.getBoundingClientRect();
+    // A row that fades its trailing edge (the phone folder strip) keeps the open tab clear of the fade, so its label
+    // is never read cut short.
+    const fade = getComputedStyle(row).maskImage?.startsWith("linear-gradient") || getComputedStyle(row).getPropertyValue("-webkit-mask-image").startsWith("linear-gradient") ? 26 : 0;
+    // A snapping row (the folder strip) brings a hidden tab to its start, where the snap keeps it; others nudge it in.
+    const snaps = getComputedStyle(row).scrollSnapType.startsWith("x");
+    if (tabBounds.left < rowBounds.left) row.scrollLeft += tabBounds.left - rowBounds.left - (snaps ? 0 : 8);
+    else if (tabBounds.right > rowBounds.right - fade) row.scrollLeft += snaps ? tabBounds.left - rowBounds.left : tabBounds.right - rowBounds.right + fade + 8;
+  }, [activeTabId, overflowing]);
   // Turns once per request (a new `advance` object), whatever else re-renders.
   useEffect(() => { if (advance) turnTo(tabs.findIndex((entry) => entry.id === advance.to), true, advance.announce); }, [advance]);
   const move = (event: KeyboardEvent<HTMLButtonElement>) => {
@@ -214,7 +220,9 @@ export function PageTabs<T extends string>({ id, label, tabs, value, onChange, c
     document.getElementById(`${id}-tab-${tabs[next].id}`)?.focus();
   };
 
-  const steps = pager && showsSteps(tabs.length, overflowing, sticky);
+  // The folder strip counts its tabs from five on phones only; wide screens show every tab in full.
+  const phoneStrip = useMediaQuery("(max-width: 860px)");
+  const steps = pager && showsSteps(tabs.length, overflowing, sticky && phoneStrip);
   return <div className={`page-tabs-shell${pager ? " is-pager" : ""}${sticky ? " is-sticky" : ""}${className ? ` ${className}` : ""}`}>
     <div className="page-tabs-bar">
       <div ref={rowRef} className="page-tabs" role="tablist" aria-label={label} style={{ ["--tab-count" as string]: tabs.length }}>{tabs.map((entry, index) => <button key={entry.id} type="button" role="tab" id={`${id}-tab-${entry.id}`} aria-selected={value === entry.id} aria-controls={`${id}-panel`} tabIndex={value === entry.id ? 0 : -1} className={value === entry.id ? "is-on" : ""} onClick={() => turnTo(index, false)} onKeyDown={move}>

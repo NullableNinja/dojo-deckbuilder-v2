@@ -1,11 +1,11 @@
 // The Collection: the Pack Counter (the one place packs are opened), the Supply Cabinet, today's filing, your card
 // series as binder pages, your Clearance Level and its track, the fighters and Bosses still locked, and how Merit is
 // earned (docs/collection-packs-plan.md). Presentation only: every number comes from the career store and the data.
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import cardsJson from "./data/cards.json";
 import { artistUrl, fighterIllustrationUrl } from "./card-art";
 import { CareerRing, holdingsText, useCareerSummary } from "./career-ui";
-import { plural, rewardLabel, titleCase } from "./career-labels";
+import { plural, rewardLabel, SURPRISE_LABEL, titleCase } from "./career-labels";
 import { careerStore, economy, type Reward } from "./career";
 import { useCareer } from "./use-career";
 import { navigate, replaceRoute } from "./routing";
@@ -21,10 +21,10 @@ import "./collection-page.css";
 import { DiplomaWall, Wardrobe } from "./wardrobe";
 import { PageTabs, usePageTab, type PageTab } from "./page-tabs";
 import { CollectionForgeTile } from "./forge-showcase";
-import { PrintingBanner } from "./printing-choice";
 import { FoilDrawDesk } from "./foil-draw";
 import { LevelMeter } from "./level-meter";
 import { cashLabel, shop } from "./shop";
+import { Term } from "./term";
 
 type CollectionTab = "packs" | "supply" | "record" | "unlocks" | "cards" | "wardrobe";
 /** Unlocks shown before "Show all": the next two rows. */
@@ -54,10 +54,18 @@ function previewLevels(level: number) {
   return economy.levels.slice(start, start + LEVEL_PREVIEW);
 }
 
-/** Reward chips for one level, by importance: tickets, fighters, Bosses, series, the rest. */
-function rewardChips(rewards: Reward[]) {
+/** Reward chips for one level, by importance: tickets, fighters, Bosses, series, the rest. On a level still ahead the
+ *  modes fold into one unnamed "Something new opens": a new mode is a surprise (app/mode-reveal.tsx), never a teaser. */
+function rewardChips(all: Reward[], ahead: boolean) {
+  const rewards = ahead ? foldModes(all) : all;
   const order = (reward: Reward) => ["unlock-mode", "unlock-character", "unlock-edition", "forge-slot", "gold-star", "booster-ticket", "foil-sheet", "unlock-boss", "unlock-booster", "starter-kit-choice", "title", "cosmetic"].indexOf(reward.kind);
-  return [...rewards].sort((a, b) => order(a) - order(b)).map((reward, index) => ({ reward, key: `${reward.kind}-${index}`, label: reward.kind === "unlock-booster" ? `${rewardLabel(reward)}` : rewardLabel(reward) }));
+  return [...rewards].sort((a, b) => order(a) - order(b)).map((reward, index) => ({ reward, key: `${reward.kind}-${index}`, label: reward.kind === "unlock-mode" && !reward.mode ? SURPRISE_LABEL : rewardLabel(reward) }));
+}
+
+/** The level's modes as one unnamed unlock-mode reward (no mode id), the rest as they are. */
+function foldModes(rewards: Reward[]): Reward[] {
+  const rest = rewards.filter((reward) => reward.kind !== "unlock-mode");
+  return rest.length === rewards.length ? rest : [{ kind: "unlock-mode" }, ...rest];
 }
 
 const KIND_ICON: Record<string, string> = { "unlock-mode": "⚑", "foil-sheet": "✧", "unlock-edition": "❡", "booster-ticket": "▤", "unlock-character": "☗", "unlock-boss": "♛", "unlock-booster": "✦", "starter-kit-choice": "▣", "forge-slot": "⚒", "gold-star": "✪", title: "★", cosmetic: "◇" };
@@ -144,13 +152,12 @@ export default function CollectionPage({ art, routeTab }: { art: CardArt; routeT
   return <main className="page-shell shell collection-page" aria-labelledby="collection-title">
     <header className="collection-heading">
       <h1 id="collection-title">Collection</h1>
-      <span>Clearance Level {summary.level} · <b className="collection-score" title="Your collection score: every card, foil, finished series and fighter adds to it">Collection {score.toLocaleString()}</b></span>
+      <span><Term id="clearance-level">Clearance Level</Term> {summary.level} · <b className="collection-score" title="Your collection score: every card, foil, finished series and fighter adds to it">Collection {score.toLocaleString()}</b></span>
       <button type="button" className="text-link collection-earn-link" onClick={showEarning}>How Merit is earned <span aria-hidden="true">›</span></button>
     </header>
     <div className="collection-printings" role="group" aria-label="Collection printing">
       {COLLECTION_PRINTINGS.map((printing) => <button key={printing} type="button" aria-pressed={printing === edition} onClick={() => chooseEdition(printing)}>{collectionPrintingLabel(printing)}</button>)}
     </div>
-    <PrintingBanner compact />
     <PageTabs id="collection" label="Collection" tabs={tabs} value={tab} onChange={setTab} route={tabRoute} sticky className="collection-folder">
       {tab === "packs" && <>
         {state.openDojo && <aside className="collection-note" role="note"><p><b>Open Dojo is on.</b> The full catalog is on loan and matches pay nothing. Your record is safe.</p><button type="button" className="button ghost" onClick={() => careerStore.setOpenDojo(false)}>Back to My Collection</button></aside>}
@@ -205,7 +212,7 @@ export default function CollectionPage({ art, routeTab }: { art: CardArt; routeT
               return <li key={entry.level} ref={state === "current" ? currentRef : undefined} className={`level-node is-${state}${summary.nextLevel?.level === entry.level ? " is-next" : ""}`} aria-current={state === "current" ? "step" : undefined}>
                 <span className="level-node-badge"><small>Lv</small><b>{entry.level}</b>{state === "cleared" && <i aria-hidden="true">✓</i>}</span>
                 <span className="level-node-merit">{entry.meritTotal.toLocaleString()} Merit</span>
-                <ul>{rewardChips(entry.rewards).map((chip) => <li key={chip.key} className={`reward-chip reward-chip--${chip.reward.kind}`}><i aria-hidden="true">{KIND_ICON[chip.reward.kind] ?? "•"}</i>{chip.label}</li>)}</ul>
+                <ul>{rewardChips(entry.rewards, state === "locked").map((chip) => <li key={chip.key} className={`reward-chip reward-chip--${chip.reward.kind}`}><i aria-hidden="true">{KIND_ICON[chip.reward.kind] ?? "•"}</i>{chip.label}</li>)}</ul>
                 {entry.quarters && <ol className="level-node-quarters" aria-label={`On the way to Level ${entry.level + 1}`}>{QUARTER_MARKS.filter((quarter) => entry.quarters?.[quarter]?.length).map((quarter) => {
                   const paid = (state === "cleared") || (state === "current" && (careerState.claimedQuarters ?? []).includes(`${entry.level}:${quarter}`));
                   return <li key={quarter} className={paid ? "is-paid" : undefined}><b>{quarter}%</b>{entry.quarters![quarter]!.map(rewardLabel).join(", ")}{paid && <span className="sr-only"> (paid)</span>}</li>;
@@ -241,7 +248,7 @@ export default function CollectionPage({ art, routeTab }: { art: CardArt; routeT
         <section className="collection-block" aria-labelledby="series-title">
           <header><span className="eyebrow">{collectionPrintingLabel(edition)} · {filed} of {inSeries} series cards filed</span><h2 id="series-title">Card series</h2><p>Booster packs hold up to five cards you have not filed yet. Finishing a series pays every time: its rewards, and confetti. Choose a series to open its binder page.</p></header>
           <div className="series-grid" data-pager-ignore="">
-            {editionSeries.map((entry) => <button type="button" key={entry.id} aria-pressed={entry.id === binderSeries?.id} onClick={() => setBinderId(entry.id)} className={`series-card${entry.unlocked ? "" : " is-locked"}${entry.complete ? " is-complete" : ""}`}>
+            {editionSeries.map((entry) => <button type="button" key={entry.id} aria-pressed={entry.id === binderSeries?.id} onClick={() => setBinderId(entry.id)} className={`series-card${entry.unlocked ? "" : " is-locked"}${entry.complete ? " is-complete" : ""}${entry.look ? " has-look" : ""}`} style={entry.look ? ({ "--series-tape": entry.look.tape } as CSSProperties) : undefined}>
               <h3>{collectionSeriesName(entry.name)}</h3>
               <div className="series-bar" role="img" aria-label={`${entry.owned} of ${entry.total} cards`}><i style={{ width: `${entry.total ? Math.round((entry.owned / entry.total) * 100) : 0}%` }} /></div>
               <p><b>{entry.owned}/{entry.total}</b> {entry.complete ? "· complete" : entry.unlocked ? "· open" : `· opens at Clearance Level ${entry.unlockLevel}`}</p>

@@ -11,13 +11,13 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import cardsJson from "./data/cards.json";
 import { artistUrl, facingProps, fighterIllustrationUrl } from "./card-art";
+import { CharacterCard } from "./character-card";
 import { careerStore, economy, matchIdFor, type Payroll } from "./career";
 import { ForgeFiveReceipt, PayrollReceipt } from "./career-payroll";
 import { recordForgeMatch, type ForgeMatchRecord } from "./forge-ledger-record";
 import { useFaceOffBanter } from "./banter-runtime";
 import { fighterShortName, ownedFighters } from "./fighter-roster";
 import { matchEdition, matchTable } from "./match-edition";
-import { withEdition } from "./editions.ts";
 import { opponentHpWords } from "./spare-uniform";
 import { bossTitle, boutSetup, buyOffer, canAfford, chooseInfirmary, chooseLane, eliteDrops, errandOutcome, forkFor, halfFloorFor, infirmaryFor, leaveShop, pettyCash, rivalFor, runCardName, runEdition, chooseIncident, currentStop, endingFor, incidentFor, isFight, rerollOffers, rerollsLeft, flavorFor, floorsCleared, FLOORS, newRun, offersFor, passStop, readFieldTest, recordBout, references, runForgeFive, shopFor, stopsFor, takeOffer, todaysNotice, twistFor, writeFieldTest, type FieldBest, type FieldRun, type Stop } from "./field-test";
 import config from "../content/field-test.json";
@@ -53,7 +53,8 @@ const FIGHTERS = CARDS.filter((card) => card.cardType === "Character");
 /** A bout's table: the run's own copy of the Forge Five joins its Market (app/forge-five.ts). */
 // The bout table in the printing the run was dealt when it started, whatever the policy says now (a run never mixes
 // printings; an older run is a First Printing run).
-const TABLE = (run: FieldRun) => withEdition(matchTable("field-test", { tempo: true, locations: false, balancedMarket: true, houseRules: [] as string[] }, "quick-duel", runForgeFive(run)), runEdition(run));
+// The run's printing is set before the Forge Five is added, so the Five sits out of a Second Printing run's table (M7).
+const TABLE = (run: FieldRun) => matchTable("field-test", { tempo: true, locations: false, balancedMarket: true, houseRules: [] as string[] }, "quick-duel", runForgeFive(run), undefined, runEdition(run));
 const portrait = (id: string) => { const card = BY_ID.get(id); return card ? fighterIllustrationUrl(card) ?? artistUrl(card) : undefined; };
 const AUTO_TABLE = economy.packs.earnRules.tables.find((table) => table.id === "auto-battle");
 const AUTO_SHARE = AUTO_TABLE?.meritShare ?? 0;
@@ -73,7 +74,9 @@ function Kit({ run }: { run: FieldRun }) {
   const forge = run.forge?.specs.length ? [{ term: "Forge Five", text: `Forge Five on this run: ${run.forge.specs.length} (${run.forge.specs.map((spec) => spec.name).join(", ")}), in every bout's Market` }] : [];
   const references = (run.references ?? 0) > 0 ? [{ term: "References", text: `+${run.references} Max HP from fighters who vouched for you` }] : [];
   const cash = [{ term: "Petty Cash", text: <><CashChip amount={pettyCash(run)} /> <small className="field-kit-note">won fights pay it; the half floors' merchants take it</small></> }];
-  return <RunKitPanel kit={run} fighterName={BY_ID.get(run.fighterId)?.name ?? ""} portrait={portrait(run.fighterId)} rerolls={rerollsLeft(run)} rerollText="swap all three finds at a stop for new ones" rows={[...cash, ...forge, ...references]} />;
+  // The run's printing, said once it is not the First Printing every older run was on.
+  const printing = runEdition(run) === "second-printing" ? [{ term: "Printing", text: "Second Printing: finds, Locker Keys and bouts deal the redesigned cards" }] : [];
+  return <RunKitPanel kit={run} fighterName={BY_ID.get(run.fighterId)?.name ?? ""} portrait={portrait(run.fighterId)} rerolls={rerollsLeft(run)} rerollText="swap all three finds at a stop for new ones" rows={[...printing, ...cash, ...forge, ...references]} nameOf={runCardName(run)} />;
 }
 
 /** Who vouches for the next run, and how to earn more references. */
@@ -100,9 +103,11 @@ function FighterPick({ best, onPick }: { best: FieldBest; onPick: (id: string) =
     <ul aria-describedby="field-pick-hint">{roster.map((card) => {
       const record = best.byFighter[card.catalogId];
       const isChosen = card.catalogId === chosenId;
-      return <li key={card.catalogId}><button type="button" aria-pressed={isChosen} onClick={() => setChosenId(card.catalogId)} className={[record?.passed ? "is-passed" : "", isChosen ? "is-chosen" : ""].filter(Boolean).join(" ") || undefined}>
-        <img src={portrait(card.catalogId)} alt="" loading="lazy" /><b>{card.name}</b><small>{card.stats?.ATK ?? "?"} ATK · {card.stats?.DEF ?? "?"} DEF · {card.stats?.Speed ?? "?"} SPD</small>
-        <span className="field-pick-record">{record ? (record.passed ? `Passed ×${record.passed}` : `Best: Floor ${record.bestFloor}`) : "No runs yet"}</span>
+      const recordText = record ? (record.passed ? `Passed ×${record.passed}` : `Best: Floor ${record.bestFloor}`) : "No runs yet";
+      return <li key={card.catalogId}><button type="button" aria-pressed={isChosen} onClick={() => setChosenId(card.catalogId)} className={[record?.passed ? "is-passed" : "", isChosen ? "is-chosen" : ""].filter(Boolean).join(" ") || undefined}
+        aria-label={`${card.name}: ${card.stats?.ATK ?? "?"} ATK, ${card.stats?.DEF ?? "?"} DEF, ${card.stats?.Speed ?? "?"} Speed. ${recordText}.`}>
+        <CharacterCard fighter={card} decorative />
+        <span className="field-pick-record">{isChosen && <b aria-hidden="true">✓ </b>}{recordText}</span>
       </button></li>;
     })}</ul>
     <div className="field-clock-in pf-pinned-cta">
@@ -349,7 +354,12 @@ export function FieldTestPage() {
     save({ ...run, commended: true });
   }, [run?.id, run?.status]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const freshRun = (fighterId: string) => newRun(fighterId, newRunSeed(), undefined, references(saved.best).bonusHp, currentForgeFive(), [...currentWorldFlags()], matchEdition("field-test"));
+  // A new run records the printing the policy deals now, and takes a copy of the Forge Five: forged cards sit at the
+  // tables of either printing (cut-over M7: a Second Printing table plays each as its effect program, app/forge-five.ts).
+  const freshRun = (fighterId: string) => {
+    const edition = matchEdition("field-test");
+    return newRun(fighterId, newRunSeed(), undefined, references(saved.best).bonusHp, currentForgeFive(), [...currentWorldFlags()], edition);
+  };
   // Run it back: after a run on orders, the same fighter straight onto orders again, while the Timesheet has room.
   const runItBack = run && run.status !== "active" && run.orderLog?.length && chain.handFloor >= 1 && !careerStore.timesheet()?.full
     ? () => { setCommendation(null); chain.runItBack(freshRun(run.fighterId)); }

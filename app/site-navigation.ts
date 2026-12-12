@@ -55,6 +55,9 @@ export const PLACES: readonly Place[] = [
   { id: "review", page: "review", label: "Quarterly Review", note: "The weekly boss: coach your agent from the corner.", owner: "home", drawer: "today", mode: "quarterly-review", aliases: ["the quarterly review", "weekly boss", "quarterly", "review"], art: "ronin-reroll" },
   { id: "cards", page: "cards", label: "Card Library", note: "Every card in both printings; open your boosters here.", owner: "cards", drawer: "collect", mode: "card-library", aliases: ["library", "cards", "catalog", "boosters"], art: "librarian-lin" },
   { id: "collection", page: "collection", label: "Collection", note: "Your series, tickets, foils and the Clearance Level track.", owner: "cards", drawer: "collect", mode: "collection", aliases: ["my cards", "packs", "booster", "series", "foils"], art: "the-belt-collector" },
+  // The Wardrobe is the Collection's folder tab, and a place of its own so the Desk and search find it (the owner,
+  // Dec 12: "I don't know how to access the wardrobe ... search doesn't find it"). It opens with the Collection.
+  { id: "wardrobe", page: "collection", label: "Wardrobe", note: "Card backs, mat frames, board tokens and titles: wear what you have earned.", owner: "cards", drawer: "collect", mode: "collection", route: { page: "collection", tab: "wardrobe" }, aliases: ["cosmetics", "card back", "card backs", "mat frame", "mat frames", "frame", "title", "titles", "board token", "board tokens", "outfit", "my look", "diplomas"], art: "glitterpunch" },
   { id: "forge", page: "forge", label: "Card Forge", note: "Make a card that plays in your matches.", owner: "cards", drawer: "collect", mode: "forge", aliases: ["forge", "custom card", "make a card", "create a card", "forge five", "binder", "forged cards", "recipes", "gold stars", "improve a card", "upgrade a fighter"], art: "janitor-joe" },
   { id: "personnel", page: "personnel", label: "Personnel Files", note: "Every fighter's record, seals and favourite cards.", owner: "story", drawer: "collect", mode: "personnel", aliases: ["fighters", "fighter files", "dossier", "roster", "personnel"], art: "auntie-parry" },
   { id: "replay", page: "replay", label: "Instant Replay", note: "Watch your recent matches again, or a shared one.", owner: "play", drawer: "collect", mode: "replays", aliases: ["replays", "your replays", "watch again"], art: "honorable-trash-panda" },
@@ -62,8 +65,7 @@ export const PLACES: readonly Place[] = [
   { id: "kata", page: "kata", label: "Kata Problems", note: "Find the knockout: puzzles on the real engine.", owner: "play", drawer: "learn", mode: "kata", aliases: ["puzzle", "puzzles", "kata"], art: "master-mimen" },
   { id: "quickstart", page: "quickstart", label: "Quick Start", note: "Set up and play the first round.", owner: "desk", drawer: "learn", reference: true, aliases: ["setup", "first round", "learn to play"] },
   { id: "rules", page: "rules", label: "Full Rules", note: "Every official procedure.", owner: "desk", drawer: "learn", reference: true, aliases: ["rules", "rulebook"] },
-  { id: "rulings", page: "rulings", label: "Rulings & Variants", note: "Official clarifications and optional table variants.", owner: "desk", drawer: "learn", reference: true, aliases: ["rulings", "variants", "house rules"] },
-  { id: "glossary", page: "glossary", label: "Glossary", note: "Find every defined term.", owner: "desk", drawer: "learn", reference: true, aliases: ["terms", "glossary", "field manual"] },
+  { id: "manual", page: "manual", label: "Field Manual", note: "Every word the game uses: terms, rewards, the mat, modes, house rules and rulings.", owner: "desk", drawer: "learn", reference: true, aliases: ["glossary", "terms", "rulings", "official rulings", "variants", "house rules", "manual", "field manual", "merit", "rewards"] },
   { id: "story", page: "story", label: "Backstory", note: "Why a filing cabinet became sacred.", owner: "story", drawer: "learn", reference: true, aliases: ["lore", "world", "history"] },
   { id: "search", page: "search", label: "Search", note: "Cards, rules, rulings and every place.", owner: "desk", reference: true },
   { id: "settings", page: "settings", label: "Settings", note: "Your name, look, play and saves.", owner: "agent", aliases: ["preferences", "lighting", "theme", "options"] },
@@ -101,6 +103,18 @@ export const drawerPlaces = (drawer: DeskDrawer) => PLACES.filter((place) => pla
 export const pageLabel = (page: SitePage) => BY_PAGE.get(page)?.label ?? (page === "lab" ? "Design Lab" : "Home");
 export const placeRoute = (place: Place): SiteRoute => place.route ?? topLevelRoute(place.page);
 
+const tabOf = (route: SiteRoute) => ("tab" in route && typeof route.tab === "string" ? route.tab : undefined);
+/** Whether the player is at a place now: its page (Quick Duel alone on Play), and for a place that is a page's folder
+ *  tab (the Wardrobe), that tab; the page's own place is not "here" on a tab another place stands for. */
+export function placeIsHere(place: Place, route: SiteRoute): boolean {
+  if (place.page !== route.page) return false;
+  if (place.page === "playtest") return place.id === "playtest";
+  const tab = tabOf(placeRoute(place));
+  const at = tabOf(route);
+  if (tab) return at === tab;
+  return !PLACES.some((other) => other !== place && other.page === place.page && at !== undefined && tabOf(placeRoute(other)) === at);
+}
+
 /**
  * A tab's aria-current on a route: "page" when the route is the tab's own page, "true" when the route is a deeper page
  * the tab owns, nothing otherwise. The Desk tab owns reference pages; it shows "true" there, never "page".
@@ -109,6 +123,28 @@ export function tabCurrent(tab: ShellTab, route: SiteRoute): "page" | "true" | u
   const own = SHELL_TABS.find((entry) => entry.id === tab)?.page;
   if (own && route.page === own) return "page";
   return ownerOfPage(route.page) === tab ? "true" : undefined;
+}
+
+/** A bar tab as drawn for this player: its own, or the stand-in that holds its place while its mode is still closed. */
+export type BarTab = { id: ShellTab; label: string; page?: PlacePage; icon: ShellTab | "learn" };
+/** What holds a closed tab's place. At Level 1 the Card Library is closed, so the Cards slot reads Learn and opens
+ *  The Fundamentals (open from the start); the bar keeps its five tabs and never looks broken. The tab's own mode
+ *  then arrives with the unlock reveal (app/mode-reveal.tsx), which flies it into this slot. */
+export const STAND_IN = { label: "Learn", page: "fundamentals" as PlacePage, icon: "learn" as const };
+
+/** The five tabs for a player: a tab whose page is closed (sealed(page) true) shows the stand-in instead. */
+export function barTabs(sealed: (page: PlacePage) => boolean): BarTab[] {
+  return SHELL_TABS.map((tab) => (tab.page && sealed(tab.page) ? { id: tab.id, ...STAND_IN } : { ...tab, icon: tab.id }));
+}
+
+/** aria-current among the bar as drawn: the tab whose page this is wins alone; otherwise the owner tab is "inside".
+ *  A stand-in is never "inside" its closed tab's pages (a direct link to #cards at Level 1 lights no tab). */
+export function barCurrent(tabs: readonly BarTab[], tab: ShellTab, route: SiteRoute): "page" | "true" | undefined {
+  const own = tabs.find((entry) => entry.page === route.page);
+  if (own) return own.id === tab ? "page" : undefined;
+  const drawn = tabs.find((entry) => entry.id === tab);
+  if (drawn?.icon === STAND_IN.icon) return undefined;
+  return tabCurrent(tab, route);
 }
 
 /** Where the top bar's back arrow goes: the owner tab's own page (the ID card's and the Desk's pages go Home). */

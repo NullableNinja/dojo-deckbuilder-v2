@@ -48,7 +48,7 @@ export function CareerBand({ summary, onGo }: { summary: CareerSummary; onGo: (p
   const packsAt = packsLockedAt();
   const canOpen = summary.tickets > 0 && packsAt === null;
   const headline = summary.tickets > 0
-    ? `${summary.tickets} Booster ${summary.tickets === 1 ? "Ticket is" : "Tickets are"} ${packsAt ? `saved: packs open at Clearance Level ${packsAt}.` : "waiting to be opened."}`
+    ? `${summary.tickets} Booster ${summary.tickets === 1 ? "Ticket is" : "Tickets are"} ${packsAt ? "kept safe for later." : "waiting to be opened."}`
     : summary.level === 1 && summary.merit === 0 ? "Win or finish a match to start your record." : `${summary.nextLevel ? summary.progress.next! - summary.merit : 0} Merit to Level ${summary.nextLevel?.level ?? summary.level}.`;
   return <section className="shell home-block career-band" aria-labelledby="career-band-title">
     <header className="home-block-head"><span className="home-block-tab" aria-hidden="true" /><div><h2 id="career-band-title">Your dojo record.</h2><p>{headline}</p></div></header>

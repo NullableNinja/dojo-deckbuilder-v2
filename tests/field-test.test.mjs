@@ -307,3 +307,58 @@ test("a run saved before runs recorded a printing finishes in the First Printing
   for (let stop = 0; stop < STOPS.length; stop += 1) for (const offer of offersFor({ ...old, stop })) if (offer.catalogId && offer.boon !== "shred") { dealt += 1; assert.ok(firstMarket.has(offer.catalogId), `${offer.catalogId} is a First Printing card`); }
   assert.ok(dealt > 0, "the old run's stops dealt cards");
 });
+
+// ---- Reconciled from the sp-cutover-2 branch ---------------------------------------------------------------------------
+
+test("neither printing's run market offers the starter deck (the rewritten starters joined the Second Printing pack in M1)", async () => {
+  const { marketFor } = await import("../app/run-kit.ts");
+  const starters = new Set(JSON.parse((await import("node:fs")).readFileSync(new URL("../app/data/game-definition.json", import.meta.url), "utf8")).starterDeck.map((entry) => entry.catalogId));
+  for (const edition of ["first-printing", "second-printing"]) assert.ok(marketFor(edition).every((card) => !starters.has(card.catalogId)), edition);
+  for (let seed = 1; seed <= 60; seed += 1) for (const kind of ["boon", "supply", "vending"]) {
+    const run = { ...newRun(FIGHTER, seed, undefined, 0, null, [], "second-printing"), stop: STOPS.findIndex((stop) => stop.kind === kind) };
+    for (const offer of offersFor(run)) if (offer.boon !== "shred") assert.ok(!starters.has(offer.catalogId), `${offer.label} is not a starter`);
+  }
+});
+
+test("a Second Printing run names its shredder offers and gamble outcomes in the Second Printing", async () => {
+  const { cardNameIn } = await import("../app/run-kit.ts");
+  let shredSeen = false;
+  for (let seed = 1; seed <= 200 && !shredSeen; seed += 1) {
+    const offer = offersFor({ ...newRun(FIGHTER, seed, undefined, 0, null, [], "second-printing"), stop: STOPS.findIndex((stop) => stop.kind === "boon") }).find((entry) => entry.boon === "shred");
+    if (offer) { assert.equal(offer.label, `Shredder: ${cardNameIn(offer.catalogId, "second-printing")}`); shredSeen = true; }
+  }
+  assert.ok(shredSeen);
+  for (let seed = 1; seed <= 80; seed += 1) {
+    const run = { ...newRun(FIGHTER, seed, undefined, 0, null, [], "second-printing"), stop: STOPS.findIndex((stop) => stop.kind === "event") };
+    const incident = incidentFor(run);
+    const index = incident.choices.findIndex((choice) => choice.effects.gamble && (choice.effects.gamble.win.card || choice.effects.gamble.win.equipment || choice.effects.gamble.lose.card || choice.effects.gamble.lose.equipment));
+    if (index < 0) continue;
+    const after = chooseIncident(run, index);
+    for (const id of [...after.added, ...after.equipment]) assert.ok(after.notice.text.includes(cardNameIn(id, "second-printing")), after.notice.text);
+    return;
+  }
+});
+
+test("Standing Orders value a card as the run's printing prints it", async () => {
+  const { styleCardScore } = await import("../app/ladder-orders.ts");
+  const { marketFor } = await import("../app/run-kit.ts");
+  const first = new Map(marketFor("first-printing").map((card) => [card.catalogId, card]));
+  const shared = marketFor("second-printing").filter((card) => first.has(card.catalogId));
+  assert.ok(shared.some((card) => styleCardScore(card.catalogId, "balanced", "second-printing") !== styleCardScore(card.catalogId, "balanced", "first-printing")));
+});
+
+test("the Ladder deals the player's printing: a preview pick gets the Second Printing now, everyone at the switch", async () => {
+  const { EDITION_POLICY, editionFor, withSwitch } = await import("../app/edition-policy.ts");
+  assert.equal(EDITION_POLICY.activities["field-test"].rule, "player");
+  assert.equal(editionFor("field-test", { pick: "second-printing", firstPrintingCleared: false }), "second-printing");
+  assert.equal(editionFor("field-test", { pick: null, firstPrintingCleared: false }), "first-printing");
+  assert.equal(editionFor("field-test", { pick: null, firstPrintingCleared: false }, withSwitch(true)), "second-printing");
+});
+
+test("the Forge Five sits at a run's table in either printing (cut-over M7: Second Printing tables play forged programs)", async () => {
+  const { forgeFiveSitsOut, withForgeFive } = await import("../app/forge-five.ts");
+  const hand = { specs: [{ catalogId: "FORGE-X1", name: "Stapler Parry", kind: "Defense", zone: "Mid", power: 3, effects: [] }], on: true };
+  assert.equal(forgeFiveSitsOut("field-test", withEdition({}, "second-printing"), hand), null);
+  assert.equal(forgeFiveSitsOut("field-test", withEdition({}, "first-printing"), hand), null);
+  assert.equal(withForgeFive("field-test", withEdition({}, "second-printing"), hand).customCards.length, 1);
+});
