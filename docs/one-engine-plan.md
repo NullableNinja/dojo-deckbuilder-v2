@@ -66,8 +66,8 @@ Also fixed on Nov 26 (tests in `tests/engine-reversal.test.mjs`):
 
 The Quick Duel fingerprint moved from `340f87ee9f34a97de97560d1` to `d9c357ef5dba71bf9e18ca19`.
 
-Also fixed on Nov 27, combat math (tests in `tests/engine-combat-math.test.mjs`; audit rows in
-`docs/engine-parity-audit.md`):
+Also fixed on Nov 27, combat math (tests in `tests/engine-combat-math.test.mjs`; audit rows in the
+parity audit, retired with the classic mat in decision 324 and kept in git history):
 
 - **Tempo needs a faster fighter.** Tempo gives +1 Attack Power only to an attacker whose current Speed
   is higher than the defender's, and +1 Guard (`turn.tempoDefenseGuard`) to a faster defender's Defense
@@ -199,7 +199,7 @@ Still open (the parity work in Phase 1 will find the rest):
 Each phase ends green on `npm run verify` and is pushed on its own.
 
 **Progress (Nov 27):**
-- Phase 1 has a map: `docs/engine-parity-audit.md` compares 115 mat behaviours with the engine (29
+- Phase 1 has a map: the parity audit (retired with the classic mat, decision 324; in git history) compared 115 mat behaviours with the engine (29
   same, 51 approximated, 35 missing). P1 fixes are under way.
 - Phase 2 is done: table options and house rules from JSON (`engine/table-options.mjs`), difficulty
   policies (`engine/difficulty.mjs`), attack breakdown events, the Reversal window, the Weapon Hand

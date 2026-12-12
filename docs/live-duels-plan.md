@@ -4,7 +4,7 @@ Tommy (2026-12-11): "maybe now that we will be using supabase we can do this bet
 in theory but they are super taxing having to send the link back and forth, so we need to figure that part out quick."
 
 This is a plan, not a build. It needs the owner's Supabase project (`docs/supabase-setup.md`), and nothing here changes
-the deterministic engine. Background: `docs/postcard-duels-redesign.md` (why postcards hurt), `docs/accounts-plan.md`
+the deterministic engine. Background: `docs/accounts-plan.md`
 (why Supabase), `docs/platform-plan.md` (the storage adapter and cloud saves this builds on).
 
 ## The short version (read this first)
