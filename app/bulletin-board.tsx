@@ -14,6 +14,7 @@ import { navigate } from "./routing";
 import { useModeAccess } from "./mode-gate";
 import { useState } from "react";
 import { markBulletinRead, pinnedBulletins } from "./world-state.ts";
+import { Term } from "./term";
 
 type Fighter = { catalogId: string; name: string; cardType: string; flavorText?: string | null };
 const FIGHTERS = (cardsJson as unknown as { cards: Fighter[] }).cards.filter((card) => card.cardType === "Character" && fighterIllustrationUrl(card));
@@ -73,6 +74,7 @@ export function BulletinBoard({ inFolder = false }: { inFolder?: boolean }) {
         <span className="bulletin-kicker">Incident of the week</span>
         <h3>{board.incident.title}</h3>
         <p>{board.incident.notice}</p>
+        <FieldSettings table={board.incident.table} />
         <p className="bulletin-matchup">This week's case: <b>{you.name}</b> vs <b>{them.name}</b>.</p>
         <button type="button" className="button primary" onClick={answer}>Answer the incident</button>
       </article>
@@ -100,4 +102,15 @@ export function BulletinBoard({ inFolder = false }: { inFolder?: boolean }) {
       </article>}
     </div>
   </section>;
+}
+
+/**
+ * The Field settings an incident changes, said plainly under its notice. "Tempo has been suspended" means the Tempo
+ * Advantage rule is off at that table: a Field setting, not the Auto style that shares the word (the Field Manual
+ * files the three apart).
+ */
+function FieldSettings({ table }: { table: { tempo: boolean; locations: boolean } }) {
+  const off = [!table.tempo && <span key="tempo"><Term id="tempo-advantage">Tempo Advantage</Term> off (a Field setting, not the <Term id="auto-style-tempo">Tempo</Term> Auto style)</span>, !table.locations && <span key="locations">No <Term id="location">Locations</Term></span>].filter(Boolean);
+  if (!off.length) return null;
+  return <p className="bulletin-field"><b>Field settings:</b> {off.flatMap((item, index) => (index ? [<span key={`sep-${index}`}> · </span>, item] : [item]))}</p>;
 }

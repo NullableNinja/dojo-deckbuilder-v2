@@ -25,8 +25,6 @@
   .reference-disclosure[open] > summary { border-bottom: 1px solid var(--pf-line); }
   .reference-disclosure[open] > summary::after { content: "−" / ""; }
   .reference-disclosure > summary:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: -3px; }
-  .rulings-priority { margin-block: 16px 22px; }
-  .rulings-priority > .priority-panel { margin: 0; border: 0; box-shadow: none; }
   .jobs-record-drawer { margin-block-start: 24px; }
   .jobs-record-drawer .jobs-records { margin: 0; padding: 14px; }
   .settings-avatar-picker .settings-avatar-grid { margin: 0; padding: 12px; }
@@ -34,7 +32,6 @@
 
   .personnel-finder { display: flex; align-items: center; gap: 12px; margin-block: 18px 10px; }
   .personnel-finder > span { flex: none; color: var(--pf-ink-soft); font: 700 13px/1.25 var(--pf-label); text-transform: uppercase; }
-  .glossary-tools .glossary-rail { position: static; }
   .reference-tools input[type="search"]::-webkit-search-cancel-button { appearance: none; }
 }
 
@@ -55,27 +52,15 @@
     .reference-tools .search-box :is(input, button) { min-height: 44px; }
     .reference-tools .search-box button { min-width: 44px; }
     .reference-tools .search-box input { min-width: 0; font-size: 16px; }
-    .reference-tools :is(.rules-toolbar, .glossary-toolbar) { margin-bottom: 0; align-items: center; }
     .rules-tools { margin-bottom: 14px; }
     .rules-tools .mobile-chapter-picker { margin: 8px 0 0; }
     .mobile-chapter-picker select { width: 100%; padding-inline: 10px; font-size: 16px; }
-    .glossary-tools { margin-bottom: 14px; }
-    .glossary-tools .glossary-rail { margin: 6px 0 0; box-shadow: none; }
-    .glossary-tools .glossary-toolbar > span { align-self: center; padding: 0; border: 0; background: transparent; }
-    .rulings-tools .rulings-variant-tabs { margin: 0 0 7px; }
-    .rulings-tools .rulings-variant-tabs button { min-width: 0; min-height: 48px; padding: 7px 8px; }
-    .rulings-tools .rulings-variant-tabs button b { font-size: clamp(15px, 5vw, 22px); }
-    .rulings-tools .rulings-variant-tabs button > span { display: none; }
-    .rulings-tools .rulings-variant-tabs .active { color: var(--pf-on-action); background: var(--pf-action); }
-    .rulings-tools .rulings-shared-search { position: relative; }
-    .rulings-tools .rulings-shared-search > span { justify-self: end; }
   }
 
   @media (max-width: 860px) and (min-height: 640px) {
     .reference-tools { position: sticky; top: var(--pf-mobile-header-space); z-index: 9; padding: 4px 0 0; background: var(--pf-canvas); }
     .reference-tools.personnel-finder { margin-block-start: 12px; }
-    .rules-page :is(.rules-layout, .rule-article section),
-    .glossary-page .glossary-letter-group { scroll-margin-top: calc(var(--pf-mobile-header-space) + 145px); }
+    .rules-page :is(.rules-layout, .rule-article section) { scroll-margin-top: calc(var(--pf-mobile-header-space) + 145px); }
   }
 
   @media (max-width: 600px) {
@@ -112,8 +97,6 @@
 
   @media (orientation: landscape) and (max-height: 500px) {
     .site-frame > .view-stage .page-shell { padding-block-start: 12px; }
-    .reference-tools .glossary-rail { padding-block: 2px; }
-    .reference-tools .docket-topics { margin-block: 8px; }
     .section-header .section-header-art { display: none; }
     .section-header { display: block; }
   }

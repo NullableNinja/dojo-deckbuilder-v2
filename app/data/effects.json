@@ -287,8 +287,8 @@
     },
     "core.shuffle": {
       "category": "card-flow",
-      "action": "custom",
-      "description": "Randomize the order of the explicitly identified deck or card group using the normal shuffle rules.",
+      "action": "shuffleDeck",
+      "description": "Shuffle a seat's deck with the seeded RNG: the controller's (target self) or the opponent's (target opponent). With the includeDiscard condition (value true) that seat's discard pile is put into the deck first. An empty deck is not shuffled. Reported on the event stream as a shuffle with reason \"effect\" (docs/deck-shuffle.md).",
       "amount": {
         "required": false
       },
@@ -308,7 +308,7 @@
       "allowedDurations": [
         "immediate"
       ],
-      "implementation": "resolver-required"
+      "implementation": "generic"
     },
     "core.moveCard": {
       "category": "card-flow",
@@ -1076,6 +1076,7 @@
     "reactionPlayedAgainstSelf": "A Reaction was just played against the source Equipment's controller.",
     "sameTurnOnly": "The pending effect expires at the end of the current turn if it has not been consumed.",
     "sameRoundOnly": "The pending effect expires at the end of the current round if it has not been consumed.",
-    "consumableUsedThisRound": "The controller has resolved at least one Consumable during the current round; used by persistent round-scoped Equipment bonuses created by that use."
+    "consumableUsedThisRound": "The controller has resolved at least one Consumable during the current round; used by persistent round-scoped Equipment bonuses created by that use.",
+    "includeDiscard": "Effect parameter for core.shuffle: the target seat's discard pile goes into its deck before the shuffle (value true). Omitted or false shuffles the deck alone."
   }
 }
