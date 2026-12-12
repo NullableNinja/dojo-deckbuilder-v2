@@ -1,6 +1,6 @@
 // Under a Job Board bout's result: the client's verdict and, on a win, the contract fee (paid once per contract per
 // day). Filed once per result, even when the result screen renders more than once.
-import cardsJson from "./data/cards.json";
+import { jobCardName } from "./job-cards";
 import { PayrollReceipt } from "./career-payroll";
 import { parseContractEvent, tierOf } from "./job-board";
 import { PUNCHES_PER_CARD } from "./job-progress";
@@ -8,8 +8,7 @@ import { settleContract, unsettled, type Settled } from "./job-settle";
 import { navigate } from "./routing";
 import { FoldPay, LeadOn } from "./result-primary";
 
-type Card = { catalogId: string; name: string };
-const NAMES = new Map((cardsJson as unknown as { cards: Card[] }).cards.map((card) => [card.catalogId, card.name.split(",")[0]]));
+const shortCardName = (id: string) => jobCardName(id).split(",")[0];
 const filedResults = new Map<string, Settled>();
 
 /** Filed once per result, even when the result screen renders more than once. */
@@ -28,7 +27,7 @@ export function JobVerdict({ eventId, won, resultId, fighterId, filed }: { event
   const { payroll, punch, punches, filledCard, trustedNow } = filed ?? fileResult(eventId, won, resultId, fighterId);
   if (!parsed) return null;
   const { contract } = parsed;
-  const client = NAMES.get(contract.client) ?? "The client";
+  const client = shortCardName(contract.client);
   return <section className="qr-verdict" aria-label="The Job Board">
     <span className="eyebrow">The Job Board · {tierOf(contract).label}</span>
     <p><b>{contract.title}</b>: {won

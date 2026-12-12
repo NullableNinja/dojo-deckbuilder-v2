@@ -5,25 +5,19 @@
 //
 // Crews: one fighter is a Quick Duel. Three fighters are a Tag Team against the opponent and two of their seeded
 // friends; a crew of two brings the client along as the third (a Tag Team needs three).
-// Field kit: each fighter tears open a seeded loaner pack from one booster series and takes three of its cards into
+// Field kit: each fighter tears open a seeded loaner pack from one Second Printing series and takes three of its cards into
 // the crew's deck, for this job only. Kit cards never enter the Collection.
 // Synergy: allies and mentors in the crew help (+1 Focus at the start for each pair, up to +3); rivals bicker (−2
 // starting HP for each pair). Relationships are narrative ties from the Personnel Files, never factions.
-import packsJson from "../content/packs.json" with { type: "json" };
-import { FIRST_PRINTING_CARDS } from "./card-index.ts";
+import { FIRST_PRINTING_CHARACTERS } from "./card-index.ts";
+import { KIT_SERIES } from "./job-cards.ts";
 import { Rng } from "../engine/rng.mjs";
 import { BOARD, contractSetup, tierOf, type Contract } from "./job-board.ts";
 import { readJobProgress, writeJobProgress, type JobProgress } from "./job-progress.ts";
 
-type Card = { catalogId: string; cardType: string; deck?: string };
-const CARDS: Card[] = FIRST_PRINTING_CARDS;
-const BY_ID = new Map(CARDS.map((card) => [card.catalogId, card]));
-const FIGHTERS = CARDS.filter((card) => card.cardType === "Character").map((card) => card.catalogId);
-const DECK_CARD = new Set(["Technique Deck", "Item Deck"]);
-const BOOSTERS = (packsJson as unknown as { packs: { id: string; name: string; kind: string; cards: { catalogId: string }[] }[] }).packs
-  .filter((pack) => pack.kind === "booster")
-  .map((pack) => ({ id: pack.id, name: pack.name, cards: pack.cards.map((card) => card.catalogId).filter((id) => DECK_CARD.has(BY_ID.get(id)?.deck ?? "")) }))
-  .filter((pack) => pack.cards.length >= 3);
+const FIGHTERS = FIRST_PRINTING_CHARACTERS.map((card) => card.catalogId);
+// Field kits are torn from the Second Printing series (cut-over M12): Market cards that run, by catalog ID.
+const BOOSTERS = KIT_SERIES;
 
 export const KIT_SIZE = 3;
 export const MAX_CREW = 3;

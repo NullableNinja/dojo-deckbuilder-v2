@@ -14,6 +14,7 @@ import { COSMETICS, requirementLabel } from "./cosmetics";
 import { OFFERS_AUTO, queueLaunch } from "./launch-queue";
 import { awayFighters } from "./job-dispatch";
 import { DispatchPanel } from "./job-dispatch-panel";
+import { jobCardName } from "./job-cards";
 import { navigate } from "./routing";
 import "./job-board.css";
 import { HeroIntro } from "./hero-intro";
@@ -24,7 +25,7 @@ const CARDS = (cardsJson as unknown as { cards: Card[] }).cards;
 const BY_ID = new Map(CARDS.map((card) => [card.catalogId, card]));
 const portrait = (id: string) => { const card = BY_ID.get(id); return card ? fighterIllustrationUrl(card) ?? artistUrl(card) : undefined; };
 export const shortName = fighterShortName;
-const cardName = (id: string) => BY_ID.get(id)?.name ?? id;
+const cardName = jobCardName;
 type Fee = { merit?: number; "booster-ticket"?: number; "ticket-stub"?: number };
 const FEES = (economy.packs.earnRules as { jobBoard?: { fees: Record<string, Fee> } }).jobBoard?.fees ?? {};
 export function feeLabel(tier: string) {
