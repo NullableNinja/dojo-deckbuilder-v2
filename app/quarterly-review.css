@@ -84,4 +84,10 @@
 .qr-plan:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
 .qr-calls { color: var(--pf-ink-soft); font-size: 13.5px; }
 @media (max-width: 720px) { .qr-call-plans { grid-template-columns: minmax(0, 1fr); } .qr-plan { padding: 8px 10px; } }
+/* While the coach's call is open on a short phone the fight picture gives up its height, so all three plans are on screen
+   without scrolling inside the pop-up (mobile audit ladder-5). */
+@media (max-height: 760px) {
+  .bout-reel:has(.qr-call) .bout-reel__stage { min-height: 0; }
+  .bout-reel:has(.qr-call) .reel-standee img { height: clamp(80px, 13vh, 120px); }
+}
 @media (prefers-reduced-motion: reduce) { .qr-plan:hover { transform: none; } }

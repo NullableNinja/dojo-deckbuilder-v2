@@ -382,6 +382,18 @@ function useInspectorSection(fieldData: boolean) {
   return { sections, shown, choose: setChosen };
 }
 
+/**
+ * A Gold Star refinement on the copy being read (a refined copy at the table: engine/seat-upgrades.mjs refineInstance):
+ * "Improved with a Gold Star: Attack Power 2 → 3 on this copy." Nothing for any other card.
+ */
+function RefinedNote({ card }: { card: CardEntry }) {
+  const refined = (card as { refined?: { stat: string; amount: number } }).refined;
+  if (!refined) return null;
+  const now = Number(card.stats?.[refined.stat]);
+  const change = Number.isFinite(now) ? ` ${refined.stat} ${now - refined.amount} → ${now}` : ` +${refined.amount} ${refined.stat}`;
+  return <p className="card-inspector-refined" role="note"><span aria-hidden="true">★ </span><b>Improved with a Gold Star:</b>{change} on this copy. Only the player who improved it gets the bonus.</p>;
+}
+
 /** A FILED stamp sits on saved cards; it slams down only when the card is saved while you watch. */
 function useFiledStamp(cardId: string, saved: boolean) {
   const previous = useRef({ cardId, saved });
@@ -466,6 +478,7 @@ function CardInspectorContent({
 
           <div className="card-inspector-badges"><span>{card.deck}</span>{card.lineage && <span>{card.lineage}</span>}{card.category && <span>{card.category}</span>}</div>
           {provenance}
+          <RefinedNote card={card} />
 
           <PageTabs id="card-inspector-section" label={`${card.name}: sections`} className="card-inspector-pages" tabs={section.sections} value={section.shown} onChange={section.choose}>
             {section.shown === "rules" && <>

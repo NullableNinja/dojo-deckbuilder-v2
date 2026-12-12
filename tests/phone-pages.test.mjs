@@ -240,3 +240,14 @@ test("mobile audit batch 11: the tour holds the page between steps, the FFA ring
   assert.match(home, /return <main className="home-v3">\n    \{orientationBand\}/, "Orientation Day first for a new player (shell-5)");
   assert.match(read("app/saga.css"), /> \.saga-board \{ position: relative; inset: auto; height: max\(100%, 560px\); \}/, "the board keeps its size and scrolls (story-2)");
 });
+
+test("mobile audit batch 12: coach call fits, Boss named, slimmer landscape bars, one clear button, Top steps aside", () => {
+  assert.match(read("app/quarterly-review.css"), /\.bout-reel:has\(\.qr-call\) \.reel-standee img \{ height: clamp\(80px, 13vh, 120px\); \}/, "the three plans fit a short phone (ladder-5)");
+  assert.match(read("app/phone-mat.tsx"), /const seatLabel = seat\.isBoss \? bossTitle\(game\) : name === title \? kicker : name;/, "the Boss's strip names the Boss (modes-13)");
+  assert.match(read("app/play-stepper.css"), /body \.play-ready \{ padding-block: 4px; gap: 10px; \}/, "a slim ready bar sideways (mat-6)");
+  assert.match(read("app/globals.css"), /\.search-box input\[type="search"\]::-webkit-search-cancel-button \{ -webkit-appearance: none; appearance: none; \}/, "one clear button (reference-10)");
+  assert.match(read("app/globals.css"), /:root\[data-app-route="jobs"\] \.back-to-top \{ display: none; \}/, "Top stays off the Job Board's buttons (ladder-7)");
+  assert.match(read("app/field-test-page.tsx"), /className=\{`field-clock-in\$\{chosen \? " pf-pinned-cta" : ""\}`\}/, "the clock-in bar pins once a fighter is chosen (ladder-8)");
+  assert.match(read("app/saga-play.tsx"), /onResume=\{\(\) => \{ setMenu\(false\); window\.requestAnimationFrame\(\(\) => document\.querySelector<HTMLElement>\("\.saga-strip \.saga-icon-button"\)\?\.focus\(\)\); \}\}/, "focus back on the menu button (story-10)");
+  assert.match(read("app/shell.css"), /@media \(max-width: 600px\), \(max-height: 500px\) and \(orientation: landscape\) \{/, "compact notes sideways too");
+});
