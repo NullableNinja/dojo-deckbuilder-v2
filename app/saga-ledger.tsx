@@ -1,0 +1,87 @@
+// The Arc Ledger (#campaigns/story/ledger; framework §6.2, SM2-158): every act of the Saga in order, each arc's chapters
+// with the Gold Stars they have paid and the best run that won them, the v1 Archive shelf for acts still being written,
+// and the finale. Loaded on demand (the act titles come from the v1 story data). The figures are the engine's
+// (engine/story/ledger.mjs arcLedger); this screen only prints them.
+import { arcLedger } from "../engine/story/ledger.mjs";
+import { ACTS } from "./story-mode-data";
+import { sagaNames, sagaPortrait } from "./saga-assets";
+import type { RunEnv } from "./saga-view.ts";
+
+type Saga = Parameters<typeof arcLedger>[1];
+type Stars = { paid: number; possible: number };
+type LedgerChapter = { id: string; number: number; title: string; playable: boolean; won: boolean; fromV1: boolean; stars: Stars; shards: number; best: { caseNumber: string | null; rolls: number; laps: number; level: number; boutsWon: number; bouts: number; how: Record<string, number> } | null };
+type LedgerArc = { id: string; title: string; protagonistId: string; open: boolean; complete: boolean; stars: Stars & { arc: number }; chapters: LedgerChapter[] };
+type LedgerAct = { id: string; title: string | null; written: boolean; arcs: LedgerArc[]; archive: { filed: boolean; chaptersWon: string[]; pagesFiled: string[] } | null };
+type Ledger = { acts: LedgerAct[]; finale: { title: string | null } | null; totals: { starsPaid: number; starsPossible: number; chaptersWon: number; chaptersPlayable: number; arcsComplete: number; arcs: number } };
+
+const HOW_WORDS: Record<string, string> = { hand: "by hand", watched: "watched", quick: "quick-filed", sim: "simulated" };
+const plural = (count: number, word: string) => `${count} ${word}${count === 1 ? "" : "s"}`;
+
+function bestLine(best: NonNullable<LedgerChapter["best"]>) {
+  const how = Object.entries(best.how).map(([key, count]) => `${count} ${HOW_WORDS[key] ?? key}`).join(", ");
+  return `${plural(best.rolls, "roll")}, ${plural(best.laps, "lap")}, level ${best.level}, ${best.boutsWon} of ${plural(best.bouts, "bout")} won${how ? ` (${how})` : ""}`;
+}
+
+const STATE_WORDS = { won: "Won", open: "Open", locked: "Locked", planned: "Planned" } as const;
+
+function ChapterRow({ chapter, arcOpen }: { chapter: LedgerChapter; arcOpen: boolean }) {
+  const state = chapter.won ? "won" : !chapter.playable ? "planned" : arcOpen ? "open" : "locked";
+  return <li className={`saga-ledger-chapter is-${state}`}>
+    <span className="saga-ledger-number" aria-hidden="true">{chapter.number}</span>
+    <span className="saga-ledger-text">
+      <b>{chapter.title}</b>
+      <small>
+        {chapter.won ? (chapter.fromV1 ? "Won in the Classic boards" : "Won") : chapter.playable ? "Not won yet" : "Being written"}
+        {chapter.stars.possible > 0 && ` · ${chapter.stars.paid ? `${chapter.stars.paid} Gold Star${chapter.stars.paid === 1 ? "" : "s"} paid` : `${chapter.stars.possible} Gold Star${chapter.stars.possible === 1 ? "" : "s"} on a first clear`}`}
+        {!chapter.won && chapter.shards > 0 && ` · ${plural(chapter.shards, "shard")} toward a star`}
+      </small>
+      {chapter.best && <small className="saga-ledger-best">Best run: {bestLine(chapter.best)}{chapter.best.caseNumber && <> · <span className="saga-ledger-case">Case {chapter.best.caseNumber.split("/").at(-1)}</span></>}</small>}
+    </span>
+    <em className={`saga-chapter-state is-${state}`}>{STATE_WORDS[state]}</em>
+  </li>;
+}
+
+function ArcCard({ arc }: { arc: LedgerArc }) {
+  const portrait = arc.open ? sagaPortrait(arc.protagonistId) : undefined;
+  const won = arc.chapters.filter((chapter) => chapter.won).length;
+  return <article className={`saga-ledger-arc${arc.complete ? " is-complete" : ""}${arc.open ? "" : " is-locked"}`} aria-label={`${arc.title}, ${sagaNames.fighter(arc.protagonistId)}'s arc`}>
+    <header>
+      {portrait ? <img src={portrait} alt="" decoding="async" loading="lazy" /> : <span className="saga-silhouette" aria-hidden="true" />}
+      <span>
+        <b>{arc.title}</b>
+        <small>{arc.open ? sagaNames.fighter(arc.protagonistId) : "Locked"} · {won} of {plural(arc.chapters.length, "chapter")} won{arc.complete ? " · complete" : ""}</small>
+      </span>
+      <span className="saga-ledger-stars" aria-label={`${arc.stars.paid} of ${arc.stars.possible} Gold Stars paid`}><b>{arc.stars.paid}</b>/{arc.stars.possible} ★</span>
+    </header>
+    <ol className="saga-ledger-chapters">{arc.chapters.map((chapter) => <ChapterRow key={chapter.id} chapter={chapter} arcOpen={arc.open} />)}</ol>
+    {arc.stars.arc > 0 && <p className="saga-note">{arc.complete ? `Arc complete: ${arc.stars.arc} Gold Stars paid.` : `Finishing the arc pays ${arc.stars.arc} Gold Stars, once.`}</p>}
+  </article>;
+}
+
+export default function SagaLedger({ env, saga, onBack }: { env: RunEnv; saga: Saga; onBack: () => void }) {
+  const ledger: Ledger = arcLedger(env.pkg as never, saga, { acts: ACTS.map((act) => ({ id: act.id, title: act.title })), finale: { title: "The Renewal Hearing" } });
+  const { totals } = ledger;
+  return <section className="saga-ledger" aria-labelledby="saga-ledger-title">
+    <header className="saga-ledger-head">
+      <span className="saga-eyebrow">The Saga · {env.pkg.title}</span>
+      <h1 id="saga-ledger-title">Arc Ledger</h1>
+      <p className="saga-ledger-totals">
+        <span><b>{totals.starsPaid}</b> of {totals.starsPossible} Gold Stars paid</span>
+        <span><b>{totals.chaptersWon}</b> of {plural(totals.chaptersPlayable, "chapter")} won</span>
+        <span><b>{totals.arcsComplete}</b> of {plural(totals.arcs, "arc")} complete</span>
+      </p>
+    </header>
+    {ledger.acts.map((act) => <section key={act.id} className={`saga-ledger-act${act.written ? "" : " is-unwritten"}`} aria-labelledby={`saga-ledger-act-${act.id}`}>
+      <h2 id={`saga-ledger-act-${act.id}`}><span>Act {act.id}</span>{act.title && <> {act.title}</>}</h2>
+      {act.written ? act.arcs.map((arc) => <ArcCard key={arc.id} arc={arc} />)
+        : <p className="saga-note">Being written for the Saga.{act.archive && ` From the Classic boards: ${[act.archive.filed ? "act filed" : "", act.archive.chaptersWon.length ? plural(act.archive.chaptersWon.length, "chapter") + " won" : "", act.archive.pagesFiled.length ? plural(act.archive.pagesFiled.length, "page") + " filed" : ""].filter(Boolean).join(", ") || "started"}.`}</p>}
+    </section>)}
+    {ledger.finale && <section className="saga-ledger-act is-unwritten" aria-labelledby="saga-ledger-finale">
+      <h2 id="saga-ledger-finale"><span>Finale</span> {ledger.finale.title}</h2>
+      <p className="saga-note">Being written for the Saga. It opens when every act is filed.</p>
+    </section>}
+    <div className="saga-sheet-actions is-docked">
+      <button type="button" className="saga-primary" onClick={onBack}>Back to the chapters</button>
+    </div>
+  </section>;
+}

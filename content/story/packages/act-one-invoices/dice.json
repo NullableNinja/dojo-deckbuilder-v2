@@ -26,6 +26,39 @@
     "text": "Reaches the wings and the objective; fewer passing pays."
   },
   {
+    "id": "third",
+    "name": "Third die",
+    "faces": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "companion": true,
+    "noPocket": true,
+    "text": "Thrown with every pair: three dice land, keep one. Nothing can be pocketed while it is in the throw."
+  },
+  {
+    "id": "loaded",
+    "name": "Loaded die",
+    "faces": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "choose": [
+      1,
+      6
+    ],
+    "becomes": "d6",
+    "text": "Pick its face, once. After its first throw it is a plain die."
+  },
+  {
     "id": "wheel",
     "name": "The prize wheel",
     "type": "wheel",

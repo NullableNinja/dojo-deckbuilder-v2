@@ -179,9 +179,12 @@ test("every space kind does what its rule says on landing", () => {
   const landings = {};
   const board = TEST.pkg.chapters.get("c1").board;
   for (const kind of SPACE_KINDS) {
-    const tile = [...board.tiles.values()].find((entry) => entry.kind === kind && entry.id !== "t00" && entry.id !== "t01") ?? board.tiles.get(kind === "start" ? "t00" : "t01");
+    // A kind no board draws (a Carbon challenge, made by a lap) is tested on a space the lap changed into it.
+    const drawn = [...board.tiles.values()].find((entry) => entry.kind === kind && entry.id !== "t00" && entry.id !== "t01");
+    const tile = drawn ?? board.tiles.get(kind === "start" ? "t00" : kind === "carbon" ? "t02" : "t01");
     const previous = board.edges.find(([, to]) => to === tile.id)[0];
     let state = at(fresh(), previous);
+    if (!drawn && kind === "carbon") state = { ...state, tiles: { [tile.id]: { kind } } };
     if (kind === "door") state = { ...state, flags: ["run.key"], peg: "t11" };
     const result = kind === "door" ? (() => { const asked = moveBy(TEST, state, 1).state; return step(TEST, asked, { type: "branch", to: "w1" }); })() : moveBy(TEST, state, 1);
     landings[kind] = result;
@@ -197,6 +200,7 @@ test("every space kind does what its rule says on landing", () => {
   assert.equal(pending("treasure").space, "treasure");
   assert.equal(pending("hazard").options.length, 2);
   assert.equal(pending("shortcut").space, "shortcut");
+  assert.equal(pending("carbon").space, "carbon");
   assert.equal(pending("story").kind, "scene");
   assert.equal(landings.crossroads.state.tokens.nudge, 1);
   assert.equal(landings.witness.state.objective.progress, 1);

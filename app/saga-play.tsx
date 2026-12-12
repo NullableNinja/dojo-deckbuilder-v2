@@ -13,11 +13,15 @@ import { SagaStage, type ScenePick } from "./saga-stage";
 import { SagaStrip } from "./saga-strip";
 import { SagaReceipt } from "./saga-receipt";
 import { sagaBackdrop, sagaNames, sagaPlaceName } from "./saga-assets";
-import { ROLL_MS, boutPay, namedPrizes, decisionOf, goldStarsOf, levelUpPreviews, logNotes, travelOf, travelTimes, type Decision, type LogEntry, type Option, type RunAction, type RunEnv, type RunState } from "./saga-view.ts";
+import { ROLL_MS, spaceName, boutPay, namedPrizes, decisionOf, goldStarsOf, levelUpPreviews, logNotes, travelOf, travelTimes, type Decision, type LogEntry, type Option, type RunAction, type RunEnv, type RunState } from "./saga-view.ts";
 import { GambleWheel, type WheelDraw } from "./saga-wheel";
 import { quickFileBout, useOddsList } from "./saga-odds";
 import { oddsChange } from "../engine/story/odds.mjs";
 import { sagaPrinting, sagaTable } from "./saga-launch";
+import { autoPlayStep } from "../engine/story/sim.mjs";
+import { paced, readSagaPrefs, writeSagaPrefs, type SagaPrefs } from "./saga-prefs";
+import { sagaCuesFor, sagaHaptic, stampsSpace, type CueTiming } from "./saga-foley";
+import { playFoleyCues } from "./paper-foley";
 import "./saga.css";
 
 export type BoutResult = { won: boolean; hpAfter: number; how?: "hand" | "watched" | "quick" | "sim" };
@@ -53,6 +57,8 @@ export type SagaPlayProps = {
 };
 
 type Anim = { from: string; path: string[]; at: number; tumbling: boolean } | null;
+/** How long auto-play leaves the board still between its moves, so the player can read it and press Stop. */
+const AUTO_PAUSE_MS = 600;
 
 export function SagaChapterPlay({ env, arcId, chapterId, seed, actions: savedActions = [], carry, still, onChange, onBout, onExit, onNext, nextLabel, granted = null, shardFiled = null, receiptExtra, stamp = null, boutOnMat = false, onResumeBout }: SagaPlayProps) {
   const start = useMemo(() => createChapterRun(env, { arcId, chapterId, seed, carry }), [env, arcId, chapterId, seed]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -66,6 +72,8 @@ export function SagaChapterPlay({ env, arcId, chapterId, seed, actions: savedAct
   const [menu, setMenu] = useState(false);
   const [wheel, setWheel] = useState<WheelDraw | null>(null);
   const [quickBusy, setQuickBusy] = useState(false);
+  const [prefs, setPrefs] = useState<SagaPrefs>(readSagaPrefs);
+  const savePrefs = (next: SagaPrefs) => setPrefs(writeSagaPrefs(next));
   const timers = useRef<number[]>([]);
   useEffect(() => () => timers.current.forEach((timer) => window.clearTimeout(timer)), []);
   // A chapter opens at the top of the page, never at the scroll the last receipt or arc screen left behind.
@@ -91,28 +99,37 @@ export function SagaChapterPlay({ env, arcId, chapterId, seed, actions: savedAct
     const drawn = result.log.find((entry) => entry.kind === "gamble");
     if (drawn && Array.isArray(drawn.shares)) setWheel({ label: String(drawn.label), index: Number(drawn.index), shares: drawn.shares as WheelDraw["shares"] });
     setFocusKeep(null);
-    animate(from, result.log);
+    const timing = animate(from, result.log);
+    playFoleyCues(sagaCuesFor(result.log, timing));
+    if (stampsSpace(result.log)) timers.current.push(window.setTimeout(() => sagaHaptic(still), timing.reveal));
   };
 
-  /** The throw tumbles, then the peg hops along the journey, then the space is revealed (instant when still). */
-  const animate = (from: string, log: LogEntry[]) => {
+  /**
+   * The throw tumbles, then the peg hops along the journey, then the space is revealed (instant when still). Returns
+   * when each of those happens, for the Foley to keep time with.
+   */
+  const animate = (from: string, log: LogEntry[]): CueTiming => {
     timers.current.forEach((timer) => window.clearTimeout(timer));
     timers.current = [];
     const threw = log.some((entry) => entry.kind === "throw");
     const path = travelOf(log).path;
-    if (still || (!threw && !path.length)) { setAnim(null); return; }
-    const tumble = threw ? ROLL_MS.tumble : 0;
-    const times = travelTimes(path.length, still);
+    if (still || (!threw && !path.length)) { setAnim(null); return { tumble: 0, hops: path.map(() => 0), reveal: 0 }; }
+    const tumble = threw ? paced(ROLL_MS.tumble, prefs.fast) : 0;
+    const base = travelTimes(path.length, still);
+    const times = { hops: base.hops.map((ms) => paced(ms, prefs.fast)), reveal: paced(base.reveal, prefs.fast) };
     setAnim({ from, path, at: -1, tumbling: threw });
     const later = (ms: number, run: () => void) => timers.current.push(window.setTimeout(run, ms));
     later(tumble, () => setAnim((now) => now && { ...now, tumbling: false }));
     times.hops.forEach((ms, index) => later(tumble + ms, () => setAnim((now) => now && { ...now, at: index })));
     later(tumble + (path.length ? times.reveal : 0), () => setAnim(null));
+    return { tumble, hops: times.hops.map((ms) => tumble + ms), reveal: tumble + (path.length ? times.reveal : 0) };
   };
 
   const pegAt = anim ? (anim.at >= 0 ? anim.path[anim.at] : anim.from) : described.peg;
   const lights: BoardLight[] = !busy && decision.kind === "keep"
-    ? decision.keeps.filter((keep) => keep.landing.at).map((keep) => ({ id: keep.landing.at!, die: keep.steps ?? keep.label ?? "?", stop: keep.landing.stop, focus: focusKeep === keep.index }))
+    // A die whose face you pick lights every face's landing, numbered; any other die lights its one landing.
+    ? decision.keeps.flatMap((keep) => (keep.faces.length ? keep.faces.map((face) => ({ steps: face.steps as number | null, landing: face.landing })) : [{ steps: keep.steps, landing: keep.landing }])
+      .filter((entry) => entry.landing.at).map((entry) => ({ id: entry.landing.at!, die: entry.steps ?? keep.label ?? "?", stop: entry.landing.stop, focus: focusKeep === keep.index })))
     : !busy && decision.kind === "branch" ? decision.options.map((id) => ({ id, die: "→", stop: "land", focus: false })) : [];
   const dieName = (id: string) => env.pkg.dice.get(id)?.name ?? (id === "d6" ? "Plain die" : id);
   const trayName = (index: number) => dieName(run.state.tray[index]);
@@ -135,15 +152,26 @@ export function SagaChapterPlay({ env, arcId, chapterId, seed, actions: savedAct
       .finally(() => setQuickBusy(false));
   };
   const sheetsOpen = !busy && !menu && !wheel;
-  return <main className={`saga-screen${still ? " is-still" : ""}`}>
+  // Auto-play (framework §7): the engine says what it may do; anything it returns null for waits for the player.
+  const autoNext = prefs.autoRoll && sheetsOpen && !peek && (decision.kind === "roll" || decision.kind === "keep") ? autoPlayStep(env, run.state, { steer: prefs.autoSteer }) : null;
+  useEffect(() => {
+    if (!autoNext) return;
+    const timer = window.setTimeout(() => {
+      act(autoNext.action);
+      if (autoNext.steered) setNotes((now) => [`Auto-steer kept ${autoNext.steered!.steps ?? "the wheel"}${autoNext.steered!.kind ? ` (${spaceName(autoNext.steered!.kind)})` : ""}`, ...now]);
+    }, paced(AUTO_PAUSE_MS, prefs.fast));
+    return () => window.clearTimeout(timer);
+  }); // eslint-disable-line react-hooks/exhaustive-deps
+  return <main className={`saga-screen${still ? " is-still" : ""}${prefs.fast ? " is-fast" : ""}`}>
     <SagaStrip chapterLabel={`Ch ${chapterNumber} · ${chapter?.title ?? chapterId}`} strip={{ ...described.strip, curses: curseLabels }} objective={described.objective} gate={described.gate} loan={sagaNames.fighter(run.state.protagonistId)} onMenu={() => setMenu(true)} />
     <div className="saga-board-wrap">
-      <SagaBoard env={env} described={described} pegAt={pegAt} hopMs={still ? 0 : ROLL_MS.hop} lights={lights} protagonistId={run.state.protagonistId}
+      <SagaBoard env={env} described={described} pegAt={pegAt} hopMs={still ? 0 : paced(ROLL_MS.hop, prefs.fast)} lights={lights} protagonistId={run.state.protagonistId}
         onSpace={(id) => { if (!busy) setPeek(id); }} />
       {notes.length > 0 && <p className="saga-ticker" aria-live="polite">{notes.join(" · ")}</p>}
     </div>
     <footer className="saga-dock">
-      {(decision.kind === "roll" || decision.kind === "keep") ? <SagaDice decision={decision} pocket={described.strip.pocket} dieName={dieName} trayName={trayName} space={spaceOf} tumbling={Boolean(anim?.tumbling)} busy={busy && !anim?.tumbling} onAct={act} onFocusKeep={setFocusKeep} />
+      {(decision.kind === "roll" || decision.kind === "keep") ? <SagaDice decision={decision} pocket={described.strip.pocket} dieName={dieName} trayName={trayName} space={spaceOf} tumbling={Boolean(anim?.tumbling)} busy={busy && !anim?.tumbling} onAct={act} onFocusKeep={setFocusKeep}
+          auto={{ roll: prefs.autoRoll, steer: prefs.autoSteer, running: Boolean(autoNext), onChange: (next) => savePrefs({ ...prefs, autoRoll: next.roll, autoSteer: next.steer }) }} />
         : <p className="saga-dock-wait">{busy ? "Moving…" : decision.kind === "bout" ? "A bout is waiting." : "Your decision is open."}</p>}
     </footer>
     {sheetsOpen && decision.kind === "choice" && <ChoiceSheet key={run.actions.length} decision={decision} onChoose={(option) => act({ type: "choose", option })} />}
@@ -156,9 +184,9 @@ export function SagaChapterPlay({ env, arcId, chapterId, seed, actions: savedAct
       onWatch={() => onBout(decision.bout, "watched", (result) => act({ type: "boutResult", how: "watched", ...result }))} />}
     {sheetsOpen && decision.kind === "scene" && <SagaStage key={run.actions.length} env={env} state={run.state} sceneId={decision.scene} still={still} title={sceneTitle}
       onDone={(picks: ScenePick[]) => act({ type: "sceneDone", picks })} />}
-    {wheel && !busy && <GambleWheel draw={wheel} still={still} onDone={() => setWheel(null)} />}
+    {wheel && !busy && <GambleWheel draw={wheel} still={still} fast={prefs.fast} onDone={() => setWheel(null)} />}
     {peek && !busy && <SpaceSheet info={spaceInfo(env, run.state, peek)} wingLabel={wingLabel(peek)} onClose={() => { const at = peek; setPeek(null); window.requestAnimationFrame(() => document.querySelector<HTMLElement>(`[data-space="${CSS.escape(at)}"]`)?.focus()); }} />}
-    {menu && <MenuSheet chapterTitle={chapter?.title ?? chapterId} onResume={() => setMenu(false)} onExit={onExit} />}
+    {menu && <MenuSheet chapterTitle={chapter?.title ?? chapterId} onResume={() => setMenu(false)} onExit={onExit} fast={prefs.fast} onFast={(fast) => savePrefs({ ...prefs, fast })} />}
   </main>;
 }
 
