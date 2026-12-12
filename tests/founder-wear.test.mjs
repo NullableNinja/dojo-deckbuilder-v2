@@ -1,4 +1,4 @@
-// The Founder's frame and title show on the next load with no trip to the Wardrobe (decision 326): an entitlement's
+// The Founder's frame and title show on the next load with no trip to the Wardrobe (decision 328): an entitlement's
 // items are put on once, the moment it first arrives with the sign-in session, and taking them off sticks. The
 // frame draws on the phone mat as well as the desktop mat. Presentation only: nothing here grants an entitlement.
 import test from "node:test";

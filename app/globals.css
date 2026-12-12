@@ -290,6 +290,11 @@
     .pf-pinned-cta { position: sticky; bottom: calc(82px + env(safe-area-inset-bottom, 0px) + var(--pf-dock-space)); z-index: 5; }
     body:has(.pf-pinned-cta) .back-to-top { display: none; }
   }
+  /* The Ladder pins its bout bar up to 860px, and the Job Board's contracts end in a button at the right edge: the Top
+     button stays out of both on phones and small tablets (mobile audit ladder-7). */
+  @media (max-width: 860px) {
+    body:has(.pf-pinned-cta) .back-to-top, :root[data-app-route="jobs"] .back-to-top { display: none; }
+  }
   /* A ghost paper tab, like .button.ghost: ink border, hard offset shadow, readable mono label. */
   .back-to-top { position: fixed; right: 22px; bottom: calc(22px + var(--pf-dock-space)); z-index: 40; min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 0 14px 0 12px; border: 1.5px solid var(--pf-ink); border-radius: var(--pf-radius-small); color: var(--pf-ink); background: var(--pf-surface-raised); box-shadow: 4px 5px 0 var(--pf-line-strong); font-family: var(--pf-mono); cursor: pointer; transition: transform .14s ease, box-shadow .14s ease, background .14s ease; }
   .back-to-top:hover { transform: translate(-2px, -2px); box-shadow: 6px 7px 0 var(--pf-line-strong); background: var(--pf-surface); }
@@ -412,6 +417,8 @@
   .search-box { min-height: 43px; display: flex; align-items: center; gap: 9px; border: 1px solid var(--pf-line-strong); border-radius: 3px; padding: 0 12px; color: var(--pf-blue); background: var(--pf-surface-raised); }
   .search-box.large { flex: 1; min-height: 52px; }
   .search-box input { width: 100%; min-width: 0; border: 0; outline: 0; color: var(--pf-ink); background: transparent; font-size: 12px; }
+  /* The box has its own clear button where one is needed: the browser's second × is hidden (mobile audit reference-10). */
+  .search-box input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
   /* The input drops its own ring; the whole box carries it. */
   .search-box:focus-within { outline: 3px solid var(--pf-focus); outline-offset: 3px; }
   .search-box input::placeholder { color: var(--pf-faint); }

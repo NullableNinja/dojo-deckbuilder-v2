@@ -41,7 +41,13 @@
     "price": 1,
     "perCard": 1,
     "maxPerMatch": 1,
-    "eligible": { "decks": "market", "subtypes": ["Attack", "Defense"] },
+    "printing": "second-printing",
+    "eligible": { "decks": "market", "subtypes": ["Attack", "Defense"], "dealt": "the card's whole program runs on the printing's engine (content/editions/second-printing/runtime.json)" },
+    "face": { "raises": "the card face's key number (its rail cell with role 'power'), which prints the option's stat", "mark": "Gold Star" },
+    "reprint": {
+      "from": "first-printing",
+      "rule": "A refinement filed on a First Printing card is checked once against the Second Printing card with the same catalog ID: kept when that card is a dealt Market card of the same subtype printing the same stat, otherwise its Gold Star is returned and the refinement dropped. Gold Stars earned are never lost (app/workshop.ts reprintRefinements)."
+    },
     "options": [
       { "id": "power", "subtype": "Attack", "stat": "Attack Power", "amount": 1, "line": "+1 Attack Power on your copies. The Focus cost stays: the Stamp pays." },
       { "id": "guard", "subtype": "Defense", "stat": "Guard", "amount": 1, "line": "+1 Guard on your copies. The Focus cost stays: the Stamp pays." }

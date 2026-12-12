@@ -17,6 +17,8 @@ import { navigate, replaceRoute } from "./routing";
 import { PriceExplainer, WearGlyph } from "./durability-parts";
 import { dossierEntry, usePrograms, type ProofCard } from "./second-printing-dossier";
 import { PROGRAM_REVISION, PROGRAM_SOURCE, programEntry } from "./program-entry";
+import { useRefinedCards, goldStarStatus, type RefinedCards } from "./use-refined-cards";
+import { useWorkshop } from "./workshop-store";
 import "./second-printing-page.css";
 import { Term } from "./term";
 
@@ -96,6 +98,19 @@ function CardStylePicker({ stampKey }: { stampKey: string }) {
 }
 
 const KEY = (catalogId: string) => `SP:${catalogId}`;
+/** The card as this player's copies are: with the Gold Star refinement they paid for, if any. */
+const asYours = (card: ProofCard, refined: RefinedCards) => { const refinement = refined.get(card.catalogId); return refinement ? { ...card, refined: refinement } : card; };
+
+/** What a Gold Star does for this card, in the dossier: improved already, or improvable when the player owns it. */
+function GoldStarLine({ card, owned, refined }: { card: ProofCard; owned: boolean | null; refined: RefinedCards }) {
+  const workshop = useWorkshop();
+  const status = goldStarStatus(workshop, refined, card.catalogId);
+  if (!status || (status.kind === "refinable" && !owned)) return null;
+  const { option, stat } = status.entry;
+  if (status.kind === "refined") return <div className="dossier-gold-star" role="note"><span aria-hidden="true">★</span><p><b>Improved with a Gold Star.</b> Your copies play at {option.stat} {stat + option.amount} (printed {stat}) in your own matches against the computer.</p></div>;
+  return <div className="dossier-gold-star"><span aria-hidden="true">★</span><p><b>You can improve this card.</b> One Gold Star makes your copies {option.stat} {stat} → {stat + option.amount}, for good.</p>
+    <button type="button" className="button" onClick={() => navigate({ page: "forge", screen: "improve" })}>Improve in the Forge<span className="sr-only">: {card.name}</span></button></div>;
+}
 /** Where these cards play today. */
 const WHERE_IT_PLAYS = "Matches deal every card that runs; collecting them earns stamps, styles and foils.";
 
@@ -106,6 +121,7 @@ export function SecondPrintingPage({ embedded = false, cardId, binder }: { embed
   const owned = useMemo(() => (career.state && !career.state.openDojo ? economy.ownedCards(career.state) : null), [career.state]);
   const foils = useMemo(() => (career.state ? economy.ownedFoils(career.state) : null), [career.state]);
   const collection = readCollection(career.state && !career.state.openDojo ? "career" : "open-dojo", career);
+  const refined = useRefinedCards();
   const [ownershipFilter, setOwnershipFilter] = useOwnershipFilter();
   const byId = useMemo(() => new Map((cards ?? []).map((card) => [card.catalogId, card])), [cards]);
   const seriesOf = useMemo(() => new Map(economy.boosters.filter((pack) => pack.edition === "second-printing").flatMap((pack) => pack.cards.map((entry) => [entry.catalogId, pack.name.replace(" · Second Printing", "")]))), []);
@@ -151,7 +167,7 @@ export function SecondPrintingPage({ embedded = false, cardId, binder }: { embed
     <ul className="sp-grid">
       {filtered.slice(0, shown).map((card) => { const look = collection.look(KEY(card.catalogId)); const series = seriesOf.get(KEY(card.catalogId)); return <li key={card.catalogId}>
         <button type="button" className={`sp-tile ${ownershipClass(look)}`} onClick={() => setOpen(card)} aria-label={`Open ${card.name}. ${ownershipLabel(look, series)}${runs(card) === false ? " Not in play yet." : ""}`}>
-          <CardFace card={card} stampKey={stampKeyOf(card)} finish={look === "unfiled" ? "plain" : foils?.has(KEY(card.catalogId)) ? "foil" : undefined} price />
+          <CardFace card={look === "unfiled" ? card : asYours(card, refined)} stampKey={stampKeyOf(card)} finish={look === "unfiled" ? "plain" : foils?.has(KEY(card.catalogId)) ? "foil" : undefined} price />
           <OwnershipMark look={look} seriesName={series} />
           {runs(card) === false && <span className="sp-tile-pending">Not in play yet</span>}
         </button>
@@ -159,7 +175,7 @@ export function SecondPrintingPage({ embedded = false, cardId, binder }: { embed
     </ul>
     {filtered.length > shown && <div className="sp-more"><button type="button" className="button ghost" onClick={() => setShown(shown + PAGE)}>Show {Math.min(PAGE, filtered.length - shown)} more</button></div>}
     {open && <Dossier card={open} cards={filtered.some((card) => card.catalogId === open.catalogId) ? filtered : cards ?? [open]} runs={runs(open)} series={seriesOf.get(KEY(open.catalogId))} starter={isStarterCard(open)}
-      owned={owned ? owned.has(KEY(open.catalogId)) || collection.look(KEY(open.catalogId)) === "issued" : null} foil={Boolean(foils?.has(KEY(open.catalogId)))} binder={binder} onOpen={setOpen} onClose={() => setOpen(null)} />}
+      owned={owned ? owned.has(KEY(open.catalogId)) || collection.look(KEY(open.catalogId)) === "issued" : null} foil={Boolean(foils?.has(KEY(open.catalogId)))} refined={refined} binder={binder} onOpen={setOpen} onClose={() => setOpen(null)} />}
   </section>;
 }
 
@@ -168,7 +184,7 @@ export default SecondPrintingPage;
 /** A Second Printing card in the full dossier: its digital face, specs, printed rules, the Technique Breakdown from its
  *  effect program, tags and archetypes, its notes, collecting status and style picker, paging through the list on show,
  *  the Dojo Binder star and its own address (#cards/second-printing/<id>). */
-function Dossier({ card, cards, runs, series, starter, owned, foil, binder, onOpen, onClose }: { card: ProofCard; cards: ProofCard[]; runs: boolean | null; series?: string; starter: boolean; owned: boolean | null; foil: boolean; binder?: Binder; onOpen: (card: ProofCard) => void; onClose: () => void }) {
+function Dossier({ card, cards, runs, series, starter, owned, foil, refined, binder, onOpen, onClose }: { card: ProofCard; cards: ProofCard[]; runs: boolean | null; series?: string; starter: boolean; owned: boolean | null; foil: boolean; refined: RefinedCards; binder?: Binder; onOpen: (card: ProofCard) => void; onClose: () => void }) {
   const programs = usePrograms(true);
   const at = cards.findIndex((entry) => entry.catalogId === card.catalogId);
   const previous = at > 0 ? cards[at - 1] : undefined;
@@ -179,7 +195,7 @@ function Dossier({ card, cards, runs, series, starter, owned, foil, binder, onOp
   return <Suspense fallback={null}><CardInspector
     card={dossierEntry(card, runs, series)}
     imageUrl=""
-    face={<CardFace card={card} size="lg" finish={foil ? "foil" : undefined} stampKey={stampKeyOf(card)} className="sp-detail-face" price />}
+    face={<CardFace card={owned === false ? card : asYours(card, refined)} size="lg" finish={foil ? "foil" : undefined} stampKey={stampKeyOf(card)} className="sp-detail-face" price />}
     effectEntry={programEntry(card.name, program)}
     effectRevision={programs ? PROGRAM_REVISION : "loading…"}
     effectSource={PROGRAM_SOURCE}
@@ -191,8 +207,9 @@ function Dossier({ card, cards, runs, series, starter, owned, foil, binder, onOp
     onPrevious={() => previous && onOpen(previous)} onNext={() => next && onOpen(next)}
     onClose={onClose}
     reveal
-    provenance={<div className={`dossier-provenance${owned === false ? " is-sealed" : ""}`}><p><b>{starter ? "Starter deck: issued to every player on day one." : series ? `Found in ${series} packs.` : "Standard issue."}</b> {status}{runs === false ? " Not in play yet." : ""}</p>
-      {owned !== null && <FoilStatus cardKey={key} />}</div>}
+    provenance={<><div className={`dossier-provenance${owned === false ? " is-sealed" : ""}`}><p><b>{starter ? "Starter deck: issued to every player on day one." : series ? `Found in ${series} packs.` : "Standard issue."}</b> {status}{runs === false ? " Not in play yet." : ""}</p>
+      {owned !== null && <FoilStatus cardKey={key} />}</div>
+      <GoldStarLine card={card} owned={owned} refined={refined} /></>}
     related={<><PriceExplainer card={card} /><ProofNotes card={card} runs={runs} /><CardStylePicker stampKey={stampKeyOf(card)} /></>}
   /></Suspense>;
 }
