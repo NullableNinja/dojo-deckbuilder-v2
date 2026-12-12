@@ -38,7 +38,7 @@ export function SeriesBinder({ series, state, preview = false }: { series: Serie
   const owned = economy.ownedCards(state);
   const refinable = keys.filter((key) => REFINABLE.has(key) && owned.has(key)).length;
   return <section className="series-binder" aria-labelledby={titleId}>
-    <header className="series-binder-head">
+    <header className={`series-binder-head${preview ? "" : " is-in-sheet"}`}>
       <div>
         <span className="eyebrow">Binder page</span>
         <h2 id={titleId}>{name}</h2>

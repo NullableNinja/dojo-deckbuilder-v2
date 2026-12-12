@@ -263,3 +263,12 @@ test("mobile audit batch 13: polish (labels, brass, hover, sheets, tour ring, bu
   assert.match(read("app/bulletin-board.tsx"), /<BulletinSteps cork=\{cork\} \/>/, "the Bulletin says where you are and steps with buttons (shell-9)");
   for (const file of ["app/collection-page.css", "app/pack-counter.css"]) assert.doesNotMatch(read(file), /font(-size)?:[^;]*\b(9|10|11)px/, `${file}: 12px floor (collection-12)`);
 });
+
+test("mobile audit batch 14: ledger stamps match the picker, binder sheet says its name once, props are named", () => {
+  const ledger = read("app/saga-ledger.tsx");
+  assert.match(ledger, /import \{ sagaSpine \} from "\.\.\/engine\/story\/saga\.mjs";/, "the ledger reads the same open flags as the picker (story-11)");
+  assert.match(ledger, /open=\{arc\.open && \(opens\.get\(chapter\.id\) \?\? false\)\}/);
+  assert.match(read("app/series-binder.tsx"), /className=\{`series-binder-head\$\{preview \? "" : " is-in-sheet"\}`\}/, "the sheet's title is not repeated (collection-15)");
+  assert.match(read("app/forge-art-desk.tsx"), /<small aria-hidden="true">\{prop\.name\}<\/small>/, "props named under their pictures, not by tooltip (collection-14)");
+  assert.doesNotMatch(read("app/forge-art-desk.tsx"), /title=\{prop\.name\}/);
+});

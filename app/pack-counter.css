@@ -46,6 +46,9 @@
   .series-binder-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; }
   .series-binder-head h2 { margin: 0; font: 400 clamp(24px, 5vw, 32px)/1 var(--pf-display); text-transform: uppercase; }
   .series-binder-head p { margin: 4px 0 0; color: var(--pf-ink-soft); }
+  /* Inside its sheet the page's name is already the sheet's title: said once on screen, kept for screen readers
+     (mobile audit collection-15). */
+  .series-binder-head.is-in-sheet :is(.eyebrow, h2) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .series-binder-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 26px 12px; margin: 0; padding: 22px 0 0; list-style: none; }
   .series-binder-card { position: relative; display: block; min-height: 44px; border-radius: 8px; color: inherit; box-shadow: var(--pf-shadow-paper); }
   .series-binder-card .pf-face { width: 100%; }
