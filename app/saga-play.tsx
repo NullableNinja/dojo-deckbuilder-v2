@@ -17,7 +17,7 @@ import { ROLL_MS, spaceName, boutPay, namedPrizes, decisionOf, goldStarsOf, leve
 import { GambleWheel, type WheelDraw } from "./saga-wheel";
 import { quickFileBout, useOddsList } from "./saga-odds";
 import { oddsChange } from "../engine/story/odds.mjs";
-import { sagaPrinting, sagaTable } from "./saga-launch";
+import { sagaTable } from "./saga-launch";
 import { payNote, payStoryAuto } from "./saga-pay";
 import { wholeOpponentHp } from "./saga-store";
 import type { AutoReceipt } from "./saga-bout-play";
@@ -191,7 +191,7 @@ export function SagaChapterPlay({ env, arcId, chapterId, seed, actions: savedAct
     {sheetsOpen && decision.kind === "levelUp" && <LevelUpWithOdds key={run.actions.length} env={env} state={run.state} decision={decision} onChoose={(option) => act({ type: "choose", option })} />}
     {sheetsOpen && decision.kind === "branch" && <BranchSheet key={run.actions.length} decision={decision} space={spaceOf} onPick={(to) => act({ type: "branch", to })} />}
     {sheetsOpen && decision.kind === "bout" && <BoutSheet key={run.actions.length} decision={decision} scene={boutScene(env, chapterId, decision.bout?.scene)}
-      pay={boutPay(decision.bout, goldStarsOf(chapter))} prizes={namedPrizes(env, decision.bout?.named, sagaNames)} printing={sagaPrinting()} quickBusy={quickBusy} onQuick={quickFile}
+      pay={boutPay(decision.bout, goldStarsOf(chapter))} prizes={namedPrizes(env, decision.bout?.named, sagaNames)} quickBusy={quickBusy} onQuick={quickFile}
       onResume={boutOnMat ? onResumeBout : undefined}
       onFight={() => onBout(decision.bout, "hand", (result) => act({ type: "boutResult", how: "hand", ...result }))}
       onWatch={() => onBout(decision.bout, "watched", (result) => fileAuto(result, "watched"))} />}

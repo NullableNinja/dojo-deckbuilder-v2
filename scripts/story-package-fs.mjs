@@ -3,6 +3,8 @@
 // cards, canon events, art). Used by npm run story:check, story:import and the tests; the app has its own loader.
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { basename, join } from "node:path";
+import { createSecondPrintingData } from "../engine/second-printing-game.mjs";
+import { storyCatalog } from "../engine/story/catalog.mjs";
 
 const readJson = (path) => JSON.parse(readFileSync(path, "utf8"));
 const readOptional = (path, fallback) => (existsSync(path) ? readJson(path) : fallback);
@@ -33,18 +35,29 @@ export function loadPackageDir(dir) {
 
 export const loadPackage = (id, root = ".") => loadPackageDir(join(root, PACKAGES_DIR, id));
 
-const EQUIPMENT_SUBTYPES = new Set(["Weapon", "Gear", "Defense Equipment"]);
+const secondPrinting = new Map();
 
-/** The First Printing catalog a chapter run deals from: the starter deck and the Market and Equipment pools. */
-export function loadCatalog(root = ".") {
+/**
+ * The Second Printing game data, as the app's EngineSession.secondPrintingData() builds it: the canonical rules, fighters
+ * and starter deck (the rewritten starters laid over), and every Second Printing card whose program runs. Once per root.
+ */
+export function loadSecondPrintingData(root = ".") {
+  if (secondPrinting.has(root)) return secondPrinting.get(root);
   const cards = readJson(join(root, "app/data/cards.json")).cards;
-  const definition = readJson(join(root, "app/data/game-definition.json"));
-  const market = cards.filter((card) => card.deck === "Technique Deck" || card.deck === "Item Deck");
-  return {
-    starterDeck: definition.starterDeck.flatMap((entry) => Array.from({ length: entry.count ?? entry.copies ?? 1 }, () => entry.catalogId)),
-    pools: { market: market.map((card) => card.catalogId), equipment: market.filter((card) => EQUIPMENT_SUBTYPES.has(card.subtype)).map((card) => card.catalogId) },
+  const cardEffects = readJson(join(root, "app/data/card-effects.json"));
+  const base = {
+    definition: readJson(join(root, "app/data/game-definition.json")), cards, cardEffects, cardEffectById: new Map(Object.entries(cardEffects.cards ?? {})),
+    comboRequirements: readJson(join(root, "app/data/combo-requirements.json")), byId: new Map(cards.map((card) => [card.catalogId, card])),
   };
+  const pack = readJson(join(root, "content/editions/second-printing/runtime.json"));
+  const statuses = readJson(join(root, "content/editions/second-printing/statuses.json"));
+  const data = createSecondPrintingData(base, { cards: pack.cards, programs: pack.programs, statuses, learnedCombos: pack.learnedCombos });
+  secondPrinting.set(root, data);
+  return data;
 }
+
+/** The catalog a chapter run deals from (the same as app/saga-package.ts sagaCatalog): the Second Printing's starter deck and its Market and Equipment pools. */
+export const loadCatalog = (root = ".") => storyCatalog(loadSecondPrintingData(root));
 
 function artIds(root) {
   const ids = new Set();
@@ -66,16 +79,15 @@ export function poseIds(root = ".") {
   return new Set([...named, ...v2]);
 }
 
-/** What package references are checked against: fighters, speakers, cards (both printings), canon events, art. */
+/** What package references are checked against: fighters, speakers, cards (the ones Story Mode deals), canon events, art. */
 export function loadRefs(root = ".") {
   const cards = readJson(join(root, "app/data/cards.json")).cards;
-  const second = readOptional(join(root, "content/editions/second-printing/runtime.json"), { cards: [] }).cards;
   const archive = readOptional(join(root, "app/data/living-dojo/archive.json"), { supportingCast: [] });
   const canon = readOptional(join(root, "docs/story/events.json"), { events: [] });
   return {
     fighters: new Set(cards.filter((card) => card.cardType === "Character").map((card) => card.catalogId)),
     speakers: new Set([...(archive.supportingCast ?? []).map((entry) => entry.id), ...readJson(join(root, "content/story/speakers.json")).speakers.map((entry) => entry.id)]),
-    cards: new Set([...cards, ...second].map((card) => card.catalogId)),
+    cards: new Set(loadSecondPrintingData(root).cards.map((card) => card.catalogId)),
     canonEvents: new Map((canon.events ?? []).map((event) => [event.id, new Set([...(event.participants ?? []), ...(event.knownBy ?? [])])])),
     art: artIds(root),
     cardPools: new Set(Object.keys(loadCatalog(root).pools)),
