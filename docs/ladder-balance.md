@@ -189,6 +189,11 @@ A second base seed (100 runs per player, seed 2) agrees: pooled pass 59.6% (novi
 defensive 57%, offensive 61%), dead runs 9.4%, worst floor Floor 6 at 12.5%, Floors 6-7 end 12.4% of runs; every target
 holds.
 
+After merging main's decisions 333-338 (which touch run-effect merging and the engine's choice queue), a confirmation
+sweep on the final tree (100 runs per player, seed 1, seeds 0-99) holds every target: pooled pass 56.2%, dead runs
+11.0%, Floors 6-7 end 12.4% of runs; novice 45%, hand 66%, Auto balanced 58%, defensive 60%, offensive 52%. Novice reads lower than the
+200-run 52%; at 100 runs a pass rate carries about 5 points of noise, and the first-time pair still lands at 55.5%.
+
 `npm run ladder:measure -- --runs=90` (its own settings: Auto styles on default orders; band balanced 52-64%):
 
 | Style | Before (main, 150 runs, seed 1) | After, seed 1 (90 runs) | After, seed 2 (90 runs) |
