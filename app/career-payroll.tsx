@@ -2,7 +2,6 @@
 // match in the career once (app/career-match.ts) and shows what it paid: Merit, tickets and stubs,
 // any Clearance Level reached with its rewards, and the wallet afterwards.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { createPortal } from "react-dom";
 import { LevelUpCeremony } from "./level-up-ceremony";
 import { quarterWhere } from "./level-meter";
 import { modeIsOpen, packsLockedAt } from "./mode-gate";
@@ -26,6 +25,7 @@ import { playFoley } from "./paper-foley";
 import "./career-payroll.css";
 import cardsJson from "./data/cards.json";
 import secondPrintingPack from "../content/editions/second-printing/runtime.json";
+import { LAYER, TopLayer } from "./top-layer";
 
 // Labels for the earn rules' `when` vocabulary (content/packs.json earnRules.bonuses).
 const BONUS_LABELS: Record<string, (times: number) => string> = {
@@ -273,11 +273,11 @@ export function PayrollDialog({ open, onClose, delay, children }: { open: boolea
     return () => window.removeEventListener("keydown", onKey);
   }, [ready, open]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!ready) return null;
-  return createPortal(<div className="payroll-dialog" role="dialog" aria-modal="true" aria-label="Payroll for this match" hidden={!open}>
+  return <TopLayer open={open} rank={LAYER.payroll}><div className="payroll-dialog" role="dialog" aria-modal="true" aria-label="Payroll for this match" hidden={!open}>
     <div className="payroll-dialog__sheet">
       <button type="button" ref={closeRef} className="payroll-dialog__close" onClick={onClose} aria-label="Close the payroll and see the result">×</button>
       <div ref={bodyRef}>{children}</div>
       <footer><button type="button" className="button primary" onClick={onClose}>See the result <span aria-hidden="true">→</span></button></footer>
     </div>
-  </div>, document.body);
+  </div></TopLayer>;
 }

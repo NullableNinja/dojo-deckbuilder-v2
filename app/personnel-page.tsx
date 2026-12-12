@@ -8,7 +8,6 @@ import { PagerSteps, PageTabs, usePager, usePageTab, type PageTab } from "./page
 import { RosterStrip } from "./roster-strip";
 import { jobsByFighter, jobsForClient, readJobProgress, trusts, TRUST_JOBS, type JobProgress } from "./job-progress";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
-import { createPortal } from "react-dom";
 import { playFoley } from "./paper-foley";
 import cardsJson from "./data/cards.json";
 import secondPrintingPack from "../content/editions/second-printing/runtime.json";
@@ -27,6 +26,7 @@ import { CommendationLine } from "./workshop-commendation-line";
 import "./personnel.css";
 import { HeroIntro } from "./hero-intro";
 import { useShellHold } from "./shell-busy-hooks";
+import { LAYER, TopLayer } from "./top-layer";
 
 type Fighter = { catalogId: string; name: string; cardType: string; flavorText?: string | null; stats?: Record<string, string | number> };
 const FIGHTERS = (cardsJson as unknown as { cards: Fighter[] }).cards.filter((card) => card.cardType === "Character").sort((a, b) => a.name.localeCompare(b.name));
@@ -335,7 +335,7 @@ function FileModal({ fighter, origin, onClose, children }: { fighter: Fighter; o
     if (event.shiftKey && (document.activeElement === first || document.activeElement === dialog.current)) { event.preventDefault(); last.focus(); }
     else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
   };
-  return createPortal(<div className={`file-modal is-${phase}`} onMouseDown={(event) => { if (event.target === event.currentTarget) close(); }}>
+  return <TopLayer rank={LAYER.page}><div className={`file-modal is-${phase}`} onMouseDown={(event) => { if (event.target === event.currentTarget) close(); }}>
     <div ref={dialog} className="file-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="personnel-file-title" tabIndex={-1} onKeyDown={onKey}>
       <div ref={frame} className="file-modal-frame">
         <div className="file-modal-sheet">{children(close)}</div>
@@ -346,7 +346,7 @@ function FileModal({ fighter, origin, onClose, children }: { fighter: Fighter; o
         </div>}
       </div>
     </div>
-  </div>, document.body);
+  </div></TopLayer>;
 }
 
 // ---------- The Investigation Archive ----------

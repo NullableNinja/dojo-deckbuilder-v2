@@ -3,7 +3,6 @@
 // whatever page is open: the SERIES COMPLETE stamp, gold confetti and the reward certificates. A pack opening on screen
 // holds it and shows its own; an imported save is recorded silently. Once per device (app/series-celebration.ts).
 import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
 import { economy } from "./career";
 import { completionOf, type SeriesCompletion } from "./pack-reveal";
 import { PaperConfetti } from "./paper-confetti";
@@ -14,6 +13,7 @@ import { completionAnnouncement, SeriesCertificates } from "./series-certificate
 import { useCareer } from "./use-career";
 import "./series-celebration.css";
 import { useShellHold } from "./shell-busy-hooks";
+import { LAYER, TopLayer } from "./top-layer";
 
 export function SeriesCelebrationHost() {
   const career = useCareer();
@@ -50,7 +50,7 @@ export function SeriesCelebrationHost() {
 
   if (!current) return null;
   const dismiss = () => setQueue((rest) => rest.slice(1));
-  return createPortal(<div className="series-celebration-backdrop" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && dismiss()}>
+  return <TopLayer rank={LAYER.celebration}><div className="series-celebration-backdrop" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && dismiss()}>
     <div className="series-celebration" role="dialog" aria-modal="true" aria-labelledby="series-celebration-title">
       <span className="eyebrow" id="series-celebration-title">Records office · series complete</span>
       <SeriesCertificates seriesName={current.seriesName} rewards={current.rewards} />
@@ -58,5 +58,5 @@ export function SeriesCelebrationHost() {
       <button ref={closeRef} type="button" className="button primary" onClick={dismiss}>File it</button>
     </div>
     {!prefersReducedMotion() && <PaperConfetti key={current.seriesId} seed={current.seriesId.length * 31 + queue.length} count={110} gold />}
-  </div>, document.body);
+  </div></TopLayer>;
 }
