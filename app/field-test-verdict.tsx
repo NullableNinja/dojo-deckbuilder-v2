@@ -5,6 +5,7 @@
 import { useEffect, useState } from "react";
 import { fileLadderBout, type LadderFiling } from "./match-kind-filers";
 import { navigate } from "./routing";
+import { LeadOn } from "./result-primary";
 
 export function FieldTestVerdict({ eventId, opponentId, won, hpAfter, opponentHpAfter, filed: prefiled }: { eventId: string; opponentId: string; won: boolean; hpAfter: number; opponentHpAfter?: number; filed?: LadderFiling }) {
   const [filed, setFiled] = useState<LadderFiling | null>(prefiled ?? null);
@@ -16,6 +17,6 @@ export function FieldTestVerdict({ eventId, opponentId, won, hpAfter, opponentHp
   return <section className="field-verdict" aria-label="The Corporate Ladder">
     <span className="eyebrow">The Corporate Ladder</span>
     <p>{copy}</p>
-    <button type="button" className="button primary" onClick={() => navigate({ page: "fieldtest" })}>{filed === "over" || filed === "lost" ? "See the run report" : "Back to the run"} <span aria-hidden="true">→</span></button>
+    <LeadOn label={filed === "over" || filed === "lost" ? "See the run report" : "Back to the run"} onPress={() => navigate({ page: "fieldtest" })} />
   </section>;
 }

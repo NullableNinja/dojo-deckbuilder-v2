@@ -12,7 +12,7 @@ import "./forge-record.css";
 /** The default study (about 1 s on a desktop, a few on a phone), and the longer one a player can opt into. */
 const SPARRING_PAIRS = { quick: 24, longer: 72 } as const;
 const VERDICT_LABEL: Record<Verdict, string> = { under: "Under budget", on: "On budget", over: "Over budget" };
-// "Printed cards at this price" is the First Printing's field data; a Second Printing card is judged against an even match.
+// "Printed cards at this price" is the Field Data of the card's printing; with no printed peers, an even match.
 const VERDICT_TEXT: Record<Verdict, string> = {
   under: "Buyers did worse with it than with printed cards at this price. It may be worth a little more power or a better effect.",
   on: "Buyers fared about as well as with printed cards at this price.",
@@ -26,7 +26,7 @@ type Run = { status: "idle" } | { status: "running"; done: number; total: number
 /** When no bot bought it, there is no buyer to judge: say that instead of a 0% win rate. */
 const UNBOUGHT_TEXT = "No bot bought it, even with it in the opening Market row. It may cost too much for what it does.";
 
-/** The verdict in words; a Second Printing study has no printed peers, so it is said against an even match. */
+/** The verdict in words; a study with no printed peers at its price is said against an even match. */
 const verdictText = (verdict: Verdict, evenMatch: boolean) => evenMatch ? VERDICT_TEXT[verdict].replace(/(as|than) with printed cards at this price/, (_all, word: string) => `${word} in an even match`) : VERDICT_TEXT[verdict];
 function ReportView({ report, kind }: { report: SparringReport; kind: string }) {
   const peers = report.peers;
@@ -71,7 +71,7 @@ export function ForgeSparring({ design }: { design: ForgeDesign }) {
 
   return <fieldset className="forge-sparring">
     <legend>Sparring report</legend>
-    <p className="forge-hint">Is it fair? Certified bots play {SPARRING_PAIRS.quick} pairs of {printingOf(design) === "second-printing" ? "Second Printing " : ""}Quick Duels, each deal once with this card in the Market and once without, and {printingOf(design) === "second-printing" ? "compare the buyer with an even match (the Second Printing has no field data on printed cards yet)" : `compare it with printed ${design.kind}s at the same price`}.</p>
+    <p className="forge-hint">Is it fair? Certified bots play {SPARRING_PAIRS.quick} pairs of {printingOf(design) === "second-printing" ? "Second Printing " : ""}Quick Duels, each deal once with this card in the Market and once without, and compare it with printed {printingOf(design) === "second-printing" ? "Second Printing " : ""}{design.kind}s at the same price.</p>
     <div role="status" className="forge-sparring-result">
       {run.status === "done" && <ReportView report={run.report} kind={design.kind} />}
       {run.status === "failed" && <p className="forge-hint">The sparring report could not run in this browser.</p>}

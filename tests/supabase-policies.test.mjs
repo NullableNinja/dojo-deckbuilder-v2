@@ -186,7 +186,7 @@ for (const scenario of SCENARIOS) test(`live (${scenario.name}): the setup SQL h
   });
 
   await t.test("the site's pre-flight agrees with the database on every edge, and a veteran's client-built save is taken", () => {
-    // app/cloud-save-rules.ts must say "refused" exactly when this database refuses (decision 296).
+    // app/cloud-save-rules.ts must say "refused" exactly when this database refuses (decision 301).
     for (const [label, save] of Object.entries(boundarySaves())) {
       age();
       const answer = player(A, `update public.player_saves set save = ${quote(JSON.stringify(save))}, revision = revision + 1 where user_id = '${A}' returning revision`);

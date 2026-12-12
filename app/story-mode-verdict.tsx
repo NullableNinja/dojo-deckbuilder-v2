@@ -9,6 +9,7 @@ import { factsFrom, fundamentalsPassed } from "./story-facts";
 import { attemptOfKey, isFinaleKey, recordFinaleBout, recordStoryBout, storyBoutResult } from "./story-mode";
 import { readStorySave, writeStorySave } from "./story-mode-store";
 import "./story-mode.css";
+import { LeadOn } from "./result-primary";
 
 type Filed = "won" | "spare" | "out" | "stale" | "renewed" | "outtake";
 
@@ -46,7 +47,7 @@ export default function StoryModeVerdict({ game, human, eventId }: { game: Engin
   return <section className="sm-verdict" aria-label="Story Mode">
     <span className="eyebrow">Story Mode · {finale ? "The Renewal Hearing" : `Act ${filed.act}`}</span>
     <p>{COPY[filed.outcome]}</p>
-    {finale ? <button type="button" className="button primary" onClick={() => navigate({ page: "campaigns", story: { view: "hearing" } })}>Back to the hearing <span aria-hidden="true">→</span></button>
-      : <button type="button" className="button primary" onClick={() => navigate({ page: "campaigns", story: { act: filed.act ?? undefined } })}>Back to the board <span aria-hidden="true">→</span></button>}
+    {finale ? <LeadOn label="Back to the hearing" onPress={() => navigate({ page: "campaigns", story: { view: "hearing" } })} />
+      : <LeadOn label="Back to the board" onPress={() => navigate({ page: "campaigns", story: { act: filed.act ?? undefined } })} />}
   </section>;
 }

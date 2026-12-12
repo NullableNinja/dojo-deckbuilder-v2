@@ -17,7 +17,7 @@ export type QuickDuelCharacterEventRoute = {
  */
 export const QUICK_DUEL_CHARACTER_EVENT_ROUTES: readonly QuickDuelCharacterEventRoute[] = [
   { event: "roundStart", timing: "phase-boundary", hostFact: "round increments", reason: "Round-scoped Character state resets before the new Honor begins." },
-  { event: "turnStart", timing: "phase-boundary", hostFact: "turnIndex changes or a new round chooses initiative", reason: "Turn-scoped Character state resets before the active fighter acts." },
+  { event: "turnStart", timing: "phase-boundary", hostFact: "turnIndex changes or a new round locks its turn order", reason: "Turn-scoped Character state resets before the active fighter acts." },
   { event: "initiate", timing: "phase-boundary", hostFact: "active fighter enters Initiate", reason: "Initiate choices and delayed effects must resolve before Yell." },
   { event: "cardPlayed", timing: "transition", hostFact: "cardsThisTurn gains a card", reason: "Completed card play can publish family/type facts after the card enters play history." },
   { event: "cardModified", timing: "transition", hostFact: "an opponent-targeted Attack/Defense card modifier is committed", reason: "Coach-style reactions observe proven opponent modification provenance without inferring from raw board deltas." },
