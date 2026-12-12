@@ -12,7 +12,7 @@ import { faceModel } from "./card-face-model.ts";
 import "./mat-momentum.css";
 import type { EngineCard } from "./clash-engine.ts";
 import type { EngineAction, EngineGame, EnginePending, EngineSeat } from "./engine-session.ts";
-import { goesFirst, isTempoChip, momentumMeter, offersCombosAtAscend, standingOfferSheet, statusLabels, windowAnswers, type MatPhase, type PreviewLine, type PreviewTone } from "./mat-view.ts";
+import { comboChip, goesFirst, isTempoChip, momentumMeter, standingOfferSheet, statusLabels, windowAnswers, type MatPhase, type PreviewLine, type PreviewTone } from "./mat-view.ts";
 import type { StatusMoment } from "./status-cues";
 import "./goes-first.css";
 
@@ -110,7 +110,7 @@ export function coachLine(game: EngineGame, phase: MatPhase, legal: EngineAction
   if (handChoice?.kind === "reversal") return "You blocked with a Defense. Choose an Attack for a counter, or decline.";
   if (phase === "player-initiate") return legal.some((action) => action.type === "play-card") ? "Equip any Equipment you want before Yell. Each Equip generates its printed Focus." : "Nothing to equip. Proceed to Yell.";
   if (phase === "player-yell") return selected ? `Declare ${selected.name}, or pick another card.` : legal.some((action) => action.type === "play-attack") ? "Pick an Attack, practice a Defense for Focus, or play a Kata or Consumable." : "No legal Attacks. Play support cards or proceed to Ascend.";
-  if (phase === "player-ascend") return offersCombosAtAscend(game) ? "Buy from the Market, decide the Combo offer, and promote if your Belt is ready. Then finish the turn." : "Buy from the Market and promote if your Belt is ready. Then finish the turn.";
+  if (phase === "player-ascend") return "Buy from the Market and promote if your Belt is ready. Then finish the turn.";
   return "The computer is taking its turn.";
 }
 
@@ -276,6 +276,21 @@ export function MomentumMeter({ game, seat, compact = false }: { game: EngineGam
     <span className="mat-momentum__track" aria-hidden="true"><span className="mat-momentum__fill" style={{ width: `${percent}%` }} /></span>
     <b className="mat-momentum__value" aria-hidden="true">{meter.value}</b>
   </p>;
+}
+
+/**
+ * The mat's Combos chip: known Combos of the slots the rules allow and Momentum of its cap, live ("Combos 1/2 ·
+ * Momentum 50/100"); a tap opens Known Combos. Nothing is drawn at a table without Combo learning. The two halves wrap
+ * apart on a narrow strip, so the words stay whole.
+ */
+export function ComboChip({ game, seat, onOpen, className }: { game: EngineGame; seat: EngineSeat; onOpen: () => void; className?: string }) {
+  const chip = comboChip(game, seat);
+  if (!chip) return null;
+  const ready = Boolean(momentumMeter(game, seat)?.ready);
+  return <button type="button" className={`mat-combo-chip${ready ? " is-ready" : ""}${className ? ` ${className}` : ""}`} onClick={onOpen} aria-haspopup="dialog" aria-label={chip.label}>
+    <span className="mat-combo-chip__mark" aria-hidden="true">∞</span>
+    <span className="mat-combo-chip__text"><span>Combos {chip.known}/{chip.slots}</span><span> · Momentum {chip.momentum}/{chip.cap}</span></span>
+  </button>;
 }
 
 /**

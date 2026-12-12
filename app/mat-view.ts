@@ -9,7 +9,7 @@ import { cloneGame } from "../engine/game-clone.mjs";
 const ARENA_EFFECTS = arenaEffectsJson.effects as { id: string; name: string; durationUnit?: string }[];
 
 /** A step of the Ascend desk: the Market, the Combo offer (First Printing) and the Belt Check. */
-export type DeskView = "market" | "combo" | "belt";
+export type DeskView = "market" | "belt";
 
 export type MatPhase = "player-initiate" | "player-yell" | "player-ascend" | "defense-window" | "reversal-window" | "ai-ready";
 
@@ -447,27 +447,54 @@ export function standingOfferSheet(game: EngineGame, legal: EngineAction[]): Com
   };
 }
 
-/** The Combos a fighter knows: a Second Printing player's known Learned Combos, else the First Printing's learned ones. */
+/** The Learned Combos a fighter knows (engine/learned-combos.mjs), oldest first. */
 export function knownCombos(game: EngineGame, seat: EngineSeat): EngineCard[] {
-  return game.knownCombos?.(seat) ?? seat.learnedCombos;
+  return game.knownCombos?.(seat) ?? [];
 }
+
+/** The Ascend desk's steps, in order: Buy, then Belt. Combos are learned by the Belt draft and by Breakthrough. */
+export const ASCEND_STATIONS: readonly DeskView[] = Object.freeze(["market", "belt"]);
+
+/** How many Combos a fighter may know at once (the rules' known.max), or 0 at a table without Combo learning. */
+export const comboLimit = (game: EngineGame) => game.comboRules?.known.max ?? 0;
 
 /**
- * Whether Combos are offered during Ascend: the First Printing's Combo Deck turns one face up each Ascend, learned for
- * Focus. A table without a Combo Deck (the Second Printing teaches Learned Combos at Belt promotions and by
- * Breakthrough) has no Combo step at Ascend.
+ * The mat's Combos chip: known Combos of the slots the rules allow, and Momentum of the meter's cap, live from the
+ * engine ("Combos 1/2 · Momentum 50/100"). Null at a table without Combo learning.
  */
-export function offersCombosAtAscend(game: EngineGame): boolean {
-  return Boolean(game.comboDeck?.length) || game.players.some((seat) => Boolean(seat.comboOffered) || seat.learnedCombos.length > 0);
+export function comboChip(game: EngineGame, seat: EngineSeat): { known: number; slots: number; momentum: number; cap: number; text: string; label: string } | null {
+  const meter = momentumMeter(game, seat);
+  if (!meter) return null;
+  const known = knownCombos(game, seat).length;
+  const slots = comboLimit(game);
+  return {
+    known, slots, momentum: meter.value, cap: meter.cap,
+    text: `Combos ${known}/${slots} · Momentum ${meter.value}/${meter.cap}`,
+    label: `Known Combos: ${known} of ${slots} learned, Momentum ${meter.value} of ${meter.cap}. Open the list.`,
+  };
 }
 
-/** The Ascend desk's steps, in order: Buy, the Combo offer where the table deals one, then Belt. */
-export function ascendStations(game: EngineGame): DeskView[] {
-  return offersCombosAtAscend(game) ? ["market", "combo", "belt"] : ["market", "belt"];
+/** What a Belt promotion pays in Combos, from the rules' draft (comboLearningRules().draft), or null without one. */
+export function promotionComboReward(game: EngineGame): string | null {
+  const offers = game.comboRules?.draft?.offers;
+  return offers ? `Promotion: draft a Combo (choose 1 of ${offers})` : null;
 }
 
-/** How many Combos a fighter may know at once (the Second Printing's rules, else the First Printing's two). */
-export const comboLimit = (game: EngineGame) => game.comboRules?.known.max ?? 2;
+const COMBO_WINDOW_WORDS: Record<string, string> = {
+  ownYell: "Your Yell",
+  ownAscend: "Your Ascend",
+  afterBlock: "Right after your Defense Blocks",
+  reversal: "As your Reversal",
+  defenseCommit: "As you commit a Defense",
+};
+
+/** When a Learned Combo may be used, in words (its printed window, as the engine reads it). */
+export function comboWindowText(card: EngineCard): string {
+  const window = (card as { comboWindow?: { kind?: string; defenseTag?: string; blockZone?: string } }).comboWindow;
+  const words = COMBO_WINDOW_WORDS[window?.kind ?? "ownYell"] ?? "Your Yell";
+  const detail = window?.defenseTag ? ` (${window.defenseTag})` : window?.blockZone ? ` (a ${window.blockZone} Block)` : "";
+  return `${words}${detail}`;
+}
 
 /** A fighter's Momentum meter (Second Printing Combo learning), or null at a table without one. */
 export function momentumMeter(game: EngineGame, seat: EngineSeat): { value: number; cap: number; ready: boolean } | null {

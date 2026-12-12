@@ -23,7 +23,7 @@ const poolSet = new Set(recruitPool);
 const pooled = new Set(pooledDecks(data.definition));
 const fighters = data.cards.filter((card) => card.cardType === "Character");
 const allIds = (cards) => cards.map((card) => card.catalogId);
-const tableCards = (game) => [...game.market, ...game.marketDeck, ...game.comboDeck, ...game.locationDeck, ...(game.currentLocation ? [game.currentLocation] : [])];
+const tableCards = (game) => [...game.market, ...game.marketDeck, ...game.locationDeck, ...(game.currentLocation ? [game.currentLocation] : [])];
 
 test("the cardPool option is declared canonically and pools the collectible decks plus Boss Profiles", () => {
   const option = data.definition.tableOptions.find((entry) => entry.id === "cardPool");
@@ -40,13 +40,11 @@ test("without a pool the setup and the game are exactly as before", () => {
   assert.deepEqual(allIds(explicitNull.marketDeck), allIds(plain.marketDeck));
 });
 
-test("a pool builds the Market, Combo and Location decks only from pooled cards", () => {
+test("a pool builds the Market and Location decks only from pooled cards", () => {
   const game = new SecondPrintingGame(data, { seed: 4, mode: "standard-clash", players: 2, table: { cardPool: recruitPool } });
   const cards = tableCards(game);
   assert.ok(cards.length > 0);
   for (const card of cards) assert.ok(!pooled.has(card.deck) || poolSet.has(card.catalogId), `${card.catalogId} is in the pool`);
-  const ownedCombos = recruitPool.filter((id) => data.byId.get(id)?.deck === "Combo Deck");
-  assert.equal(game.comboDeck.length, ownedCombos.length);
   assert.equal(game.market.length, data.definition.economy.market.rowSize);
 });
 
