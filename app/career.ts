@@ -125,7 +125,9 @@ export type Payroll = {
  * going unpaid") files it for no Merit at all. A table with its own source (the Ladder's auto-battle) needs neither.
  */
 export type MatchReceipt = { matchId: string; mode: string; table: string; result: "win" | "loss"; rounds: number; difficulty?: string; promotions: number; opponents: number; bossStage?: string; day: string; at: string; played?: Record<string, number>; event?: string; assist?: string; control?: TurnControl; timesheet?: { source: TimesheetSource; unpaid?: boolean } };
-export type SeriesStatus = { id: string; name: string; edition: string; unlockLevel: number | null; unlocked: boolean; owned: number; total: number; complete: boolean; rewards: Reward[]; completionReward: Reward | null; foils: number; gilded: boolean };
+export type SeriesStatus = { id: string; name: string; edition: string; unlockLevel: number | null; unlocked: boolean; owned: number; total: number; complete: boolean; rewards: Reward[]; completionReward: Reward | null; foils: number; gilded: boolean; cardsPerPack: number; look: SeriesLook | null };
+/** A series' bag colours (content/editions/second-printing/series.json `look`): a printed object, the same in both themes. */
+export type SeriesLook = { tape: string; ink: string; stamp: string };
 export type Teaser = { when: string; glow: "prismatic" | "brass"; stamp: string };
 export type RevealPlan = { order: { key: string; teaser: Teaser | null }[]; completesSeries: boolean; flipMs: { plain?: number; teased?: number; hold?: number; shimmer?: number } };
 export type CollectionScore = { total: number; parts: Record<"card" | "foil" | "seriesComplete" | "seriesGilded" | "fighter", number> };
@@ -139,7 +141,7 @@ export type LevelProgress = { level: number; maxed: boolean; floor: number; next
 export type CareerProgress = LevelProgress & { quarters: QuarterMark[] };
 type Manifest = { cards: string[]; bosses: string[] };
 type Diploma = { id: string; name: string; belt: string; fromLevel: number };
-type PackDefinition = { id: string; kind: string; name: string; tagline: string; grant?: string; themeBuildPaths: string[]; cards: { catalogId: string; name: string }[]; completionReward?: Reward; completionRewards?: Reward[]; edition?: string; mirrorOf?: string };
+type PackDefinition = { id: string; kind: string; name: string; tagline: string; grant?: string; themeBuildPaths: string[]; cards: { catalogId: string; name: string }[]; completionReward?: Reward; completionRewards?: Reward[]; edition?: string; mirrorOf?: string | null; look?: SeriesLook };
 
 /** The economy bound to content/packs.json and the card catalog (engine/collection.mjs). */
 export type Economy = {

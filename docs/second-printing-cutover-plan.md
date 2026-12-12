@@ -210,6 +210,14 @@ written and tested in `tests/one-collection.test.mjs` but not run for anyone: M1
 First Printing card's Second Printing twin, carries foils, sums stamp plays and wins into the twin, removes nothing,
 lists renamed cards for the summary, and a second run changes nothing. Note: the cards it adds may complete Second
 Printing series, which pay their completion rewards at the career's next settle.
+*Follow-up (Dec 12, branch `sp-paperwork-series`):* the 49 Paperwork cards (`SP:DDB-*-PPR-*`), which were in no series and
+so counted as owned by everyone, are a ninth series, **Fine Print** (`fine-print-second-printing`, "Read it before it
+reads you."), opening at Clearance Level 3. The owner's answer: "I think we'll probably want to re-evaluate the packs, but
+for now make it a 9th booster." A series with no First Printing original leaves out `from` and names its own
+`unlockLevel`; any series may carry `boosterRules` (cards per pack, foil chance) over `content/packs.json`'s and a `look`
+(its paper bag's tape and ink colours and a stamp, printed the same in both themes). Re-cutting the packs is an edit to
+`series.json` alone; `--check` now also refuses a card in two series. Search finds each series by name and names a
+card's series. No migration (hard beta): a career simply no longer owns the Paperwork cards until it files them.
 *Original brief:* Second Printing booster series become their own lists (not mirrors); search reads the Second
 Printing list and rules text; and the collection migration (section 3) is written and tested, but not yet run for
 players. *Acceptance:* a test migrates a fixture career with First Printing cards, stamps and foils and checks nothing
