@@ -10,6 +10,7 @@ import type { ArtCard } from "./card-art";
 import { sagaCard, sagaNames } from "./saga-assets";
 import { SAGA_EVENT, sagaTable, type SagaBout } from "./saga-launch";
 import { outcomeOf, playToEnd, sagaBoutSession } from "./saga-bout-play";
+import { readSagaPrefs, withSpeed, writeSagaPrefs } from "./saga-prefs";
 
 /** Plays the whole bout on the engine with the computer on both seats, in the run's printing; the reel and the result. */
 function watchBout(bout: SagaBout, key: string) {
@@ -52,7 +53,10 @@ const reelFighter = (id: string, maxHp: number) => ({ card: sagaCard(id) as unkn
 /** The watched bout as the bout reel; closing it files the result. */
 export default function SagaWatch({ bout, boutKey, place, onDone }: { bout: SagaBout; boutKey: string; place: string; onDone: (result: { won: boolean; hpAfter: number }) => void }) {
   const watched = useMemo(() => watchBout(bout, boutKey), [bout, boutKey]);
+  // The rate this kind of bout was last watched at (fights 2×, elites and the boss 1× until changed).
+  const speed = readSagaPrefs().speeds[bout.kind as keyof ReturnType<typeof readSagaPrefs>["speeds"]] ?? 1;
   return <BoutReelDialog beats={watched.beats} start={watched.start} place={place} cardName={sagaNames.card} eyebrow={`Story Mode · watching · ${place}`}
     fighters={[reelFighter(bout.protagonistId, watched.maxHp[0]), reelFighter(bout.opponentId, watched.maxHp[1])]}
-    startStatus={watched.startStatus} onClose={() => onDone(watched.result)} />;
+    startStatus={watched.startStatus} speed={speed} onSpeed={(next) => writeSagaPrefs(withSpeed(readSagaPrefs(), bout.kind, next))}
+    onClose={() => onDone(watched.result)} />;
 }

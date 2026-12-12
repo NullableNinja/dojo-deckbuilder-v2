@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { demoEnv, testEnv, testRaw } from "./story-fixtures.mjs";
 import { createChapterRun, legalActions, step } from "../engine/story/chapter-run.mjs";
 import { autoAction, autoPlayStep, simBout } from "../engine/story/sim.mjs";
-import { DEFAULT_SAGA_PREFS, SAGA_PREFS_KEY, paced, readSagaPrefs, writeSagaPrefs } from "../app/saga-prefs.ts";
+import { DEFAULT_SAGA_PREFS, DEFAULT_SPEEDS, SAGA_PREFS_KEY, paced, readSagaPrefs, withSpeed, writeSagaPrefs } from "../app/saga-prefs.ts";
 import { resetSaveBackends, setSaveBackend } from "../app/save-store.ts";
 import { recordSpec } from "../app/save-manifest.ts";
 
@@ -88,8 +88,16 @@ test("the preferences: off by default, Auto-steer needs Auto-roll, one settings 
   assert.deepEqual(readSagaPrefs(), DEFAULT_SAGA_PREFS);
   data.set(SAGA_PREFS_KEY, "{not json");
   assert.deepEqual(readSagaPrefs(), DEFAULT_SAGA_PREFS);
-  assert.deepEqual(writeSagaPrefs({ autoRoll: false, autoSteer: true, fast: true }), { autoRoll: false, autoSteer: false, fast: true });
-  assert.deepEqual(writeSagaPrefs({ autoRoll: true, autoSteer: true, fast: false }), readSagaPrefs());
+  assert.deepEqual(writeSagaPrefs({ autoRoll: false, autoSteer: true, fast: true, speeds: DEFAULT_SPEEDS }), { autoRoll: false, autoSteer: false, fast: true, speeds: DEFAULT_SPEEDS });
+  assert.deepEqual(writeSagaPrefs({ autoRoll: true, autoSteer: true, fast: false, speeds: DEFAULT_SPEEDS }), readSagaPrefs());
+  // Ringside remembers a rate per bout kind (SM2-144): fights 2x, elites and the boss 1x until changed; junk is ignored.
+  assert.deepEqual(DEFAULT_SPEEDS, { fight: 2, elite: 1, boss: 1, carbon: 2 });
+  writeSagaPrefs(withSpeed(readSagaPrefs(), "elite", 4));
+  assert.equal(readSagaPrefs().speeds.elite, 4);
+  const prefs = readSagaPrefs();
+  assert.equal(withSpeed(prefs, "nonsense", 4), prefs, "an unknown bout kind changes nothing");
+  data.set(SAGA_PREFS_KEY, JSON.stringify({ speeds: { fight: 3, boss: 0 } }));
+  assert.deepEqual(readSagaPrefs().speeds, { ...DEFAULT_SPEEDS, boss: 0 });
   assert.equal(recordSpec(SAGA_PREFS_KEY.split(":")[1])?.policy, "setting");
   assert.equal(paced(260, true), 130);
   assert.equal(paced(260, false), 260);
