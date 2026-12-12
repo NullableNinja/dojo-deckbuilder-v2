@@ -1,0 +1,138 @@
+/* Phone prototypes for the Play do-over (app/play-phone-proto.tsx; dev only). Paper-Fu tokens, light and dark alike. */
+@layer components {
+  .pp { --pp-dock-gap: 84px; display: grid; gap: 14px; align-content: start; padding: 12px 16px calc(var(--pp-dock-gap) + 96px); }
+  .pp--a { padding-bottom: calc(var(--pp-dock-gap) + 16px); }
+  .pp-title { margin: 0 0 4px; color: var(--pf-ink); font: 400 24px/1 var(--pf-display); text-transform: uppercase; }
+  .pp-label { margin: 0; color: var(--pf-ink-soft); font: 700 10.5px/1.1 var(--pf-mono); letter-spacing: .1em; text-transform: uppercase; }
+  .pp-badge { padding: 3px 6px; border-radius: 3px; color: var(--pf-on-action); background: var(--pf-action); font: 700 9.5px/1 var(--pf-label); font-style: normal; letter-spacing: .06em; text-transform: uppercase; }
+  :root[data-theme="dark"] .pp-badge { color: var(--pf-canvas-deep); }
+  .pp button[class*="pp-"]:not(.button) { font: inherit; color: inherit; cursor: pointer; }
+  .pp > *, .pp section { min-width: 0; }
+  .pp :is(button, a, input, [tabindex]):focus-visible, .pp-sheet :is(button, input, [tabindex]):focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
+
+  /* Rows that name a choice and open it: label, value, Change. */
+  .pp-row { min-height: 52px; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "label change" "value change"; align-items: center; gap: 2px 10px; width: 100%; padding: 8px 12px; border: 2px solid var(--pf-line-strong); border-radius: 4px; background: var(--pf-surface); text-align: left; }
+  .pp-row .pp-label { grid-area: label; }
+  .pp-row b { grid-area: value; overflow: hidden; color: var(--pf-ink); font: 700 15px/1.25 var(--pf-sans); text-overflow: ellipsis; white-space: nowrap; }
+  .pp-row__change { grid-area: change; color: var(--pf-action-text); font: 700 11px/1 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; }
+  :root[data-theme="dark"] .pp-row__change { color: var(--pf-action); }
+  .pp-row:active { transform: translate(1px, 1px); }
+  .pp-row.is-static { margin: 0; border-style: dashed; background: none; }
+  .pp-row--solo { background: var(--pf-surface-raised); }
+
+  /* A: the match ticket. */
+  .pp-ticket { position: relative; display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; padding: 14px 12px 12px; border: 2px solid var(--pf-ink); border-radius: 4px; background: var(--pf-surface-raised); box-shadow: var(--pf-shadow-paper); clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%); }
+  .pp-ticket__tape { position: absolute; top: -6px; left: 34px; width: 64px; height: 16px; background: var(--pf-brass-soft); opacity: .85; transform: rotate(-3deg); }
+  .pp-ticket__art { align-self: start; }
+  .pp-who-card { width: 100%; }
+  .pp-ticket__rows { grid-column: 1 / -1; display: grid; gap: 8px; min-width: 0; }
+  .pp-ticket__who { display: grid; gap: 6px; align-content: start; min-width: 0; }
+  .pp-ticket__who > b { font: 400 22px/1 var(--pf-display); text-transform: uppercase; }
+  .pp-ticket__actions { display: grid; grid-template-columns: minmax(0, 1fr) 48px; gap: 6px; margin-top: 2px; }
+  .pp-ticket__actions .pp-row { min-height: 48px; grid-template-areas: "value change"; padding: 6px 10px; }
+  .pp-ticket__actions .pp-row b { font-size: 14px; }
+  .pp-row-pair { display: grid; grid-template-columns: minmax(0, 1fr) 48px; gap: 6px; }
+  .pp-roll { display: grid; place-items: center; min-height: 52px; border: 2px solid var(--pf-line-strong); border-radius: 4px; background: var(--pf-surface); }
+  .pp-fight { min-height: 52px; font-size: 18px; }
+  .pp-fight--big { width: 100%; margin-bottom: 10px; min-height: 60px; font: 400 26px/1 var(--pf-display); letter-spacing: .02em; text-transform: uppercase; }
+  .pp-foot { margin: 0; text-align: center; }
+  .pp-foot .text-link { min-height: 44px; }
+
+  /* The dice, drawn small (the same five pips as the big Random button). */
+  .pp-die { position: relative; display: block; width: 26px; height: 26px; border: 2px solid var(--pf-ink); border-radius: 5px; background: var(--pf-surface-raised); }
+  .pp-die i { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: var(--pf-ink); }
+  .pp-die i:nth-child(1) { top: 4px; left: 4px; } .pp-die i:nth-child(2) { top: 4px; right: 4px; } .pp-die i:nth-child(3) { top: 9px; left: 9px; background: var(--pf-action); }
+  .pp-die i:nth-child(4) { bottom: 4px; left: 4px; } .pp-die i:nth-child(5) { bottom: 4px; right: 4px; }
+
+  /* Other ways to play: one sideways row of chips. */
+  .pp-elsewhere { display: grid; gap: 6px; min-width: 0; }
+  .pp-elsewhere ul { display: flex; gap: 8px; margin: 0 -16px; padding: 2px 16px 6px; overflow-x: auto; list-style: none; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .pp-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 2px solid var(--pf-line-strong); border-radius: 999px; background: var(--pf-surface); font: 700 13px/1 var(--pf-sans) !important; white-space: nowrap; scroll-snap-align: start; }
+  .pp-chip i { padding: 2px 5px; border-radius: 3px; color: var(--pf-ink); background: var(--pf-brass-soft); font: 700 9px/1 var(--pf-label); font-style: normal; text-transform: uppercase; }
+
+  /* Game choices: compact rows (A's sheet), cards in a carousel (B), tiles (C). Each keeps its mode's edge colour. */
+  .pp [data-mode], .pp-sheet [data-mode] { --pp-edge: var(--pf-blue); }
+  :is(.pp, .pp-sheet) [data-mode="quick-duel"] { --pp-edge: var(--pf-action); }
+  :is(.pp, .pp-sheet) [data-mode="tag-team"] { --pp-edge: var(--pf-brass); }
+  :is(.pp, .pp-sheet) [data-mode="boss-blitz"] { --pp-edge: var(--pf-violet); }
+  .pp-mode-rows { display: grid; gap: 8px; }
+  .pp-mode-row { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; align-items: center; min-height: 56px; padding: 10px 12px; border: 2px solid var(--pf-line-strong); border-left: 6px solid var(--pp-edge); border-radius: 4px; color: var(--pf-ink); background: var(--pf-surface); text-align: left; font: inherit; cursor: pointer; }
+  .pp-mode-row.is-on { border-color: var(--pf-ink); border-left-color: var(--pp-edge); box-shadow: 3px 4px 0 var(--pf-action); }
+  .pp-mode-row__text { display: grid; gap: 3px; }
+  .pp-mode-row b, .pp-mode-card b, .pp-tile b { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font: 400 19px/1 var(--pf-display); text-transform: uppercase; }
+  .pp-mode-row small, .pp-mode-card small { color: var(--pf-ink-soft); font-size: 13px; line-height: 1.35; }
+  .pp-check { display: grid; place-items: center; width: 24px; height: 24px; border: 2px solid var(--pf-line-strong); border-radius: 50%; color: var(--pf-on-action); font: 900 13px/1 var(--pf-sans); }
+  .is-on > .pp-check { border-color: var(--pf-action); background: var(--pf-action); }
+  :root[data-theme="dark"] .is-on > .pp-check { color: var(--pf-canvas-deep); }
+
+  .pp-carousel { display: grid; grid-auto-flow: column; grid-auto-columns: 74%; gap: 10px; margin: 6px -16px 0; padding: 4px 16px 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 16px; scrollbar-width: none; }
+  .pp-mode-card { display: grid; align-content: start; gap: 6px; min-height: 112px; padding: 12px; border: 2px solid var(--pf-line-strong); border-top: 6px solid var(--pp-edge); border-radius: 4px; background: var(--pf-surface); text-align: left; scroll-snap-align: start; }
+  .pp-mode-card.is-on { border-color: var(--pf-ink); border-top-color: var(--pp-edge); background: var(--pf-surface-raised); box-shadow: 4px 5px 0 var(--pf-action); }
+  .pp-mode-card__who { margin-top: auto; color: var(--pf-ink-soft); font: 700 10.5px/1.2 var(--pf-mono); text-transform: uppercase; }
+
+  .pp-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .pp-tile { position: relative; display: grid; align-content: start; gap: 4px; min-height: 72px; padding: 10px; border: 2px solid var(--pf-line-strong); border-left: 6px solid var(--pp-edge); border-radius: 4px; background: var(--pf-surface); text-align: left; }
+  .pp-tile b { font-size: 18px; }
+  .pp-tile small { color: var(--pf-ink-soft); font: 700 10px/1.25 var(--pf-mono); text-transform: uppercase; }
+  .pp-tile .pp-badge { position: absolute; top: -8px; right: 6px; }
+  .pp-tile.is-on { border-color: var(--pf-ink); border-left-color: var(--pp-edge); background: var(--pf-surface-raised); box-shadow: 3px 4px 0 var(--pf-action); }
+
+  /* Fighters: a sideways strip (B) or a grid (C) of portrait tiles. */
+  .pp-strip { display: grid; grid-auto-flow: column; grid-auto-columns: 76px; gap: 8px; margin: 6px -16px 0; padding: 4px 16px 10px; overflow-x: auto; list-style: none; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .pp-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .pp-strip__tile { position: relative; display: grid; grid-template-rows: 1fr auto; width: 100%; height: 100%; min-height: 96px; padding: 0; overflow: hidden; border: 2px solid var(--pf-line-strong); border-radius: 4px; background: var(--pf-surface); scroll-snap-align: start; }
+  .pp-strip__tile img { width: 100%; height: 72px; object-fit: cover; object-position: top; background: var(--pf-surface-dim); }
+  .pp-strip__tile b { padding: 4px 2px 5px; overflow: hidden; font: 700 11px/1.1 var(--pf-sans); text-overflow: ellipsis; white-space: nowrap; }
+  .pp-strip__tile.is-on { border-color: var(--pf-action); box-shadow: 0 0 0 2px var(--pf-action); }
+  .pp-strip__mark { position: absolute; top: 4px; right: 4px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; color: var(--pf-on-action); background: var(--pf-action); font: 900 12px/1 var(--pf-sans); }
+  :root[data-theme="dark"] .pp-strip__mark { color: var(--pf-canvas-deep); }
+  .pp-strip__tile.is-dice, .pp-strip__tile.is-more { place-items: center; grid-template-rows: 1fr auto; border-style: dashed; }
+  .pp-strip__tile.is-dice .pp-die { align-self: end; margin-top: 18px; }
+  .pp-strip__tile.is-more span { align-self: end; color: var(--pf-ink-soft); font: 400 24px/1 var(--pf-display); }
+  .pp-browse { min-height: 44px; margin-top: 4px; }
+
+  /* B: the chosen fighter, small, with its first power. */
+  .pp-pick { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; align-items: start; padding: 10px; border: 2px solid var(--pf-line-strong); border-radius: 4px; background: var(--pf-surface-raised); }
+  .pp-pick__text { display: grid; gap: 4px; min-width: 0; }
+  .pp-pick__text > b { font: 400 18px/1.05 var(--pf-display); text-transform: uppercase; }
+  .pp-pick__text .text-link { justify-self: start; min-height: 44px; }
+  .pp-sig { display: -webkit-box; overflow: hidden; color: var(--pf-ink-soft); font-size: 13px; line-height: 1.35; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+  .pp-team-art { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .pp-ticket .pp-team-art { grid-template-columns: 1fr 1fr; }
+  .pp-team-art__slot { display: grid; place-items: center; aspect-ratio: 3 / 4; overflow: hidden; border: 2px dashed var(--pf-line-strong); border-radius: 3px; color: var(--pf-ink-soft); font: 400 18px/1 var(--pf-display); }
+  .pp-team-art__slot.is-filled { border-style: solid; border-color: var(--pf-ink); }
+  .pp-team-art__slot img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+  /* C: the compact stepper. */
+  .pp-steps { display: grid; border: 2px solid var(--pf-ink); border-radius: 4px; background: var(--pf-surface-raised); box-shadow: var(--pf-shadow-paper); }
+  .pp-step + .pp-step { border-top: 1px dashed var(--pf-line-strong); }
+  .pp-step__head { margin: 0; }
+  .pp-step__head button { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; grid-template-areas: "n label change" "n value change"; align-items: center; gap: 2px 10px; width: 100%; min-height: 58px; padding: 8px 12px; border: 0; background: none; text-align: left; }
+  .pp-step__n { grid-area: n; display: grid; place-items: center; width: 28px; height: 28px; border: 2px solid var(--pf-ink); border-radius: 50%; font: 400 16px/1 var(--pf-display); }
+  .pp-step.is-open .pp-step__n { border-color: var(--pf-action); color: var(--pf-on-action); background: var(--pf-action); }
+  :root[data-theme="dark"] .pp-step.is-open .pp-step__n { color: var(--pf-canvas-deep); }
+  .pp-step__head .pp-label { grid-area: label; }
+  .pp-step__head b { grid-area: value; overflow: hidden; font: 700 15px/1.25 var(--pf-sans); text-overflow: ellipsis; white-space: nowrap; }
+  .pp-step > div { padding: 2px 12px 14px; }
+
+  /* B and C: the Fight dock above the bottom bar, in the page's own padding so nothing hides under it at rest. */
+  .pp-dock { position: fixed; left: 12px; right: 12px; bottom: var(--pp-dock-gap); z-index: 40; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 6px 6px 6px 12px; border: 2px solid var(--pf-ink); border-radius: 6px; background: var(--pf-surface-raised); box-shadow: 4px 5px 0 var(--pf-shadow-ink-color); }
+  .pp-dock__summary { margin: 0; overflow: hidden; color: var(--pf-ink); font: 700 14px/1.25 var(--pf-sans); text-overflow: ellipsis; white-space: nowrap; }
+  .pp-dock .pp-fight { min-width: 112px; }
+  body:has(.pp) .back-to-top, body:has(.pp) .play-ready { display: none; }
+
+  /* The sheets: a native modal dialog along the bottom of the screen. */
+  .pp-sheet { width: 100%; max-width: 640px; max-height: 86dvh; margin: auto auto 0; padding: 0; border: 0; color: var(--pf-ink); background: transparent; }
+  .pp-sheet.is-wide { max-height: 94dvh; }
+  .pp-sheet::backdrop { background: var(--pf-scrim); }
+  .pp-sheet__paper { display: grid; grid-template-rows: auto minmax(0, 1fr); max-height: inherit; border: 2px solid var(--pf-ink); border-bottom: 0; border-radius: 10px 10px 0 0; background: var(--pf-surface-raised); }
+  .pp-sheet__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 8px 16px; border-bottom: 2px solid var(--pf-line-strong); }
+  .pp-sheet__head h2 { margin: 0; font: 400 22px/1 var(--pf-display); text-transform: uppercase; }
+  .pp-sheet__done { min-width: 64px; min-height: 44px; border: 2px solid var(--pf-ink); border-radius: 4px; color: var(--pf-ink); background: var(--pf-surface); font: 700 14px/1 var(--pf-sans); cursor: pointer; }
+  .pp-sheet__body { overflow-y: auto; padding: 14px 16px 24px; overscroll-behavior: contain; }
+  .pp-sheet__body .play-desk__grid, .pp-sheet__body .play-step-settings { grid-template-columns: 1fr; }
+  .pp-sheet__body .play-step-settings__card { position: static; }
+
+  @media (min-width: 400px) { .pp-ticket { grid-template-columns: 128px minmax(0, 1fr); } .pp-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  @media (prefers-reduced-motion: reduce) { .pp-row:active { transform: none; } .pp-carousel, .pp-strip, .pp-elsewhere ul { scroll-behavior: auto; } }
+}
