@@ -2824,6 +2824,7 @@ export class SecondPrintingGame extends Game {
         if (id === run.actorId && before > game.statusStacks(seat(id), status) && !POSITIVE_STATUSES.has(statusName(game.statusRules, status))) game.sp().cleansed[id] = true;
       },
       draw: (id, amount) => game.draw(seat(id), amount),
+      shuffleDeck: (id, options) => game.shuffleDeck(seat(id), options),
       gainFocus: (run, amount, { printed }) => {
         const player = seat(run.actorId);
         let gained = amount;

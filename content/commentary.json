@@ -113,6 +113,17 @@
         "I hope they kept the receipt."
       ]
     },
+    "shuffle": {
+      "pbp": [
+        "{fighter} shuffles the discard pile back into the deck. {cards} cards, fresh order.",
+        "Deck ran dry, so {fighter} riffles the discards back in: {cards} cards.",
+        "{fighter} reshuffles. {cards} cards back in circulation."
+      ],
+      "color": [
+        "Same paperwork, new order. That is how filing works.",
+        "Everything you threw away is coming back. Office rules."
+      ]
+    },
     "broke": {
       "pbp": [
         "Snap! {fighter}'s {card} breaks and goes to Scrap.",

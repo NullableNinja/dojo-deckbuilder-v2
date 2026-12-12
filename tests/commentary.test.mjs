@@ -49,7 +49,7 @@ test("a busy batch keeps the three most important calls, in the order they happe
 });
 
 test("every line in the script is non-empty and only uses known placeholders", () => {
-  const known = new Set(["attacker", "defender", "card", "damage", "zone", "belt", "fighter", "location", "round", "hp", "combo", "boss"]);
+  const known = new Set(["attacker", "defender", "card", "damage", "zone", "belt", "fighter", "location", "round", "hp", "combo", "boss", "cards"]);
   for (const [key, voices] of Object.entries(script.lines)) {
     assert.ok(voices.pbp?.length, `${key} needs play-by-play lines`);
     for (const line of [...voices.pbp, ...(voices.color ?? [])]) {
