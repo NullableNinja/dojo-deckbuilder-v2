@@ -162,3 +162,12 @@ test("mobile audit batch 5: Duel and Replay fit a phone, a watched replay can be
   assert.match(read("app/auto-battle.css"), /\.phone-mat \.auto-takeover \{ color: var\(--pf-on-action\); \}/);
   assert.match(read("app/run-kit.css"), /\.field-offer \.field-offer-cost \{[^}]*color: var\(--pf-on-action\)/);
 });
+
+test("mobile audit batch 6: compact notes on phones, the Building Notice says its name once", () => {
+  const shell = read("app/shell.css");
+  assert.match(shell, /\.paper-toast-stack > \.paper-toast:nth-last-child\(n \+ 3\) \{ display: none; \}/, "a phone shows the newest two notes");
+  assert.match(shell, /\.paper-toast :is\(\.paper-toast-mark, \.paper-toast-tape\), \.paper-toast-copy > span \{ display: none; \}/);
+  const slip = read("app/ladder-stops-ui.tsx");
+  assert.doesNotMatch(slip, /lstop-notice__title/, "the line already names the notice");
+  assert.match(slip, /aria-label=\{`Building Notice: \$\{title\}`\}/);
+});
