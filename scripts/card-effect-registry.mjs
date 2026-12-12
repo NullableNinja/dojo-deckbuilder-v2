@@ -3,33 +3,9 @@ import { readFile, readdir } from "node:fs/promises";
 const root = new URL("../", import.meta.url);
 const readJson = async (path) => JSON.parse(await readFile(new URL(path, root), "utf8"));
 
-function cardFamily(card) {
-  const catalogId = String(card?.catalogId ?? "").toUpperCase();
-  if (catalogId.includes("-STA-")) return "Starter";
-  if (catalogId.includes("-ATK-")) return "Attack";
-  if (catalogId.includes("-DEF-")) return "Defense";
-  if (catalogId.includes("-KAT-")) return "Kata";
-  if (catalogId.includes("-CON-")) return "Consumable";
-  if (catalogId.includes("-RIT-")) return "Reaction Item";
-  if (catalogId.includes("-CMB-")) return "Combo";
-  if (catalogId.includes("-LOC-")) return "Location";
-  if (catalogId.includes("-CHR-")) return "Character";
-  if (catalogId.includes("-BAT-") || catalogId.includes("-BPR-") || catalogId.includes("-BTQ-") || catalogId.includes("-BDF-") || catalogId.includes("-BST-")) return "Boss";
-  if (catalogId.includes("-DEQ-") || catalogId.includes("-GEA-")) return "Equipment";
-
-  const subtype = String(card?.subtype ?? "").toLocaleLowerCase();
-  const type = String(card?.cardType ?? "").toLocaleLowerCase();
-  if (subtype === "attack") return "Attack";
-  if (subtype === "defense") return "Defense";
-  if (subtype === "kata") return "Kata";
-  if (subtype === "consumable") return "Consumable";
-  if (["weapon", "gear", "defense equipment"].includes(subtype)) return "Equipment";
-  if (type === "combo") return "Combo";
-  if (type === "location") return "Location";
-  if (type === "character") return "Character";
-  if (type === "boss") return "Boss";
-  return null;
-}
+// A family file authors the records of one card type of the base catalog (content/cards.json): "Character" (the
+// fighters) or "Starter" (the canonical starter deck). The retired First Printing families went with their cards.
+const cardFamily = (card) => String(card?.cardType ?? "").trim() || null;
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);

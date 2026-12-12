@@ -163,7 +163,7 @@ test("the mat's Dossier shows each Market card's own Second Printing program, ne
   const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
   const library = read("../content/editions/second-printing/effects.json").programs;
   const registry = read("../app/data/card-effects.json").cards;
-  let differs = 0, checked = 0;
+  let checked = 0;
   for (const seed of [41, 42, 43]) {
     const session = new EngineSession({ ...setupIn("second-printing"), seed });
     assert.equal(session.setup.edition, "second-printing");
@@ -173,12 +173,13 @@ test("the mat's Dossier shows each Market card's own Second Printing program, ne
       assert.ok(entry, `${card.catalogId} has a program`);
       assert.deepEqual(entry, programEntry(card.name, library[card.catalogId]), `${card.catalogId}: the Card Library's breakdown`);
       assert.ok(entry.effects.length > 0, `${card.catalogId}: a non-empty breakdown`);
-      const old = registry[card.catalogId];
-      if (old?.effects?.length) { assert.notDeepEqual(entry.effects, old.effects, `${card.catalogId}: not the First Printing record`); differs += 1; }
+      // The structured-effect registry holds only the base cards (fighters and canonical starters) since the First
+      // Printing's records were retired: no Market card can fall back to one.
+      assert.equal(registry[card.catalogId], undefined, `${card.catalogId}: no First Printing record`);
       checked += 1;
     }
   }
-  assert.ok(checked >= 15 && differs > 0, `${checked} Market cards checked, ${differs} sharing an ID with a First Printing record`);
+  assert.ok(checked >= 15, `${checked} Market cards checked`);
   // A fighter has no program and keeps the Dossier's own text.
   const session = new EngineSession(setupIn("second-printing"));
   assert.equal(sessionProgramEntry(session.game, { catalogId: FIGHTERS[0], name: "fighter" }), undefined);

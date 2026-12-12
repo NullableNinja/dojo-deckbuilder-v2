@@ -3,7 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { CASE_FILES, caseOpen } from "../app/case-files.ts";
 import { EngineSession } from "../app/engine-session.ts";
-import cards from "../content/cards.json" with { type: "json" };
+import secondPrinting from "../content/editions/second-printing/runtime.json" with { type: "json" };
 
 test("each case deals its chosen Bosses as Rival, Mini-Boss and Final Boss", () => {
   for (const file of CASE_FILES) {
@@ -15,7 +15,8 @@ test("each case deals its chosen Bosses as Rival, Mini-Boss and Final Boss", () 
 });
 
 test("all ten Bosses have a case", () => {
-  const bosses = (cards.cards ?? cards).filter((card) => card.subtype === "Boss Profile").map((card) => card.catalogId);
+  const bosses = secondPrinting.cards.filter((card) => card.subtype === "Boss Profile").map((card) => card.catalogId);
+  assert.equal(bosses.length, 10);
   const used = new Set(CASE_FILES.flatMap((file) => file.bosses));
   for (const boss of bosses) assert.ok(used.has(boss), boss);
 });

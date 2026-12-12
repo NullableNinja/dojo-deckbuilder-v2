@@ -24,7 +24,7 @@ test("a card database in the shell fails, by name", () => {
   const database = JSON.stringify(Array.from({ length: 80 }, (_, index) => ({ id: index, sourceRulesVersion: "v2.3" })));
   const { problems } = checkShell({ js: ["main-1.js"], css: [] }, () => `const cards=${database};`);
   assert.equal(problems.length, 1);
-  assert.match(problems[0], /First Printing card database/);
+  assert.match(problems[0], /base card catalog/);
 });
 
 test("a shell over the JavaScript budget fails; one within it passes", () => {

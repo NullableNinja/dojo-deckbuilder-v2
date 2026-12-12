@@ -151,10 +151,10 @@ export const HEADLESS_STRUCTURED_RESOLVERS = new Set([
   "equipment.structured", "location.structured",
   "attack.final.defensiveReaction", "attack.final.comboMultiplicity", "attack.final.fireDrillFeint", "attack.final.cycle", "attack.final.hitChoice",
   "character.noWeaponOffenseDefenseChoice", "character.ignoreTemporaryAttackBonusesOnceGame", "character.reduceLargeAttackModifier", "character.discardToChangeDeclaredZone",
-  "character.revealReplacementOnceGame", "character.comboRevealChoice", "character.junkDiscardToBottomCycle", "character.green.repeatModifiedCardTypeBonus",
+  "character.revealReplacementOnceGame", "character.junkDiscardToBottomCycle", "character.green.repeatModifiedCardTypeBonus",
   "consumable.cancelReaction", "consumable.raffleTicket", "consumable.replaceDisarmWithSelfDestroy", "consumable.replaceRevealedMarketOrLocation", "consumable.suppressChosenWeaponClause", "consumable.blockedAttackBacklash",
   "defense.playRestriction", "defense.beltExam", "defense.forceNextAttackZone", "defense.blockChoice", "defense.reversalTargetProtection",
-  "kata.flowGrant", "kata.attackModifier", "kata.attackRestriction", "kata.branch", "kata.deferredEvent", "kata.variableCycle", "kata.deckLook", "kata.revealUntil", "kata.equipmentChoice", "kata.equipmentActivation", "kata.markCard", "kata.purchaseDiscount", "kata.comboDiscount", "kata.recoverThenDiscard", "kata.recycle", "kata.equipFromHand", "kata.weaponModifier", "kata.damagePrevention",
+  "kata.flowGrant", "kata.attackModifier", "kata.attackRestriction", "kata.branch", "kata.deferredEvent", "kata.variableCycle", "kata.deckLook", "kata.revealUntil", "kata.equipmentChoice", "kata.equipmentActivation", "kata.markCard", "kata.purchaseDiscount", "kata.recoverThenDiscard", "kata.recycle", "kata.equipFromHand", "kata.weaponModifier", "kata.damagePrevention",
   "reaction.preventIncomingDamage", "reaction.reduceDeclaredAttackPower", "reaction.secondNormalAttackPenaltyAndInitiateDraw", "reaction.defenseAgainstIncomingAttack", "reaction.forceAttackerDrawDiscardBeforeDefense", "reaction.defenseBeltExamCredit", "reaction.reversalOrDefenseFollowup", "reaction.preventForcedDiscard", "reaction.outOfTurnConsumableShield",
   "combo.grantFlow", "combo.gainXP", "combo.equipmentDefenseSuppression", "combo.discardWeaponChoice",
   "boss.hitTempoLock", "boss.startTurnDiscard", "boss.reveal",
@@ -281,8 +281,6 @@ export class Game {
     }
     this.marketDeck = this.rng.shuffle(this.marketPool().map((card) => this.cardInstance(card)));
     this.marketDiscard = []; this.market = []; this.dealOpeningMarket();
-    this.comboDeck = this.rng.shuffle(data.cards.filter((card) => card.deck === "Combo Deck" && this.inCardPool(card)).map((card) => this.cardInstance(card)));
-    this.comboDiscard = [];
     this.locationDeck = this.rng.shuffle(data.cards.filter((card) => card.cardType === "Location" && this.inCardPool(card)).map((card) => this.cardInstance(card)));
     this.locationDiscard = []; this.currentLocation = null; this.sceneChangedThisRound = false;
     if (this.tableOptions.locations) this.revealLocation(); else this.fixLocation();
@@ -383,7 +381,7 @@ export class Game {
     this.rng.shuffle(deck);
     this.reportShuffle(id, "setup", deck.length);
     const startingHp = this.seatStartingHp(id, character);
-    const player = { id, name: `Player ${id + 1}`, character, strategy, hp: startingHp, maxHp: startingHp, atk: num(character?.stats?.ATK), def: num(character?.stats?.DEF), speed: num(character?.stats?.Speed), deck, hand: [], discard: [], destroyed: [], box: [], played: [], equipment: [], exhaustedEquipment: [], statuses: [], revealed: [], learnedCombos: [], comboOffered: null, comboAttemptedThisTurn: false, comboTriggeredTurn: [], comboTriggeredRound: [], comboTriggeredThisGame: false, comboFacts: this.emptyComboFacts(), examProgress: { zones: [], purchasedTypes: [], koWhileBrown: false }, honorStats: { attacked: false, blocked: false }, completedTasks: [], trainingStripes: { held: 0, awarded: 0, provisional: false, spentTurnKey: null, spendsThisTurn: 0 }, beltCheckActionUsed: false, effectUsage: { turn: {}, round: {}, game: {} }, lastTurnWasHit: false, lastTurnWasBlocked: false, lastTurnAttacked: false, dealtCombatDamageLastTurn: true, characterMarks: {}, anyZoneGrant: null, focus: 0, xp: 0, beltIndex: 0, tempo: true, purchases: 0, plays: 0, openingPurchase: false, firstMarketPurchaseRound: null, firstNonStarterCardPlayedRound: null, marketPurchasesThisAscend: 0, badHabitFocusUsed: false, practiceUsed: false, attackCount: 0, nextAttackPower: 0, nextAttackFlow: false, tempSpeed: 0, turnStats: { zones: new Set(), attacked: false, hit: false, blocked: false, damageTaken: 0, hitCount: 0, incomingAttackCount: 0, kataCount: 0, focusGenerated: 0, playedDefenseSinceLastTurn: false, previousAttackHit: false, previousAttackBlocked: false, previousCardType: null, previousZone: null, flowDrawUsed: false, boughtCardThisTurn: false, boughtCardThisAscend: false, usedConsumableThisRound: false, consumableCount: 0, completedBeltExamThisRound: false, playsThisTurn: 0, attacksThisTurn: 0, beltCheckActionUsed: false } };
+    const player = { id, name: `Player ${id + 1}`, character, strategy, hp: startingHp, maxHp: startingHp, atk: num(character?.stats?.ATK), def: num(character?.stats?.DEF), speed: num(character?.stats?.Speed), deck, hand: [], discard: [], destroyed: [], box: [], played: [], equipment: [], exhaustedEquipment: [], statuses: [], revealed: [], learnedCombos: [], comboTriggeredTurn: [], comboTriggeredRound: [], comboTriggeredThisGame: false, comboFacts: this.emptyComboFacts(), examProgress: { zones: [], purchasedTypes: [], koWhileBrown: false }, honorStats: { attacked: false, blocked: false }, completedTasks: [], trainingStripes: { held: 0, awarded: 0, provisional: false, spentTurnKey: null, spendsThisTurn: 0 }, beltCheckActionUsed: false, effectUsage: { turn: {}, round: {}, game: {} }, lastTurnWasHit: false, lastTurnWasBlocked: false, lastTurnAttacked: false, dealtCombatDamageLastTurn: true, characterMarks: {}, anyZoneGrant: null, focus: 0, xp: 0, beltIndex: 0, tempo: true, purchases: 0, plays: 0, openingPurchase: false, firstMarketPurchaseRound: null, firstNonStarterCardPlayedRound: null, marketPurchasesThisAscend: 0, badHabitFocusUsed: false, practiceUsed: false, attackCount: 0, nextAttackPower: 0, nextAttackFlow: false, tempSpeed: 0, turnStats: { zones: new Set(), attacked: false, hit: false, blocked: false, damageTaken: 0, hitCount: 0, incomingAttackCount: 0, kataCount: 0, focusGenerated: 0, playedDefenseSinceLastTurn: false, previousAttackHit: false, previousAttackBlocked: false, previousCardType: null, previousZone: null, flowDrawUsed: false, boughtCardThisTurn: false, boughtCardThisAscend: false, usedConsumableThisRound: false, consumableCount: 0, completedBeltExamThisRound: false, playsThisTurn: 0, attacksThisTurn: 0, beltCheckActionUsed: false } };
     this.draw(player, this.definition.turn.handSize);
     player.promotionHistory = [];
     player.reversalUsedThisRound = false;
@@ -861,33 +859,13 @@ export class Game {
     facts.speedGainedSinceLastTurn = Boolean(facts.speedGainedThisTurn);
   }
 
-  comboOffer(player) {
-    if (player.learnedCombos.length >= 2 || player.comboOffered || !this.comboDeck.length) return false;
-    player.comboOffered = this.comboDeck.pop();
-    this.track(player.comboOffered, "offered");
-    this.telemetry.comboOpportunities += 1;
-    this.emit({ type: "combo-offered", player: player.id, combo: player.comboOffered.catalogId, cost: cost(player.comboOffered) });
-    this.characterEvent(player, "comboReveal", {});
-    return true;
-  }
-
-  returnComboOffer(player) {
-    if (!player.comboOffered) return false;
-    this.comboDeck.unshift(player.comboOffered);
-    this.emit({ type: "combo-declined", player: player.id, combo: player.comboOffered.catalogId });
-    player.comboOffered = null;
-    return true;
-  }
-
   beginAscend(player) {
     // "Buy a Weapon, then … before your next Ascend": purchases count until your next Ascend begins.
     player.comboFacts.purchasesSinceLastAscend = [];
     player.turnStats.boughtCardThisAscend = false;
     player.marketPurchasesThisAscend = 0;
     player.beltCheckActionUsed = false;
-    player.comboAttemptedThisTurn = false;
     this.awardTrainingStripe(player);
-    this.comboOffer(player);
   }
 
   recordMarketDecision(player, chosenCard = null) {
@@ -899,27 +877,6 @@ export class Game {
     this.telemetry.market.affordableCards += affordable.length;
     this.telemetry.market.skippedAffordableCards += affordable.filter((card) => card !== chosenCard).length;
     if (chosenCard) this.telemetry.market.chosenCards += 1;
-  }
-
-  learnCombo(player) {
-    const combo = player.comboOffered;
-    if (this.phase !== "Ascend" || !combo || player.learnedCombos.length >= 2 || player.comboAttemptedThisTurn || this.comboLearnCost(player, combo) > player.focus) return false;
-    const price = this.comboLearnCost(player, combo);
-    player.statuses = player.statuses.filter((status) => status.action !== "comboLearnCost");
-    player.focus -= price;
-    player.turnStats.focusSpent = (player.turnStats.focusSpent ?? 0) + price;
-    this.telemetry.focusSpent += price;
-    player.learnedCombos.push(combo);
-    player.comboAttemptedThisTurn = true;
-    this.track(combo, "learned", player);
-    this.emit({ type: "combo-learned", player: player.id, combo: combo.catalogId, cost: price, learned: player.learnedCombos.length });
-    player.comboOffered = null;
-    return true;
-  }
-
-  /** Printed Focus Cost minus "the next Combo you learn costs X less" discounts (kata.comboDiscount). */
-  comboLearnCost(player, combo) {
-    return Math.max(0, cost(combo) + player.statuses.filter((status) => status.action === "comboLearnCost").reduce((sum, status) => sum + num(status.amount), 0));
   }
 
   awardTrainingStripe(player) {
@@ -1908,7 +1865,6 @@ export class Game {
     if (resolver === "character.ignoreTemporaryAttackBonusesOnceGame") { context.opponentAttackPowerModifier = (context.opponentAttackPowerModifier ?? 0) - Math.max(0, context.attackPowerModifier ?? 0); return true; }
     if (resolver === "character.reduceLargeAttackModifier") { if (Math.abs(context.opponentAttackPowerModifier ?? 0) >= 2) context.opponentAttackPowerModifier -= amount || 1; return true; }
     if (resolver === "character.discardToChangeDeclaredZone") { this.offerChoice({ kind: "structured", playerId: player.id, effectId: effect.id ?? null, resolver, options: zones.map((zone) => ({ id: zone, label: zone })) }); return true; }
-    if (resolver === "character.comboRevealChoice") { const options = [...(this.comboDeck ?? [])].reverse().filter((candidate) => candidate.cardType === "Combo" || candidate.subtype === "Learned Combo").slice(0, 2).map((candidate) => ({ id: candidate.catalogId, label: candidate.name })); this.offerChoice({ kind: "structured", playerId: player.id, effectId: effect.id ?? null, resolver, options: options.length ? options : [{ id: "skip", label: "Skip" }] }); return true; }
     if (resolver === "character.junkDiscardToBottomCycle") { if (context.discardedCard) { this.moveCard(player, context.discardedCard, "deck"); player.deck.unshift(context.discardedCard); this.draw(player, 1); } return true; }
     if (resolver === "character.green.repeatModifiedCardTypeBonus") { if (context.modifiedCardType) add(context.modifiedCardType === "Defense" ? "modifyGuard" : "modifyAttackPower", amount || 1, "nextAttack"); return true; }
 
@@ -1950,7 +1906,6 @@ export class Game {
       if (resolver === "kata.markCard") { this.addStatus(player, { action: "markedCard", value: params.cardType ?? "Technique", amount: Number(params.nextPlayOfChosenCardFocus ?? 1), duration: "endOfTurn", sourceId: card.instanceId }); return true; }
       if (resolver === "kata.purchaseDiscount") { this.addStatus(player, { action: "modifyCost", amount: -Math.abs(Number(params.discount ?? 1)), duration: "nextPurchase", expires: "endOfTurn", floor: num(params.minimumCost ?? 0), minimumPrintedCost: num(params.minimumPrintedCost ?? 0), cardType: params.cardType ?? null, novelCardType: params.firstNovelPurchasedCardType === true, sourceId: card.instanceId }); return true; }
       // "The next Combo you learn this turn costs X less" (not a Market discount).
-      if (resolver === "kata.comboDiscount") { this.addStatus(player, { action: "comboLearnCost", amount: -Math.abs(Number(params.discount ?? 1)), duration: "endOfTurn", sourceId: card.instanceId }); return true; }
       if (resolver === "kata.recoverThenDiscard") { this.queueZoneChoice(player, effect, { zones: ["discard"], operation: "recover-then-discard" }); return true; }
       if (resolver === "kata.recycle") { this.queueZoneChoice(player, effect, { zones: ["discard"], operation: "recycle" }); return true; }
       if (resolver === "kata.equipFromHand") { this.queueZoneChoice(player, effect, { zones: ["hand"], operation: "equip-from-hand" }); return true; }
@@ -2773,20 +2728,6 @@ export class Game {
     return !player.turnStats.attacked && this.cardEffects(card, "onPlay").some(needsAnAttackThisTurn);
   }
 
-  comboSetupCard(player) {
-    for (const card of player.hand) {
-      if (isAttack(card) || isDefense(card)) continue;
-      const candidate = this.data.comboRequirements?.cards && player.learnedCombos.some((combo) => (this.data.comboRequirements.cards[combo.catalogId]?.requirements ?? []).some((requirement) => {
-        const step = requirement.kind === "orderedSequence" ? requirement.steps?.[0] : requirement.kind === "priorCardMatches" ? requirement : null;
-        if (!step) return false;
-        if (step.family && ((step.family === "Kata" && card.subtype !== "Kata") || (step.family === "Consumable" && card.subtype !== "Consumable") || (step.family === "Equipment" && !["Weapon", "Gear", "Defense Equipment"].includes(card.subtype)))) return false;
-        return !(step.tags ?? []).some((tag) => !(card.tags ?? []).some((value) => String(value).toLocaleLowerCase().includes(String(tag).toLocaleLowerCase())));
-      }));
-      if (candidate) return card;
-    }
-    return null;
-  }
-
   /** Initiate equips: one action per card that fits, or per Weapon set it may replace when the Hands are full. */
   equipActions(player) {
     if (player.noEquipThisTurn) return [];
@@ -2924,7 +2865,6 @@ export class Game {
     if (this.phase === "Initiate") return [{ type: "pass", playerId }, ...this.tagActions(player), ...this.equipActions(player), ...player.equipment.filter((card) => !this.equipmentIsExhausted(player, card) && this.equipmentHasManualActivation(card)).map((card) => ({ type: "activate-equipment", playerId, cardId: card.instanceId }))];
     if (this.phase === "Yell") return [...(this.hasStatus(player, "restrictAttack") || !this.legalTargets(player).length ? [] : player.hand.filter((card) => isAttack(card) && this.canPlayCard(player, card)).map((card) => ({ type: "play-attack", playerId, cardId: card.instanceId }))), ...player.hand.filter((card) => this.canPlayYellCard(card) && this.canPlayCard(player, card)).map((card) => ({ type: "play-card", playerId, cardId: card.instanceId })), ...(this.definition.economy.defensePractice.usesPerTurn > 0 && !player.practiceUsed ? player.hand.filter(isDefense).map((card) => ({ type: "practice", playerId, cardId: card.instanceId })) : []), ...this.badHabitActions(player), { type: "pass", playerId }];
     if (this.phase === "Ascend") return [
-      ...(player.comboOffered ? [{ type: "decline-combo", playerId }, ...(cost(player.comboOffered) <= player.focus && !player.comboAttemptedThisTurn ? [{ type: "learn-combo", playerId, cardId: player.comboOffered.instanceId }] : [])] : []),
       ...(this.canPromote(player) ? [{ type: "promote", playerId }] : []),
       ...(this.canRecoverTrainingStripe(player) ? [{ type: "recover-training-stripe", playerId }] : []),
       ...this.market.filter((card) => this.purchaseCost(player, card) <= player.focus).map((card) => ({ type: "purchase", playerId, cardId: card.instanceId })),
@@ -3220,8 +3160,6 @@ export class Game {
         if (selected === "counter") player.nextAttackPower += 1;
         else if (selected === "discount") this.addStatus(player, { action: "modifyCost", amount: -1, duration: "nextPurchase", sourceId: pending.effectId });
         else return false;
-      } else if (pending.resolver === "character.comboRevealChoice") {
-        if (selected !== "skip") this.addStatus(player, { action: "comboRevealChoice", value: selected, duration: "turn", sourceId: pending.effectId });
       } else if (pending.choiceKind) return this.resolveStructuredChoiceKind(pending, selected);
       else return false;
       this.pendingChoice = null;
@@ -3307,7 +3245,7 @@ export class Game {
     if (this.pendingChoice) return action.type === "resolve-choice" && this.resolveChoice(action.choice ?? action.optionId);
     if (action.playerId !== undefined && action.playerId !== this.activePlayer) return false;
     const player = this.players[this.activePlayer];
-    if (action.type === "pass") { if (this.phase === "Honor") this.phase = "Initiate"; else if (this.phase === "Initiate") { this.beginComboTurn(player); for (const card of player.equipment) this.applyCardEffects(player, card, "onInitiate", { opponent: this.opponentOf(player) }); this.phase = "Yell"; this.characterEvent(player, "initiate", {}); } else if (this.phase === "Yell") { this.beginAscend(player); this.phase = "Ascend"; } else if (this.phase === "Ascend") { if (player.marketPurchasesThisAscend === 0) this.recordMarketDecision(player); this.returnComboOffer(player); player.trainingStripes.provisional = false; for (const card of player.equipment) this.applyCardEffects(player, card, "passive", { opponent: this.opponentOf(player), sourceCard: card, ascendCompleted: true }); this.phase = "Hide"; } else if (this.phase === "Hide") { this.hide(player); this.finishTurn(); } return true; }
+    if (action.type === "pass") { if (this.phase === "Honor") this.phase = "Initiate"; else if (this.phase === "Initiate") { this.beginComboTurn(player); for (const card of player.equipment) this.applyCardEffects(player, card, "onInitiate", { opponent: this.opponentOf(player) }); this.phase = "Yell"; this.characterEvent(player, "initiate", {}); } else if (this.phase === "Yell") { this.beginAscend(player); this.phase = "Ascend"; } else if (this.phase === "Ascend") { if (player.marketPurchasesThisAscend === 0) this.recordMarketDecision(player); player.trainingStripes.provisional = false; for (const card of player.equipment) this.applyCardEffects(player, card, "passive", { opponent: this.opponentOf(player), sourceCard: card, ascendCompleted: true }); this.phase = "Hide"; } else if (this.phase === "Hide") { this.hide(player); this.finishTurn(); } return true; }
     if (action.type === "hide" && this.phase === "Hide") { this.hide(player); this.finishTurn(); return true; }
     if (action.type === "tag" && this.phase === "Initiate") return this.tag(player, action.fighterIndex);
     if (action.type === "bad-habit-focus" && this.phase === "Yell") return this.cashBadHabit(player);
@@ -3317,8 +3255,6 @@ export class Game {
     if (action.type === "play-card" && this.phase === "Yell") { const card = player.hand.find((candidate) => candidate.instanceId === action.cardId); return this.canPlayYellCard(card) && this.playCard(player, card); }
     if (action.type === "play-card" && this.phase === "Initiate") { const card = player.hand.find((candidate) => candidate.instanceId === action.cardId); if (player.noEquipThisTurn) return false; const equipped = PERMANENT_EQUIPMENT.includes(card?.subtype) && this.playCard(player, card, { replaceCardIds: action.replaceCardIds }); if (equipped) player.equippedThisInitiate = true; return equipped; }
     if (action.type === "play-attack" && this.phase === "Yell") return this.beginAttack(this.activePlayer, player.hand.find((card) => card.instanceId === action.cardId), action);
-    if (action.type === "learn-combo" && this.phase === "Ascend" && action.cardId === player.comboOffered?.instanceId) return this.learnCombo(player);
-    if (action.type === "decline-combo" && this.phase === "Ascend") { player.comboAttemptedThisTurn = true; return this.returnComboOffer(player); }
     if (action.type === "promote" && this.phase === "Ascend") return this.promote(player);
     if (action.type === "recover-training-stripe" && this.phase === "Ascend") return this.recoverTrainingStripe(player);
     if (action.type === "purchase" && this.phase === "Ascend") return this.buy(player, this.market.find((card) => card.instanceId === action.cardId));
@@ -3345,8 +3281,8 @@ export class Game {
   defaultAction(legal) {
     const player = this.players[this.activePlayer];
     if (this.phase === "Initiate") { const tag = this.chooseTagAction(player, legal); if (tag) return tag; }
-    if (this.phase === "Yell") { const setup = this.comboSetupCard(player); const setupAction = setup && legal.find((action) => action.type === "play-card" && action.cardId === setup.instanceId); if (setupAction) return setupAction; const attack = chooseAttack(player.hand, player.strategy); const attackAction = attack && legal.find((action) => action.type === "play-attack" && action.cardId === attack.instanceId); if (attackAction) return attackAction; const practice = choosePractice(player.hand, player.strategy); const practiceAction = practice && legal.find((action) => action.type === "practice" && action.cardId === practice.instanceId); if (practiceAction && !player.practiceUsed) return practiceAction; const cardAction = legal.find((action) => action.type === "play-card"); if (cardAction) return cardAction; }
-    if (this.phase === "Ascend") { const promotion = legal.find((action) => action.type === "promote"); if (promotion) return promotion; const learn = legal.find((action) => action.type === "learn-combo"); if (learn) return learn; const purchase = choosePurchase(this.market, player.focus, player.strategy); const purchaseAction = purchase && legal.find((action) => action.type === "purchase" && action.cardId === purchase.instanceId); if (purchaseAction) return purchaseAction; const recover = legal.find((action) => action.type === "recover-training-stripe"); if (recover) return recover; const decline = legal.find((action) => action.type === "decline-combo"); if (decline) return decline; }
+    if (this.phase === "Yell") { const attack = chooseAttack(player.hand, player.strategy); const attackAction = attack && legal.find((action) => action.type === "play-attack" && action.cardId === attack.instanceId); if (attackAction) return attackAction; const practice = choosePractice(player.hand, player.strategy); const practiceAction = practice && legal.find((action) => action.type === "practice" && action.cardId === practice.instanceId); if (practiceAction && !player.practiceUsed) return practiceAction; const cardAction = legal.find((action) => action.type === "play-card"); if (cardAction) return cardAction; }
+    if (this.phase === "Ascend") { const promotion = legal.find((action) => action.type === "promote"); if (promotion) return promotion; const purchase = choosePurchase(this.market, player.focus, player.strategy); const purchaseAction = purchase && legal.find((action) => action.type === "purchase" && action.cardId === purchase.instanceId); if (purchaseAction) return purchaseAction; const recover = legal.find((action) => action.type === "recover-training-stripe"); if (recover) return recover; }
     return legal.find((action) => action.type === "pass" || action.type === "hide") ?? legal[0];
   }
 
@@ -3395,8 +3331,8 @@ export class Game {
     const failures = []; if (!Number.isInteger(this.round) || this.round < 1) failures.push("round must be a positive integer"); if (!Number.isInteger(this.activePlayer) || !this.players[this.activePlayer]) failures.push("activePlayer must identify a player"); if (!Array.isArray(this.turnOrder) || !this.turnOrder.length) failures.push("turnOrder must contain at least one player"); if (!Number.isInteger(this.turnOrderPosition) || this.turnOrderPosition < 0 || this.turnOrderPosition >= Math.max(1, this.turnOrder.length)) failures.push("turnOrderPosition must identify a turn in the initiative order"); if (this.turnOrder?.[this.turnOrderPosition] !== this.activePlayer && this.phase !== "Honor") failures.push("activePlayer must match the locked initiative order"); if (new Set(this.turnOrder ?? []).size !== (this.turnOrder ?? []).length) failures.push("turnOrder must not contain duplicate players"); if ((this.turnOrder ?? []).some((id) => !this.players[id])) failures.push("turnOrder must contain valid players"); if (!this.definition.turn.phases.includes(this.phase)) failures.push(`unknown phase ${this.phase}`);
     const seen = new Map();
     const visit = (location, cards) => { for (const card of cards ?? []) { if (!card?.instanceId) failures.push(`${location} contains a card without instanceId`); else if (seen.has(card.instanceId)) failures.push(`${location} duplicates ${card.instanceId}; already in ${seen.get(card.instanceId)}`); else seen.set(card.instanceId, location); } };
-    visit("market", this.market); visit("marketDeck", this.marketDeck); visit("marketDiscard", this.marketDiscard); visit("comboDeck", this.comboDeck); visit("comboDiscard", this.comboDiscard); visit("locationDeck", this.locationDeck); visit("locationDiscard", this.locationDiscard); visit("currentLocation", this.currentLocation ? [this.currentLocation] : []);
-    for (const player of this.players) { if (!["hp", "maxHp", "focus", "xp"].every((key) => Number.isFinite(player[key]))) failures.push(`${player.name} has a non-finite resource`); if (player.hp < 0) failures.push(`${player.name} has negative HP`); if (player.hp > player.maxHp) failures.push(`${player.name} exceeds max HP`); if (player.maxHp < 1) failures.push(`${player.name} has invalid max HP`); if (player.focus < 0) failures.push(`${player.name} has negative Focus`); if (player.xp < 0) failures.push(`${player.name} has negative XP`); if (player.beltIndex < 0 || player.beltIndex >= this.definition.progression.belts.length) failures.push(`${player.name} has invalid belt index`); for (const zone of ["deck", "hand", "discard", "destroyed", "box", "played", "leftGame"]) visit(`${player.name}.${zone}`, player[zone]); visit(`${player.name}.learnedCombos`, player.learnedCombos); visit(`${player.name}.comboOffered`, player.comboOffered ? [player.comboOffered] : []); const equipmentIds = new Set(); for (const card of player.equipment) { if (equipmentIds.has(card.instanceId)) failures.push(`${player.name} equipment duplicates ${card.instanceId}`); equipmentIds.add(card.instanceId); if (!player.played.includes(card)) failures.push(`${player.name} equipment ${card.catalogId} is not in play`); if (!["Weapon", "Gear", "Defense Equipment"].includes(card.subtype)) failures.push(`${player.name} has non-equipment card in equipment: ${card.catalogId}`); } const exhaustedIds = new Set(); for (const instanceId of player.exhaustedEquipment) { if (exhaustedIds.has(instanceId)) failures.push(`${player.name} exhausts ${instanceId} more than once`); exhaustedIds.add(instanceId); if (!player.equipment.some((card) => card.instanceId === instanceId)) failures.push(`${player.name} has exhausted equipment outside equipment`); } const statusIds = new Set(); for (const status of player.statuses) { if (!status?.id) failures.push(`${player.name} has a status without id`); else if (statusIds.has(status.id)) failures.push(`${player.name} has duplicate status ${status.id}`); else statusIds.add(status.id); } }
+    visit("market", this.market); visit("marketDeck", this.marketDeck); visit("marketDiscard", this.marketDiscard); visit("locationDeck", this.locationDeck); visit("locationDiscard", this.locationDiscard); visit("currentLocation", this.currentLocation ? [this.currentLocation] : []);
+    for (const player of this.players) { if (!["hp", "maxHp", "focus", "xp"].every((key) => Number.isFinite(player[key]))) failures.push(`${player.name} has a non-finite resource`); if (player.hp < 0) failures.push(`${player.name} has negative HP`); if (player.hp > player.maxHp) failures.push(`${player.name} exceeds max HP`); if (player.maxHp < 1) failures.push(`${player.name} has invalid max HP`); if (player.focus < 0) failures.push(`${player.name} has negative Focus`); if (player.xp < 0) failures.push(`${player.name} has negative XP`); if (player.beltIndex < 0 || player.beltIndex >= this.definition.progression.belts.length) failures.push(`${player.name} has invalid belt index`); for (const zone of ["deck", "hand", "discard", "destroyed", "box", "played", "leftGame"]) visit(`${player.name}.${zone}`, player[zone]); visit(`${player.name}.learnedCombos`, player.learnedCombos); const equipmentIds = new Set(); for (const card of player.equipment) { if (equipmentIds.has(card.instanceId)) failures.push(`${player.name} equipment duplicates ${card.instanceId}`); equipmentIds.add(card.instanceId); if (!player.played.includes(card)) failures.push(`${player.name} equipment ${card.catalogId} is not in play`); if (!["Weapon", "Gear", "Defense Equipment"].includes(card.subtype)) failures.push(`${player.name} has non-equipment card in equipment: ${card.catalogId}`); } const exhaustedIds = new Set(); for (const instanceId of player.exhaustedEquipment) { if (exhaustedIds.has(instanceId)) failures.push(`${player.name} exhausts ${instanceId} more than once`); exhaustedIds.add(instanceId); if (!player.equipment.some((card) => card.instanceId === instanceId)) failures.push(`${player.name} has exhausted equipment outside equipment`); } const statusIds = new Set(); for (const status of player.statuses) { if (!status?.id) failures.push(`${player.name} has a status without id`); else if (statusIds.has(status.id)) failures.push(`${player.name} has duplicate status ${status.id}`); else statusIds.add(status.id); } }
     if (this.pendingChoice && (!Array.isArray(this.pendingChoice.options) || !this.pendingChoice.options.length)) failures.push(`pending choice ${this.pendingChoice.kind} has no legal options`);
     if (this.winner !== null && this.status !== "complete") failures.push("winner exists while game is not complete");
     return failures;
@@ -3404,7 +3340,7 @@ export class Game {
 
   getState() {
     const cardIds = (cards) => cards.map((card) => card.instanceId ?? card.catalogId);
-    return { schemaVersion: 3, rulesVersion: this.definition.rulesVersion, seed: this.seed, round: this.round, roundLimitReached: this.roundLimitReached, turns: this.turns, phase: this.phase, activePlayer: this.activePlayer, turnOrder: [...this.turnOrder], turnOrderPosition: this.turnOrderPosition, winner: this.winner, reason: this.reason, pendingChoice: this.getPendingChoice(), market: cardIds(this.market), marketDeck: cardIds(this.marketDeck), marketDiscard: cardIds(this.marketDiscard), comboDeck: cardIds(this.comboDeck ?? []), comboDiscard: cardIds(this.comboDiscard ?? []), location: this.currentLocation?.catalogId ?? null, locationDeck: cardIds(this.locationDeck ?? []), locationDiscard: cardIds(this.locationDiscard ?? []), players: this.players.map((player) => ({ id: player.id, hp: player.hp, maxHp: player.maxHp, atk: player.atk, def: player.def, speed: player.speed, focus: player.focus, xp: player.xp, beltIndex: player.beltIndex, completedTasks: [...player.completedTasks], trainingStripes: structuredClone(player.trainingStripes), learnedCombos: cardIds(player.learnedCombos), comboOffered: player.comboOffered?.instanceId ?? null, tempo: player.tempo, reversalUsedThisRound: Boolean(player.reversalUsedThisRound), exhaustedEquipment: [...player.exhaustedEquipment], statuses: structuredClone(player.statuses), cardZones: { deck: cardIds(player.deck), hand: cardIds(player.hand), discard: cardIds(player.discard), destroyed: cardIds(player.destroyed), box: cardIds(player.box ?? []), played: cardIds(player.played), equipment: cardIds(player.equipment) } })) };
+    return { schemaVersion: 3, rulesVersion: this.definition.rulesVersion, seed: this.seed, round: this.round, roundLimitReached: this.roundLimitReached, turns: this.turns, phase: this.phase, activePlayer: this.activePlayer, turnOrder: [...this.turnOrder], turnOrderPosition: this.turnOrderPosition, winner: this.winner, reason: this.reason, pendingChoice: this.getPendingChoice(), market: cardIds(this.market), marketDeck: cardIds(this.marketDeck), marketDiscard: cardIds(this.marketDiscard), location: this.currentLocation?.catalogId ?? null, locationDeck: cardIds(this.locationDeck ?? []), locationDiscard: cardIds(this.locationDiscard ?? []), players: this.players.map((player) => ({ id: player.id, hp: player.hp, maxHp: player.maxHp, atk: player.atk, def: player.def, speed: player.speed, focus: player.focus, xp: player.xp, beltIndex: player.beltIndex, completedTasks: [...player.completedTasks], trainingStripes: structuredClone(player.trainingStripes), learnedCombos: cardIds(player.learnedCombos), tempo: player.tempo, reversalUsedThisRound: Boolean(player.reversalUsedThisRound), exhaustedEquipment: [...player.exhaustedEquipment], statuses: structuredClone(player.statuses), cardZones: { deck: cardIds(player.deck), hand: cardIds(player.hand), discard: cardIds(player.discard), destroyed: cardIds(player.destroyed), box: cardIds(player.box ?? []), played: cardIds(player.played), equipment: cardIds(player.equipment) } })) };
   }
 
   // ---- Seats, rosters and targets (Standard Clash, Tag Team, Dojo Drama) -------------

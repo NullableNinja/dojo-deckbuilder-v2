@@ -2,8 +2,8 @@
 //
 // The single place the website asks "where does this card come from?" and "does this player own it?".
 // Cards are unlocked by playing, never bought. There are two kinds of unlock source:
-//   - packs from content/packs.json: the every-profile starter pack and themed booster series whose
-//     5-card packs only ever hold cards you do not own yet;
+//   - packs: the every-profile starter pack (content/packs.json) and the themed booster series
+//     (content/editions/second-printing/series.json) whose packs only ever hold cards you do not own yet;
 //   - rosters: every Character and every Boss Profile, which unlock with Clearance Levels and series.
 // Ownership comes from the career store (app/career.ts) through one of two views:
 //   - "career" (My Collection): the player's own cards. Without a working career (storage blocked, or a
@@ -11,7 +11,8 @@
 //   - "open-dojo": the full catalog is on loan. Everything is owned and matches earn nothing.
 // Pages call readCollection() and never learn where ownership came from.
 import packsJson from "../content/packs.json";
-import { FIRST_PRINTING_CARDS } from "./card-index.ts";
+import { FIGHTER_CARDS, SECOND_PRINTING_RUNTIME_CARDS } from "./card-index.ts";
+import { economyCards } from "../engine/collection.mjs";
 import { economy, type CareerSnapshot, type CareerState, type SeriesStatus, type SeriesLook } from "./career";
 
 export type UnlockSourceKind = "starter" | "booster" | "roster";
@@ -62,10 +63,12 @@ type RawPacks = {
   levelTrack: { levels: { level: number; rewards: { kind: string; pack?: string }[] }[] };
   packs: { id: string; kind: "starter" | "booster"; name: string; tagline: string; grant?: string; cards: { catalogId: string }[] }[];
 };
-type RawCard = { catalogId: string; deck: string; catalogOrder: number };
+type RawCard = { catalogId: string; deck: string };
 
 const raw = packsJson as unknown as RawPacks;
-const cards: RawCard[] = FIRST_PRINTING_CARDS;
+// The roster cards, as the economy files them (engine/collection.mjs economyCards): the fighters in packs.json's
+// Character deck, and the Second Printing's Boss Profiles in its Boss Profile deck, each in its own catalog order.
+const cards = economyCards(packsJson, { fighters: FIGHTER_CARDS, printed: SECOND_PRINTING_RUNTIME_CARDS }) as RawCard[];
 
 /** "proposal" until the owner approves pack membership; the ledger says "draft packs" while it is. */
 export const COLLECTION_STATUS = raw.status;
@@ -75,7 +78,7 @@ raw.levelTrack.levels.forEach(({ level, rewards }) => rewards.forEach((reward) =
   if (reward.kind === "unlock-booster" && reward.pack && !unlockLevelByPack.has(reward.pack)) unlockLevelByPack.set(reward.pack, level);
 }));
 
-const rosterIds = (deck: string) => cards.filter((card) => card.deck === deck).sort((a, b) => a.catalogOrder - b.catalogOrder).map((card) => card.catalogId);
+const rosterIds = (deck: string) => cards.filter((card) => card.deck === deck).map((card) => card.catalogId);
 
 const { characters, bosses } = raw.unlockables;
 const ROSTERS: UnlockSource[] = [
@@ -84,8 +87,8 @@ const ROSTERS: UnlockSource[] = [
 ];
 
 export const UNLOCK_SOURCES: UnlockSource[] = [
-  // A retired Starter Kit (cut-over M12) is no source: nothing offers it any more.
-  ...raw.packs.filter((pack) => pack.grant !== "retired").map((pack) => ({
+  // packs.json holds the every-profile pack (its cards by collection key); the booster series are the economy's.
+  ...raw.packs.map((pack) => ({
     id: pack.id,
     kind: pack.kind,
     name: pack.name,
