@@ -88,13 +88,21 @@ export type SiteRoute =
   | { page: "rulings"; tab?: RulingsTab; query?: string }
   | { page: "glossary"; term?: string }
   | { page: "lab" }
-  | { page: "settings" }
-  | { page: "collection" }
+  /** Settings. `tab` names the open tab (#settings/look); the page checks it against its tabs. */
+  | { page: "settings"; tab?: string }
+  /** The Collection. `tab` names the open folder tab (#collection/record); the page checks it against its tabs. */
+  | { page: "collection"; tab?: string }
   | { page: "cases" }
-  /** Personnel Files. `fighterId` opens that fighter's file over the cabinet (#personnel/DDB-CHR-CORE-001). */
-  | { page: "personnel"; fighterId?: string }
-  /** Kata Problems. `edition` picks the printing's set (a tab); without it the page opens on the printing matches deal. */
-  | { page: "kata"; edition?: Edition }
+  /**
+   * Personnel Files. `fighterId` opens that fighter's file over the cabinet (#personnel/DDB-CHR-CORE-001); `tab` names
+   * the open folder tab (#personnel/seals). A file address is a catalog ID, never one of the tab words.
+   */
+  | { page: "personnel"; fighterId?: string; tab?: string }
+  /**
+   * Kata Problems. `edition` picks the printing's set; without it the page opens on the printing matches deal. `tab`
+   * names the open Form or Rewards (#kata/second-printing/form-2).
+   */
+  | { page: "kata"; edition?: Edition; tab?: string }
   | { page: "fieldtest" }
   | { page: "forge"; code?: string; screen?: ForgeRouteScreen; step?: ForgeRouteStep; uid?: string; fighterId?: string }
   | { page: "save"; code?: string }
@@ -173,6 +181,8 @@ function forgeHash(route: ForgeRoute): string {
 }
 
 const fallbackRoute = (): SiteRoute => ({ page: "home" });
+/** Personnel Files' folder tabs: these words are tab addresses, never fighter files (app/personnel-page.tsx). */
+export const PERSONNEL_TABS: ReadonlySet<string> = new Set(["files", "seals", "archive"]);
 const isEdition = (value: string | undefined): value is Edition => value === "first-printing" || value === "second-printing";
 
 /**
@@ -248,12 +258,20 @@ export function parseRoute(location: string): SiteRoute {
       return term ? { page: "glossary", term } : { page: "glossary" };
     }
     case "lab": return { page: "lab" };
-    case "settings": return { page: "settings" };
-    case "collection": return { page: "collection" };
+    case "settings": { const tab = nonEmpty(parts[0])?.toLocaleLowerCase(); return tab ? { page: "settings", tab } : { page: "settings" }; }
+    case "collection": { const tab = nonEmpty(parts[0])?.toLocaleLowerCase(); return tab ? { page: "collection", tab } : { page: "collection" }; }
     case "cases": return { page: "cases" };
-    case "personnel": { const fighterId = nonEmpty(parts[0]); return fighterId ? { page: "personnel", fighterId } : { page: "personnel" }; }
+    case "personnel": {
+      const first = nonEmpty(parts[0]);
+      if (first && PERSONNEL_TABS.has(first.toLocaleLowerCase())) return { page: "personnel", tab: first.toLocaleLowerCase() };
+      return first ? { page: "personnel", fighterId: first } : { page: "personnel" };
+    }
     case "campaigns": return { page: "campaigns", story: campaignsRoute(parts) };
-    case "kata": return isEdition(parts[0]) ? { page: "kata", edition: parts[0] } : { page: "kata" };
+    case "kata": {
+      if (!isEdition(parts[0])) return { page: "kata" };
+      const tab = nonEmpty(parts[1])?.toLocaleLowerCase();
+      return tab ? { page: "kata", edition: parts[0], tab } : { page: "kata", edition: parts[0] };
+    }
     case "fieldtest": return { page: "fieldtest" };
     case "forge": return forgeRoute(parts);
     case "save": { const code = nonEmpty(parts.join("/")); return code ? { page: "save", code } : { page: "save" }; }
@@ -288,12 +306,12 @@ export function serializeRoute(route: SiteRoute): string {
     }
     case "glossary": return `#glossary${route.term ? `/${encodePart(route.term)}` : ""}`;
     case "lab": return "#lab";
-    case "settings": return "#settings";
-    case "collection": return "#collection";
+    case "settings": return `#settings${route.tab ? `/${encodePart(route.tab)}` : ""}`;
+    case "collection": return `#collection${route.tab ? `/${encodePart(route.tab)}` : ""}`;
     case "cases": return "#cases";
-    case "personnel": return `#personnel${route.fighterId ? `/${encodePart(route.fighterId)}` : ""}`;
+    case "personnel": return `#personnel${route.fighterId ? `/${encodePart(route.fighterId)}` : route.tab ? `/${encodePart(route.tab)}` : ""}`;
     case "campaigns": return `#campaigns/story${storyPath(route.story)}`;
-    case "kata": return `#kata${route.edition ? `/${route.edition}` : ""}`;
+    case "kata": return `#kata${route.edition ? `/${route.edition}${route.tab ? `/${encodePart(route.tab)}` : ""}` : ""}`;
     case "fieldtest": return "#ladder";
     case "forge": return forgeHash(route);
     case "save": return `#save${route.code ? `/${encodePart(route.code)}` : ""}`;

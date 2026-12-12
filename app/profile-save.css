@@ -37,3 +37,19 @@
 .cloud-email-row input:focus-visible, .save-confirm:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
 .button.cloud-danger { color: var(--pf-action-text); border-color: currentColor; }
 .button.primary.cloud-danger { color: var(--pf-on-action); background: var(--pf-action); }
+.save-actions--lead { margin-top: 14px; }
+
+/* Your saves with sign-in on offer (docs/design/nav-shell/plan.md, M6): the account card stamps where the file lives and
+   opens the ID card; the save file and transfer code wait behind one small link. Tokens only, both themes. */
+.cloud-account-stamp { justify-self: start; display: inline-block; margin-bottom: 4px; padding: 3px 8px; border: 2px solid var(--pf-brass-text); border-radius: 3px; color: var(--pf-brass-text); font: 400 12px/1 var(--pf-impact); letter-spacing: .1em; text-transform: uppercase; transform: rotate(-3deg); }
+.cloud-account[data-account="out"] .cloud-account-stamp { border-style: dashed; }
+.cloud-account[data-account="attention"] .cloud-account-stamp { color: var(--pf-action-text); border-color: var(--pf-action-text); }
+.cloud-account[data-account="out"] { border-left: 6px solid var(--pf-action); }
+.cloud-account[data-account="in"] { border-left: 6px solid var(--pf-brass); }
+.save-without-account { margin: 4px 0 18px; }
+.save-without-account > summary { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; color: var(--pf-ink-soft); font: 600 15px/1.2 var(--pf-sans); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.save-without-account > summary::-webkit-details-marker { display: none; }
+.save-without-account > summary::before { content: "+"; color: var(--pf-action-text); font-family: var(--pf-mono); text-decoration: none; }
+.save-without-account[open] > summary::before { content: "−"; }
+.save-without-account > summary:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
+.save-without-account > :is(.save-grid, .settings-rows) { margin-top: 12px; }

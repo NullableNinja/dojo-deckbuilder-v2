@@ -72,10 +72,8 @@
   }
 
   @media (max-width: 860px) and (min-height: 640px) {
-    .reference-tools,
-    .settings-sections > .page-tabs-bar { position: sticky; top: var(--pf-mobile-header-space); z-index: 9; padding: 4px 0 0; background: var(--pf-canvas); }
+    .reference-tools { position: sticky; top: var(--pf-mobile-header-space); z-index: 9; padding: 4px 0 0; background: var(--pf-canvas); }
     .reference-tools.personnel-finder { margin-block-start: 12px; }
-    .settings-sections > .page-tabpanel { scroll-margin-top: calc(var(--pf-mobile-header-space) + 105px); }
     .rules-page :is(.rules-layout, .rule-article section),
     .glossary-page .glossary-letter-group { scroll-margin-top: calc(var(--pf-mobile-header-space) + 145px); }
   }

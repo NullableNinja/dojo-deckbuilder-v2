@@ -136,3 +136,67 @@
 }
 /* The goal strip's printing tag ("1st", "2nd"): the full name is read to screen readers. */
 .kata-goal-printing { display: inline-block; margin-right: 8px; padding: 2px 6px; border: 1.5px solid var(--pf-line-strong); border-radius: 3px; color: var(--pf-ink-soft); font: 700 11px/1.2 var(--pf-mono); letter-spacing: .06em; vertical-align: .2em; }
+
+/* Kata Problems as a folder (docs/design/pages/pages-plan.md, M8): the printing switch in the page head, a tab per Form,
+   the next problem first, the Form's problems as short rows, and a sealed Form as one card. */
+.kata-printing { display: grid; gap: 8px; }
+.kata-printing p { margin: 0; color: var(--pf-ink-soft); font-size: 14px; line-height: 1.45; }
+.kata-printing p b { color: var(--pf-ink); }
+.kata-printing-switch { display: inline-grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); justify-self: start; max-width: 100%; border: 2px solid var(--pf-line-strong); border-radius: 6px; background: var(--pf-surface); overflow: hidden; }
+.kata-printing-switch button { display: grid; gap: 1px; min-height: 48px; padding: 6px 16px; color: var(--pf-ink-soft); background: transparent; border: 0; font: 700 13px/1.1 var(--pf-label); letter-spacing: .05em; text-align: left; text-transform: uppercase; cursor: pointer; }
+.kata-printing-switch button + button { border-left: 1.5px solid var(--pf-line-strong); }
+.kata-printing-switch button small { color: var(--pf-muted); font: 600 11.5px/1.2 var(--pf-sans); letter-spacing: 0; text-transform: none; }
+.kata-printing-switch button[aria-pressed="true"] { color: var(--pf-on-blue); background: var(--pf-blue); }
+.kata-printing-switch button[aria-pressed="true"] small { color: inherit; opacity: .85; }
+.kata-printing-switch button:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: -3px; }
+
+.kata-next { display: grid; gap: 6px; padding: 14px 16px; border: 1.5px solid var(--pf-line-strong); border-left: 6px solid var(--pf-action); border-radius: 4px; background: var(--pf-surface); }
+.kata-next .eyebrow { color: var(--pf-action-text); }
+.kata-next h3 { margin: 0; font: 400 clamp(22px, 3vw, 28px)/1 var(--pf-display); text-transform: uppercase; }
+.kata-next p { margin: 0; color: var(--pf-ink-soft); font-size: 14.5px; line-height: 1.45; }
+.kata-next-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; color: var(--pf-action-text); font: 600 14px/1 var(--pf-sans); letter-spacing: .1em; }
+.kata-next-foot .button { min-height: 44px; }
+
+.kata-list.kata-list--rows { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
+.kata-list--rows button { min-height: 56px; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "number title" "number meta"; align-items: center; gap: 2px 12px; padding: 8px 92px 8px 12px; border-top-width: 1.5px; border-left: 5px solid var(--pf-blue); box-shadow: none; }
+.kata-list--rows button.is-solved { border-left-color: var(--pf-brass); }
+.kata-list--rows button.is-next { border-left-color: var(--pf-action); }
+.kata-list--rows .kata-list-number { grid-area: number; }
+.kata-list--rows b { grid-area: title; font-size: 18px; }
+.kata-list--rows .kata-list-meta { grid-area: meta; margin: 0; font-size: 12px; }
+.kata-list--rows .kata-list-stamp { top: 50%; right: 10px; padding: 3px 6px; border-width: 2px; font-size: 13px; translate: 0 -50%; transform: rotate(6deg); }
+
+.kata-form--sealed { position: relative; gap: 10px; padding: 16px; border: 1.5px dashed var(--pf-line-strong); border-radius: 4px; background: var(--pf-surface); }
+.kata-form.kata-form--sealed > header { grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 8px; }
+.kata-form--sealed h2 { text-wrap: balance; }
+.kata-form--sealed .kata-form-number { background: var(--pf-ink-soft); }
+.kata-form--sealed p { margin: 0; color: var(--pf-ink-soft); line-height: 1.45; }
+.kata-form--sealed .button { justify-self: start; min-height: 44px; }
+.kata-sealed-stamp { position: absolute; top: 14px; right: 14px; padding: 4px 8px; border: 3px solid var(--pf-ink-soft); color: var(--pf-ink-soft); font: 400 16px/1 var(--pf-display); text-transform: uppercase; transform: rotate(8deg); }
+.kata-sealed-meter { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; }
+.kata-sealed-meter i { height: 10px; overflow: hidden; border: 1.5px solid var(--pf-ink-soft); border-radius: 2px; }
+.kata-sealed-meter em { display: block; height: 100%; background: var(--pf-brass); }
+.kata-sealed-meter b { font: 700 13px/1 var(--pf-mono); }
+.kata-folder .kata-ladder { border-left-width: 2px; box-shadow: none; }
+@media (max-width: 600px) {
+  .kata-page { gap: 14px; padding-block: 18px 40px; }
+  /* A Form's six problems as a two-by-three map of small tiles; the next one is the card above it. */
+  .kata-list.kata-list--rows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kata-list--rows button { grid-template-columns: minmax(0, 1fr); grid-template-areas: "number" "title" "meta"; align-content: start; gap: 3px; min-height: 76px; padding: 8px 10px; }
+  .kata-list--rows b { font-size: 15px; line-height: 1.05; }
+  .kata-list--rows .kata-list-stamp { top: 6px; right: 6px; padding: 2px 4px; font-size: 11px; translate: none; }
+  /* The reward ladder in its tab: one short row per unlock. */
+  .kata-folder .kata-ladder { gap: 10px; padding: 12px; }
+  .kata-folder .kata-ladder ol { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .kata-folder .kata-ladder li { grid-template-columns: 64px minmax(0, 1fr); gap: 4px 10px; padding: 6px 8px; }
+  .kata-folder .kata-ladder li > :first-child { justify-self: center; }
+  .kata-folder .kata-ladder i { grid-column: 2; height: 5px; }
+  .kata-folder .kata-ladder-copy b { font-size: 16px; }
+  .kata-printing-switch { justify-self: stretch; }
+  .kata-printing-switch button { padding: 6px 10px; }
+  .kata-form > header { grid-template-columns: auto minmax(0, 1fr); gap: 10px; }
+  .kata-form > header .kata-form-count { display: none; }
+  .kata-form > header p { font-size: 13.5px; }
+  .kata-list--rows b { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .kata-sealed-stamp, .kata-list--rows .kata-list-stamp { transform: none; } }
