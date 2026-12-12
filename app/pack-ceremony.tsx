@@ -29,6 +29,7 @@ import { holdCelebrations, markCelebrated } from "./series-celebration";
 import { completionAnnouncement, SeriesCertificates } from "./series-certificates";
 import "./foil.css";
 import "./pack-ceremony.css";
+import { useShellHold } from "./shell-busy-hooks";
 
 const PackCardDossier = lazyWithRetry(() => import("./pack-card-dossier"));
 
@@ -85,6 +86,7 @@ function eyebrowFor({ mode, daily, packNumber }: Pick<PackCeremonyProps, "mode" 
 const catalogKey = (card: CardEntry) => card.catalogId;
 
 export function PackCeremony({ source, cards, packNumber, remaining, mode, tickets = 0, imageUrlFor, faceFor, onKeepGoing, onDone, daily = false, foils = [], still = false, plan, completion = null, progress, cardKeyOf = catalogKey }: PackCeremonyProps) {
+  useShellHold("pack");
   const career = mode === "career";
   const loan = mode === "loan";
   const canKeepGoing = !daily && !loan && remaining > 0 && (!career || tickets > 0);

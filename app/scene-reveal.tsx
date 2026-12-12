@@ -4,6 +4,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { useShellHold } from "./shell-busy-hooks";
 
 export type SceneRevealCard = { name: string; rulesText?: string | null; flavorText?: string | null; catalogId: string };
 
@@ -20,6 +21,7 @@ type SceneRevealProps = {
 };
 
 export function SceneReveal({ card, art, previousName, round, opening, targetSelector, reducedMotion, onDone }: SceneRevealProps) {
+  useShellHold("reveal");
   const dialogRef = useRef<HTMLDivElement>(null);
   const backdropRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);

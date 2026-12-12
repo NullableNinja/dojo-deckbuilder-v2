@@ -92,3 +92,6 @@ export function locationTheme(card: { name: string } | null | undefined) {
   if (/strip-mall/.test(name)) return "retail";
   return "dojo";
 }
+
+/** A fighter's portrait by its folder name in app/assets/fighters (the Desk's tiles). */
+export const fighterPortraitUrl = (slug: string): string | undefined => FIGHTER_ILLUSTRATION_BY_SLUG[slug];

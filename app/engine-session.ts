@@ -17,7 +17,7 @@ import { assistHouseRules } from "../engine/table-options.mjs";
 import { PERSON, autoController, controllerAt, controllerPolicies, isAuto, isPerson, sameController, turnSplit, validEntry } from "../engine/seat-control.mjs";
 import { AUTO_STYLES, autoStyleById } from "./auto-styles.ts";
 import { eventAllowsAuto } from "./match-events.ts";
-import { readAutoSpeed } from "./auto-battle-controls.ts";
+import { AUTO_SPEEDS, readAutoSpeed } from "./auto-battle-controls.ts";
 
 /** `cardId` and `forgetId`: the card an option uses (a Combo draft names the Combo learned and the one it replaces). */
 export type EngineOption = { id: string; label: string; cardId?: string; forgetId?: string };
@@ -128,7 +128,12 @@ export type DecisionMark = { seat: number; own: boolean; turn: number; window: s
  * left, so the match is finished without them (app/auto-runner.ts). `reel`: the match is playing on Auto in the app
  * shell's pop-up (app/live-bout.ts), not on the mat. The engine never reads either flag.
  */
-export type SavedSession = { format: 1; setup: SessionSetup; decisions: Decision[]; control?: ControlEntry[]; unattended?: true; reel?: true };
+/**
+ * `watched`: how Auto's decisions were seen, by decision number, so a reload counts them as they were played (decision
+ * 268): `speeds` for those watched faster than 1x, `unwatched` for those finished with nobody watching. Absent: 1x, watched.
+ */
+export type SavedWatch = { speeds?: Record<string, number>; unwatched?: number[] };
+export type SavedSession = { format: 1; setup: SessionSetup; decisions: Decision[]; control?: ControlEntry[]; watched?: SavedWatch; unattended?: true; reel?: true };
 /** `pace: "decision"` stops after every decision an Auto seat makes, so the mat can show each Auto choice. */
 export type StepOptions = { maxSteps?: number; pace?: "beat" | "decision" };
 export type BotPolicy = { chooseAction(game: EngineGame, legal: EngineAction[]): EngineAction; chooseChoice(game: EngineGame, pending: EnginePending): { optionId: string } };
@@ -188,6 +193,18 @@ export function currentSetup(setup: SessionSetup): SessionSetup {
   const upgrades = TABLE_UPGRADES.filter((step) => step.revision > revision && step.applies(setup));
   if (!upgrades.length) return { ...setup, tableRevision: TABLE_REVISION };
   return { ...setup, tableRevision: TABLE_REVISION, table: upgrades.reduce((table, step) => step.upgrade(table), { ...setup.table }) };
+}
+
+/**
+ * A save's `watched` record, kept only where it is usable (a save is data from storage): decision numbers inside the
+ * save, speeds the auto-speed setting offers. Anything else replays as watched at 1x.
+ */
+function savedWatch(raw: SavedWatch | undefined, decisions: number) {
+  const index = (key: string | number) => { const value = Number(key); return Number.isInteger(value) && value >= 0 && value < decisions ? value : null; };
+  const speeds = new Map<number, number>();
+  for (const [key, speed] of Object.entries(raw?.speeds ?? {})) { const at = index(key); if (at !== null && (AUTO_SPEEDS as readonly number[]).includes(speed) && speed > 1) speeds.set(at, speed); }
+  const unwatched = new Set((Array.isArray(raw?.unwatched) ? raw!.unwatched : []).map(index).filter((at): at is number => at !== null));
+  return { speeds, unwatched };
 }
 
 /** The setup with its card pool decided once, so saves and replays reproduce the same table. */
@@ -304,7 +321,14 @@ export class EngineSession {
       const session = new EngineSession({ ...setup, table: { cardPool: null, ...setup.table } }, policy);
       // The log is keyed by decision number, so replaying under it gives every decision its maker back.
       session.control.push(...session.savedControl(saved));
-      for (const decision of saved.decisions) if (!session.apply(decision)) return null;
+      // Each Auto decision is replayed as it was seen then, never at the speed set now.
+      const watched = savedWatch(saved.watched, saved.decisions.length);
+      try {
+        for (const [index, decision] of saved.decisions.entries()) {
+          session.replaying = { speed: watched.speeds.get(index) ?? 1, unwatched: watched.unwatched.has(index) };
+          if (!session.apply(decision)) return null;
+        }
+      } finally { session.replaying = null; }
       return session;
     } catch {
       return null;
@@ -312,7 +336,11 @@ export class EngineSession {
   }
 
   save(): SavedSession {
-    return { format: 1, setup: this.setup, decisions: [...this.decisions], ...(this.control.length ? { control: this.control.map((entry) => ({ ...entry })) } : {}) };
+    const speeds: Record<string, number> = {};
+    const unwatched: number[] = [];
+    this.marks.forEach((mark, index) => { if (mark.unwatched) unwatched.push(index); else if ((mark.speed ?? 1) > 1) speeds[index] = mark.speed!; });
+    const watched: SavedWatch = { ...(Object.keys(speeds).length ? { speeds } : {}), ...(unwatched.length ? { unwatched } : {}) };
+    return { format: 1, setup: this.setup, decisions: [...this.decisions], ...(this.control.length ? { control: this.control.map((entry) => ({ ...entry })) } : {}), ...(Object.keys(watched).length ? { watched } : {}) };
   }
 
   /**
@@ -452,6 +480,9 @@ export class EngineSession {
    */
   watchSpeed: () => number = () => readAutoSpeed();
 
+  /** While restore replays a save: how the decision being replayed was seen when it was made. */
+  private replaying: { speed: number; unwatched: boolean } | null = null;
+
   /** One decision by a seat's policy. If the policy picks something the engine refuses, try the other options. */
   private botMove(seat: number, policy: BotPolicy) {
     const { game } = this;
@@ -504,8 +535,9 @@ export class EngineSession {
     const pending = game.pendingChoice;
     const seat = decision.kind === "choice" ? pending?.playerId ?? game.activePlayer : decision.action.playerId;
     const auto = isAuto(this.controllerOf(seat));
-    const speed = auto && !this.unwatched ? this.watchSpeed() : 1;
-    return { seat, own: !pending && game.activePlayer === seat, turn: (game as unknown as { turns?: number }).turns ?? 0, window: pending?.kind ?? null, auto, ...(auto && this.unwatched ? { unwatched: true } : {}), ...(speed > 1 ? { speed } : {}) };
+    const unwatched = auto && (this.replaying ? this.replaying.unwatched : this.unwatched);
+    const speed = auto && !unwatched ? (this.replaying ? this.replaying.speed : this.watchSpeed()) : 1;
+    return { seat, own: !pending && game.activePlayer === seat, turn: (game as unknown as { turns?: number }).turns ?? 0, window: pending?.kind ?? null, auto, ...(unwatched ? { unwatched: true } : {}), ...(speed > 1 ? { speed } : {}) };
   }
 }
 

@@ -9,6 +9,7 @@ import type { StepView, TourView } from "./tour-runner.ts";
 import { focusableIn, inertAround, markLit, topModalDialog, withoutTourInert } from "./page-inert.ts";
 import { holePath, padBox, placeNote, RING_PAD, targetSelector, type Box, type NotePlace, type Size } from "./spotlight-geometry.ts";
 import "./spotlight.css";
+import { useShellHold } from "../shell-busy-hooks";
 
 export type SpotlightProps = {
   view: TourView;
@@ -62,6 +63,9 @@ function useFocusReturn(active: boolean, fallback?: () => HTMLElement | null) {
 
 export function SpotlightTour(props: SpotlightProps) {
   const { view, hold } = props;
+  // Any tour on the spotlight (the first match on either printing, the Forge's how-to) holds the shell while it runs or
+  // waits paused; a page that mounts the overlay with no tour under way (the Forge) leaves the shell quiet.
+  useShellHold("tour", view.status !== "ended");
   const host = usePortalHost();
   const showing = view.status !== "ended" && !hold;
   // Focus goes back only when the tour lets go (pause, skip, the end), not while it waits out a moment of the match.

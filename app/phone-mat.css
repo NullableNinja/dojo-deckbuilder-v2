@@ -4,7 +4,7 @@
    fill keeps the mat's health tokens. Unlayered, like the mat's own stylesheet, and prefixed by .phone-mat. */
 
 /* ---------- The page becomes the game ---------- */
-.site-frame:has(.phone-shell) :is(.site-header, .site-footer, .thumb-bar) { display: none !important; }
+.site-frame:has(.phone-shell) :is(.shell-top, .site-footer, .shell-bar) { display: none !important; }
 html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscroll-behavior: none; }
 .playtest-shell.playtest-shell--live.mat-v3.phone-shell {
   position: fixed; inset: 0; z-index: 60;

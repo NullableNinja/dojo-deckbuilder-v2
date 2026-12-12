@@ -346,7 +346,11 @@ test("a player below a mode's level is never offered a plain link into it after 
   assert.match(source("../app/career-payroll.tsx"), /modeIsOpen\("collection"\) && <button[^>]*>[^]*?See your Collection/, "the payroll slip hides a sealed Collection");
   assert.match(source("../app/career-ui.tsx"), /Collection<LockSeal access=\{collection\} \/>/, "the Field Agent menu seals the Collection");
   const shell = source("../app/companion-app.tsx");
-  for (const page of ["replay", "personnel"]) assert.match(shell, new RegExp(`goTo\\("${page}"\\)\\}>[^<]*<LockSeal access=\\{modeAccessNow\\.forPage\\("${page}"\\)\\} />`), `the Field Agent menu seals ${page}`);
+  // Replays and Personnel Files moved from the Field Agent menu to the Desk (docs/design/nav-shell/plan.md, M4): the
+  // menu no longer links to them, and the Desk shows a sealed mode as a sealed tile or chip, never a plain link.
+  for (const page of ["replay", "personnel"]) assert.doesNotMatch(shell, new RegExp(`goTo\\("${page}"\\)`), `the Field Agent menu has no plain link to ${page}`);
+  assert.match(shell, /const sealOf = useCallback\(\(place: Place\) => \{ const lock = place\.mode \? modeAccessNow\.forMode\(place\.mode\) : null; return lock && !lock\.open/, "the Desk reads each place's seal");
+  assert.match(source("../app/desk.tsx"), /content\.open\.map\(\(place\) => tile\(/, "the Desk links only to open places; sealed ones are tiles that open the envelope");
   assert.match(shell, /Fight a friend<LockSeal access=\{access\.forPage\("duel"\)\} \/>/, "Home's Fight a friend wears its seal");
   assert.match(source("../app/home-card-of-the-day.tsx"), /Browse the Card Library<LockSeal access=\{library\} \/>/, "the Card of the Day's Library link wears its seal");
 });

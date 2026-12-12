@@ -6,6 +6,7 @@ import { clashCardByCatalogId, clashData, type EngineCard } from "./clash-engine
 import { EngineSession, newSeed, type EngineGame } from "./engine-session.ts";
 import { livePreviews, type PreviewLine } from "./mat-view.ts";
 import { PayrollSlip } from "./career-payroll";
+import { ShellHold } from "./shell-busy-hooks";
 
 type Seat = {
   id: number; name: string; character: EngineCard; hp: number; maxHp: number; xp: number; beltIndex: number; focus: number;
@@ -91,7 +92,7 @@ export default function ClashTable({ fighterId, opponents, onExit, onRematch, ar
   const location = game.currentLocation;
   const activeSeat = game.players[game.activePlayer];
 
-  return <main className="playtest-shell clash-table shell" aria-labelledby="clash-title">
+  return <main className="playtest-shell clash-table shell" aria-labelledby="clash-title"><ShellHold reason="match" />
     <header className="clash-head">
       <div>
         <span className="eyebrow">Standard Clash · {game.players.length} fighters · free-for-all</span>
