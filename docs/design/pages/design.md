@@ -288,7 +288,7 @@ Every step is presentation-only. Card IDs, effects, rules data, engine and `app/
 
 ## Files
 
-- `design.md` (this file), `audit.md` (the measurements behind it).
+- `design.md` (this file), `audit.md` (the measurements behind it; retired, in git history).
 - `proto/index.html`: the list of prototypes. `manual.html`, `collection.html`, `personnel.html`, `kata.html`, `home.html`, `slips.html`.
 - `proto/pf.css` (layout system), `proto/pf.js` (shell, folder pager, sheets, slips), `proto/tokens.css` (verbatim Paper-Fu tokens), `proto/manual-data.js` (139 entries, built by `scripts/make-manual-data.py` from `app/data/rules.json` plus drafts), `proto/roster-data.js`, `proto/track-data.js`.
 - `proto/shots/`: 54 state screenshots at 390×844 (27 states × light and dark), `length-board-before-after.png`, and `measurements.json` (390 and 360, heights, primary-action position, small targets, console errors).

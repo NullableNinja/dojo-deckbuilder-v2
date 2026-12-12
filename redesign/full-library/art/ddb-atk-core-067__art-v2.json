@@ -1,9 +1,0 @@
-{
-  "catalogId": "DDB-ATK-CORE-067",
-  "file": "ddb-atk-core-067__art-v2.png",
-  "prompt": "Use case: precise-object-edit. Edit the supplied approved Turn-the-Page Side Kick artwork with one tiny localized addition. Preserve Bob's exact adult proportions, facial identity, white-and-iris eyes, expression, red folded gi, navy trousers, cream sash, side-kick pose and the paper dummy. Preserve the existing single armor page flipping under his shoe, all silhouettes, paper/felt rendering, muted colors, heavy soft shadows, composition and empty alpha background. Add only a thin clear laminate sleeve at the top-right corner of the dummy's front armor page: a small curled transparent flap with very subtle pale-blue edge and soft reflected highlight, visibly attached to this same one page. The existing rotated page stays visible; do not rotate any second panel. No other new props, symbols, lettering, card frame, UI, scenery, ground stage, toy proportions or extra limbs. Keep all unrelated content as faithful to the reference as possible. 4:3 transparent PNG with genuinely transparent surroundings.",
-  "source": "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-181eb945-5ec0-49f5-9a7f-dc41dcdc5732.png",
-  "reference": "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/attacks/art/067-art-v1.png",
-  "generator": "included image_gen reference edit",
-  "inspection": "Compared with approved source: exact Bob face, adult scale, outfit, side-kick and dummy composition retained. One small clear curled laminate corner added to the single rotated torso page; no second armor panel or decorative backdrop. Matches the current Laminate/armor-page choice."
-}

@@ -8,6 +8,7 @@ import { PagerSteps, PageTabs, usePager, usePageTab, type PageTab } from "./page
 import { RosterStrip } from "./roster-strip";
 import { jobsByFighter, jobsForClient, readJobProgress, trusts, TRUST_JOBS, type JobProgress } from "./job-progress";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
+import { useMediaQuery } from "./use-media-query";
 import { playFoley } from "./paper-foley";
 import cardsJson from "./data/cards.json";
 import secondPrintingPack from "../content/editions/second-printing/runtime.json";
@@ -105,14 +106,9 @@ function ProfilePanel({ fighter, dossier, onOpen }: { fighter: Fighter; dossier:
   const bio = dossier.biography;
   const profile = dossier.profile.public as Record<string, unknown> & { emergencyContact?: { fighterId: string; reason: string } };
   const contact = profile.emergencyContact;
-  return <div className="personnel-panel-grid">
-    <div className="personnel-bio">
-      {bio.origin && <><h3>Origin</h3><p>{bio.origin}</p></>}
-      {bio.innerLife && <><h3>Inner life</h3><p>{bio.innerLife}</p></>}
-      {bio.offMat && <><h3>Off the mat</h3><p>{bio.offMat}</p></>}
-    </div>
-    <aside className="personnel-sheet" aria-label={`${fighter.name} at a glance`}>
-      <h3>At a glance</h3>
+  // Phones fold "At a glance" behind one row, so the Profile tab is the biography first (mobile audit reference-5).
+  const phone = useMediaQuery("(max-width: 600px), (max-height: 500px) and (orientation: landscape)");
+  const glance = <>
       <dl>
         {bio.flaw && <div><dt>Flaw</dt><dd>{bio.flaw}</dd></div>}
         {bio.signatureConcept && <div><dt>Signature</dt><dd>{bio.signatureConcept}</dd></div>}
@@ -120,6 +116,17 @@ function ProfilePanel({ fighter, dossier, onOpen }: { fighter: Fighter; dossier:
         {contact && <div><dt>Emergency contact</dt><dd><button type="button" className="text-link" onClick={() => onOpen(contact.fighterId)}>{nameOf(contact.fighterId)}</button>. {contact.reason}</dd></div>}
       </dl>
       {dossier.sayings.length > 0 && <><h3>On the record</h3>{dossier.sayings.slice(0, 3).map((line) => <blockquote key={line.id} className="personnel-quote">“{line.text}”</blockquote>)}</>}
+  </>;
+  return <div className="personnel-panel-grid">
+    <div className="personnel-bio">
+      {bio.origin && <><h3>Origin</h3><p>{bio.origin}</p></>}
+      {bio.innerLife && <><h3>Inner life</h3><p>{bio.innerLife}</p></>}
+      {bio.offMat && <><h3>Off the mat</h3><p>{bio.offMat}</p></>}
+    </div>
+    <aside className="personnel-sheet" aria-label={`${fighter.name} at a glance`}>
+      {phone
+        ? <details className="personnel-glance"><summary>At a glance</summary>{glance}</details>
+        : <><h3>At a glance</h3>{glance}</>}
     </aside>
   </div>;
 }

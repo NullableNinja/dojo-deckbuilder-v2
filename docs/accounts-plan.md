@@ -8,7 +8,7 @@ and online play with friends.
 ## What an account gives players
 
 - Sign in on any device and find the same career, collection, foils, binder, Ladder records and settings.
-- Friends by username; duel invites and "your turn" notifications (`docs/postcard-duels-redesign.md`, Step 2).
+- Friends by username; duel invites and "your turn" notifications (`docs/live-duels-plan.md`).
 - Weekly scores (the Quarterly Review) that can be compared with friends, and later a public board.
 - Nothing is lost when a browser clears its storage.
 

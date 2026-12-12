@@ -1,6 +1,6 @@
 # Phone pages plan: shorter pages, folder tabs, one Field Manual
 
-*For Tommy, Dec 11. This is a design study only: no repository was edited. The plan builds on `audit.md` (measurements) and `design.md` (the system and the prototypes). The visual version is `gallery.html` in this folder.*
+*For Tommy, Dec 11. This is a design study only: no repository was edited. The plan builds on `audit.md` (measurements; retired in the Dec 12 cleanup, in git history) and `design.md` (the system and the prototypes). The visual version is `gallery.html` in this folder.*
 
 ---
 
@@ -288,7 +288,7 @@ Specs only, handed to their teams: Story Mode acts as tabs (task 88), Forge Work
 ## Files
 
 - `pages-plan.md`: this plan. `gallery.html`: the same story with screenshots, in light and dark.
-- `audit.md`, `design.md`: the measurements and the system.
+- `audit.md` (retired, in git history), `design.md`: the measurements and the system.
 - `audit/`: before screenshots (fold PNGs, full-page JPEGs). `proto/`: prototypes. `proto/shots/`: after screenshots. `review/`: review contact sheets.
 - Measured on origin/main 8f15b65e (audit) and checked against 4dae6286 (Dec 11, read-only) for routes, pager and search code.
 

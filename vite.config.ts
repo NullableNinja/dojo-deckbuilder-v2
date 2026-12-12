@@ -55,7 +55,7 @@ function routePreload(): Plugin {
     configResolved(config) { root = config.root; base = config.base; },
     transformIndexHtml: {
       order: "post",
-      handler: (html, context) => (context.bundle && context.filename.endsWith("index.html") && !context.filename.includes("playground") ? withRoutePreload(html, routePreloads(context.bundle, root), base) : html),
+      handler: (html, context) => (context.bundle && context.filename.endsWith("index.html") ? withRoutePreload(html, routePreloads(context.bundle, root), base) : html),
     },
   };
 }
@@ -73,7 +73,7 @@ export default defineConfig(({ mode }) => {
       outDir: "dist",
       emptyOutDir: true,
       rolldownOptions: {
-        input: mode === "offline" ? undefined : { main: "index.html", playground: "playground/index.html" },
+        input: mode === "offline" ? undefined : { main: "index.html" },
         output: {
           codeSplitting: {
             // Do not force app/playtest.tsx into a named group: a group pulls every module it shares
