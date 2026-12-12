@@ -10,10 +10,11 @@
 import config from "../content/field-test.json" with { type: "json" };
 import { FIELD_TEST_KEY } from "./field-test-status.ts";
 import type { ForgeFiveHand, ForgeSpec } from "./forge-five.ts";
-import { FIGHTERS, afterBout, applyEffects, canAfford as kitCanAfford, cardName, dealCardOffers, dealEffects, dealFinds, describeEffects, equipmentFor, grantReroll as kitGrantReroll, offerRng, rerollsAt, rerollsLeft as kitRerollsLeft, seatPosition, settleGamble, shreddable as kitShreddable, spendReroll, stepRng, stepUp, takeOfferInto, type Boon, type Dealt, type Effects, type Offer } from "./run-kit.ts";
+import { FIGHTERS, afterBout, applyEffects, canAfford as kitCanAfford, cardNameIn, dealCardOffers, dealEffects, dealFinds, describeEffects, equipmentFor, grantReroll as kitGrantReroll, offerRng, rerollsAt, rerollsLeft as kitRerollsLeft, seatPosition, settleGamble, shreddable as kitShreddable, spendReroll, stepRng, stepUp, takeOfferInto, type Boon, type Dealt, type Effects, type Offer } from "./run-kit.ts";
 import { saveStorage } from "./save-store.ts";
 import type { OrderLogEntry, StandingOrders } from "./ladder-orders.ts";
 import { worldAllows } from "../engine/world-flags.mjs";
+import type { Edition } from "./editions.ts";
 
 export type { Boon, Offer } from "./run-kit.ts";
 export { cardName } from "./run-kit.ts";
@@ -31,6 +32,8 @@ export type FieldRun = {
   bouts: BoutRecord[]; picks: string[]; status: "active" | "won" | "lost";
   /** The Story Mode World Changes set when the run began (engine/world-flags.mjs): gated event stops may be dealt. */
   worldFlags?: string[];
+  /** The printing the run is dealt in, recorded when it starts (absent on older runs: the First Printing). */
+  edition?: Edition;
   /** Spare Uniforms left: a knockout spends one and retries the bout at half HP (content/field-test.json). */
   spares?: number;
   /** Max HP added at the start by Department references (content/field-test.json references). */
@@ -60,8 +63,11 @@ export type FieldRun = {
   autoContinue?: { on: boolean; unpaid?: boolean };
 };
 
-// The Ladder deals the First Printing (content/edition-policy.json "field-test").
-const EQUIPMENT = equipmentFor("first-printing");
+// A run is dealt in the printing recorded when it started (content/edition-policy.json "field-test", rule "main"); a run
+// saved before runs recorded one is a First Printing run and finishes on the First Printing.
+export const runEdition = (run: Pick<FieldRun, "edition">): Edition => run.edition ?? "first-printing";
+/** Card names from the run's own printing (stories, reels, notices). */
+export const runCardName = (run: Pick<FieldRun, "edition">) => (catalogId: string) => cardNameIn(catalogId, runEdition(run));
 export const BOONS = config.boons as Boon[];
 export const FLOORS = config.floors as { id: string; name: string; intro?: string; stops: StopKind[]; difficulty: string; opponentHp: number; bossHpBonus: number }[];
 export const STOPS = FLOORS.flatMap((floor, floorIndex) => floor.stops.map((kind, index) => ({ kind, floor: floorIndex, index })));
@@ -74,10 +80,10 @@ const rngFor = (run: Pick<FieldRun, "seed">, stop: number, salt = 0) => stepRng(
  * `bonusHp`: Max HP from Department references (referenceHp), granted at the start of the run. `forge`: the Forge Five
  * that join this run's Markets (app/forge-five.ts), or null; the run keeps its own copy.
  */
-export function newRun(fighterId: string, seed: number, now = new Date().toISOString(), bonusHp = 0, forge: ForgeFiveHand | null = null, worldFlags: string[] = []): FieldRun {
+export function newRun(fighterId: string, seed: number, now = new Date().toISOString(), bonusHp = 0, forge: ForgeFiveHand | null = null, worldFlags: string[] = [], edition: Edition = "first-printing"): FieldRun {
   const hp = config.startingHp + Math.max(0, bonusHp);
   const specs = forge?.on ? structuredClone(forge.specs) : [];
-  return { version: 1, id: `field-${seed}`, seed, fighterId, startedAt: now, stop: 0, hp, maxHp: hp, references: Math.max(0, bonusHp), rerolls: config.rerollsPerRun, rerolled: {}, plan: config.plan, eventsSeen: [], added: [], removed: [], focus: 0, equipment: [], bouts: [], picks: [], status: "active", spares: config.spareUniforms ?? 0, forge: specs.length ? { specs } : null, ...(worldFlags.length ? { worldFlags: [...worldFlags] } : {}) };
+  return { version: 1, id: `field-${seed}`, seed, fighterId, startedAt: now, stop: 0, hp, maxHp: hp, references: Math.max(0, bonusHp), rerolls: config.rerollsPerRun, rerolled: {}, plan: config.plan, eventsSeen: [], added: [], removed: [], focus: 0, equipment: [], bouts: [], picks: [], status: "active", spares: config.spareUniforms ?? 0, forge: specs.length ? { specs } : null, ...(worldFlags.length ? { worldFlags: [...worldFlags] } : {}), edition };
 }
 
 /** The Forge Five every bout of this run brings: the copy taken when it started. */
@@ -107,10 +113,10 @@ export function offersFor(run: FieldRun): Offer[] {
   if (!stop || !dealsOffers(stop.kind)) return [];
   const times = rerollsAt(run, run.stop);
   const rng = offerRng(run.seed, run.stop, times, 2);
-  if (stop.kind === "supply" || stop.kind === "vending") return dealCardOffers(rng, config.offers, { edition: "first-printing", vendingCost: stop.kind === "vending" ? config.vendingHpCost : undefined });
+  if (stop.kind === "supply" || stop.kind === "vending") return dealCardOffers(rng, config.offers, { edition: runEdition(run), vendingCost: stop.kind === "vending" ? config.vendingHpCost : undefined });
   // After a reroll, the finds with fixed text that were just shown stay out; finds that deal a card deal a new one.
   const shown = times ? offersFor({ ...run, rerolled: { ...run.rerolled, [run.stop]: times - 1 } }).filter((offer) => !offer.catalogId).map((offer) => offer.boon) : [];
-  return dealFinds(run, rng, BOONS, config.offers, new Set(shown), "first-printing");
+  return dealFinds(run, rng, BOONS, config.offers, new Set(shown), runEdition(run));
 }
 
 /** Rerolls this run can still spend. */
@@ -159,7 +165,7 @@ export function passStop(run: FieldRun): FieldRun {
 }
 
 /** What an elite drops when beaten: a Locker Key for a piece of Equipment, the same for the same run and stop. */
-export const eliteReward = (run: FieldRun) => rngFor(run, run.stop, 6).pick(EQUIPMENT)!.catalogId;
+export const eliteReward = (run: FieldRun) => rngFor(run, run.stop, 6).pick(equipmentFor(runEdition(run)))!.catalogId;
 
 /** The Quick Duel setup for this bout: the run's state as an engine position. */
 export function boutSetup(run: FieldRun) {
@@ -193,7 +199,7 @@ export function recordBout(run: FieldRun, { stop, won, hpAfter, opponentId, auto
   const healed = kit;
   if (currentStop(run)?.kind !== "elite") return advance(healed);
   const reward = eliteReward(run);
-  return advance({ ...healed, equipment: [...run.equipment, reward], notice: { at: run.stop + 1, title: "Elite reward", text: `Locker Key: ${cardName(reward)}. You start every bout with it equipped.` } });
+  return advance({ ...healed, equipment: [...run.equipment, reward], notice: { at: run.stop + 1, title: "Elite reward", text: `Locker Key: ${cardNameIn(reward, runEdition(run))}. You start every bout with it equipped.` } });
 }
 
 // ---------- Office Incidents ----------
@@ -213,7 +219,7 @@ export function incidentFor(run: FieldRun): Incident | null {
   const fresh = open.filter((incident) => !(run.eventsSeen ?? []).includes(incident.id));
   const rng = rngFor(run, run.stop, 4);
   const incident: IncidentConfig = rng.pick(fresh.length ? fresh : open)!;
-  return { id: incident.id, title: incident.title, text: incident.text, choices: incident.choices.map((choice: IncidentConfig["choices"][number]) => { const effects = dealEffects(run, choice.effects, rng, "first-printing"); return { label: choice.label, summary: describeEffects(effects), effects }; }) };
+  return { id: incident.id, title: incident.title, text: incident.text, choices: incident.choices.map((choice: IncidentConfig["choices"][number]) => { const effects = dealEffects(run, choice.effects, rng, runEdition(run)); return { label: choice.label, summary: describeEffects(effects, runEdition(run)), effects }; }) };
 }
 
 /** Make a choice at an incident: its effects apply (a gamble rolls from the run's seed) and the run moves on. */

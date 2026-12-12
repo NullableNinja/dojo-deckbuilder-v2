@@ -9,7 +9,7 @@ const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf
 test("Home on a phone says the Dojo Record once, as one line, and files Bulletin · Card of the day · Forge Five in one folder", () => {
   const shell = read("app/companion-app.tsx");
   const home = shell.slice(shell.indexOf("function HomeView"), shell.indexOf("const QUICKSTART_STEPS"));
-  assert.match(home, /compact \? <>\s*<HomeRecordStamp \/>\s*<HomeLowerFolder/);
+  assert.match(home, /compact \? <>\s*<HomeRecord \/>\s*<HomeLowerFolder/);
   // Wide screens keep the stacked Home, and only they repeat the hero's call to play.
   assert.match(home, /: <>\s*<TodayChecklist \/>\s*<BulletinBoard \/>/);
   assert.match(home, /\{!compact && <section className="home-final"/);
@@ -20,9 +20,9 @@ test("Home on a phone says the Dojo Record once, as one line, and files Bulletin
   assert.match(folder, /<BulletinBoard inFolder \/>/);
   assert.match(folder, /<HomeCardOfTheDay onBrowse=\{onBrowse\} inFolder \/>/);
   assert.match(folder, /<HomeForgeFive oriented=\{oriented\} inFolder \/>/);
-  // The stamp links to the one Dojo Record (the Collection), or the career on file while the Collection is sealed.
-  assert.match(folder, /packsLockedAt\(\)/);
-  assert.match(folder, /\{ page: "save" \} : \{ page: "collection" \}/);
+  // The shared career stamp links to the one Dojo Record, the Collection's Record tab; the ticket note shows only while tickets wait.
+  assert.match(folder, /<BoosterTicketNote \/>\s*<CareerStamp \/>/);
+  assert.match(read("app/career-stamp.tsx"), /DOJO_RECORD_ROUTE: SiteRoute = \{ page: "collection", tab: "record" \}/);
 });
 
 test("the Bulletin's sideways cork keeps its swipes inside Home's folder", () => {
@@ -58,7 +58,7 @@ test("Personnel Files is one folder: Your files (one sideways strip), Seals said
   assert.equal(page.match(/Win all of any one of/g)?.length, 1);
   assert.match(page, /<details className="archive-sealed" open=\{focusSealed \|\| undefined\}>/);
   // A case opened from a file lands on the Archive tab; file addresses (#personnel/<catalog ID>) are unchanged.
-  assert.match(page, /if \(caseFocus\) setTab\("archive"\)/);
+  assert.match(page, /if \(caseFocus\) \{ setTab\("archive"\); replaceRoute\(\{ page: "personnel", tab: "archive" \}\); \}/);
   assert.match(page, /\{ page: "personnel", fighterId: id \}/);
   // Seals are explained once, with the files closest to their next seal (eight at most).
   assert.match(page, /function SealsGuide/);
@@ -102,4 +102,46 @@ test("Petty Cash is explained in one short line (owner: shorten its description)
   const cabinet = read("app/supply-cabinet.tsx");
   assert.match(cabinet, /Every Merit you are paid adds .* Spending it never lowers your level\.<\/p>/);
   assert.doesNotMatch(cabinet, /your level counts every Merit you have ever earned/);
+});
+
+test("each folder tab has its own address, and the old addresses still open the same places", async () => {
+  const { parseRoute, serializeRoute } = await import("../app/routing.ts");
+  for (const tab of ["files", "seals", "archive"]) {
+    assert.deepEqual(parseRoute(`#personnel/${tab}`), { page: "personnel", tab });
+    assert.equal(serializeRoute({ page: "personnel", tab }), `#personnel/${tab}`);
+  }
+  assert.deepEqual(parseRoute("#personnel/Seals"), { page: "personnel", tab: "seals" });
+  // A file is a catalog ID, never a tab word, and Bulletin and old links to a file still open it.
+  assert.deepEqual(parseRoute("#personnel/DDB-CHR-CORE-014"), { page: "personnel", fighterId: "DDB-CHR-CORE-014" });
+  assert.equal(serializeRoute({ page: "personnel", fighterId: "DDB-CHR-CORE-014", tab: "seals" }), "#personnel/DDB-CHR-CORE-014");
+  for (const tab of ["packs", "supply", "record", "unlocks", "cards", "wardrobe"]) {
+    assert.deepEqual(parseRoute(`#collection/${tab}`), { page: "collection", tab });
+    assert.equal(serializeRoute({ page: "collection", tab }), `#collection/${tab}`);
+  }
+  assert.deepEqual(parseRoute("#collection"), { page: "collection" });
+  assert.deepEqual(parseRoute("#kata/second-printing/form-2"), { page: "kata", edition: "second-printing", tab: "form-2" });
+  assert.equal(serializeRoute({ page: "kata", edition: "first-printing", tab: "rewards" }), "#kata/first-printing/rewards");
+  assert.deepEqual(parseRoute("#kata/second-printing"), { page: "kata", edition: "second-printing" });
+  assert.deepEqual(parseRoute("#kata"), { page: "kata" });
+  // The shared career stamp goes to the one Dojo Record: the Collection's Record tab.
+  assert.match(read("app/career-stamp.tsx"), /navigate\(\{ page: "collection", tab: "packs" \}\)/);
+});
+
+test("the phone folders keep their tabs in the address and the strip in view", () => {
+  assert.match(read("app/personnel-page.tsx"), /route=\{\(next\) => \(\{ page: "personnel", tab: next \}\)\} sticky/);
+  assert.match(read("app/kata-page.tsx"), /route=\{address\} sticky/);
+  assert.match(read("app/collection-page.tsx"), /route=\{tabRoute\} sticky/);
+});
+
+test("Collection's Series and Wardrobe show eight or fewer inline and open the rest in a sheet", () => {
+  const binder = read("app/series-binder.tsx");
+  assert.match(binder, /export const BINDER_PREVIEW = 8;/);
+  assert.match(binder, /\(preview \? shown\.slice\(0, BINDER_PREVIEW\) : shown\)/);
+  assert.match(binder, /<FileSheet open=\{sheetOpen\}/);
+  const wardrobe = read("app/wardrobe.tsx");
+  assert.match(wardrobe, /<FileSheet open=\{open\} onClose=\{\(\) => setOpen\(false\)\} eyebrow="Hung in your office" title="The Diploma wall"/);
+  assert.match(wardrobe, /role="radiogroup" aria-label=\{SLOT_TITLE\[slot\]\} onKeyDown=\{move\} data-pager-ignore=""/);
+  const page = read("app/collection-page.tsx");
+  assert.match(page, /state=\{state\} preview \/>/);
+  assert.match(page, /<DiplomaWall level=\{summary\.level\} inSheet \/>/);
 });

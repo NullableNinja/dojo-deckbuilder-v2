@@ -91,7 +91,7 @@ function FormPanel({ set, form, progress, onBack }: { set: KataSet; form: KataFo
 type FolderTab = `form-${number}` | "rewards";
 
 /** One printing's set as a folder: a tab per Form, then the reward ladder. Opens on the first Form with work left. */
-function SetFolder({ set, progress }: { set: KataSet; progress: KataProgress }) {
+function SetFolder({ set, progress, routeTab }: { set: KataSet; progress: KataProgress; routeTab?: string }) {
   const solved = solvedIn(progress);
   const tally = tallyKata(progress);
   const next = KATA_REWARDS.find(({ item }) => !isUnlocked(item, 0, tally));
@@ -104,15 +104,16 @@ function SetFolder({ set, progress }: { set: KataSet; progress: KataProgress }) 
     { id: "rewards", label: "Rewards", hint: next ? "Next unlock" : "All earned" },
   ];
   const firstWithWork = set.forms.find((form) => formOpen(set, form, solved) && form.problems.some((problem) => !solved(problem.id))) ?? set.forms[0];
-  const [tab, setTab] = usePageTab<FolderTab>(tabs, undefined, `form-${firstWithWork.number}`);
+  const [tab, setTab] = usePageTab<FolderTab>(tabs, undefined, tabs.find((entry) => entry.id === routeTab)?.id ?? `form-${firstWithWork.number}`);
+  const address = (next: FolderTab) => ({ page: "kata" as const, edition: set.edition, tab: next });
   const form = set.forms.find((entry) => `form-${entry.number}` === tab);
-  return <PageTabs id={`kata-${set.edition}`} label={`${EDITIONS[set.edition].name} Kata Problems`} tabs={tabs} value={tab} onChange={setTab} className="kata-folder">
-    {form ? <FormPanel set={set} form={form} progress={progress} onBack={(number) => setTab(`form-${number}`)} /> : <RewardLadder progress={progress} />}
+  return <PageTabs id={`kata-${set.edition}`} label={`${EDITIONS[set.edition].name} Kata Problems`} tabs={tabs} value={tab} onChange={setTab} route={address} sticky className="kata-folder">
+    {form ? <FormPanel set={set} form={form} progress={progress} onBack={(number) => { setTab(`form-${number}`); replaceRoute(address(`form-${number}`)); }} /> : <RewardLadder progress={progress} />}
   </PageTabs>;
 }
 
 /** `edition` is the set the address names; without one the page opens on the printing new matches deal. */
-export default function KataPage({ edition }: { edition?: Edition }) {
+export default function KataPage({ edition, routeTab }: { edition?: Edition; routeTab?: string }) {
   const [progress] = useState(readKataProgress);
   const shown = kataSet(edition ?? defaultMatchEdition());
   const total = KATA_SETS.reduce((count, set) => count + set.problems.length, 0);
@@ -127,6 +128,6 @@ export default function KataPage({ edition }: { edition?: Edition }) {
       <p>{SET_BLURB[shown.edition]} <b>{setTallyShown.solved} of {shown.problems.length} solved · {setTallyShown.clean} clean.</b></p>
     </div>
 
-    <SetFolder key={shown.edition} set={shown} progress={progress} />
+    <SetFolder key={shown.edition} set={shown} progress={progress} routeTab={routeTab} />
   </main>;
 }
