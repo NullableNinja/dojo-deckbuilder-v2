@@ -368,6 +368,21 @@ test("a cloud row this build cannot read is overwritten at its revision, not ins
   assert.deepEqual(methods, ["GET", "PATCH"]);
 });
 
+test("a cloud row from a newer save format is never overwritten: this build stops and asks for a reload", async () => {
+  for (const newer of [{ format: "paper-fu-profile", version: 2, savedAt: "later", keys: {}, stamps: {}, extra: true }, { format: "paper-fu-profile", version: 3 }]) {
+    const methods = [];
+    const { cloud, storage } = client({ "/rest/v1/player_saves": (url, init) => {
+      methods.push(init.method);
+      if (init.method === "GET") return { status: 200, body: [{ save: newer, revision: 7, updated_at: "then" }] };
+      return { status: 200, body: [{ save: JSON.parse(init.body).save, revision: 8, updated_at: "now" }] };
+    } });
+    keptSession(storage);
+    const result = await syncOnce(cloud.backend, device({ "paper-fu-theme": "dark" }));
+    assert.equal(result.status, "outdated", `version ${newer.version}`);
+    assert.deepEqual(methods, ["GET"], "nothing is written over it");
+  }
+});
+
 test("an insert refused because the account is gone reads as signed out; only a duplicate row is a conflict", () => {
   const deleted = JSON.stringify({ code: "23503", message: "insert or update on table \"player_saves\" violates foreign key constraint \"player_saves_user_id_fkey\"" });
   assert.deepEqual(failureOf(409, deleted), { ok: false, reason: "signed-out" });

@@ -15,9 +15,13 @@ test("every fighter in the catalog has one dossier, with a three-chapter campaig
   const characters = cards.filter((card) => card.cardType === "Character").map((card) => card.catalogId).sort();
   assert.deepEqual(index.fighters.map((entry) => entry.id).sort(), characters);
   assert.equal(readdirSync(new URL("fighters/", dir)).length, characters.length);
+  // A fighter dropped in content/additions/fighters/ (scripts/import-fighters.mjs) has a Personnel File but no classic
+  // campaign: Story arcs are its story.
+  const base = new Set(JSON.parse(readFileSync(new URL("../content/cards.json", import.meta.url), "utf8")).cards.map((card) => card.catalogId));
   for (const { id } of index.fighters) {
     const file = dossier(id);
     assert.equal(file.schemaVersion, 6);
+    if (!base.has(id)) { assert.equal(file.campaign, null, `${id} is a dropped-in fighter`); continue; }
     assert.equal(file.campaign.nodes.length, 3, `${id} has three chapters`);
     for (const node of file.campaign.nodes) assert.ok(characters.includes(node.opponentId), `${node.id} faces a real fighter`);
   }

@@ -4,7 +4,8 @@
 // docs/performance-audit.md.
 import index from "./data/card-index.json" with { type: "json" };
 
-export type IndexedFighter = { catalogId: string; name: string; cardType: string; deck: string; flavorText?: string | null; stats?: Record<string, string | number>; image?: string | null };
+/** `addedWeek` (ISO week): a fighter dropped in after launch is dealt in week-keyed draws only from that week on. */
+export type IndexedFighter = { catalogId: string; name: string; cardType: string; deck: string; flavorText?: string | null; stats?: Record<string, string | number>; image?: string | null; addedWeek?: string };
 type IndexedRuntimeCard = { catalogId: string; name: string; subtype: string };
 type IndexedCollectible = { catalogId: string; deck: string };
 

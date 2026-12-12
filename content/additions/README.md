@@ -13,10 +13,12 @@ update. The full map, including Story packages and art, is [docs/content/README.
 | [banter/](banter/README.md) | a World Change banter line | at once |
 | [voice-lines/](voice-lines/README.md) | a batch of lines for an existing fighter | at once |
 | [cards/](cards/README.md) | a Second Printing card | after `content:check -- --assign` and `editions:build` |
+| [errata/](errata/README.md) | named field changes to an existing card or fighter | after `editions:build` (cards) or `game:generate` (fighters) |
 | [statuses/](statuses/README.md) | a new status (proposal) | when the engine team builds the rule |
-| [fighters/](fighters/README.md) | a new fighter (intake) | through the fighter importer |
+| [fighters/](fighters/README.md) | a new playable fighter + Personnel File + art | after `content:check -- --assign` and `game:generate` |
 | [art/](art/README.md) | map of the art folders | at once |
 
 Rules for every folder: one entry per file, or a JSON list of entries for a batch; any subfolder depth; files starting
 with `_` and `*.schema.json` are not content; ids are new (a repeat of an existing id is an error, never an override).
-`card-ids.json` is the append-only ledger of catalog IDs reserved for new cards (written by `content:check --assign`).
+`card-ids.json` and `fighter-ids.json` are the append-only ledgers of catalog IDs reserved for new cards and fighters
+(written by `content:check --assign`).

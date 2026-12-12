@@ -5,7 +5,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { deleteEnabled, emailProblem, maskedEmail, officeStep, resendLabel, resendLeft, socialButtons, type OfficeAction, type OfficeStep } from "./badge-office";
 import { cloudConfig } from "./cloud-config";
-import { deleteCloudAccount, downloadCloudData, emailSignInLink, signInWith, signOut, syncNow, type CloudStatus } from "./cloud-runtime";
+import { answerGuestOffer, deleteCloudAccount, downloadCloudData, emailSignInLink, signInWith, signOut, syncNow, type CloudStatus } from "./cloud-runtime";
 
 const PROVIDER_NAMES: Record<string, string> = { google: "Google", discord: "Discord", email: "an e-mail link" };
 const when = (iso: string) => new Date(iso).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
@@ -33,7 +33,7 @@ type Props = {
 
 export function BadgeOffice(props: Props) {
   const { status } = props;
-  const step = officeStep({ configured: props.configured, framed: props.framed, state: status.state, signedIn: props.signedIn, action: props.action });
+  const step = officeStep({ configured: props.configured, framed: props.framed, state: status.state, signedIn: props.signedIn, action: props.action, offerWaiting: status.offerWaiting });
   useEffect(() => { props.onStep?.(step); }, [step]); // eslint-disable-line react-hooks/exhaustive-deps
   const titleRef = useRef<HTMLHeadingElement>(null);
   // Each new step is announced by moving focus to its title (the card's back is a dialog page of its own).
@@ -53,6 +53,7 @@ export function BadgeOffice(props: Props) {
     case "sent": return <Sent {...props} title={title} busy={busy} error={error} run={run} />;
     case "senderror": return <>{title("The link didn't go out")}<div className="office-callout is-ember" role="alert"><b>{status.message ?? "No connection right now."}</b><span>Your progress is safe here. Try again in a moment.</span></div><div className="office-row"><button type="button" className="button primary" onClick={() => props.onAction(null)}>Try again</button></div></>;
     case "linking": return <>{title("Filing your agent")}<p className="office-why">One moment. Don't close this tab.</p></>;
+    case "offer": return <Offer {...props} title={title} busy={busy} error={error} run={run} />;
     case "merged": return <>{title("Welcome back, Agent")}<p className="office-why">This device and your file are now one record.</p>
       <dl className="office-kv"><div><dt>Level, Merit and cards</dt><dd>The higher counts and every card from both</dd></div><div><dt>Everything else</dt><dd>The newest copy is kept</dd></div></dl>
       <button type="button" className="button primary office-block" onClick={props.onDone}>Back to the dojo</button></>;
@@ -60,7 +61,7 @@ export function BadgeOffice(props: Props) {
     case "failed": return <>{title("That link didn't work")}<div className="office-callout is-ember" role="alert"><b>It may have expired, been used already, or opened in a different browser.</b><span>Your progress on this device is safe.</span></div><button type="button" className="button primary office-block" onClick={() => props.onAction(null)}>Send a new link</button></>;
     case "account": return <Account {...props} title={title} busy={busy} error={error} run={run} />;
     case "delete": return <Delete {...props} title={title} busy={busy} error={error} run={run} />;
-    case "shredded": return <>{title("Account deleted")}<p className="office-why">Your sign-in and cloud save are gone. This device keeps its own save.</p><button type="button" className="button primary office-block" onClick={props.onDone}>Back to the dojo</button></>;
+    case "shredded": return <>{title("Account deleted")}<p className="office-why">Your sign-in, your cloud save and the account's progress on this device are gone. Progress from before you signed in stays here.</p><button type="button" className="button primary office-block" onClick={props.onDone}>Back to the dojo</button></>;
   }
 }
 
@@ -97,6 +98,24 @@ function Pitch({ title, busy, error, run, status, progress, onAction }: StepProp
       <button type="submit" className="button primary office-block" disabled={busy}>{busy ? "Sending…" : "E-mail me a sign-in link"}</button>
     </form>
     <p className="office-fine">No password, ever. Nothing leaves this device until you sign in.</p>
+  </>;
+}
+
+/** The guest's progress, offered once to the first account signed in on this device (app/account-slots.ts). */
+function Offer({ title, busy, error, run, progress }: StepProps) {
+  return <>
+    {title("Bring this device's progress into this account?")}
+    <p className="office-why">{progress ? `This browser holds progress from before you signed in: Level ${progress.level}${progress.cards ? ` and ${progress.cards.toLocaleString()} cards` : ""}.` : "This browser holds progress from before you signed in."} You're asked once.</p>
+    <dl className="office-kv">
+      <div><dt>Yes, bring it</dt><dd>It joins your account: the higher counts and every card from both, the newest copy of everything else</dd></div>
+      <div><dt>No, keep it apart</dt><dd>Your account opens with its own save. This progress stays on this device and comes back when you sign out</dd></div>
+    </dl>
+    {error && <p className="office-error" role="alert">{error}</p>}
+    <div className="office-row" role="group" aria-labelledby="office-title">
+      <button type="button" className="button primary" disabled={busy} onClick={() => void run(() => answerGuestOffer(true))}>Yes, bring it</button>
+      <button type="button" className="button ghost" disabled={busy} onClick={() => void run(() => answerGuestOffer(false))}>No, keep it apart</button>
+    </div>
+    <p className="office-fine" role="status">{busy ? "Filing your answer…" : "Nothing syncs until you choose."}</p>
   </>;
 }
 
@@ -149,8 +168,8 @@ function Delete({ title, busy, error, run, onAction }: StepProps) {
   return <>
     {title("Shred this file?")}
     <div className="office-lists">
-      <div className="office-callout is-danger"><b>Goes for good</b><ul><li>Your sign-in</li><li>The save kept in the cloud</li></ul></div>
-      <div className="office-callout"><b>Stays</b><ul><li>This device's own save</li><li>Your save files</li></ul></div>
+      <div className="office-callout is-danger"><b>Goes for good</b><ul><li>Your sign-in</li><li>The save kept in the cloud</li><li>This account's progress on this device</li></ul></div>
+      <div className="office-callout"><b>Stays</b><ul><li>Progress from before you signed in</li><li>Your save files</li></ul></div>
     </div>
     <button type="button" className="button ghost" disabled={busy} onClick={() => void run(async () => saveJson(await downloadCloudData(), `paper-fu-cloud-data-${new Date().toISOString().slice(0, 10)}.json`))}>Download my data first</button>
     <label className="office-check" htmlFor={boxId}><input id={boxId} type="checkbox" checked={understood} onChange={(event) => setUnderstood(event.target.checked)} />I understand this can't be undone.</label>

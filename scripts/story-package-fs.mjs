@@ -72,8 +72,10 @@ function artIds(root) {
   const ids = new Set();
   const backdrops = join(root, "app/assets/locations/backdrops");
   for (const name of existsSync(backdrops) ? readdirSync(backdrops) : []) if (name.endsWith(".webp")) ids.add(basename(name, ".webp"));
-  const campaigns = join(root, "app/assets/story/campaigns");
-  for (const folder of existsSync(campaigns) ? readdirSync(campaigns) : []) for (const name of readdirSync(join(campaigns, folder))) ids.add(`campaigns/${folder}/${basename(name).replace(/\.[a-z0-9]+$/, "")}`);
+  // Every picture under app/assets/story by its path without the extension (campaigns/001/001-chapter-1, covers/arc-x).
+  const story = join(root, "app/assets/story");
+  const walk = (dir, prefix) => { for (const entry of existsSync(dir) ? readdirSync(dir, { withFileTypes: true }) : []) { if (entry.isDirectory()) walk(join(dir, entry.name), `${prefix}${entry.name}/`); else if (entry.name.endsWith(".webp")) ids.add(`${prefix}${basename(entry.name, ".webp")}`); } };
+  walk(story, "");
   return ids;
 }
 

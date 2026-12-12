@@ -28,11 +28,25 @@ test("signing out takes the account-only picture off the device, so the next acc
   assert.equal(store.data.has(saveKey("cloud-sync-v1")), false);
   assert.equal(store.data.get(saveKey("paper-fu-theme")), "dark", "the device's own progress stays");
   assert.deepEqual(entitlements.get(), []);
-  for (const action of ["signOut", "deleteCloudAccount"]) assert.match(runtime, new RegExp(`export async function ${action}\\(\\) \\{\\n[^\\n]+\\n\\s+forgetAccountHere\\(\\);\\n\\}`), action);
+  const signOut = runtime.slice(runtime.indexOf("export async function signOut"), runtime.indexOf("export async function downloadCloudData"));
+  assert.match(signOut, /await \(await cloud\(\)\)\.signOut\(\);\n\s+await letGo\(null, account\);/, "Sign out forgets the account, then puts its records away");
+  assert.match(runtime, /async function letGo[^]*?forgetAccountHere\(reason \? SYNC_MESSAGES\[reason\] : null, owner\);[^]*?leaveAccount\(owner\)[^]*?window\.location\.reload\(\)/);
+  const remove = runtime.slice(runtime.indexOf("export async function deleteCloudAccount"), runtime.indexOf("export async function answerGuestOffer"));
+  assert.match(remove, /deleteAccount\(\);\n\s+forgetAccountHere\(\);\n\s+try \{ if \(slots\.dropAccount\(account\)\)/, "Delete forgets the account, then drops its records and slot");
+});
+
+test("only the signed-in account's own records meet its cloud save: the slot switch comes before any sync", () => {
+  const sync = runtime.slice(runtime.indexOf("export function syncNow"), runtime.indexOf("let timer"));
+  const entered = sync.indexOf("await enterSlot(session.userId)"), synced = sync.indexOf("await syncOnce(");
+  assert.ok(entered > 0 && entered < synced, "the switch runs before the sync");
+  assert.match(sync, /if \(entry === "offer"\) \{[^\n]*offerWaiting: true[^\n]*return null; \}/, "nothing syncs while the guest offer waits");
+  assert.match(sync, /catch \{ setStatus\(\{ state: "attention"[^\n]*SLOTS_FULL \}\); return null; \}/, "a switch that cannot finish syncs nothing");
+  const finish = runtime.slice(runtime.indexOf("async function finishSignIn"), runtime.indexOf("// ---------- Account actions"));
+  assert.match(finish, /if \(result\?\.applied\.length \|\| reloadOwed\) \{/, "a switch always reloads the page");
 });
 
 test("a sync the service refuses as signed out forgets the kept session instead of showing the account", () => {
-  assert.match(runtime, /if \(result\.status === "signed-out"\) \{ await api\.signOut\(\); forgetAccountHere\(syncMessage\(result\)\); return result; \}/);
+  assert.match(runtime, /if \(result\.status === "signed-out"\) \{ await api\.signOut\(\); await letGo\("signed-out", session\.userId\); return result; \}/);
 });
 
 test("a sign-out during a running sync wins: the sync puts back no status, entitlement or last-synced record", () => {

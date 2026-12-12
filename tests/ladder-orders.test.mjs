@@ -13,6 +13,12 @@ import { loadEconomy } from "../scripts/economy-inputs.mjs";
 import { takeOfferInto } from "../app/run-kit.ts";
 import { FIELD_TEST_KEY } from "../app/field-test-status.ts";
 import { resetSaveBackends, saveStorage, setSaveBackend } from "../app/save-store.ts";
+import { FIGHTERS as RUN_FIGHTERS } from "../app/run-kit.ts";
+import { pinRoster } from "./fixtures/base-roster.mjs";
+
+// The fixture roster (the base 41): seeded Ladder runs deal opponents from it, so a fighter dropped in
+// content/additions/ never moves a recorded run. Real play deals every fighter.
+pinRoster(RUN_FIGHTERS);
 
 const FIGHTER = "DDB-CHR-CORE-001";
 const ALL_FLOORS = FLOORS.length;
@@ -304,4 +310,11 @@ test("the Watch reel's ticker never tells the bout's result before the reel does
 test("the orders' words match their numbers: the vending line names vendingAbove", () => {
   const vending = AUTO_CONTINUE.orders.find((row) => row.id === "vending");
   assert.ok(vending.options.some((option) => option.label.includes(`${Math.round(AUTO_CONTINUE.vendingAbove * 100)}%`)));
+});
+
+test("the bout reel names its place as the strip and stage do: the floor's name, then Floor N (Floor N½ on a half floor)", () => {
+  const run = newRun(RUN_FIGHTERS[0], 11, "2026-12-12T10:00:00.000Z");
+  const bout = autoBattle(run, { table: TABLE, names: String });
+  assert.equal(bout.reel.place, `${FLOORS[0].name}, Floor 1`);
+  assert.doesNotMatch(bout.reel.place, / of \d/, "no floor count that reads like the stop count");
 });

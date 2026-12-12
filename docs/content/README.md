@@ -28,11 +28,13 @@ for something it cannot do is reported as **needs a new engine rule: <what>**, n
 | World banter | `content/additions/banter/<id>.json` ([README](../../content/additions/banter/README.md)) | one line | at once |
 | Voice lines (existing fighter) | `content/additions/voice-lines/<fighter-slug>-<batch>.json` ([README](../../content/additions/voice-lines/README.md)) | one fighter's batch | at once |
 | Second Printing cards | `content/additions/cards/<card-slug>.json` ([README](../../content/additions/cards/README.md)) | one card + effect program | after `content:check -- --assign` and `npm run editions:build` |
+| Card errata (cards and fighters) | `content/additions/errata/<catalog-id-lowercase>.json` ([README](../../content/additions/errata/README.md)) | the changed fields of one existing card | after `editions:build` (cards) or `game:generate` (fighters) |
 | Statuses | `content/additions/statuses/<slug>.json` ([README](../../content/additions/statuses/README.md)) | a new status (proposal) | when the engine rule exists |
-| New fighters, Personnel Files | `content/additions/fighters/<slug>/fighter.json` ([README](../../content/additions/fighters/README.md)) | one fighter + art | through the fighter importer (study step 5) |
+| New fighters, Personnel Files | `content/additions/fighters/<slug>/fighter.json` + `portrait.webp`, `sprites/` ([README](../../content/additions/fighters/README.md)) | one playable fighter (card, ability effects, Personnel File, voice, banter, art) | after `content:check -- --assign` and `game:generate` |
 | Card art | `app/assets/editions/second-printing/<catalog id lowercase>.webp` ([art README](../../content/additions/art/README.md)) | 640x480 WebP | at once |
 | Fighter sprites, portraits | `app/assets/fighters/<slug>/sprites/NN-<pose>.webp`, `…/portrait.webp` | WebP/PNG | at once |
 | Location backdrops | `app/assets/locations/backdrops/<slug>.webp` | ~16:9 WebP, ≥1280x720 | at once |
+| Story art | `app/assets/story/{covers,boards,backdrops,events,vignettes,stamps,pegs}/<id>.webp`, chapter art `story/campaigns/NNN/` | sizes in the [art README](../../content/additions/art/README.md) | found by path (`sagaChapterArt`, `sagaStoryArt`); chapter title art shows at once |
 
 Rules for every `content/additions/` folder: one entry per file, or a JSON list for a batch; any subfolder depth;
 files starting with `_` and `*.schema.json` are not content; a new entry never reuses an id (a repeat is an error, not
@@ -41,7 +43,7 @@ are added after it.
 
 ## Not drop-ins (by design)
 
-Errata to an existing card, new effect actions or triggers, new statuses, Signature/Momentum actions, new Story effect
+New effect actions or triggers, new statuses, Signature/Momentum actions, new Story effect
 kinds or board spaces, and new house-rule variant kinds are engine rules: they go through
 [docs/one-engine-plan.md](../one-engine-plan.md). content:check names them instead of accepting them.
 
@@ -54,4 +56,7 @@ kinds or board spaces, and new house-rule variant kinds are engine rules: they g
   with the Home shell.
 - `scripts/content-check.mjs`: the check; `tests/content-drop-ins.test.mjs` drops a good and a broken file of every
   kind into a temporary folder (`PAPERFU_ADDITIONS_DIR`) and proves each is picked up, validated or rejected.
-- Cards: `scripts/build-second-printing.mjs` reads `content/additions/cards/` after the published models.
+- Cards and errata: `scripts/build-second-printing.mjs` reads `content/additions/cards/` after the published models, then
+  lays `content/additions/errata/` over them (`modelsWithErrata`).
+- Fighters: `engine/content/fighter-import.mjs` (pure); `scripts/drop-ins/fighter-drops.mjs` feeds it to
+  `game:generate`, `game:check` and the card-effect registry; `scripts/import-fighters.mjs` writes the Personnel files.

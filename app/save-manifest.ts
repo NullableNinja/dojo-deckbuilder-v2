@@ -41,6 +41,8 @@ type SaveRecordSpec = {
   renamedFrom?: string[];
   /** A family of records that share a prefix (`ddb-reloaded-<build>`). */
   family?: boolean;
+  /** Belongs to the player rather than the device, whatever its policy: it moves with the account slot (below). */
+  player?: boolean;
 };
 
 const local = (policy: SavePolicy, names: string[], extra: Partial<SaveRecordSpec> = {}): SaveRecordSpec[] =>
@@ -80,10 +82,13 @@ export const SAVE_RECORDS: readonly SaveRecordSpec[] = [
   // Time away (app/away.ts): the away clock, the drilled fighter, sparring reports waiting and the last sheet's slip.
   ...local("progress", ["paper-fu-away-v1"]),
   ...local("setting", [
-    "paper-fu-theme", "paper-fu-user-profile-v1", "paper-fu-sound-v1", "paper-fu-edition-v1", "ddb-experiments",
+    "paper-fu-theme", "paper-fu-sound-v1", "paper-fu-edition-v1", "ddb-experiments",
     "paper-fu-card-layout-v1", "paper-fu-card-face-v1", "paper-fu-commentary-v1", "paper-fu-field-test-watch", "ddb-field-settings",
     "ddb-vfx-mode", "ddb-selected-game-mode",
   ]),
+  // The agent profile (app/user-preferences.ts): the agent's name, avatar, title and accent, with the presentation
+  // choices filed beside them. A setting by policy, but it says who the player is, so it moves with the account slot.
+  ...local("setting", ["paper-fu-user-profile-v1"], { player: true }),
   // Second Printing Combo offers: a Breakthrough waits as a quiet chip or opens its draft sheet at once.
   ...local("setting", ["combo-offers-open-v1"]),
   // The player's own picture (app/picture-store.ts): an upload, a Gravatar hash or "use my sign-in photo". It rides the
@@ -104,13 +109,22 @@ export const SAVE_RECORDS: readonly SaveRecordSpec[] = [
   ...local("setting", ["auto-style"], { family: true }),
   // Standing Orders for auto-continue on the Corporate Ladder, and the Watch or Brief view (app/ladder-orders.ts).
   ...local("setting", ["paper-fu-ladder-orders-v1"]),
-  ...local("device", ["paper-fu-mat-layout", "paper-fu-recent-searches-v1", "cloud-sync-v1", "paper-fu-celebrated-series-v1"]),
-  ...local("device", ["ddb-engine-duel", "ddb-field-match", "paper-fu-forge-draft-v2"], { heavy: true }),
+  ...local("device", ["paper-fu-mat-layout", "paper-fu-recent-searches-v1", "cloud-sync-v1"]),
+  ...local("device", ["paper-fu-celebrated-series-v1"], { player: true }),
+  // Matches in progress and the Forge's unfinished draft: this player's play, so they move with the account slot.
+  ...local("device", ["ddb-engine-duel", "ddb-field-match", "paper-fu-forge-draft-v2"], { heavy: true, player: true }),
   // A bout Auto finished while its player was away (its card waits), and the ledger that files each result once.
-  ...local("device", ["auto-finished-v1", "filed-matches-v1"], { heavy: true }),
+  ...local("device", ["auto-finished-v1", "filed-matches-v1"], { heavy: true, player: true }),
   // The career as it was before the one-collection migration (cut-over M11): kept once, in the save file, to restore by hand.
-  ...local("device", ["paper-fu-career-v1-before-one-collection"], { heavy: true }),
-  ...local("internal", ["paper-fu-career-v1-backup", "paper-fu-career-v1-probe", "paper-fu-career-v1-source", "paper-fu-design-lab-v2", "save-format", "save-stamps", "save-prints", "save-prefix-moved", "paper-fu-cotd-v1"]),
+  ...local("device", ["paper-fu-career-v1-before-one-collection"], { heavy: true, player: true }),
+  // The career's previous good record (app/career.ts restores a damaged career from it): the player's, like the career.
+  ...local("internal", ["paper-fu-career-v1-backup"], { player: true }),
+  // Account slots (app/account-slots.ts): which account the records in use belong to and whether the guest's progress
+  // was offered, and one stash per account (`paper-fu-slot-v1.<account id>`) and for the guest (`paper-fu-slot-v1.guest`).
+  // Device bookkeeping: never exported or synced.
+  ...local("internal", ["paper-fu-slots-v1"]),
+  ...local("internal", ["paper-fu-slot-v1."], { family: true }),
+  ...local("internal", ["paper-fu-career-v1-probe", "paper-fu-career-v1-source", "paper-fu-design-lab-v2", "save-format", "save-stamps", "save-prints", "save-prefix-moved", "paper-fu-cotd-v1"]),
   // The pre-Dec-3 rescue's answer. The rescue was retired Dec 12; the name stays listed so a stale copy is never exported.
   ...local("internal", ["save-rescue-v1"]),
   ...local("private", ["cloud-session-v1", "cloud-pkce-v1"]),
@@ -128,6 +142,8 @@ export const SAVE_RECORDS: readonly SaveRecordSpec[] = [
     "signin-reminder-shown",
     // A sign-in link merged this device with the account: the ID card opens on "Welcome back" after the reload, once.
     "cloud-arrival",
+    // The service signed this device out and the page reloaded: the card says why, once (app/cloud-runtime.ts).
+    "cloud-signed-out",
     // The phone pages' folder tabs (docs/design/pages/pages-plan.md): Home's lower folder, Personnel Files.
     "paper-fu-home-folder", "paper-fu-personnel-tab",
     // A level-up a match result owes its ceremony, played once the player leaves the result (app/deferred-ceremony.ts).
@@ -159,6 +175,18 @@ export function isExported(name: string) {
   const spec = recordSpec(name);
   if (spec) return EXPORTED.has(spec.policy);
   return recordSpec(name, "visit") === null; // a visit record written to the device by an older build stays behind
+}
+/**
+ * Records that belong to one player, kept per account on a shared browser (app/account-slots.ts): the career, every
+ * mode's progress and the account's own picture by policy, plus the records flagged `player` (the agent profile, the
+ * career's backup, matches in progress). Everything else is the device's and stays when the account changes: settings
+ * such as the theme, sound, layouts and speeds, the device's bookkeeping (stamps, the ledger source, the format
+ * number) and the sign-in tokens.
+ */
+const PLAYER_POLICIES: ReadonlySet<SavePolicy> = new Set(["career", "progress", "account"]);
+export function movesWithPlayer(name: string) {
+  const spec = recordSpec(name);
+  return Boolean(spec && !spec.family && (spec.player || PLAYER_POLICIES.has(spec.policy)));
 }
 /** Records that belong to the signed-in account: they leave the device when the account signs out. */
 export const ACCOUNT_ONLY_RECORDS = SAVE_RECORDS.filter((spec) => spec.policy === "account").map((spec) => spec.name);

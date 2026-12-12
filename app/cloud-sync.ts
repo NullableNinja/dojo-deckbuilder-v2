@@ -22,7 +22,7 @@ import { CLOUD_RECORD_NAME, CLOUD_SAVE_MAX_BYTES, cloudSaveProblem } from "./clo
 
 export type CloudSave = { format: "paper-fu-profile"; version: 1; savedAt: string; keys: Record<string, string>; stamps: SaveStamps };
 export type CloudRow = { save: CloudSave; revision: number; updatedAt: string };
-type StoreFailure = "conflict" | "rate-limited" | "too-large" | "offline" | "signed-out" | "refused" | "outdated";
+export type StoreFailure = "conflict" | "rate-limited" | "too-large" | "offline" | "signed-out" | "refused" | "outdated";
 /** `problem`: what was wrong, in plain words, when the site knows (app/cloud-save-rules.ts). */
 export type StoreResult = { ok: true; row: CloudRow } | { ok: false; reason: StoreFailure; problem?: string };
 
@@ -45,6 +45,19 @@ export function cloudSaveOf(records: Record<string, string>, stamps: SaveStamps,
   const keys = Object.fromEntries(Object.entries(records).filter(([name]) => travelsToCloud(name)));
   const kept = Object.fromEntries(Object.keys(keys).filter((name) => stamps[name]).map((name) => [name, stamps[name]]));
   return { format: "paper-fu-profile", version: 1, savedAt: now.toISOString(), keys, stamps: kept };
+}
+
+/** The save envelope's version this build writes and reads. */
+export const CLOUD_SAVE_VERSION = 1;
+
+/**
+ * A cloud row in a newer envelope than this build's: it is never overwritten here (this build may not understand it);
+ * the sync stops as "outdated" until the page is reloaded onto the newer build. An unreadable row of this version or
+ * an older one may still be replaced.
+ */
+export function isNewerCloudSave(value: unknown): boolean {
+  const save = value as { format?: unknown; version?: unknown } | null;
+  return Boolean(save) && typeof save === "object" && save!.format === "paper-fu-profile" && typeof save!.version === "number" && save!.version > CLOUD_SAVE_VERSION;
 }
 
 /** A cloud save is untrusted input too: the shape the database enforces, checked again on the way in. */
@@ -141,6 +154,7 @@ export async function syncOnce(backend: CloudBackend, device: SyncDevice, { atte
   for (let attempt = 0; attempt < attempts; attempt += 1) {
     let remote: Awaited<ReturnType<CloudBackend["load"]>>;
     try { remote = await backend.load(); } catch (error) { return { status: thrownFailure(error), applied: [...applied] }; }
+    if (remote && isNewerCloudSave(remote.save)) return { status: "outdated", applied: [...applied] };
     const remoteSave = remote && isCloudSave(remote.save) ? remote.save : null;
     const { records, stamps } = device.read();
     if (isNewerCareer(records[CAREER]) || isNewerCareer(remoteSave?.keys[CAREER])) return { status: "outdated", applied: [...applied] };
