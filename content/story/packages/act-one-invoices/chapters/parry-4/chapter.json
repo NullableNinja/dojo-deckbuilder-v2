@@ -6,7 +6,7 @@
   "location": "night-shift-reception-kiosk",
   "titleCard": null,
   "board": {
-    "topology": "hand",
+    "topology": "switchback",
     "file": "board.json"
   },
   "objective": {

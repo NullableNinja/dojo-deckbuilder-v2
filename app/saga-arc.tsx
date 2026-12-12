@@ -1,64 +1,91 @@
-// The arc and chapter picker (framework S1/S2 in their M1.5 form): the package's arcs as a strip of character covers,
-// the chosen arc's lead on stage with the Story loan badge, and its chapters with their state (won, now, playable,
-// planned) and the Gold Stars a first clear pays. What is playable is the data's (a chapter with a board); won and
-// current come from the save the host passes in.
+// The Saga spine and the arc screen (framework S1, S2; SM2-096, SM2-152, SM2-154): every arc of the package as a cover
+// in the Saga's order (the chosen one lit, a locked one a silhouette with its tease), then the chosen arc's lead on stage
+// with the Story loan badge, the Keepsake and kept card the next chapter starts with, and its chapters: won, now, open,
+// locked (the chapter before is not won yet) or planned, each with its boss and the Gold Stars a first clear pays.
+// What is open is the engine's (engine/story/saga.mjs sagaSpine); won and current come from the save.
 import { useId, useState } from "react";
 import { sagaChapterArt, sagaNames, sagaPortrait, sagaSprite } from "./saga-assets";
-import { arcChapters, sagaArcs, type RunEnv } from "./saga-view.ts";
+import { arcChapters, arcStars, type RunEnv } from "./saga-view.ts";
 
 export type SagaProgress = { won: string[]; current: string | null };
+/** An arc as the spine shows it (engine sagaSpine). */
+export type SpineArc = { id: string; open: boolean; complete: boolean; won: number; chapters: { id: string; won: boolean; playable: boolean; open: boolean }[] };
+/** What the arc screen reads from the Saga: the spine, each arc's Keepsake and kept card, and hand-off stamps by chapter. */
+export type SagaShelf = { spine: SpineArc[]; keepsake: (arcId: string) => { deskItem: string | null; card: string | null }; stamp: (chapterId: string) => string | null };
 
-export function SagaArcPicker({ env, progress, onPlay, initialArc }: { env: RunEnv; progress: SagaProgress; onPlay: (arcId: string, chapterId: string) => void; initialArc?: string }) {
-  const arcs = sagaArcs(env);
-  const [arcId, setArcId] = useState(initialArc ?? arcs[0]?.id);
-  const arc = arcs.find((entry) => entry.id === arcId) ?? arcs[0];
+type ChapterState = "won" | "now" | "open" | "locked" | "planned";
+const STATE_WORDS: Record<ChapterState, string> = { won: "Won", now: "Now", open: "Open", locked: "Locked", planned: "Planned" };
+
+export function SagaArcPicker({ env, progress, shelf, onPlay, initialArc }: { env: RunEnv; progress: SagaProgress; shelf: SagaShelf; onPlay: (arcId: string, chapterId: string) => void; initialArc?: string }) {
+  const spine = shelf.spine;
+  const lit = spine.find((entry) => entry.open && !entry.complete)?.id ?? spine.find((entry) => entry.open)?.id;
+  const [arcId, setArcId] = useState(initialArc ?? lit ?? spine[0]?.id);
+  const arc = env.pkg.arcs.get(arcId) ?? env.pkg.arcs.get(spine[0]?.id);
+  const spineArc = spine.find((entry) => entry.id === arc?.id);
+  const opens = new Map((spineArc?.chapters ?? []).map((chapter) => [chapter.id, chapter.open]));
   const chapters = arc ? arcChapters(env, arc.id, progress) : [];
-  const next = chapters.find((chapter) => chapter.current && chapter.playable) ?? chapters.find((chapter) => chapter.playable && !chapter.won) ?? chapters.find((chapter) => chapter.playable);
+  const stateOf = (chapter: (typeof chapters)[number]): ChapterState => (chapter.won ? "won" : chapter.current ? "now" : !chapter.playable ? "planned" : opens.get(chapter.id) ? "open" : "locked");
+  const playable = (chapter: (typeof chapters)[number]) => ["won", "now", "open"].includes(stateOf(chapter));
+  const next = chapters.find((chapter) => stateOf(chapter) === "now") ?? chapters.find((chapter) => stateOf(chapter) === "open") ?? chapters.find(playable);
   const [picked, setPicked] = useState<string | null>(null);
-  const chosen = chapters.find((chapter) => chapter.id === picked && chapter.playable) ?? next;
+  const chosen = chapters.find((chapter) => chapter.id === picked && playable(chapter)) ?? next;
   const lead = arc ? sagaSprite(arc.protagonistId, "ready-stance") : null;
-  const stars = (arc?.rewards?.onComplete ?? []).filter((reward: { kind: string }) => reward.kind === "forgeMaterial").reduce((sum: number, reward: { amount?: number }) => sum + (reward.amount ?? 0), 0);
+  const stars = arc ? arcStars(arc) : 0;
+  const unwritten = chapters.filter((chapter) => !chapter.playable).length;
+  const kept = arc ? shelf.keepsake(arc.id) : { deskItem: null, card: null };
   const listId = useId();
   if (!arc) return <section className="saga-arcs"><p>No story package is installed.</p></section>;
+  const locked = !spineArc?.open;
+  const opener = locked ? env.pkg.arcs.get(arc.opensAfter?.arcComplete ?? "") : null;
   return <section className="saga-arcs" aria-labelledby={`${listId}-title`}>
     <header className="saga-arcs-head">
       <span className="saga-eyebrow">The Saga · {env.pkg.title}</span>
       <div className="saga-covers" role="tablist" aria-label="Arcs">
-        {arcs.map((entry) => <button key={entry.id} type="button" role="tab" aria-selected={entry.id === arc.id} className="saga-cover" onClick={() => { setArcId(entry.id); setPicked(null); }}>
-          {sagaPortrait(entry.protagonistId) ? <img src={sagaPortrait(entry.protagonistId)} alt="" decoding="async" /> : <span className="saga-silhouette" aria-hidden="true" />}
-          <b>{sagaNames.fighter(entry.protagonistId)}</b>
-        </button>)}
+        {spine.map((entry) => {
+          const cover = env.pkg.arcs.get(entry.id);
+          const portrait = entry.open ? sagaPortrait(cover?.protagonistId) : undefined;
+          return <button key={entry.id} type="button" role="tab" aria-selected={entry.id === arc.id} className={`saga-cover${entry.open ? "" : " is-locked"}${entry.complete ? " is-complete" : ""}`} onClick={() => { setArcId(entry.id); setPicked(null); }}
+            aria-label={`${entry.open ? sagaNames.fighter(cover?.protagonistId) : "Locked arc"}: ${entry.won} of ${entry.chapters.length} chapters won${entry.complete ? ", complete" : ""}`}>
+            {portrait ? <img src={portrait} alt="" decoding="async" /> : <span className="saga-silhouette" aria-hidden="true" />}
+            <b>{entry.open ? sagaNames.fighter(cover?.protagonistId) : "Locked"}</b>
+            <small>{entry.won}/{entry.chapters.length} ★</small>
+          </button>;
+        })}
       </div>
     </header>
-    <div className="saga-lead">
-      {lead?.url ? <img src={lead.url} alt="" decoding="async" /> : <span className="saga-silhouette" aria-hidden="true" />}
+    <div className={`saga-lead${locked ? " is-locked" : ""}`}>
+      {!locked && lead?.url ? <img src={lead.url} alt="" decoding="async" /> : <span className="saga-silhouette" aria-hidden="true" />}
       <div>
         <h1 id={`${listId}-title`}>{arc.title}</h1>
         {arc.tease && <p>{arc.tease}</p>}
-        <p className="saga-note"><span className="saga-loan">Story loan</span> You play {lead?.name} in this arc.</p>
+        {locked ? <p className="saga-note">Opens when {opener ? `${sagaNames.fighter(opener.protagonistId)}'s arc` : "an earlier arc"} is complete.</p>
+          : <p className="saga-note"><span className="saga-loan">Story loan</span> You play {lead?.name} in this arc.</p>}
+        {!locked && (kept.deskItem || kept.card) && <p className="saga-note saga-kept">Carried in: {[kept.deskItem ? `Keepsake ${env.pkg.deskItems.get(kept.deskItem)?.name ?? kept.deskItem}` : "", kept.card ? `card ${sagaNames.card(kept.card)}` : ""].filter(Boolean).join(" · ")}</p>}
       </div>
     </div>
     <ol className="saga-chapters" aria-label="Chapters">
       {chapters.map((chapter) => {
         const art = sagaChapterArt(env.pkg.chapters.get(chapter.id)?.titleCard);
-        const state = chapter.won ? "Won" : chapter.current ? "Now" : chapter.playable ? "Open" : "Planned";
+        const state = stateOf(chapter);
+        const stamp = shelf.stamp(chapter.id);
         return <li key={chapter.id}>
-          <button type="button" className={`saga-chapter is-${state.toLowerCase()}${chosen?.id === chapter.id ? " is-picked" : ""}`} disabled={!chapter.playable} aria-pressed={chosen?.id === chapter.id} onClick={() => setPicked(chapter.id)}>
+          <button type="button" className={`saga-chapter is-${state}${chosen?.id === chapter.id ? " is-picked" : ""}`} disabled={!playable(chapter)} aria-pressed={chosen?.id === chapter.id} onClick={() => setPicked(chapter.id)}>
             {art ? <img src={art} alt="" decoding="async" loading="lazy" /> : <span className="saga-chapter-art" aria-hidden="true">{chapter.number}</span>}
             <span className="saga-chapter-text">
-              <small>Chapter {chapter.number}</small>
+              <small>Chapter {chapter.number}{stamp ? <> · <em className="saga-stamp-word">{stamp}</em></> : null}</small>
               <b>{chapter.title}</b>
               <span>{chapter.bossId ? `Boss: ${sagaNames.fighter(chapter.bossId)}` : "Boss to come"}{chapter.goldStars ? ` · ${chapter.goldStars} Gold Star${chapter.goldStars === 1 ? "" : "s"}` : ""}</span>
             </span>
-            <em className={`saga-chapter-state is-${state.toLowerCase()}`}>{state}</em>
+            <em className={`saga-chapter-state is-${state}`}>{STATE_WORDS[state]}</em>
           </button>
         </li>;
       })}
     </ol>
-    {stars > 0 && <p className="saga-note">Finishing the arc pays {stars} Gold Stars for {lead?.name}, once.</p>}
+    {stars > 0 && <p className="saga-note saga-arc-pays">{spineArc?.complete ? `Arc complete: ${stars} Gold Stars paid to ${lead?.name}.`
+      : `${unwritten ? `${unwritten} of these chapters ${unwritten === 1 ? "is" : "are"} still being written. ` : ""}Finishing the arc pays ${stars} Gold Stars for ${lead?.name}, once.`}</p>}
     <div className="saga-sheet-actions is-docked">
-      <button type="button" className="saga-primary" disabled={!chosen} onClick={() => chosen && onPlay(arc.id, chosen.id)}>{chosen ? `${chosen.current ? "Continue" : chosen.won ? "Replay" : "Play"} chapter ${chosen.number}` : "No chapter is playable yet"}</button>
-      {chosen && progress.current && !chosen.current && <p className="saga-note is-on-ink">This starts a new run and closes the one in progress.</p>}
+      <button type="button" className="saga-primary" disabled={!chosen || locked} onClick={() => chosen && onPlay(arc.id, chosen.id)}>{locked ? "Locked" : chosen ? `${chosen.current ? "Continue" : chosen.won ? "Replay" : "Play"} chapter ${chosen.number}` : "No chapter is playable yet"}</button>
+      {chosen && !locked && progress.current && !chosen.current && <p className="saga-note is-on-ink">This starts a new run and closes the one in progress.</p>}
     </div>
   </section>;
 }

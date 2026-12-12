@@ -69,9 +69,12 @@
     },
     {
       "id": "t09",
-      "kind": "event",
+      "kind": "shortcut",
       "x": 12,
-      "y": 10.5
+      "y": 10.5,
+      "exit": "t14",
+      "cost": 3,
+      "label": "Pneumatic tube"
     },
     {
       "id": "t10",

@@ -119,7 +119,9 @@ test("the Story Mode v2 screens never read the player's collection (a save with 
   const files = readdirSync("app").filter((name) => name.startsWith("saga-") && /\.(ts|tsx)$/.test(name));
   for (const name of files) {
     const text = readFileSync(`app/${name}`, "utf8");
-    assert.doesNotMatch(text, /from "\.\/(collection|fighter-roster|living-dojo|career|personnel)[^"]*"|ownedFighters|readCollection/, `${name} reads the collection`);
+    assert.doesNotMatch(text, /from "\.\/(collection|fighter-roster|career|personnel)[^"]*"|ownedFighters|readCollection/, `${name} reads the collection`);
+    // A won chapter files its Living Dojo chapter (SM2-146): a write, never a read of what the player owns.
+    for (const [, names] of text.matchAll(/import \{([^}]*)\} from "\.\/living-dojo"/g)) assert.deepEqual(names.split(",").map((part) => part.trim()).filter(Boolean), ["recordChapterWin"], `${name} reads the Living Dojo`);
   }
 });
 

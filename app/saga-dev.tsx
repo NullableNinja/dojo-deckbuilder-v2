@@ -6,6 +6,7 @@ import { StrictMode, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { simBout } from "../engine/story/sim.mjs";
 import { replay, createChapterRun } from "../engine/story/chapter-run.mjs";
+import { emptySaga, sagaSpine } from "../engine/story/saga.mjs";
 import { sagaEnv } from "./saga-package";
 import { SagaArcPicker } from "./saga-arc";
 import { SagaChapterPlay } from "./saga-play";
@@ -27,7 +28,7 @@ function Harness() {
   const env = sagaEnv();
   const [run, setRun] = useState<Saved | null>(read);
   const still = params.get("still") === "1" || matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!run) return <SagaArcPicker env={env} progress={{ won: [], current: null }} onPlay={(arcId, chapterId) => { const next = { arcId, chapterId, seed: Number(params.get("seed")) || 7, actions: [] }; write(next); setRun(next); }} />;
+  if (!run) return <SagaArcPicker env={env} progress={{ won: [], current: null }} shelf={{ spine: sagaSpine(env.pkg, emptySaga(env.pkg)), keepsake: () => ({ deskItem: null, card: null }), stamp: () => null }} onPlay={(arcId, chapterId) => { const next = { arcId, chapterId, seed: Number(params.get("seed")) || 7, actions: [] }; write(next); setRun(next); }} />;
   return <SagaChapterPlay env={env} arcId={run.arcId} chapterId={run.chapterId} seed={run.seed} actions={run.actions} still={still}
     onChange={(actions) => write({ ...run, actions })}
     onBout={(_bout, how, file) => {

@@ -3,7 +3,7 @@
 // is animated (the throw tumbles, the peg hops space by space, the space is revealed) in under 1.2 s, and at once under
 // reduced motion. The host owns the save (onChange gets the action log; framework §8.3 saves seed + actions) and the
 // bouts (onBout launches the engine's boutSetup as the protagonist and files the result back).
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createChapterRun, describe, replay, step } from "../engine/story/chapter-run.mjs";
 import { SagaBoard, type BoardLight } from "./saga-board";
 import { SagaDice } from "./saga-dice";
@@ -12,7 +12,11 @@ import { SagaStage, type ScenePick } from "./saga-stage";
 import { SagaStrip } from "./saga-strip";
 import { SagaReceipt } from "./saga-receipt";
 import { sagaBackdrop, sagaNames, sagaPlaceName } from "./saga-assets";
-import { ROLL_MS, decisionOf, logNotes, spaceName, travelOf, travelTimes, type LogEntry, type RunAction, type RunEnv, type RunState } from "./saga-view.ts";
+import { ROLL_MS, boutPay, decisionOf, goldStarsOf, levelUpPreviews, logNotes, spaceName, travelOf, travelTimes, type Decision, type LogEntry, type Option, type RunAction, type RunEnv, type RunState } from "./saga-view.ts";
+import { GambleWheel, type WheelDraw } from "./saga-wheel";
+import { quickFileBout, useOddsList } from "./saga-odds";
+import { oddsChange } from "../engine/story/odds.mjs";
+import { sagaPrinting, sagaTable } from "./saga-launch";
 import "./saga.css";
 
 export type BoutResult = { won: boolean; hpAfter: number; how?: "hand" | "watched" | "quick" | "sim" };
@@ -36,6 +40,12 @@ export type SagaPlayProps = {
   nextLabel?: string;
   /** The Gold Stars the Saga granted when it filed the finished run (null until it is filed). */
   granted?: number | null;
+  /** Whether filing a lost run added a Gold Star shard (null until it is filed). */
+  shardFiled?: boolean | null;
+  /** Shown on the receipt under the paper (the Keepsake pick after a won chapter). */
+  receiptExtra?: ReactNode;
+  /** The hand-off stamp this chapter was opened with ("Crossed Paths"): the intro scene's title. */
+  stamp?: string | null;
   /** The bout waiting now is still on the mat, mid-fight: the bout card offers to go back to it. */
   boutOnMat?: boolean;
   onResumeBout?: () => void;
@@ -43,7 +53,7 @@ export type SagaPlayProps = {
 
 type Anim = { from: string; path: string[]; at: number; tumbling: boolean } | null;
 
-export function SagaChapterPlay({ env, arcId, chapterId, seed, actions: savedActions = [], carry, still, onChange, onBout, onExit, onNext, nextLabel, granted = null, boutOnMat = false, onResumeBout }: SagaPlayProps) {
+export function SagaChapterPlay({ env, arcId, chapterId, seed, actions: savedActions = [], carry, still, onChange, onBout, onExit, onNext, nextLabel, granted = null, shardFiled = null, receiptExtra, stamp = null, boutOnMat = false, onResumeBout }: SagaPlayProps) {
   const start = useMemo(() => createChapterRun(env, { arcId, chapterId, seed, carry }), [env, arcId, chapterId, seed]); // eslint-disable-line react-hooks/exhaustive-deps
   const [run, setRun] = useState<{ state: RunState; actions: RunAction[] }>(() => {
     try { return { state: replay(env, start, savedActions), actions: [...savedActions] }; } catch { return { state: start, actions: [] }; }
@@ -53,8 +63,12 @@ export function SagaChapterPlay({ env, arcId, chapterId, seed, actions: savedAct
   const [focusKeep, setFocusKeep] = useState<number | null>(null);
   const [info, setInfo] = useState<string | null>(null);
   const [menu, setMenu] = useState(false);
+  const [wheel, setWheel] = useState<WheelDraw | null>(null);
+  const [quickBusy, setQuickBusy] = useState(false);
   const timers = useRef<number[]>([]);
   useEffect(() => () => timers.current.forEach((timer) => window.clearTimeout(timer)), []);
+  // A chapter opens at the top of the page, never at the scroll the last receipt or arc screen left behind.
+  useEffect(() => { window.scrollTo(0, 0); }, []);
 
   const described = useMemo(() => describe(env, run.state), [env, run.state]);
   const decision = useMemo(() => decisionOf(env, run.state), [env, run.state]);
@@ -73,6 +87,8 @@ export function SagaChapterPlay({ env, arcId, chapterId, seed, actions: savedAct
     setRun({ state: result.state, actions });
     onChange?.(actions, result.state);
     setNotes(logNotes(result.log));
+    const drawn = result.log.find((entry) => entry.kind === "gamble");
+    if (drawn && Array.isArray(drawn.shares)) setWheel({ label: String(drawn.label), index: Number(drawn.index), shares: drawn.shares as WheelDraw["shares"] });
     setFocusKeep(null);
     setInfo(null);
     animate(from, result.log);
@@ -104,11 +120,20 @@ export function SagaChapterPlay({ env, arcId, chapterId, seed, actions: savedAct
 
   if (decision.kind === "over" && !busy) {
     return <main className={`saga-screen is-receipt${still ? " is-still" : ""}`}>
-      <SagaReceipt env={env} state={run.state} granted={granted} nextLabel={nextLabel ?? "Back to the chapters"} onNext={onNext ?? onExit} onBoard={onNext ? onExit : undefined} />
+      <SagaReceipt env={env} state={run.state} granted={granted} shardFiled={shardFiled} nextLabel={nextLabel ?? "Back to the chapters"} onNext={onNext ?? onExit} onBoard={onNext ? onExit : undefined} extra={receiptExtra} />
     </main>;
   }
 
-  const sceneTitle = decision.kind === "scene" ? (decision.vs ? "Before the bell" : decision.halt ? "Story stop" : "Scene") : "";
+  const sceneTitle = decision.kind === "scene" ? (decision.intro ? stamp ?? "A new lead" : decision.vs ? "Before the bell" : decision.halt ? "Story stop" : "Scene") : "";
+  const quickFile = (odds: { win: number }) => {
+    if (decision.kind !== "bout" || quickBusy) return;
+    setQuickBusy(true);
+    quickFileBout(decision.bout, sagaTable())
+      .then((result) => act({ type: "boutResult", how: "quick", won: result.won, hpAfter: result.hpAfter, odds: odds.win }))
+      .catch(() => setNotes(["Quick-file could not run here: fight it or watch it"]))
+      .finally(() => setQuickBusy(false));
+  };
+  const sheetsOpen = !busy && !menu && !wheel;
   return <main className={`saga-screen${still ? " is-still" : ""}`}>
     <SagaStrip chapterLabel={`Ch ${chapterNumber} · ${chapter?.title ?? chapterId}`} strip={{ ...described.strip, curses: curseLabels }} objective={described.objective} gate={described.gate} loan={sagaNames.fighter(run.state.protagonistId)} onMenu={() => setMenu(true)} />
     <div className="saga-board-wrap">
@@ -120,15 +145,17 @@ export function SagaChapterPlay({ env, arcId, chapterId, seed, actions: savedAct
       {(decision.kind === "roll" || decision.kind === "keep") ? <SagaDice decision={decision} pocket={described.strip.pocket} dieName={dieName} trayName={trayName} space={spaceOf} tumbling={Boolean(anim?.tumbling)} busy={busy && !anim?.tumbling} onAct={act} onFocusKeep={setFocusKeep} />
         : <p className="saga-dock-wait">{busy ? "Moving…" : decision.kind === "bout" ? "A bout is waiting." : "Your decision is open."}</p>}
     </footer>
-    {!busy && !menu && decision.kind === "choice" && <ChoiceSheet key={run.actions.length} decision={decision} onChoose={(option) => act({ type: "choose", option })} />}
-    {!busy && !menu && decision.kind === "levelUp" && <LevelUpSheet key={run.actions.length} decision={decision} onChoose={(option) => act({ type: "choose", option })} />}
-    {!busy && !menu && decision.kind === "branch" && <BranchSheet key={run.actions.length} decision={decision} space={spaceOf} onPick={(to) => act({ type: "branch", to })} />}
-    {!busy && !menu && decision.kind === "bout" && <BoutSheet key={run.actions.length} decision={decision} scene={boutScene(env, chapterId, decision.bout?.scene)}
+    {sheetsOpen && decision.kind === "choice" && <ChoiceSheet key={run.actions.length} decision={decision} onChoose={(option) => act({ type: "choose", option })} />}
+    {sheetsOpen && decision.kind === "levelUp" && <LevelUpWithOdds key={run.actions.length} env={env} state={run.state} decision={decision} onChoose={(option) => act({ type: "choose", option })} />}
+    {sheetsOpen && decision.kind === "branch" && <BranchSheet key={run.actions.length} decision={decision} space={spaceOf} onPick={(to) => act({ type: "branch", to })} />}
+    {sheetsOpen && decision.kind === "bout" && <BoutSheet key={run.actions.length} decision={decision} scene={boutScene(env, chapterId, decision.bout?.scene)}
+      pay={boutPay(decision.bout, goldStarsOf(chapter))} printing={sagaPrinting()} quickBusy={quickBusy} onQuick={quickFile}
       onResume={boutOnMat ? onResumeBout : undefined}
       onFight={() => onBout(decision.bout, "hand", (result) => act({ type: "boutResult", how: "hand", ...result }))}
       onWatch={() => onBout(decision.bout, "watched", (result) => act({ type: "boutResult", how: "watched", ...result }))} />}
-    {!busy && !menu && decision.kind === "scene" && <SagaStage key={run.actions.length} env={env} state={run.state} sceneId={decision.scene} still={still} title={sceneTitle}
+    {sheetsOpen && decision.kind === "scene" && <SagaStage key={run.actions.length} env={env} state={run.state} sceneId={decision.scene} still={still} title={sceneTitle}
       onDone={(picks: ScenePick[]) => act({ type: "sceneDone", picks })} />}
+    {wheel && !busy && <GambleWheel draw={wheel} still={still} onDone={() => setWheel(null)} />}
     {menu && <MenuSheet chapterTitle={chapter?.title ?? chapterId} onResume={() => setMenu(false)} onExit={onExit} />}
   </main>;
 }
@@ -139,4 +166,19 @@ function boutScene(env: RunEnv, chapterId: string, sceneId: string | null | unde
   const scene = sceneId ? chapter?.script?.scenes?.[sceneId] : null;
   const place = scene?.backdrop ?? chapter?.location ?? null;
   return { art: sagaBackdrop(place), place: place ? sagaPlaceName(place) : chapter?.title ?? "" };
+}
+
+/**
+ * The level-up with each pick's boss-odds change (framework S7, SM2-235): the engine deals the boss as it stands and as
+ * it would stand after each pick; the odds worker measures them; the sheet prints "boss 48% → 55%".
+ */
+function LevelUpWithOdds({ env, state, decision, onChoose }: { env: RunEnv; state: RunState; decision: Extract<Decision, { kind: "levelUp" }>; onChoose: (index: number) => void }) {
+  const previews = useMemo(() => levelUpPreviews(env, state, decision.options), [env, state, decision.options]);
+  const { odds: [before, ...after] } = useOddsList([previews.before, ...previews.after], sagaTable());
+  const odds = (option: Option) => {
+    const at = decision.options.findIndex((entry) => entry.option === option);
+    if (at < 0 || !previews.after[at]) return null;
+    return oddsChange(before, after[at]) ?? "boss odds: measuring…";
+  };
+  return <LevelUpSheet decision={decision} odds={odds} onChoose={onChoose} />;
 }
