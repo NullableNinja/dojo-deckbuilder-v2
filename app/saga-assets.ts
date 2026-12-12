@@ -3,14 +3,16 @@
 // Cards are the Second Printing's, the printing Story Mode deals (app/saga-package.ts sagaCatalog): it reuses catalog
 // IDs for different cards, so a card is always looked up in that printing's game data, never in app/data/cards.json.
 // Fighters are the same in both.
-import { EngineSession } from "./engine-session";
+import sagaCardIndex from "virtual:saga-cards";
 import { artistUrl, fighterIllustrationUrl, type ArtCard } from "./card-art";
 import { resolveSprite, type PoseId, type ResolvedSprite } from "./fighter-sprites";
 import type { Names } from "./saga-view.ts";
 
 type CatalogCard = ArtCard & { cardType?: string; subtype?: string | null; fpCost?: number | null; focusValue?: number | null; zone?: string | null; timing?: string | null; rulesText?: string | null; flavorText?: string | null; stats?: Record<string, unknown> | null };
-/** Story Mode's cards by catalog ID: the Second Printing game data its bouts are dealt from (fighters included). */
-const cards = () => (EngineSession.secondPrintingData() as { byId: Map<string, CatalogCard> }).byId;
+/** Story Mode's cards by catalog ID: the faces of the Second Printing game data its bouts are dealt from (fighters
+ * included), built at build time (vite.config.ts) so the board does not download the rules runtime. */
+let byId: Map<string, CatalogCard> | null = null;
+const cards = () => (byId ??= new Map((sagaCardIndex.cards as CatalogCard[]).map((card) => [card.catalogId, card])));
 const BACKDROPS = import.meta.glob<string>("./assets/locations/backdrops/*.webp", { eager: true, query: "?url&no-inline", import: "default" });
 const CHAPTER_ART = import.meta.glob<string>("./assets/story/campaigns/*/*.webp", { eager: true, query: "?url&no-inline", import: "default" });
 

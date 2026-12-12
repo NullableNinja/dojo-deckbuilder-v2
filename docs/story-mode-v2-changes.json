@@ -4,7 +4,7 @@
   "plan": "docs/story-mode-v2-framework.md",
   "supersedes": "version 1 (Dec 7, docs/story-mode-v2-plan.md, milestones M1a-M4)",
   "status": [
-    "Dec 12, story-v2-m3: Story route budgets run in npm run build next to Home's (board ≤ 300 KB JS gzip on top of the shell, Ringside ≤ 460, Arc Ledger ≤ 32; no rules runtime on the board). Hand back replays the watched bout's own policy and Ringside resumes at 'Handed back, round N'.",
+    "Dec 12, story-v2-m3: Story route budgets run in npm run build next to Home's (board ≤ 240 KB JS gzip on top of the shell, Ringside ≤ 575, Arc Ledger ≤ 32; no card database or rules runtime on the board, which reads card faces built at build time). Hand back replays the watched bout's own policy and Ringside resumes at 'Handed back, round N'.",
     "Dec 12, later: Take over: a watched Story bout continues on the real mat from the beat on screen, with the turns before it filed as Auto's so the pay is in proportion; the mat's Auto hands it back. Ringside nudges you at the big moments. Replays pay half then no Merit (decision 301). The Highlight Binder on the Arc Ledger keeps up to ten Story bouts to watch again in Instant Replay. Hand back to Ringside resumes the reel ('Handed back, round N') under the watched bout's own policy.",
     "Dec 12, story-v2-m3 (M4 under way): Auto-roll and Auto-steer play the board until something matters (Stop is one tap), Fast animations halves every Story duration, paper Foley and a guarded landing haptic on the board, 'Next on the docket' on the receipt and on Home's Story card (a run in progress is one tap from the die), and Ringside speeds Step/1x/2x/4x/Skip remembered per bout kind. The Night Shift: one board a day, the same for everyone, played beside the arc run (parked, never overwritten), with an archive and no streak. Next: Take over and Hand back, the Highlight Binder.",
     "Dec 12, story-v2-m3: the rest of M3's tools. World Changes add pre-bout banter (banter.add). Writers can deliver script.md (npm run story:script; story:check keeps it in step with script.json). Laps change the board: at least 3 spaces each new lap with 'New' tabs, including an optional Carbon challenge that never costs the run. Dice are build pieces: Third and Loaded dice join Slow, Sprint and the wheel, with a face picker and a dominance check in story:check. A dev-only spot picker places spaces on delivered board art. The Arc Ledger (#campaigns/story/ledger) shows every act, arc and chapter with Gold Stars paid and the best run.",
@@ -55,7 +55,7 @@
       "verify": "npm run check:story-budget (fails if the map's import closure contains the mat chunk); measure:story per-file list",
       "scorecard": [],
       "status": "partial",
-      "statusNote": "npm run build now checks Story's routes (scripts/check-bundle-budget.mjs STORY_ROUTES): the board may not carry the rules runtime, the effects or the rulebook. Left: the shared chunk Vite names playtest-* is in the Home shell, so it is downloaded before any page; moving it is the app-wide bundle split."
+      "statusNote": "npm run build checks Story's routes (scripts/check-bundle-budget.mjs STORY_ROUTES): the board may not carry a card database, the rules runtime, the effects or the rulebook. It reads card faces built at build time (vite.config.ts virtual:saga-cards). Left: the shared chunk Vite names playtest-* is in the Home shell, so it is downloaded before any page; moving it is the app-wide bundle split."
     },
     {
       "id": "SM2-002",
@@ -71,7 +71,7 @@
       "verify": "npm run measure:story, row \"JS, gzip\"; check:story-budget gzip ceiling",
       "scorecard": [],
       "status": "partial",
-      "statusNote": "Enforced in npm run build: the board adds at most 300 KB gzip on top of the shell (284.3 KB today), Ringside 460 KB on top of the board (434.7), the Arc Ledger 32 KB (27.5). Left: shell plus board is 527 KB cold; the ≤ 300 KB total needs the app-wide bundle split (the shell is 243 KB and the board reads the card list, SM2-210)."
+      "statusNote": "Enforced in npm run build: the board adds at most 240 KB gzip on top of the shell (218.2 KB today, from 284.3 before the build-time card index), Ringside 575 KB on top of the board (547.0: the whole engine data), the Arc Ledger 32 KB (27.5). Left: shell plus board is 461 KB cold; ≤ 300 KB in total needs the app-wide bundle split (the shell is 243 KB)."
     },
     {
       "id": "SM2-003",
@@ -103,7 +103,7 @@
       "verify": "npm run measure:story, row \"Requests to the board\"",
       "scorecard": [],
       "status": "partial",
-      "statusNote": "The build check lists the board's files (18 JS on top of the shell's 19). Left: merging them down to 22 requests waits for the app-wide bundle split."
+      "statusNote": "The build check lists the board's files (17 JS on top of the shell's 19). Left: merging them down to 22 requests waits for the app-wide bundle split."
     },
     {
       "id": "SM2-005",

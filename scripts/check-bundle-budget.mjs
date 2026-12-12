@@ -25,13 +25,13 @@ export const BUDGETS = {
 /**
  * Story Mode's routes, each loaded lazily on top of the shell (docs/story-mode-v2-plan.md, M4). A route is the static
  * closure of its lazy entry chunk, minus the shell and minus the routes listed in `after` (already downloaded on the
- * way in). `forbid` names the FORBIDDEN databases a route must not carry: the board paints without the rules runtime,
- * the structured effects or the rulebook (those wait for a bout). It still reads the card list for its fighters' decks
- * (SM2-210 keeps that printing; moving it out of the board is the bundle split's job, not this check's).
+ * way in). `forbid` names the FORBIDDEN databases a route must not carry: the board paints from the card faces built
+ * at build time (vite.config.ts `virtual:saga-cards`), without a card database, the rules runtime, the structured
+ * effects or the rulebook. Ringside plays the bout, so it carries all of them.
  */
 export const STORY_ROUTES = [
-  { name: "Story board", entry: "saga-home", after: [], jsGzip: 300 * 1024, cssGzip: 40 * 1024, forbid: ["triggerLabel", "resolver", "meaning"] },
-  { name: "Story Ringside", entry: "saga-watch", after: ["saga-home"], jsGzip: 460 * 1024, cssGzip: 20 * 1024, forbid: [] },
+  { name: "Story board", entry: "saga-home", after: [], jsGzip: 240 * 1024, cssGzip: 40 * 1024, forbid: ["sourceRulesVersion", "triggerLabel", "resolver", "meaning"] },
+  { name: "Story Ringside", entry: "saga-watch", after: ["saga-home"], jsGzip: 575 * 1024, cssGzip: 20 * 1024, forbid: [] },
   { name: "Story Arc Ledger", entry: "saga-ledger", after: ["saga-home"], jsGzip: 32 * 1024, cssGzip: 10 * 1024, forbid: ["sourceRulesVersion", "triggerLabel", "resolver", "meaning"] },
 ];
 

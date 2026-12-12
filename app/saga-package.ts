@@ -2,8 +2,7 @@
 // package folder under content/story/packages into the raw shape engine/story/package.mjs indexes, and the card
 // catalog a chapter run deals from. No rules here: the engine reads the package; this only gathers its JSON files.
 import { indexPackage } from "../engine/story/package.mjs";
-import { storyCatalog } from "../engine/story/catalog.mjs";
-import { EngineSession } from "./engine-session";
+import sagaCardIndex from "virtual:saga-cards";
 
 type Json = Record<string, unknown>;
 const FILES = import.meta.glob<Json | Json[]>("../content/story/packages/*/**/*.json", { eager: true, import: "default" });
@@ -59,9 +58,9 @@ export function loadSagaRaw(id: string) {
 /**
  * The catalog a chapter run deals from, read by data rule (engine/story/catalog.mjs) from the Second Printing game data
  * its bouts are played with: the fixed starter deck, the Market and the Market's Equipment. The same as
- * scripts/story-package-fs.mjs loadCatalog.
+ * scripts/story-package-fs.mjs loadCatalog, computed at build time (vite.config.ts `virtual:saga-cards`).
  */
-export const sagaCatalog = (): SagaEnv["catalog"] => storyCatalog(EngineSession.secondPrintingData());
+export const sagaCatalog = (): SagaEnv["catalog"] => sagaCardIndex.catalog;
 
 const loaded = new Map<string, SagaEnv>();
 
