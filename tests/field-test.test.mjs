@@ -42,12 +42,12 @@ test("boons carry: cards added and shredded, Max HP, Focus and Equipment reach t
   take("vitamins");
   take("pep-talk");
   take("gear-up", "DDB-WPN-CORE-001");
-  assert.equal(run.maxHp, 28);
+  assert.equal(run.maxHp, 31);
   run = { ...run, stop: 0, hp: 20 };
   const setup = boutSetup(run);
   const session = new EngineSession({ mode: "quick-duel", seed: setup.seed, fighters: [setup.fighterId, setup.opponentId], humanSeats: [0], rulesVersion: "test", difficulty: setup.difficulty, position: setup.position, table: { cardPool: null } });
   const me = session.game.players[0];
-  assert.equal(me.maxHp, 28);
+  assert.equal(me.maxHp, 31);
   assert.equal(me.hp, 20);
   assert.equal(me.focus, 1);
   assert.ok(me.equipment.some((card) => card.catalogId === "DDB-WPN-CORE-001"));
@@ -63,11 +63,11 @@ test("a bout is filed once: a win heals a little and moves on, a loss ends the r
   assert.equal(currentStop(run).kind, "bout");
   const won = recordBout(run, { stop: 0, won: true, hpAfter: 11, opponentId: "x", auto: true });
   assert.equal(won.stop, 1);
-  assert.equal(won.hp, 18, "half of the 14 HP lost comes back");
+  assert.equal(won.hp, 20, "half of the 17 HP lost comes back (rounded up)");
   assert.equal(recordBout(won, { stop: 0, won: false, hpAfter: 0, opponentId: "x", auto: true }), won, "the same bout is never filed twice");
   const spared = recordBout(run, { stop: 0, won: false, hpAfter: 0, opponentId: "x", auto: false, attempt: 0 });
   assert.equal(spared.status, "active", "the Spare Uniform: the first knockout is not the end");
-  assert.deepEqual([spared.stop, spared.spares, spared.hp], [0, 0, 13], "same bout again, at half HP");
+  assert.deepEqual([spared.stop, spared.spares, spared.hp], [0, 0, 14], "same bout again, at half HP");
   assert.equal(recordBout(spared, { stop: 0, won: false, hpAfter: 0, opponentId: "x", auto: false, attempt: 0 }), spared, "the same attempt is never filed twice");
   assert.notEqual(boutSetup(spared).seed, boutSetup(run).seed, "a retry is a fresh shuffle");
   const lost = recordBout(spared, { stop: 0, won: false, hpAfter: 0, opponentId: "x", auto: false, attempt: 1 });
@@ -79,7 +79,7 @@ test("the infirmary heals; passing the last stop wins the run", () => {
   const healed = passStop({ ...newRun(FIGHTER, 3), stop: infirmary, hp: 5 });
   assert.equal(healed.hp, 17);
   const floorEnd = STOPS.findIndex((stop, index) => STOPS[index + 1] && STOPS[index + 1].floor !== stop.floor);
-  assert.equal(recordBout({ ...newRun(FIGHTER, 3), stop: floorEnd, hp: 9 }, { stop: floorEnd, won: true, hpAfter: 3, opponentId: "x", auto: true }).hp, 25, "a new floor starts at full HP");
+  assert.equal(recordBout({ ...newRun(FIGHTER, 3), stop: floorEnd, hp: 9 }, { stop: floorEnd, won: true, hpAfter: 3, opponentId: "x", auto: true }).hp, 28, "a new floor starts at full HP");
   const last = recordBout({ ...newRun(FIGHTER, 3), stop: STOPS.length - 1 }, { stop: STOPS.length - 1, won: true, hpAfter: 3, opponentId: "x", auto: true });
   assert.equal(last.status, "won");
 });
