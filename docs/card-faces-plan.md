@@ -1,12 +1,12 @@
 # Card faces: the shape language becomes the standard card
 
-Status: built (steps 1 to 5 and 7), Dec 11. Step 6 (engine "why not" query) waits on the owner; step 8 waits on ChatGPT's art. Presentation only. No card data, names, rules text, numbers, art or game rules change.
+Status: built (steps 1 to 7), Dec 11 to 12. Step 6 (the engine's "why not" query) was approved by the owner on Dec 12 and is built; step 8 waits on ChatGPT's art. The unlock levels stay as built: Case File at Level 2, Two Faces at Level 6. Presentation only. No card data, names, rules text, numbers, art or game rules change.
 
 ### Build notes (what shipped, and where it differs from the plan below)
 
 - **Files.** `app/card-frame.ts` (families, placeholder badge and icon masks), `app/card-face-model.ts` (key number and word, zone word, series, summary, `faceSpeech`), `app/card-summary.ts`, `app/why-chip.ts`, `app/card-programs.ts` (effect programs loaded once on demand), `app/card-style-rules.ts` (faces, prints, migration) and `app/card-style.ts` (store and hooks). Faces: `app/card-face.tsx` (dispatcher), `card-face-standard.tsx/.css`, `card-face-case-file.tsx` (today's markup, CSS unchanged in `card-face.css`), `card-face-two-faces.tsx/.css`, shared parts in `card-face-parts.tsx`. Phone hand card: `app/phone-hand-card.tsx`. Tests: `tests/card-faces.test.mjs`.
 - **Dark Defense** is the hybrid's mid cobalt `#3a72b8` with cream text, not `#5b9be0` with ink: Defense against Kata under protanopia rises from 6.1 to 19.7 ΔE00. **Dark Combo brass** is `#a67a22` (Attack against Combo under deuteranopia 13.5; ink on it 4.60:1).
-- **Why-chips before step 6.** The mat already knows whose turn it is, whether an open choice waits and the Focus to spend, so `THEIR TURN`, `ANSWER FIRST` and the Market's `NEEDS FOCUS` are live; every reason that needs the rules says `NOT NOW`.
+- **Why-chips (step 6, Dec 12).** `engine/why-not.mjs` answers `whyNotPlayable(game, seat, card)` and `whyNotPlayableHand(game, seat)` (one read of the legal actions per hand). A card is playable exactly when the engine offers it (its seat's open Defense, Reaction or Reversal window, or a legal action), and then the reason is null; otherwise the reason comes from the engine's own checks (`playWindows`, `handPlayBlock`, `cardPlayBlock`, `turnPlayRestriction`, `defendsWith`, `defenseCovers`, and `preflightFailure` for card programs). It never names a card, writes nothing and never touches the dice. The words for each reason are data in `content/why-chips.json`; `app/why-chip.ts` reads them for the chip, the lifted card's sentence and the screen reader. The phone hand, the lifted card and the desktop hand fan all ask it. Tests: `tests/why-not.test.mjs` (one seeded position per reason on both printings, the parity sweep, no mutation, cost per hand). The vocabulary grew past section 2.9's table; see the table there.
 - **Desktop hover pop** shows on screens 1100 px and wider only; the tablet hand strip clips it, and Inspect reads the whole card there.
 - **Unplayable drop.** 16 px in the phone fan; the table hand keeps its existing 10 px difference, since its raise states own that variable.
 - **Name fitting** uses presentation-only soft hyphens, a 3-line clamp and a 1 px step down for names over 24 characters, not a measured half-pixel fit.
@@ -236,15 +236,21 @@ They move to the right side or the art, so nothing covers the badge, the spine, 
 | Chip | Meaning |
 |---|---|
 | `THEIR TURN` | It is not your turn |
-| `NOT HIGH`, `NOT MID`, `NOT LOW` | The zone does not match the incoming strike |
-| `INITIATE` | You need initiative |
-| `NEEDS FOCUS` | You don't have enough Focus |
-| `USED` | Its once-per-turn limit is spent |
+| `WAITING` | Your turn, but your opponent is answering a choice |
 | `ANSWER FIRST` | An open choice must be answered first |
+| `REACT FIRST` | A Reaction Window is open: play a Reaction or pass, then block |
+| `NOT HIGH`, `NOT MID`, `NOT LOW` | The zone does not match the incoming strike |
+| `IN INITIATE`, `IN YELL`, `IN ASCEND`, `ON DEFENSE` | The card is used in another phase, or answers a strike |
+| `NO TARGET` | No fighter can be targeted |
+| `LOCKED` | An effect forbids it right now |
+| `CAN'T PAY` | A mandatory cost cannot be paid |
+| `NOT MET` | Its "play only if" does not hold |
+| `USED` | Its once-per-turn use is spent |
+| `NEEDS FOCUS` | You don't have enough Focus (the Market) |
 | `NOT NOW` | Fallback, for any reason not covered above |
 
 - **On the lifted card the chip becomes a full sentence:** "Can't play: the incoming strike is High, and this Defense blocks Low."
-- **Where the reasons come from** is set in step 6. Until then every unplayable card says `NOT NOW`, which is still better than today's silent grey.
+- **Where the reasons come from** is the engine's read-only query (step 6, `engine/why-not.mjs`); the words are in `content/why-chips.json`.
 - **Screen readers** hear the card button's accessible name. It is built by one function, `faceSpeech(card, state)`, so the hand, the Market and the inspector say the same thing:
   - "Lanyard Hook Kick. Attack, 3 Power, Low. Hit: give 1 Paper Cut. Focus +1. Playable now."
   - "… Not playable now: not High."
@@ -443,7 +449,7 @@ Each step is a separate commit. Before each commit, `npm test` and `npm run buil
 | 3 | **Phone hand and lifted card.** Fixed widths and the guaranteed strip. Index chip and pill removed for Second Printing. Height plus why-chip (`NOT NOW` for now). Read, Back and × in the dock tray. Typed dock button. Accessible names from `faceSpeech`. | `app/phone-hand-card.tsx`, `phone-mat.tsx`, `phone-mat.css` | 1.5 |
 | 4 | **Markets and the larger mats.** Phone Market tile with price tag and Buy. Desktop and tablet hand as a shelf face with hover pop, with the action tab removed. `PlayCard` as a shelf face. | `phone-mat.tsx`, `quick-duel-table.tsx`, `quick-duel-hand.css` | 1.5 |
 | 5 | **Verification sweep.** Every surface in section 3, all viewports and both themes, colour-blind emulation, the font-floor and target-size checks, keyboard and reduced motion. Fix what it finds. | — | 1 |
-| 6 | **Why-chip reasons** (needs owner approval). A read-only engine query beside `getLegalActions`, with no rule change, plus a parity test over seeded games. The chips switch from `NOT NOW` to the real reason. | `engine/second-printing-game.mjs` (new read-only method), mat files | 1 |
+| 6 | **Why-chip reasons** (approved Dec 12; built). A read-only engine query beside `getLegalActions`, with no rule change, plus a parity test over seeded games. The chips switch from `NOT NOW` to the real reason. | `engine/why-not.mjs` (new read-only query), read-only hooks in `engine/core.mjs` and `engine/second-printing-game.mjs`, `content/why-chips.json`, mat files | 1 |
 | 7 | **Two Faces style.** The hybrid's compact (S, XS, T, M) and Level 2 faces, sharing `card-face-model.ts` and `card-summary.ts`, with prints on its full version. Unlocked at its level. | `app/card-face-two-faces.tsx`, its CSS | 1.5 |
 | 8 | **ChatGPT art swap** when the files arrive. Badges, icons, edges and textures go into `app/assets/card-frame/`, with one map entry each in `card-frame.ts`. Re-check contrast and the 16 px icon legibility. | `app/assets/card-frame/*`, `card-frame.ts` | 0.5 |
 | | **Total** | | **about 10 to 12 days** |
@@ -476,7 +482,7 @@ The work is phone first in every step: 390, then 360, then 430, then tablet and 
 ## 10. Questions for the owner
 
 1. **Levels for the two unlockable faces.** Proposed: Case File at Clearance Level 2, and Two Faces at Level 6. Existing players get Case File at once.
-2. **Why-chips need a read-only engine query** (step 6). It changes no rule. May it go into the engine, or should the chips stay `NOT NOW`?
+2. ~~**Why-chips need a read-only engine query** (step 6).~~ Approved Dec 12 and built.
 3. **Should Combo seals stay brass**, darkened in dark mode for colour-blind separation from Attack? Or should Combos become ink with a brass outline, like the hybrid?
 4. **Prints on the Two Faces style.** Should Index, Comic and Poster also restyle the Two Faces full card (step 7)? Or should Two Faces be a single fixed look?
 
