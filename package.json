@@ -43,7 +43,8 @@
     "shell:check": "node scripts/shell-check.mjs",
     "reminder:check": "node scripts/reminder-check.mjs",
     "audit:story": "node scripts/audit-story.mjs",
-    "story:script": "node scripts/story-script.mjs"
+    "story:script": "node scripts/story-script.mjs",
+    "budget": "node --experimental-strip-types scripts/phone-budget.mjs"
   },
   "dependencies": {
     "qrcode-generator": "2.0.4",
