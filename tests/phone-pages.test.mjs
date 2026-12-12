@@ -64,3 +64,20 @@ test("Personnel Files is one folder: Your files (one sideways strip), Seals said
   assert.match(page, /function SealsGuide/);
   assert.match(page, /\.slice\(0, 8\)/);
 });
+
+test("Kata Problems is a folder per printing: a tab per Form plus Rewards, the next problem first, a sealed Form as one card", () => {
+  const page = read("app/kata-page.tsx");
+  // The printing is a switch in the page head, and #kata/<printing> addresses still pick it.
+  assert.match(page, /className="kata-printing-switch" role="group" aria-label="Printing"/);
+  assert.match(page, /replaceRoute\(\{ page: "kata", edition: set\.edition \}\)/);
+  assert.match(page, /label: `Form \$\{formNumeral\(form\.number\)\}`/);
+  assert.match(page, /\{ id: "rewards", label: "Rewards"/);
+  // It opens on the first open Form that still has a problem to solve.
+  assert.match(page, /const firstWithWork = set\.forms\.find\(\(form\) => formOpen\(set, form, solved\) && form\.problems\.some/);
+  // A sealed Form lists no problems: one card with what opens it, a meter and a way back.
+  const sealed = page.slice(page.indexOf("if (!open && previous)"), page.indexOf("const next = form.problems.find"));
+  assert.doesNotMatch(sealed, /form\.problems\.map/);
+  assert.match(sealed, /role="meter"/);
+  assert.match(sealed, /Back to Form/);
+  assert.doesNotMatch(page, /Sealed until this Form opens/);
+});
