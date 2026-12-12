@@ -115,7 +115,7 @@ const browser = await chromium.launch();
 try {
   for (const [width, height] of SIZES) for (const theme of THEMES) for (const profile of PROFILES) {
     const context = await browser.newContext({ viewport: { width, height }, colorScheme: theme, reducedMotion: "reduce", isMobile: true, hasTouch: true, serviceWorkers: "block" });
-    // Seed once per context (not on every load, which would make the save mirror "restore" it each time).
+    // Seed once per context, not on every load.
     await context.addInitScript(({ records, profile: who }) => {
       try {
         if (sessionStorage.getItem("phone-budget-seeded")) return;

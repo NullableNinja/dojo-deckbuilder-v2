@@ -31,10 +31,11 @@ up. Also: judge an outside UX review. Story Mode and the Card Forge belong to ot
 
 1. **Save rescue (small, now):** bring back pre-Dec-3 saves, make "Leave the mat" keep the match, ask the browser to
    protect our storage and show whether it did ("Protected on this device"), and a test that fails if any save
-   record is ever renamed again without a migration.
+   record is ever renamed again without a migration. (Dec 12: the rescue and the protection request have since been
+   removed; see section 2.1.)
 2. **One storage adapter** that every save goes through, with a list of every record, a second copy in the
    browser's database that restores itself if the main copy comes back empty, and the save file and transfer code you
-   already have.
+   already have. (Dec 12: the second copy has since been removed; see section 2.1.)
 3. **Sign in to keep your progress everywhere (Supabase, free):** Google or an e-mail link. Your save is uploaded only
    after you sign in. With no Supabase settings at build time, the sign-in button simply does not appear.
 4. **Installable app:** "Add to Home Screen" with a proper icon from the origami star, a status bar that matches
@@ -68,8 +69,8 @@ All durable records live in `localStorage` under the prefix `dojo-deckbuilder-v2
 | Collection extras | `paper-fu-cosmetics-v1`, `paper-fu-card-picks-v1`, `paper-fu-card-layout-v1`, `dojo-binder-v1`, `paper-fu-forge-v3` (+ legacy `-v1`), Forge ledger | `cosmetics.ts`, `card-style.ts`, `playtest.tsx`, `forge-binder*.ts` |
 | Matches in progress | `ddb-engine-duel`, `ddb-field-match` | `quick-duel-table.tsx`, `playtest.tsx` |
 | Settings | `paper-fu-theme`, `paper-fu-user-profile-v1`, `paper-fu-sound-v1`, `paper-fu-edition-v1`, `ddb-experiments`, `paper-fu-mat-layout`, `ddb-saved-teams`, `ddb-vfx-mode`, `paper-fu-field-test-watch`, friends | `user-preferences.ts`, `paper-foley.ts`, `editions.ts`, ... |
-| Pictures | IndexedDB `paper-fu-forge-pictures` (Forge uploads) | `forge-pictures.ts` |
-| Backups | IndexedDB `paper-fu-backups`: up to 8 full bundles, one a day plus one before any load | `profile-bundle.ts` |
+| Pictures | IndexedDB `paper-fu-forge` (Forge uploads) | `forge-pictures.ts` |
+| Backups | Removed Dec 12 (IndexedDB `paper-fu-backups`: daily, before-load and before-sync bundles). The cloud save, save file and transfer code are the backups | — |
 | Per-visit only (sessionStorage, by design) | launch hand-off, open page tabs, library tab, quick-start ticks, Fundamentals "seen" note, stale-build reload guards | `launch-queue.ts`, `page-tabs.tsx`, ... |
 
 What is already good: the career is checksummed with a backup copy; a damaged career is restored rather than
@@ -123,11 +124,18 @@ keeps its own pure reducer; only the read/write lines change).
 - **Persistence**: on the first real progress (first match finished), call `navigator.storage.persist()`. Settings
   (behind the Field Agent menu) shows one line: "Protected on this device" or "Your browser may clear this save if
   space runs low. Install the app or sign in to keep it safe." Never a blocking prompt.
+  **Removed (Dec 12):** the protection request (`app/save-protection.ts`, the `persist()` calls after the first pack
+  and on a save-file download) and the "On this device" card in Settings are gone, with the copy about how safe the
+  save is in this browser.
 - **Mirror**: after each write (debounced to once every few seconds and on `pagehide`), the adapter writes the same
-  bundle to IndexedDB (`paper-fu-backups`, a `mirror` entry beside the daily backups). On start, if the career is
+  bundle to IndexedDB (`paper-fu-save-mirror`). On start, if the career is
   missing in localStorage but the mirror has one, it restores the mirror automatically and shows a toast "Your save
   was restored from this device's backup". This covers localStorage-only clears, a failed write when storage is
   full, and damaged records. (It cannot survive a full "delete site data".)
+  **Removed (Dec 12):** the mirror (`app/save-mirror.ts`, IndexedDB `paper-fu-save-mirror`), its automatic restore at
+  start and the "Your save was restored" toast are gone. Startup (`app/save-startup.ts`) now runs the migrations, the
+  outside-writes check and the profile settle only, and deletes the orphaned `paper-fu-save-mirror` and
+  `paper-fu-backups` databases. The automatic backups (`paper-fu-backups`) were removed the same day.
 - **Files and codes** keep working exactly as today (`profile-bundle.ts`): Save file, transfer code and QR. Add an
   "Export now" reminder in Settings after every 5 Clearance Levels if the player is not signed in.
 - **Pre-Dec-3 rescue**: a one-time migration looks for the old bare names. If it finds a career there it does *not*
@@ -135,6 +143,8 @@ keeps its own pure reducer; only the read/write lines change).
   Home: "We found an older save on this browser: Clearance Level 7, 23 wins, last played Dec 2. Bring it back?"
   Yes merges it with the career merge (nothing is lost either way) and copies the other old records that do not
   exist yet under the new names. No leaves it alone and stops asking.
+  **Removed (Dec 12):** the one-time rescue (`app/save-rescue.ts`, its Settings card, its toast and the
+  `save-rescue-v1` / `save-rescue-toast` records) is gone; it was only ever needed once.
 
 ### 2.2 Cloud sync (`app/cloud-sync.ts` pure logic, `app/cloud-supabase.ts` the service)
 
@@ -363,6 +373,9 @@ matches"; one theme record with a "Match this device" default (`app/theme-choice
 fight log as a focus-managed dialog; the level track at three levels with "Show all"; HP tiers in words; Story Mode and
 the Job Board in Home's Today. Step 5 (mode unlocks) waits for the owner's revised levels.
 
+Dec 12: the pre-Dec-3 rescue, the protection request and the IndexedDB mirror from steps 1 and 2 have been removed
+(section 2.1). The storage adapter, the manifest tests, cloud sync, the daily backups and the installable app stay.
+
 1. **Save rescue**: pre-Dec-3 rescue card; "Leave the mat" keeps the match with a confirm sheet; `persist()` and
    the protection line in Settings; the storage-name manifest test.
 2. **Storage adapter and mirror**: `save-store.ts`, manifest, change stamps, IndexedDB mirror with automatic
@@ -402,7 +415,8 @@ About 30-45 minutes, once, when you want sign-in turned on. Nothing breaks befor
 8. To find your lost progress right now, before any of this ships: on the computer and browser you used before
    Dec 3, open the live site, press F12, **Application, Local storage**, and look for `paper-fu-career-v1` without
    the `dojo-deckbuilder-v2:` prefix. If it is there, do not clear site data: step 1 of the build will offer to bring
-   it back.
+   it back. (Dec 12: the in-game rescue has been removed; recover such a save by hand from the
+   Application tab, or skip this step.)
 
 ## Questions for the owner
 

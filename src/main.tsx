@@ -71,18 +71,16 @@ if (import.meta.env.PROD && import.meta.env.MODE !== "offline" && "serviceWorker
 // Vite reports a failed preload of a deploy-removed file here; recover instead of leaving a blank page.
 window.addEventListener("vite:preloadError", (event) => { if (reloadForNewVersion()) event.preventDefault(); });
 
-// Saves first (migrations, and the automatic restore from the device mirror), then the theme and the app, so every
-// page reads the restored records.
-void prepareSaves().then(() => {
-  const initialPreferences = readUserPreferences();
-  document.documentElement.dataset.accent = initialPreferences.accent;
-  applyThemeToDocument(readInitialTheme());
-  createRoot(document.getElementById("root")!).render(
-    <StrictMode>
-      <>
-        <CompanionApp />
-        <PlaytestCardRouteLifecycle />
-      </>
-    </StrictMode>,
-  );
-});
+// Saves first (migrations), then the theme and the app, so every page reads the migrated records.
+prepareSaves();
+const initialPreferences = readUserPreferences();
+document.documentElement.dataset.accent = initialPreferences.accent;
+applyThemeToDocument(readInitialTheme());
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <>
+      <CompanionApp />
+      <PlaytestCardRouteLifecycle />
+    </>
+  </StrictMode>,
+);
