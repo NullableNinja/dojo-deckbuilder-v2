@@ -60,11 +60,11 @@ export function isCloudSave(value: unknown): value is CloudSave {
 const careerRecord = ({ ledgerSource: _device, ...state }: CareerState) => JSON.stringify({ checksum: crc32(JSON.stringify(state)), data: state });
 const later = (left: string, right: string) => (Date.parse(left) >= Date.parse(right) ? left : right);
 
-/** True for an intact career record whose schema is newer than this build reads. */
-export function isNewerCareer(text: string | undefined): boolean {
+/** True for an intact career record whose schema is newer than this build (or the build schema given) reads. */
+export function isNewerCareer(text: string | undefined, buildSchema: number = CAREER_SCHEMA): boolean {
   try {
     const record = JSON.parse(text ?? "null") as { checksum?: string; data?: { schema?: unknown } } | null;
-    return Boolean(record?.data) && record!.checksum === crc32(JSON.stringify(record!.data)) && Number(record!.data!.schema) > CAREER_SCHEMA;
+    return Boolean(record?.data) && record!.checksum === crc32(JSON.stringify(record!.data)) && Number(record!.data!.schema) > buildSchema;
   } catch { return false; }
 }
 
