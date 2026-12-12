@@ -109,11 +109,13 @@ export function ChainTicker({ entries, view, handBack, onStop, onHandBack, compa
 }) {
   return <div className={`chain-ticker${compact ? " chain-ticker--compact" : ""}`} ref={focusRef} tabIndex={focusRef ? -1 : undefined} role={focusRef ? "group" : undefined} aria-label={focusRef ? "Auto-continue" : undefined}>
     <p className="chain-ticker__head"><span className="chain-ticker__tape">Auto-continue · {view === "watch" ? "Watch" : "Brief"}</span>{handBack && <small> · stopping before the next bout</small>}</p>
-    <OrdersLog entries={entries} limit={compact ? 3 : 8} />
+    {/* The controls come before the log: the log grows a line a step, and controls below it would slide down the
+        screen (and under the bottom bar) while auto-play runs. Here they stay where the thumb found them. */}
     <div className="chain-ticker__controls">
       <button type="button" className="button primary" onClick={onStop}>Stop</button>
       <button type="button" className="button ghost" aria-pressed={handBack} onClick={onHandBack}>Fight the next bout myself</button>
     </div>
+    <OrdersLog entries={entries} limit={compact ? 3 : 8} />
   </div>;
 }
 

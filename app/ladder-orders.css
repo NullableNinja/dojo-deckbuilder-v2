@@ -82,3 +82,9 @@
 
 /* Ladder v2: a stop card that holds its choice (the fork's route cards). */
 .chain-stop__choice { margin: 10px 0 4px; }
+
+/* Auto-continue in a Watch reel: the caption above the ticker grows from one line to two as the beats change, which
+   moved Stop and "Fight the next bout myself" up and down every second. Its room is held at two lines (three on the
+   narrowest phones), so the controls stay put while the reel plays (owner: Story's auto toggles flashed). */
+.bout-reel:has(> .bout-reel__ticker .chain-ticker) > .bout-reel__caption { min-height: calc(18px + 2lh); }
+@media (max-width: 379px) { .bout-reel:has(> .bout-reel__ticker .chain-ticker) > .bout-reel__caption { min-height: calc(18px + 3lh); } }
