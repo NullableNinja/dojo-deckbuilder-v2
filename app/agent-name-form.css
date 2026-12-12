@@ -9,7 +9,7 @@
   .settings-profile-badge .agent-handle-number { display: inline; color: var(--pf-muted); font-family: var(--pf-mono); font-size: .58em; letter-spacing: .04em; text-transform: none; }
 
   .agent-name-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; max-width: 650px; margin-top: 22px; }
-  .agent-name-form > label { color: var(--pf-action-text); font-family: var(--pf-mono); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
+  .agent-name-form > label { color: var(--pf-action-text); font-family: var(--pf-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
   .agent-name-row { display: flex; gap: 8px; }
   .agent-name-row input { flex: 1 1 8rem; width: 0; min-width: 0; min-height: 44px; border: 1px solid var(--pf-line-strong); border-radius: 0; padding: 0 12px; color: var(--pf-ink); background: var(--pf-surface); font-size: 16px; }
   .agent-name-row input[aria-invalid="true"] { border-color: var(--pf-danger); box-shadow: inset 3px 0 0 var(--pf-danger); }
