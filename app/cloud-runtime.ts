@@ -4,7 +4,7 @@
 import { useSyncExternalStore } from "react";
 import { CAREER_KEY, careerStore } from "./career.ts";
 import { cloudConfig, withoutTokenFragment } from "./cloud-config.ts";
-import { syncOnce, travelsToCloud, type SyncDevice, type SyncResult } from "./cloud-sync.ts";
+import { SYNC_MESSAGES, syncMessage, syncOnce, travelsToCloud, type SyncDevice, type SyncResult } from "./cloud-sync.ts";
 import type { Provider, SupabaseCloud } from "./cloud-supabase.ts";
 import { recordName } from "./save-manifest.ts";
 import { applyRecords, listRecords, noticeOutsideWrites, onSaveChange, readStamps, saveKey, saveStorage, visitStorage } from "./save-store.ts";
@@ -61,15 +61,6 @@ const device: SyncDevice = {
   },
 };
 
-const MESSAGES: Record<Exclude<SyncResult["status"], "synced" | "up-to-date">, string> = {
-  offline: "No connection right now. Your progress is safe here and syncs when you are back online.",
-  conflict: "Another device was saving at the same time. Trying again shortly.",
-  "rate-limited": "Saving a little too often. Trying again shortly.",
-  "too-large": "Your save is larger than the cloud allows. Use a save file for now.",
-  "signed-out": "You were signed out. Sign in again to keep syncing.",
-  refused: "The save service refused this save. Your progress is safe on this device.",
-};
-
 let toast: (input: ToastInput) => void = () => undefined;
 let running: Promise<SyncResult | null> | null = null;
 let lastRun = 0;
@@ -94,12 +85,12 @@ export function syncNow(): Promise<SyncResult | null> {
         try { saveStorage.setItem(SYNC_RECORD, JSON.stringify({ at, revision: result.revision })); } catch { /* storage full */ }
         setStatus({ state: "synced", lastSynced: at, message: null });
       } else {
-        setStatus({ state: result.status === "signed-out" ? "signed-out" : result.status === "offline" ? "offline" : "attention", message: MESSAGES[result.status] });
+        setStatus({ state: result.status === "signed-out" ? "signed-out" : result.status === "offline" ? "offline" : "attention", message: syncMessage(result) });
         if (result.status === "conflict" || result.status === "rate-limited") schedule(AFTER_CHANGE_MS);
       }
       return result;
     } catch (error) {
-      setStatus({ state: "offline", message: error instanceof Error ? error.message : MESSAGES.offline });
+      setStatus({ state: "offline", message: error instanceof Error ? error.message : SYNC_MESSAGES.offline });
       return null;
     } finally {
       running = null;

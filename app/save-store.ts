@@ -15,7 +15,7 @@
 //
 // Framework-free and synchronous, like the browser storage it wraps. Blocked storage behaves like the browser:
 // reads give null, writes throw, and every caller already catches.
-import { isExported, isHeavy, isSynced, recordName, recordSpec, SAVE_PREFIX, SAVE_RECORDS, type SaveArea } from "./save-manifest.ts";
+import { autoStyleRecord, isExported, isHeavy, isSynced, legacyAutoStyleRecord, recordName, recordSpec, SAVE_PREFIX, SAVE_RECORDS, type SaveArea } from "./save-manifest.ts";
 
 export { SAVE_PREFIX };
 export type StorageBackend = Pick<Storage, "getItem" | "setItem" | "removeItem" | "key" | "length">;
@@ -237,7 +237,7 @@ export function applyRecords(records: Record<string, string | null>, stamps: Sav
 // migration copies; it removes an old record only after the copy has been read back, so a failure part-way loses
 // nothing and the next start tries again.
 
-export const SAVE_FORMAT = 1;
+export const SAVE_FORMAT = 2;
 const FORMAT = `${SAVE_PREFIX}save-format`;
 type Migration = { to: number; run: (backend: StorageBackend) => void };
 
@@ -256,10 +256,44 @@ export function migrateRenamedRecords(backend: StorageBackend) {
   }
 }
 
+/**
+ * Rename every Auto style record from `auto-style:<profile>` (a colon, which the cloud refuses) to
+ * `auto-style.<profile>`. Copies first, removes the old record only once the copy reads back, and never overwrites a
+ * style already kept under the new name. The change time moves with it, so the record is not taken for new.
+ */
+export function migrateAutoStyleNames(backend: StorageBackend) {
+  const prefix = saveKey(legacyAutoStyleRecord("-")).slice(0, -1);
+  const oldKeys: string[] = [];
+  for (let index = 0; index < backend.length; index += 1) {
+    const key = backend.key(index);
+    if (key?.startsWith(prefix)) oldKeys.push(key);
+  }
+  if (!oldKeys.length) return;
+  const stamps = readStamps(backend);
+  let prints: Prints = {};
+  try { prints = JSON.parse(backend.getItem(PRINTS) ?? "{}") as Prints; } catch { /* unreadable: the next look relearns them */ }
+  for (const oldKey of oldKeys) {
+    const value = backend.getItem(oldKey);
+    if (value === null) continue;
+    const oldName = recordName(oldKey)!, newName = autoStyleRecord(oldKey.slice(prefix.length));
+    const newKey = saveKey(newName);
+    if (backend.getItem(newKey) === null) {
+      backend.setItem(newKey, value);
+      if (stamps[oldName]) stamps[newName] = stamps[oldName];
+      if (prints[oldName]) prints[newName] = prints[oldName];
+    }
+    if (backend.getItem(newKey) === value) { backend.removeItem(oldKey); delete stamps[oldName]; delete prints[oldName]; }
+  }
+  backend.setItem(STAMPS, JSON.stringify(stamps));
+  backend.setItem(PRINTS, JSON.stringify(prints));
+}
+
 export const MIGRATIONS: readonly Migration[] = [
   // 1: the adapter arrives. Records written before change times existed read as the epoch (oldest), so any copy
   //    stamped later wins a merge; renamed records are carried over.
   { to: 1, run: migrateRenamedRecords },
+  // 2 (Dec 12, decision 296): the Auto style records lose the colon the cloud refuses.
+  { to: 2, run: migrateAutoStyleNames },
 ];
 
 /** Run the migrations this device has not run yet. Returns the format reached. Safe to call on every start. */

@@ -9,14 +9,18 @@
 //   - Every other record: the copy changed most recently wins (each record has its own change time).
 //   - Nothing is removed by a sync.
 //   - Writes say which revision they last saw; if another device wrote in between, download, merge and try again.
+//   - Before anything is sent, the save is checked against the database's own rules (app/cloud-save-rules.ts). A
+//     record whose name the database refuses stays on the device instead of blocking the whole save.
 import { CAREER_KEY, crc32, economy, parseStoredRecord } from "./career.ts";
 import { isHeavy, isSynced, recordName } from "./save-manifest.ts";
 import { stampOf, type SaveStamps } from "./save-store.ts";
+import { CLOUD_RECORD_NAME, CLOUD_SAVE_MAX_BYTES, cloudSaveProblem } from "./cloud-save-rules.ts";
 
 export type CloudSave = { format: "paper-fu-profile"; version: 1; savedAt: string; keys: Record<string, string>; stamps: SaveStamps };
 export type CloudRow = { save: CloudSave; revision: number; updatedAt: string };
 export type StoreFailure = "conflict" | "rate-limited" | "too-large" | "offline" | "signed-out" | "refused";
-export type StoreResult = { ok: true; row: CloudRow } | { ok: false; reason: StoreFailure };
+/** `problem`: what was wrong, in plain words, when the site knows (app/cloud-save-rules.ts). */
+export type StoreResult = { ok: true; row: CloudRow } | { ok: false; reason: StoreFailure; problem?: string };
 
 /** The service, as sync sees it: one row per signed-in player. */
 export interface CloudBackend {
@@ -25,10 +29,11 @@ export interface CloudBackend {
   store(save: CloudSave, expectedRevision: number): Promise<StoreResult>;
 }
 
-/** The largest cloud save accepted, in characters of JSON (the database refuses larger ones too). */
-export const CLOUD_SAVE_LIMIT = 1_000_000;
+/** The largest cloud save accepted, in bytes as the database counts them (app/cloud-save-rules.ts). */
+export const CLOUD_SAVE_LIMIT = CLOUD_SAVE_MAX_BYTES;
 const CAREER = recordName(CAREER_KEY)!;
-export const travelsToCloud = (name: string) => isSynced(name) && !isHeavy(name);
+/** Synced, not heavy, and named the way the database accepts (a stray name never blocks the rest of the save). */
+export const travelsToCloud = (name: string) => isSynced(name) && !isHeavy(name) && CLOUD_RECORD_NAME.test(name);
 
 /** The part of this device's save that goes to the cloud. */
 export function cloudSaveOf(records: Record<string, string>, stamps: SaveStamps, now = new Date()): CloudSave {
@@ -88,7 +93,7 @@ const sameRecords = (left: CloudSave, right: CloudSave) => {
 
 export type SyncResult =
   | { status: "synced" | "up-to-date"; revision: number; applied: string[] }
-  | { status: StoreFailure; applied: string[] };
+  | { status: StoreFailure; applied: string[]; problem?: string };
 
 export type SyncDevice = {
   /** This device's records and their change times. */
@@ -112,11 +117,32 @@ export async function syncOnce(backend: CloudBackend, device: SyncDevice, { atte
       for (const name of Object.keys(changes)) applied.add(name);
     }
     if (remote && remoteSave && sameRecords(merged, remoteSave)) return { status: "up-to-date", revision: remote.revision, applied: [...applied] };
-    if (JSON.stringify(merged).length > CLOUD_SAVE_LIMIT) return { status: "too-large", applied: [...applied] };
+    // Pre-flight: never send a save the database would refuse; say which rule it breaks instead.
+    const problem = cloudSaveProblem(merged);
+    if (problem) return { status: problem.rule === "size" ? "too-large" : "refused", applied: [...applied], problem: problem.words };
     let result: StoreResult;
     try { result = await backend.store(merged, remote?.revision ?? 0); } catch { return { status: "offline", applied: [...applied] }; }
     if (result.ok) return { status: "synced", revision: result.row.revision, applied: [...applied] };
-    if (result.reason !== "conflict") return { status: result.reason, applied: [...applied] };
+    if (result.reason !== "conflict") return { status: result.reason, applied: [...applied], ...(result.problem ? { problem: result.problem } : {}) };
   }
   return { status: "conflict", applied: [...applied] };
+}
+
+/** What the Badge Office says when a sync did not go through. */
+export const SYNC_MESSAGES: Record<StoreFailure, string> = {
+  offline: "No connection right now. Your progress is safe here and syncs when you are back online.",
+  conflict: "Another device was saving at the same time. Trying again shortly.",
+  "rate-limited": "Saving a little too often. Trying again shortly.",
+  "too-large": "Your save is larger than the cloud allows. Use a save file for now.",
+  "signed-out": "You were signed out. Sign in again to keep syncing.",
+  refused: "The save service refused this save. Your progress is safe on this device.",
+};
+
+/** The Badge Office's words for a failed sync: the general line, with the reason when the site knows it. */
+export function syncMessage(result: SyncResult): string | null {
+  if (result.status === "synced" || result.status === "up-to-date") return null;
+  const { status, problem } = result as { status: StoreFailure; problem?: string };
+  if (problem && status === "too-large") return `${problem} Your progress is safe on this device; use a save file for now.`;
+  if (problem && status === "refused") return `The cloud did not take this save: ${problem} Your progress is safe on this device.`;
+  return SYNC_MESSAGES[status];
 }

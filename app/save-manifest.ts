@@ -70,8 +70,12 @@ export const SAVE_RECORDS: readonly SaveRecordSpec[] = [
   ...local("setting", ["signin-reminder-v1"]),
   // The Card Forge builder's layout: the five steps one at a time, or all on one page (docs/card-forge-v6-plan.md).
   ...local("setting", ["paper-fu-forge-layout-v1"]),
-  // Auto battle (docs/auto-battle-plan.md): the watch speed, and the style each career profile used last (`auto-style:<profile>`).
+  // Auto battle (docs/auto-battle-plan.md): the watch speed, and the style each career profile used last
+  // (`auto-style.<profile>`, autoStyleRecord below). Until Dec 12 the style was kept as `auto-style:<profile>`: the
+  // cloud refuses a colon in a record name, and that one record blocked every upload (decision 296). Those old copies
+  // stay on the device (listed first, so the family below never claims them) until save migration 2 renames them.
   ...local("setting", ["auto-speed"]),
+  ...local("device", ["auto-style:"], { family: true }),
   ...local("setting", ["auto-style"], { family: true }),
   // Standing Orders for auto-continue on the Corporate Ladder, and the Watch or Brief view (app/ladder-orders.ts).
   ...local("setting", ["paper-fu-ladder-orders-v1"]),
@@ -124,3 +128,17 @@ export function isExported(name: string) {
   return recordSpec(name, "visit") === null; // a visit record written to the device by an older build stays behind
 }
 export const isHeavy = (name: string) => Boolean(recordSpec(name)?.heavy);
+
+/**
+ * The record that keeps the Auto style a career profile used last. A profile id is 32 hex digits; an imported career
+ * may carry any text, so anything outside the cloud's record-name letters is replaced by a short hash of it.
+ */
+export function autoStyleRecord(player: string) {
+  const id = player || "guest";
+  if (/^[a-z0-9][a-z0-9._-]{0,63}$/.test(id)) return `auto-style.${id}`;
+  let hash = 0x811c9dc5; // FNV-1a, 32 bits
+  for (let index = 0; index < id.length; index += 1) hash = Math.imul(hash ^ id.charCodeAt(index), 0x01000193) >>> 0;
+  return `auto-style.id-${hash.toString(16).padStart(8, "0")}`;
+}
+/** The pre-Dec-12 name of the same record (`auto-style:<profile>`), read once and renamed. */
+export const legacyAutoStyleRecord = (player: string) => `auto-style:${player || "guest"}`;
