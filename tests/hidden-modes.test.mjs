@@ -44,7 +44,7 @@ test("the bar draws no seal, no level and no 'sealed' label", () => {
 test("the ID card names no next unlock and has no sealed Packs button", () => {
   const card = read("app/agent-card.tsx");
   for (const gone of ["nextUnlock", "onSealedPacks", "is-sealed", "Opens Lv"]) assert.ok(!card.includes(gone), gone);
-  assert.match(card, /meritLine\(/, "it says how far to the next level instead");
+  assert.match(card, /<LevelMeter state=\{props\.career\} simple \/>/, "it says how far to the next level instead");
 });
 
 test("Home, Play, the checklist and the tours leave closed modes out instead of teasing them", () => {
