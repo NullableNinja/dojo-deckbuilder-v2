@@ -16,7 +16,6 @@ import { PERSONAL_STORAGE_KEYS, readStoredList, writeStoredList } from "./person
 import { navigate, replaceRoute } from "./routing";
 import { EDITION_POLICY } from "./edition-policy";
 import type { Edition } from "./editions";
-import { PrintingBadge, PrintingBanner } from "./printing-choice";
 import { cardSearchText, type CardEntry } from "./search";
 import { SectionHeader } from "./section-header";
 import { useCareer } from "./use-career";
@@ -87,7 +86,7 @@ function CardTile({ card, art, saved, look, index, onOpen, foil = false, stamp =
   const unfiled = look === "unfiled";
   const style = { "--deal": index % PAGE_SIZE } as CSSProperties;
   const classes = `library-card paper-stack interactive-paper ${typeClassFor(card)} ${ownershipClass(look)}${foil && !unfiled ? " is-foil" : ""}`;
-  const savedStar = <><PrintingBadge edition="first-printing" onCard />{saved && <span className="binder-star" aria-hidden="true" title="Saved in Dojo Binder">★</span>}{foil && !unfiled && <span className="foil-badge library-foil-badge" aria-hidden="true">Foil</span>}</>;
+  const savedStar = <>{saved && <span className="binder-star" aria-hidden="true" title="Saved in Dojo Binder">★</span>}{foil && !unfiled && <span className="foil-badge library-foil-badge" aria-hidden="true">Foil</span>}</>;
   const label = `${card.name}, ${card.cardType}, First Printing, ${source?.name ?? "Standard issue"}.${saved ? " Saved in Dojo Binder." : ""}${foil && !unfiled ? " Foil." : ""}${stamp ? ` ${stamp.name} stamp.` : ""} ${ownershipLabel(look, source?.kind === "booster" ? source.name : undefined)} Open card details.`;
   const foot = <span className="library-card-foot"><OriginTag card={card} compact /><span className="open-card" aria-hidden="true">View →</span></span>;
   if (art.hasArt(card)) {
@@ -225,13 +224,11 @@ export function CardLibrary({ cardId = "", headerArt, imageUrlFor, hasArt, editi
   };
   if (edition === "second-printing") return <main className="page-shell shell card-library-page is-second-printing"><LibraryHeading edition={edition} artwork={headerArt} />
     <PrintingSwitch edition={edition} />
-    <PrintingBanner />
     <PackCounterLink />
     <Suspense fallback={<p className="sp-loading" aria-live="polite">Loading the Second Printing…</p>}><SecondPrintingPage embedded cardId={cardId || undefined} binder={{ savedIds, toggle }} /></Suspense>
   </main>;
   return <main className="page-shell shell card-library-page"><LibraryHeading edition={edition} artwork={headerArt} />
     <PrintingSwitch edition={edition} />
-    <PrintingBanner />
     <PackCounterLink />
     <section className={`library-controls${moreFilters ? " is-expanded" : ""}`} aria-label="Search and filter cards">
       <div className="library-control library-search-control"><label htmlFor="card-library-search">Search</label><div className="search-box"><span aria-hidden="true">⌕</span><input id="card-library-search" value={query} onChange={(event) => { setQuery(event.target.value); restartPaging(); }} placeholder="ID, name, rules, tag…" />{query && <button type="button" onClick={() => setQuery("")} aria-label="Clear card search">×</button>}</div></div>
