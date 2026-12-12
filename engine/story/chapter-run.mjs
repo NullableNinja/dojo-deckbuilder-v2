@@ -14,6 +14,7 @@ import { boutSetup, bossPreview, endChapter, fileBout } from "./bouts.mjs";
 import { settleIous, shopChoice } from "./spaces.mjs";
 import { nextRng, pickWeighted } from "./streams.mjs";
 import { conditionMet } from "./conditions.mjs";
+import { catalogDeals } from "./catalog.mjs";
 import { gambleShares } from "./events.mjs";
 
 export const RUN_VERSION = 1;
@@ -23,7 +24,8 @@ export const BRANCH_LOOK = 3;
 
 /**
  * A new chapter run. `carry` is what the arc and the saga bring in: arc flags, the arc's drawn events, world flags,
- * chapters won and arcs complete (for conditions), the Keepsake Desk Item and the kept card, and `retry`: what a lost
+ * chapters won and arcs complete (for conditions), the Keepsake Desk Item and the kept card (dropped when the catalog no
+ * longer deals it: a card kept in an older save), and `retry`: what a lost
  * try of this chapter left for the next one (an XP head start and extra Spare Uniforms, consolation.mjs). `introScene` is
  * a scene of this chapter that plays before the first roll: the perspective switch when an arc hands over to the next
  * lead (saga.mjs arcHandoff).
@@ -40,7 +42,7 @@ export function createChapterRun(env, { arcId, chapterId, seed, replay = false, 
     seed: seed >>> 0 || 1, replay: Boolean(replay), counters: {}, peg: chapter.board.start, lapsDone: 0, rolls: 0, actions: 0,
     hp: rules.startingHp, maxHp: rules.startingHp, xp: 0, level: 0, levelUps: 0, receipts: rules.startingReceipts,
     tokens: { nudge: 0, reroll: rules.rerolls, pocket: rules.pocketSlots, spareUniform: rules.spareUniforms, offerRerolls: rules.offerRerolls },
-    pocket: [], tray: [...rules.startingTray, ...(carry.dice ?? []).filter((id) => id === "d6" || pkg.dice.has(id))], deck: { added: carry.card ? [carry.card] : [], removed: [] }, deskItems: [], perks: [], perksOffered: [],
+    pocket: [], tray: [...rules.startingTray, ...(carry.dice ?? []).filter((id) => id === "d6" || pkg.dice.has(id))], deck: { added: carry.card && catalogDeals(env, carry.card) ? [carry.card] : [], removed: [] }, deskItems: [], perks: [], perksOffered: [],
     modifiers: { xpBonus: 0, receiptBonus: 0, healOnWin: 0, shopDiscount: 0, nextMovePips: 0, lapBonus: 0, boutFocus: 0, opponentHp: 0 },
     flags: [...(carry.arcFlags ?? [])], worldFlags: [...(carry.worldFlags ?? [])], protagonistTags: [...(protagonistTags ?? arc.protagonistTags ?? [])],
     chaptersWon: [...(carry.chaptersWon ?? [])], arcsComplete: [...(carry.arcsComplete ?? [])], arcDrawn: [...(carry.arcDrawn ?? [])],

@@ -150,15 +150,13 @@ function quickFileBlock(bout: { kind: string; quickFile?: { minOdds: number } | 
  * tally from a fixed seed set, measured in a worker), and three ways in with the pay printed on each: Fight it myself
  * (the real mat), Watch (Ringside's bout reel) and Quick-file (routine fights at the threshold or better, half XP).
  */
-export function BoutSheet({ decision, scene, pay, prizes = null, printing, onFight, onWatch, onQuick, onResume, onHandBack, quickBusy = false }: {
+export function BoutSheet({ decision, scene, pay, prizes = null, onFight, onWatch, onQuick, onResume, onHandBack, quickBusy = false }: {
   decision: Extract<Decision, { kind: "bout" }>;
   /** The scene card: the place the bout opens in (its backdrop, or the paper placeholder with its name). */
   scene?: { art: string | undefined; place: string };
   pay: BoutPay;
   /** What a win hands over, by name (an elite's Desk Items and perk, a pick's cards), or null. */
   prizes?: string | null;
-  /** The printing the run's bouts are dealt in (all of a chapter's bouts use it). */
-  printing: string;
   onFight: () => void;
   onWatch?: () => void;
   /** Quick-file with the odds that allowed it. */
@@ -188,7 +186,7 @@ export function BoutSheet({ decision, scene, pay, prizes = null, printing, onFig
       {scene.art ? <img src={scene.art} alt="" decoding="async" loading="lazy" /> : <span className="saga-vs-scene-placeholder" aria-hidden="true" />}
       <figcaption>{scene.place}</figcaption>
     </figure>}
-    <p className="saga-who"><span className="saga-loan">Story loan</span> You fight as <b>{you.name}</b> · ♥ {yourSeat.hp ?? "?"}/{yourSeat.maxHp ?? "?"} · {deck}{yourSeat.focus ? ` · Focus ${signedCount(yourSeat.focus)}` : ""} · {printing}</p>
+    <p className="saga-who"><span className="saga-loan">Story loan</span> You fight as <b>{you.name}</b> · ♥ {yourSeat.hp ?? "?"}/{yourSeat.maxHp ?? "?"} · {deck}{yourSeat.focus ? ` · Focus ${signedCount(yourSeat.focus)}` : ""}</p>
     {prizes && <p className="saga-prize-line"><b>Win prize</b> pick one: {prizes}</p>}
     <BoutDecks decks={bout.decks} added={yourSeat.deck ?? []} you={you.name} them={them.name} />
     <p className="saga-odds-line" role="status">{odds ? <>Odds if your agent fights: <b>{pct(odds.win)}</b>{odds.win > 0 ? ` · about −${odds.hpLost} HP on a win` : ""}</> : failed ? "Odds unavailable in this browser." : "Measuring the odds…"}</p>

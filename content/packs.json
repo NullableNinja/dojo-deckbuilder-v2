@@ -173,11 +173,11 @@
   },
   "collectionScore": { "card": 1, "foil": 3, "seriesComplete": 25, "seriesGilded": 50, "fighter": 5 },
   "secondPrinting": {
-    "summary": "Each booster series has a Second Printing mirror: the same cards, redesigned, collected under their own keys (\"SP:\" + catalog ID). A mirror opens a few Clearance Levels after its original. Collecting, not gating: every card is playable.",
+    "summary": "Each booster series has a Second Printing mirror: the same cards, redesigned, collected under their own keys (\"SP:\" + catalog ID). A mirror opens at the same Clearance Level as its original (offset 0 since the switch, cut-over M11). Collecting, not gating: every card is playable.",
     "keyPrefix": "SP:",
     "idSuffix": "-second-printing",
     "nameSuffix": " · Second Printing",
-    "unlockLevelOffset": 2,
+    "unlockLevelOffset": 0,
     "mirrorCompletionRewards": [
       { "kind": "gold-star", "count": 1 },
       { "kind": "foil-sheet", "count": 2 }
@@ -201,7 +201,7 @@
         "id": "foil-sheet",
         "name": "Foil Sheet",
         "plural": "Foil Sheets",
-        "summary": "Draws one foil: one card you do not hold in foil yet, from every card of both printings, never a repeat, more likely a card you own or have played. Earned at Clearance Level milestones, level-ups and events."
+        "summary": "Draws one foil: one card you do not hold in foil yet, from every card, never a repeat, more likely a card you own or have played. Earned at Clearance Level milestones, level-ups and events."
       },
       {
         "id": "merit",
@@ -710,11 +710,6 @@
           {
             "kind": "unlock-mode",
             "mode": "replays"
-          },
-          {
-            "kind": "unlock-edition",
-            "edition": "first-printing",
-            "name": "The First Printing"
           },
           {
             "kind": "starter-kit-choice",

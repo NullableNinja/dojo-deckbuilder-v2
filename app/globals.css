@@ -704,11 +704,6 @@
   .settings-choice strong { font-family: var(--pf-display); font-size: 19px; line-height: .95; text-transform: uppercase; }
   .settings-choice span { color: var(--pf-muted); font-size: 10px; }
   .settings-choice > b { position: absolute; top: 11px; right: 12px; color: var(--pf-action); font-size: 16px; }
-  /* A printing the player cannot pick yet (app/printing-choice.tsx): dimmed paper, the reason in brass. */
-  .settings-choice:disabled { cursor: not-allowed; border-style: dashed; background: transparent; }
-  .settings-choice:disabled:hover { border-color: var(--pf-line); background: transparent; }
-  .settings-choice:disabled strong, .settings-choice:disabled > span { opacity: .62; }
-  .settings-choice .settings-choice-lock { color: var(--pf-brass-text); font: 700 10px/1.35 var(--pf-mono); font-style: normal; letter-spacing: .03em; }
   .settings-control-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 25px; }
   .settings-control { display: grid; gap: 7px; color: var(--pf-ink); }
   .settings-control > span { color: var(--pf-action); font-family: var(--pf-mono); font-size: 9px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
@@ -1929,7 +1924,6 @@
   .bulletin-notice:nth-child(4) { transform: rotate(1.6deg); background: #f3e3d3; }
   .bulletin-pin { position: absolute; top: -6px; left: 50%; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ff8a6e, #b8321c); box-shadow: 1px 2px 0 rgba(0, 0, 0, .35); }
   .bulletin-kicker { color: #a0391f; font: 700 12px/1.2 var(--pf-mono); letter-spacing: .08em; text-transform: uppercase; }
-  .bulletin-kicker-printing { display: block; } /* the printing on a line of its own, never a dangling "·" */
   .bulletin-notice h3 { margin: 0; font: 400 22px/1.02 var(--pf-display); text-transform: uppercase; }
   .bulletin-notice p { margin: 0; font-size: 14px; line-height: 1.45; color: #2d3a4a; }
   .bulletin-notice img { width: 100%; max-height: 130px; object-fit: contain; }

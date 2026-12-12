@@ -79,7 +79,7 @@ export function PackCardDossier({ target, from, note, positionLabel, previousNam
     imageUrl=""
     face={<CardFace card={proof} size="lg" finish={target.foil ? "foil" : "plain"} stampKey={target.key} className="pack-dossier-face" price />}
     effectEntry={{ name: proof.name, effects: (programs?.[proof.catalogId] ?? []) as never }}
-    effectRevision={programs ? "Second Printing" : "loading…"}
+    effectRevision={programs ? "Current rules" : "loading…"}
     effectSource="editions/second-printing/effects.json"
     fieldData={false}
     edition="second-printing"

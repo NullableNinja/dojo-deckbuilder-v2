@@ -1,12 +1,16 @@
 // Story Mode v2 art lookup (framework §2.6): fighters' names and sprites, scene backdrops and chapter title art, each with
 // a placeholder when the art is missing, so every screen works with no story art at all. Presentation only.
-import cardsJson from "./data/cards.json";
+// Cards are the Second Printing's, the printing Story Mode deals (app/saga-package.ts sagaCatalog): it reuses catalog
+// IDs for different cards, so a card is always looked up in that printing's game data, never in app/data/cards.json.
+// Fighters are the same in both.
+import { EngineSession } from "./engine-session";
 import { artistUrl, fighterIllustrationUrl, type ArtCard } from "./card-art";
 import { resolveSprite, type PoseId, type ResolvedSprite } from "./fighter-sprites";
 import type { Names } from "./saga-view.ts";
 
 type CatalogCard = ArtCard & { cardType?: string; subtype?: string | null; fpCost?: number | null; focusValue?: number | null; zone?: string | null; timing?: string | null; rulesText?: string | null; flavorText?: string | null; stats?: Record<string, unknown> | null };
-const CARDS = new Map((cardsJson as unknown as { cards: CatalogCard[] }).cards.map((card) => [card.catalogId, card]));
+/** Story Mode's cards by catalog ID: the Second Printing game data its bouts are dealt from (fighters included). */
+const cards = () => (EngineSession.secondPrintingData() as { byId: Map<string, CatalogCard> }).byId;
 const BACKDROPS = import.meta.glob<string>("./assets/locations/backdrops/*.webp", { eager: true, query: "?url&no-inline", import: "default" });
 const CHAPTER_ART = import.meta.glob<string>("./assets/story/campaigns/*/*.webp", { eager: true, query: "?url&no-inline", import: "default" });
 
@@ -18,7 +22,7 @@ const CHAPTER_ART = import.meta.glob<string>("./assets/story/campaigns/*/*.webp"
 const NO_ART = import.meta.env.VITE_STORY_NO_ART === "1";
 
 /** A catalog card by id (a fighter, or a card an option offers). */
-export const sagaCard = (id: string | null | undefined): CatalogCard | null => (id ? CARDS.get(id) ?? null : null);
+export const sagaCard = (id: string | null | undefined): CatalogCard | null => (id ? cards().get(id) ?? null : null);
 
 /** Printed names for the screens; an id with no card (a supporting-cast speaker) reads as itself, tidied. */
 export const sagaNames: Names = {
@@ -51,7 +55,7 @@ export const sagaChapterArt = (id: string | null | undefined) => (id && !NO_ART 
 /** A location id as words, for a placeholder or a caption ("first-aid-classroom" → "First aid classroom"). */
 export const sagaPlaceName = (id: string) => id.replace(/-/g, " ").replace(/^./, (letter) => letter.toUpperCase());
 
-/** A card's printed picture (the First Printing card image), or undefined for the paper stand-in. */
+/** A card's printed picture (the Second Printing card's art; a fighter's portrait), or undefined for the paper stand-in. */
 export const sagaCardArt = (id: string): string | undefined => {
   const card = NO_ART ? null : sagaCard(id);
   return card ? artistUrl(card) : undefined;

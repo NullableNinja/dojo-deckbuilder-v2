@@ -102,9 +102,9 @@ test("the two printings really play differently", () => {
   assert.notEqual(play("first-printing"), play("second-printing"));
 });
 
-test("with the switch off, shared events deal the First Printing; friend matches carry their edition", () => {
+test("with the switch on, shared events deal the Second Printing; friend matches carry their edition", () => {
   const tables = [["daily", DAILY_TABLE], ["orientation", ORIENTATION.table], ["kata", KATA_TABLE], ...INCIDENTS.map((incident) => ["incident", incident.table])];
-  for (const [activity, table] of tables) assert.equal(editionOf({ table: withEdition(table, editionFor(activity)) }), "first-printing", activity);
+  for (const [activity, table] of tables) assert.equal(editionOf({ table: withEdition(table, editionFor(activity)) }), "second-printing", activity);
   const friend = (edition) => friendSetup({ seed: 3, fighters: ["DDB-CHR-CORE-001", "DDB-CHR-CORE-006"], rulesVersion: "t", id: "x", kind: "postcard", edition });
   assert.equal(friend(undefined).edition, "first-printing", "older invites have no edition");
   assert.equal(editionOf(friend("second-printing")), "second-printing");

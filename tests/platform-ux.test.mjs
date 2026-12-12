@@ -4,7 +4,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { savedMatchFrom } from "../app/saved-match.ts";
+import { duelSaveToResume, savedMatchFrom } from "../app/saved-match.ts";
 import { homeHero } from "../app/home-hero.ts";
 import { LEGACY_THEME_STORAGE_KEY, THEME_STORAGE_KEY, migrateThemeChoice, saveThemeChoice } from "../app/theme-choice.ts";
 
@@ -26,6 +26,18 @@ test("Home never offers a match the mat would not resume", () => {
   assert.equal(savedMatchFrom(saved({ fighters: [] }), REVISION), null);
   const handedToAuto = JSON.stringify({ ...JSON.parse(saved()), unattended: true });
   assert.equal(savedMatchFrom(handedToAuto, REVISION), null, "a match handed to Auto is finished and filed by Auto, not resumed");
+});
+
+test("Play never opens the mat on a record that is not a mat save (the M11 smoke's veteran fixture crashed #play)", () => {
+  assert.equal(duelSaveToResume(saved()), true, "a kept match is resumed");
+  // tests/fixtures/veteran-device.mjs fills ddb-engine-duel with a record of the right size but no setup: the mat read
+  // saved.setup.rulesVersion and the whole page went blank.
+  assert.equal(duelSaveToResume(JSON.stringify({ record: "ddb-engine-duel", entries: ["x"] })), false);
+  assert.equal(duelSaveToResume(JSON.stringify({ format: 1 })), false);
+  assert.equal(duelSaveToResume(JSON.stringify({ format: 1, setup: null })), false);
+  assert.equal(duelSaveToResume("null"), false);
+  const mat = readFileSync(new URL("../app/quick-duel-table.tsx", import.meta.url), "utf8");
+  assert.match(mat, /if \(!saved\?\.setup \|\| saved\.setup\.rulesVersion !== options\.rulesVersion\)/, "the mat's own resume guards a save with no setup");
 });
 
 const ROSTER = ["F1", "F2", "F3"];

@@ -46,7 +46,7 @@ export function requirementLabel(item: Cosmetic) {
   if (item.kata !== undefined) return `Solve ${item.kata} Kata Problems`;
   if (item.clean !== undefined) return `${item.clean} clean Kata solves`;
   if (item.series !== undefined) return `Complete the ${seriesName(item.series)} series`;
-  if (item.printing !== undefined) return `Complete every ${item.printing === "second-printing" ? "Second" : "First"} Printing series`;
+  if (item.printing !== undefined) return item.printing === "second-printing" ? "Complete every booster series" : "Complete every classic booster series";
   return levelPositionLabel(item.level ?? 1);
 }
 

@@ -1,11 +1,9 @@
-// Kata Problems as data: one set per printing, each in Forms (chapters of six), and the lookups pages need. No engine
+// Kata Problems as data: one set, each in Forms (chapters of six), and the lookups pages need. No engine
 // here, so the pages that list or link problems (the Kata page, The Fundamentals) can read sets without the solver.
 // Setup, the solver and line replay live in app/kata-problems.ts.
 // A position names catalog IDs, and those mean that printing's cards, so a problem always plays in its own printing.
-import firstPrintingFile from "../content/kata-problems.json" with { type: "json" };
 import secondPrintingFile from "../content/kata-problems-second-printing.json" with { type: "json" };
 import type { SessionSetup } from "./engine-session.ts";
-import { editionFor } from "./edition-policy.ts";
 import type { Edition } from "./editions.ts";
 
 export type KataProblem = {
@@ -42,21 +40,20 @@ function setOf(file: KataSetFile, edition: Edition): KataSet {
   return { edition, problems, forms, opensAfter: file.opensAfter ?? DEFAULT_OPENS_AFTER };
 }
 
-/** The first set carries no printing label: the policy's Kata rule deals it (always the First Printing, never locked). */
-const FIRST_SET = setOf(firstPrintingFile, editionFor("kata"));
-/** The Second Printing set names its printing: positions built from Second Printing catalog IDs (docs/second-printing-backlog.md, item 1). */
+/** The one set: positions built from Second Printing catalog IDs (docs/second-printing-backlog.md, item 1). The
+ * First Printing set is retired with its printing (cut-over M11); its solves still count on the reward ladder. */
 const SECOND_FILE = secondPrintingFile as KataSetFile & { edition: Edition };
 const SECOND_SET = setOf(SECOND_FILE, SECOND_FILE.edition);
 
-/** Every set, First Printing first. Both are always open: a set is never locked behind the other or behind the policy switch. */
-export const KATA_SETS: KataSet[] = [FIRST_SET, SECOND_SET];
-/** The First Printing problems (older callers read these). */
-export const KATA_PROBLEMS = FIRST_SET.problems;
-/** Every set's problems in one list, First Printing first (the Bulletin's featured problem draws from it). */
+/** Every set the Kata page lists. */
+export const KATA_SETS: KataSet[] = [SECOND_SET];
+/** The problems (older callers read these). */
+export const KATA_PROBLEMS = SECOND_SET.problems;
+/** Every listed problem in one list (the Bulletin's featured problem draws from it). */
 export const KATA_POOL: KataProblem[] = KATA_SETS.flatMap((set) => set.problems);
 
 /** The set of a printing. Every printing has one. */
-export const kataSet = (edition: Edition): KataSet => KATA_SETS.find((set) => set.edition === edition) ?? FIRST_SET;
+export const kataSet = (edition: Edition): KataSet => KATA_SETS.find((set) => set.edition === edition) ?? SECOND_SET;
 
 /** A problem by id, in any set, or null for an id no set files (a problem since retired). */
 export const kataProblemById = (id: string): KataProblem | null => KATA_POOL.find((problem) => problem.id === id) ?? null;

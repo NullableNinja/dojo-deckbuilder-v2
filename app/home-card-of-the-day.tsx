@@ -99,8 +99,8 @@ export function HomeCardOfTheDay({ onBrowse, inFolder = false }: { onBrowse: () 
       {card ? <p>{card.flavorText || card.rulesText || "Filed, stamped and ready for the mat."}</p>
         : failed ? <p>The records room did not answer. Check your connection and try again.</p>
         : <p className="cotd-skeleton" aria-hidden="true"><i /><i /></p>}
-      {card && inFolder && <span className="cotd-type">{card.designType} · Second Printing</span>}
-      {card && !inFolder && <dl><div><dt>Type</dt><dd>{card.designType}</dd></div><div><dt>Printing</dt><dd>Second Printing</dd></div><div><dt>Filing</dt><dd>{card.catalogId}</dd></div></dl>}
+      {card && inFolder && <span className="cotd-type">{card.designType}</span>}
+      {card && !inFolder && <dl><div><dt>Type</dt><dd>{card.designType}</dd></div><div><dt>Filing</dt><dd>{card.catalogId}</dd></div></dl>}
       {card && entry && seed === today && <DailyClaim card={entry} imageUrlFor={() => ""} faceFor={() => <CardFace card={card} />} openRoute={{ page: "cards", edition: "second-printing", cardId: card.catalogId }} />}
       <div className="cotd-actions">
         {failed ? <button type="button" className="button primary" onClick={retry}>Try again <span aria-hidden="true">↻</span></button>

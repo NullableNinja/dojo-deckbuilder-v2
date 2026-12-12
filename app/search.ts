@@ -172,26 +172,27 @@ export function searchDojo(query: string): SearchResult[] {
   const term = normalizeSearchQuery(query);
   if (term.length < 2) return [];
 
-  // The Second Printing is the Card Library's main catalog; its cards share catalog IDs with the First Printing, so each
-  // result names its printing and opens that printing's tab.
+  // The Card Library shows one set of cards (cut-over M11). Older cards that share a catalog ID with a current card are
+  // left out, so a card is found once; an older fighter opens its Personnel file.
   const secondPrinting: SearchResult[] = searchSecondPrinting(term)
     .map((card) => ({
       type: "card",
       title: card.name,
-      detail: `Second Printing · ${card.sourceCatalogId} · ${card.designType}${secondPrintingSeriesOf(card.sourceCatalogId) ? ` · ${secondPrintingSeriesOf(card.sourceCatalogId)} series` : ""}`,
+      detail: `${card.sourceCatalogId} · ${card.designType}${secondPrintingSeriesOf(card.sourceCatalogId) ? ` · ${secondPrintingSeriesOf(card.sourceCatalogId)} series` : ""}`,
       body: card.rulesText || `${card.name} ${card.designType}`,
       identifier: `second-printing/${card.sourceCatalogId}`,
       route: { page: "cards", edition: "second-printing", cardId: card.sourceCatalogId },
     }));
+  const current = new Set(secondPrinting.map((result) => (result.route as { cardId?: string }).cardId));
   const firstPrinting: SearchResult[] = cardData.cards
-    .filter((card) => cardSearchText(card).includes(term))
+    .filter((card) => !current.has(card.catalogId) && cardSearchText(card).includes(term))
     .map((card) => ({
       type: "card",
       title: card.name,
-      detail: `First Printing · ${card.catalogId} · ${card.cardType} · ${card.subtype}`,
+      detail: `${card.catalogId} · ${card.cardType} · ${card.subtype}`,
       body: cardSearchText(card),
       identifier: card.catalogId,
-      route: { page: "cards", cardId: card.catalogId },
+      route: card.cardType === "Character" ? { page: "personnel", fighterId: card.catalogId } : { page: "cards", cardId: card.catalogId },
     }));
   const cards = [...secondPrinting, ...firstPrinting];
 

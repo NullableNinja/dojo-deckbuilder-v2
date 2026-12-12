@@ -291,7 +291,7 @@ export function CardForgePage({ route }: { route: ForgeRoute }) {
       return design === current.design && original === current.original ? current : { ...current, design, original };
     });
     const { binder: next, moved } = binderFor(binderNow(), printing);
-    if (moved && commitBinder(next).ok && printing === "second-printing") toast({ title: `${moved === 1 ? "Your forged card plays" : `Your ${moved} forged cards play`} the Second Printing now`, message: "Same menu, same cost: each one's effects are written the Second Printing way." });
+    if (moved && commitBinder(next).ok && printing === "second-printing") toast({ title: `${moved === 1 ? "Your forged card is" : `Your ${moved} forged cards are`} up to date`, message: "Same menu, same cost: each one's effects are written in the current rules." });
   }, [printing, desk.design, desk.original, binder]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const taken = namesBesides(binder, openUid);
@@ -449,7 +449,7 @@ export function CardForgePage({ route }: { route: ForgeRoute }) {
   const readiness = forgeReadiness(design, openUid ?? 1);
   const reforge = printing === "second-printing" ? reforgeReasons(design) : [];
   const blockedBy = !readiness.ready ? `It can't join your Market yet: ${readiness.reasons[0]}. It saves to My cards.`
-    : reforge.length ? `It needs reforging for the Second Printing: swap out ${reforge.join(" and ")}. It saves to My cards.` : null;
+    : reforge.length ? `It needs reforging: swap out ${reforge.join(" and ")}. It saves to My cards.` : null;
   const plan = finishPlan({ dest, binder, slots: slots.open, uid: openUid, swapOut, blockedBy });
   const unchanged = Boolean(savedEntry && sameDesign(savedEntry.design, design));
 
@@ -633,7 +633,7 @@ export function CardForgePage({ route }: { route: ForgeRoute }) {
         const slot = activeFive(binder, slots.open).indexOf(shownEntry.uid);
         const ready = forgeReadiness(shownEntry.design, shownEntry.uid);
         const unmapped = printing === "second-printing" ? reforgeReasons(shownEntry.design) : [];
-        const sitsOut = !ready.ready ? `It sits out of matches until it is fixed: ${ready.reasons.join(". ")}.` : unmapped.length ? `It needs reforging for the Second Printing: swap out ${unmapped.join(" and ")}.` : slot >= 0 && !binder.fiveOn ? "Your Forge Five are switched off on the Play setup, so it sits out until you switch them back on." : null;
+        const sitsOut = !ready.ready ? `It sits out of matches until it is fixed: ${ready.reasons.join(". ")}.` : unmapped.length ? `It needs reforging: swap out ${unmapped.join(" and ")}.` : slot >= 0 && !binder.fiveOn ? "Your Forge Five are switched off on the Play setup, so it sits out until you switch them back on." : null;
         return <ForgeCardScreen entry={shownEntry} pictures={pictures} slot={slot >= 0 ? slot + 1 : null} filled={five.length} sitsOut={sitsOut} fresh={justSaved === shownEntry.uid}
           roster={roster} fighterId={fighterId} onFighter={setFighterId} onPlay={playQuickDuel} onAddToMarket={() => toggleStar(shownEntry)}
           onTest={() => testDesign(shownEntry.design, shownEntry.uid)} onEdit={() => editSaved(shownEntry)} onNew={startNew} onCards={() => navigate({ page: "forge", screen: "binder" })}

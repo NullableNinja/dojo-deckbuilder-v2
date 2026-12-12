@@ -82,9 +82,9 @@ test("a Story bout watched on Auto, or played by hand, pays as before and adds n
   assert.ok(!hand.lines.some((line) => line.id.startsWith("timesheet")));
 });
 
-// ---------- Story Mode v2: Watch and Quick-file ----------
+// ---------- Story Mode v2: Watch and Quick-file (on the Second Printing table the chapters deal) ----------
 
-const TABLE = withEdition({ tempo: true, locations: false, balancedMarket: true, houseRules: [] }, "first-printing");
+const TABLE = withEdition({ tempo: true, locations: false, balancedMarket: true, houseRules: [] }, "second-printing");
 const BOUT = { protagonistId: "DDB-CHR-CORE-001", opponentId: "DDB-CHR-CORE-006", difficulty: "student", seed: 9, seats: [{ hp: 25, maxHp: 25 }, { hp: 14, maxHp: 14 }] };
 
 test("Story v2 Quick-file and Watch file a receipt: all Auto, unwatched or watched, under Story Mode's event kind", () => {

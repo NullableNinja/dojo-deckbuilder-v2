@@ -53,13 +53,15 @@ export function savedMatchFrom(raw: string | null, rulesVersion: string): SavedM
 /**
  * Whether Play should open the mat on the saved duel: there is one, and it is not playing in the pop-up (a save marked
  * `reel` and not left unattended belongs to the pop-up; Play opens its setup instead, §3.6). A save left unattended is
- * still opened, so the mat can show its result as before.
+ * still opened, so the mat can show its result as before. A record that is not a mat save at all (no format 1 and
+ * setup: a damaged or foreign copy) is not resumed either; the mat could not restore it, and Play opens its setup.
  */
 export function duelSaveToResume(raw: string | null): boolean {
   if (!raw) return false;
   try {
     const saved = JSON.parse(raw) as StoredSession | null;
-    return !(saved?.reel === true && saved.unattended !== true);
+    if (saved?.format !== 1 || typeof saved.setup !== "object" || saved.setup === null) return false;
+    return !(saved.reel === true && saved.unattended !== true);
   } catch { return true; }
 }
 

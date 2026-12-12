@@ -1,12 +1,11 @@
 // The edition policy: which printing each activity deals, decided in one place from content/edition-policy.json.
 // One switch moves the game: `secondPrintingPlayable`. While it is false every match deals the First Printing (the
 // Card Library already opens on the Second Printing). When it is true, each activity follows its rule:
-// - "player": the player's printing: the main printing, or the First Printing once Clearance Level 5 clears it;
+// - "player": the player's printing, which is the main printing (the First Printing is retired: no pick, no
+//   Clearance Level unlock; cut-over M11);
 // - "main": the main printing for everyone (shared tables such as the Daily Bout);
 // - "first-printing": always the First Printing (Kata Problems, and activities whose content still names First
 //   Printing cards; `waitsFor` names their item in docs/second-printing-backlog.md).
-// `secondPrintingPreview`: while the switch is off, a player may still pick the Second Printing for their own matches
-// ("player" rule) as a preview; nobody gets it unasked, and shared tables ("main") stay on the First Printing.
 // Whatever the rule, a mode the policy does not list for the Second Printing (`secondPrintingModes`), that its engine
 // cannot play (engine/second-printing-modes.mjs), or that still waits for cards to run (`secondPrintingWaits`, generated
 // into content/editions/second-printing/modes.json: a Boss fight waits for its whole ladder) deals the First Printing:
@@ -22,8 +21,6 @@ export type EditionRule = "player" | "main" | "first-printing";
 export type ActivityPolicy = { label: string; rule: EditionRule; note?: string; waitsFor?: string };
 export type EditionPolicy = {
   secondPrintingPlayable: boolean;
-  /** While not playable: the player may still pick the main printing for their own matches, as a preview. */
-  secondPrintingPreview?: boolean;
   /** The printing matches deal once the Second Printing is playable. */
   mainEdition: Edition;
   /** The printing the Card Library opens on. */
@@ -50,23 +47,19 @@ const ANYONE: PlayerPrinting = { pick: null, firstPrintingCleared: true };
 /** The printing a new match deals when nobody has picked one: the main printing once playable, else the First Printing. */
 export const defaultMatchEdition = (policy: EditionPolicy = EDITION_POLICY): Edition => policy.secondPrintingPlayable ? policy.mainEdition : FIRST;
 
-/** Whether the player may pick this printing for their own matches. */
-export function printingOpen(edition: Edition, player: PlayerPrinting, policy: EditionPolicy = EDITION_POLICY) {
-  if (!policy.secondPrintingPlayable) return edition === FIRST || (edition === policy.mainEdition && Boolean(policy.secondPrintingPreview));
-  return edition === policy.mainEdition || (edition === FIRST && player.firstPrintingCleared);
+/** Whether the player's own matches may deal this printing: only the one printing matches deal (the pick is retired). */
+export function printingOpen(edition: Edition, _player: PlayerPrinting, policy: EditionPolicy = EDITION_POLICY) {
+  return edition === defaultMatchEdition(policy);
 }
 
-/** Why a printing cannot be picked right now: it is not playable yet, it waits for a Clearance Level, or null. */
-export function printingLock(edition: Edition, player: PlayerPrinting, policy: EditionPolicy = EDITION_POLICY): "not-playable" | "clearance" | null {
+/** Why a printing cannot be dealt in the player's own matches: it is retired or not playable yet, or null. */
+export function printingLock(edition: Edition, player: PlayerPrinting, policy: EditionPolicy = EDITION_POLICY): "not-playable" | "retired" | null {
   if (printingOpen(edition, player, policy)) return null;
-  return edition === FIRST ? "clearance" : "not-playable";
+  return edition === FIRST ? "retired" : "not-playable";
 }
 
-/** The printing the player's own matches deal: their pick when it is open, otherwise the main printing. */
-export function playerEdition(player: PlayerPrinting, policy: EditionPolicy = EDITION_POLICY): Edition {
-  if (!policy.secondPrintingPlayable) return player.pick && player.pick !== FIRST && printingOpen(player.pick, player, policy) ? player.pick : FIRST;
-  return player.pick && printingOpen(player.pick, player, policy) ? player.pick : policy.mainEdition;
-}
+/** The printing the player's own matches deal: the one printing matches deal. An older stored pick is ignored. */
+export const playerEdition = (_player: PlayerPrinting, policy: EditionPolicy = EDITION_POLICY): Edition => defaultMatchEdition(policy);
 
 /** What a Second Printing mode still waits for before new matches can deal it (empty: nothing). */
 export const secondPrintingWaitsFor = (mode: string, policy: EditionPolicy = EDITION_POLICY): string[] => policy.secondPrintingWaits?.[mode] ?? [];
@@ -89,11 +82,8 @@ export function editionFor(activity: Activity, player: PlayerPrinting = ANYONE, 
   return editionForMode(playerEdition(player, policy), mode, policy);
 }
 
-/**
- * The Card Library tab a #cards address opens: the tab it names, else the First Printing for a bare card ID (every
- * older #cards/<id> link and the mat's inspector name First Printing cards), else the Library's main printing.
- */
-export const libraryEditionFor = (route: { cardId?: string; edition?: Edition }, policy: EditionPolicy = EDITION_POLICY): Edition => route.edition ?? (route.cardId ? FIRST : policy.libraryEdition);
+/** The Card Library a #cards address opens: the Library's printing, a bare #cards/<id> included (cut-over M11). */
+export const libraryEditionFor = (_route: { cardId?: string; edition?: Edition }, policy: EditionPolicy = EDITION_POLICY): Edition => policy.libraryEdition;
 
 /** The policy with the switch set (tests, and a preview of what flipping it would do). */
 export const withSwitch = (secondPrintingPlayable: boolean, policy: EditionPolicy = EDITION_POLICY): EditionPolicy => ({ ...policy, secondPrintingPlayable });

@@ -1,12 +1,10 @@
 "use client";
 
-import { EDITIONS, useEditionPick } from "./editions";
 import { useFaceChoice } from "./card-style";
 import { CareerStamp } from "./career-stamp";
 import { SettingRow, SettingsRows } from "./setting-rows";
 import { HandLayoutSettings, useHandLayout } from "./hand-layout-setting";
 import { HAND_LAYOUT_WORDS } from "./hand-layouts";
-import { PrintingChoices, sharedTablesNote } from "./printing-choice";
 import { CardStyleSettings } from "./card-style-settings";
 import { ProfileSave } from "./profile-save";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
@@ -17,7 +15,7 @@ type SettingsTab = "you" | "look" | "play" | "save";
 const SETTINGS_TABS: PageTab<SettingsTab>[] = [
   { id: "you", label: "You", hint: "Name, avatar, record" },
   { id: "look", label: "Look", hint: "Cards, colour, light" },
-  { id: "play", label: "Play", hint: "Printing, hand, motion, sound, tours" },
+  { id: "play", label: "Play", hint: "Hand, motion, sound, tours" },
   { id: "save", label: "Your saves", hint: "Back up, move" },
 ];
 /** A Settings tab named in the address, or nothing when the address names none (or one that is not a tab). */
@@ -135,7 +133,6 @@ export default function SettingsPage({ theme, themeChoice, onThemeChoice, accent
 
   const record = useMemo(readPersonalRecord, []);
   const face = useFaceChoice();
-  const editionPick = useEditionPick();
   const comboAtOnce = comboOffersOpenAtOnce.use();
   const sound = useFoleySettings();
   const career = useCareer();
@@ -169,7 +166,7 @@ export default function SettingsPage({ theme, themeChoice, onThemeChoice, accent
           <p>{cloudEnabled ? "Saved in this browser. Sign in to keep it on every device." : "Your record stays in this browser. No account. No backend. No committee minutes."}</p>
           <div className="settings-profile-stats settings-record">
         <button type="button" onClick={() => navigate({ page: "rules" })}><strong>{record.certifiedChapters}<small> / {RULE_CHAPTERS.length}</small></strong><span>rule chapters certified</span><i aria-hidden="true">→</i></button>
-        <button type="button" onClick={() => navigate({ page: "cards", edition: "first-printing" })}><strong>{record.binderCards}</strong><span>cards in the Dojo Binder</span><i aria-hidden="true">→</i></button>
+        <button type="button" onClick={() => navigate({ page: "cards" })}><strong>{record.binderCards}</strong><span>cards in the Dojo Binder</span><i aria-hidden="true">→</i></button>
         <button type="button" onClick={() => navigate({ page: "search" })}><strong>{record.recentSearches}</strong><span>searches on file</span><i aria-hidden="true">→</i></button>
         {career.state && career.status !== "unavailable" ? <button type="button" onClick={() => navigate({ page: "cards" })}><strong>{economy.levelOf(career.state)}<small> CL · {walletOf(career.state).tickets} tickets</small></strong><span>Clearance Level · {career.state.merit.toLocaleString()} Merit</span><i aria-hidden="true">→</i></button> : <div><strong>OPEN</strong><span>Dojo: the full catalog is on loan</span></div>}
       </div>
@@ -196,12 +193,6 @@ export default function SettingsPage({ theme, themeChoice, onThemeChoice, accent
       <div className="settings-profile-actions"><button type="button" className="button ghost" onClick={resetPreferences}>Restore style defaults</button></div>
     </SettingsRows>}
     {tab === "play" && <SettingsRows label="Play">
-      <SettingRow label="Printing" value={editionPick ? EDITIONS[editionPick].name : "Not chosen yet"} eyebrow="Edition">
-      <section className="settings-section paper-stack" aria-labelledby="edition-title">
-        <div className="settings-section-heading"><div><span className="eyebrow">Edition</span><h2 id="edition-title">Choose your printing</h2><p>{sharedTablesNote()}</p></div></div>
-        <PrintingChoices onPicked={(id) => onToast({ kind: "stamp", eyebrow: "Game edition", title: `${EDITIONS[id].name} filed`, message: "Your new matches use this printing.", duration: 2800 })} />
-      </section>
-      </SettingRow>
       <SettingRow label="Motion" value={presentationPreferences.reducedMotion ? "Quiet technique" : "Full HIYAH!"} eyebrow="Motion protocol">
         <section className="settings-section paper-stack" aria-labelledby="motion-title">
         <div className="settings-section-heading"><div><span className="eyebrow">Motion protocol</span><h2 id="motion-title">Control the theatrics</h2><p>Keep the meaning, turn down the spectacle. This setting affects the shared interaction language.</p></div></div>
@@ -240,7 +231,7 @@ export default function SettingsPage({ theme, themeChoice, onThemeChoice, accent
 function ComboOfferSettings() {
   const atOnce = comboOffersOpenAtOnce.use();
   return <section className="settings-section paper-stack" aria-labelledby="combo-offers-title">
-    <div className="settings-section-heading"><div><span className="eyebrow">Learned Combos</span><h2 id="combo-offers-title">Breakthrough offers</h2><p>In the Second Printing, performing a Combo's pattern can earn a Breakthrough: a free Combo, offered once a match at most. A Belt promotion's draft always opens as one sheet.</p></div></div>
+    <div className="settings-section-heading"><div><span className="eyebrow">Learned Combos</span><h2 id="combo-offers-title">Breakthrough offers</h2><p>Performing a Combo's pattern can earn a Breakthrough: a free Combo, offered once a match at most. A Belt promotion's draft always opens as one sheet.</p></div></div>
     <div className="settings-choice-grid"><SettingChoice label="Quiet chip" detail="Waits beside the mat until you open it" selected={!atOnce} onClick={() => comboOffersOpenAtOnce.set(false)} /><SettingChoice label="Open at once" detail="Shows the offer sheet as soon as it appears" selected={atOnce} onClick={() => comboOffersOpenAtOnce.set(true)} /></div>
   </section>;
 }

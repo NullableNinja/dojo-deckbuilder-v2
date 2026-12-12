@@ -97,7 +97,7 @@ function checkEffects(report, context, file, path, effects, { allowWorld = false
     const at = `${path}[${index}]`;
     if (!EFFECT_KINDS.includes(effect?.kind)) { report.error(file, `${at}.kind`, suggest(effect?.kind, EFFECT_KINDS, "an effect kind")); return; }
     if (NUMERIC_KINDS.includes(effect.kind) && !(Number.isFinite(effect.amount) || (effect.kind === "hp" && effect.amount === "full"))) report.error(file, `${at}.amount`, `a ${effect.kind} effect needs a number amount (negative for a cost).`);
-    if (effect.cardId && !context.refs.cards.has(effect.cardId)) report.error(file, `${at}.cardId`, `"${effect.cardId}" is not a card in either printing.`);
+    if (effect.cardId && !context.refs.cards.has(effect.cardId)) report.error(file, `${at}.cardId`, `"${effect.cardId}" is not a card Story Mode deals.`);
     if (effect.pool && !context.cardPools.has(effect.pool)) report.error(file, `${at}.pool`, suggest(effect.pool, context.cardPools, "a card pool"));
     if (effect.to && effect.kind !== "move" && !CARD_DESTINATIONS.includes(effect.to)) report.error(file, `${at}.to`, suggest(effect.to, CARD_DESTINATIONS, "a card destination"));
     if (effect.kind === "token.add" && !TOKENS.includes(effect.token)) report.error(file, `${at}.token`, suggest(effect.token, TOKENS, "a token"));

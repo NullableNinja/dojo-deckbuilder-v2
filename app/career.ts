@@ -24,6 +24,8 @@ import secondPrintingSeries from "../content/editions/second-printing/series.jso
 
 export const CAREER_KEY = "dojo-deckbuilder-v2:paper-fu-career-v1";
 export const CAREER_BACKUP_KEY = "dojo-deckbuilder-v2:paper-fu-career-v1-backup";
+/** The career as it was before the one-collection migration (cut-over M11), kept once and carried in the save file. */
+export const CAREER_BEFORE_ONE_COLLECTION_KEY = "dojo-deckbuilder-v2:paper-fu-career-v1-before-one-collection";
 const CODE_PREFIX = "PFC1";
 
 export type Wallet = Record<string, number>;
@@ -476,10 +478,22 @@ export function createCareerStore({ storage, now = () => new Date(), random = Ma
    * A stored career brought to rest on today's track. A career moved from an older track is written back at once, so
    * the move (and what it paid) happens only once.
    */
+  /** Keeps the career as it was before the one-collection migration, once (the save file carries it; app/save-manifest.ts). */
+  const keepBeforeOneCollection = (stored: CareerState) => {
+    try {
+      const target = storage();
+      if (target && !target.getItem(CAREER_BEFORE_ONE_COLLECTION_KEY)) target.setItem(CAREER_BEFORE_ONE_COLLECTION_KEY, JSON.stringify({ checksum: crc32(JSON.stringify(stored)), data: stored }));
+    } catch { /* storage full or blocked: the migration still runs; the ordinary backup keeps the last save */ }
+  };
+
   function settleStored(stored: CareerState): CareerState {
     const moved = (stored.curveRevision ?? 1) < economy.curveRevision;
-    const state = economy.settle(withModeHistory(stored)).state;
-    if (moved) writeRecord(state);
+    // One collection (cut-over M11): every owned First Printing card, foil and stamp moves onto its Second Printing
+    // twin once. Versioned and idempotent; the save before it stays as the backup record (writeRecord).
+    const migrated = economy.migrateToOneCollection(stored);
+    if (!migrated.summary.already) keepBeforeOneCollection(stored);
+    const state = economy.settle(withModeHistory(migrated.state)).state;
+    if (moved || !migrated.summary.already) writeRecord(state);
     return state;
   }
 
@@ -496,7 +510,8 @@ export function createCareerStore({ storage, now = () => new Date(), random = Ma
       writeRecord(restored);
       return { status: "career", state: restored, restoredFromBackup: true };
     }
-    const created = economy.newCareer({ profileId: Array.from({ length: 4 }, () => Math.floor(random() * 2 ** 32).toString(16).padStart(8, "0")).join(""), createdAt: now().toISOString(), rngSeed: Math.floor(random() * 2 ** 32) || 1 });
+    // A new career starts on one collection: the migration has nothing to move and is stamped done.
+    const created = economy.migrateToOneCollection(economy.newCareer({ profileId: Array.from({ length: 4 }, () => Math.floor(random() * 2 ** 32).toString(16).padStart(8, "0")).join(""), createdAt: now().toISOString(), rngSeed: Math.floor(random() * 2 ** 32) || 1 })).state;
     writeRecord(created);
     return { status: "career", state: created, restoredFromBackup: false };
   }

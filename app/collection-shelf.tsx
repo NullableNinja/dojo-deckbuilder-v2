@@ -10,8 +10,6 @@ import { ALL_CARDS, type CardEntry } from "./search";
 import secondPrintingCollectible from "../content/editions/second-printing/collectible.json";
 import placeholderArt from "./assets/art/card-placeholder-v2.webp";
 
-export const COLLECTION_PRINTINGS = ["second-printing", "first-printing"] as const;
-export const collectionPrintingLabel = (edition: Edition) => edition === "second-printing" ? "Second Printing" : "First Printing";
 export const collectionSeriesName = (name: string) => name.replace(economy.packs.secondPrinting.nameSuffix, "");
 
 const FIRST_CARDS = new Map(ALL_CARDS.map((card) => [card.catalogId, card]));
@@ -65,6 +63,6 @@ export function RecentCards({ edition, opened, faces }: { edition: Edition; open
         <div className="collection-recent-card" aria-hidden="true"><CollectionCardArt cardKey={key} faces={faces} /></div>
         <b>{cardName(key)}</b>
       </a></li>)}
-    </ul> : <p>Cards you file from this printing will appear here.</p>}
+    </ul> : <p>Cards you file will appear here.</p>}
   </section>;
 }

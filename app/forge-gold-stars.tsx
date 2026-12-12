@@ -8,6 +8,7 @@ import { careerStore, economy } from "./career";
 import { useCareer } from "./use-career";
 import { cardRefinement, carryFirst, fighterCards, fighterCommendation, refinableCards, refineCard, returnable, returnSpend, stampLevels, stampWallet, UPGRADE_RULES, type RefinableCard, type Workshop, type WorkshopResult } from "./workshop";
 import { commitWorkshop, useWorkshop, WORKSHOP_VISIT } from "./workshop-store";
+import { REFINEMENTS_REACH_MATCHES } from "./workshop-table";
 import { FighterUpgrades } from "./fighter-upgrades-panel";
 import { CharacterCard } from "./character-card";
 import { BrassStamp } from "./workshop-stamp";
@@ -140,15 +141,16 @@ export function ForgeImproveScreen({ report, header }: { report: (notice: GoldNo
         {refined.map((entry, index) => <li key={entry.card.catalogId} className="workshop-card" data-refined>
           <div className="workshop-card__head"><strong>{entry.card.name}</strong><BrassStamp label="Improved">Improved</BrassStamp></div>
           <RefineCompare entry={entry} refined />
-          <p className="workshop-note">{index < cap ? `Plays in your matches: placed once in your opening Market row while a Forge slot is free (${plural(cap, "improved card")} a match).` : `Waits: a match carries ${plural(cap, "improved card")} at most.`}</p>
-          {index >= cap && <button type="button" className="button" onClick={() => lead(entry)}>Play this one instead<span className="sr-only">: {entry.card.name}</span></button>}
+          <p className="workshop-note">{!REFINEMENTS_REACH_MATCHES ? "Sits out of matches while card improvements are paused." : index < cap ? `Plays in your matches: placed once in your opening Market row while a Forge slot is free (${plural(cap, "improved card")} a match).` : `Waits: a match carries ${plural(cap, "improved card")} at most.`}</p>
+          {REFINEMENTS_REACH_MATCHES && index >= cap && <button type="button" className="button" onClick={() => lead(entry)}>Play this one instead<span className="sr-only">: {entry.card.name}</span></button>}
           {returnable(workshop, "refinement", entry.card.catalogId, WORKSHOP_VISIT) && <button type="button" className="button ghost" onClick={() => giveBack(entry)}>Return the Gold Star</button>}
         </li>)}
       </ul>
     </section>}
+    {REFINEMENTS_REACH_MATCHES ? <>
     <section className="workshop-section" aria-labelledby={`${id}-pick`}>
       <h2 id={`${id}-pick`}>Pick a card you own</h2>
-      <p className="workshop-line">One Gold Star improves one Market card you own, for good: {UPGRADE_RULES.cardRefinement.options.map((option) => `+${option.amount} ${option.stat} on ${option.subtype === "Attack" ? "an Attack" : "a Defense"}`).join(", ")}. First Printing cards for now.</p>
+      <p className="workshop-line">One Gold Star improves one Market card you own, for good: {UPGRADE_RULES.cardRefinement.options.map((option) => `+${option.amount} ${option.stat} on ${option.subtype === "Attack" ? "an Attack" : "a Defense"}`).join(", ")}.</p>
       <label className="workshop-field"><span>Find a card</span><input type="search" value={query} onChange={(event) => { setQuery(event.target.value); setShown(LIST_CHUNK); }} placeholder="Name, Attack or Defense" /></label>
       <p className="workshop-note" aria-live="polite">{career.state || career.status === "everything" ? `${plural(matching.length, "card")} you can improve.` : "Start a career to collect cards: only cards you own can be improved."}</p>
       <ul className="forge-gold-picks">
@@ -161,6 +163,10 @@ export function ForgeImproveScreen({ report, header }: { report: (notice: GoldNo
       </ul>
       {matching.length > shown && <button type="button" className="button ghost workshop-more" onClick={() => setShown((count) => count + LIST_CHUNK)}>Show {Math.min(LIST_CHUNK, matching.length - shown)} more</button>}
     </section>
+    </> : <section className="workshop-section" aria-labelledby={`${id}-pick`}>
+      <h2 id={`${id}-pick`}>Improving cards is paused</h2>
+      <p className="workshop-line">Card improvements are being moved onto the current cards, so no new improvement can be bought right now and improved cards sit out of matches until then. Your Gold Stars are kept for Field Commendations.</p>
+    </section>}
   </div>;
 }
 
@@ -175,7 +181,7 @@ export function ForgeFighterScreen({ fighterId, report, header }: { fighterId?: 
   return <div className="workshop forge-gold">
     {header("Upgrade a fighter", ["Fighter", "Upgrade"], 0)}
     <section className="workshop-section" aria-label="Pick a fighter">
-      <p className="workshop-line">One Field Commendation per fighter: about one HP's worth, measured in 2,000 seeded matches a printing. Pick one upgrade; change it for free between matches.</p>
+      <p className="workshop-line">One Field Commendation per fighter: about one HP's worth, measured in 2,000 seeded matches. Pick one upgrade; change it for free between matches.</p>
       <label className="workshop-field"><span>Fighter</span>
         <select value={fighter.catalogId} onChange={(event) => setChosen(event.target.value)}>{fighters.map((entry) => <option key={entry.catalogId} value={entry.catalogId}>{entry.name}{fighterCommendation(workshop, entry.catalogId) ? " · upgraded" : ""}</option>)}</select>
       </label>

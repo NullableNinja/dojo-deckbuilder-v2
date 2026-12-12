@@ -32,8 +32,6 @@ test("a Second Printing exam recommends Second Printing practice and links the S
   const formless = EXAMINERS.find((examiner) => examiner.name === "Formless");
   const [technique] = techniquesFor(formless, examEdition);
   assert.equal(serializeRoute({ page: "cards", cardId: technique.catalogId, edition: technique.edition }), `#cards/second-printing/${technique.catalogId}`);
-  const [firstTechnique] = techniquesFor(formless, "first-printing");
-  assert.equal(serializeRoute({ page: "cards", cardId: firstTechnique.catalogId, edition: firstTechnique.edition }), `#cards/${firstTechnique.catalogId}`, "First Printing links stay as they were");
   assert.ok(practiceFor(formless, examEdition).every((problem) => problem.id.startsWith("sp-kata-")));
 });
 

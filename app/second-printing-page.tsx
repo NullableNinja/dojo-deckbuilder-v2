@@ -14,7 +14,6 @@ import { OwnershipFilterChips } from "./ownership-filter-chips";
 import { OwnershipMark, ownershipClass, ownershipLabel } from "./ownership-mark";
 import { CARD_PRINTS, pickCardPrint, printOf, useCardLook, type CardPrint } from "./card-style";
 import { navigate, replaceRoute } from "./routing";
-import { EDITION_POLICY } from "./edition-policy";
 import { PriceExplainer, WearGlyph } from "./durability-parts";
 import { dossierEntry, usePrograms, type ProofCard } from "./second-printing-dossier";
 import "./second-printing-page.css";
@@ -61,8 +60,8 @@ const stampKeyOf = (card: ProofCard) => `SP:${card.catalogId}`;
 /** The Second Printing's own notes in the dossier: how to use it, its weakness, the ruling, an example, and its status. */
 function ProofNotes({ card, runs }: { card: ProofCard; runs: boolean | null }) {
   const notes: [string, string | null | undefined][] = [["How to use it", card.decision], ["Its weakness", card.weakness], ["Example", card.example], ["Ruling", card.ruling], ["Reminder", card.reminder]];
-  return <section className="sp-dossier-notes" aria-label="Second Printing notes">
-    <span className="eyebrow">Second Printing · field manual</span>
+  return <section className="sp-dossier-notes" aria-label="Field manual notes">
+    <span className="eyebrow">Field manual</span>
     <dl>{notes.filter(([, text]) => text).map(([label, text]) => <div key={label}><dt>{label}</dt><dd>{text}</dd></div>)}</dl>
     {runs === false && <p className="sp-detail-note">Not in play yet: the engine does not run this card's rules, so no match deals it. It may change when the cards are rewritten.</p>}
     {!hasFinishedArt(card) && <p className="sp-detail-note">The illustration for this card is still being drawn. The cast sketch stands in until it is filed.</p>}
@@ -88,20 +87,16 @@ function CardStylePicker({ stampKey }: { stampKey: string }) {
     </div>
     {!look.everything && <p className="sp-style-progress">
       {look.stamp ? <>Stamped <b>{look.stamp.name}</b>.</> : "Not played in a career match yet."}
-      {look.next ? <> Next: {look.next.rung.name} at {look.next.plays}/{look.next.rung.plays} plays{look.next.rung.wins ? `, ${look.next.wins}/${look.next.rung.wins} in wins` : ""}{look.next.rung.unlocks === "foil" ? " (the foil printing)" : ""}.</> : " Every stamp earned."}
-      {look.foil && " Foil printing on file."}
+      {look.next ? <> Next: {look.next.rung.name} at {look.next.plays}/{look.next.rung.plays} plays{look.next.rung.wins ? `, ${look.next.wins}/${look.next.rung.wins} in wins` : ""}{look.next.rung.unlocks === "foil" ? " (the foil)" : ""}.</> : " Every stamp earned."}
+      {look.foil && " Foil on file."}
     </p>}
     {look.everything && <p className="sp-style-progress">Open Dojo: every print is on loan. Stamps are earned in career matches.</p>}
   </div>;
 }
 
 const KEY = (catalogId: string) => `SP:${catalogId}`;
-/** Where these cards play today, from the edition policy (it must agree with the printing explainer above the page). */
-function whereItPlays(): string {
-  if (EDITION_POLICY.secondPrintingPlayable) return "Quick Duel deals every card that runs; collecting them earns stamps, styles and foils.";
-  if (EDITION_POLICY.secondPrintingPreview) return "Matches deal the First Printing unless you pick this printing in Play (step 3); collecting these cards already earns their series.";
-  return "Matches deal the First Printing until the rewritten cards are cleared for play; collecting them already earns their series.";
-}
+/** Where these cards play today. */
+const WHERE_IT_PLAYS = "Matches deal every card that runs; collecting them earns stamps, styles and foils.";
 
 export function SecondPrintingPage({ embedded = false, cardId, binder }: { embedded?: boolean; cardId?: string; binder?: Binder }) {
   const cards = useProofs();
@@ -135,14 +130,14 @@ export function SecondPrintingPage({ embedded = false, cardId, binder }: { embed
   const Title = embedded ? "h2" : "h1";
   return <section className={`sp-page${embedded ? " is-embedded" : ""}`} aria-labelledby="sp-title">
     <header className="sp-head">
-      <span className="eyebrow">Second Printing</span>
-      <Title id="sp-title">The redesigned cards</Title>
-      <p>Every redesigned card as a digital card. {cards ? `${cards.length} cards${collected !== null ? `, ${collected} collected` : ""}${running ? `; ${cards.filter((card) => running.has(card.catalogId)).length} run on the engine, the rest are marked Not in play yet` : ""}; ${finished} with finished illustrations, the rest wait under a cast sketch.` : "Loading the cards…"} {whereItPlays()}</p>
+      <span className="eyebrow">Card Library</span>
+      <Title id="sp-title">The catalog</Title>
+      <p>{cards ? `${cards.length} cards${collected !== null ? `, ${collected} collected` : ""}${running ? `; ${cards.filter((card) => running.has(card.catalogId)).length} run on the engine, the rest are marked Not in play yet` : ""}; ${finished} with finished illustrations, the rest wait under a cast sketch.` : "Loading the cards…"} {WHERE_IT_PLAYS}</p>
       {/* Folded on every width: on a phone the paragraph pushed the search and the first cards below the fold (mobile audit collection-3). */}
       <details className="sp-two-prices"><summary>Why Weapons and Armor show two prices</summary><p><WearGlyph />Weapons and Armor print two prices: the coin is the normal price, for an item that lasts the whole match; the small <b>Wear</b> tag is the cheaper price it costs with the <Term id="durability">Durability</Term> house rule, when it can break. Open a card to see both explained.</p></details>
     </header>
     <div className="sp-filters">
-      <label className="sp-search"><span>Search the proofs</span><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Name, rules or tag" /></label>
+      <label className="sp-search"><span>Search the cards</span><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Name, rules or tag" /></label>
       <div className="sp-filter-row">
       <div className="sp-families" role="group" aria-label="Card family">
         {FAMILIES.map(([id, label]) => <button key={id} type="button" className={family === id ? "is-active" : ""} aria-pressed={family === id} onClick={() => setFamily(id)}>{label}</button>)}
@@ -154,7 +149,7 @@ export function SecondPrintingPage({ embedded = false, cardId, binder }: { embed
     {cards && <p className="sp-count" aria-live="polite">{filtered.length} {filtered.length === 1 ? "card" : "cards"}</p>}
     <ul className="sp-grid">
       {filtered.slice(0, shown).map((card) => { const look = collection.look(KEY(card.catalogId)); const series = seriesOf.get(KEY(card.catalogId)); return <li key={card.catalogId}>
-        <button type="button" className={`sp-tile ${ownershipClass(look)}`} onClick={() => setOpen(card)} aria-label={`Open ${card.name}, Second Printing. ${ownershipLabel(look, series)}${runs(card) === false ? " Not in play yet." : ""}`}>
+        <button type="button" className={`sp-tile ${ownershipClass(look)}`} onClick={() => setOpen(card)} aria-label={`Open ${card.name}. ${ownershipLabel(look, series)}${runs(card) === false ? " Not in play yet." : ""}`}>
           <CardFace card={card} stampKey={stampKeyOf(card)} finish={look === "unfiled" ? "plain" : foils?.has(KEY(card.catalogId)) ? "foil" : undefined} price />
           <OwnershipMark look={look} seriesName={series} />
           {runs(card) === false && <span className="sp-tile-pending">Not in play yet</span>}
@@ -179,13 +174,13 @@ function Dossier({ card, cards, runs, series, starter, owned, foil, binder, onOp
   const next = at >= 0 && at < cards.length - 1 ? cards[at + 1] : undefined;
   const key = KEY(card.catalogId);
   const program = programs?.[card.catalogId];
-  const status = owned === null ? "Open Dojo: every card is on loan." : owned ? `Collected${foil ? ", with the foil printing" : ""}.` : "Not collected yet.";
+  const status = owned === null ? "Open Dojo: every card is on loan." : owned ? `Collected${foil ? ", with the foil" : ""}.` : "Not collected yet.";
   return <Suspense fallback={null}><CardInspector
     card={dossierEntry(card, runs, series)}
     imageUrl=""
     face={<CardFace card={card} size="lg" finish={foil ? "foil" : undefined} stampKey={stampKeyOf(card)} className="sp-detail-face" price />}
     effectEntry={{ name: card.name, effects: (program ?? []) as never }}
-    effectRevision={programs ? "Second Printing" : "loading…"}
+    effectRevision={programs ? "Current rules" : "loading…"}
     effectSource="editions/second-printing/effects.json"
     edition="second-printing"
     saved={Boolean(binder?.savedIds.has(key))}
@@ -195,7 +190,7 @@ function Dossier({ card, cards, runs, series, starter, owned, foil, binder, onOp
     onPrevious={() => previous && onOpen(previous)} onNext={() => next && onOpen(next)}
     onClose={onClose}
     reveal
-    provenance={<div className={`dossier-provenance${owned === false ? " is-sealed" : ""}`}><p><b>{starter ? "Starter deck (Second Printing): issued to every player on day one." : series ? `Found in ${series} packs (Second Printing).` : "Second Printing."}</b> {status}{runs === false ? " Not in play yet." : ""}</p>
+    provenance={<div className={`dossier-provenance${owned === false ? " is-sealed" : ""}`}><p><b>{starter ? "Starter deck: issued to every player on day one." : series ? `Found in ${series} packs.` : "Standard issue."}</b> {status}{runs === false ? " Not in play yet." : ""}</p>
       {owned !== null && <FoilStatus cardKey={key} />}</div>}
     related={<><PriceExplainer card={card} /><ProofNotes card={card} runs={runs} /><CardStylePicker stampKey={stampKeyOf(card)} /></>}
   /></Suspense>;

@@ -216,3 +216,66 @@ test("no Story Mode v2 style borrows the guard or health green", () => {
   assert.ok(files.length > 0);
   for (const name of files) assert.doesNotMatch(readFileSync(`app/${name}`, "utf8"), /--pf-health-high|--pf-guard|--green|#(?:2e7d32|3a7d44|4caf50)\b/i, name);
 });
+
+// Cut-over: Story Mode v2 deals the Second Printing. Its catalog (starter deck, Market, Equipment) is read by data rule
+// from the Second Printing game data its bouts are played with, so every card a run can deal is a Second Printing card.
+test("Story Mode v2 deals the Second Printing: its catalog and its bout table", async () => {
+  const { loadGameData } = await import("../engine/rules-loader.mjs");
+  const { createSecondPrintingData } = await import("../engine/second-printing-game.mjs");
+  const { storyCatalog } = await import("../engine/story/catalog.mjs");
+  const { loadCatalog, loadSecondPrintingData } = await import("../scripts/story-package-fs.mjs");
+  const { editionFor } = await import("../app/edition-policy.ts");
+  const { editionOf, withEdition } = await import("../app/editions.ts");
+  const pack = JSON.parse(readFileSync("content/editions/second-printing/runtime.json", "utf8"));
+  const statuses = JSON.parse(readFileSync("content/editions/second-printing/statuses.json", "utf8"));
+  // The data the browser builds (EngineSession.secondPrintingData over the same JSON): the Node twin builds the same catalog.
+  const data = createSecondPrintingData(await loadGameData(), { cards: pack.cards, programs: pack.programs, statuses, learnedCombos: pack.learnedCombos });
+  const catalog = loadCatalog(".");
+  assert.deepEqual(catalog, storyCatalog(data), "scripts/story-package-fs.mjs loadCatalog is app/saga-package.ts sagaCatalog's twin");
+  assert.equal(loadSecondPrintingData(".").edition, "second-printing");
+  // Every card the catalog can deal is a Second Printing card: the rewritten starters, the Market's, its Equipment.
+  for (const id of [...catalog.starterDeck, ...catalog.pools.market, ...catalog.pools.equipment]) assert.equal(data.byId.get(id)?.edition, "second-printing", `${id} is dealt from the Second Printing`);
+  assert.ok(catalog.pools.market.every((id) => ["Technique Deck", "Item Deck"].includes(data.byId.get(id).deck) && !catalog.starterDeck.includes(id)), "the Market's decks, never a starter");
+  assert.ok(catalog.pools.equipment.length && catalog.pools.equipment.every((id) => ["Weapon", "Gear", "Defense Equipment"].includes(data.byId.get(id).subtype)));
+  // The app reads that data and that table; no saga screen reads the First Printing catalog.
+  assert.match(readFileSync("app/saga-package.ts", "utf8"), /storyCatalog\(EngineSession\.secondPrintingData\(\)\)/);
+  assert.match(readFileSync("app/saga-assets.ts", "utf8"), /EngineSession\.secondPrintingData\(\)/);
+  for (const file of readdirSync("app").filter((name) => name.startsWith("saga-"))) {
+    const source = readFileSync(`app/${file}`, "utf8");
+    assert.doesNotMatch(source, /from "\.\/data\/cards\.json"/, `${file} never reads the First Printing catalog`);
+    assert.doesNotMatch(source.replace(/^\s*(\/\/|\*|\/\*\*).*$/gm, ""), /[">][^"<]*\b(First|Second) Printing\b/, `${file} shows no printing words`);
+  }
+  assert.equal(editionFor("saga"), "second-printing");
+  assert.match(readFileSync("app/saga-launch.ts", "utf8"), /withEdition\(\{[^}]*\}, editionFor\(SAGA_EVENT\)\)/);
+  assert.equal(editionOf({ mode: "quick-duel", table: withEdition({ tempo: true, locations: true, balancedMarket: true, houseRules: [] }, editionFor("saga")) }), "second-printing", "the mat, Watch, Quick-file and the odds play that table");
+});
+
+test("a Story run saved before the move replays on the Second Printing catalog, and a kept card it no longer deals is dropped", async () => {
+  const { loadPackage, loadSecondPrintingData } = await import("../scripts/story-package-fs.mjs");
+  const { simulateChapter } = await import("../engine/story/sim.mjs");
+  const { runState } = await import("../app/saga-store.ts");
+  const data = loadSecondPrintingData(".");
+  const env = { pkg: indexPackage(loadPackage("act-one-invoices", ".")), catalog: ENV.catalog };
+  // The First Printing catalog a run was dealt from before (the old loader), by the same data rule.
+  const firstCards = JSON.parse(readFileSync("app/data/cards.json", "utf8")).cards;
+  const firstMarket = firstCards.filter((card) => card.deck === "Technique Deck" || card.deck === "Item Deck");
+  const older = { pkg: env.pkg, catalog: { starterDeck: env.catalog.starterDeck, pools: { market: firstMarket.map((card) => card.catalogId), equipment: firstMarket.filter((card) => ["Weapon", "Gear", "Defense Equipment"].includes(card.subtype)).map((card) => card.catalogId) } } };
+  let replayed = 0;
+  for (const arc of env.pkg.arcs.values()) for (const chapterId of arc.chapters.filter((id) => env.pkg.chapters.get(id)?.board)) {
+    for (const seed of [3, 11]) {
+      const { actions } = simulateChapter(older, { arcId: arc.id, chapterId, seed });
+      const half = actions.slice(0, Math.floor(actions.length / 2));
+      const state = runState(env, { arcId: arc.id, chapterId, seed, actions: half, carry: {}, snapshot: null, bout: null });
+      if (!state) continue; // closes as "Case reassigned" (app/saga-store.ts reconcileSaga), never a crash
+      replayed += 1;
+      const dealt = [...runDeck(env, state), ...Object.values(state.boutNext.you).flat(), ...state.queue.flatMap((pending) => (pending.options ?? []).map((option) => option.card).filter(Boolean))];
+      for (const id of dealt.filter((entry) => typeof entry === "string")) assert.ok(data.byId.has(id), `${id} is in the Second Printing data`);
+    }
+  }
+  assert.ok(replayed > 0);
+  const [arc] = env.pkg.arcs.values();
+  const chapterId = arc.chapters.find((id) => env.pkg.chapters.get(id)?.board);
+  assert.deepEqual(createChapterRun(env, { arcId: arc.id, chapterId, seed: 1, carry: { card: "DDB-TEC-GONE-999" } }).deck.added, [], "a kept card the catalog no longer deals is dropped");
+  const kept = env.catalog.pools.market[0];
+  assert.deepEqual(createChapterRun(env, { arcId: arc.id, chapterId, seed: 1, carry: { card: kept } }).deck.added, [kept], "a kept card it deals stays (by its catalog ID: the Second Printing card)");
+});
