@@ -44,11 +44,23 @@ export function decisionsFromIndices(recorded: SessionSetup, indices: number[]):
 }
 
 const packIndices = (indices: number[]) => indices.map((index) => index < 61 ? DIGITS[index] : `~${index.toString(36)}~`).join("");
-function unpackIndices(text: string) {
+const BASE36 = /^[0-9a-z]+$/;
+/** The indices back from their text, or null for text no code could hold (an unclosed or empty ~ escape, a stray sign).
+ * Each step moves forward, so a crafted code is refused after one pass over it. */
+function unpackIndices(text: string): number[] | null {
   const out: number[] = [];
   for (let position = 0; position < text.length; position += 1) {
-    if (text[position] === "~") { const end = text.indexOf("~", position + 1); out.push(Number.parseInt(text.slice(position + 1, end), 36)); position = end; }
-    else out.push(DIGITS.indexOf(text[position]));
+    if (text[position] === "~") {
+      const end = text.indexOf("~", position + 1);
+      const digits = end < 0 ? "" : text.slice(position + 1, end);
+      if (!BASE36.test(digits)) return null;
+      out.push(Number.parseInt(digits, 36));
+      position = end;
+    } else {
+      const index = DIGITS.indexOf(text[position]);
+      if (index < 0) return null;
+      out.push(index);
+    }
   }
   return out;
 }
@@ -92,7 +104,8 @@ export async function decodeMatch<Extra extends object>(prefix: string, code: st
   if (!parsed?.s) return null;
   try {
     const setup = unpackSetup(parsed.s);
-    const decisions = decisionsFromIndices(setup, unpackIndices(parsed.i ?? ""));
+    const indices = unpackIndices(parsed.i ?? "");
+    const decisions = indices && decisionsFromIndices(setup, indices);
     return decisions ? { saved: { format: 1, setup, decisions }, extra: parsed.x ?? null } : null;
   } catch {
     return null;
