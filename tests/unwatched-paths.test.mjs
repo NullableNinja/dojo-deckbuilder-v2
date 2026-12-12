@@ -231,7 +231,7 @@ test("mode unlocks: sparring names an open-from-the-start mode, and a sealed one
   assert.deepEqual([sealed.back.reports, sealed.back.pto > 0, sealed.sheet], [0, true, null], "Paid Time Off still banks; no sparring");
 });
 
-test("Auto watched faster than 1x is recorded by speed (decision 267): the session reads the shared auto-speed setting", () => {
+test("Auto watched faster than 1x is recorded by speed (decision 268): the session reads the shared auto-speed setting", () => {
   const session = handedToAuto(83);
   session.watchSpeed = () => 4;
   for (let guard = 0; guard < 3000 && !session.over && !session.personToAct(); guard += 1) session.stepBots({ maxSteps: 1 });

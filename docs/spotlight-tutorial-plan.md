@@ -404,7 +404,13 @@ completing the tour, `guide` as a list of guides who take turns one per run (`gu
 `paper-fu-tours-v1`, `startTour`), a guide's own words per step (`say`) and outro, an `offer` block for a surface's
 one-time offer, `useTour`'s `run` (a restart while the surface is open) and facts that may read whether the run is
 going, the chip's `chipPlace="bottom"`, the guide's name under the portrait, and a read-only target below the fold
-scrolled into view. The first-match tour is unchanged (Coach Karen stays its one guide).
+scrolled into view.
+
+The first-match tour (both printings' files) no longer has Coach Karen (owner, Dec 12: "Please change from Coach
+Karen"). Like the Forge's how-to, its guides are The Fundamentals' trainers, Alice, Bob, the Dummy and Formless, taking
+turns one per run (the run count from `startTour` in `launchOrientation`), each with their own words for the welcome,
+both endings (`counter`, `finish-it`) and the closing note, and with their examiner portrait. The Play page's one-time
+offer says "a trainer from The Fundamentals". The drafts above that name Coach Karen are the original study.
 
 ---
 

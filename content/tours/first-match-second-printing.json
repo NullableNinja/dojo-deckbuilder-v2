@@ -1,13 +1,48 @@
 {
-  "$comment": "Orientation Day on the Second Printing (docs/second-printing-cutover-plan.md, milestone 3): the same tour as first-match.json, dealt while the edition policy deals Orientation Day the Second Printing (app/tour/tours.ts picks the file by its match's edition; both share the id, so a player's progress carries). The rewritten starters change the beats (and the Dummy keeps only its Basic Jab of the Attacks, because a Jab that Hits draws a card and could bring a second swing the tour has no step for): Basic Shin Kick leaves the Dummy 1 Crumpled, Wild Swing asks Focus or +1 Power as it is thrown (the copy asks for the Focus, so the Reversal lesson still comes), and High Guard deals 1 damage back when it Blocks. Combo learning is off for this one match (a draft sheet at the first promotion would interrupt the lesson); the Belt step says what a promotion brings in a normal match. tests/first-match-tour.test.mjs plays both files' golden lines. Cards are named here only, never in code.",
+  "$comment": "Orientation Day on the Second Printing (docs/second-printing-cutover-plan.md, milestone 3): the same tour as first-match.json, dealt while the edition policy deals Orientation Day the Second Printing (app/tour/tours.ts picks the file by its match's edition; both share the id, so a player's progress carries). The rewritten starters change the beats (and the Dummy keeps only its Basic Jab of the Attacks, because a Jab that Hits draws a card and could bring a second swing the tour has no step for): Basic Shin Kick leaves the Dummy 1 Crumpled, Wild Swing asks Focus or +1 Power as it is thrown (the copy asks for the Focus, so the Reversal lesson still comes), and High Guard deals 1 damage back when it Blocks. Combo learning is off for this one match (a draft sheet at the first promotion would interrupt the lesson); the Belt step says what a promotion brings in a normal match. tests/first-match-tour.test.mjs plays both files' golden lines. Cards are named here only, never in code. The guides take turns, one per run, in this order (owner, Dec 12: \"Please change from Coach Karen\"), as the Forge's how-to does: Alice, Bob, the Dummy, Formless, The Fundamentals' examiners, each with their own words for the welcome, both endings and the closing note.",
   "id": "first-match",
   "version": 1,
   "surface": "mat",
   "title": "Orientation Day",
   "summary": "A guided first match against the Crash Test Dummy: one full round and a knockout, about two minutes.",
-  "guide": {
-    "name": "Coach Karen"
-  },
+  "guide": [
+    {
+      "name": "Alice",
+      "say": {
+        "welcome": "That's you, Sensei Ducktape: {hp.me} HP. The Crash Test Dummy has {hp.them}. Take it to 0. I show each opening once; then you make your own.",
+        "counter": "You blocked, so you may strike straight back once a round. That is an opening you made. Counter with Basic Shin Kick!",
+        "finish-it": "Your turn, and the Dummy has {hp.them} HP left. Don't admire it. Press Proceed to Yell, then throw any Attack."
+      },
+      "outro": "Better. You make your own openings now. Finish the Dummy your way; the Certificate of Orientation is waiting."
+    },
+    {
+      "name": "Bob",
+      "say": {
+        "welcome": "That's you, Sensei Ducktape: {hp.me} HP. The Crash Test Dummy has {hp.them}. Knock it to 0 and you win. I have nowhere else to be until Thursday.",
+        "counter": "You blocked, so you may strike straight back once a round. Best part of a good guard. Counter with Basic Shin Kick!",
+        "finish-it": "Your turn again, and the Dummy has {hp.them} HP left. Press Proceed to Yell, then throw any Attack. I'm not fussy."
+      },
+      "outro": "There it is. Finish the Dummy your way. Your Certificate of Orientation is waiting, nicer than the one in my desk."
+    },
+    {
+      "name": "The Dummy",
+      "say": {
+        "welcome": "(The clipboard reads: \"You: Sensei Ducktape, {hp.me} HP. The Crash Test Dummy: {hp.them}. Knock it to 0 to win.\") Squeak.",
+        "counter": "(Squeak of approval.) You blocked, so you may strike straight back once a round. Counter with Basic Shin Kick!",
+        "finish-it": "(The clipboard reads: \"Dummy: {hp.them} HP left. Press Proceed to Yell, then throw any Attack.\") Squeak."
+      },
+      "outro": "(The clipboard reads: \"You've got it from here. Finish it your way; the Certificate of Orientation is waiting.\")"
+    },
+    {
+      "name": "Formless",
+      "say": {
+        "welcome": "That's you, Sensei Ducktape: {hp.me} HP. The Crash Test Dummy has {hp.them}. Bring it to 0. Each turn asks a question; I will show you how to answer.",
+        "counter": "You blocked, and the question turned around. Once a round you may strike straight back: counter with Basic Shin Kick!",
+        "finish-it": "Your turn again. The Dummy has {hp.them} HP left. Press Proceed to Yell, then throw any Attack: the answer is yours."
+      },
+      "outro": "You have the shape of it now. Finish the Dummy your way; the Certificate of Orientation is waiting."
+    }
+  ],
   "outro": "You've got it from here. Finish the Dummy off your way; the Certificate of Orientation is waiting.",
   "match": {
     "edition": "second-printing",

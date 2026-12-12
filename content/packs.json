@@ -1873,7 +1873,7 @@
     "previousRevisions": [
       {
         "revision": 2,
-        "note": "Dec 11 track (decision 257), fitted without time away. Revision 3 (Dec 12, decision 267) is fitted with time away on and with watched Auto counting less toward the level by speed; the same rewards at every level, so a career moves at the same level and share of the way to the next, and Merit the new totals do not need is kept as Merit only.",
+        "note": "Dec 11 track (decision 257), fitted without time away. Revision 3 (Dec 12, decision 268) is fitted with time away on and with watched Auto counting less toward the level by speed; the same rewards at every level, so a career moves at the same level and share of the way to the next, and Merit the new totals do not need is kept as Merit only.",
         "meritTotals": [0, 175, 525, 1000, 1550, 2300, 3050, 3950, 5200, 6450, 8050, 10000, 12000, 14100, 16400, 19300, 22200, 25300, 28700, 32100, 36500, 40900, 45400, 50300, 55500, 60700, 66200, 71800, 77700, 84000],
         "afterFinalMeritPerReward": 6500
       },
