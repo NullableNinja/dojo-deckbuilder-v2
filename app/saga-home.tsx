@@ -23,7 +23,7 @@ import { SagaChapterPlay, type BoutResult } from "./saga-play";
 import { boutContext, boutOnMat, launchSagaBout, takeOverSagaBout, resumeSagaBout, sagaBoutResult, type SagaBout } from "./saga-launch";
 import {
   absorbV1, boutKey, fileChapterWin, commitSaga, fileBoutResult, finishRun, forgeMaterialIn, holdsLog, pickKeepsake, readSaga, reconcileSaga, runState, sagaProgress,
-  startChapter, startHandoff, startNight, withActions, withBoutOut, type Saga, type SagaRun, type WorldBulletin as WorldBulletinRecord,
+  chapterInPlay, playChapter, startHandoff, startNight, withActions, withBoutOut, type Saga, type SagaRun, type WorldBulletin as WorldBulletinRecord,
 } from "./saga-store";
 import type { RunAction, RunEnv, RunState } from "./saga-view.ts";
 import { NightShift } from "./saga-night";
@@ -163,8 +163,7 @@ export default function SagaHome({ board, ledger = false }: { board: boolean; le
   }, [takeStored]);
 
   const play = useCallback((arcId: string, chapterId: string) => {
-    const current = saga.run;
-    const next = current?.arcId === arcId && current.chapterId === chapterId ? saga : commitSaga((stored) => startChapter(env, stored, arcId, chapterId, newRunSeed()));
+    const next = chapterInPlay(saga, arcId, chapterId) ? saga : commitSaga((stored) => playChapter(env, stored, arcId, chapterId, newRunSeed()));
     if (next) setState({ saga: next, finished: null });
     setCelebrating(null);
     navigate({ page: "campaigns", story: { view: "board" } });
