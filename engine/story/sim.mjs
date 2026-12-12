@@ -103,6 +103,38 @@ export function autoAction(env, state) {
   return legal[0];
 }
 
+/**
+ * What Auto-roll may do now (framework §7, SM2-147, SM2-148), or null where the rules keep the decision for the player:
+ * story scenes, event options, level-ups, shops, rewards, Keepsakes, crossroads, bouts, the pre-roll pick when the tray
+ * holds build dice, pocketing, nudges and rerolls are never auto-played. It rolls when the tray has one pair to throw;
+ * it keeps a die when the throw leaves one move, or, with `steer`, by the published policy (keepScore: the objective,
+ * then a story stop, a rest when HP is low, an event, treasure, a fight). Returns the action and, for a steered keep,
+ * the steps and the kind of space it lands on, so the board can say "Auto-steer kept 4 (Rest stop)".
+ */
+export function autoPlayStep(env, state, { steer = false } = {}) {
+  if (state.status !== "active" || state.queue.length) return null;
+  const legal = legalActions(env, state);
+  if (!state.thrown) {
+    const rolls = legal.filter((action) => action.type === "roll");
+    return rolls.length === 1 ? { action: rolls[0], steered: null } : null;
+  }
+  const plain = legal.filter((action) => action.type === "keep" && !action.pocket && !action.nudge);
+  const moves = new Map(plain.map((action) => [JSON.stringify(landingOfKeep(env, state, action)), action]));
+  if (moves.size === 1) return { action: plain[0], steered: null };
+  if (!steer || !plain.length) return null;
+  const best = plain.map((action) => ({ action, score: keepScore(env, state, action) })).sort((a, b) => b.score - a.score || a.action.index - b.action.index)[0].action;
+  const landing = landingOfKeep(env, state, best);
+  return { action: best, steered: { steps: landing.steps, kind: landing.at ? kindOf(env, state, landing.at) : null } };
+}
+
+/** Where a keep would end along the default route (for comparing keeps; a route move names its target kind). */
+function landingOfKeep(env, state, action) {
+  const result = state.thrown.results[action.index];
+  if (result.to) return { to: result.to.nearest ?? null, at: null, steps: null };
+  const steps = (action.steps ?? result.steps) + (action.nudge ?? 0);
+  return { at: aheadOf(env, state, steps).at(-1) ?? state.peg, steps };
+}
+
 /** The simulator's stand-in bout: a seeded win chance from HP, level and the opponent's HP. */
 export function simBout(env, state) {
   const setup = boutSetup(env, state);
