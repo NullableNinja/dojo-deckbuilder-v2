@@ -59,6 +59,8 @@ export const SAVE_RECORDS: readonly SaveRecordSpec[] = [
   // revealed modes whose first visit still owes a welcome.
   ...local("progress", ["paper-fu-mode-reveals-v1"]),
   ...local("progress", ["paper-fu-postcards-v1", "paper-fu-replays-v1"], { heavy: true }),
+  // The Highlight Binder (app/saga-binder.ts): up to ten kept Story bouts as replay codes, at most 64 KB.
+  ...local("progress", ["paper-fu-highlight-binder-v1"], { heavy: true }),
   // Time away (app/away.ts): the away clock, the drilled fighter, sparring reports waiting and the last sheet's slip.
   ...local("progress", ["paper-fu-away-v1"]),
   ...local("setting", [

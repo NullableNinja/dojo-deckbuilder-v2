@@ -613,3 +613,11 @@
   .saga-sheet-actions.is-docked { padding-block: 6px calc(6px + env(safe-area-inset-bottom)); border-top-width: 2px; }
   .saga-sheet-actions.is-docked .saga-primary { min-height: 44px; }
 }
+
+/* The Highlight Binder (SM2-159), on the Arc Ledger: kept bouts with Replay and Take out, recent ones with Keep. */
+.saga-binder-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.saga-binder-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 8px; padding: 8px 10px; background: var(--pf-surface); border: 1.5px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); }
+.saga-binder-list li span { display: grid; gap: 2px; min-width: 0; font-size: 13px; }
+.saga-binder-list li small { color: var(--pf-ink-soft); font-size: 12px; }
+.saga-binder-list .saga-ghost { min-height: 44px; display: inline-grid; place-items: center; text-decoration: none; }
+.saga-binder-sub { margin: 4px 0 0; font: 800 12px/1.2 var(--pf-label); letter-spacing: .12em; text-transform: uppercase; color: var(--pf-ink-soft); }
