@@ -14,7 +14,10 @@ type CatalogCard = ArtCard & { cardType?: string; subtype?: string | null; fpCos
 let byId: Map<string, CatalogCard> | null = null;
 const cards = () => (byId ??= new Map((sagaCardIndex.cards as CatalogCard[]).map((card) => [card.catalogId, card])));
 const BACKDROPS = import.meta.glob<string>("./assets/locations/backdrops/*.webp", { eager: true, query: "?url&no-inline", import: "default" });
-const CHAPTER_ART = import.meta.glob<string>("./assets/story/campaigns/*/*.webp", { eager: true, query: "?url&no-inline", import: "default" });
+// Every Story picture by its path under app/assets/story (docs/content/README.md, the Story art drop-in folders):
+// chapter title art (campaigns/NNN/…), covers, boards, event art, vignettes, stamps, pegs and story backdrops. Only
+// URLs are bundled; the pictures load when a screen shows them.
+const CHAPTER_ART = import.meta.glob<string>("./assets/story/**/*.webp", { eager: true, query: "?url&no-inline", import: "default" });
 
 /**
  * `VITE_STORY_NO_ART=1` (the no-art audit, npm run audit:story -- --no-art) draws every screen as if no story art
@@ -48,10 +51,18 @@ export const sagaPortrait = (id: string | null | undefined) => {
   return card ? fighterIllustrationUrl(card) ?? resolveSprite(card, "ready-stance").url : undefined;
 };
 
-/** A scene backdrop by its location id (app/assets/locations/backdrops), or undefined for the paper placeholder. */
+/** A scene backdrop by its location id (app/assets/locations/backdrops), or undefined for the paper placeholder. The
+ * portrait Story backdrops (app/assets/story/backdrops) are read with sagaStoryArt("backdrops", id). */
 export const sagaBackdrop = (id: string | null | undefined) => (id && !NO_ART ? BACKDROPS[`./assets/locations/backdrops/${id}.webp`] : undefined);
 
-/** A chapter's title art ("campaigns/001/001-chapter-1"), or undefined for the placeholder. */
+/** The Story art folders a picture can be dropped in (app/assets/story/<kind>/<id>.webp). */
+export type StoryArtKind = "covers" | "boards" | "events" | "vignettes" | "stamps" | "pegs" | "backdrops";
+/** A Story picture by kind and id (an arc's cover by arc id, a board by chapter or board id, an event's art by event
+ * id…), or undefined for the screen's placeholder. */
+export const sagaStoryArt = (kind: StoryArtKind, id: string | null | undefined) => (id && !NO_ART ? CHAPTER_ART[`./assets/story/${kind}/${id}.webp`] : undefined);
+
+/** A chapter's title art by its path under app/assets/story ("campaigns/001/001-chapter-1", "covers/arc-parry"), or
+ * undefined for the placeholder. */
 export const sagaChapterArt = (id: string | null | undefined) => (id && !NO_ART ? CHAPTER_ART[`./assets/story/${id}.webp`] : undefined);
 
 /** A location id as words, for a placeholder or a caption ("first-aid-classroom" → "First aid classroom"). */

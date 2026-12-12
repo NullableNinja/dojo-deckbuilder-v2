@@ -6,10 +6,12 @@ import { readFileSync } from "node:fs";
 import { loadGameData } from "../engine/rules-loader.mjs";
 import { createSecondPrintingData, SecondPrintingGame, timingWindows } from "../engine/second-printing-game.mjs";
 import { trialCard } from "../engine/card-trials.mjs";
+import { baseRosterData } from "./fixtures/base-roster.mjs";
 
 const read = (file) => JSON.parse(readFileSync(new URL(`../content/editions/second-printing/${file}`, import.meta.url), "utf8"));
 const pack = { cards: read("cards.json").cards, programs: read("effects.json").programs, statuses: read("statuses.json") };
-const base = await loadGameData();
+// The fixture roster (the base 41): the seed-picked trials never move when a fighter is dropped in.
+const base = baseRosterData(await loadGameData());
 const data = createSecondPrintingData(base, pack);
 const fighters = base.cards.filter((card) => card.cardType === "Character");
 const createGame = (seed) => new SecondPrintingGame(data, { seed, characters: [fighters[seed % fighters.length], fighters[(seed * 7 + 3) % fighters.length]] });

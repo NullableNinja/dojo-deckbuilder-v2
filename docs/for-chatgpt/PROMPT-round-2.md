@@ -1,9 +1,8 @@
 # Paper-Fu, round 2: your brief
 
-> **Owner's settings for this round** (the owner edits these two lines before pasting):
-> - Librarian Lin (request #1, item 4): **skip**. Write her only if this line says "Lin: yes".
-> - Repository: `NullableNinja/dojo-deckbuilder`. If the owner says the repo has moved, use
->   `NullableNinja/dojo-deckbuilder` in every link instead; the `-v2` repo becomes a read-only archive.
+> **Owner's settings for this round** (set by the owner on Dec 12):
+> - Librarian Lin (request #1, item 4): **Lin: yes**. Write her ability as a fourth errata card.
+> - Repository: `NullableNinja/dojo-deckbuilder` (the game moved here on Dec 12; the `-v2` repo is retired).
 
 ## 1. Who you are on this team
 
@@ -177,15 +176,17 @@ https://github.com/NullableNinja/dojo-deckbuilder/blob/main/docs/story/story-pac
    | World banter lines | One line per file, or a list | `content/additions/banter/<line id>.json` |
    | Voice lines for an existing fighter | One fighter's batch per file | `content/additions/voice-lines/<fighter-slug>-<batch>.json` |
    | New cards | One card per file, in the shape of the folder's README (leave `catalogId` out) | `content/additions/cards/<card-name-slug>.json` |
-   | Changes to existing cards (#1, #8) | One JSON block per card, in the shape of [card-data-round-2.md](card-data-round-2.md) | The card's name and catalog ID (errata are not a drop-in yet: Claude applies them) |
+   | Changes to existing cards and fighters (#1, #8) | One errata file per card: its catalog ID, a reason, and only the fields that change (see the errata README) | `content/additions/errata/<catalog-id-lowercase>.json` |
    | New statuses | A proposal per file | `content/additions/statuses/<status-slug>.json` |
-   | Examiners and other new fighters (#5) | `fighter.json` plus art in the fighter's folder | `content/additions/fighters/<slug>/fighter.json`, `…/<slug>/portrait.webp` |
+   | Examiners and other new fighters (#5) | The request's template as `fighter.json` (no IDs, no `effects`: Claude writes those), plus art in the same folder | `content/additions/fighters/<card-name-slug>/fighter.json`, `…/portrait.png`, `…/sprites/NN-<pose>.png` |
    | Signature moves (#6) | JSON blocks in the request file's shape | The fighter's name (they need a new engine rule first) |
    | New-feature writing (#10) | A YAML brief, or JSON entries for "Exists" rows | The brief id, or the drop-in path when the row's kind has a folder above |
    | Card art | PNG master 1536x1152 | `app/assets/editions/second-printing/<catalog id lowercase>.png` (Claude converts to the 640x480 webp) |
    | Fighter sprites and portraits | PNG masters at the request's sizes | `app/assets/fighters/<fighter-slug>/sprites/NN-<pose>.png`, `…/portrait.png` |
    | Location backdrops | PNG master, about 16:9, at least 1280x720 | `app/assets/locations/backdrops/<location-slug>.png` |
-   | Other art (card frame, backs, Story art) | PNG masters (SVG for the card frame) at the sizes and names the request lists | The request's file names; Claude converts to webp and places them |
+   | Story art (#2): covers, boards, event art, vignettes, stamps, pegs, Story backdrops | PNG masters at 2x the listed size | `app/assets/story/<kind>/<id>.png`, where the kind is covers, boards, events, vignettes, stamps, pegs or backdrops (Claude converts to webp) |
+   | Steve's and other fighters' sprite poses | PNG at 1147x1372 | `app/assets/fighters/<fighter-slug>/sprites/NN-<pose>.png` |
+   | Other art (card frame, backs) | PNG masters (SVG for the card frame) at the sizes and names the request lists | The request's file names; Claude converts to webp and places them |
 
    If something you are asked for has no folder in this table, say so and name it by the request's file name.
 

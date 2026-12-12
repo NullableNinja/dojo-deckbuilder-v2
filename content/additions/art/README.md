@@ -19,9 +19,29 @@ card art file names a card that exists, and that a sprite's pose is known.
 [`known-exceptions.json`](known-exceptions.json) lists the few files that sit in these folders but are not game pictures
 (a review sheet); each has a reason. Never add a file there to silence a real problem.
 
-Story v2 art requested in `docs/story-mode-asset-requests.md` (boards, event cards, covers, pegs, stamps, vignettes)
-has no loader yet: those files would be stored but not shown. Story scenes already show location backdrops and the
-sprite poses above.
+## Story art
+
+Story pictures (docs/story-mode-asset-requests.md) are found by path under `app/assets/story/` (`app/saga-assets.ts`:
+`sagaChapterArt` for anything a chapter's `titleCard` names, `sagaStoryArt(kind, id)` for the rest). Story references
+(a `titleCard`, a beat's `art`) are checked against every file there by `npm run story:check`.
+
+| Art | Folder | File name | Size |
+|---|---|---|---|
+| Chapter illustration | `app/assets/story/campaigns/NNN/` | `NNN-chapter-K.webp` | about 16:9, at least 1280x720 |
+| Arc cover | `app/assets/story/covers/` | the arc id | 2:3 upright, at least 720x1080 |
+| Board sheet | `app/assets/story/boards/` | the board or chapter id | 9:16 upright, at least 1080x1920 |
+| Story backdrop | `app/assets/story/backdrops/` | the location slug, variant `<slug>--<variant>` | 9:16 upright, at least 1080x1920 |
+| Event art | `app/assets/story/events/` | the event id | 3:2, at least 1080x720 |
+| Space vignette | `app/assets/story/vignettes/` | the space kind | 3:2, at least 1080x720 |
+| Outcome stamp | `app/assets/story/stamps/` | the stamp name | square, at least 400x400 |
+| Board peg | `app/assets/story/pegs/` | the fighter slug | upright, at least 320x440 |
+
+Chapter title art shows as soon as a chapter's `titleCard` names it ("covers/arc-parry" works too). Covers, boards,
+event art, vignettes, stamps, pegs and portrait backdrops are found and checked, but the screens that draw them are
+design work still to come (both themes); until then each screen keeps its placeholder.
+
+New fighters' portraits and sprites go next to their `fighter.json` (`content/additions/fighters/<slug>/`, see that
+README); they get the fighter sprite rules above and are found by the same loaders.
 
 ## Check it
 

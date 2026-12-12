@@ -8,6 +8,12 @@ import { boutSetup, eliteReward, endingFor, incidentFor, isFight, newRun, offers
 import { afterBout, canAfford, dealCardOffers, dealShredOffers, grantReroll, keyedRng, offerRng, RUN_EQUIPMENT, RUN_MARKET, pickWeighted, seatPosition, seedFromText, spendReroll, stepRng, stepUp, takeOfferInto } from "../app/run-kit.ts";
 import { reviewFor } from "../app/quarterly-review.ts";
 import { EngineSession } from "../app/engine-session.ts";
+import { FIGHTERS as RUN_FIGHTERS } from "../app/run-kit.ts";
+import { pinRoster } from "./fixtures/base-roster.mjs";
+
+// The fixture roster (the base 41): seeded Ladder runs deal opponents from it, so a fighter dropped in
+// content/additions/ never moves a recorded run. Real play deals every fighter.
+pinRoster(RUN_FIGHTERS);
 
 const FIXTURE = JSON.parse(readFileSync(new URL("./fixtures/ladder-offers.json", import.meta.url), "utf8"));
 const brief = (list) => list.map(({ text, ...offer }) => offer);

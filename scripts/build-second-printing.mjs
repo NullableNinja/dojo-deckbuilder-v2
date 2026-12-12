@@ -11,7 +11,7 @@
 // duplicate IDs, so a bad batch never reaches the game.  Run: node scripts/build-second-printing.mjs [--check]
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dropInEntries } from "../engine/content/drop-ins.mjs";
+import { dropInEntries, modelsWithErrata } from "../engine/content/drop-ins.mjs";
 import { readDropIns } from "./drop-ins/read.mjs";
 import { loadGameData } from "../engine/rules-loader.mjs";
 import { createSecondPrintingData, editionAttackTags, programReasons } from "../engine/second-printing-game.mjs";
@@ -30,7 +30,13 @@ const RARITY_SOURCE = "content/editions/second-printing/source/shared-effects-ca
 const rarityById = new Map(JSON.parse(readFileSync(RARITY_SOURCE, "utf8")).map((card) => [card.catalogId, card.rarity]));
 const contract = JSON.parse(readFileSync(CONTRACT, "utf8"));
 const vocabulary = { triggers: new Set(contract.effectProgram.triggers), actions: new Set(contract.effectProgram.actions), targets: new Set(contract.effectProgram.targets), statuses: new Set(Object.keys(contract.statuses)) };
-const models = [...JSON.parse(sourceText).models, ...dropInModels()];
+const models = withErrata([...JSON.parse(sourceText).models, ...dropInModels()]);
+
+/** The models with every card errata dropped in content/additions/errata/ laid over (engine/content/drop-ins.mjs); an
+ * errata whose new program needs a new engine rule waits outside the build (content:check names the rule). */
+function withErrata(list) {
+  return modelsWithErrata(list, readDropIns("errata"), (set) => inContract(set.effectProgram ?? []));
+}
 
 /**
  * The cards dropped in content/additions/cards/ (docs/content/README.md), read last, after the published models. A card
@@ -39,16 +45,18 @@ const models = [...JSON.parse(sourceText).models, ...dropInModels()];
  * the build (npm run content:check names the rule). A card that is in the contract but blocked is built and not dealt,
  * like any other blocked card.
  */
+/** Does a program ask only for triggers, actions and statuses the authoring contract knows? */
+function inContract(node) {
+  if (Array.isArray(node)) return node.every(inContract);
+  if (!node || typeof node !== "object") return true;
+  if (typeof node.trigger === "string" && !vocabulary.triggers.has(node.trigger)) return false;
+  if (typeof node.action === "string" && !vocabulary.actions.has(node.action)) return false;
+  if (typeof node.status === "string" && !vocabulary.statuses.has(node.status)) return false;
+  return Object.values(node).every(inContract);
+}
+
 function dropInModels() {
   const ledger = existsSync(CARD_IDS) ? JSON.parse(readFileSync(CARD_IDS, "utf8")) : {};
-  const inContract = (node) => {
-    if (Array.isArray(node)) return node.every(inContract);
-    if (!node || typeof node !== "object") return true;
-    if (typeof node.trigger === "string" && !vocabulary.triggers.has(node.trigger)) return false;
-    if (typeof node.action === "string" && !vocabulary.actions.has(node.action)) return false;
-    if (typeof node.status === "string" && !vocabulary.statuses.has(node.status)) return false;
-    return Object.values(node).every(inContract);
-  };
   return dropInEntries(readDropIns("cards")).map(({ entry }) => entry)
     .filter((entry) => entry && typeof entry.name === "string" && (entry.catalogId ?? ledger[entry.name]) && inContract(entry.effectProgram))
     .map(({ catalogId, ...entry }) => ({ ...entry, id: `drop-in:${catalogId ?? ledger[entry.name]}`, sourceCatalogId: catalogId ?? ledger[entry.name] }));
