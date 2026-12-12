@@ -2,25 +2,20 @@
 // Fixtures pick cards by canonical properties and structured effects, never by name or ID.
 import assert from "node:assert/strict";
 import test from "node:test";
-import { loadGameData } from "../engine/rules-loader.mjs";
-import { Game } from "../engine/core.mjs";
+import { loadSecondPrintingGameData } from "../engine/rules-loader.mjs";
+import { SecondPrintingGame } from "../engine/second-printing-game.mjs";
 
-const data = await loadGameData();
+const data = await loadSecondPrintingGameData({ starters: "canonical" });
 const starter = (type, zone) => data.cards.find((card) => card.cardType === "Starter" && card.details?.Type === type && card.zone === zone);
 const highAttack = starter("Attack", "High");
 const lowAttack = starter("Attack", "Low");
 const highGuard = starter("Defense", "High");
 const anyGuard = starter("Defense", "Any");
-const withEffect = (predicate) => data.cards.find((card) => (data.cardEffectById.get(card.catalogId)?.effects ?? []).some(predicate));
-const reversalBonusDefense = withEffect((effect) => effect.trigger === "onBlock" && effect.resolver === "defense.reversalBonus");
-const reversalOnlyAttack = withEffect((effect) => effect.trigger === "onAttackDeclared" && (effect.conditions ?? []).some((condition) => condition.kind === "playedAsReversal" && condition.value === true));
-const reversalBonusOf = (card) => data.cardEffectById.get(card.catalogId).effects.find((effect) => effect.resolver === "defense.reversalBonus").amount;
-const reversalOnlyPowerOf = (card) => data.cardEffectById.get(card.catalogId).effects.find((effect) => (effect.conditions ?? []).some((condition) => condition.kind === "playedAsReversal")).amount;
 const sum = (parts) => parts.reduce((total, part) => total + part.value, 0);
 
 /** A two-player game at player 0's Yell with chosen hands and neutral combat stats. */
 function yellWith(attackerHand, defenderHand, { mode = "standard-clash" } = {}) {
-  const game = new Game(data, { seed: 5, mode, players: 2 });
+  const game = new SecondPrintingGame(data, { seed: 5, mode, players: 2 });
   while (!(game.phase === "Yell" && game.activePlayer === 0)) {
     game.advanceAutomaticEvents();
     if (game.pendingChoice) { game.resolveChoice(game.defaultChoice()); continue; }
@@ -45,7 +40,7 @@ function strike(game, defense) {
 const lastAttack = (game) => game.events.filter((event) => event.type === "attack").at(-1);
 
 test("fixtures exist", () => {
-  assert.ok(highAttack && lowAttack && highGuard && anyGuard && reversalBonusDefense && reversalOnlyAttack);
+  assert.ok(highAttack && lowAttack && highGuard && anyGuard);
 });
 
 test("a Block with a played Defense opens a Reversal window offering the defender's Attacks", () => {
@@ -137,32 +132,6 @@ test("bots take an offered Reversal with their best Attack", () => {
   assert.deepEqual(game.defaultChoice(), { optionId: defender.hand[0].instanceId });
 });
 
-test("\"your Reversal against that attacker gets +X\" applies only to that Reversal", () => {
-  const { game, defender } = yellWith([highAttack, highAttack], [reversalBonusDefense, lowAttack]);
-  strike(game, defender.hand[0]);
-  assert.equal(game.pendingChoice.kind, "reversal");
-  game.resolveChoice({ optionId: defender.hand[0].instanceId });
-  game.resolveChoice({ optionId: "pass" });
-  const event = lastAttack(game);
-  assert.equal(event.reversal, true);
-  assert.deepEqual(event.breakdown.attackParts.find((part) => part.label === "Reversal"), { label: "Reversal", value: Number(reversalBonusOf(reversalBonusDefense)) });
-  assert.ok(!defender.statuses.some((status) => status.action === "reversalAttackPower"), "the bonus is consumed");
-});
-
-test("\"if played as a Reversal\" effects apply to Reversals only", () => {
-  const normal = yellWith([reversalOnlyAttack], [lowAttack]);
-  normal.defender.def = 0;
-  strike(normal.game, null);
-  assert.equal(lastAttack(normal.game).attack, Number(reversalOnlyAttack.stats["Attack Power"]));
-
-  const { game, defender } = yellWith([highAttack], [highGuard, reversalOnlyAttack]);
-  strike(game, defender.hand[0]);
-  game.resolveChoice({ optionId: defender.hand[0].instanceId });
-  if (game.pendingChoice?.kind === "attack-zone") game.resolveChoice({ optionId: "Mid" });
-  game.resolveChoice({ optionId: "pass" });
-  assert.equal(lastAttack(game).attack, Number(reversalOnlyAttack.stats["Attack Power"]) + Number(reversalOnlyPowerOf(reversalOnlyAttack)));
-});
-
 test("a fighter protected from Reversals cannot be targeted by one", () => {
   const { game, attacker, defender } = yellWith([highAttack], [highGuard, lowAttack]);
   game.addStatus(attacker, { action: "reversalProtection", duration: "startOfTurn" });
@@ -190,11 +159,12 @@ test("the attack event carries zone, reversal and a breakdown that adds up", () 
 });
 
 test("breakdowns add up across a full seeded game, and Reversals happen in play", () => {
-  const result = new Game(data, { seed: 3 }).run();
+  const result = new SecondPrintingGame(data, { seed: 3 }).run();
   const attacks = result.events.filter((event) => event.type === "attack");
+  // A Second Printing Attack's own program may lower the Block outside the printed parts, so only the Attack parts and
+  // the damage are summed over a whole game (the plain-starter case above checks the Block parts).
   for (const event of attacks) {
     assert.equal(event.attack, sum(event.breakdown.attackParts));
-    assert.equal(event.block, Math.max(0, sum(event.breakdown.blockParts) - event.breakdown.piercing));
     assert.equal(event.damage, Math.max(0, event.attack - event.block - event.breakdown.prevented));
   }
   assert.ok(attacks.some((event) => event.reversal));

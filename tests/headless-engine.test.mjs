@@ -1,13 +1,14 @@
+// The headless engine contract (phases, legal actions, choices, statuses, Character abilities, starters), on the
+// Second Printing engine with the canonical starters. (The First Printing Combo, generic Equipment exhaust, batch
+// simulator and effect-coverage cases went with the printing, cut-over M12.)
 import assert from "node:assert/strict";
 import test from "node:test";
-import { loadGameData } from "../engine/rules-loader.mjs";
-import { Game } from "../engine/core.mjs";
-import { simulateBatch } from "../engine/simulate.mjs";
-import { analyzeEffectCoverage } from "../engine/coverage.mjs";
+import { loadSecondPrintingGameData } from "../engine/rules-loader.mjs";
+import { SecondPrintingGame } from "../engine/second-printing-game.mjs";
 
 test("headless engine exposes canonical phases, legal actions, and serializable state", async () => {
-  const data = await loadGameData();
-  const game = new Game(data, { seed: 101 });
+  const data = await loadSecondPrintingGameData({ starters: "canonical" });
+  const game = new SecondPrintingGame(data, { seed: 101 });
   assert.equal(game.phase, "Honor");
   assert.deepEqual(game.getLegalActions(0), [{ type: "pass", playerId: 0 }]);
   game.advanceAutomaticEvents();
@@ -17,8 +18,8 @@ test("headless engine exposes canonical phases, legal actions, and serializable 
 });
 
 test("belt promotion requires the canonical XP and completed exam", async () => {
-  const data = await loadGameData();
-  const game = new Game(data, { seed: 1201 });
+  const data = await loadSecondPrintingGameData({ starters: "canonical" });
+  const game = new SecondPrintingGame(data, { seed: 1201 });
   const player = game.players[0];
   game.phase = "Ascend";
   game.activePlayer = player.id;
@@ -36,8 +37,8 @@ test("belt promotion requires the canonical XP and completed exam", async () => 
 });
 
 test("training stripe recovery obeys the canonical once-per-turn action limit", async () => {
-  const data = await loadGameData();
-  const game = new Game(data, { seed: 1202 });
+  const data = await loadSecondPrintingGameData({ starters: "canonical" });
+  const game = new SecondPrintingGame(data, { seed: 1202 });
   const player = game.players[0];
   game.phase = "Ascend";
   game.activePlayer = player.id;
@@ -49,8 +50,8 @@ test("training stripe recovery obeys the canonical once-per-turn action limit", 
 });
 
 test("round-limit results report the completed canonical round", async () => {
-  const data = await loadGameData();
-  const game = new Game(data, { seed: 12025 });
+  const data = await loadSecondPrintingGameData({ starters: "canonical" });
+  const game = new SecondPrintingGame(data, { seed: 12025 });
   // The round cap comes from the selected canonical mode (definition.modes).
   game.mode = { ...game.mode, maxRounds: 1 };
   for (const player of game.players) {
@@ -64,35 +65,9 @@ test("round-limit results report the completed canonical round", async () => {
   assert.equal(result.rounds, 1);
 });
 
-test("AI-facing Combo acquisition and execution use canonical definitions", async () => {
-  const data = await loadGameData();
-  const game = new Game(data, { seed: 1203 });
-  const player = game.players[0];
-  game.phase = "Ascend";
-  game.activePlayer = player.id;
-  player.focus = 10;
-  player.comboOffered = game.cardInstance(data.byId.get("DDB-CMB-CORE-001"));
-  assert.ok(game.getLegalActions(player.id).some((action) => action.type === "learn-combo"));
-  assert.equal(game.applyAction({ type: "learn-combo", playerId: player.id, cardId: player.comboOffered.instanceId }), true);
-  assert.deepEqual(player.learnedCombos.map((card) => card.catalogId), ["DDB-CMB-CORE-001"]);
-  assert.equal(game.telemetry.comboAcquisitions, 1);
-
-  const kata = data.cards.find((card) => card.subtype === "Kata");
-  const attack = data.cards.find((card) => card.subtype === "Attack");
-  const previousAttack = data.cards.find((card) => card.subtype === "Attack" && card.catalogId !== attack.catalogId);
-  player.comboFacts.turnPlayed = [{ cardId: kata.catalogId, zone: "High" }];
-  player.comboFacts.turnAttacks = [{ cardId: previousAttack.catalogId, zone: "High", hit: true }];
-  const currentAttack = game.cardInstance(attack);
-  const activated = game.activateCombos(player, "onAttackDeclared", currentAttack, "Mid", { currentAttackHit: false });
-  assert.deepEqual(activated, ["DDB-CMB-CORE-001"]);
-  assert.equal(game.telemetry.comboActivations, 1);
-  assert.equal(player.comboTriggeredThisGame, true);
-  assert.equal(game.telemetry.unsupportedEffects, 0);
-});
-
 test("locked initiative order gives both living players a turn before the next Honor", async () => {
-  const data = await loadGameData();
-  const game = new Game(data, { seed: 42, strategies: ["economy", "aggression"] });
+  const data = await loadSecondPrintingGameData({ starters: "canonical" });
+  const game = new SecondPrintingGame(data, { seed: 42, strategies: ["economy", "aggression"] });
   const seenPlayers = new Set();
   const policy = {
     chooseAction(current, legal) {
@@ -111,8 +86,8 @@ test("locked initiative order gives both living players a turn before the next H
 });
 
 test("while-equipped equipment modifiers do not accumulate across combat events", async () => {
-  const data = await loadGameData();
-  const result = new Game(data, { seed: 9093, strategies: ["balanced", "fortress"] }).run();
+  const data = await loadSecondPrintingGameData({ starters: "canonical" });
+  const result = new SecondPrintingGame(data, { seed: 9093, strategies: ["balanced", "fortress"] }).run();
   const trafficConeStatuses = result.state.players
     .flatMap((player) => player.statuses)
     .filter((status) => status.sourceId?.startsWith("DDB-WPN-CORE-063#"));
@@ -122,15 +97,15 @@ test("while-equipped equipment modifiers do not accumulate across combat events"
 });
 
 test("market legal actions include active purchase penalties", async () => {
-  const data = await loadGameData();
-  const result = new Game(data, { seed: 12001, strategies: ["balanced", "balanced"] }).run();
+  const data = await loadSecondPrintingGameData({ starters: "canonical" });
+  const result = new SecondPrintingGame(data, { seed: 12001, strategies: ["balanced", "balanced"] }).run();
   assert.equal(result.invariantFailures.length, 0);
   assert.equal(result.unsupportedEffects, 0);
 });
 
 test("attack and defense choices suspend and resume through one action contract", async () => {
-  const data = await loadGameData();
-  const game = new Game(data, { seed: 102 });
+  const data = await loadSecondPrintingGameData({ starters: "canonical" });
+  const game = new SecondPrintingGame(data, { seed: 102 });
   game.advanceAutomaticEvents();
   game.applyAction({ type: "pass", playerId: game.activePlayer });
   const attacker = game.activePlayer;
@@ -147,8 +122,8 @@ test("attack and defense choices suspend and resume through one action contract"
 });
 
 test("supported starter effects execute from the canonical card-effect registry", async () => {
-  const data = await loadGameData();
-  const game = new Game(data, { seed: 103 });
+  const data = await loadSecondPrintingGameData({ starters: "canonical" });
+  const game = new SecondPrintingGame(data, { seed: 103 });
   game.advanceAutomaticEvents();
   game.applyAction({ type: "pass", playerId: game.activePlayer });
   const player = game.players[game.activePlayer];
@@ -160,8 +135,8 @@ test("supported starter effects execute from the canonical card-effect registry"
 });
 
 test("generic card movement exposes a deterministic serializable choice", async () => {
-  const data = await loadGameData();
-  const game = new Game(data, { seed: 104 });
+  const data = await loadSecondPrintingGameData({ starters: "canonical" });
+  const game = new SecondPrintingGame(data, { seed: 104 });
   const player = game.players[0];
   const source = game.cardInstance(data.byId.get("DDB-STA-CORE-005"));
   const selected = game.cardInstance(data.byId.get("DDB-STA-CORE-008"));
@@ -177,27 +152,9 @@ test("generic card movement exposes a deterministic serializable choice", async 
   assert.equal(game.telemetry.unsupportedEffects, 0);
 });
 
-test("generic equipment ready and exhaust actions mutate persistent equipment state", async () => {
-  const data = await loadGameData();
-  const game = new Game(data, { seed: 105 });
-  const player = game.players[0];
-  const equipment = game.cardInstance(data.byId.get("DDB-DEQ-CORE-003"));
-  player.hand.push(equipment);
-  game.effects.set(equipment.catalogId, { effects: [
-    { id: "test-exhaust", trigger: "onPlay", action: "exhaust", target: "source", amount: 1, duration: "immediate" },
-    { id: "test-ready", trigger: "onInitiate", action: "ready", target: "source", amount: 1, duration: "immediate" },
-  ] });
-  assert.equal(game.playCard(player, equipment), true);
-  assert.ok(player.exhaustedEquipment.includes(equipment.instanceId));
-  game.applyCardEffects(player, equipment, "onInitiate", { opponent: game.players[1] });
-  assert.equal(player.exhaustedEquipment.includes(equipment.instanceId), false);
-  assert.equal(game.checkInvariants().length, 0);
-  assert.equal(game.telemetry.unsupportedEffects, 0);
-});
-
 test("status identifiers remain unique after a status is removed", async () => {
-  const data = await loadGameData();
-  const game = new Game(data, { seed: 107 });
+  const data = await loadSecondPrintingGameData({ starters: "canonical" });
+  const game = new SecondPrintingGame(data, { seed: 107 });
   const player = game.players[0];
   game.addStatus(player, { action: "modifyDefense", amount: 1, duration: "nextHonor" });
   const firstId = player.statuses[0].id;
@@ -210,8 +167,8 @@ test("status identifiers remain unique after a status is removed", async () => {
 });
 
 test("terminal games do not retain an unresolved choice", async () => {
-  const data = await loadGameData();
-  const game = new Game(data, { seed: 9, strategies: ["balanced", "balanced"] });
+  const data = await loadSecondPrintingGameData({ starters: "canonical" });
+  const game = new SecondPrintingGame(data, { seed: 9, strategies: ["balanced", "balanced"] });
   const result = game.run();
   assert.equal(result.reason, "knockout");
   assert.equal(result.state.pendingChoice, null);
@@ -219,9 +176,10 @@ test("terminal games do not retain an unresolved choice", async () => {
 });
 
 test("Character Initiate Consumable cycling is a resumable headless choice", async () => {
-  const data = await loadGameData();
+  const data = await loadSecondPrintingGameData({ starters: "canonical" });
   const bento = data.cards.find((card) => card.catalogId === "DDB-CHR-CORE-023");
-  const game = new Game(data, { seed: 108, characters: [bento, data.cards.find((card) => card.cardType === "Character" && card.catalogId !== bento.catalogId)] });
+  // Without Locations: a Second Printing scene reveal would ask its own choice first.
+  const game = new SecondPrintingGame(data, { seed: 108, characters: [bento, data.cards.find((card) => card.cardType === "Character" && card.catalogId !== bento.catalogId)], table: { locations: false } });
   game.advanceAutomaticEvents();
   const player = game.players[game.activePlayer];
   const consumable = game.cardInstance(data.cards.find((card) => card.subtype === "Consumable"));
@@ -238,9 +196,9 @@ test("Character Initiate Consumable cycling is a resumable headless choice", asy
 });
 
 test("Character Junk discard replacement exposes destroy-or-keep and Green follow-up", async () => {
-  const data = await loadGameData();
+  const data = await loadSecondPrintingGameData({ starters: "canonical" });
   const panda = data.cards.find((card) => card.catalogId === "DDB-CHR-CORE-015");
-  const game = new Game(data, { seed: 109, characters: [panda, data.cards.find((card) => card.cardType === "Character" && card.catalogId !== panda.catalogId)] });
+  const game = new SecondPrintingGame(data, { seed: 109, characters: [panda, data.cards.find((card) => card.cardType === "Character" && card.catalogId !== panda.catalogId)] });
   const player = game.players[0];
   const junk = game.cardInstance(data.cards.find((card) => card.category === "Junk"));
   player.hand = [junk];
@@ -261,8 +219,8 @@ test("Character Junk discard replacement exposes destroy-or-keep and Green follo
 });
 
 test("Flow and Reaction Item effects use the shared headless event path", async () => {
-  const data = await loadGameData();
-  const game = new Game(data, { seed: 106 });
+  const data = await loadSecondPrintingGameData({ starters: "canonical" });
+  const game = new SecondPrintingGame(data, { seed: 106 });
   const attacker = game.players[0];
   const defender = game.players[1];
   const attack = game.cardInstance(data.byId.get("DDB-STA-CORE-002"));
@@ -280,32 +238,4 @@ test("Flow and Reaction Item effects use the shared headless event path", async 
   assert.equal(attacker.turnStats.flowDrawUsed, true);
   assert.equal(attacker.deck.length, deckBefore - 1);
   assert.equal(game.telemetry.unsupportedEffects, 0);
-});
-
-test("batch simulation reports reproducible seeds and invariant results", async () => {
-  const data = await loadGameData();
-  const first = await simulateBatch({ games: 4, seedStart: 700, data });
-  const second = await simulateBatch({ games: 4, seedStart: 700, data });
-  assert.equal(first.successfulGames, 4);
-  assert.equal(first.failedGames, 0);
-  assert.deepEqual(first.seeds, [700, 701, 702, 703]);
-  assert.equal(first.invariantFailures.length, 0);
-  assert.deepEqual(first.telemetry, second.telemetry);
-  assert.equal(first.unsupportedEffects, second.unsupportedEffects);
-});
-
-test("headless effect coverage is explicit and machine-reportable", async () => {
-  const data = await loadGameData();
-  const coverage = analyzeEffectCoverage(data.cardEffects, { catalog: data.cards, definition: data.definition });
-  assert.equal(coverage.cardsWithEffects, 589);
-  assert.ok(coverage.totalEffects > 0);
-  assert.equal(coverage.totalEffects, coverage.supportedEffects + coverage.unsupportedEffects);
-  assert.equal(coverage.unsupportedEffects, 0, "all canonical structured effects now have a headless execution contract");
-  assert.equal(Object.keys(coverage.unsupportedActions).length, 0);
-  assert.equal(Object.keys(coverage.unsupportedResolvers).length, 0);
-  assert.equal(coverage.scopeCounts["baseline-core"] + coverage.scopeCounts["out-of-mode"], coverage.totalEffects);
-  assert.equal(coverage.unsupportedByScope["baseline-core"] ?? 0, 0);
-  assert.equal(coverage.unsupportedByScope["out-of-mode"] ?? 0, 0);
-  assert.equal(Object.keys(coverage.topUnsupportedGroups).length, 0);
-  assert.equal(coverage.cardsPartiallySupported.length, 0);
 });

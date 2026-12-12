@@ -1,4 +1,4 @@
-// The player's experimental-update switches (engine/experiments.mjs), remembered on this device.
+// The player's experimental-update switches (the retired v1.7 packages), remembered on this device.
 // A convenience only: the table option they produce is recorded in each game's setup, so saves and replays never
 // depend on this storage.
 import registry from "../content/experimental/experiments.json" with { type: "json" };

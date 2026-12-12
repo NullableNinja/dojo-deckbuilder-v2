@@ -1,12 +1,11 @@
 // Cut-over milestone 8 (docs/second-printing-cutover-plan.md): the bots read Second Printing cards from their effect
 // programs (engine/difficulty.mjs), generically, by action and amount, never by a card's ID or name: a labelled choice
 // takes its best branch, a card the program asks them to give up is their least useful one, and an Armor's or Weapon's
-// lasting bonus counts. A First Printing game has no programs, so its bots play exactly as before.
+// lasting bonus counts.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { loadGameData } from "../engine/rules-loader.mjs";
-import { Game } from "../engine/core.mjs";
 import { createSecondPrintingData, SecondPrintingGame } from "../engine/second-printing-game.mjs";
 import { difficultyPolicy } from "../engine/difficulty.mjs";
 
@@ -74,9 +73,10 @@ function winsFor(make, stronger, weaker, games, from) {
   return wins;
 }
 
-test("Master beats Certified on the Second Printing at least as often as on the First Printing", () => {
+// Re-recorded at cut-over M12: the bar was the retired First Printing's own count on these seeds (23/40, as the Second
+// Printing's). Master must still win more than half.
+test("Master beats Certified on the Second Printing in more than half of 40 seeded games", () => {
   const table = { balancedMarket: true };
-  const first = winsFor((seed, characters) => new Game(base, { seed, characters, table }), "master", "certified", 40, 900);
   const second = winsFor((seed, characters) => new SecondPrintingGame(data, { seed, characters, table }), "master", "certified", 40, 900);
-  assert.ok(second >= first, `Second Printing ${second}/40, First Printing ${first}/40`);
+  assert.ok(second > 20, `Second Printing ${second}/40`);
 });

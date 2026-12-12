@@ -7,7 +7,6 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { loadGameData } from "../engine/rules-loader.mjs";
-import { createModeGame } from "../engine/game-factory.mjs";
 import { createSecondPrintingData, SecondPrintingGame } from "../engine/second-printing-game.mjs";
 import { difficultyPolicy } from "../engine/difficulty.mjs";
 import { Rng } from "../engine/rng.mjs";
@@ -18,8 +17,10 @@ import { MATCH_EVENTS } from "../app/match-events.ts";
 import { economy } from "../app/career.ts";
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
-const data = await loadGameData();
-const second = createSecondPrintingData(data, { cards: read("../content/editions/second-printing/cards.json").cards, programs: read("../content/editions/second-printing/effects.json").programs, statuses: read("../content/editions/second-printing/statuses.json") });
+const base = await loadGameData();
+const second = createSecondPrintingData(base, { cards: read("../content/editions/second-printing/cards.json").cards, programs: read("../content/editions/second-printing/effects.json").programs, statuses: read("../content/editions/second-printing/statuses.json") });
+// The engine plays the Second Printing (the First Printing is retired, cut-over M12).
+const data = second;
 const rules = data.upgrades;
 const FIGHTERS = data.cards.filter((card) => card.cardType === "Character");
 const effectOf = (id) => rules.fighterCommendation.options.find((option) => option.id === id).effect;
@@ -30,7 +31,7 @@ const DEFENSE = marketCard(data, "Defense", "Guard");
 const beltFighter = FIGHTERS.find((fighter) => hasBeltAbility(fighter.catalogId));
 const plainFighter = FIGHTERS.find((fighter) => !hasBeltAbility(fighter.catalogId));
 const upgraded = (commendations = [], refinements = [], seat = 0) => ({ seatUpgrades: [{ seat, commendations, refinements }] });
-const game = (table, characters = [FIGHTERS[0], FIGHTERS[1]], seed = 7) => createModeGame(data, { seed, characters, table });
+const game = (table, characters = [FIGHTERS[0], FIGHTERS[1]], seed = 7) => new SecondPrintingGame(data, { seed, characters, table });
 const digest = (value) => createHash("sha256").update(JSON.stringify(value)).digest("hex").slice(0, 16);
 
 // ---------- The engine ----------
@@ -45,17 +46,15 @@ test("a table without seat upgrades deals exactly as before (golden digests reco
   // when the bots learned to read Second Printing programs (milestone 8; before, f8061304d3f3e26c and 8b48275c800aeca5). The First
   // Printing digests never moved until the Tempo rule (Speed & Tempo Option C, engine/tempo.mjs: whoever goes first holds
   // Tempo, +2 at a Speed lead of 2) moved all four; before: first-11 9ad93862a036acaf, second-11 444e9b2770eab8cc,
-  // first-29 74588fa4912846c8, second-29 66c20f8a97291616.
-  const golden = { "first-11": "c4adc5d4e74ea76d", "second-11": "ef57cd620fd223c8", "first-29": "b27ae8bf90bec930", "second-29": "ccf37affd8027baf" };
+  // first-29 74588fa4912846c8, second-29 66c20f8a97291616. The First Printing digests (first-11 c4adc5d4e74ea76d,
+  // first-29 b27ae8bf90bec930) went with the printing (cut-over M12).
+  const golden = { "second-11": "ef57cd620fd223c8", "second-29": "ccf37affd8027baf" };
   for (const seed of [11, 29]) {
-    const first = createModeGame(data, { seed, characters: [FIGHTERS[seed % 41], FIGHTERS[(seed * 7 + 3) % 41]], table: { balancedMarket: true } });
-    const firstRun = first.run({ policy: difficultyPolicy("certified"), maxSteps: 60000 });
-    assert.equal(digest({ setup: first.setup, events: firstRun.events, winner: firstRun.winner }), golden[`first-${seed}`]);
     const fighters = second.cards.filter((card) => card.cardType === "Character");
     const sp = new SecondPrintingGame(second, { seed, characters: [fighters[seed % 41], fighters[(seed * 7 + 3) % 41]], table: { balancedMarket: true } });
     const spRun = sp.run({ policy: difficultyPolicy("certified"), maxSteps: 60000 });
     assert.equal(digest({ setup: sp.setup, events: spRun.events, winner: spRun.winner }), golden[`second-${seed}`]);
-    assert.equal(first.setup.table.seatUpgrades, undefined, "nothing recorded when no seat carries an upgrade");
+    assert.equal(sp.setup.table.seatUpgrades, undefined, "nothing recorded when no seat carries an upgrade");
   }
 });
 
@@ -130,7 +129,7 @@ test("the setup records the upgrades, so a replay rebuilds the same match", () =
   const table = upgraded([{ character: FIGHTERS[3].catalogId, effect: effectOf("conditioning") }], [{ catalogId: DEFENSE.catalogId, stat: "Guard", amount: 1 }]);
   const first = game(table, [FIGHTERS[3], FIGHTERS[4]], 41);
   const result = first.run({ policy: difficultyPolicy("certified"), maxSteps: 60000 });
-  const again = createModeGame(data, { seed: 41, characters: [FIGHTERS[3], FIGHTERS[4]], table: first.setup.table });
+  const again = new SecondPrintingGame(data, { seed: 41, characters: [FIGHTERS[3], FIGHTERS[4]], table: first.setup.table });
   const replay = again.run({ policy: difficultyPolicy("certified"), maxSteps: 60000 });
   assert.equal(digest(replay.events), digest(result.events));
   assert.deepEqual(first.setup.table.seatUpgrades, table.seatUpgrades);
@@ -201,7 +200,7 @@ test("seeded simulations: each shipped upgrade stays within the limit when the g
     "second-wind": (fighter) => (hasBeltAbility(fighter.catalogId) ? null : { commendations: [{ character: fighter.catalogId, effect: effectOf("second-wind") }] }),
     power: (_fighter, card) => ({ refinements: [{ catalogId: card.catalogId, stat: POWER, amount: 1 }] }),
   };
-  for (const [printingName, printing, GameClass] of [["first", data, createModeGame(data, { mode: "quick-duel" }).constructor], ["second", second, SecondPrintingGame]]) {
+  for (const [printingName, printing, GameClass] of [["second", second, SecondPrintingGame]]) {
     for (const [id, make] of Object.entries(upgrades)) {
       if (printingName === "second" && id === "power") continue; // refinements are First Printing cards (app/workshop.ts)
       const { change, count } = pairedChange(printing, GameClass, make, 40);

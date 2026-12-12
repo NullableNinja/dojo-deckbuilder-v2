@@ -1,25 +1,6 @@
-import { Game } from "./core.mjs";
-import { BossBlitzGame } from "./boss-blitz.mjs";
-import { ArenaGame, withStatusEffects } from "./arena-rules.mjs";
-import { experimentsUseStatusEffects, normaliseExperimentsOption } from "./experiments.mjs";
 import { SecondPrintingGame } from "./second-printing-game.mjs";
 import { bossReadiness, plannedFightReasons, SecondPrintingBossGame } from "./second-printing-boss.mjs";
 import { SECOND_PRINTING_ENGINE_MODES } from "./second-printing-modes.mjs";
-
-const StatusGame = withStatusEffects(Game);
-const StatusBossBlitzGame = withStatusEffects(BossBlitzGame);
-
-/**
- * Build the right engine for a canonical mode id: Boss Blitz needs its Boss seat; the "arena" variant (the Test Arena)
- * and the "status-effects" experiment add the status layer (engine/arena-rules.mjs) on top of either.
- */
-export function createModeGame(data, config = {}) {
-  const mode = config.mode ?? config.setup?.mode ?? null;
-  if (config.variant === "arena") return new ArenaGame(data, config);
-  const statuses = experimentsUseStatusEffects(data, normaliseExperimentsOption(config.table?.experiments));
-  if (mode === "dojo-drama") return statuses ? new StatusBossBlitzGame(data, config) : new BossBlitzGame(data, config);
-  return statuses ? new StatusGame(data, config) : new Game(data, config);
-}
 
 /**
  * The Second Printing engine for each mode it plays (engine/second-printing-modes.mjs): the game class, and what still
@@ -43,8 +24,8 @@ function secondPrintingEngine(mode) {
 }
 
 /**
- * Build the Second Printing engine for a session mode (Quick Duel when the config names none), next to createModeGame:
- * the Boss seat for dojo-drama, the plain Second Printing game otherwise. `data` comes from createSecondPrintingData.
+ * Build the Second Printing engine for a session mode (Quick Duel when the config names none): the Boss seat for
+ * dojo-drama, the plain Second Printing game otherwise. `data` comes from createSecondPrintingData.
  */
 export function createSecondPrintingModeGame(data, config = {}) {
   const { Game } = secondPrintingEngine(config.mode ?? "quick-duel");

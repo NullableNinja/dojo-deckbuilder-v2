@@ -5,11 +5,10 @@
  * ids, labels, defaults and parameters. Nothing here knows a card by name.
  */
 
-import { normaliseExperimentsOption } from "./experiments.mjs";
 import { normaliseCustomCardPlacement, normaliseCustomCardsOption } from "./custom-cards.mjs";
 import { normaliseSeatUpgradesOption } from "./seat-upgrades.mjs";
 
-export const TABLE_OPTION_IDS = Object.freeze(["tempo", "locations", "balancedMarket", "balancedMarketCaps", "learnedCombos", "houseRules", "cardPool", "experiments", "customCards", "customCardPlacement", "seatUpgrades"]);
+export const TABLE_OPTION_IDS = Object.freeze(["tempo", "locations", "balancedMarket", "balancedMarketCaps", "learnedCombos", "houseRules", "cardPool", "customCards", "customCardPlacement", "seatUpgrades"]);
 
 function optionDefinitions(definition) {
   const declared = Array.isArray(definition?.tableOptions) ? definition.tableOptions : [];
@@ -111,9 +110,6 @@ export function resolveTableOptions(definition, requested = {}, edition = DEFAUL
   // tables without a pool stay exactly as they were before pools existed.
   const cardPool = resolveCardPool(requested?.cardPool);
   if (cardPool) options.cardPool = cardPool;
-  // Experiments (engine/experiments.mjs) are recorded only when some are on, for the same reason.
-  const experiments = normaliseExperimentsOption(requested?.experiments);
-  if (experiments) options.experiments = experiments;
   // Custom cards (engine/custom-cards.mjs, the Card Forge's) likewise only when a table brings some, and their
   // placement only when it is the Market: a table that deals them into a deck records exactly what it did before.
   const placement = normaliseCustomCardPlacement(requested?.customCardPlacement);

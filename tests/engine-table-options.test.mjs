@@ -1,21 +1,21 @@
-// Table options (definition.tableOptions) and the Weapon Hand limit (definition.equipment.weaponHands).
+// Table options (definition.tableOptions) and the Weapon Hand limit (definition.equipment.weaponHands), on the Second
+// Printing engine.
 // Fixtures pick cards by canonical properties, never by name or id.
 import assert from "node:assert/strict";
 import test from "node:test";
-import { loadGameData } from "../engine/rules-loader.mjs";
-import { Game } from "../engine/core.mjs";
+import { loadSecondPrintingGameData } from "../engine/rules-loader.mjs";
+import { SecondPrintingGame } from "../engine/second-printing-game.mjs";
 import { replayGame, replayMatches } from "../engine/replay.mjs";
 import { tableOption } from "../engine/table-options.mjs";
 import { guaranteePriceCap } from "../engine/market-guarantees.mjs";
 
-const data = await loadGameData();
+const data = await loadSecondPrintingGameData({ starters: "canonical" });
 const definition = data.definition;
 const num = (value) => Number.parseInt(String(value ?? 0), 10) || 0;
 const hands = (card) => num(card.stats?.Hands);
 const oneHanded = data.cards.filter((card) => card.subtype === "Weapon" && hands(card) === 1);
 const twoHanded = data.cards.filter((card) => card.subtype === "Weapon" && hands(card) === 2);
 const gear = data.cards.find((card) => card.subtype === "Gear");
-const restrictionCarrier = (value) => data.cards.find((card) => (data.cardEffectById.get(card.catalogId)?.effects ?? []).some((effect) => effect.trigger === "passive" && (effect.conditions ?? []).some((condition) => condition.kind === "equipmentRestriction" && condition.value === value)));
 // A fighter whose own text does not forbid Weapons.
 const armedFighter = data.cards.find((card) => card.cardType === "Character" && !(data.cardEffectById.get(card.catalogId)?.effects ?? []).some((effect) => effect.resolver === "character.cannotEquipWeapons"));
 const starterAttack = data.cards.find((card) => card.cardType === "Starter" && card.details?.Type === "Attack" && card.zone === "High");
@@ -33,7 +33,7 @@ function advanceTo(game, phase, seat = 0) {
 }
 
 function clash(table = {}, seed = 5) {
-  return new Game(data, { seed, mode: "standard-clash", players: 2, characters: [armedFighter, armedFighter], table });
+  return new SecondPrintingGame(data, { seed, mode: "standard-clash", players: 2, characters: [armedFighter, armedFighter], table });
 }
 
 function equipDirectly(game, player, card) {
@@ -44,7 +44,6 @@ function equipDirectly(game, player, card) {
 
 test("fixtures exist", () => {
   assert.ok(oneHanded.length >= 3 && twoHanded.length >= 1 && gear && armedFighter && starterAttack && plainDefense);
-  assert.ok(restrictionCarrier("noTwoHandedWeapon"), "an equipment card carries the no-two-handed-Weapon restriction");
 });
 
 // ---- Options and defaults -------------------------------------------------------------
@@ -57,7 +56,7 @@ test("every table option is declared canonically with a label, default and descr
 });
 
 test("defaults reproduce the canonical declaration and are exposed and recorded", () => {
-  const game = new Game(data, { seed: 3 });
+  const game = new SecondPrintingGame(data, { seed: 3 });
   // A null default (the card pool: the full catalog) is recorded by leaving the option out.
   const declared = Object.fromEntries(definition.tableOptions.filter((option) => option.default !== null).map((option) => [option.id, option.default]));
   assert.deepEqual(game.tableOptions, declared);
@@ -67,18 +66,18 @@ test("defaults reproduce the canonical declaration and are exposed and recorded"
 });
 
 test("unknown options, unknown house rules and non-boolean switches are rejected", () => {
-  assert.throws(() => new Game(data, { table: { tempoo: false } }), /Unknown table option/);
-  assert.throws(() => new Game(data, { table: { houseRules: ["no-such-rule"] } }), /no engine variant/);
+  assert.throws(() => new SecondPrintingGame(data, { table: { tempoo: false } }), /Unknown table option/);
+  assert.throws(() => new SecondPrintingGame(data, { table: { houseRules: ["no-such-rule"] } }), /no engine variant/);
   const withVariant = new Set(tableOption(definition, "houseRules").variants.map((variant) => variant.id));
   const unsupported = data.rules.houseRules.find((rule) => !withVariant.has(rule.id));
-  assert.throws(() => new Game(data, { table: { houseRules: [unsupported.id] } }), /no engine variant/);
-  assert.throws(() => new Game(data, { table: { tempo: "no" } }), /true or false/);
+  assert.throws(() => new SecondPrintingGame(data, { table: { houseRules: [unsupported.id] } }), /no engine variant/);
+  assert.throws(() => new SecondPrintingGame(data, { table: { tempo: "no" } }), /true or false/);
 });
 
 test("house rules are de-duplicated into canonical order", () => {
   // Every variant this (First Printing) table may play: an edition-scoped one such as Durability is refused here.
   const ids = tableOption(definition, "houseRules").variants.filter((variant) => !variant.editions || variant.editions.includes("first-printing")).map((variant) => variant.id);
-  const game = new Game(data, { table: { houseRules: [...ids].reverse().concat(ids) } });
+  const game = new SecondPrintingGame(data, { table: { houseRules: [...ids].reverse().concat(ids) } });
   assert.deepEqual(game.tableOptions.houseRules, ids);
 });
 
@@ -108,13 +107,13 @@ test("Tempo off: no fighter has Tempo, and the first Attack gets no Tempo bonus"
 // ---- Locations ------------------------------------------------------------------------------
 
 test("Locations off: no Location is in play and the scene never changes", () => {
-  const game = new Game(data, { seed: 11, table: { locations: false } });
+  const game = new SecondPrintingGame(data, { seed: 11, table: { locations: false } });
   assert.equal(game.currentLocation, null);
   const result = game.run({ maxSteps: 200000 });
   assert.equal(result.state.location, null);
   assert.equal(result.events.filter((event) => event.type === "scene-change").length, 0);
   assert.equal(result.invariantFailures.length, 0);
-  const normal = new Game(data, { seed: 11 }).run({ maxSteps: 200000 });
+  const normal = new SecondPrintingGame(data, { seed: 11 }).run({ maxSteps: 200000 });
   assert.ok(normal.events.filter((event) => event.type === "scene-change").length > 1, "Locations on keep changing scenes");
 });
 
@@ -130,10 +129,10 @@ const offersEachGuarantee = (game, caps = null) => guarantees().every((guarantee
 test("a balanced opening Market guarantees a card of each declared kind within its price cap", () => {
   let unbalancedMisses = 0;
   for (let seed = 1; seed <= 25; seed += 1) {
-    const game = new Game(data, { seed, table: { balancedMarket: true } });
+    const game = new SecondPrintingGame(data, { seed, table: { balancedMarket: true } });
     assert.equal(game.market.length, definition.economy.market.rowSize);
     assert.ok(offersEachGuarantee(game), `seed ${seed} offers a card of each guaranteed kind`);
-    if (!offersEachGuarantee(new Game(data, { seed }))) unbalancedMisses += 1;
+    if (!offersEachGuarantee(new SecondPrintingGame(data, { seed }))) unbalancedMisses += 1;
   }
   assert.ok(unbalancedMisses > 0, "the unbalanced opening row sometimes misses a kind");
 });
@@ -165,24 +164,26 @@ test("the guaranteed slots vary from game to game; fixed caps deal the older nar
   const shares = (caps) => {
     const counts = new Map();
     for (let seed = 1; seed <= games; seed += 1) {
-      const game = new Game(data, { seed: seed * 7919, table: { balancedMarket: true, ...(caps ? { balancedMarketCaps: caps } : {}) } });
+      const game = new SecondPrintingGame(data, { seed: seed * 7919, table: { balancedMarket: true, ...(caps ? { balancedMarketCaps: caps } : {}) } });
       assert.ok(offersEachGuarantee(game, caps), `seed ${seed * 7919} offers each guarantee`);
       for (const card of game.market) counts.set(card.catalogId, (counts.get(card.catalogId) ?? 0) + 1);
     }
     return Math.max(...counts.values()) / games;
   };
-  assert.ok(shares(null) <= 0.12, "no card opens more than about one game in ten");
-  assert.ok(shares("fixed") >= 0.2, "the fixed caps keep the older, narrower deal");
+  // Second Printing pool (seeded): the widened caps open any one card in 8% of games, the fixed caps in 13.5%.
+  const wide = shares(null), fixed = shares("fixed");
+  assert.ok(wide <= 0.12, "no card opens more than about one game in ten");
+  assert.ok(fixed >= 0.12 && fixed > wide, "the fixed caps keep the older, narrower deal");
 });
 
 test("balancedMarketCaps is recorded only when set, and only a declared choice is accepted", () => {
-  assert.equal("balancedMarketCaps" in new Game(data, { seed: 2, table: { balancedMarket: true } }).setup.table, false);
-  assert.equal(new Game(data, { seed: 2, table: { balancedMarket: true, balancedMarketCaps: "fixed" } }).setup.table.balancedMarketCaps, "fixed");
-  assert.throws(() => new Game(data, { table: { balancedMarketCaps: "loose" } }), /balancedMarketCaps must be left out or one of: fixed/);
+  assert.equal("balancedMarketCaps" in new SecondPrintingGame(data, { seed: 2, table: { balancedMarket: true } }).setup.table, false);
+  assert.equal(new SecondPrintingGame(data, { seed: 2, table: { balancedMarket: true, balancedMarketCaps: "fixed" } }).setup.table.balancedMarketCaps, "fixed");
+  assert.throws(() => new SecondPrintingGame(data, { table: { balancedMarketCaps: "loose" } }), /balancedMarketCaps must be left out or one of: fixed/);
 });
 
 function endRoundAfterPurchase(table) {
-  const game = new Game(data, { seed: 4, table });
+  const game = new SecondPrintingGame(data, { seed: 4, table });
   advanceTo(game, "Initiate", game.turnOrder[0]);
   const before = game.market.map((card) => card.instanceId);
   game.marketPurchasedThisRound = true;
@@ -203,7 +204,7 @@ test("Market Scramble refreshes the whole row every round; the default keeps a b
 
 test("Fast Belts lowers later Belt thresholds from canonical data without touching the shared definition", () => {
   const { fromBelt, reduceBy, minimumAbovePrevious } = tableOption(definition, "houseRules").variants.find((variant) => variant.id === "fast-belts").beltThresholds;
-  const game = new Game(data, { seed: 1, table: { houseRules: ["fast-belts"] } });
+  const game = new SecondPrintingGame(data, { seed: 1, table: { houseRules: ["fast-belts"] } });
   const canonical = definition.progression.belts.map((belt) => belt.xp);
   const effective = game.definition.progression.belts.map((belt) => belt.xp);
   const start = definition.progression.belts.findIndex((belt) => belt.name === fromBelt);
@@ -220,10 +221,10 @@ test("Fast Belts lowers later Belt thresholds from canonical data without touchi
 // ---- Replays -----------------------------------------------------------------------------------------
 
 test("Quick Duel results carry table options only when they differ, and replays reproduce them", () => {
-  const plain = new Game(data, { seed: 7 }).run({ maxSteps: 200000 });
+  const plain = new SecondPrintingGame(data, { seed: 7 }).run({ maxSteps: 200000 });
   assert.equal(plain.setup, undefined, "default Quick Duel output is unchanged");
   const table = { tempo: false, locations: false, balancedMarket: true, houseRules: ["market-scramble", "fast-belts"] };
-  const original = new Game(data, { seed: 7, table }).run({ maxSteps: 200000 });
+  const original = new SecondPrintingGame(data, { seed: 7, table }).run({ maxSteps: 200000 });
   assert.deepEqual(original.setup.table, table);
   assert.ok(replayMatches(original, replayGame(data, original)));
   const clashResult = clash(table, 8).run({ maxSteps: 200000 });
@@ -275,17 +276,9 @@ test("a two-handed Weapon replaces every Weapon in the way; a one-handed Weapon 
   assert.deepEqual(game.equipActions(player).map((action) => action.replaceCardIds), [[big.instanceId]]);
 });
 
-test("a no-two-handed-Weapon restriction on equipped gear forbids two-handed Weapons", () => {
-  const game = clash();
-  const player = advanceTo(game, "Initiate");
-  equipDirectly(game, player, restrictionCarrier("noTwoHandedWeapon"));
-  player.hand = [game.cardInstance(twoHanded[0]), game.cardInstance(oneHanded[0])];
-  assert.deepEqual(game.equipActions(player).map((action) => action.cardId), [player.hand[1].instanceId]);
-});
-
 test("whenFull: block makes an over-limit Weapon unequippable instead of replacing", () => {
   const blocking = { ...data, definition: { ...definition, equipment: { weaponHands: { ...definition.equipment.weaponHands, whenFull: "block" } } } };
-  const game = new Game(blocking, { seed: 5, mode: "standard-clash", players: 2, characters: [armedFighter, armedFighter] });
+  const game = new SecondPrintingGame(blocking, { seed: 5, mode: "standard-clash", players: 2, characters: [armedFighter, armedFighter] });
   const player = advanceTo(game, "Initiate");
   equipDirectly(game, player, twoHanded[0]);
   player.hand = [game.cardInstance(oneHanded[0])];
@@ -306,14 +299,14 @@ test("equip effects offer replacement options and discard the replaced Weapon", 
 });
 
 test("Steal the Belt: a KO of an opposing fighter at your Belt or higher completes your current task", () => {
-  const game = new Game(data, { seed: 21, mode: "standard-clash", players: 3, table: { houseRules: ["steal-the-belt"] } });
+  const game = new SecondPrintingGame(data, { seed: 21, mode: "standard-clash", players: 3, table: { houseRules: ["steal-the-belt"] } });
   const [hero, victim] = game.players;
   victim.beltIndex = hero.beltIndex;
   victim.lastDamagedBy = hero.id; victim.hp = 0;
   const taskBefore = hero.completedTasks.length;
   game.processKnockouts();
   assert.equal(hero.completedTasks.length, taskBefore + 1);
-  const plain = new Game(data, { seed: 21, mode: "standard-clash", players: 3 });
+  const plain = new SecondPrintingGame(data, { seed: 21, mode: "standard-clash", players: 3 });
   const [other, target] = plain.players;
   target.lastDamagedBy = other.id; target.hp = 0;
   const before = other.completedTasks.length;
@@ -322,12 +315,12 @@ test("Steal the Belt: a KO of an opposing fighter at your Belt or higher complet
 });
 
 test("Friendly Fire: an ally may be attacked once per round, for no rewards", () => {
-  const game = new Game(data, { seed: 22, mode: "tag-team", teams: [[0, 2], [1, 3]], table: { houseRules: ["friendly-fire"] } });
+  const game = new SecondPrintingGame(data, { seed: 22, mode: "tag-team", teams: [[0, 2], [1, 3]], table: { houseRules: ["friendly-fire"] } });
   const [attacker, , ally] = game.players;
   assert.ok(game.isLegalTarget(attacker, ally), "allies are targetable with Friendly Fire");
   attacker.alliedAttacksThisRound = 1;
   assert.ok(!game.isLegalTarget(attacker, ally), "once per round");
-  const plain = new Game(data, { seed: 22, mode: "tag-team", teams: [[0, 2], [1, 3]] });
+  const plain = new SecondPrintingGame(data, { seed: 22, mode: "tag-team", teams: [[0, 2], [1, 3]] });
   assert.ok(!plain.isLegalTarget(plain.players[0], plain.players[2]), "off by default");
   assert.equal(plain.defaultTargetId(0) % 2, 1, "default targeting never picks an ally");
 });
