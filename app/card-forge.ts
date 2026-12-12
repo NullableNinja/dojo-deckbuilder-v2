@@ -57,7 +57,8 @@ export function randomName(kind: ForgeKind, random: () => number = Math.random) 
 }
 
 const LIMITS = { name: 40, flavor: 140 } as const;
-const clip = (value: unknown, max: number) => String(value ?? "").replace(/[\u0000-\u001f]/g, " ").slice(0, max);
+/** Text cut to `max` UTF-16 units (an input's maxLength), never leaving half of a character (an emoji) at the end. */
+const clip = (value: unknown, max: number) => String(value ?? "").replace(/[\u0000-\u001f]/g, " ").slice(0, max).replace(/[\ud800-\udbff]$/, "");
 const clamp = (value: unknown, min: number, max: number) => Math.max(min, Math.min(max, Math.round(Number(value) || min)));
 
 export function blankDesign(): ForgeDesign {
@@ -163,7 +164,10 @@ export function encodeDesign(design: ForgeDesign) {
 /** A design from a code; old f1 codes (free rules text) still open, as a plain card with their name and art. */
 export function decodeDesign(code: string): ForgeDesign | null {
   if (!/^f[12]\./.test(code)) return null;
-  try { return cleanDesign(JSON.parse(fromBase64Url(code.slice(3)))); } catch { return null; }
+  try {
+    const raw = JSON.parse(fromBase64Url(code.slice(3)));
+    return raw && typeof raw === "object" && !Array.isArray(raw) ? cleanDesign(raw) : null;
+  } catch { return null; }
 }
 
 // ---------- Test matches ----------
