@@ -8,6 +8,8 @@ import { fileCaseResult } from "./case-files.ts";
 import { readFieldTest, recordBout, writeFieldTest } from "./field-test.ts";
 import { parseContractEvent } from "./job-board.ts";
 import { settleContract, unsettled, type Settled } from "./job-settle.ts";
+import { careerStore, type Payroll } from "./career.ts";
+import packsJson from "../content/packs.json" with { type: "json" };
 
 /** What a kind's filer reads of a finished match. */
 export type FinishedEvent = {
@@ -45,9 +47,25 @@ export function fileContractBout({ id, won, fighterId }: FinishedEvent): Contrac
   return parsed && won ? settleContract(parsed.day, parsed.contract, [fighterId]) : unsettled();
 }
 
+type OrientationRule = { receiptId: string; welcomeMerit: number };
+const ORIENTATION = (packsJson.earnRules as { orientation?: OrientationRule }).orientation ?? null;
+
+/**
+ * Orientation Day finished, won or lost (owner, Dec 12: "Yes, a small one-time bonus"): the welcome bonus in
+ * content/packs.json earnRules.orientation, paid once per career as its receipt and filed as the Certificate of
+ * Orientation. A second Orientation Day finds the receipt and pays nothing ("already-paid").
+ */
+export function fileOrientation(): Payroll | null {
+  if (!ORIENTATION || ORIENTATION.welcomeMerit <= 0) return null;
+  return careerStore.grantRewards({ receiptId: ORIENTATION.receiptId, mode: "orientation", rewards: [{ kind: packsJson.levelTrack.currency, count: ORIENTATION.welcomeMerit }] });
+}
+
 /** The kinds that file something of their own, by event kind (app/match-events.ts names the kinds). */
 export const KIND_FILERS: Record<string, (event: FinishedEvent) => unknown> = {
   "field-test": fileLadderBout,
   case: fileCaseBout,
   contract: fileContractBout,
+  orientation: () => fileOrientation(),
 };
+/** Kinds filed without an event id (there is only one of them). */
+export const FILED_WITHOUT_ID: ReadonlySet<string> = new Set(["orientation"]);

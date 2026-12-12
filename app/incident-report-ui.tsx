@@ -105,13 +105,16 @@ export function replayLink(code: string) {
 }
 
 /** On the result certificate: files the match in the Incident Archive and shows its report. */
-export function IncidentReportPanel({ saved, labels }: { saved: SavedSession; labels: string[] }) {
-  const human = saved.setup.humanSeats[0] ?? 0;
-  const report = useMemo(() => incidentReport(saved, human), [saved, human]);
+/**
+ * Files a finished match in Your replays (the Incident Archive) once its replay code is ready, and returns that code.
+ * The match result calls it on arrival, so the match is filed whether or not its report is ever opened.
+ */
+export function useReplayArchive(saved: SavedSession | null, report: IncidentReport | null) {
   const [code, setCode] = useState<string | null>(null);
-  const [copied, setCopied] = useState("");
   useEffect(() => {
+    if (!saved) return;
     let live = true;
+    const human = saved.setup.humanSeats[0] ?? 0;
     void encodeReplay(saved).then((encoded) => {
       if (!live || !encoded) return;
       setCode(encoded);
@@ -119,6 +122,15 @@ export function IncidentReportPanel({ saved, labels }: { saved: SavedSession; la
     });
     return () => { live = false; };
   }, [saved]); // eslint-disable-line react-hooks/exhaustive-deps
+  return code;
+}
+
+export function IncidentReportPanel({ saved, labels, report: given, code: givenCode }: { saved: SavedSession; labels: string[]; report?: IncidentReport | null; code?: string | null }) {
+  const human = saved.setup.humanSeats[0] ?? 0;
+  const report = useMemo(() => given !== undefined ? given : incidentReport(saved, human), [saved, human, given]);
+  const filedCode = useReplayArchive(givenCode === undefined ? saved : null, report);
+  const code = givenCode ?? filedCode;
+  const [copied, setCopied] = useState("");
   if (!report || report.seats.length !== 2) return null;
   const copy = async () => {
     if (!code) return;
