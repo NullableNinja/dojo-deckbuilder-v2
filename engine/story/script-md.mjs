@@ -3,15 +3,17 @@
 // script JSON back as Markdown, and the two round-trip (render then parse gives the same JSON). Pure and
 // framework-free: names resolve through a function the caller passes, and nothing here names a story, scene or speaker.
 //
-//   # parry-3.open @ first-aid-certification-classroom
-//   CAST: Gramma Uppercut (left), Auntie Parry (right)
-//   NIGHT BOOK: Entry. Seven p.m.
-//   GRAMMA [taunt, flat]: Is this about the lid or the boy?
-//   PARRY [thinking] {reveals EVT-17}: Both.
-//   ? What does Parry say?
-//     - Admit she has been catching him {flag arc.parry-admitted; xp +3}
-//     - Blame the invoice printer {flag arc.parry-blamed-printer; goto parry-3.printer}
-//   GRAMMA {when arc.parry-admitted}: Then fall properly once.
+//   # <chapter>.open @ <backdrop>
+//   CAST: <a speaker's name> (left), <another> (right)
+//   NIGHT BOOK: A caption, by its delivery.
+//   NAME [pose, expression]: A spoken line.
+//   NAME {reveals <canon event>}: A line that reveals a canon event.
+//   ? A choice's prompt
+//     - An option {flag arc.<name>; xp +3}
+//     - Another option {goto <chapter>.<scene>}
+//   NAME {when arc.<name>}: A line shown only when the flag is set.
+//
+// The full grammar, with an example, is in docs/story/story-package-guide.md ("Scripts in Markdown").
 
 /** Caption deliveries and the label a writer types for each. */
 export const CAPTION_LABELS = Object.freeze({
