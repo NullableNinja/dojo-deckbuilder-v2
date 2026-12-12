@@ -150,6 +150,15 @@ Auto in Story counts 10% toward the level and watched Auto by its speed. The sim
 320 bouts on a first play-through, `SESSION.storyBouts`); the typical player is unchanged, and a player who hands every
 bout to Auto reaches Level 30 in 243 hours instead of 267.
 
+**Replays pay less (owner, Dec 12: "maybe 1 replay for 50% and then subsequent replays gain no merit").** Because Story
+is exempt from the Timesheet, replaying a finished chapter must not be a Merit farm. The career counts each chapter's
+finishes (`storyFinishes`; a won chapter bout in the Classic boards, a won boss in Story v2), and a chapter bout's Merit is
+paid at `earnRules.storyReplay.meritShares[finishes so far]`: the first finish in full, the first replay at half, every
+later replay at nothing (`[1, 0.5, 0]`). Tickets and stamps are unchanged; the chapter stays playable, and its card says
+"Replay: half Merit" or "Replay: no Merit". A chapter won before the count existed is known to its mode and starts at one
+finish. Watched Story v2 bouts now record their Ringside speed (and any part skipped as unwatched), so the watched-by-speed
+weights apply to Story too.
+
 ## What counts toward your level (Dec 12)
 
 The owner, Dec 12: **"Stretch the curve we want online playing to be prioritized for level increases."** Online

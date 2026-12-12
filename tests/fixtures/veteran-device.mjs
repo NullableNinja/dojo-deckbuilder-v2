@@ -1,11 +1,12 @@
 // A veteran's phone, as the owner's was on Dec 12 (Level 12 career, signed in, an uploaded picture, Auto and Ladder
-// play): every record the save manifest lists holds a realistic amount of text, the career is large, the profile
-// carries an uploaded picture at the upload cap, and Auto has kept a style under the pre-Dec-12 name
-// `auto-style:<profile>`. Built with the real modules, so a record added to app/save-manifest.ts is filled too.
+// play): every record the save manifest lists holds a realistic amount of text, the career is large, the uploaded
+// picture is at the upload cap (in its own record, paper-fu-picture-v1), and Auto has kept a style under the
+// pre-Dec-12 name `auto-style:<profile>`. Built with the real modules, so a record added to app/save-manifest.ts is filled too.
 import { crc32, economy } from "../../app/career.ts";
 import { UPLOAD_LIMIT } from "../../app/avatar-picture.ts";
 import { autoStyleRecord, legacyAutoStyleRecord, SAVE_RECORDS } from "../../app/save-manifest.ts";
 import { saveKey } from "../../app/save-store.ts";
+import { cleanPicture, PICTURE_RECORD } from "../../app/picture-store.ts";
 
 export const PROFILE_ID = "c985fe8bbc61c3537c78a92e3be4d320";
 const AT = "2026-12-12T06:04:00.000Z";
@@ -47,7 +48,9 @@ export function veteranStorageEntries({ picture = uploadedPicture() } = {}) {
     entries[saveKey(spec.name)] = filler(spec.name, spec.heavy ? 40_000 : 3_000);
   }
   entries[saveKey("paper-fu-career-v1")] = veteranCareer();
-  entries[saveKey("paper-fu-user-profile-v1")] = JSON.stringify({ name: "Laminated Tiger", avatar: "ink-fist", title: "founder", picture: { source: "upload", upload: picture } });
+  entries[saveKey("paper-fu-user-profile-v1")] = JSON.stringify({ name: "Laminated Tiger", avatar: "ink-fist", title: "founder" });
+  // The uploaded picture in its own account-only record (app/picture-store.ts, decision 302), as cleanPicture keeps it.
+  entries[saveKey(PICTURE_RECORD)] = JSON.stringify(cleanPicture({ source: "upload", upload: picture }));
   entries[saveKey("paper-fu-theme")] = "dark";
   entries[saveKey("auto-speed")] = "2";
   entries[saveKey(legacyAutoStyleRecord(PROFILE_ID))] = "tempo";

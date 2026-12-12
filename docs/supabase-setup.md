@@ -15,6 +15,7 @@ Background and design: `docs/platform-plan.md` (section 2). Code: `app/cloud-con
 | | |
 |---|---|
 | Stored in the cloud | One row per player: the sign-in id (a random UUID), the save (the same records as a save file, minus device-only ones and heavy replays), a revision number, and two timestamps. No e-mail address or Google / Discord profile (name, picture) is copied into our table. The save does carry what the player typed or picked in the game, like any save file: the agent name and avatar choice from Settings. |
+| Your picture | Only if the player chooses one (Settings, You, Picture), in a record of its own (`paper-fu-picture-v1`) that the cloud save carries and that save files, `#save/` links, transfer codes and QR codes never do. An uploaded picture is kept as the 256px square the browser redrew (no location or camera details, at most about 45 KB). Gravatar keeps only the SHA-256 hash of the address, never the address; anyone who already knows the address could compute the same hash and match it. "Use my sign-in photo" keeps only that choice: the photo's address comes from the sign-in session and is fetched only after the player picks it. Choosing another picture deletes the upload or the hash. |
 | Stored by Supabase Auth | The sign-in account itself (e-mail address and the provider's id). That is Supabase's `auth.users`, which our site never reads back except as "Signed in as" on the player's own device. |
 | Public profile (migration 2, not used by the site yet) | The agent name, its four-digit number, avatar and board token, readable by signed-in players for friend search. Keyed by the sign-in id; no e-mail. See step 2b. |
 | Stored on the device | The session tokens, in the storage adapter under a private record (`cloud-session-v1`). They are never put in a save file or the cloud, and signing out revokes the session and deletes them. |
@@ -24,7 +25,7 @@ Background and design: `docs/platform-plan.md` (section 2). Code: `app/cloud-con
 | Delete | Players cannot delete rows directly. "Delete my account and cloud save" calls `delete_my_account()`, which takes no argument and deletes only the caller's row and sign-in account (the id comes from the caller's verified token). |
 | Keys | The site uses only the project URL and the publishable (anon) key, which are public by design. The secret / `service_role` key is never used by the site and must never be put in the repository, the site, a chat or an issue. The site refuses to start sign-in if it is given a secret key by mistake. |
 | Shared address | Every GitHub Pages project of the account lives on `nullableninja.github.io` and shares one browser storage, so any other Pages project published from the same account could read this site's records, sign-in tokens included. Publish only trusted projects there, or move the game to its own (custom) domain before many players sign in. |
-| Browser policy | Every page carries a Content-Security-Policy: scripts only from the site, network connections only to the site and the one Supabase project host. No page address is sent to other sites (`no-referrer`). GitHub Pages cannot forbid framing, so the account panel offers no buttons when the page is shown inside another site. The offline package (file://) never offers sign-in. |
+| Browser policy | Every page carries a Content-Security-Policy: scripts only from the site, network connections only to the site and the one Supabase project host, and images from other sites only from six named hosts (Google's lh3 to lh6 photo hosts, Discord's avatar host and Gravatar), never a wildcard, and only once the player has chosen such a picture. No page address is sent to other sites (`no-referrer`). GitHub Pages cannot forbid framing, so the account panel offers no buttons when the page is shown inside another site. The offline package (file://) never offers sign-in. |
 | Checked before sending | The site checks every save against the same rules before it uploads (`app/cloud-save-rules.ts`), so it never sends one the database would refuse, and the Badge Office says in plain words which rule a save broke. A record whose name the database would refuse stays on the device instead of blocking the rest. `tests/cloud-save-rules.test.mjs` reads this SQL and fails if the two ever differ. The database's checks stay the authority. |
 | Tested | `tests/supabase-policies.test.mjs` checks this SQL on every `npm test`, and with `PAPER_FU_TEST_POSTGRES` set it runs it against a scratch Postgres made to look like Supabase and tries to read, change and delete another player's save. |
 | Sign-in flow | OAuth 2.0 with PKCE. A random verifier stays in the browser; a sign-in code returned to the site is useless without it, and the site only exchanges a code it asked for in the last 15 minutes. Return addresses are pinned in Supabase to the Pages site. |
@@ -382,16 +383,24 @@ the page's Content-Security-Policy allows exactly that project host.
 The Founder's Frame and the Founder title are paid by an **entitlement on the account**, never by a name, an id or an
 e-mail in the code. The site reads `paper_fu_entitlements` from the account's `app_metadata`, which only SQL or the
 service role can write: a player cannot grant it to themselves (their own `user_metadata` is never read for it).
-To give it to an account, run this once in the **SQL Editor**, with the e-mail that account signs in with:
+
+Find the account's **User UID** under **Authentication, Users** (click the account), put it in place of the zeros, and
+run this once in the **SQL Editor**. It adds `founder` to whatever entitlements the account already has (running it
+twice changes nothing) and shows the account it changed; if it shows no row, the UID did not match:
 
 ```sql
-update auth.users set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb) || '{"paper_fu_entitlements": ["founder"]}'::jsonb where email = 'you@example.com';
+update auth.users set raw_app_meta_data = jsonb_set(coalesce(raw_app_meta_data, '{}'::jsonb), '{paper_fu_entitlements}', (select coalesce(jsonb_agg(distinct name), '[]'::jsonb) from jsonb_array_elements_text(coalesce(raw_app_meta_data -> 'paper_fu_entitlements', '[]'::jsonb) || '["founder"]'::jsonb) as granted(name))) where id = '00000000-0000-0000-0000-000000000000' returning id, email, raw_app_meta_data -> 'paper_fu_entitlements' as entitlements;
+```
+
+To take it back (one line, leaves any other entitlement in place):
+
+```sql
+update auth.users set raw_app_meta_data = jsonb_set(raw_app_meta_data, '{paper_fu_entitlements}', coalesce(raw_app_meta_data -> 'paper_fu_entitlements', '[]'::jsonb) - 'founder') where id = '00000000-0000-0000-0000-000000000000' returning id, raw_app_meta_data -> 'paper_fu_entitlements' as entitlements;
 ```
 
 It shows the next time the site is opened while signed in (the site reads the account fresh once a visit), or right
 after signing in: the ID card wears the plate, and the Wardrobe lists the frame and the title (nobody else sees them
-listed). Equip them in the Wardrobe. To take it back, run the same statement with
-`'{"paper_fu_entitlements": []}'`. It is cosmetic only: no mode, reward or rule depends on it, and it is kept in the
+listed). Equip them in the Wardrobe. It is cosmetic only: no mode, reward or rule depends on it, and it is kept in the
 private session record on the device, never in a save file or the cloud save.
 
 ## Security checklist (dashboard)

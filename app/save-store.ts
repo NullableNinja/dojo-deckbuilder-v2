@@ -292,7 +292,7 @@ export const MIGRATIONS: readonly Migration[] = [
   // 1: the adapter arrives. Records written before change times existed read as the epoch (oldest), so any copy
   //    stamped later wins a merge; renamed records are carried over.
   { to: 1, run: migrateRenamedRecords },
-  // 2 (Dec 12, decision 301): the Auto style records lose the colon the cloud refuses.
+  // 2 (Dec 12, decision 304): the Auto style records lose the colon the cloud refuses.
   { to: 2, run: migrateAutoStyleNames },
 ];
 

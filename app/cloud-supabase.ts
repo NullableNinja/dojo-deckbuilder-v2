@@ -15,7 +15,7 @@ import type { CloudConfig } from "./cloud-config.ts";
 import { isCloudSave, type CloudBackend, type CloudRow, type CloudSave, type StoreResult } from "./cloud-sync.ts";
 import { cloudSaveProblem } from "./cloud-save-rules.ts";
 import { saveKey, saveStorage, type StorageBackend } from "./save-store.ts";
-import { entitlementsFromUser, photoFromUser, type Entitlement } from "./account-identity.ts";
+import { KNOWN_ENTITLEMENTS, entitlementsFromUser, photoFromUser, safePhotoUrl, type Entitlement } from "./account-identity.ts";
 
 export type Provider = "google" | "discord";
 /** `photo`: the sign-in photo (https, a known host); `entitlements`: from app_metadata, which only SQL can write. */
@@ -50,7 +50,11 @@ function readJson<T>(storage: Deps["storage"], key: string, valid: (value: unkno
 }
 const isSession = (value: unknown): value is CloudSession => {
   const session = value as CloudSession;
-  return Boolean(session) && typeof session.accessToken === "string" && typeof session.refreshToken === "string" && typeof session.expiresAt === "number" && typeof session.userId === "string" && ID_PATTERN.test(session.userId);
+  if (!(Boolean(session) && typeof session.accessToken === "string" && typeof session.refreshToken === "string" && typeof session.expiresAt === "number" && typeof session.userId === "string" && ID_PATTERN.test(session.userId))) return false;
+  // The photo and the entitlements are checked again on every read: a kept record edited by hand is not trusted.
+  if (session.photo != null && safePhotoUrl(session.photo) === null) return false;
+  if (session.entitlements !== undefined && !(Array.isArray(session.entitlements) && session.entitlements.every((name) => (KNOWN_ENTITLEMENTS as readonly string[]).includes(name)))) return false;
+  return true;
 };
 const isPkce = (value: unknown): value is Pkce => {
   const pkce = value as Pkce;

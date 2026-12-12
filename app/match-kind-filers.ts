@@ -63,6 +63,7 @@ export function fileOrientation(): Payroll | null {
 /** The kinds that file something of their own, by event kind (app/match-events.ts names the kinds). */
 export const KIND_FILERS: Record<string, (event: FinishedEvent) => unknown> = {
   "field-test": fileLadderBout,
+  "ladder-grudge": fileLadderBout,
   case: fileCaseBout,
   contract: fileContractBout,
   orientation: () => fileOrientation(),

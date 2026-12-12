@@ -19,6 +19,8 @@ type EventSpec = {
   auto?: false;
   /** The result screen leads straight back (one tap): the K.O. comic and the payroll wait behind buttons on it. */
   quickReturn?: true;
+  /** Off the clock: the career files no Merit for it and never charges it to the Timesheet (a Ladder grudge match). */
+  offClock?: true;
 };
 /**
  * `toRunAct`: the home is the Classic boards' (Story Mode v1), whose board lives on the active run's act page under this
@@ -34,6 +36,8 @@ export const MATCH_EVENTS: Record<string, EventSpec> = {
   /** A fighter's chapter, dealt by the Story Mode board (the stand-alone Campaigns are retired). */
   story: { label: "Story Mode chapter", pays: true, banter: "campaign", returnTo: { label: "Back to Story Mode", hash: "#campaigns/story/classic", toRunAct: "#campaigns/story" } },
   "field-test": { label: "Corporate Ladder", pays: true },
+  /** A Corporate Ladder grudge match (app/field-test.ts GRUDGE_EVENT_KIND): filed into the run, off the clock. */
+  "ladder-grudge": { label: "Grudge match", pays: false, offClock: true },
   /** Story Mode's board bouts (encounters, elites, act elites). Chapters stay "story". */
   "story-mode": { label: "Story Mode", pays: true, banter: "campaign", returnTo: { label: "Back to the board", hash: "#campaigns/story/classic", toRunAct: "#campaigns/story" } },
   /** A Story Mode v2 chapter's bout (app/saga-launch.ts): the board files the result when you return to it. */
@@ -46,6 +50,8 @@ export const MATCH_EVENTS: Record<string, EventSpec> = {
 };
 
 export const eventPays = (kind: string | undefined) => Boolean(kind && MATCH_EVENTS[kind]?.pays);
+/** Whether a match of this kind is off the clock: no Merit, never on the Timesheet. */
+export const eventOffClock = (kind: string | undefined) => Boolean(kind && MATCH_EVENTS[kind]?.offClock);
 /** Whether everyone plays this kind of match alike, so no assist house rule may join it. */
 export const eventIsShared = (kind: string | undefined) => Boolean(kind && MATCH_EVENTS[kind]?.shared);
 /** Whether a match of this kind may be handed to Auto. Every kind allows it unless it needs the player; so does an ordinary match. */

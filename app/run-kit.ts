@@ -211,12 +211,18 @@ export function applyEffects<K extends RunKit>(kit: K, effects: Dealt): K {
   };
 }
 
-/** A gamble's roll: its dealt effects merged with the outcome's, and the words for what happened. */
+const NUMERIC_EFFECTS = ["hp", "maxHp", "focus", "spare"] as const;
+/**
+ * A gamble's roll: its dealt effects merged with the outcome's, every numeric key summed (an HP stake and an HP prize,
+ * a Max HP cost and a Max HP prize), and the words for what happened.
+ */
 export function settleGamble(effects: Dealt, lucky: boolean, edition?: Edition): { effects: Dealt; outcome: string } {
   if (!effects.gamble) return { effects, outcome: describeEffects(effects, edition) };
   const { gamble, ...rest } = effects;
   const result = lucky ? gamble.win : gamble.lose;
-  return { effects: { ...rest, ...result, hp: (rest.hp ?? 0) + (result.hp ?? 0) }, outcome: `${lucky ? "It worked" : "It did not work"}: ${describeEffects(result, edition)}.` };
+  const summed: Dealt = { ...rest, ...result };
+  for (const key of NUMERIC_EFFECTS) if (rest[key] !== undefined || result[key] !== undefined) summed[key] = (rest[key] ?? 0) + (result[key] ?? 0);
+  return { effects: summed, outcome: `${lucky ? "It worked" : "It did not work"}: ${describeEffects(result, edition)}.` };
 }
 
 // ---------- Bouts ----------

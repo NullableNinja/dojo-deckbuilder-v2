@@ -3164,13 +3164,14 @@ function SetupView({ selectedId, setSelectedId, settings, setSettings, begin, mo
   </>;
   const settingsBody = <>{settingsIntro}{settingsPanel}</>;
   // Phones get one screen: the match as a ticket, each choice a sheet away (app/play-phone.tsx). Wider screens keep the desk.
-  if (phone) return <PlayPhone formats={formats} mode={mode} onMode={chooseMode} specials={specials}
+  // Both ask a new player "First match?" once (app/tour/guided-tours.tsx).
+  if (phone) return <><FirstMatchOffer /><PlayPhone formats={formats} mode={mode} onMode={chooseMode} specials={specials}
     fighters={filteredCharacters as never} roster={roster as never} mysteryCount={mystery.length} selected={selected as never} tagMode={tagMode} team={team} isPicked={isPicked} onPick={chooseCharacter} onRoll={roll} onStarter={makeStarter}
     fighterById={(id) => cardFor(id) as never} query={query} onQuery={setQuery}
     savedTeams={tagMode ? <SavedTeams team={team} fighterById={(id) => cardFor(id) as never} available={(id) => allowed.has(id)} onLoad={(fighters) => { setTeam(fighters); setSelectedId(fighters[0]); }} /> : null}
     notes={<>{awayNames.length > 0 && <p className="play-roster__mystery-note" role="note"><b>On a job:</b> {awayNames.join(", ")}. <button type="button" className="text-link" onClick={() => navigate({ page: "jobs" })}>Open the Job Board →</button></p>}</>}
     rulesChanged={changed} difficulty={bossMode ? null : DIFFICULTIES[settings.difficulty].label}
-    settingsPanel={settingsPanel} launchLabel={launchLabel} disabled={tagMode && team.length !== 3} onLaunch={launch} onReplays={() => navigate({ page: "replay" })} motion={settings.motion} />;
+    settingsPanel={settingsPanel} launchLabel={launchLabel} disabled={tagMode && team.length !== 3} onLaunch={launch} onReplays={() => navigate({ page: "replay" })} motion={settings.motion}  /></>;
   return <main className="playtest-shell playtest-shell--setup shell play-desk play-desk--steps">
     <FirstMatchOffer />
     <header className="play-desk__bar">
