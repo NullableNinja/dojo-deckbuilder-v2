@@ -7,7 +7,8 @@
 //   after the unlock reveal (app/mode-reveal-stage.tsx) has nothing left to show: the reveal wins, this waits.
 //   Who: a career this device moved to one collection that owns renamed cards. A new recruit's standard cards are
 //   the current ones too, but the old names never meant anything to them, so they never see it.
-//   Closing it any way (Got it, the ✕, Escape, the scrim) marks it read, on every device the save travels to.
+//   Closing it any way (Got it, the ✕, Escape, the scrim), leaving Home or leaving the page marks it read, on every
+//   device the save travels to, so it is shown once.
 //   The sheet is the shared file sheet (app/file-sheet.tsx): a labelled modal dialog with the focus trap, Escape and
 //   focus returned to its opener. It fades in calmly, and simply appears under reduced motion.
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
@@ -82,8 +83,19 @@ export function ReprintedCardsMount({ route }: { route: SiteRoute }) {
     return () => { window.clearInterval(poll); stop(); };
   }, [open, owed, onHome]);
 
+  // Shown once: leaving Home closes the note and counts it read rather than carrying it over the next page, and so
+  // does leaving the page while it is open (a reload never brings it back; the Collection keeps the list). It is
+  // marked read on the way out, not on opening, because the shell unmounts this note once it has been read.
+  const close = () => { setOpen(false); markSeen(); };
+  useEffect(() => { if (open && !onHome) close(); }, [open, onHome]);
+  useEffect(() => {
+    if (!open) return;
+    window.addEventListener("pagehide", markSeen);
+    return () => window.removeEventListener("pagehide", markSeen);
+  }, [open]);
+
   if (!reprinted?.cards.length) return null;
-  return <ReprintedCardsSheet open={open} cards={reprinted.cards} onClose={() => { setOpen(false); markSeen(); }} />;
+  return <ReprintedCardsSheet open={open} cards={reprinted.cards} onClose={close} />;
 }
 
 /** The Collection's quiet way back to the list: "Reprinted cards (N)", only when there are some. */

@@ -31,7 +31,7 @@ import { CarePackageMark, CarePackageStamp } from "./care-package-parts";
 import { DeckRiffle } from "./deck-shuffle";
 import { RefinedMark, refinedCardWords } from "./refined-mark";
 import { AutoButton, AutoTakeOverBar, type AutoSeat } from "./auto-battle-ui";
-import { fanSlots, handCardWidth, spotlightSlots, uprightIndex, wideSlots } from "./hand-layouts";
+import { fanSlots, handCardWidth, pressMoved, spotlightSlots, uprightIndex, wideSlots } from "./hand-layouts";
 import { useHandLayout } from "./hand-layout-setting";
 import { liftedWhy, PhoneHandCard, playStateOf, useBadgedFace, useHandCardSpeech } from "./phone-hand-card";
 import { handReasons, marketWhy, type HandWhy, type WhyReason } from "./why-chip.ts";
@@ -404,11 +404,12 @@ function StandingCard({ card, playable, why, action, preview, answering, still, 
   const onMove = (event: ReactPointerEvent<HTMLButtonElement>) => {
     const from = start.current;
     if (!from || from.id !== event.pointerId) return;
+    if (pressMoved(event.clientX - from.x, event.clientY - from.y)) { moved.current = true; window.clearTimeout(press.current); }
     const x = event.clientX - from.x, y = Math.min(0, event.clientY - from.y);
-    if (Math.abs(x) > 8 || y < -8) { moved.current = true; window.clearTimeout(press.current); }
     // A card that cannot be played only lifts a little, so the swipe never promises a play it cannot make.
     setDrag({ x: Math.abs(x) > Math.abs(y) ? x : 0, y: playable ? Math.max(y, -SWIPE_PLAY * 1.6) : Math.max(y, -16) });
   };
+  const onCancel = () => { window.clearTimeout(press.current); start.current = null; setDrag({ x: 0, y: 0 }); };
   const onUp = () => {
     window.clearTimeout(press.current);
     const now = drag;
@@ -426,7 +427,7 @@ function StandingCard({ card, playable, why, action, preview, answering, still, 
     {preview && <p className={`pm-stand-preview ${previewClass(preview)}`} aria-hidden="true"><i>{PREVIEW_ICON[preview.tone]}</i>{hpText(preview) ?? preview.headline}</p>}
     <div className="pm-stand-row">
       <button type="button" className="pm-stand-side pm-stand-read" onClick={onInspect} aria-label={`Read all of ${card.name}`}><span aria-hidden="true">⤢</span>Read</button>
-      <button type="button" className={`pm-stand-card pm-card--${cardKind(card)}`} {...tourCard("standing-card", card)} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={() => { start.current = null; setDrag({ x: 0, y: 0 }); }}
+      <button type="button" className={`pm-stand-card pm-card--${cardKind(card)}`} {...tourCard("standing-card", card)} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onCancel}
         onClick={() => { if (moved.current || pressed.current) return; if (playable) { setLeaving(true); window.setTimeout(onPlay, still ? 0 : 140); } else onInspect(); }}
         aria-label={`${speech}${refinedCardWords(card)}${carePackageCardWords(card)}. ${playable ? `Tap again to ${verb}, or swipe up.` : `${liftedWhy(card, why)} Tap to read it.`}`}>
         <CardPicture card={card} lazy={false} state={state} />

@@ -90,3 +90,8 @@ export function uprightIndex(cards: UprightCard[], { picked = null, autoPick = n
   const notJunk = cards.findIndex((card) => !card.junk);
   return notJunk >= 0 ? notJunk : Math.floor((cards.length - 1) / 2);
 }
+
+/** How far a finger may drift on the standing card before a long press becomes a drag, in px. */
+const PRESS_SLOP = 8;
+/** Whether a press on the standing card has moved far enough, in any direction, to stop counting as a long press. */
+export const pressMoved = (dx: number, dy: number) => Math.abs(dx) > PRESS_SLOP || Math.abs(dy) > PRESS_SLOP;

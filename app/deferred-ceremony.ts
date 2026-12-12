@@ -36,11 +36,21 @@ let memory: PendingCeremony | null = null;
 let memoryLevel = 0;
 const listeners = new Set<() => void>();
 
-function read(storage: Storage | null): PendingCeremony | null {
+function parse(raw: string | null): PendingCeremony | null {
   try {
-    const value = JSON.parse(storage?.getItem(KEY) ?? "null") as PendingCeremony | null;
+    const value = JSON.parse(raw ?? "null") as PendingCeremony | null;
     return value && typeof value.level === "number" && Array.isArray(value.rewards) && Array.isArray(value.unlocks) ? value : null;
   } catch { return null; }
+}
+
+/** The last stored ceremony read, kept while its text is unchanged: the shell reads it as a useSyncExternalStore
+ * snapshot, which must be the same object on every read or React re-renders until it gives up. */
+let lastRead: { raw: string | null; value: PendingCeremony | null } = { raw: null, value: null };
+function read(storage: Storage | null): PendingCeremony | null {
+  let raw: string | null = null;
+  try { raw = storage?.getItem(KEY) ?? null; } catch { /* blocked */ }
+  if (raw !== lastRead.raw) lastRead = { raw, value: parse(raw) };
+  return lastRead.value;
 }
 
 /** The ceremony owed now, if any. */
