@@ -68,6 +68,8 @@ export type AutoSeatOptions = {
   onHandOff?: () => void;
   /** The match was finished while its player was away before this mat opened (a save left to Auto): show the card. */
   finishedAway?: boolean;
+  /** The bout came back from the pop-up (docs/auto-battle-reel-plan.md §3.4): taken over, or still on Auto. */
+  returned?: "take-over" | "watch";
 };
 
 /** Why the style sheet is open: to hand the seat to Auto and watch, or to hand it over and leave the mat. */
@@ -138,6 +140,12 @@ export function useAutoSeat(options: AutoSeatOptions): AutoSeat {
   useEffect(() => { if (!on || takeOverOpen) setPickId(null); }, [on, takeOverOpen]);
   // The match ended under an open sheet (Auto played it out): nothing is left to choose.
   useEffect(() => { if (session.over) { setSheetOpen(false); setTakeOverOpen(false); } }, [session.over, tick]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Back from the pop-up: say who has the seat and put focus where it is needed (what needs you, or Take over).
+  useEffect(() => {
+    if (options.returned === "take-over") { say(AUTO_WORDS.youHaveSeat); focusSoon(() => focusWhatNeedsYou(latest.current.root.current)); }
+    else if (options.returned === "watch" && style) { say(autoHasSeat(style)); focusSoon(() => takeOverRef.current?.focus()); }
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const record = (controller: Parameters<typeof switchNow>[2]) => setSwitches((current) => [...current, switchNow(session, seat, controller)]);
 

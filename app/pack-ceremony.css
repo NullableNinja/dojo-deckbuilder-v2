@@ -36,6 +36,9 @@
   .pack-card-back b { font: 400 18px/1 var(--pf-display); letter-spacing: .06em; text-transform: uppercase; }
   .pack-card-back small { font: 700 10px/1 var(--pf-label); letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
   .pack-card.is-spotlit .pack-card-button { outline: 2px solid var(--pf-brass); outline-offset: 3px; }
+  /* A face-up card is read, not flipped again: it says so to the pointer, and the hint under the row says so in words. */
+  .pack-card.is-up .pack-card-button, .pack-spotlight-card { cursor: zoom-in; }
+  .pack-read-hint { margin: 0; color: var(--pf-ink-soft); font: 700 12px/1.2 var(--pf-label); letter-spacing: .14em; text-transform: uppercase; text-align: center; }
 
   /* Teased cards: a brass or prismatic edge, and a visible tag (the tag is the reduced-motion signal too). */
   .pack-card.is-teased .pack-card-back { box-shadow: 0 0 0 3px var(--pf-brass), 0 0 18px 4px color-mix(in srgb, var(--pf-brass) 70%, transparent), 4px 6px 0 rgba(0, 0, 0, .22); }
@@ -61,6 +64,8 @@
   .pack-ceremony-actions > div { display: flex; flex-wrap: wrap; gap: 10px; }
   .pack-ceremony-actions .button { min-height: 44px; }
   .pack-ceremony-tickets { color: var(--pf-brass-text); font-weight: 700; }
+
+  @media (hover: hover) { .pack-card.is-up .pack-card-button:hover { outline: 2px solid var(--pf-action); outline-offset: 3px; } }
 
   /* Light behind the cards once the bag is torn. */
   .pack-burst { position: absolute; left: 50%; top: 46%; z-index: 0; width: min(900px, 140%); aspect-ratio: 1; border-radius: 50%; pointer-events: none; opacity: 0;

@@ -20,11 +20,11 @@ export type Condition =
 
 /**
  * A control a step lights, by its `data-tour` hook. `card` narrows it to one catalog card, `kind` to one kind of card
- * (attack, defense, ...). `look` lights it without letting it be pressed (something to read, not to tap). `when` lights
+ * (attack, defense, ...), `value` to one choice of a set (data-tour-value: the Low zone, the Market). `look` lights it without letting it be pressed (something to read, not to tap). `when` lights
  * it only while a condition holds, so a step that spans two moments (Proceed, then throw) never lights a control the
  * player cannot use yet.
  */
-export type TourTarget = { tour: string; card?: string; kind?: string; look?: boolean; when?: Condition };
+export type TourTarget = { tour: string; card?: string; kind?: string; value?: string; look?: boolean; when?: Condition };
 
 export type TourStep = {
   id: string;
@@ -51,7 +51,16 @@ export type TourStep = {
    * sees, and however many. A step with a branch is optional.
    */
   branch?: string;
+  /** The Next button's words on an explain step ("Finish" on the last one); "Next" when absent. */
+  nextLabel?: string;
 };
+
+/**
+ * Who guides the tour: a name, the fighter whose portrait the note shows (`art`, else the name), and, optionally, the
+ * guide's own words for some steps (`say`, by step id) and for the outro. A tour with several guides rotates between
+ * them, one per run, in the file's order (guideFor), so the rotation is data and no code ever names a guide.
+ */
+export type TourGuide = { name: string; art?: string; say?: Record<string, string>; outro?: string };
 
 export type Tour = {
   id: string;
@@ -59,7 +68,8 @@ export type Tour = {
   surface: string;
   title: string;
   summary: string;
-  guide: { name: string };
+  /** One guide, or several taking turns run by run (guideFor). */
+  guides: TourGuide[];
   /** What the note says when the tour runs out of steps before the surface is done ("You've got it from here"). */
   outro: string;
   steps: TourStep[];
@@ -69,10 +79,14 @@ export type Tour = {
 
 // ---------- Checking a tour file ----------
 
-const STEP_KEYS = new Set(["id", "title", "text", "brief", "target", "advance", "waitFor", "waitText", "showIf", "optional", "branch"]);
-/** `match`: the surface's own data (the first match's table), carried in `extra` and never read here. */
-const TOUR_KEYS = new Set(["$comment", "id", "version", "surface", "title", "summary", "guide", "outro", "steps", "match"]);
-const TARGET_KEYS = new Set(["tour", "card", "kind", "look", "when"]);
+const STEP_KEYS = new Set(["id", "title", "text", "brief", "target", "advance", "waitFor", "waitText", "showIf", "optional", "branch", "nextLabel"]);
+/**
+ * `match`: the surface's own data (the first match's table); `offer`: the words of the surface's one-time offer. Both
+ * are carried in `extra` and never read here.
+ */
+const TOUR_KEYS = new Set(["$comment", "id", "version", "surface", "title", "summary", "guide", "outro", "steps", "match", "offer"]);
+const TARGET_KEYS = new Set(["tour", "card", "kind", "value", "look", "when"]);
+const GUIDE_KEYS = new Set(["name", "art", "say", "outro"]);
 const ID = /^[a-z][a-z0-9-]*$/;
 
 type Json = unknown;
@@ -105,6 +119,7 @@ function targetErrors(value: Json, path: string): string[] {
   if (!isText(value.tour) || !ID.test(value.tour)) errors.push(`${path}.tour: a data-tour id (lower-case words and dashes)`);
   if (value.card !== undefined && !isText(value.card)) errors.push(`${path}.card: a catalog id`);
   if (value.kind !== undefined && !isText(value.kind)) errors.push(`${path}.kind: a card kind`);
+  if (value.value !== undefined && !isText(value.value)) errors.push(`${path}.value: one choice (data-tour-value)`);
   if (value.look !== undefined && typeof value.look !== "boolean") errors.push(`${path}.look: true or false`);
   if (value.when !== undefined) errors.push(...conditionErrors(value.when, `${path}.when`));
   return errors;
@@ -130,6 +145,23 @@ function stepErrors(value: Json, path: string): string[] {
   if (value.showIf !== undefined) errors.push(...conditionErrors(value.showIf, `${path}.showIf`));
   if (value.optional !== undefined && typeof value.optional !== "boolean") errors.push(`${path}.optional: true or false`);
   if (value.branch !== undefined && (!isText(value.branch) || !ID.test(value.branch))) errors.push(`${path}.branch: lower-case words and dashes`);
+  if (value.nextLabel !== undefined && (!isText(value.nextLabel) || value.advance !== "next")) errors.push(`${path}.nextLabel: a short label, on an explain step only`);
+  return errors;
+}
+
+function guideErrors(value: Json, path: string, stepIds: ReadonlySet<unknown>): string[] {
+  if (!isObject(value)) return [`${path}: a guide is an object with a name`];
+  const errors = Object.keys(value).filter((key) => !GUIDE_KEYS.has(key)).map((key) => `${path}: unknown field "${key}"`);
+  if (!isText(value.name)) errors.push(`${path}.name: required`);
+  if (value.art !== undefined && !isText(value.art)) errors.push(`${path}.art: a fighter's name`);
+  if (value.outro !== undefined && !isText(value.outro)) errors.push(`${path}.outro: a short line`);
+  if (value.say !== undefined) {
+    if (!isObject(value.say)) errors.push(`${path}.say: step ids and the guide's words for them`);
+    else for (const [id, text] of Object.entries(value.say)) {
+      if (!stepIds.has(id)) errors.push(`${path}.say: "${id}" is not a step of this tour`);
+      if (!isText(text)) errors.push(`${path}.say.${id}: the guide's words`);
+    }
+  }
   return errors;
 }
 
@@ -141,10 +173,13 @@ export function tourErrors(value: Json): string[] {
   if (!isText(value.id) || !ID.test(value.id)) errors.push("id: lower-case words and dashes");
   if (!Number.isInteger(value.version) || (value.version as number) < 1) errors.push("version: a whole number from 1");
   for (const key of ["surface", "title", "summary", "outro"]) if (!isText(value[key])) errors.push(`${key}: required`);
-  if (!isObject(value.guide) || !isText(value.guide.name)) errors.push("guide.name: required");
-  if (!Array.isArray(value.steps) || !value.steps.length) return [...errors, "steps: a non-empty list"];
+  if (!Array.isArray(value.steps) || !value.steps.length) return [...errors, ...guideErrors(value.guide, "guide", new Set()), "steps: a non-empty list"];
   errors.push(...value.steps.flatMap((step, index) => stepErrors(step, `steps[${index}]`)));
   const ids = value.steps.map((step) => (isObject(step) ? step.id : null));
+  if (Array.isArray(value.guide)) {
+    if (!value.guide.length) errors.push("guide: one guide, or a non-empty list of guides who take turns");
+    errors.push(...value.guide.flatMap((guide, index) => guideErrors(guide, `guide[${index}]`, new Set(ids))));
+  } else errors.push(...guideErrors(value.guide, "guide", new Set(ids)));
   ids.forEach((id, index) => { if (ids.indexOf(id) !== index) errors.push(`steps[${index}].id: "${String(id)}" is used twice`); });
   return errors;
 }
@@ -157,12 +192,21 @@ export function parseTour(value: Json): Tour {
   const { $comment: _comment, id, version, surface, title, summary, guide, outro, steps, ...extra } = file;
   return {
     id: id as string, version: version as number, surface: surface as string, title: title as string, summary: summary as string,
-    guide: guide as Tour["guide"], outro: outro as string, extra,
+    guides: (Array.isArray(guide) ? guide : [guide]) as TourGuide[], outro: outro as string, extra,
     steps: steps.map((step) => ({
       ...(step as unknown as TourStep),
       targets: step.target === undefined ? [] : (Array.isArray(step.target) ? step.target : [step.target]) as TourTarget[],
     })),
   };
+}
+
+/**
+ * The guide for a tour's nth run (1 for the first): with several guides they take turns in the file's order, so the
+ * same run always has the same guide (a reload keeps it) and each new run brings the next one.
+ */
+export function guideFor(tour: Tour, run: number): TourGuide {
+  const turn = Math.max(1, Math.floor(Number.isFinite(run) ? run : 1)) - 1;
+  return tour.guides[turn % tour.guides.length];
 }
 
 // ---------- Facts, conditions and copy ----------
@@ -194,7 +238,10 @@ export function fillText(text: string, facts: Facts): string {
 }
 
 /** Every {fact.path} a tour's copy uses, so a test can check the provider gives each one. */
-export const placeholders = (tour: Tour) => [...new Set(tour.steps.flatMap((step) => [...`${step.text} ${step.waitText ?? ""}`.matchAll(/\{([\w.]+)\}/g)].map((match) => match[1])))];
+export const placeholders = (tour: Tour) => {
+  const copy = [...tour.steps.flatMap((step) => [step.text, step.waitText ?? "", step.brief ?? ""]), ...tour.guides.flatMap((guide) => Object.values(guide.say ?? {}))];
+  return [...new Set(copy.flatMap((text) => [...text.matchAll(/\{([\w.]+)\}/g)].map((match) => match[1])))];
+};
 
 // ---------- Which step applies ----------
 

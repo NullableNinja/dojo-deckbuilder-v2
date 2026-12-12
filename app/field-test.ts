@@ -12,6 +12,7 @@ import { FIELD_TEST_KEY } from "./field-test-status.ts";
 import type { ForgeFiveHand, ForgeSpec } from "./forge-five.ts";
 import { FIGHTERS, afterBout, applyEffects, canAfford as kitCanAfford, cardName, dealCardOffers, dealEffects, dealFinds, describeEffects, equipmentFor, grantReroll as kitGrantReroll, offerRng, rerollsAt, rerollsLeft as kitRerollsLeft, seatPosition, settleGamble, shreddable as kitShreddable, spendReroll, stepRng, stepUp, takeOfferInto, type Boon, type Dealt, type Effects, type Offer } from "./run-kit.ts";
 import { saveStorage } from "./save-store.ts";
+import type { OrderLogEntry, StandingOrders } from "./ladder-orders.ts";
 import { worldAllows } from "../engine/world-flags.mjs";
 
 export type { Boon, Offer } from "./run-kit.ts";
@@ -51,6 +52,12 @@ export type FieldRun = {
    * the binder mid-run changes nothing. Null or missing: none (the switch was off, nothing was starred, or an older run).
    */
   forge?: { specs: ForgeSpec[] } | null;
+  /** Standing Orders copied onto the run when auto-continue first runs on it (app/ladder-orders.ts). */
+  orders?: StandingOrders;
+  /** Every automatic step taken on orders, with its stop index: the Brief view and the Run Report read it. */
+  orderLog?: OrderLogEntry[];
+  /** Auto-continue is running on this run (it resumes on the next open); `unpaid`: Keep going unpaid once the Timesheet is full. */
+  autoContinue?: { on: boolean; unpaid?: boolean };
 };
 
 // The Ladder deals the First Printing (content/edition-policy.json "field-test").
@@ -224,19 +231,29 @@ export function chooseIncident(run: FieldRun, index: number): FieldRun {
 // ---------- Storage ----------
 
 const KEY = FIELD_TEST_KEY;
-/** One fighter's Field Test record: runs finished, the furthest floor reached, runs passed, bouts won. */
-export type FighterRuns = { runs: number; bestFloor: number; passed: number; wins: number };
+/**
+ * One fighter's Field Test record: runs finished, the furthest floor reached, runs passed, bouts won, and `handFloor`:
+ * the furthest floor reached in a run they fought at least handShare of by hand, the floors auto-continue may climb.
+ */
+export type FighterRuns = { runs: number; bestFloor: number; passed: number; wins: number; handFloor?: number };
 export type FieldBest = { floors: number; wins: number; runsWon: number; byFighter: Record<string, FighterRuns> };
 type Saved = { run: FieldRun | null; best: FieldBest };
 const emptyBest = (): FieldBest => ({ floors: 0, wins: 0, runsWon: 0, byFighter: {} });
-const blankFighter = (): FighterRuns => ({ runs: 0, bestFloor: 0, passed: 0, wins: 0 });
+const blankFighter = (): FighterRuns => ({ runs: 0, bestFloor: 0, passed: 0, wins: 0, handFloor: 0 });
+/** Records from before auto-continue are grandfathered: every floor they reached counts as reached by hand. */
+const grandfathered = (byFighter: Record<string, FighterRuns>) => Object.fromEntries(Object.entries(byFighter).map(([id, record]) => [id, record.handFloor === undefined ? { ...record, handFloor: Number(record.bestFloor) || 0 } : record]));
+
+/** The share of the run's bouts fought by hand (0 before the first bout). */
+export const handShare = (run: Pick<FieldRun, "bouts">) => run.bouts.length ? run.bouts.filter((bout) => !bout.auto).length / run.bouts.length : 0;
+/** The furthest floor this fighter has reached by hand: auto-continue climbs no higher (content/field-test.json autoContinue). */
+export const handFloorOf = (best: FieldBest, fighterId: string) => best.byFighter[fighterId]?.handFloor ?? 0;
 
 export function readFieldTest(): Saved {
   try {
     const saved = JSON.parse(saveStorage.getItem(KEY) ?? "null");
     // A run still in progress on an older floor plan cannot continue: its stops no longer line up.
     const current = saved?.run?.version === 1 && (saved.run.status !== "active" || saved.run.plan === config.plan) ? saved.run : null;
-    if (saved && typeof saved === "object") return { run: current, best: { ...emptyBest(), ...saved.best, byFighter: { ...(saved.best?.byFighter ?? {}) } } };
+    if (saved && typeof saved === "object") return { run: current, best: { ...emptyBest(), ...saved.best, byFighter: grandfathered({ ...(saved.best?.byFighter ?? {}) }) } };
   } catch { /* unreadable: start clean */ }
   return { run: null, best: emptyBest() };
 }
@@ -248,7 +265,8 @@ export function nextBest(best: FieldBest, previous: FieldRun | null, run: FieldR
   const wins = run.bouts.filter((bout) => bout.won).length;
   const finishedNow = run.status !== "active" && !(previous?.id === run.id && previous.status !== "active");
   const fighter = { ...blankFighter(), ...best.byFighter[run.fighterId] };
-  const record: FighterRuns = { runs: fighter.runs + (finishedNow ? 1 : 0), bestFloor: Math.max(fighter.bestFloor, reached), passed: fighter.passed + (finishedNow && run.status === "won" ? 1 : 0), wins: Math.max(fighter.wins, wins) };
+  const byHand = handShare(run) >= config.autoContinue.handShare;
+  const record: FighterRuns = { runs: fighter.runs + (finishedNow ? 1 : 0), bestFloor: Math.max(fighter.bestFloor, reached), passed: fighter.passed + (finishedNow && run.status === "won" ? 1 : 0), wins: Math.max(fighter.wins, wins), handFloor: Math.max(fighter.handFloor ?? 0, byHand ? reached : 0) };
   return { floors: Math.max(best.floors, reached), wins: Math.max(best.wins, wins), runsWon: best.runsWon + (finishedNow && run.status === "won" ? 1 : 0), byFighter: { ...best.byFighter, [run.fighterId]: record } };
 }
 

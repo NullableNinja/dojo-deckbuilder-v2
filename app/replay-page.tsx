@@ -7,7 +7,8 @@ import { useEffect, useMemo, useState } from "react";
 import { BoutReelDialog } from "./bout-reel-dialog";
 import { buildReel } from "./replay-reel.ts";
 import { artistUrl, facingProps, fighterIllustrationUrl } from "./card-art";
-import { clashCardByCatalogId } from "./clash-engine.ts";
+import { clashCardByCatalogId, type EngineCard } from "./clash-engine.ts";
+import { sessionCard, sessionCardName, type CardNameSource } from "./session-card-name.ts";
 import { EngineSession, type EngineEvent, type SavedSession } from "./engine-session.ts";
 import { commentaryFor, ANNOUNCERS, type CommentaryLine } from "./commentary.ts";
 import { foleyCuesFor } from "./foley-cues.ts";
@@ -27,13 +28,14 @@ import { HeroIntro } from "./hero-intro";
 type Seat = { name: string; catalogId: string; hp: number; maxHp: number; belt: string; xp: number; focus: number; boss: boolean };
 type Frame = { round: number; phase: string; active: number; seats: Seat[]; events: EngineEvent[]; calls: CommentaryLine[]; attack: EngineEvent | null; winner: number | null };
 
-const cardName = (catalogId: unknown) => typeof catalogId === "string" ? clashCardByCatalogId(catalogId)?.name ?? "a card" : "a card";
-
-/** Every frame of a match: the starting table, then the table after each decision. */
-function buildFrames(saved: SavedSession): Frame[] | null {
+/** Every frame of a match (the starting table, then the table after each decision) and its cards, looked up in the
+ * printing the match was dealt (a Second Printing match reuses First Printing catalog IDs for different cards). */
+function buildFrames(saved: SavedSession): { frames: Frame[]; card: (catalogId: unknown) => EngineCard | null } | null {
   const session = EngineSession.restore({ ...saved, decisions: [] });
   if (!session) return null;
   const { game } = session;
+  const names = game as unknown as CardNameSource;
+  const cardName = (catalogId: unknown) => typeof catalogId === "string" ? sessionCardName(names, catalogId) : "a card";
   const belts = game.definition.progression.belts;
   let lastAttack: EngineEvent | null = null;
   const snap = (events: EngineEvent[], firstIndex: number): Frame => {
@@ -51,7 +53,7 @@ function buildFrames(saved: SavedSession): Frame[] | null {
     if (!(decision.kind === "choice" ? session.choose(decision.optionId) : session.act(decision.action))) return null;
     frames.push(snap(game.events.slice(before), before));
   }
-  return frames;
+  return { frames, card: (catalogId) => sessionCard(names, catalogId) };
 }
 
 const SPEEDS = [1, 2, 4] as const;
@@ -67,7 +69,8 @@ function ReplaySeat({ seat, side, active }: { seat: Seat; side: "left" | "right"
 }
 
 function Viewer({ saved, code }: { saved: SavedSession; code: string | null }) {
-  const frames = useMemo(() => buildFrames(saved), [saved]);
+  const built = useMemo(() => buildFrames(saved), [saved]);
+  const frames = built?.frames ?? null;
   const reel = useMemo(() => buildReel(saved), [saved]);
   // A one-on-one match opens straight into the reel; the step-by-step viewer is there for a closer look.
   const [watching, setWatching] = useState(() => Boolean(reel));
@@ -93,7 +96,7 @@ function Viewer({ saved, code }: { saved: SavedSession; code: string | null }) {
   // The latest calls up to this frame, so the desk is never empty while scrubbing.
   const calls = frames.slice(0, index + 1).flatMap((entry) => entry.calls).slice(-3);
   const attack = frame.attack;
-  const attackCard = attack ? clashCardByCatalogId(String(attack.card)) : undefined;
+  const attackCard = attack ? built?.card(String(attack.card)) ?? undefined : undefined;
   const labels = frame.seats.map((seat) => seat.name);
   const step = (delta: number) => { setPlaying(false); setIndex((value) => Math.max(0, Math.min(last, value + delta))); };
   const onKey = (event: React.KeyboardEvent) => {
@@ -110,7 +113,7 @@ function Viewer({ saved, code }: { saved: SavedSession; code: string | null }) {
       <span>{labelsFor[0]} vs {labelsFor[1]} · {frames.at(-1)!.round} rounds · {frames.at(-1)!.winner !== null ? `${labelsFor[frames.at(-1)!.winner!]} won` : "no winner"}{carePackageUsed(saved.setup) && ` · ${CARE_PACKAGE_USED}`}</span>
     </div>}
     {reel && watching && <BoutReelDialog beats={reel.beats} start={reel.start} fighters={reel.fighters} place="Instant Replay" eyebrow={`Instant Replay · ${saved.setup.mode.replace("-", " ")}${carePackageUsed(saved.setup) ? ` · ${CARE_PACKAGE_USED}` : ""}`}
-      cardName={(id) => cardName(id)} opening={reel.opening} closing={reel.closing} calls={reel.calls} onClose={() => setWatching(false)} />}
+      cardName={reel.cardName} opening={reel.opening} closing={reel.closing} calls={reel.calls} onClose={() => setWatching(false)} />}
     <details className="replay-steps" open={stepping} onToggle={(event) => setStepping((event.currentTarget as HTMLDetailsElement).open)}>
     <summary>Step through it move by move <small>scrubber, every call, the table after each decision</small></summary>
     <div className="replay-stage">

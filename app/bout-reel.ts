@@ -3,6 +3,8 @@
 // while the bout ran, so it shows exactly what happened. Pure and deterministic; presentation only. Each strike and
 // promotion keeps `at`, its index in the events it was built from, so callers can attach commentary to a beat.
 
+import type { PoseId } from "./fighter-sprites.ts";
+
 export type ReelEvent = { type: string; round?: number; attacker?: number; defender?: number; damage?: number; card?: string; defense?: string | null; zone?: string | null; reversal?: unknown; player?: number; belt?: string };
 /**
  * What a status strip shows about a bout at a moment (Story Mode's Ringside, SM2-132): each fighter's Belt and its
@@ -18,6 +20,9 @@ type ReelBeatCore =
   | { kind: "finish"; round: number; winner: 0 | 1 | null; reason: string; hp: [number, number] }
   /** A pause in a bout that is still going (a coaching call): the reel stops here until the next stretch is added. */
   | { kind: "break"; round: number; hp: [number, number] };
+
+/** Milliseconds a beat stays up at normal speed, shared by the modal reel and the live pop-up (app/live-bout.ts). */
+export const BEAT_MS: Record<ReelBeat["kind"], number> = { attack: 1050, promotion: 900, finish: 0, break: 450 };
 
 /** Beyond this many strikes, the ones that did no damage are left out so the reel stays short. */
 export const MOST_STRIKES = 24;
@@ -48,4 +53,60 @@ export function reelBeats({ events, snapshots, start, winner, reason, ongoing = 
   const closing: ReelBeatCore = ongoing ? { kind: "break", round, hp: last } : { kind: "finish", round, winner: winner === null ? null : seat(winner), reason, hp: last };
   beats.push(lastStatus ? { ...closing, status: lastStatus } : closing);
   return beats;
+}
+
+// ---------- Telling a beat: each fighter's pose and the caption (the modal reel and the live pop-up share them) ----------
+
+/** The left (0) or right (1) side of the stage. */
+export type ReelSideIndex = 0 | 1;
+/** What the words and poses need of a fighter on the stage. */
+export type ReelNamed = { name: string; maxHp: number };
+
+function strikePose(zone: string | null, reversal: boolean): PoseId {
+  if (reversal) return "reversal";
+  return zone === "High" ? "strike-high" : zone === "Low" ? "strike-low" : "strike-mid";
+}
+function guardPose(zone: string | null): PoseId { return zone === "Low" ? "guard-low" : zone === "Mid" ? "guard-mid" : "guard-high"; }
+
+/** At or under a quarter of full HP a fighter stands winded. */
+const winded = (hp: number, maxHp: number) => hp <= Math.max(1, Math.floor(maxHp * 0.25));
+
+/** Each fighter's pose for the beat on show, before and after its impact. */
+export function posesFor(beat: ReelBeat | null, impact: boolean, hp: [number, number], fighters: readonly [ReelNamed, ReelNamed]): [PoseId, PoseId] {
+  const resting = (side: ReelSideIndex): PoseId => winded(hp[side], fighters[side].maxHp) ? "winded" : "ready-stance";
+  const poses: [PoseId, PoseId] = [resting(0), resting(1)];
+  if (!beat) return poses;
+  if (beat.kind === "attack") {
+    const defender = (1 - beat.attacker) as ReelSideIndex;
+    poses[beat.attacker] = impact ? strikePose(beat.zone, beat.reversal) : "attack-windup";
+    if (impact) poses[defender] = beat.blocked ? guardPose(beat.zone) : beat.damage >= 7 ? "heavy-hit" : beat.damage > 0 ? "hit-reel" : resting(defender);
+  } else if (beat.kind === "promotion") {
+    poses[beat.player] = "belt-up-bow";
+  } else if (beat.kind === "finish" && beat.winner !== null) {
+    const loser = (1 - beat.winner) as ReelSideIndex;
+    poses[beat.winner] = "victory";
+    poses[loser] = beat.reason === "knockout" || beat.reason === "simultaneous-knockout" ? "ko-flat" : "defeat";
+  }
+  return poses;
+}
+
+/** The sentence under the stage for a beat (null: the opening face-off). */
+export function captionFor(beat: ReelBeat | null, fighters: readonly [ReelNamed, ReelNamed], cardName: (id: string) => string) {
+  if (!beat) return `${fighters[0].name} and ${fighters[1].name} square up.`;
+  if (beat.kind === "attack") {
+    const who = fighters[beat.attacker].name;
+    const target = fighters[1 - beat.attacker].name;
+    const move = cardName(beat.card);
+    if (beat.blocked) return `${who} tries ${move}. ${target} blocks it.`;
+    if (beat.damage === 0) return `${who} tries ${move}. No damage.`;
+    return `${who} ${beat.reversal ? "turns it around with" : "lands"} ${move} for ${beat.damage}.`;
+  }
+  if (beat.kind === "promotion") return `${fighters[beat.player].name} is promoted to ${beat.belt} Belt.`;
+  if (beat.kind === "break") return `Time out after round ${beat.round}. ${fighters[0].name} looks to the corner.`;
+  if (beat.winner === null) return "The bout is over.";
+  const winner = fighters[beat.winner].name;
+  const loser = fighters[1 - beat.winner].name;
+  if (beat.reason === "black-belt") return `${winner} certifies Black Belt and wins on paper.`;
+  if (beat.reason === "round-limit") return `The final bell rings. ${winner} wins on the scorecards.`;
+  return `${loser} hits the carpet. ${winner} wins.`;
 }

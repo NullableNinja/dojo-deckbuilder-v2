@@ -6,14 +6,14 @@ import { EngineSession, type EngineEvent, type SavedSession } from "./engine-ses
 import { reelBeats, type HpSnapshot, type ReelBeat, type ReelEvent } from "./bout-reel.ts";
 import { commentaryFor, type CommentaryLine } from "./commentary.ts";
 import { faceOff, voiceLine } from "./fighter-voices.ts";
-import { clashCardByCatalogId } from "./clash-engine.ts";
+import { sessionCardName } from "./session-card-name.ts";
 
 /** Each side's line, left then right; null when that fighter says nothing. */
 export type ReelTalk = [string | null, string | null];
 type ReelFighter = { card: { catalogId: string; name: string }; name: string; maxHp: number };
-const cardName = (catalogId: unknown) => typeof catalogId === "string" ? clashCardByCatalogId(catalogId)?.name ?? "a card" : "a card";
-/** A one-on-one match as a bout reel: its beats, the fighters, their banter and some of the announcers' calls. */
-export type Reel = { beats: ReelBeat[]; start: [number, number]; fighters: [ReelFighter, ReelFighter]; opening: ReelTalk; closing: ReelTalk; calls: Record<number, CommentaryLine[]> };
+/** A one-on-one match as a bout reel: its beats, the fighters, their banter and some of the announcers' calls.
+ * `cardName` names a card as the match's own printing dealt it (a Second Printing match reuses First Printing IDs). */
+export type Reel = { beats: ReelBeat[]; start: [number, number]; fighters: [ReelFighter, ReelFighter]; opening: ReelTalk; closing: ReelTalk; calls: Record<number, CommentaryLine[]>; cardName: (catalogId: string) => string };
 /** At most this share of strikes get a call, and never two beats in a row: the big moments, not a running commentary. */
 const CALL_GAP = 3;
 export function buildReel(saved: SavedSession): Reel | null {
@@ -32,6 +32,7 @@ export function buildReel(saved: SavedSession): Reel | null {
   const beats = reelBeats({ events, snapshots, start, winner: game.winner, reason: String((game as unknown as { reason?: string }).reason ?? "knockout") });
   const ids = game.players.map((seat) => seat.character.catalogId ?? "") as [string, string];
   const fighters = game.players.map((seat) => ({ card: seat.character as unknown as ReelFighter["card"], name: seat.character.name.split(",")[0], maxHp: seat.maxHp })) as Reel["fighters"];
+  const cardName = (catalogId: unknown) => typeof catalogId === "string" ? sessionCardName(game, catalogId) : "a card";
   const names = { fighter: (seat: unknown) => typeof seat === "number" ? game.players[seat]?.character.name ?? "A fighter" : "A fighter", card: cardName, hp: (seat: unknown) => typeof seat === "number" ? game.players[seat]?.hp ?? 0 : 0 };
   // Calls on the big moments only: heavy hits, reversals and promotions, spaced out; and the finish.
   const calls: Record<number, CommentaryLine[]> = {};
@@ -48,6 +49,6 @@ export function buildReel(saved: SavedSession): Reel | null {
   const words = faceOff(ids[0], ids[1], saved.setup.seed);
   const winner = game.winner;
   const closing: ReelTalk = [voiceLine(ids[0], winner === 0 ? "win" : "lose", saved.setup.seed), voiceLine(ids[1], winner === 1 ? "win" : "lose", saved.setup.seed >>> 2)];
-  return { beats, start, fighters, opening: [words.left, words.right], closing, calls };
+  return { beats, start, fighters, opening: [words.left, words.right], closing, calls, cardName };
 }
 

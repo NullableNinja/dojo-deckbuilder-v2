@@ -16,6 +16,10 @@ export const DUEL_SAVE_KEY = "dojo-deckbuilder-v2:ddb-engine-duel";
 const AWAY_KEY = "dojo-deckbuilder-v2:auto-finished-v1";
 /** Fired on the window when a bout was finished away, so the page you are on shows the card at once. */
 export const AUTO_FINISHED_EVENT = "paper-fu-auto-finished";
+/** Fired on the window when a bout moves into the pop-up (app/live-bout.ts), so the shell loads the pop-up at once. */
+export const LIVE_BOUT_EVENT = "paper-fu-live-bout";
+/** Fired on the window when the pop-up hands its bout back to the mat, so a Play page already open opens the mat on it. */
+export const LIVE_RETURN_EVENT = "paper-fu-live-bout-return";
 
 // ---------- What the card says ----------
 
@@ -69,7 +73,21 @@ export function clearFinishedAway(storage: Store | null = browserStorage()) {
   try { storage?.removeItem(AWAY_KEY); } catch { /* storage blocked: nothing kept */ }
 }
 
+/** The mat's saved duel, or null (unreadable, blocked or none). */
+function storedDuel(storage: Store | null): Partial<SavedSession> | null {
+  try { return JSON.parse(storage?.getItem(DUEL_SAVE_KEY) ?? "null"); } catch { return null; }
+}
+
 /** Whether the mat's saved duel was left to Auto (cheap: no engine needed to ask). */
 export function unattendedSaveWaiting(storage: Store | null = browserStorage()) {
-  try { return Boolean(JSON.parse(storage?.getItem(DUEL_SAVE_KEY) ?? "null")?.unattended); } catch { return false; }
+  return Boolean(storedDuel(storage)?.unattended);
+}
+
+/**
+ * Whether the saved duel is playing in the pop-up and still to be picked up there (docs/auto-battle-reel-plan.md §3.8):
+ * marked `reel`, not left unattended (a hidden or closed tab finishes it instead). Play and Home do not resume it.
+ */
+export function reelSaveWaiting(storage: Store | null = browserStorage()) {
+  const saved = storedDuel(storage);
+  return Boolean(saved?.reel && !saved.unattended);
 }

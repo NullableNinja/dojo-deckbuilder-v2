@@ -10,6 +10,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperti
 import { createPortal } from "react-dom";
 import { playFoley } from "./paper-foley";
 import cardsJson from "./data/cards.json";
+import secondPrintingPack from "../content/editions/second-printing/runtime.json";
 import { artistUrl, fighterIllustrationUrl } from "./card-art";
 import { favouriteCards, sealsFor, sealTitle, usePersonnel, type FighterRecord, type Personnel } from "./personnel.ts";
 import { voiceLine } from "./fighter-voices.ts";
@@ -28,6 +29,21 @@ import { HeroIntro } from "./hero-intro";
 type Fighter = { catalogId: string; name: string; cardType: string; flavorText?: string | null; stats?: Record<string, string | number> };
 const FIGHTERS = (cardsJson as unknown as { cards: Fighter[] }).cards.filter((card) => card.cardType === "Character").sort((a, b) => a.name.localeCompare(b.name));
 const byId = new Map(FIGHTERS.map((card) => [card.catalogId, card]));
+type PlayedCard = { catalogId: string; name: string; edition?: string };
+const SECOND_PRINTING = new Map((secondPrintingPack as unknown as { cards: PlayedCard[] }).cards.map((card) => [card.catalogId, { ...card, edition: "second-printing" }]));
+/** A card the lore names opens in the printing it describes: the Second Printing card when it prints the same name,
+ * otherwise the First Printing card the lore was written about (a renamed card). */
+function openLoreCard(catalogId: string, name: string) {
+  if (SECOND_PRINTING.get(catalogId)?.name === name) navigate({ page: "cards", edition: "second-printing", cardId: catalogId });
+  else navigate({ page: "cards", cardId: catalogId });
+}
+/** A favourite as the printing it was played in ("SP:<id>" is a Second Printing card), and where its Library page is. */
+function playedCard(key: string): { card: PlayedCard; open: () => void } | null {
+  const secondPrinting = key.startsWith("SP:") ? SECOND_PRINTING.get(key.slice(3)) : undefined;
+  if (secondPrinting) return { card: secondPrinting, open: () => navigate({ page: "cards", edition: "second-printing", cardId: secondPrinting.catalogId }) };
+  const card = clashCardByCatalogId(key);
+  return card ? { card, open: () => navigate({ page: "cards", cardId: key }) } : null;
+}
 const nameOf = (id: string) => byId.get(id)?.name ?? id;
 const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.motion === "reduced";
 
@@ -124,7 +140,7 @@ function RecordPanel({ fighter, record }: { fighter: Fighter; record: FighterRec
     </dl>
     <h3>Mastery seals</h3>
     <ol className="personnel-seal-list">{seals.map((seal) => <li key={seal.id} className={`is-${seal.id}${seal.earned ? " is-earned" : ""}`}><b>{seal.name}</b><span>{seal.need}</span><i role="meter" aria-label={`${seal.name} progress`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(seal.progress * 100)}><em style={{ width: `${seal.progress * 100}%` }} /></i></li>)}</ol>
-    {favourites.length > 0 && <><h3>Favourite filings</h3><ul className="personnel-favourites">{favourites.map(([catalogId, count]) => { const card = clashCardByCatalogId(catalogId); return card ? <li key={catalogId}><button type="button" onClick={() => navigate({ page: "cards", cardId: catalogId })}><img src={artistUrl(card)} alt="" /><span>{card.name}</span><small>played {count}×</small></button></li> : null; })}</ul></>}
+    {favourites.length > 0 && <><h3>Favourite filings</h3><ul className="personnel-favourites">{favourites.map(([key, count]) => { const played = playedCard(key); return played ? <li key={key}><button type="button" onClick={played.open}><img src={artistUrl(played.card)} alt="" /><span>{played.card.name}</span><small>played {count}×</small></button></li> : null; })}</ul></>}
     {powers.length > 0 && <><h3>Registered abilities</h3><ul className="personnel-powers">{powers.map((power, index) => <li key={index}><b>{power.belt ? `${power.belt} Belt${power.name ? ` · ${power.name}` : ""}` : "Always on"}</b> {power.text}</li>)}</ul></>}
     <CommendationLine fighterId={fighter.catalogId} />
   </div>;
@@ -177,7 +193,7 @@ function CasesPanel({ dossier, facts, onOpenCase }: { dossier: Dossier; facts: F
     </div>
     <div>
       <h3>In the Card Library</h3>
-      {dossier.cardLore.length ? <ul className="personnel-lore">{dossier.cardLore.map((lore) => <li key={lore.id}><button type="button" className="text-link" onClick={() => navigate({ page: "cards", cardId: lore.cardCatalogId })}>{lore.cardName}</button><p>{lore.lore}</p></li>)}</ul> : <p className="personnel-empty">No cards on file yet.</p>}
+      {dossier.cardLore.length ? <ul className="personnel-lore">{dossier.cardLore.map((lore) => <li key={lore.id}><button type="button" className="text-link" onClick={() => openLoreCard(lore.cardCatalogId, lore.cardName)}>{lore.cardName}</button><p>{lore.lore}</p></li>)}</ul> : <p className="personnel-empty">No cards on file yet.</p>}
     </div>
   </div>;
 }

@@ -80,6 +80,11 @@
     --pf-auto-hand-filter: saturate(.35) brightness(.88);
     --pf-auto-hand-opacity: .74;
     --pf-auto-pick: var(--pf-brass);
+    /* The live bout pop-up and its chip (docs/auto-battle-reel-plan.md §3.5): raised paper with an ink-blue edge and a hard
+       ink shadow, floating above every page. --pf-dock-space is the room the page leaves for it at its foot (set by the
+       pop-up while it shows; 0 otherwise). */
+    --pf-dock-paper: var(--pf-surface-raised); --pf-dock-edge: var(--pf-ink-panel); --pf-dock-shadow: rgba(14, 41, 67, .38);
+    --pf-dock-space: 0px;
     /* Stacked back sheets drawn behind .paper-stack as offset hard shadows. */
     --pf-stack-sheets: 5px 6px 0 -1px var(--pf-surface-dim), 5px 6px 0 0 var(--pf-line-strong), 10px 12px 0 -1px var(--pf-surface), 10px 12px 0 0 var(--pf-line);
     /* Same sheets, offset by the .interactive-paper lift (-3px, -5px) so the back sheets stay planted. */
@@ -156,6 +161,7 @@
     --pf-auto-hand-filter: saturate(.4) brightness(.66);
     --pf-auto-hand-opacity: .8;
     --pf-auto-pick: var(--pf-brass);
+    --pf-dock-paper: var(--pf-surface-raised); --pf-dock-edge: var(--pf-auto-tape); --pf-dock-shadow: rgba(0, 0, 0, .55);
     --pf-gloss: rgba(255, 240, 210, .22);
     --pf-manila: #a68d5a; --pf-manila-deep: #85703f; --pf-manila-ink: #1e180c;
     /* Card types at night, designed separately: Defense is a mid cobalt with cream text (the opposite polarity to
@@ -213,7 +219,7 @@
   dialog[data-fallback] { position: fixed; inset: 0; z-index: 1000; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; overflow: auto; background: var(--pf-scrim); }
   body { color: var(--pf-ink); background: var(--pf-canvas); font-family: var(--pf-sans); }
   body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .34; background-image: repeating-linear-gradient(92deg, rgba(28, 42, 57, .025) 0 1px, transparent 1px 7px); }
-  .site-frame { min-height: 100vh; overflow: clip; background: var(--pf-canvas); }
+  .site-frame { min-height: 100vh; overflow: clip; padding-bottom: var(--pf-dock-space); background: var(--pf-canvas); }
   .shell { width: min(1220px, calc(100% - 48px)); margin-inline: auto; }
   .page-shell { min-height: calc(100vh - 150px); padding-block: 58px 108px; }
   /* fill-mode backwards (not both): a held end value, even an identity transform, would make .view-stage the containing
@@ -325,11 +331,11 @@
      case, a Fundamentals exhibit's Take the exam). The Top button steps aside while one is on the page, so it never
      covers the action or takes its taps. */
   @media (max-width: 760px) {
-    .pf-pinned-cta { position: sticky; bottom: calc(82px + env(safe-area-inset-bottom, 0px)); z-index: 5; }
+    .pf-pinned-cta { position: sticky; bottom: calc(82px + env(safe-area-inset-bottom, 0px) + var(--pf-dock-space)); z-index: 5; }
     body:has(.pf-pinned-cta) .back-to-top { display: none; }
   }
   /* A ghost paper tab, like .button.ghost: ink border, hard offset shadow, readable mono label. */
-  .back-to-top { position: fixed; right: 22px; bottom: 22px; z-index: 40; min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 0 14px 0 12px; border: 1.5px solid var(--pf-ink); border-radius: var(--pf-radius-small); color: var(--pf-ink); background: var(--pf-surface-raised); box-shadow: 4px 5px 0 var(--pf-line-strong); font-family: var(--pf-mono); cursor: pointer; transition: transform .14s ease, box-shadow .14s ease, background .14s ease; }
+  .back-to-top { position: fixed; right: 22px; bottom: calc(22px + var(--pf-dock-space)); z-index: 40; min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 0 14px 0 12px; border: 1.5px solid var(--pf-ink); border-radius: var(--pf-radius-small); color: var(--pf-ink); background: var(--pf-surface-raised); box-shadow: 4px 5px 0 var(--pf-line-strong); font-family: var(--pf-mono); cursor: pointer; transition: transform .14s ease, box-shadow .14s ease, background .14s ease; }
   .back-to-top:hover { transform: translate(-2px, -2px); box-shadow: 6px 7px 0 var(--pf-line-strong); background: var(--pf-surface); }
   .back-to-top:active { transform: translate(0, 0); box-shadow: none; }
   .back-to-top span { color: var(--pf-action-text); font-size: 16px; font-weight: 900; line-height: 1; }
@@ -1324,7 +1330,7 @@
   @media (max-width: 860px) {
     .site-footer { padding-bottom: 0; }
     /* Touch widths: a compact stacked tab (arrow over label) so it fits the 72px gutter the Play ready bar leaves. */
-    .back-to-top { bottom: 18px; width: 52px; height: 52px; flex-direction: column; gap: 4px; padding: 0; }
+    .back-to-top { bottom: calc(18px + var(--pf-dock-space)); width: 52px; height: 52px; flex-direction: column; gap: 4px; padding: 0; }
     .back-to-top b { font-size: 10px; letter-spacing: .08em; }
     .profile-menu-button span { display: grid; }
     .profile-menu-button b { max-width: 110px; }
@@ -1567,10 +1573,10 @@
     .thumb-bar-item b { font: 700 12px/1 var(--pf-label); letter-spacing: .08em; text-transform: uppercase; }
     .thumb-bar-item[aria-current] { border-color: var(--pf-action-deep); color: var(--pf-on-action); background: var(--pf-action); box-shadow: 2px 3px 0 var(--pf-action-deep); }
     .thumb-bar-item:focus-visible { outline: 2px solid var(--pf-focus); outline-offset: 2px; }
-    .site-frame { padding-bottom: var(--pf-thumb-bar-space); }
+    .site-frame { padding-bottom: calc(var(--pf-thumb-bar-space) + var(--pf-dock-space)); }
     .paper-toast-stack { top: calc(var(--pf-mobile-header-space) + 12px); bottom: auto; }
-    .back-to-top { bottom: calc(var(--pf-thumb-bar-space) + 16px); }
-    .pf-pinned-cta, .play-ready { bottom: calc(var(--pf-thumb-bar-space) + 12px); }
+    .back-to-top { bottom: calc(var(--pf-thumb-bar-space) + 16px + var(--pf-dock-space)); }
+    .pf-pinned-cta, .play-ready { bottom: calc(var(--pf-thumb-bar-space) + 12px + var(--pf-dock-space)); }
     .site-frame:has(.playtest-shell--live) { padding-bottom: 0; }
     .site-frame:has(.playtest-shell--live) .thumb-bar { display: none; }
     .site-frame:has(.playtest-shell--live) .paper-toast-stack { top: auto; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }

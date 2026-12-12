@@ -4,7 +4,7 @@
 import { createModeGame, createSecondPrintingModeGame } from "../engine/game-factory.mjs";
 import { clashData, type EngineCard } from "./clash-engine.ts";
 import { difficultyPolicy } from "../engine/difficulty.mjs";
-import { createSecondPrintingData } from "../engine/second-printing-game.mjs";
+import { CANONICAL_STARTERS, createSecondPrintingData } from "../engine/second-printing-game.mjs";
 import secondPrintingPack from "../content/editions/second-printing/runtime.json" with { type: "json" };
 import secondPrintingStatuses from "../content/editions/second-printing/statuses.json" with { type: "json" };
 import { applyPosition } from "../engine/positions.mjs";
@@ -33,6 +33,8 @@ export type EngineSeat = {
   comboAttemptedThisTurn?: boolean; practiceUsed?: boolean; badHabitFocusUsed?: boolean; attackCount?: number;
   completedTasks: number[]; trainingStripes?: unknown; purchases?: number; plays?: number;
   roster?: { character: EngineCard; hp?: number; maxHp?: number; knockedOut: boolean }[] | null; activeIndex?: number; isBoss?: boolean;
+  /** Free-for-All: the opponent this seat's untargeted effects name this turn (null: the engine's default). */
+  targetId?: number | null;
 };
 export type EngineGame = {
   seed: number; players: EngineSeat[]; phase: string; activePlayer: number; round: number; turnOrder: number[];
@@ -60,6 +62,8 @@ export type SessionSetup = {
   fighters: string[];
   /** Tag Team and Boss Blitz: each player seat's three-fighter roster, by catalog ID. */
   rosters?: string[][];
+  /** Team play (Tag Team's 2v2 Dojo War): the seats of each team, e.g. [[0, 2], [1, 3]]. Left out, every seat is its own team. */
+  teams?: number[][];
   humanSeats: number[];
   rulesVersion: string;
   /** Table options from content/dojo-game.json `tableOptions` (tempo, locations, market, house rules, card pool). */
@@ -105,7 +109,8 @@ export type SessionSetup = {
 /** `balancedMarketCaps`: "fixed" keeps a balanced Market's older fixed price caps (set only by currentSetup). */
 /** `learnedCombos`: "off" keeps an older Second Printing table without Combo learning or Momentum, and "v1" one with the
  * first learning rules (set only by currentSetup). */
-export type TableOptions = { tempo?: boolean; locations?: boolean; balancedMarket?: boolean; balancedMarketCaps?: "fixed"; learnedCombos?: "off" | "v1"; houseRules?: string[]; cardPool?: string[] | null; experiments?: { modules: string[]; exclude?: string[] }; customCards?: unknown[]; customCardPlacement?: "deck" | "market"; seatUpgrades?: unknown[]; printing?: "combat-v3" };
+/** `starters`: "canonical" keeps an older Second Printing table's canonical starter deck (set only by currentSetup). */
+export type TableOptions = { starters?: "canonical"; tempo?: boolean; locations?: boolean; balancedMarket?: boolean; balancedMarketCaps?: "fixed"; learnedCombos?: "off" | "v1"; houseRules?: string[]; cardPool?: string[] | null; experiments?: { modules: string[]; exclude?: string[] }; customCards?: unknown[]; customCardPlacement?: "deck" | "market"; seatUpgrades?: unknown[]; printing?: "combat-v3" };
 export type Decision = { kind: "action"; action: EngineAction } | { kind: "choice"; optionId: string };
 /** Who is making a seat's decisions (engine/seat-control.mjs): a person, an Auto style, or the computer opponent. */
 export type Controller = { kind: "person" } | { kind: "auto"; style: string } | { kind: "computer" };
@@ -113,13 +118,15 @@ export type Controller = { kind: "person" } | { kind: "auto"; style: string } | 
 export type ControlEntry = { at: number; seat: number; controller: Controller };
 /** Who made one decision, kept beside it: the seat, whether it was the seat's own turn (`turn`: the engine's turn
  * counter), the window it answered, and whether Auto made it. Rebuilt on restore from the decisions and the control log. */
-export type DecisionMark = { seat: number; own: boolean; turn: number; window: string | null; auto: boolean };
+/** `unwatched`: Auto made it while nobody watched (Skip to result, or a bout finished while its player was away). */
+export type DecisionMark = { seat: number; own: boolean; turn: number; window: string | null; auto: boolean; unwatched?: boolean };
 /**
  * A saved match: setup + decisions is the whole game. `control` (left out when a person played every decision, as in
  * every save made before Auto) says who played each owned seat when. `unattended`: Auto had the seat when the player
- * left, so the match is finished without them (app/auto-runner.ts).
+ * left, so the match is finished without them (app/auto-runner.ts). `reel`: the match is playing on Auto in the app
+ * shell's pop-up (app/live-bout.ts), not on the mat. The engine never reads either flag.
  */
-export type SavedSession = { format: 1; setup: SessionSetup; decisions: Decision[]; control?: ControlEntry[]; unattended?: true };
+export type SavedSession = { format: 1; setup: SessionSetup; decisions: Decision[]; control?: ControlEntry[]; unattended?: true; reel?: true };
 /** `pace: "decision"` stops after every decision an Auto seat makes, so the mat can show each Auto choice. */
 export type StepOptions = { maxSteps?: number; pace?: "beat" | "decision" };
 export type BotPolicy = { chooseAction(game: EngineGame, legal: EngineAction[]): EngineAction; chooseChoice(game: EngineGame, pending: EnginePending): { optionId: string } };
@@ -148,9 +155,11 @@ export const playsSecondPrinting = (setup: SessionSetup) => playsSecondPrintingP
  * Printing players learn Learned Combos at Belt promotions and by Breakthrough, and fill Momentum with Hits and Blocks
  * (engine/learned-combos.mjs); a Second Printing table made before it had none of that. 5 (Dec 2026): Combo offers
  * calm down (one draft sheet per promotion, a Combo offered to a player once a match, at most one quiet Breakthrough a
- * match); a Second Printing table made at revision 4 keeps the first learning rules ("v1").
+ * match); a Second Printing table made at revision 4 keeps the first learning rules ("v1"). 6 (Dec 2026): the Second
+ * Printing deals its rewritten starter deck (Basic Jab draws on a Hit, High Guard counters on a Block; engine/
+ * second-printing-game.mjs starterOverlay); a Second Printing table made before it keeps the canonical starters.
  */
-export const TABLE_REVISION = 5;
+export const TABLE_REVISION = 6;
 
 type TableUpgrade = { revision: number; applies: (setup: SessionSetup) => boolean; upgrade: (table: TableOptions) => TableOptions };
 
@@ -161,6 +170,7 @@ const TABLE_UPGRADES: TableUpgrade[] = [
   { revision: 3, applies: (setup) => setup.table?.balancedMarket === true, upgrade: (table) => ({ ...table, balancedMarketCaps: "fixed" }) },
   { revision: 4, applies: playsSecondPrinting, upgrade: (table) => ({ ...table, learnedCombos: "off" }) },
   { revision: 5, applies: playsSecondPrinting, upgrade: (table) => table.learnedCombos === "off" ? table : { ...table, learnedCombos: "v1" } },
+  { revision: 6, applies: playsSecondPrinting, upgrade: (table) => ({ ...table, starters: CANONICAL_STARTERS }) },
 ];
 
 /**
@@ -187,10 +197,12 @@ function withCardPool(setup: SessionSetup, source: () => string[] | null): Sessi
   return cardPool ? { ...setup, table: { ...setup.table, cardPool } } : setup;
 }
 
-let spData: unknown = null;
-/** The Second Printing game data, built once from the runtime pack. */
-function secondPrintingData() {
-  return spData ??= createSecondPrintingData(clashData(), { cards: (secondPrintingPack as unknown as { cards: unknown[] }).cards, programs: (secondPrintingPack as unknown as { programs: Record<string, unknown> }).programs, statuses: secondPrintingStatuses, learnedCombos: (secondPrintingPack as unknown as { learnedCombos: unknown }).learnedCombos });
+type StarterRule = "second-printing" | typeof CANONICAL_STARTERS;
+const spData = new Map<StarterRule, unknown>();
+/** The Second Printing game data, built once per starter rule from the runtime pack (an older table's canonical starters). */
+function secondPrintingData(starters: StarterRule = "second-printing") {
+  if (!spData.has(starters)) spData.set(starters, createSecondPrintingData(clashData(), { cards: (secondPrintingPack as unknown as { cards: unknown[] }).cards, programs: (secondPrintingPack as unknown as { programs: Record<string, unknown> }).programs, statuses: secondPrintingStatuses, learnedCombos: (secondPrintingPack as unknown as { learnedCombos: unknown }).learnedCombos }, { starters }));
+  return spData.get(starters);
 }
 
 /** Who sits at the table, as both engines read it: each seat's roster, or one fighter per seat. */
@@ -201,6 +213,7 @@ function seatsConfig(setup: SessionSetup) {
     mode: setup.mode,
     players: seats,
     ...(setup.rosters ? { rosters: setup.rosters } : { characters: setup.fighters.map((id) => characterFor(id, setup.characterCards)) }),
+    ...(setup.teams ? { teams: setup.teams } : {}),
     strategies: Array.from({ length: seats }, () => "balanced"),
   };
 }
@@ -225,8 +238,8 @@ function firstPrintingGame(setup: SessionSetup) {
 
 /** The Second Printing game for a setup, in any mode its engine plays (engine/second-printing-modes.mjs). */
 function secondPrintingGame(setup: SessionSetup) {
-  const { experiments: _modules, printing: _printing, ...table } = setup.table ?? {};
-  return createSecondPrintingModeGame(EngineSession.secondPrintingData(), { ...seatsConfig(setup), table, ...bossConfig(setup) });
+  const { experiments: _modules, printing: _printing, starters, ...table } = setup.table ?? {};
+  return createSecondPrintingModeGame(EngineSession.secondPrintingData(starters ?? "second-printing"), { ...seatsConfig(setup), table, ...bossConfig(setup) });
 }
 
 /**
@@ -262,7 +275,7 @@ export class EngineSession {
   /** Whether a new table is a career table (the player keeps records and is not in Open Dojo). */
   static careerSource: () => boolean = () => collectionActive();
   /** The Second Printing game data (the runtime pack). Node tests may hand in other Second Printing data. */
-  static secondPrintingData: () => unknown = secondPrintingData;
+  static secondPrintingData: (starters?: StarterRule) => unknown = secondPrintingData;
 
   constructor(setup: SessionSetup, policy?: BotPolicy) {
     // A setup without a revision is a new table; one stamped with an older revision plays the game it was set up for.
@@ -349,8 +362,11 @@ export class EngineSession {
     return this.setup.humanSeats.length > 0 && this.setup.humanSeats.every((seat) => this.game.players[seat]?.eliminated || isAuto(this.controllerOf(seat)));
   }
 
-  /** How many of an owned seat's turns it played, and in how many Auto made a decision (the Merit split, §3.8). */
-  turnSplit(seat = this.setup.humanSeats[0] ?? 0): { turns: number; autoTurns: number } {
+  /**
+   * How many of an owned seat's turns it played, in how many Auto made a decision (the Merit split, §3.8), and in how
+   * many Auto finished unattended (`unwatchedTurns`, only when there are any: their Merit goes on the Timesheet).
+   */
+  turnSplit(seat = this.setup.humanSeats[0] ?? 0): { turns: number; autoTurns: number; unwatchedTurns?: number } {
     return turnSplit(this.marks, seat);
   }
 
@@ -412,14 +428,21 @@ export class EngineSession {
    * is away). Bounded like the Corporate Ladder's auto-battle. Returns whether the match is over.
    */
   runToEnd(limit = 3000): boolean {
-    for (let guard = 0; guard < limit && !this.over && !this.personToAct(); guard += 1) {
-      const decisions = this.decisions.length;
-      const events = this.game.events.length;
-      this.stepBots(200);
-      if (this.stuck || (this.decisions.length === decisions && this.game.events.length === events)) break;
-    }
+    // Nobody watches these decisions: Auto's turns played here are charged to the Timesheet (§3.4 of the progression plan).
+    this.unwatched = true;
+    try {
+      for (let guard = 0; guard < limit && !this.over && !this.personToAct(); guard += 1) {
+        const decisions = this.decisions.length;
+        const events = this.game.events.length;
+        this.stepBots(200);
+        if (this.stuck || (this.decisions.length === decisions && this.game.events.length === events)) break;
+      }
+    } finally { this.unwatched = false; }
     return this.over;
   }
+
+  /** Set while runToEnd plays on with nobody watching. */
+  private unwatched = false;
 
   /** One decision by a seat's policy. If the policy picks something the engine refuses, try the other options. */
   private botMove(seat: number, policy: BotPolicy) {
@@ -472,7 +495,8 @@ export class EngineSession {
     const { game } = this;
     const pending = game.pendingChoice;
     const seat = decision.kind === "choice" ? pending?.playerId ?? game.activePlayer : decision.action.playerId;
-    return { seat, own: !pending && game.activePlayer === seat, turn: (game as unknown as { turns?: number }).turns ?? 0, window: pending?.kind ?? null, auto: isAuto(this.controllerOf(seat)) };
+    const auto = isAuto(this.controllerOf(seat));
+    return { seat, own: !pending && game.activePlayer === seat, turn: (game as unknown as { turns?: number }).turns ?? 0, window: pending?.kind ?? null, auto, ...(auto && this.unwatched ? { unwatched: true } : {}) };
   }
 }
 

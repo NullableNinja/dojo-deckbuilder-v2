@@ -7,7 +7,8 @@ import { loadGameData } from "../engine/rules-loader.mjs";
 import { buildCustomCard, customCardCost, customCardCostParts, customCardProblems, nearestPrintedCards } from "../engine/custom-cards.mjs";
 import { cleanDesign, decodeDesign, encodeDesign, FORGE_MENU, specOf } from "../app/card-forge.ts";
 import { costPartsOf, effectHelp, formatFocus, pricedLike } from "../app/forge-pricing.ts";
-import { BACKDROPS, STAGE_PRESETS, surpriseDesign, TEMPLATES, withBackdrop, withPreset } from "../app/forge-starters.ts";
+import { BACKDROPS, STAGE_PRESETS, withBackdrop, withPreset } from "../app/forge-starters.ts";
+import { fittingScene, RECIPES } from "../app/forge-flow.ts";
 import { emptyHistory, HISTORY_LIMIT, recordEdit, redoEdit, undoEdit } from "../app/forge-history.ts";
 import { cleanScene } from "../app/forge-scene.ts";
 import { contains, opaqueBox, visibleArea, WHOLE_CANVAS } from "../app/forge-layer-geometry.ts";
@@ -110,18 +111,14 @@ test("priced like: the nearest printed cards are of the same kind, nearest in co
   assert.deepEqual(pricedLike(design), nearestPrintedCards(cards, specOf(design), 2));
 });
 
-test("the templates and Surprise me are legal designs; a surprise is the same for the same seed", () => {
-  assert.deepEqual(TEMPLATES.map((template) => [template.id, template.design.kind]), [["jab", "Attack"], ["brace", "Defense"], ["breathe", "Kata"]]);
-  for (const { design } of TEMPLATES) assert.deepEqual(customCardProblems(menu, specOf(design)), [], design.name);
-  const seen = new Set();
-  for (let seed = 1; seed <= 300; seed += 1) {
-    const design = surpriseDesign(seed);
-    assert.deepEqual(customCardProblems(menu, specOf(design)), [], `seed ${seed}`);
-    assert.ok(design.effects.length >= 1);
-    assert.deepEqual(surpriseDesign(seed), design, "same seed, same design");
-    seen.add(`${design.kind}:${design.effects.map((entry) => entry.id).join("+")}`);
+test("the recipes are legal, fairly priced designs with their own names and one line each", () => {
+  assert.equal(RECIPES.length, 6);
+  assert.equal(new Set(RECIPES.map((recipe) => recipe.design.name)).size, RECIPES.length, "every recipe has its own name");
+  for (const { id, pitch, design } of RECIPES) {
+    assert.deepEqual(customCardProblems(menu, specOf(design)), [], id);
+    assert.ok(pitch.length > 10 && pitch.length < 70, `${id}: one short line`);
   }
-  assert.ok(seen.size > 30, "surprises vary");
+  assert.deepEqual(RECIPES.map((recipe) => recipe.design.kind).sort(), ["Attack", "Attack", "Attack", "Defense", "Defense", "Kata"]);
 });
 
 test("a backdrop and the stage presets ride on the art, survive a share code, and leave older cards unchanged", () => {
@@ -171,9 +168,10 @@ function tappablePoint(layers, index) {
   return null;
 }
 
-test("every layer of every template and stage preset can be tapped: no layer in front covers its whole body", () => {
-  const scenes = [...TEMPLATES.map((template) => [`template ${template.id}`, template.design.scene]), ...STAGE_PRESETS.map((preset) => [`preset ${preset.id}`, preset.scene])];
-  assert.ok(scenes.some(([label]) => label === "template jab") && scenes.some(([label]) => label === "preset duel") && scenes.some(([label]) => label === "preset ambush"));
+test("every layer of every recipe, fitting picture and stage preset can be tapped: no layer in front covers its whole body", () => {
+  const pictures = Object.keys(menu.kinds).flatMap((kind) => menu.zones.map((zone) => [`picture ${kind} ${zone}`, fittingScene(kind, zone)]));
+  const scenes = [...RECIPES.map((recipe) => [`recipe ${recipe.id}`, recipe.design.scene]), ...pictures, ...STAGE_PRESETS.map((preset) => [`preset ${preset.id}`, preset.scene])];
+  assert.ok(scenes.some(([label]) => label === "recipe quick-jab") && scenes.some(([label]) => label === "preset duel") && scenes.some(([label]) => label === "preset ambush"));
   for (const [label, scene] of scenes) {
     scene.layers.forEach((layer, index) => assert.ok(tappablePoint(scene.layers, index), `${label}: ${layer.id} has a tappable point`));
   }
@@ -192,8 +190,8 @@ test("a layer's tap area is its picture's opaque body, measured for every pose a
     assert.notDeepEqual(box, WHOLE_CANVAS, `${layer.id} ${layer.pose ?? ""} has a measured box`);
     assert.ok(box.left < box.right && box.top < box.bottom && box.left >= 0 && box.bottom <= 1, `${layer.id} ${layer.pose ?? ""} box is inside its canvas`);
   }
-  // In the Jab template, Alice's body (the reviewer's taps at x 0.30 to 0.45, y 0.55) is no longer the dummy's.
-  const jab = TEMPLATES.find((template) => template.id === "jab").design.scene.layers;
+  // In the Quick Jab recipe, Alice's body (the reviewer's taps at x 0.30 to 0.45, y 0.55) is not the dummy's.
+  const jab = RECIPES.find((recipe) => recipe.id === "quick-jab").design.scene.layers;
   const dummy = visibleArea(jab[1]);
   for (const x of [0.3, 0.4, 0.45]) assert.ok(contains(visibleArea(jab[0]), x, 0.55) && !contains(dummy, x, 0.55), `Alice is tappable at ${x}`);
   const layer = { kind: "cast", id: "alice", pose: "punch-high", x: 0.5, y: 1, scale: 1, flip: false };
@@ -203,7 +201,7 @@ test("a layer's tap area is its picture's opaque body, measured for every pose a
 });
 
 test("a name typed key by key keeps its spaces on the card; an empty field is an Untitled card, never an empty name", () => {
-  // The Name field shows the keys as typed and hands each one to cleanDesign (app/forge-rules-panel.tsx).
+  // The Name field shows the keys as typed and hands each one to cleanDesign (app/forge-steps.tsx, the Look step).
   let card = cleanDesign({});
   for (const typed of ["", "P", "Paper", "Paper ", "Paper C", "Paper Cut Combo"]) {
     card = cleanDesign({ ...card, name: typed });

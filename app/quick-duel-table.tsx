@@ -46,6 +46,8 @@ import { FIRST_MATCH_TOUR } from "./tour/tours.ts";
 import { skipOrientation } from "./orientation-launch.ts";
 import { EventVerdict } from "./match-verdicts";
 import { DUEL_SAVE_KEY, finishSavedDuel, markUnattended } from "./auto-runner";
+import { liveBout, type LiveOrigin, type ReleaseMode } from "./live-bout.ts";
+import { OneBoutGate } from "./live-bout-gate";
 import { browserDeps, fileFinishedMatch, type FiledMatch } from "./match-filing";
 import { recordForgeMatch } from "./forge-ledger-record";
 import { finishedFacts, reelable } from "./auto-finished";
@@ -124,6 +126,8 @@ type TableProps = {
   finishedAway?: boolean;
   /** The bout was just started over (Take over from the start): focus goes to the mat's heading after the face-off. */
   restarted?: boolean;
+  /** The bout came back from the pop-up (docs/auto-battle-reel-plan.md §3.4): the seat taken over, or Auto still playing. */
+  returned?: ReleaseMode;
 };
 
 /** The mat's filing deps: the browser's stores, with the Forge ledger (already loaded here) recorded at once for the receipt. */
@@ -143,21 +147,45 @@ function clearSaved() {
   try { saveStorage.removeItem(ENGINE_DUEL_STORAGE_KEY); } catch { /* storage blocked: nothing was saved */ }
 }
 
+type Opening = { session: EngineSession | null; finishedAway: boolean; returned?: ReleaseMode };
+
 /**
  * The session a mat opens with: a launch's new match, a finished save to show its result ("See the result" on the
- * card), or the saved duel. A save left to Auto (unattended) is not resumed: the table plays it to its end at once and
- * opens on the "Your fighter finished the bout" card (docs/auto-battle-plan.md §3.7). Pure, so it may run twice.
+ * card), or the saved duel. A bout handed back from the pop-up is the very session it was playing (no replay,
+ * docs/auto-battle-reel-plan.md §3.1). A save left to Auto (unattended) is not resumed: the table plays it to its end at
+ * once and opens on the "Your fighter finished the bout" card (docs/auto-battle-plan.md §3.7). It only reads, so it may
+ * run twice; the mat lets go of the pop-up's session once it is mounted.
  */
-function openingSession(start: QuickDuelStart, options: { rulesVersion: string; table: TableOptions; difficulty: string }): { session: EngineSession | null; finishedAway: boolean } {
+function openingSession(start: QuickDuelStart, options: { rulesVersion: string; table: TableOptions; difficulty: string }): Opening {
   if (start !== "resume") return { session: start.restore ? EngineSession.restore(start.restore) : newMatSession(start, { ...options, player: careerStore.get().state?.profileId ?? "" }), finishedAway: false };
   const saved = readSaved();
   if (!saved || saved.setup.rulesVersion !== options.rulesVersion) return { session: null, finishedAway: false };
+  const released = liveBout().peekReleased(saved);
+  if (released) return { session: released.session, finishedAway: false, returned: released.mode };
   const session = EngineSession.restore(saved);
   return { session, finishedAway: Boolean(saved.unattended && session?.allOnAuto()) };
 }
 
+/**
+ * A mat for a match: while a bout plays in the pop-up, a new match asks first (One bout at a time, §3.6); taking that
+ * bout over opens this mat on it instead.
+ */
+export default function QuickDuelMat(props: QuickDuelMatProps) {
+  const [start, setStart] = useState(props.start);
+  return <OneBoutGate asks={start !== "resume"} onTakeOver={() => setStart("resume")} onBack={props.onExit}>
+    <QuickDuelMatBody {...props} start={start} />
+  </OneBoutGate>;
+}
+
+/** Where "Hand it to Auto and go" takes the player: the mode's home when it has one (Story Mode, the Ladder), else Home. */
+function goToModeHome(kind: string | undefined) {
+  const returnTo = eventReturn(kind);
+  if (returnTo) window.location.hash = eventReturnHash(returnTo, storyModeStatus().active?.act ?? null);
+  else navigate({ page: "home" });
+}
+
 /** Starts (or resumes) a Quick Duel session and keeps its save up to date. */
-export default function QuickDuelMat({ start, startKey, rulesVersion, table, difficulty, onExit, ...props }: QuickDuelMatProps) {
+function QuickDuelMatBody({ start, startKey, rulesVersion, table, difficulty, onExit, ...props }: QuickDuelMatProps) {
   // Take over from the start swaps in the same match from the first bell; the table remounts with it.
   const [restarts, setRestarts] = useState(0);
   const unattended = useRef(false);
@@ -168,14 +196,19 @@ export default function QuickDuelMat({ start, startKey, rulesVersion, table, dif
   live.current = session;
   // Leaving by "Keep it for later" or "Abandon" decides the match's fate; any other way out with Auto on hands it over.
   const decided = useRef(false);
-  // Leaving the mat with Auto holding the seat (another page, the Index): Auto finishes the bout and files it, and the
-  // card waits on the page you went to (§3.7). Checked a moment after unmount, so a development remount is not a leave.
+  // How the bout reaches the pop-up when the mat goes: by the Leave sheet, or any other way out (Back, another page).
+  const leaving = useRef<LiveOrigin>("back");
+  // The pop-up's session is the mat's now.
+  useEffect(() => { liveBout().clearReleased(); }, []);
+  // Leaving the mat with Auto holding the seat (another page, the Index, the Leave sheet): the bout plays on in the
+  // pop-up on the page you went to (docs/auto-battle-reel-plan.md §3.1). Checked a moment after unmount, so a
+  // development remount is not a leave, and the mat's own Auto timers are gone before the pop-up paces the session.
   const mounted = useRef(false);
   useEffect(() => {
     mounted.current = true;
     return () => {
       mounted.current = false;
-      window.setTimeout(() => { if (!mounted.current && !decided.current) handOffIfOnAuto(live.current); }, 0);
+      window.setTimeout(() => { if (!mounted.current && !decided.current) handOffIfOnAuto(live.current, leaving.current); }, 0);
     };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const save = (current: EngineSession) => {
@@ -191,9 +224,13 @@ export default function QuickDuelMat({ start, startKey, rulesVersion, table, dif
     if (start !== "resume") save(session);
   }, [session]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!session) return null;
-  /** Auto holds every seat its person owns: mark the save unattended, then finish and file it now. */
-  function handOffIfOnAuto(current: EngineSession | null) {
+  /**
+   * Auto holds every seat its person owns: the bout moves to the pop-up and plays on. If the pop-up cannot take it (it
+   * is already playing another), mark the save unattended, then finish and file it now (decision 249).
+   */
+  function handOffIfOnAuto(current: EngineSession | null, origin: LiveOrigin) {
     if (!current || current.over || !current.allOnAuto()) return;
+    if (liveBout().adopt(current, origin)) return;
     unattended.current = true;
     save(current);
     finishSavedDuel(undefined, (finished) => fileFinishedMatch(finished, matFilingDeps()), { rulesVersion });
@@ -208,15 +245,16 @@ export default function QuickDuelMat({ start, startKey, rulesVersion, table, dif
   };
   const markUnattendedNow = (flag: boolean) => { unattended.current = flag; save(session); };
   const leave = (fate: "hand-off" | "keep" | "abandon") => {
+    // Handing it to Auto leaves the match's fate to the pop-up: the mat's unmount moves it there (above).
+    if (fate === "hand-off") { leaving.current = "leave"; goToModeHome(session.setup.event?.kind); return; }
     decided.current = true;
-    if (fate === "hand-off") { handOffIfOnAuto(session); onExit(); return; }
     if (fate === "keep") { save(session); navigate({ page: "home" }); return; }
     clearSaved();
     onExit();
   };
   return <QuickDuelTable {...props} key={restarts} session={session} sessionKey={startKey + restarts} onSave={save} onExit={() => leave("abandon")}
     onRestartBout={restartBout} onUnattended={markUnattendedNow} onHandOff={() => leave("hand-off")} onKeep={() => leave("keep")}
-    finishedAway={restarts === 0 && opening.finishedAway} restarted={restarts > 0} />;
+    finishedAway={restarts === 0 && opening.finishedAway} restarted={restarts > 0} returned={restarts === 0 ? opening.returned : undefined} />;
 }
 
 /** How long the mat holds a promotion (the BELT UP! moment) before the Ascend desk returns. */
@@ -232,7 +270,7 @@ const IMPACT_WORDS = [
 const matHeading = (kind: string | undefined, round: number) => `${eventLabel(kind) ?? "Quick Duel"} mat, round ${round}`;
 
 /** The engine-driven game mat. Exported for the experimental status-effects feature, which hosts it with the arena rule variant. */
-export function QuickDuelTable({ session, sessionKey, agentName, guided, motion, onSave, onExit, onRematch, seatOverlay, seatDecor: hostDecor, nudge, sprites, viewSeat = 0, opponentTitle, friendly, autoChoice, resultless, briefing: hostBriefing, onRestartBout, onUnattended, onHandOff, onKeep, finishedAway, restarted }: TableProps) {
+export function QuickDuelTable({ session, sessionKey, agentName, guided, motion, onSave, onExit, onRematch, seatOverlay, seatDecor: hostDecor, nudge, sprites, viewSeat = 0, opponentTitle, friendly, autoChoice, resultless, briefing: hostBriefing, onRestartBout, onUnattended, onHandOff, onKeep, finishedAway, restarted, returned }: TableProps) {
   // A mode's run context (a Story Mode run strip) rides on the match's event, so it survives a reload mid-bout.
   const eventContext = session.setup.event?.context;
   const briefing = hostBriefing ?? (eventContext ? <EventContextStrip context={eventContext} /> : undefined);
@@ -344,9 +382,15 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
   const auto = useAutoSeat({
     session, seat: HUMAN, tick, paused: facingOff || packOpen || Boolean(sceneReveal), still: reducedMotion, player: careerStore.get().state?.profileId ?? "",
     beatLeft: () => beatUntil.current - performance.now(), gap: reducedMotion ? 0 : BEAT_GAP_MS, afterMove, root: shellRef,
-    restart: friendly ? undefined : onRestartBout, onUnattended, onHandOff, finishedAway,
+    restart: friendly ? undefined : onRestartBout, onUnattended, onHandOff, finishedAway, returned,
     replay: () => EngineSession.restore({ ...session.save(), decisions: [] }),
   });
+  // While a mat is on screen the live bout pop-up stands aside (docs/auto-battle-reel-plan.md §3.5).
+  useEffect(() => {
+    const bout = liveBout();
+    bout.matShown(true);
+    return () => bout.matShown(false);
+  }, []);
   useEffect(() => { if (auto.finished) setAwayCard(true); }, [auto.finished]);
   // A save left to Auto opens here finished: Auto plays it to its end at once and the card waits (§3.7).
   useEffect(() => {
@@ -366,7 +410,14 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
   /** "Leave the mat": with the match still on and a save to keep, ask first (hand it to Auto, keep it, abandon). */
   const requestLeave = () => { if (onKeep && !over) setLeaveOpen(true); else onExit(); };
   useEffect(() => { if (autoOn) setSelectedId(null); }, [autoOn]);
-  const act = (action: EngineAction) => { if (session.act(crowd && action.type === "play-attack" ? { ...action, targetId: COMPUTER } : action)) { setSelectedId(null); afterMove(); } };
+  // Free-for-All: the fighter you target is also the one your untargeted effects name (the engine's recorded
+  // "set-target" decision), so the pick is told to the engine before each of your own moves. An engine without that
+  // decision refuses it and nothing changes.
+  const aim = () => {
+    const me = game.players[HUMAN];
+    if (crowd && game.activePlayer === HUMAN && !game.pendingChoice && game.winner === null && me.targetId !== COMPUTER) session.act({ type: "set-target", playerId: HUMAN, targetId: COMPUTER });
+  };
+  const act = (action: EngineAction) => { if (action.playerId === HUMAN) aim(); if (session.act(crowd && action.type === "play-attack" ? { ...action, targetId: COMPUTER } : action)) { setSelectedId(null); afterMove(); } };
   // A promotion is a moment: the desk steps aside so the mat's promotion (and the fighter's Belt Up pose) is seen,
   // then the desk returns to the step you promoted from, where a receipt shows what the new Belt gave you, so the
   // rest of Ascend (and any Focus the Belt granted) is still spent without starting the review over. A question the
@@ -687,7 +738,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
       </button>; })}</div>
       <footer className="qd-choice__secondary"><button type="button" onClick={() => setEquipChoices(null)}>Keep my Weapons</button></footer>
     </section></div>}
-    {orienting && <SpotlightTour view={tour.view} title={FIRST_MATCH_TOUR.title} guide={{ name: FIRST_MATCH_TOUR.guide.name, art: fighterIllustrationUrl({ name: FIRST_MATCH_TOUR.guide.name, catalogId: "" } as MatCard) }} still={reducedMotion}
+    {orienting && <SpotlightTour view={tour.view} title={FIRST_MATCH_TOUR.title} guide={{ name: tour.guide.name, art: fighterIllustrationUrl({ name: tour.guide.art ?? tour.guide.name, catalogId: "" } as MatCard) }} still={reducedMotion}
       hold={facingOff || packOpen || Boolean(sceneReveal) || Boolean(vfx) || comicOpen || over} onNext={tour.next} onPause={tour.pause} onResume={tour.resume} onSkip={tour.skip} onFinish={tour.finish}
       returnFocus={() => shellRef.current?.querySelector<HTMLElement>(".pm-dock-primary, .qd-pill-primary") ?? null} />}
     {dialogChoice && (dialogChoice.kind === "combo-draft"

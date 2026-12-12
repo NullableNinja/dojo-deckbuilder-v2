@@ -8,7 +8,7 @@ import "./series-certificates.css";
 /** One reward in a certificate's words. */
 export function certificateLabel(reward: Reward) {
   if (reward.kind === FOIL_SHEET) return `${foilSheetLabel(reward.count ?? 1)}: each prints one card you own in foil`;
-  if (reward.kind === "gold-star") return `${plural(reward.count ?? 1, "Gold Star")} for the Forge's Workshop`;
+  if (reward.kind === "gold-star") return `${plural(reward.count ?? 1, "Gold Star")} for the Card Forge`;
   if (reward.kind === "title") return `The title ${rewardLabel(reward).replace(/^Title: /, "")}`;
   return rewardLabel(reward);
 }

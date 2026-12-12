@@ -79,9 +79,23 @@ test("the dictionary holds every menu effect and backdrop once (append only)", (
   for (const zone of FORGE_MENU.zones) assert.ok(words.zones.includes(zone));
 });
 
-test("routes: #forge/binder opens the binder, #forge/c/<code> is a short link, #forge/<code> a full one", () => {
-  assert.deepEqual(parseRoute("#forge/binder"), { page: "forge", tab: "binder" });
-  assert.equal(serializeRoute({ page: "forge", tab: "binder" }), "#forge/binder");
+test("routes: every Forge screen has an address, #forge/c/<code> is a short link, #forge/<code> a full one", () => {
+  const screens = [
+    ["#forge", { page: "forge" }],
+    ["#forge/binder", { page: "forge", screen: "binder" }],
+    ["#forge/recipes", { page: "forge", screen: "recipes" }],
+    ["#forge/improve", { page: "forge", screen: "improve" }],
+    ["#forge/fighter", { page: "forge", screen: "fighter" }],
+    ["#forge/fighter/DDB-CHR-001", { page: "forge", screen: "fighter", fighterId: "DDB-CHR-001" }],
+    ["#forge/build", { page: "forge", screen: "build" }],
+    ["#forge/build/effect", { page: "forge", screen: "build", step: "effect" }],
+    ["#forge/card/AB12CD34", { page: "forge", screen: "card", uid: "AB12CD34" }],
+  ];
+  for (const [hash, route] of screens) {
+    assert.deepEqual(parseRoute(hash), route, hash);
+    assert.equal(serializeRoute(route), hash, hash);
+  }
+  assert.deepEqual(parseRoute("#forge/build/nowhere"), { page: "forge", screen: "build" }, "an unknown step opens the builder at its start");
   assert.deepEqual(parseRoute("#forge/c/AQID-_x"), { page: "forge", code: "c/AQID-_x" });
   assert.equal(serializeRoute({ page: "forge", code: "c/AQID-_x" }), "#forge/c/AQID-_x");
   assert.deepEqual(parseRoute("#forge/f2.abc"), { page: "forge", code: "f2.abc" });

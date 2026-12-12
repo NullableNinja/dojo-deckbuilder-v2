@@ -89,7 +89,7 @@ Merit per hour, one mode only (first win of the day included):
 | Quick Duel, every turn on Auto, watched at 2x | 917 |
 | Story Mode bouts | 576 |
 | Corporate Ladder (bouts and run commendations) | 1,023 |
-| Quick Duel handed to Auto at once, finishing in the background | 7,781 (see the warning below) |
+| Quick Duel handed to Auto at once, finishing in the background | 7,781 before the Timesheet; 1,817 now (see below) |
 
 A typical player earns about 580 Merit in the first hour and 840 an hour by 100 hours (the daily modes add up).
 
@@ -109,16 +109,46 @@ match (about 17 minutes; the fit's 200 needed a third match for half the players
 After Level 30, every 6,500 Merit pays a Booster Ticket and a Foil Sheet (before: a ticket every 2,000).
 
 **Warning: handing a match to Auto at once.** A match handed to Auto on its first turn pays 75% of its Merit and, if it
-finishes in the background in about half a minute, earns over 7,700 Merit an hour: Level 30 in about 11 hours of
-taps. The auto-battle rules have no daily cap by an earlier owner decision. If that is how background matches behave,
-the curve above only holds for players who play; see the decision paragraph for the options.
+finishes in the background in about half a minute, earned over 7,700 Merit an hour: Level 30 in about 11 hours of
+taps. The auto-battle rules had no daily cap by an earlier owner decision.
 
 **Warning: skipping the Ladder's bout reel.** Measured in the browser on a phone (review, Dec 11): a Corporate Ladder
 bout on Auto-battle is filed the moment it starts, and its reel has "Skip to the end", so a floor (bout, report, stop)
 takes about eight seconds of taps. Three bouts in 25 seconds paid 135 Merit: roughly 6,000 to 12,000 Merit an hour,
 Level 30 in 8 to 14 hours, without leaving the page. The measured table above assumes a Ladder bout takes as long as a
-match. Both holes are in the auto-battle and Ladder rules, not in the level track; they need an owner decision (Merit
-for a skipped or background bout, or a daily allowance of full-rate auto bouts) before the curve means what it says.
+match.
+
+**Closed by the Timesheet (merge of the progression branch, Dec 12).** Both holes now go through one daily ledger
+(`engine/timesheet.mjs`, `content/packs.json` `earnRules.timesheet`: 750 Merit a day for everything earned without the
+player, unused days carried for up to 3 days). Every way a bout finishes without the player watching is charged to it:
+Skip to result on the mat or in the floating pop-up, a hidden tab finished at once, a bout finished at launch after a
+reload or a closed app (all through `EngineSession.runToEnd`, which marks those turns unwatched), the Ladder's
+auto-battle (filed in full as `ladder-auto`, so its reel's Skip to the end pays nothing extra), auto-continue and
+sparring reports. A bout watched in the pop-up or on the mat at its pace is never charged. Measured again with
+`node scripts/progression-measure.mjs`: handing every Quick Duel to Auto at once now earns about 1,800 Merit an hour
+of a 45-minute day (the Timesheet plus the hand-played first turn and first-win bonus, which are never capped), down
+from 7,781; the typical player's curve is unchanged (Level 30 at 99.8 hours). Open for the owner: the hand-played share
+of a match handed off after one turn is uncapped by design, so a player who taps for hours a day still earns more than
+by playing; option (a) of decision 257 (a reduced share for a hand-off after the first turn) would close it.
+
+## Time away and the curve (Paid Time Off and sparring reports)
+
+The curve above was fitted **without** Paid Time Off or offline sparring reports (they were built on another branch and
+merged after the fit). Both are bonuses on top of it, and both are bounded: Paid Time Off banks 10 Merit an hour away up
+to 720 and pays only +50% on hand-played Merit; sparring reports pay at most the Timesheet's offline share, 250 a day.
+For the same typical player (45 minutes a day, away the rest of it), `node scripts/progression-measure.mjs --away`:
+
+| Level | Fitted (no time away) | With Paid Time Off | With sparring reports | With both |
+|---|---|---|---|---|
+| 5 | 2.6 h | 2.1 h | 1.8 h | 1.8 h |
+| 10 | 9.3 h | 7.1 h | 6.4 h | 5.4 h |
+| 20 | 40.0 h | 30.7 h | 29.1 h | 24.0 h |
+| 30 | 99.8 h | 78.2 h | 73.2 h | 60.9 h |
+
+So a player who plays 45 minutes a day and is away the rest reaches Level 30 in about 61 hours of play (about 81 days)
+rather than 100 (about 133 days). The level totals and quarter milestones are left as
+fitted; if the 100 hours should hold with time away counted, the owner can either refit with time away
+(`fitCurve` over `simulate(..., { away })`) or lower the offline share and the Paid Time Off bonus.
 
 ## Nobody is demoted: moving an older career
 

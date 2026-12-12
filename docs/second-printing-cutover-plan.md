@@ -1,7 +1,20 @@
 # Second Printing cut-over plan: one printing for everyone
 
-Status: **plan, awaiting the owner** (Dec 11). Nothing in this document is built. The edition switch
-(`secondPrintingPlayable` in `content/edition-policy.json`) is still **off**.
+Status (Dec 12, branch `sp-cutover-1`): **M1, M2, M3, M4 and M8 are built**; M9 (Tag Team and Free-for-All) was built in
+another session. The edition switch (`secondPrintingPlayable` in `content/edition-policy.json`) is still **off**.
+- **M1:** every Second Printing match deals the rewritten starters (a generic overlay at the loader seam; table revision 6
+  keeps older saves and Kata Problems on the canonical starters); the Library's Second Printing tab has a Starter deck
+  filter and shows the eleven as issued on day one.
+- **M2:** the Instant Replay reel and replay page, Incident Report, Sensei's Review, K.O. Comic, the live bout pop-up and
+  the Personnel favourites name the cards of the match's own printing (`tests/after-match-printing.test.mjs`).
+- **M3:** Orientation Day has a Second Printing tour file (`content/tours/first-match-second-printing.json`, the same seed
+  5, chosen by the edition policy, same tour id so progress carries); Quick Start's starter lesson and the rules
+  examples (Location, Combo, a First Printing ruling) follow; Personnel card-lore links open the printing they describe.
+- **M4:** every Incident and a week of Daily Bouts re-checked on the Second Printing Market; Fast Belts' notice corrected.
+- **M8:** bots answer program choices by value, see Weapon and Armor bonuses and value programs; measured on seeded Second
+  Printing duels, the new Certified beats the old one 344/600 and the new Master the old one 320/600.
+Owner answers recorded: the First Printing is retired entirely (no Clearance Level 5 unlock); its Kata Problems go to an
+archive tab that still plays; Tag Team and Free-for-All moved before the switch; the Job Board waits for its rethink.
 
 Owner (Dec 11): "where are we on having everything play on second printing? I'd really like to get rid of the first
 printing all together and want to get that done when we can, because they were right, two printings IS confusing."
@@ -22,9 +35,9 @@ duels already deal the Second Printing, but only to players who pick "Second Pri
 (Daily Bout, Weekly Incident, Quarterly Review, Orientation Day, The Fundamentals) are wired for it and wait for the
 switch.
 
-**What still only plays the First Printing.** Five things: the Corporate Ladder, the Job Board, the Card Forge's test
-bench and sparring, Tag Team, and Free-for-All (which includes the Six-Fighter Brawl). Each names First Printing cards
-or needs engine work. Several smaller screens also still name First Printing cards after a Second Printing match (the
+**What still only plays the First Printing.** Three things: the Corporate Ladder, the Job Board, and the Card Forge's
+test bench and sparring. Each names First Printing cards. (Tag Team and Free-for-All, the Six-Fighter Brawl included,
+moved to the Second Printing engine on Dec 11: milestone 9.) Several smaller screens also still name First Printing cards after a Second Printing match (the
 Instant Replay, Incident Report, K.O. Comic Strip, Sensei's Review, the replay page and the Personnel favourites).
 
 **Your remade starter cards are real, and they are not lost.** Basic Jab, Basic Body Kick, Basic Shin Kick, Wild
@@ -69,8 +82,8 @@ Verdicts: **Works** (plays the Second Printing today when the policy deals it, w
 | Mode or screen | Policy today | Verdict | What is needed |
 |---|---|---|---|
 | Quick Duel and Play formats (one on one) | `play`: player | **Works** | Deals every card that runs. Needs milestone 1 (starters) to deal the rewritten starter deck. |
-| Tag Team | `play`, mode `tag-team` | **Depends on the First Printing** | The Second Printing engine does not play Tag Team (`engine/second-printing-modes.mjs` lists only `quick-duel` and `dojo-drama`). Backlog item 11. Milestone 9. |
-| Free-for-All, Six-Fighter Brawl | `play`, mode `standard-clash` | **Depends on the First Printing** | As Tag Team. The shared list of opposing fighters (decision 210) is already there; seats, targeting and turn order for 3-6 players on the Second Printing host are not. Milestone 9. |
+| Tag Team | `play`, mode `tag-team` | **Works** (M9, Dec 11) | The plain Second Printing game seated by the mode's data: rosters of three, tags, bench, 2v2 teams (`teams`), statuses that stay with their fighter (decision 261). Listed in `secondPrintingModes`; deals the Second Printing to preview players now and to everyone at the switch. |
+| Free-for-All, Six-Fighter Brawl | `play`, mode `standard-clash` | **Works** (M9, Dec 11) | 3-6 seats, the opposing-fighter list (decision 210), "each player" in seat order (decision 226) and the mat's target chips, which are now a recorded `set-target` decision so untargeted effects follow your pick (decision 261). |
 | Boss host (`engine/boss-seat.mjs`, `SecondPrintingBossGame`) | mode `dojo-drama`, listed | **Works** | All 45 Boss cards run, the readiness gate is open (`modes.json` waits for nothing), 16 seeded real-card Boss games replay exactly. The boss redesign is a data change later. |
 | Boss Blitz (Play) | `play`, `dojo-drama` | **Works** | Preview players get it now; everyone at the switch. |
 | Story Mode (runs, act elites, finale) | `story-mode`: player | **Works** | The run stamps its printing once (`runEdition`); offers, finds and loaners draw from that printing. Check by hand that every board offer's card name comes from the run's printing (milestone 2 covers the shared lookup). Story Mode v2 is being built in another worktree and must keep the stamp. |
@@ -108,9 +121,9 @@ Verdicts: **Works** (plays the Second Printing today when the policy deals it, w
 | Durability house rule | Second Printing only | **Works** | Greyed out on First Printing tables today; after retirement the "tagged Second Printing" label goes. |
 | Three cards that cannot run | n/a | **Needs work** (copy) | Blitzed Expectations, Policy Reference Library, Mail-Canal Sorting Dock: `docs/for-chatgpt/printing-2.5-card-fixes.md` (ready to send). Not a blocker for the switch: those cards are simply not dealt. |
 
-**Count:** 18 rows work today, 12 need work, 9 depend on the First Printing (Tag Team, Free-for-All, the Corporate
-Ladder, the two Job Board activities, the Forge test bench and the Forge Five, the First Printing Kata set and the
-classic mat).
+**Count:** 20 rows work today, 12 need work, 7 depend on the First Printing (the Corporate Ladder, the two Job Board
+activities, the Forge test bench and the Forge Five, the First Printing Kata set and the classic mat). Tag Team and
+Free-for-All moved to "Works" with M9 (Dec 11).
 
 ---
 
@@ -181,7 +194,7 @@ program (draws, damage, Guard, statuses, Focus) so Certified and Master buy and 
 *Acceptance:* Master beats Certified on the Second Printing at least as often as on the First Printing over seeded
 games; the First Printing fingerprint does not move.
 
-**M9. Tag Team and Free-for-All on the Second Printing engine.** Add `tag-team` and `standard-clash` to
+**M9. Tag Team and Free-for-All on the Second Printing engine.** *Done (Dec 11, branch `sp-cutover-2`, decision 261):* both modes are in `SECOND_PRINTING_ENGINE_MODES` and `secondPrintingModes`; tests in `tests/second-printing-multiseat*.test.mjs` and 200-seed sweeps (`tests/second-printing-sweep-*.test.mjs`); checked in the browser at 390 and 1280 px in both themes. *Original brief:* Add `tag-team` and `standard-clash` to
 `SECOND_PRINTING_ENGINE_MODES` and `createSecondPrintingModeGame`, then to `secondPrintingModes`. Tag swaps, bench
 fighters, 3-6 seats, "each player" effects in seat order (decision 226) and the opposing-fighter list (decision 210).
 Likely two sittings (Tag Team, then Free-for-All). *Acceptance:* seeded matches in each mode finish clean and replay

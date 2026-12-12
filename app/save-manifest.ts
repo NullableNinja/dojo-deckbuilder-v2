@@ -45,14 +45,15 @@ export const SAVE_RECORDS: readonly SaveRecordSpec[] = [
     "paper-fu-forge-field-v1", "paper-fu-forge-workshop-v1", "paper-fu-rules-certified-v1", "ddb-saved-teams",
   ]),
   // Story Mode v2, the Saga (app/saga-store.ts, engine/story/saga.mjs SAGA_KEY): won chapters, Gold Stars and the run in
-  // progress as seed + actions.
-  ...local("progress", ["paper-fu-story-saga-v1"]),
+  // progress as seed + actions. The story archive (ARCHIVE_KEY) keeps the v1 Story Mode save's permanent finds,
+  // union-merged on every load by absorbV1.
+  ...local("progress", ["paper-fu-story-saga-v1", "paper-fu-story-archive-v1"]),
   // Guided tours (docs/spotlight-tutorial-plan.md §3.4): where each spotlight tour stands (in progress at a step,
   // declined, skipped or completed).
   ...local("progress", ["paper-fu-tours-v1"]),
-  // The archive of v1 finds the Saga absorbed (engine/story/saga.mjs ARCHIVE_KEY).
-  ...local("progress", ["paper-fu-story-archive-v1"]),
   ...local("progress", ["paper-fu-postcards-v1", "paper-fu-replays-v1"], { heavy: true }),
+  // Time away (app/away.ts): the away clock, the drilled fighter, sparring reports waiting and the last sheet's slip.
+  ...local("progress", ["paper-fu-away-v1"]),
   ...local("setting", [
     "paper-fu-theme", "paper-fu-user-profile-v1", "paper-fu-sound-v1", "paper-fu-edition-v1", "ddb-experiments",
     "paper-fu-card-layout-v1", "paper-fu-card-face-v1", "paper-fu-commentary-v1", "paper-fu-field-test-watch", "ddb-field-settings",
@@ -60,9 +61,13 @@ export const SAVE_RECORDS: readonly SaveRecordSpec[] = [
   ]),
   // Second Printing Combo offers: a Breakthrough waits as a quiet chip or opens its draft sheet at once.
   ...local("setting", ["combo-offers-open-v1"]),
+  // The Card Forge builder's layout: the five steps one at a time, or all on one page (docs/card-forge-v6-plan.md).
+  ...local("setting", ["paper-fu-forge-layout-v1"]),
   // Auto battle (docs/auto-battle-plan.md): the watch speed, and the style each career profile used last (`auto-style:<profile>`).
   ...local("setting", ["auto-speed"]),
   ...local("setting", ["auto-style"], { family: true }),
+  // Standing Orders for auto-continue on the Corporate Ladder, and the Watch or Brief view (app/ladder-orders.ts).
+  ...local("setting", ["paper-fu-ladder-orders-v1"]),
   ...local("device", ["paper-fu-mat-layout", "paper-fu-recent-searches-v1", "save-rescue-v1", "cloud-sync-v1", "paper-fu-celebrated-series-v1"]),
   ...local("device", ["ddb-engine-duel", "ddb-field-match", "paper-fu-forge-draft-v2"], { heavy: true }),
   // A bout Auto finished while its player was away (its card waits), and the ledger that files each result once.
@@ -72,9 +77,9 @@ export const SAVE_RECORDS: readonly SaveRecordSpec[] = [
   ...visit([
     "paper-fu-launch-v1", "ddb-stale-build-retry-at", "ddb-ticket-toast", "fundamentals-file-seen",
     "paper-fu-quickstart-setup", "paper-fu-quickstart-step", "paper-fu-library-tab", "paper-fu-settings-tab",
-    "paper-fu-collection-printing", "paper-fu-collection-tab", "paper-fu-forge-tab", "paper-fu-forge-draft",
+    "paper-fu-collection-printing", "paper-fu-collection-tab", "paper-fu-forge-draft",
     "paper-fu-forge-desk-v2", "paper-fu-collection-filter", "paper-fu-pack-counter-series",
-    "dojo-backstory-chapter", "ddb-dev-service-worker-cleared", "save-rescue-toast",
+    "dojo-backstory-chapter", "ddb-dev-service-worker-cleared", "save-rescue-toast", "live-bout-view",
   ]),
   ...visit(["ddb-reloaded-"], { family: true }),
 ];

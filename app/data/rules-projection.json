@@ -1868,7 +1868,7 @@
               },
               {
                 "kind": "paragraph",
-                "text": "Combo Example — Swan Song: a Low or Mid Kick must Hit. When you later announce a High Kick against the same opponent, apply Swan Song's modifier to that High Kick, then resolve it normally. If the opening Kick did not Hit, the Combo is not ready."
+                "text": "Combo Example — Swan Song (a Learned Combo): in your Yell, spend its 100 Momentum to play a High Kick from your hand. That Kick's first strike gets +4 Power and Piercing 2, then resolves normally, and you cannot play more Attacks this Yell. Without 100 Momentum from your Hits and Blocks, the Combo is not ready."
               }
             ]
           },
@@ -1902,7 +1902,7 @@
               },
               {
                 "kind": "paragraph",
-                "text": "Location Example — Parking Lot Behind the Dojo: Makes Katas harder while rewarding Street and Improvised Weapons. The Location does not choose a winner; it changes which cards are efficient for everyone until the scene moves again."
+                "text": "Location Example — Visitor Parking Validation Booth: each player's first Attack here in their Yell may give up its printed Focus to gain Flow, and the scene moves on after the third Flow draw here. The Location does not choose a winner; it changes which cards are efficient for everyone until the scene moves again."
               }
             ]
           },
@@ -3048,7 +3048,7 @@
         "id": "DDB-RUL-119",
         "filed": "Filed Nov 27, 2026",
         "tag": "Cards",
-        "title": "Witness Protection Stance lasts through your next turn",
+        "title": "Witness Protection Stance (First Printing) lasts through your next turn",
         "ruling": "After Witness Protection Stance Blocks, you cannot be targeted by a Reversal until the end of your next turn (not just until it starts), so the protection covers the attacks it was meant to."
       }
     ],

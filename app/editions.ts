@@ -2,7 +2,8 @@
 // - First Printing: the canonical 597 cards and rules, with none of the v1.7 test modules (no status effects, no
 //   durability, no v1.7 cards or retunes).
 // - Second Printing: the redesigned combat-v3 cards on their own engine (engine/second-printing-game.mjs), which plays
-//   the modes in engine/second-printing-modes.mjs (Quick Duel, and Boss fights once their whole ladder runs). A mode it
+//   the modes in engine/second-printing-modes.mjs (Quick Duel, Tag Team, Free-for-All, and Boss fights once their whole
+//   ladder runs). A mode it
 //   cannot deal yet plays the First Printing; the edition policy decides that (app/edition-policy.ts). The v1.7 "module preview" (First Printing cards with every v1.7 module on) is retired
 //   (owner decision, Dec 6); older saves played on it still replay, because their table carries its modules.
 // An edition is a data and rules switch recorded in the session setup, so saves, replays, postcards and shared
@@ -22,7 +23,7 @@ export const SECOND_PRINTING_PACK = "combat-v3";
 
 export const EDITIONS: Record<Edition, { name: string; short: string; blurb: string; preview: boolean }> = {
   "first-printing": { name: "First Printing", short: "1st", blurb: "The original cards and rules. No status effects or item wear: the classic game.", preview: false },
-  "second-printing": { name: "Second Printing", short: "2nd", blurb: "The redesigned cards on their own engine, with status effects like Ink Blot and Scorch, and optional item wear (the Durability house rule). Quick Duel and Boss fights (Boss Blitz, Story Mode's elites and finale, the Case Files). The Quarterly Review follows once the Second Printing leaves preview, and the other formats deal the First Printing until the engine runs them.", preview: true },
+  "second-printing": { name: "Second Printing", short: "2nd", blurb: "The redesigned cards on their own engine, with status effects like Ink Blot and Scorch, and optional item wear (the Durability house rule). Every Play format: Quick Duel, Tag Team, Free-for-All (up to six fighters) and Boss fights (Boss Blitz, Story Mode's elites and finale, the Case Files). The Quarterly Review follows once the Second Printing leaves preview.", preview: true },
 };
 
 export const editionName = (edition: Edition) => `${EDITIONS[edition].name}${EDITIONS[edition].preview ? " (preview)" : ""}`;

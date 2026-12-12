@@ -29,13 +29,17 @@ export const markUnattended = (saved: SavedSession): SavedSession => ({ ...saved
 export function finishUnattended(saved: SavedSession, file: (session: EngineSession) => FiledMatch | null = fileFinishedMatch): FinishedAway | null {
   const session = EngineSession.restore(saved);
   if (!session || !session.allOnAuto() || !playsToEnd(session)) return null;
-  const filed = file(session);
+  return finishedAwayOf(session, file(session));
+}
+
+/** The record the result waits in ("Your fighter finished the bout"), for a match that is over and was filed. */
+export function finishedAwayOf(session: EngineSession, filed: FiledMatch | null): FinishedAway {
   const seat = session.setup.humanSeats[0] ?? 0;
   return { saved: session.save(), facts: finishedFacts(session.game, seat, filed?.payroll), filed, returnTo: eventReturn(session.setup.event?.kind), at: new Date().toISOString() };
 }
 
 /** Play on to the end; an engine fault is a match that cannot finish, never a crash at launch or on return. */
-function playsToEnd(session: EngineSession) {
+export function playsToEnd(session: EngineSession) {
   try { return session.runToEnd(); } catch { return false; }
 }
 

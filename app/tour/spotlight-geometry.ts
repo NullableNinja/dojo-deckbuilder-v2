@@ -128,7 +128,8 @@ function besideNarrow(layer: Size, target: Box, note: Size, width: number): Note
 }
 
 /** The selector for a tour target: its data-tour hook, narrowed by catalog card and card kind. */
-export function targetSelector(target: { tour: string; card?: string; kind?: string }) {
+export function targetSelector(target: { tour: string; card?: string; kind?: string; value?: string }) {
   const quote = (value: string) => value.replace(/["\\]/g, "\\$&");
-  return `[data-tour~="${quote(target.tour)}"]${target.card ? `[data-tour-card="${quote(target.card)}"]` : ""}${target.kind ? `[data-tour-kind="${quote(target.kind)}"]` : ""}`;
+  const narrow = (attribute: string, value: string | undefined) => (value ? `[${attribute}="${quote(value)}"]` : "");
+  return `[data-tour~="${quote(target.tour)}"]${narrow("data-tour-card", target.card)}${narrow("data-tour-kind", target.kind)}${narrow("data-tour-value", target.value)}`;
 }
