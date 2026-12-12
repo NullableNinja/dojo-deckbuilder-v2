@@ -1,0 +1,78 @@
+{
+  "mode": "off",
+  "bouts": "win",
+  "hpFrom": 99,
+  "hpAdd": 0,
+  "style": "balanced",
+  "lane": "rich-above-line",
+  "shop": "style",
+  "policy": "line",
+  "runs": 60,
+  "seconds": 1.2,
+  "plan": {
+    "floors": 7,
+    "stops": 57,
+    "eventPool": 12
+  },
+  "passRate": 100,
+  "floorReached": {
+    "mean": 7,
+    "median": 7
+  },
+  "lostOnFloor": {},
+  "lossesByKind": {},
+  "stopsSeen": {
+    "mean": 57,
+    "median": 57,
+    "passedRun": 57
+  },
+  "kindsSeenMean": {
+    "bout": 14,
+    "event": 9,
+    "boon": 7,
+    "supply": 4,
+    "infirmary": 7,
+    "boss": 7,
+    "elite": 6,
+    "vending": 3
+  },
+  "boutsPerRun": 27,
+  "floorBoutWinRate": 100,
+  "rivals": null,
+  "pettyCash": null,
+  "quests": null,
+  "distinctEventsPerRun": 9,
+  "distinctEventsPassedRun": 9,
+  "eventRepeatsInsideOneRun": 0,
+  "eventRepeatsPer10Runs": {
+    "windows": 6,
+    "shownPer10": 90,
+    "distinctPer10": 12,
+    "repeatsPer10": 78,
+    "repeatShare": 86.7
+  },
+  "runsToSeeWholeEventPool": 2,
+  "breakroom": null,
+  "minutes": {
+    "hand": 253.1,
+    "handPassedRun": 253.1,
+    "autoWatch1x": 1.7,
+    "autoWatch1xPassed": 1.7,
+    "autoWatch2x": 1.2,
+    "autoWatch2xPassed": 1.2,
+    "autoBriefSecondsPassed": 9.1
+  },
+  "merit": {
+    "handPerRun": 4779,
+    "handPassedRun": 4779,
+    "handPerHour": 1133,
+    "autoPerRun": 2025,
+    "autoPassedRun": 2025,
+    "timesheetDaysPerPassedAutoRun": 2.7
+  },
+  "endOfRunBuild": {
+    "maxHp": 40.2,
+    "cardsAdded": 8.4,
+    "equipment": 6.3
+  }
+}

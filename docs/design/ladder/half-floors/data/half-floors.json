@@ -1,0 +1,1848 @@
+{
+ "summary": "Design-study data for the Corporate Ladder's half floors (mezzanines). The simulator reads this file; a build would merge it into content/field-test.json as plan 3. Every effect is generic (no card, fighter or boon ID), every card is dealt from the run's printing by rule, every draw comes from the run's seeded stepRng.",
+ "pettyCash": {
+  "summary": "Petty Cash: an in-run currency. Won fights pay it, a few incidents pay or charge it, and the mezzanine's merchant spends it. It never leaves the run and is never Merit.",
+  "perWin": {
+   "bout": 1,
+   "elite": 1,
+   "boss": 2,
+   "rival": 2
+  },
+  "start": 0
+ },
+ "mezzanines": [
+  {
+   "id": "loading-dock",
+   "name": "The Loading Dock Stairwell",
+   "number": "1½",
+   "before": 1,
+   "intro": "Past the Mailroom's last sorting frame, a fire door opens on a concrete stairwell that smells of cardboard and ambition."
+  },
+  {
+   "id": "toner-annex",
+   "name": "The Toner Annex",
+   "number": "2½",
+   "before": 2,
+   "intro": "Between the Copy Room and the open plan is a half floor nobody admits exists. It is where cartridges go to die."
+  },
+  {
+   "id": "water-cooler",
+   "name": "The Water Cooler Landing",
+   "number": "3½",
+   "before": 3,
+   "intro": "The stairs level out at a water cooler, two chairs and every rumour in the building."
+  },
+  {
+   "id": "facilities",
+   "name": "The Facilities Corridor",
+   "number": "4½",
+   "before": 4,
+   "intro": "Behind a door marked STAFF ONLY: mops, ladders, a thermostat under a padlock, and a sign-in sheet you have not signed."
+  },
+  {
+   "id": "records",
+   "name": "The Records Archive",
+   "number": "5½",
+   "before": 5,
+   "intro": "Every file HR ever lost is down here, alphabetised by someone who disliked the alphabet."
+  },
+  {
+   "id": "exec-lobby",
+   "name": "The Executive Elevator Lobby",
+   "number": "6½",
+   "before": 6,
+   "intro": "Carpet that swallows footsteps, a fish tank that judges them, and an elevator that goes up only if it likes you."
+  }
+ ],
+ "mezzanineShape": {
+  "summary": "Every mezzanine is a landing, a fork into two lanes of two stops (one layout dealt per mezzanine per run), then the merchant, the breakroom and the door. Six stops visited, eight on the map: with the floor's own 7-9 stops, each storey shows about twice the stops it does today.",
+  "head": [
+   {
+    "kind": "event",
+    "deck": "landing"
+   }
+  ],
+  "tail": [
+   {
+    "kind": "shop"
+   },
+   {
+    "kind": "event",
+    "deck": "breakroom"
+   },
+   {
+    "kind": "event",
+    "deck": "door"
+   }
+  ],
+  "layouts": [
+   {
+    "id": "back-stairs",
+    "lanes": [
+     {
+      "id": "a",
+      "label": "The back stairs",
+      "tags": [
+       "fight",
+       "risk"
+      ],
+      "stops": [
+       {
+        "kind": "rival"
+       },
+       {
+        "kind": "event",
+        "deck": "wager"
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "label": "The long corridor",
+      "tags": [
+       "quiet"
+      ],
+      "stops": [
+       {
+        "kind": "event",
+        "deck": "errand"
+       },
+       {
+        "kind": "boon"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "fire-escape",
+    "lanes": [
+     {
+      "id": "a",
+      "label": "The fire escape",
+      "tags": [
+       "fight",
+       "risk"
+      ],
+      "stops": [
+       {
+        "kind": "event",
+        "deck": "wager"
+       },
+       {
+        "kind": "rival"
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "label": "The mail chute ladder",
+      "tags": [
+       "quiet"
+      ],
+      "stops": [
+       {
+        "kind": "boon"
+       },
+       {
+        "kind": "event",
+        "deck": "errand"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "service-lift",
+    "lanes": [
+     {
+      "id": "a",
+      "label": "The service lift",
+      "tags": [
+       "fight"
+      ],
+      "stops": [
+       {
+        "kind": "rival"
+       },
+       {
+        "kind": "event",
+        "deck": "errand"
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "label": "The cafeteria line",
+      "tags": [
+       "quiet",
+       "risk"
+      ],
+      "stops": [
+       {
+        "kind": "event",
+        "deck": "wager"
+       },
+       {
+        "kind": "boon"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "atrium",
+    "lanes": [
+     {
+      "id": "a",
+      "label": "Across the atrium",
+      "tags": [
+       "fight"
+      ],
+      "stops": [
+       {
+        "kind": "event",
+        "deck": "errand"
+       },
+       {
+        "kind": "rival"
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "label": "Around the atrium",
+      "tags": [
+       "quiet",
+       "risk"
+      ],
+      "stops": [
+       {
+        "kind": "boon"
+       },
+       {
+        "kind": "event",
+        "deck": "wager"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "rival": {
+  "summary": "A grudge match on the stairs: optional (it sits on one lane of the fork). Off the clock: it pays Petty Cash and a reward, never Merit, and is never charged to the Timesheet. Losing it does not spend a Spare Uniform or end the run: you limp on at lossHpShare of Max HP. A grudge match plays one difficulty above its floor (like an elite), so it is a real risk on a full tank.",
+  "lossHpShare": 0.25,
+  "merit": 0,
+  "variants": [
+   {
+    "id": "grudge",
+    "title": "Grudge Match",
+    "text": "Someone you knocked down earlier this run is waiting on the landing. They have been practising.",
+    "opponent": "beaten-this-run",
+    "hpBonus": 3,
+    "opponentFocus": 1,
+    "win": {
+     "equipment": "random"
+    },
+    "difficultyStep": 1
+   },
+   {
+    "id": "scouting",
+    "title": "Scouting Report",
+    "text": "The next floor boss's understudy wants a word. Beat them and you will know every move upstairs.",
+    "opponent": "next-boss",
+    "hpBonus": 0,
+    "opponentFocus": 0,
+    "win": {
+     "edge": {
+      "on": "boss",
+      "opponentHp": -4
+     }
+    },
+    "bossHp": true,
+    "difficultyStep": 0
+   },
+   {
+    "id": "pip",
+    "title": "Performance Improvement Plan",
+    "text": "A colleague on a PIP needs one win this quarter. They brought a weapon from the Locker.",
+    "opponent": "random",
+    "hpBonus": 2,
+    "opponentEquipment": "random",
+    "win": {
+     "shred": "starter",
+     "cash": 1
+    },
+    "difficultyStep": 1
+   }
+  ]
+ },
+ "shops": [
+  {
+   "id": "petty-cash",
+   "name": "The Petty Cash Window",
+   "keeper": "Accounts Payable",
+   "text": "A bell, a grille, and a clerk who has never once smiled at a receipt.",
+   "offers": 4,
+   "stock": [
+    {
+     "label": "Requisition form",
+     "effects": {
+      "card": "market"
+     },
+     "price": 3,
+     "weight": 4
+    },
+    {
+     "label": "Locker Key",
+     "effects": {
+      "equipment": "random"
+     },
+     "price": 5,
+     "weight": 2
+    },
+    {
+     "label": "Shredder time",
+     "effects": {
+      "shred": "starter"
+     },
+     "price": 4,
+     "weight": 2
+    },
+    {
+     "label": "First-aid kit",
+     "effects": {
+      "hp": 8
+     },
+     "price": 2,
+     "weight": 3
+    },
+    {
+     "label": "Vitamins (bulk)",
+     "effects": {
+      "maxHp": 3,
+      "hp": 3
+     },
+     "price": 4,
+     "weight": 2
+    },
+    {
+     "label": "A second opinion",
+     "effects": {
+      "rerolls": 1
+     },
+     "price": 3,
+     "weight": 1
+    },
+    {
+     "label": "Spare Uniform, dry-cleaned",
+     "effects": {
+      "spare": 1
+     },
+     "price": 9,
+     "weight": 1
+    },
+    {
+     "label": "Motivational poster",
+     "effects": {
+      "focus": 1
+     },
+     "price": 8,
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "janitor-cart",
+   "name": "The Night Janitor's Cart",
+   "keeper": "the Night Janitor",
+   "text": "Everything on it fell behind a radiator at some point. Prices are negotiable, and then not.",
+   "offers": 4,
+   "stock": [
+    {
+     "label": "A card someone dropped",
+     "effects": {
+      "copy": "added"
+     },
+     "price": 3,
+     "weight": 3
+    },
+    {
+     "label": "Slightly bent Locker Key",
+     "effects": {
+      "equipment": "random",
+      "maxHp": -1
+     },
+     "price": 4,
+     "weight": 2
+    },
+    {
+     "label": "Half a sandwich (sealed)",
+     "effects": {
+      "hp": 12
+     },
+     "price": 3,
+     "weight": 3
+    },
+    {
+     "label": "Industrial shredder, borrowed",
+     "effects": {
+      "shred": "starter"
+     },
+     "price": 3,
+     "weight": 2
+    },
+    {
+     "label": "A requisition with no name on it",
+     "effects": {
+      "card": "market"
+     },
+     "price": 2,
+     "weight": 2
+    }
+   ]
+  }
+ ],
+ "incidents": [
+  {
+   "id": "pc-load-letter",
+   "deck": "office",
+   "title": "PC LOAD LETTER",
+   "text": "The printer has an error nobody can read, and it is standing in the only way to the stairs.",
+   "choices": [
+    {
+     "label": "Kick it in the paper tray",
+     "effects": {
+      "gamble": {
+       "chance": 0.5,
+       "win": {
+        "card": "market"
+       },
+       "lose": {
+        "hp": -4
+       }
+      }
+     }
+    },
+    {
+     "label": "Load letter, whatever that means",
+     "effects": {
+      "hp": 2,
+      "cash": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "could-have-been-an-email",
+   "deck": "office",
+   "title": "A Meeting That Could Have Been an Email",
+   "text": "Attendance is mandatory. The agenda is one word: Sync.",
+   "choices": [
+    {
+     "label": "Attend and take notes",
+     "effects": {
+      "focus": 1,
+      "hp": -4
+     }
+    },
+    {
+     "label": "Decline with a reason",
+     "effects": {
+      "gamble": {
+       "chance": 0.5,
+       "win": {
+        "maxHp": 2
+       },
+       "lose": {
+        "hp": -2
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "dying-fern",
+   "deck": "office",
+   "title": "The Desk Fern Is Dying",
+   "text": "Someone's fern has given up. Its owner is on leave until spring.",
+   "choices": [
+    {
+     "label": "Water it every day",
+     "effects": {
+      "maxHp": 2,
+      "hp": -1
+     }
+    },
+    {
+     "label": "Adopt the cactus instead",
+     "effects": {
+      "hp": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "badge-photo",
+   "deck": "office",
+   "title": "Badge Photo Day",
+   "text": "The photographer counts to three and shoots on two.",
+   "choices": [
+    {
+     "label": "Pay for a retake",
+     "effects": {
+      "cash": -1,
+      "maxHp": 2
+     }
+    },
+    {
+     "label": "Keep the blink",
+     "effects": {
+      "hp": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "hot-desking",
+   "deck": "office",
+   "title": "Hot-Desking",
+   "text": "Your desk has been given to someone who arrived earlier, and more aggressively.",
+   "choices": [
+    {
+     "label": "Claim it back",
+     "effects": {
+      "hp": -2,
+      "edge": {
+       "on": "any",
+       "focus": 1
+      }
+     }
+    },
+    {
+     "label": "Clear out a new one",
+     "effects": {
+      "shred": "starter"
+     }
+    }
+   ]
+  },
+  {
+   "id": "secret-santa",
+   "deck": "office",
+   "title": "Secret Santa, in December, on Purpose",
+   "text": "You drew the name of someone you have already knocked down twice.",
+   "choices": [
+    {
+     "label": "Buy a real gift",
+     "effects": {
+      "cash": -2,
+      "card": "market",
+      "maxHp": 1
+     }
+    },
+    {
+     "label": "Regift the stapler",
+     "effects": {
+      "copy": "added"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pallet-jack",
+   "deck": "landing",
+   "places": [
+    "loading-dock"
+   ],
+   "title": "Pallet Jack Joyride",
+   "text": "A pallet jack sits at the foot of the stairs, fully charged and completely unsupervised.",
+   "choices": [
+    {
+     "label": "Ride it to the next landing",
+     "effects": {
+      "gamble": {
+       "chance": 0.6,
+       "win": {
+        "cash": 3
+       },
+       "lose": {
+        "hp": -4
+       }
+      }
+     }
+    },
+    {
+     "label": "Park it where it belongs",
+     "effects": {
+      "maxHp": 1,
+      "hp": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "signed-for",
+   "deck": "landing",
+   "places": [
+    "loading-dock"
+   ],
+   "title": "Signed For",
+   "text": "A courier insists you sign for a parcel addressed to Whoever Survives the Mailroom.",
+   "choices": [
+    {
+     "label": "Sign and open it",
+     "effects": {
+      "card": "market"
+     }
+    },
+    {
+     "label": "Refuse delivery for the reward",
+     "effects": {
+      "cash": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "toner-cloud",
+   "deck": "landing",
+   "places": [
+    "toner-annex"
+   ],
+   "title": "The Toner Cloud",
+   "text": "A cartridge has burst. The annex is now a fine black weather system.",
+   "choices": [
+    {
+     "label": "Hold your breath and run",
+     "effects": {
+      "hp": -3,
+      "edge": {
+       "on": "any",
+       "focus": 1
+      }
+     }
+    },
+    {
+     "label": "Wait for it to settle",
+     "effects": {
+      "hp": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "collate",
+   "deck": "landing",
+   "places": [
+    "toner-annex"
+   ],
+   "title": "Collate the Annual Report",
+   "text": "Four hundred pages, eight copies, no stapler.",
+   "choices": [
+    {
+     "label": "Collate it for the overtime",
+     "effects": {
+      "hp": -2,
+      "cash": 3
+     }
+    },
+    {
+     "label": "Leave it in a heap",
+     "effects": {
+      "hp": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "last-cup",
+   "deck": "landing",
+   "places": [
+    "water-cooler"
+   ],
+   "title": "Who Took the Last Cup?",
+   "text": "A crowd at the water cooler has decided it was you.",
+   "choices": [
+    {
+     "label": "Deny everything",
+     "effects": {
+      "gamble": {
+       "chance": 0.5,
+       "win": {
+        "cash": 2
+       },
+       "lose": {
+        "hp": -3
+       }
+      }
+     }
+    },
+    {
+     "label": "Fetch a new sleeve of cups",
+     "effects": {
+      "cash": -1,
+      "maxHp": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "bottle-change",
+   "deck": "landing",
+   "places": [
+    "water-cooler"
+   ],
+   "title": "Change the Water Bottle",
+   "text": "The jug is empty. The new one weighs as much as a fighter.",
+   "choices": [
+    {
+     "label": "Lift with your legs",
+     "effects": {
+      "maxHp": 2,
+      "hp": -2
+     }
+    },
+    {
+     "label": "Lift with your back",
+     "effects": {
+      "gamble": {
+       "chance": 0.5,
+       "win": {
+        "maxHp": 4
+       },
+       "lose": {
+        "hp": -5
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "thermostat",
+   "deck": "landing",
+   "places": [
+    "facilities"
+   ],
+   "title": "The Thermostat War",
+   "text": "The corridor is either 16 degrees or 29, depending on who touched it last.",
+   "choices": [
+    {
+     "label": "Crank the heat upstairs",
+     "effects": {
+      "hp": -1,
+      "edge": {
+       "on": "any",
+       "opponentHp": -3
+      }
+     }
+    },
+    {
+     "label": "Leave it under its padlock",
+     "effects": {
+      "hp": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "work-order",
+   "deck": "landing",
+   "places": [
+    "facilities"
+   ],
+   "title": "Work Order #000001",
+   "text": "The oldest open work order in the building is taped to the wall. It says: fix stairs.",
+   "choices": [
+    {
+     "label": "Close it yourself",
+     "effects": {
+      "hp": -4,
+      "equipment": "random"
+     }
+    },
+    {
+     "label": "Add your name to it",
+     "effects": {
+      "cash": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "misfiled",
+   "deck": "landing",
+   "places": [
+    "records"
+   ],
+   "title": "Misfiled Under M for Mystery",
+   "text": "Your personnel file is in the wrong drawer. So is everybody else's.",
+   "choices": [
+    {
+     "label": "Read your own",
+     "effects": {
+      "focus": 1,
+      "maxHp": -2
+     }
+    },
+    {
+     "label": "Read your next opponent's",
+     "effects": {
+      "edge": {
+       "on": "any",
+       "opponentHp": -3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "archive-box",
+   "deck": "landing",
+   "places": [
+    "records"
+   ],
+   "title": "The Box Nobody Opened",
+   "text": "Nobody has opened this box since the fax machine was new technology.",
+   "choices": [
+    {
+     "label": "Open it",
+     "effects": {
+      "gamble": {
+       "chance": 0.5,
+       "win": {
+        "equipment": "random"
+       },
+       "lose": {
+        "hp": -4
+       }
+      }
+     }
+    },
+    {
+     "label": "Tape it shut again",
+     "effects": {
+      "hp": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "receptionist",
+   "deck": "landing",
+   "places": [
+    "exec-lobby"
+   ],
+   "title": "The Executive Receptionist",
+   "text": "She has a headset, a schedule and a look that has ended careers.",
+   "choices": [
+    {
+     "label": "Book an appointment",
+     "effects": {
+      "cash": -3,
+      "spare": 1
+     }
+    },
+    {
+     "label": "Walk past as if you belong",
+     "effects": {
+      "gamble": {
+       "chance": 0.4,
+       "win": {
+        "focus": 1
+       },
+       "lose": {
+        "hp": -5
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "fish-tank",
+   "deck": "landing",
+   "places": [
+    "exec-lobby"
+   ],
+   "title": "The Executive Fish Tank",
+   "text": "One fish is visibly in charge.",
+   "choices": [
+    {
+     "label": "Feed it",
+     "effects": {
+      "hp": 2,
+      "maxHp": 1
+     }
+    },
+    {
+     "label": "Ask it about the boss",
+     "effects": {
+      "hp": -1,
+      "edge": {
+       "on": "boss",
+       "opponentHp": -3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "stair-count",
+   "deck": "landing",
+   "title": "Somebody Counted the Stairs",
+   "text": "A note on the handrail says there are 212 stairs. You count 213.",
+   "choices": [
+    {
+     "label": "Count them again",
+     "effects": {
+      "maxHp": 2,
+      "hp": -2
+     }
+    },
+    {
+     "label": "Trust the note",
+     "effects": {
+      "hp": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "sticky-note",
+   "deck": "landing",
+   "title": "A Sticky Note on the Handrail",
+   "text": "In neat capitals: THE BOSS UPSTAIRS HATES MONDAYS. It is Monday.",
+   "choices": [
+    {
+     "label": "Pocket it",
+     "effects": {
+      "edge": {
+       "on": "boss",
+       "opponentHp": -2
+      }
+     }
+    },
+    {
+     "label": "Leave it for the next agent",
+     "effects": {
+      "maxHp": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "elevator-full",
+   "deck": "door",
+   "title": "The Elevator Arrives Full",
+   "text": "Twelve people, one plant and a bicycle. They all look at you.",
+   "choices": [
+    {
+     "label": "Squeeze in",
+     "effects": {
+      "hp": -2,
+      "edge": {
+       "on": "any",
+       "focus": 1
+      }
+     }
+    },
+    {
+     "label": "Take the stairs",
+     "effects": {
+      "maxHp": 1,
+      "hp": -1
+     }
+    },
+    {
+     "label": "Wait for the next one",
+     "effects": {
+      "hp": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "badge-reader",
+   "deck": "door",
+   "title": "The Badge Reader Says No",
+   "text": "Your badge flashes red, then TEMPORARY, then red again.",
+   "choices": [
+    {
+     "label": "Tailgate a manager",
+     "effects": {
+      "gamble": {
+       "chance": 0.6,
+       "win": {
+        "cash": 2
+       },
+       "lose": {
+        "hp": -3
+       }
+      }
+     }
+    },
+    {
+     "label": "Call Security and wait",
+     "effects": {
+      "hp": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "fire-door",
+   "deck": "door",
+   "title": "Fire Door: Alarm Will Sound",
+   "text": "It will. It does. Nobody comes.",
+   "choices": [
+    {
+     "label": "Go through anyway",
+     "effects": {
+      "cash": 2,
+      "hp": -2
+     }
+    },
+    {
+     "label": "Use the proper door",
+     "effects": {
+      "hp": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "landing-window",
+   "deck": "door",
+   "title": "A Window on the Landing",
+   "text": "From here you can see the floor you cleared, and the one waiting above.",
+   "choices": [
+    {
+     "label": "Take a moment",
+     "effects": {
+      "hp": 5
+     }
+    },
+    {
+     "label": "Plan the next floor",
+     "effects": {
+      "hp": -2,
+      "edge": {
+       "on": "any",
+       "focus": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "stair-sprint",
+   "deck": "door",
+   "title": "The Stair Sprint",
+   "text": "A sign says the record from here to the next floor is 41 seconds.",
+   "choices": [
+    {
+     "label": "Go for the record",
+     "effects": {
+      "gamble": {
+       "chance": 0.5,
+       "win": {
+        "maxHp": 3
+       },
+       "lose": {
+        "hp": -4
+       }
+      }
+     }
+    },
+    {
+     "label": "Walk it",
+     "effects": {
+      "hp": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "lift-music",
+   "deck": "door",
+   "title": "Elevator Music",
+   "text": "It is a pan-pipe cover of a song about fighting.",
+   "choices": [
+    {
+     "label": "Hum along",
+     "effects": {
+      "hp": 3
+     }
+    },
+    {
+     "label": "File a complaint",
+     "effects": {
+      "cash": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "memo-up",
+   "deck": "door",
+   "title": "The Memo Going Up",
+   "text": "A memo is climbing the building one floor at a time. Now it is your turn to carry it.",
+   "choices": [
+    {
+     "label": "Carry it up",
+     "effects": {
+      "cash": 2,
+      "hp": -1
+     }
+    },
+    {
+     "label": "Read it first",
+     "effects": {
+      "card": "market",
+      "maxHp": -1
+     }
+    }
+   ]
+  },
+  {
+   "id": "lost-lanyard",
+   "deck": "door",
+   "title": "A Lanyard on the Stairs",
+   "text": "Somebody's keys, somebody's badge, somebody's very bad day.",
+   "choices": [
+    {
+     "label": "Hand it in upstairs",
+     "effects": {
+      "cash": 2
+     }
+    },
+    {
+     "label": "Keep the bottle opener",
+     "effects": {
+      "equipment": "random",
+      "maxHp": -2
+     }
+    }
+   ]
+  },
+  {
+   "id": "over-under",
+   "deck": "wager",
+   "title": "The Office Pool: Over/Under",
+   "text": "Accounts are taking bets on how long the next floor boss lasts.",
+   "choices": [
+    {
+     "label": "Bet 2 Petty Cash on not long",
+     "effects": {
+      "cash": -2,
+      "gamble": {
+       "chance": 0.5,
+       "win": {
+        "cash": 5
+       },
+       "lose": {}
+      }
+     }
+    },
+    {
+     "label": "Just read the board",
+     "effects": {
+      "hp": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "drawer-poker",
+   "deck": "wager",
+   "title": "Desk-Drawer Poker",
+   "text": "The chips are paper clips. The stakes are not.",
+   "choices": [
+    {
+     "label": "All in (3 HP)",
+     "effects": {
+      "hp": -3,
+      "gamble": {
+       "chance": 0.5,
+       "win": {
+        "card": "market",
+        "cash": 2
+       },
+       "lose": {}
+      }
+     }
+    },
+    {
+     "label": "Fold",
+     "effects": {
+      "hp": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "raffle",
+   "deck": "wager",
+   "title": "The Charity Raffle",
+   "text": "First prize is a Spare Uniform. Second prize is a stapler.",
+   "choices": [
+    {
+     "label": "Buy a ticket (1 Petty Cash)",
+     "effects": {
+      "cash": -1,
+      "gamble": {
+       "chance": 0.3,
+       "win": {
+        "spare": 1
+       },
+       "lose": {
+        "hp": 1
+       }
+      }
+     }
+    },
+    {
+     "label": "Walk on",
+     "effects": {}
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "deck": "wager",
+   "title": "Vending Roulette",
+   "text": "Button C7 has no label. Everyone who pressed it is still talking about it.",
+   "choices": [
+    {
+     "label": "Press C7 (2 Petty Cash)",
+     "effects": {
+      "cash": -2,
+      "gamble": {
+       "chance": 0.5,
+       "win": {
+        "focus": 1
+       },
+       "lose": {
+        "hp": -3
+       }
+      }
+     }
+    },
+    {
+     "label": "Buy a normal snack (1 Petty Cash)",
+     "effects": {
+      "cash": -1,
+      "hp": 6
+     }
+    },
+    {
+     "label": "Keep walking",
+     "effects": {}
+    }
+   ]
+  },
+  {
+   "id": "fantasy-payroll",
+   "deck": "wager",
+   "title": "Fantasy Payroll",
+   "text": "Pick which department wins the quarter. Payout is in Petty Cash.",
+   "choices": [
+    {
+     "label": "Back Accounts (the safe pick)",
+     "effects": {
+      "gamble": {
+       "chance": 0.7,
+       "win": {
+        "cash": 2
+       },
+       "lose": {
+        "hp": -2
+       }
+      }
+     }
+    },
+    {
+     "label": "Back the Mailroom (long shot)",
+     "effects": {
+      "gamble": {
+       "chance": 0.25,
+       "win": {
+        "cash": 6
+       },
+       "lose": {
+        "hp": -1
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "copier-bet",
+   "deck": "wager",
+   "title": "Double or Nothing at the Copier",
+   "text": "A colleague bets you cannot copy a card without jamming the machine.",
+   "choices": [
+    {
+     "label": "Take the bet",
+     "effects": {
+      "gamble": {
+       "chance": 0.5,
+       "win": {
+        "copy": "added"
+       },
+       "lose": {
+        "hp": -4
+       }
+      }
+     }
+    },
+    {
+     "label": "Decline politely",
+     "effects": {
+      "hp": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "unsigned-form",
+   "deck": "errand",
+   "payoff": "door",
+   "title": "The Unsigned Form",
+   "text": "A form needs a signature from the next floor up. It was due yesterday.",
+   "choices": [
+    {
+     "label": "Take the form",
+     "effects": {
+      "flag": "form"
+     }
+    },
+    {
+     "label": "Not your department",
+     "effects": {
+      "hp": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "missing-stapler",
+   "deck": "errand",
+   "payoff": "next-landing",
+   "title": "The Missing Stapler",
+   "text": "A colleague swears it was here this morning. They are holding a grudge and a hole punch.",
+   "choices": [
+    {
+     "label": "Promise to find it",
+     "effects": {
+      "flag": "stapler"
+     }
+    },
+    {
+     "label": "Lend them yours",
+     "effects": {
+      "hp": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "birthday-card",
+   "deck": "errand",
+   "payoff": "door",
+   "title": "The Birthday Card",
+   "text": "It is going round for someone in Accounts. There is one square inch left.",
+   "choices": [
+    {
+     "label": "Sign it and deliver it",
+     "effects": {
+      "hp": -1,
+      "flag": "card"
+     }
+    },
+    {
+     "label": "Pass it on",
+     "effects": {
+      "cash": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "lost-intern",
+   "deck": "errand",
+   "payoff": "next-landing",
+   "title": "The Lost Intern",
+   "text": "An intern has been looking for the induction since March.",
+   "choices": [
+    {
+     "label": "Walk them up a floor",
+     "effects": {
+      "hp": -3,
+      "flag": "intern"
+     }
+    },
+    {
+     "label": "Point at a map",
+     "effects": {}
+    }
+   ]
+  },
+  {
+   "id": "umbrellas",
+   "deck": "errand",
+   "payoff": "door",
+   "title": "Lost Property Run",
+   "text": "Facilities wants three umbrellas returned to three floors.",
+   "choices": [
+    {
+     "label": "Take the umbrellas",
+     "effects": {
+      "hp": -2,
+      "flag": "umbrellas"
+     }
+    },
+    {
+     "label": "Leave a note",
+     "effects": {}
+    }
+   ]
+  },
+  {
+   "id": "stock-take",
+   "deck": "errand",
+   "payoff": "door",
+   "title": "Stock-Take",
+   "text": "Someone has to count the paper clips. Facilities is looking at you.",
+   "choices": [
+    {
+     "label": "Count them",
+     "effects": {
+      "hp": -2,
+      "flag": "stocktake"
+     }
+    },
+    {
+     "label": "Estimate",
+     "effects": {
+      "gamble": {
+       "chance": 0.5,
+       "win": {
+        "cash": 2
+       },
+       "lose": {
+        "hp": -2
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "form-signed",
+   "deck": "payoff",
+   "requires": "form",
+   "title": "Form Signed, Somehow",
+   "text": "Someone upstairs signed it without reading it. Accounts are delighted.",
+   "choices": [
+    {
+     "label": "Hand it in",
+     "effects": {
+      "cash": 4,
+      "maxHp": 2,
+      "unflag": "form"
+     }
+    }
+   ]
+  },
+  {
+   "id": "stapler-found",
+   "deck": "payoff",
+   "requires": "stapler",
+   "title": "The Stapler, Found",
+   "text": "It was on this landing all along, in a drawer labelled DO NOT.",
+   "choices": [
+    {
+     "label": "Return it",
+     "effects": {
+      "equipment": "random",
+      "unflag": "stapler"
+     }
+    },
+    {
+     "label": "Keep it",
+     "effects": {
+      "copy": "added",
+      "unflag": "stapler"
+     }
+    }
+   ]
+  },
+  {
+   "id": "card-delivered",
+   "deck": "payoff",
+   "requires": "card",
+   "title": "They Loved the Card",
+   "text": "Accounts cried a little. Accounts will remember this.",
+   "choices": [
+    {
+     "label": "Accept the cake",
+     "effects": {
+      "maxHp": 3,
+      "cash": 2,
+      "unflag": "card"
+     }
+    }
+   ]
+  },
+  {
+   "id": "intern-hired",
+   "deck": "payoff",
+   "requires": "intern",
+   "title": "The Intern Got Hired",
+   "text": "They have a desk now, and they remember who walked them up.",
+   "choices": [
+    {
+     "label": "Take their spare Locker Key",
+     "effects": {
+      "equipment": "random",
+      "unflag": "intern"
+     }
+    },
+    {
+     "label": "Take their packed lunch",
+     "effects": {
+      "hp": 12,
+      "maxHp": 1,
+      "unflag": "intern"
+     }
+    }
+   ]
+  },
+  {
+   "id": "umbrellas-done",
+   "deck": "payoff",
+   "requires": "umbrellas",
+   "title": "Umbrellas Delivered",
+   "text": "Three floors stay dry. Facilities pays in cash, which is unprecedented.",
+   "choices": [
+    {
+     "label": "Take the cash",
+     "effects": {
+      "cash": 5,
+      "unflag": "umbrellas"
+     }
+    }
+   ]
+  },
+  {
+   "id": "stock-take-filed",
+   "deck": "payoff",
+   "requires": "stocktake",
+   "title": "Stock-Take Filed: There Were Extras",
+   "text": "The count came out four boxes over. Nobody asks where the extras go.",
+   "choices": [
+    {
+     "label": "Take a box",
+     "effects": {
+      "card": "market",
+      "cash": 2,
+      "unflag": "stocktake"
+     }
+    }
+   ]
+  },
+  {
+   "id": "microwave",
+   "deck": "breakroom",
+   "title": "The Microwave Queue",
+   "text": "Six people, one microwave, one fish curry.",
+   "choices": [
+    {
+     "label": "Wait your turn",
+     "effects": {
+      "hp": 12
+     }
+    },
+    {
+     "label": "Cut the queue",
+     "effects": {
+      "hp": 6,
+      "cash": 1
+     }
+    },
+    {
+     "label": "Clean the microwave",
+     "effects": {
+      "shred": "starter",
+      "hp": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "quiet-room",
+   "deck": "breakroom",
+   "title": "The Quiet Room",
+   "text": "A beanbag, a dimmer switch and a sign that says NO MEETINGS.",
+   "choices": [
+    {
+     "label": "Nap",
+     "effects": {
+      "hp": 10
+     }
+    },
+    {
+     "label": "Meditate on the next floor",
+     "effects": {
+      "focus": 1,
+      "hp": -4
+     }
+    },
+    {
+     "label": "Write in your journal",
+     "effects": {
+      "maxHp": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "basement-gym",
+   "deck": "breakroom",
+   "title": "The Gym With One Treadmill",
+   "text": "It is free. It has been free since 2009.",
+   "choices": [
+    {
+     "label": "Run",
+     "effects": {
+      "maxHp": 3,
+      "hp": -3
+     }
+    },
+    {
+     "label": "Stretch",
+     "effects": {
+      "hp": 8
+     }
+    },
+    {
+     "label": "Spot someone for tips",
+     "effects": {
+      "cash": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "shared-fridge",
+   "deck": "breakroom",
+   "title": "The Shared Fridge",
+   "text": "Every container is labelled. None of the labels match.",
+   "choices": [
+    {
+     "label": "Eat your own lunch",
+     "effects": {
+      "hp": 8
+     }
+    },
+    {
+     "label": "Eat a labelled lunch",
+     "effects": {
+      "gamble": {
+       "chance": 0.5,
+       "win": {
+        "hp": 12,
+        "maxHp": 2
+       },
+       "lose": {
+        "hp": -2
+       }
+      }
+     }
+    },
+    {
+     "label": "Clear out the fridge",
+     "effects": {
+      "shred": "starter",
+      "cash": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "bean-to-cup",
+   "deck": "breakroom",
+   "title": "The Bean-to-Cup Machine",
+   "text": "It has fourteen settings and one of them works.",
+   "choices": [
+    {
+     "label": "Espresso",
+     "effects": {
+      "edge": {
+       "on": "any",
+       "focus": 1
+      }
+     }
+    },
+    {
+     "label": "Decaf and a sit-down",
+     "effects": {
+      "hp": 10
+     }
+    },
+    {
+     "label": "Descale it for everyone",
+     "effects": {
+      "maxHp": 2,
+      "hp": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "leftover-cake",
+   "deck": "breakroom",
+   "title": "Leftover Cake",
+   "text": "The card says Happy Retirement. The cake says Happy Birthday. Nobody minds.",
+   "choices": [
+    {
+     "label": "One slice",
+     "effects": {
+      "hp": 8
+     }
+    },
+    {
+     "label": "Three slices",
+     "effects": {
+      "hp": 14,
+      "maxHp": -1
+     }
+    },
+    {
+     "label": "Take some to Security",
+     "effects": {
+      "cash": 2,
+      "hp": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "nap-pod",
+   "deck": "breakroom",
+   "title": "The Nap Pod Booking Sheet",
+   "text": "Booked solid until 2031, except for one slot with your name already on it.",
+   "choices": [
+    {
+     "label": "Book the full hour",
+     "effects": {
+      "cash": -1,
+      "hp": 14
+     }
+    },
+    {
+     "label": "Twenty minutes",
+     "effects": {
+      "hp": 7
+     }
+    },
+    {
+     "label": "Sell your slot",
+     "effects": {
+      "cash": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "fire-escape-lunch",
+   "deck": "breakroom",
+   "title": "Lunch on the Fire Escape",
+   "text": "Sun, pigeons, and a view of the floor you are about to climb.",
+   "choices": [
+    {
+     "label": "Eat in the sun",
+     "effects": {
+      "hp": 9
+     }
+    },
+    {
+     "label": "Shadow-box the pigeons",
+     "effects": {
+      "hp": -2,
+      "maxHp": 1,
+      "edge": {
+       "on": "any",
+       "focus": 1
+      }
+     }
+    },
+    {
+     "label": "Feed the pigeons",
+     "effects": {
+      "cash": -1,
+      "maxHp": 2
+     }
+    }
+   ]
+  }
+ ],
+ "orders": {
+  "summary": "New Standing Orders rows (app/ladder-orders.ts reads them; defaults first).",
+  "rows": [
+   {
+    "id": "lane",
+    "label": "At a fork",
+    "default": "rich-above-line",
+    "options": [
+     {
+      "id": "rich-above-line",
+      "label": "The lane with the grudge match while I am above my line, else the quiet one"
+     },
+     {
+      "id": "quiet",
+      "label": "Always the quiet lane (no fights)"
+     },
+     {
+      "id": "ask",
+      "label": "Stop and ask me"
+     }
+    ]
+   },
+   {
+    "id": "shop",
+    "label": "Merchant",
+    "default": "style",
+    "options": [
+     {
+      "id": "style",
+      "label": "Buy what my style would buy, best value per Petty Cash first"
+     },
+     {
+      "id": "save",
+      "label": "Save my Petty Cash"
+     }
+    ]
+   }
+  ],
+  "stops": [
+   {
+    "id": "before-rival",
+    "label": "Before a grudge match",
+    "default": false
+   }
+  ],
+  "value": {
+   "cash": 2,
+   "flag": 4,
+   "edgeFocus": 4,
+   "edgeOpponentHp": 1.5
+  }
+ }
+}

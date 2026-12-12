@@ -70,7 +70,7 @@ export function LoadoutPanel({ game, seat, title, onInspect, onClose }: { game: 
       </header>
       <div className="loadout__stats">
         <Ledger title="Attack (ATK)" line={ledger.atk} hint="Added to the Attack card's own Power on each Attack." />
-        <Ledger title="Speed (SPD)" line={ledger.speed} hint="Higher Speed acts first and can spend Tempo." />
+        <Ledger title="Speed (SPD)" line={ledger.speed} hint="Read at Honor: the faster fighter goes first and holds Tempo for the round. A tie alternates the first seat." />
         {commendation?.hp && <Ledger title="Max HP" line={commendation.hp} hint="A Field Commendation, bought with a Gold Star. It counts only in your own matches against the computer." />}
         <section className="loadout-ledger loadout-ledger--def" aria-label="Defense by zone">
           <header><b>Defense (DEF) by zone</b></header>

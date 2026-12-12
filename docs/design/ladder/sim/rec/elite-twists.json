@@ -1,0 +1,106 @@
+[
+ {
+  "id": "forklift-certified",
+  "name": "Forklift Certified",
+  "text": "They start with +1 Focus.",
+  "opponent": {
+   "focus": 1
+  }
+ },
+ {
+  "id": "employee-of-the-month",
+  "name": "Employee of the Month",
+  "text": "+4 HP. Beat them and the Trophy Case deals one more Equipment.",
+  "opponent": {
+   "hp": 4
+  },
+  "prize": {
+   "extraOffer": 1
+  }
+ },
+ {
+  "id": "duplex",
+  "name": "Printed Twice",
+  "text": "+3 HP and +1 Focus. A copy of their best card joins your deck if you win.",
+  "opponent": {
+   "hp": 3,
+   "focus": 1
+  },
+  "prize": {
+   "card": "market"
+  }
+ },
+ {
+  "id": "quota-crusher",
+  "name": "Quota Crusher",
+  "text": "+2 Focus. Winning also heals 4.",
+  "opponent": {
+   "focus": 2
+  },
+  "prize": {
+   "hp": 4
+  }
+ },
+ {
+  "id": "reply-all",
+  "name": "Reply-All",
+  "text": "They start with a piece of Equipment dealt from the run's printing.",
+  "opponent": {
+   "equipment": 1
+  }
+ },
+ {
+  "id": "off-the-clock",
+  "name": "Off the Clock",
+  "text": "\u22123 HP, but no Locker Key: they left it at home.",
+  "opponent": {
+   "hp": -3
+  },
+  "prize": {
+   "noReward": true
+  }
+ },
+ {
+  "id": "overtime",
+  "name": "Overtime",
+  "text": "You start 3 HP down. Win and gain +3 Max HP.",
+  "you": {
+   "hp": -3
+  },
+  "prize": {
+   "maxHp": 3
+  }
+ },
+ {
+  "id": "union-rep",
+  "name": "The Union Rep",
+  "text": "Plays one step below the elite's difficulty, but +6 HP.",
+  "opponent": {
+   "hp": 6
+  },
+  "difficultyStep": 0
+ },
+ {
+  "id": "corner-office",
+  "name": "Corner Office",
+  "text": "+2 Focus and +2 HP. Win for a free reroll.",
+  "opponent": {
+   "focus": 2,
+   "hp": 2
+  },
+  "prize": {
+   "rerolls": 1
+  }
+ },
+ {
+  "id": "shift-supervisor",
+  "name": "Shift Supervisor",
+  "text": "+5 HP. Win for a Spare Uniform.",
+  "opponent": {
+   "hp": 5
+  },
+  "prize": {
+   "spare": 1
+  }
+ }
+]
