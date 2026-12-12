@@ -29,7 +29,7 @@ import { playFoleyCues } from "./paper-foley";
 import "./saga.css";
 
 export type BoutResult = { won: boolean; hpAfter: number; opponentHpAfter?: number; how?: "hand" | "watched" | "quick" | "sim" };
-export type SagaPlayProps = {
+type SagaPlayProps = {
   env: RunEnv;
   arcId: string;
   chapterId: string;

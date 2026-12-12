@@ -10,7 +10,7 @@
 // Names are always shown as plain text (React text nodes), never as HTML; the character rule keeps < > & " out anyway.
 import namesJson from "../content/agent-names.json" with { type: "json" };
 
-export const SCREEN_NAME_MIN = 3;
+const SCREEN_NAME_MIN = 3;
 export const SCREEN_NAME_MAX = 24;
 /**
  * The letters a name may use: Latin, with accents, without × and ÷. The profile table in docs/supabase-setup.md checks
@@ -66,7 +66,7 @@ const DIGITS_AS_LETTERS: Record<string, string> = { "0": "o", "1": "i", "3": "e"
 /** Lower case, accents removed. */
 const plainLower = (name: string) => normalizeScreenName(name).toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
 /** Lower case, accents removed, digits read as letters: the form the word lists are matched against. */
-export const moderationKey = (name: string) => plainLower(name).replace(/[013-9]/g, (digit) => DIGITS_AS_LETTERS[digit]);
+const moderationKey = (name: string) => plainLower(name).replace(/[013-9]/g, (digit) => DIGITS_AS_LETTERS[digit]);
 
 /** The words of a name, with runs of single letters joined ("f u c k" reads as one word). */
 export function moderationWords(name: string) {
@@ -105,7 +105,7 @@ export function moderationProblem(name: string): "blocked" | "reserved" | null {
 
 // ---------- The check ----------
 
-export type ScreenNameProblem = "too-short" | "too-long" | "characters" | "no-letter" | "shape" | "blocked" | "reserved";
+type ScreenNameProblem = "too-short" | "too-long" | "characters" | "no-letter" | "shape" | "blocked" | "reserved";
 export type ScreenNameCheck = { ok: true; name: string } | { ok: false; name: string; problem: ScreenNameProblem; message: string };
 
 export const SCREEN_NAME_RULE = `${SCREEN_NAME_MIN} to ${SCREEN_NAME_MAX} characters: letters, numbers, spaces and . - ' _`;

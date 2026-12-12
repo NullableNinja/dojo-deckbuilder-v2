@@ -22,7 +22,7 @@ import { CLOUD_RECORD_NAME, CLOUD_SAVE_MAX_BYTES, cloudSaveProblem } from "./clo
 
 export type CloudSave = { format: "paper-fu-profile"; version: 1; savedAt: string; keys: Record<string, string>; stamps: SaveStamps };
 export type CloudRow = { save: CloudSave; revision: number; updatedAt: string };
-export type StoreFailure = "conflict" | "rate-limited" | "too-large" | "offline" | "signed-out" | "refused" | "outdated";
+type StoreFailure = "conflict" | "rate-limited" | "too-large" | "offline" | "signed-out" | "refused" | "outdated";
 /** `problem`: what was wrong, in plain words, when the site knows (app/cloud-save-rules.ts). */
 export type StoreResult = { ok: true; row: CloudRow } | { ok: false; reason: StoreFailure; problem?: string };
 
@@ -110,7 +110,7 @@ export function mergeSaves(local: CloudSave, remote: CloudSave | null, now = new
 }
 
 /** Records the device must write to hold the merged save (only the ones this build syncs). */
-export function recordsToApply(local: Record<string, string>, merged: CloudSave): Record<string, string> {
+function recordsToApply(local: Record<string, string>, merged: CloudSave): Record<string, string> {
   return Object.fromEntries(Object.entries(merged.keys).filter(([name, value]) => travelsToCloud(name) && local[name] !== value));
 }
 

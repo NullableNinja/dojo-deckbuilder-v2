@@ -11,7 +11,7 @@ import { COMBO_COMPOSITIONS } from "./combo-compositions.mjs";
  */
 
 /** The incoming-strike windows a Reaction Item may print (the zone it answers, or any strike). */
-export const REACTION_WINDOWS = ["incomingStrike", "incomingLowStrikeReaction", "incomingMidStrikeReaction", "incomingHighStrikeReaction", "incomingHighOrMidStrikeReaction", "incomingWeaponEnhancedStrike"];
+const REACTION_WINDOWS = ["incomingStrike", "incomingLowStrikeReaction", "incomingMidStrikeReaction", "incomingHighStrikeReaction", "incomingHighOrMidStrikeReaction", "incomingWeaponEnhancedStrike"];
 const STATUS_LIST = ["Ink Blot", "Scorch", "Laminate", "Stapled", "Denied", "Paper Cut", "Wet Floor", "Crumpled"];
 
 /** True when `options` holds exactly these fields (besides `resolver`) with these values. */

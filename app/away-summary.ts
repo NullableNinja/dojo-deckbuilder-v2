@@ -4,7 +4,7 @@
 import type { ReportFacts } from "./away-sim.ts";
 
 export type Moment = { n: number; kind: "comeback" | "flawless" | "big-hit" | "quick-win" | "promotion"; score: number; text: string };
-export type SheetSummary = {
+type SheetSummary = {
   headline: string; played: number; wins: number; losses: number; merit: number;
   moments: Moment[];
   lines: { n: number; won: boolean; text: string; merit: number }[];

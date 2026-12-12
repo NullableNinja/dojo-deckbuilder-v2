@@ -19,7 +19,7 @@ export function OfferCard({ offer, disabled = false, disabledText, selected, onT
 }
 
 /** `disabled`: the run cannot take it now (on the Ladder, it costs more Petty Cash than the run holds). */
-export type IncidentChoice = { label: string; summary: string; disabled?: boolean };
+type IncidentChoice = { label: string; summary: string; disabled?: boolean };
 
 /** An Office Incident's choices: each a button with what it does in words; one that cannot be taken says why. */
 export function IncidentChoices({ choices, onChoose, disabledText }: { choices: IncidentChoice[]; onChoose: (index: number) => void; disabledText?: string }) {

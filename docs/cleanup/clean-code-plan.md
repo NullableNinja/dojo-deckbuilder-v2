@@ -95,7 +95,7 @@ Full list (102 rows) was produced by the AST script; it is cheap to regenerate (
 | `app/away-sim.ts:45 playReport` | Sparring Reports |
 | `app/sensei-review.ts:35`, `app/replay-code.ts:14`, `engine/card-trials.mjs:223` | hand-rolled `advanceAutomaticEvents` loops |
 | `engine/replay.mjs:42`, `engine/story/sim.mjs:139 simBout` | replay loop; Story sim's abstract bout |
-| `scripts/field-data.mjs:59`, `scripts/simulate-modes.mjs:42`, `scripts/difficulty-benchmark.mjs:40` | each picks its own policy and `maxSteps` (60k, 200k, default 100k) |
+| `scripts/field-data.mjs:59`, `scripts/simulate-modes.mjs:42`, `scripts/probes/difficulty-benchmark.mjs:40` | each picks its own policy and `maxSteps` (60k, 200k, default 100k) |
 
 Policies are built four different ways (`difficultyPolicy`, `coachedPolicy`, `autoStyleById`, `seatedPolicy`). This is
 exactly the owner's question "all auto play running from the same code"; the Clean Code pass must not do it

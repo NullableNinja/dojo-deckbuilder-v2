@@ -37,7 +37,7 @@ function ask<T>(type: Job["type"], setup: BoutToPlay, table: TableOptions): Prom
 }
 
 /** The odds of a setup: from the cache at once, else measured in the worker (and cached). */
-export function boutOddsOf(setup: BoutToPlay, table: TableOptions): Promise<Odds> {
+function boutOddsOf(setup: BoutToPlay, table: TableOptions): Promise<Odds> {
   const key = keyOf(setup, table);
   const known = cache.get(key);
   if (known) return Promise.resolve(known);
@@ -45,7 +45,7 @@ export function boutOddsOf(setup: BoutToPlay, table: TableOptions): Promise<Odds
 }
 
 /** The odds already measured for a setup, without asking (null when not yet known). */
-export const cachedOdds = (setup: BoutToPlay | null, table: TableOptions) => (setup ? cache.get(keyOf(setup, table)) ?? null : null);
+const cachedOdds = (setup: BoutToPlay | null, table: TableOptions) => (setup ? cache.get(keyOf(setup, table)) ?? null : null);
 
 /** Quick-file: the bout played from its own seed in the worker; the result the run files, and the receipt it pays. */
 export const quickFileBout = (setup: BoutToPlay, table: TableOptions) => ask<BoutOutcome & { receipt: AutoReceipt | null }>("play", setup, table);

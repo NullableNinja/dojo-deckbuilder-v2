@@ -6,7 +6,7 @@
 /** One completed contract. `dispatched`: done on a dispatch rather than fought yourself. */
 import { saveStorage } from "./save-store.ts";
 import { saveKey } from "./save-manifest.ts";
-export type Completion = { day: string; contractId: string; client: string; fighters: string[]; dispatched?: boolean; at: string };
+type Completion = { day: string; contractId: string; client: string; fighters: string[]; dispatched?: boolean; at: string };
 export type JobProgress = { version: 2; completions: Completion[] };
 export type JobTally = { won: number; punches: number; cardsFilled: number; ledger: number };
 

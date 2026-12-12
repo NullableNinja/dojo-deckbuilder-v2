@@ -6,7 +6,7 @@
 // Corporate Ladder bout. Each is shot and measured at 360, 390 and 430 phones, a tablet and a desktop, light and dark;
 // the K.O. beat is shot on a match whose last blow lands after the mat opens; the sheets are shot at 390.
 //
-//   node scripts/measure-result.mjs [--out DIR] [--only win,loss] [--sizes 390,1440] [--tall 1]
+//   node scripts/probes/measure-result.mjs [--out DIR] [--only win,loss] [--sizes 390,1440] [--tall 1]
 //
 // Checks per shot: exactly one primary (ember) button, the primary inside the viewport, no horizontal scroll, no
 // target under 44 px, no text under 12 px outside the card face, and the stamp clear of the result's text.
@@ -17,7 +17,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
 const arg = (name, fallback) => { const at = process.argv.indexOf(`--${name}`); return at > 0 ? process.argv[at + 1] : fallback; };

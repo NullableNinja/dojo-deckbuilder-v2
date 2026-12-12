@@ -8,12 +8,12 @@ import { isUnlocked, requirementLabel, type Cosmetic } from "./cosmetics.ts";
 
 export type CardFaceStyle = "standard" | "case-file" | "two-faces";
 export type CardPrint = "plain" | "index" | "comic" | "poster";
-export type FaceOption = Cosmetic & { id: `card-face:${CardFaceStyle}`; blurb: string };
+type FaceOption = Cosmetic & { id: `card-face:${CardFaceStyle}`; blurb: string };
 
 export const CARD_FACES = catalog.cardFaces as FaceOption[];
 export const faceIdOf = (option: FaceOption) => option.id.slice("card-face:".length) as CardFaceStyle;
-export const isCardFace = (value: unknown): value is CardFaceStyle => CARD_FACES.some((option) => faceIdOf(option) === value);
-export const faceOption = (face: CardFaceStyle) => CARD_FACES.find((option) => faceIdOf(option) === face)!;
+const isCardFace = (value: unknown): value is CardFaceStyle => CARD_FACES.some((option) => faceIdOf(option) === value);
+const faceOption = (face: CardFaceStyle) => CARD_FACES.find((option) => faceIdOf(option) === face)!;
 
 export const CARD_PRINTS: { id: CardPrint; name: string; blurb: string }[] = [
   { id: "plain", name: "Plain", blurb: "The face as issued: no extra paper treatment." },

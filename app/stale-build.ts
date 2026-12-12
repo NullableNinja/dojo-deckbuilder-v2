@@ -2,7 +2,7 @@
 // Recovery: reload once to fetch the new page; if that does not help within the window, stop and tell the player.
 import { visitStorage } from "./save-store.ts";
 import { saveKey } from "./save-manifest.ts";
-export const STALE_BUILD_RETRY_KEY = saveKey("ddb-stale-build-retry-at");
+const STALE_BUILD_RETRY_KEY = saveKey("ddb-stale-build-retry-at");
 export const STALE_BUILD_WINDOW_MS = 30_000;
 
 type KeyValueStore = Pick<Storage, "getItem" | "setItem">;

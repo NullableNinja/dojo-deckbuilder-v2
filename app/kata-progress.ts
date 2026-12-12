@@ -4,7 +4,7 @@ import { saveStorage } from "./save-store.ts";
 import { saveKey } from "./save-manifest.ts";
 const KEY = saveKey("paper-fu-kata-v1");
 
-export type KataEntry = { solvedAt: string; attempts: number; clean?: boolean };
+type KataEntry = { solvedAt: string; attempts: number; clean?: boolean };
 export type KataProgress = Record<string, KataEntry>;
 export type KataTally = { solved: number; clean: number };
 

@@ -1,11 +1,8 @@
 // The printing new matches deal, from app/edition-policy.ts. Split from app/match-edition.ts (which re-exports it) so
 // pages that only show the printing do not load the match-table builder and the Workshop behind it
 // (docs/performance-audit.md). There is no printing pick (cut-over M12): every player gets the same answer.
-import { EDITION_POLICY, editionFor, type Activity, type PlayerPrinting } from "./edition-policy.ts";
+import { EDITION_POLICY, editionFor, type Activity } from "./edition-policy.ts";
 import type { Edition } from "./editions.ts";
-
-/** The player as the edition policy once read them; nothing about the player changes the printing now. */
-export const currentPrinting = (): PlayerPrinting => ({});
 
 /** The printing a new match of this activity deals, in a session mode (Quick Duel unless said). */
 export const matchEdition = (activity: Activity, mode = "quick-duel"): Edition => editionFor(activity, undefined, EDITION_POLICY, mode);

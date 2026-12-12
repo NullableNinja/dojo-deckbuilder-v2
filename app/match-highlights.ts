@@ -11,7 +11,7 @@ type Seat = 0 | 1;
 /** What the highlights need of the reel: its beats, the HP both fighters started on and their full HP and names. */
 export type HighlightSource = { beats: ReelBeat[]; start: [number, number]; fighters: readonly [{ name: string; maxHp: number }, { name: string; maxHp: number }]; cardName: (catalogId: string) => string };
 
-export type MomentKind = "opener" | "biggest" | "turn" | "belt" | "reversal" | "low" | "finisher";
+type MomentKind = "opener" | "biggest" | "turn" | "belt" | "reversal" | "low" | "finisher";
 /** One beat worth showing again, with the words that tell it. `index` is its place in the reel. */
 export type Moment = { kind: MomentKind; index: number; beat: Attack | Promotion; round: number; label: string; text: string };
 

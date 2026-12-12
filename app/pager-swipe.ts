@@ -4,7 +4,7 @@
 // edge (the iOS back gesture) or inside something that owns horizontal drags ([data-pager-ignore]: carousels, charts,
 // the hand fan).
 
-export type SwipeInput = {
+type SwipeInput = {
   /** Horizontal and vertical travel in CSS pixels (end minus start). */
   dx: number;
   dy: number;
@@ -52,11 +52,11 @@ export function keyedTab(key: string, at: number, count: number) {
 export const WHEEL = { distance: 80, sideways: 1.5, verticalLock: 16, quiet: 220, lineHeight: 16 } as const;
 
 /** Where a gesture stands: still gathering, already turned a page, settled as a scroll, or left to something else. */
-export type WheelPhase = "gathering" | "turned" | "vertical" | "ignored";
-export type WheelGesture = { dx: number; dy: number; lastAt: number; phase: WheelPhase };
+type WheelPhase = "gathering" | "turned" | "vertical" | "ignored";
+type WheelGesture = { dx: number; dy: number; lastAt: number; phase: WheelPhase };
 export const NO_WHEEL_GESTURE: WheelGesture = { dx: 0, dy: 0, lastAt: Number.NEGATIVE_INFINITY, phase: "gathering" };
 
-export type WheelInput = {
+type WheelInput = {
   /** Wheel travel in CSS pixels (see wheelPixels); positive deltaX scrolls right, which is a swipe to the left. */
   deltaX: number;
   deltaY: number;

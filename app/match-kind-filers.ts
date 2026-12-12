@@ -39,10 +39,10 @@ export function fileLadderBout({ id, won, hpAfter, opponentHpAfter, opponentId, 
 }
 
 /** A Case File's attempt: closed on a win, its best stage kept either way. */
-export const fileCaseBout = ({ id, won, stagesCleared }: FinishedEvent): CaseFiling => fileCaseResult(id, won, stagesCleared);
+const fileCaseBout = ({ id, won, stagesCleared }: FinishedEvent): CaseFiling => fileCaseResult(id, won, stagesCleared);
 
 /** A Job Board contract: on a win, the completion, the fee (once per contract per day) and any punch card it fills. */
-export function fileContractBout({ id, won, fighterId }: FinishedEvent): ContractFiling {
+function fileContractBout({ id, won, fighterId }: FinishedEvent): ContractFiling {
   const parsed = parseContractEvent(id);
   return parsed && won ? settleContract(parsed.day, parsed.contract, [fighterId]) : unsettled();
 }
@@ -55,7 +55,7 @@ const ORIENTATION = (packsJson.earnRules as { orientation?: OrientationRule }).o
  * content/packs.json earnRules.orientation, paid once per career as its receipt and filed as the Certificate of
  * Orientation. A second Orientation Day finds the receipt and pays nothing ("already-paid").
  */
-export function fileOrientation(): Payroll | null {
+function fileOrientation(): Payroll | null {
   if (!ORIENTATION || ORIENTATION.welcomeMerit <= 0) return null;
   return careerStore.grantRewards({ receiptId: ORIENTATION.receiptId, mode: "orientation", rewards: [{ kind: packsJson.levelTrack.currency, count: ORIENTATION.welcomeMerit }] });
 }

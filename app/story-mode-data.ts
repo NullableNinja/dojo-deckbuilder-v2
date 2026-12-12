@@ -4,17 +4,17 @@
 // code branches on a fighter, card, boss or campaign ID.
 import storyJson from "../content/story/story-mode.json" with { type: "json" };
 
-export type ActId = "I" | "II" | "III" | "IV" | "V" | "VI";
-export type StoryPath = "key" | "full";
-export type BoardLength = "standard" | "short";
+type ActId = "I" | "II" | "III" | "IV" | "V" | "VI";
+type StoryPath = "key" | "full";
+type BoardLength = "standard" | "short";
 export type Delivery = "night_book" | "minutes" | "transcript" | "stage_direction" | "spoken";
 
-export type Cond =
+type Cond =
   | { nodeWon: string } | { nodeNotWon: string } | { campaignComplete: string } | { flag: string }
   | { firstPageOfAct: true } | { pageIs: string } | { runFighterJunior: boolean } | { all: Cond[] } | { any: Cond[] };
 export type Box = { text: string; delivery?: Delivery; speakerId?: string; requires?: Cond; draft?: boolean };
 
-export type Placement =
+type Placement =
   | { type: "prologue" }
   | { type: "afterPage"; campaign: string }
   | { type: "beforeNode"; node: string }
@@ -23,7 +23,7 @@ export type Placement =
   | { type: "actEnd"; act: ActId };
 
 /** Run bookkeeping a choice or a win can cause: the Ladder's effects plus Story Mode's own. */
-export type StoryEffects = {
+type StoryEffects = {
   hp?: number; maxHp?: number; focus?: number; spare?: number; card?: "market"; equipment?: "random"; shred?: "starter"; copy?: "added";
   gamble?: { chance: number; win: StoryEffects; lose: StoryEffects };
   move?: number; bout?: { carbonOf: string } | "friendly"; corkboard?: string; flag?: string; witnessGratitude?: string;
@@ -31,9 +31,9 @@ export type StoryEffects = {
 };
 export type Choice = { label: string; effects: StoryEffects };
 
-export type EncounterIntent = { id: string; name: string; telegraph: string; zone?: string; power?: number; target?: string };
-export type Encounter = { id: string; title?: string; phases: { id: string; name: string; at?: { hpAtMost?: number; hpFractionAtMost?: number }; intents: EncounterIntent[] }[] };
-export type ActElite = { bossProfileId: string; stage: "rival" | "mini-boss" | "final-boss"; page: string; placement: Placement; reason: string; encounter: Encounter; eventId: string };
+type EncounterIntent = { id: string; name: string; telegraph: string; zone?: string; power?: number; target?: string };
+type Encounter = { id: string; title?: string; phases: { id: string; name: string; at?: { hpAtMost?: number; hpFractionAtMost?: number }; intents: EncounterIntent[] }[] };
+type ActElite = { bossProfileId: string; stage: "rival" | "mini-boss" | "final-boss"; page: string; placement: Placement; reason: string; encounter: Encounter; eventId: string };
 export type Act = {
   id: ActId; title: string; question: string; board: string; opener: Box; doorOpen: boolean;
   bouts: { difficulty: string; opponentHp: number };
@@ -43,65 +43,48 @@ export type Act = {
   keyObject: { corkId: string; campaign: string; at: Placement; confirmed?: boolean };
   ruling: number;
 };
-export type StoryCampaign = {
+type StoryCampaign = {
   id: string; act: ActId; order: number; path: "key" | "side"; keyOrder?: number;
   title: string; pageStyle: string; tease: string; bridge: string; sideAngle?: string;
   chapters: { nodeId: string; opponentId: string }[];
   clues: { caseFileId: string; nodeId: string }[];
   conditionalBridge?: Box[];
 };
-export type EncounterKind = "carbon-bout" | "friendly-spar" | "choice" | "heal" | "move" | "loaner" | "puzzle" | "scene";
-export type EncounterCard = {
+type EncounterKind = "carbon-bout" | "friendly-spar" | "choice" | "heal" | "move" | "loaner" | "puzzle" | "scene";
+type EncounterCard = {
   id: string; act: ActId; title: string; eventId: string; text: Box[]; kind: EncounterKind;
   carbonOf?: string; excludedOnPage?: string; availableAfter?: string; availableBefore?: string; requires?: Cond;
   choices?: Choice[]; effects?: StoryEffects; win?: StoryEffects; draft?: boolean;
 };
 /** An Office Incident written as data (incidents[]): dealt by "?" spaces like the act's choice and puzzle cards. */
-export type IncidentData = { id: string; act: ActId; eventId: string; title: string; text: string | Box[]; choices: Choice[]; availableAfter?: string; draft?: boolean };
-export type SpecialEvent = {
+type IncidentData = { id: string; act: ActId; eventId: string; title: string; text: string | Box[]; choices: Choice[]; availableAfter?: string; draft?: boolean };
+type SpecialEvent = {
   id: string; act: "prologue" | ActId; title: string; eventIds: string[]; placement: Placement; boxes: Box[];
   choice?: Choice[]; elite?: true; witnessOffer?: Cond; awards?: { corkboard?: string[]; ruling?: number }; maxBoxes?: number;
 };
-export type DeskItem = {
+type DeskItem = {
   id: string; name: string; flavor: string; eventId: string; availableAfter: string;
   effect: { maxHp?: number; focus?: number; equipment?: string; healAfterWin?: number; rerolls?: number; spare?: number };
   /** The Night Book flag set when the run is given this item ("borrowed-pen"). */
   flag?: string;
   draft?: boolean;
 };
-export type CorkKind = "clue" | "torn-page" | "letterhead" | "key-object" | "precedent" | "ruling" | "exhibit" | "prop";
-/** The Corkboard's kinds in the order the board shows them (the drawer, the present-mode folder): the exhibits first, "pinned in a row". */
-export const CORK_KIND_ORDER: CorkKind[] = ["exhibit", "key-object", "torn-page", "letterhead", "prop", "precedent", "ruling", "clue"];
-/** Each kind's heading on the Corkboard (plural), and one item's label (singular). */
-export const CORK_KIND_TITLE: Record<CorkKind, string> = {
-  "key-object": "Key objects", exhibit: "Exhibits", "torn-page": "Torn Pages", letterhead: "Letterheads", prop: "Props",
-  precedent: "Precedents", ruling: "Rulings", clue: "Clues",
-};
-export const CORK_KIND_LABEL: Record<CorkKind, string> = {
-  "key-object": "Key object", exhibit: "Exhibit", "torn-page": "Torn Page", letterhead: "Letterhead", prop: "Prop",
-  precedent: "Precedent", ruling: "Ruling", clue: "Clue",
-};
-export type CorkItem = { id: string; kind: CorkKind; title: string; text: Box[]; availableAfter?: string; act?: ActId; exhibit?: number; slidesTogether?: string; pinnedAt?: Placement; draft?: boolean };
-/** Corkboard items in the board's order: by kind (CORK_KIND_ORDER), exhibits by number, otherwise as pinned. */
-export function sortCorkItems(items: CorkItem[]): CorkItem[] {
-  const rank = (item: CorkItem) => CORK_KIND_ORDER.indexOf(item.kind);
-  return items.map((item, at) => ({ item, at }))
-    .sort((a, b) => rank(a.item) - rank(b.item) || (a.item.exhibit ?? 0) - (b.item.exhibit ?? 0) || a.at - b.at)
-    .map(({ item }) => item);
-}
-export type RecordLine = { line: number; text: string; added: Placement; struckBy: number };
+type CorkKind = "clue" | "torn-page" | "letterhead" | "key-object" | "precedent" | "ruling" | "exhibit" | "prop";
+
+type CorkItem = { id: string; kind: CorkKind; title: string; text: Box[]; availableAfter?: string; act?: ActId; exhibit?: number; slidesTogether?: string; pinnedAt?: Placement; draft?: boolean };
+type RecordLine = { line: number; text: string; added: Placement; struckBy: number };
 export type Ruling = { n: number; title: string; findings: string[]; struckLine: number; annex: { campaign: string; precedent: string }[] };
-export type DinnerExchange = { act: ActId | "coda"; when: Cond; lines: Box[] };
-export type SpaceLine = { act: ActId | "finale"; when: Cond; line: string; speakerId?: string; delivery?: Delivery; draft?: boolean };
-export type SpaceKind = "chapter" | "special" | "act-elite" | "key-object" | "fork" | "encounter" | "elite" | "torn-page"
+type DinnerExchange = { act: ActId | "coda"; when: Cond; lines: Box[] };
+type SpaceLine = { act: ActId | "finale"; when: Cond; line: string; speakerId?: string; delivery?: Delivery; draft?: boolean };
+type SpaceKind = "chapter" | "special" | "act-elite" | "key-object" | "fork" | "encounter" | "elite" | "torn-page"
   | "witness" | "dinner" | "lost-found" | "vending" | "supply" | "auditor" | "dummy" | "mystery"
   | "tease" | "opening" | "ending" | "post-credits" | "bridge";
-export type RunRules = {
+type RunRules = {
   startingHp: number; spareUniforms: number; rerollsPerRun: number; maxRerollsPerRun: number; offers: number; vendingHpCost: number;
   winHealShareOfLost: number; eliteHpBonus: number; deskItemCap: number; auditorFee: number; dinnerHeal: number; dummyHeal: number; loanersPerPage: number;
 };
-export type LaneRules = { weights: Partial<Record<SpaceKind, number>>; guarantee?: Partial<Record<SpaceKind, number>>; maxPerPage?: Partial<Record<SpaceKind, number>> };
-export type BoardRules = {
+type LaneRules = { weights: Partial<Record<SpaceKind, number>>; guarantee?: Partial<Record<SpaceKind, number>>; maxPerPage?: Partial<Record<SpaceKind, number>> };
+type BoardRules = {
   standard: { stretches: number; risky: [number, number]; safe: [number, number] };
   short: { stretches: number; risky: [number, number]; safe: [number, number] };
   spinner: [number, number];
@@ -110,7 +93,7 @@ export type BoardRules = {
   eliteCarbon: { hpBonusFrom: string; difficultySteps: number };
 };
 /** The Board's full written ruling on the Renewal (BIBLE EVT-28, verbatim): an unlockable document, never read out. */
-export type FullRuling = { title: string; eventId: string; source: string; exhibits: string[]; findings: string[]; admission: string[]; orders: string };
+type FullRuling = { title: string; eventId: string; source: string; exhibits: string[]; findings: string[]; admission: string[]; orders: string };
 export type Finale = {
   /** The act whose end calls the hearing, and the ruling the hearing files (not the act's end). */
   act: ActId; ruling: number;
@@ -126,7 +109,7 @@ export type Finale = {
   coda: { image: string; caption: string; line: string; src?: string; draft?: boolean }[];
   postCredits: Box[]; cameos: string[]; fullRuling: FullRuling;
 };
-export type StoryModeData = {
+type StoryModeData = {
   schemaVersion: 1; plan: number; sources: string[]; notes?: string;
   settings: { defaultPath: StoryPath; defaultLength: BoardLength };
   run: RunRules; board: BoardRules;
@@ -147,33 +130,10 @@ export const STORY = storyJson as unknown as StoryModeData;
 export const ACTS = STORY.acts;
 export const ACT_IDS = ACTS.map((act) => act.id);
 export const CAMPAIGNS = STORY.campaigns;
-const CAMPAIGN_BY_ID = new Map(CAMPAIGNS.map((campaign) => [campaign.id, campaign]));
-export const campaignById = (id: string) => CAMPAIGN_BY_ID.get(id) ?? null;
-export const actById = (id: string) => ACTS.find((act) => act.id === id) ?? null;
-export const corkItem = (id: string) => STORY.corkboard.find((item) => item.id === id) ?? null;
-export const deskItem = (id: string) => STORY.deskItems.find((item) => item.id === id) ?? null;
-export const encounterCard = (id: string) => STORY.encounters.find((card) => card.id === id) ?? null;
 
-/** An Office Incident in an encounter card's shape, so one pool, one lookup and one flow deal both. */
-const incidentAsCard = (incident: IncidentData): EncounterCard => ({
-  id: incident.id, act: incident.act, title: incident.title, eventId: incident.eventId, kind: "choice",
-  text: typeof incident.text === "string" ? [{ text: incident.text }] : incident.text, choices: incident.choices,
-  ...(incident.availableAfter ? { availableAfter: incident.availableAfter } : {}), ...(incident.draft ? { draft: true } : {}),
-});
-/**
- * An act's incident pool: its choice and puzzle encounter cards plus the Office Incidents written for it. Read on each
- * call (the list is short), so incidents added to the data are dealt without a code change.
- */
-export const incidentCards = (act: ActId): EncounterCard[] => [
-  ...STORY.encounters.filter((card) => card.act === act && (card.kind === "choice" || card.kind === "puzzle")),
-  ...STORY.incidents.filter((incident) => incident.act === act).map(incidentAsCard),
-];
-/** Any card a space can be dealt, by id: an encounter card or an Office Incident. */
-export function storyCard(id: string): EncounterCard | null {
-  const incident = STORY.incidents.find((entry) => entry.id === id);
-  return encounterCard(id) ?? (incident ? incidentAsCard(incident) : null);
-}
-export const specialEvent = (id: string) => STORY.specialEvents.find((event) => event.id === id) ?? null;
+export const deskItem = (id: string) => STORY.deskItems.find((item) => item.id === id) ?? null;
+
+
 
 /** The campaigns on a path, in order: the 24 key testimonies, or all 41 in full order. */
 export const pathCampaigns = (path: StoryPath): StoryCampaign[] => CAMPAIGNS.filter((campaign) => path === "full" || campaign.path === "key");
@@ -184,7 +144,7 @@ export function campaignOrder(path: StoryPath): { act: ActId; campaigns: string[
 }
 
 /** What a condition can ask about. Built by the run module from the save, the run and the rest of the game. */
-export type CondFacts = {
+type CondFacts = {
   won: (nodeId: string) => boolean;
   complete: (campaignId: string) => boolean;
   flags: readonly string[];
@@ -212,6 +172,3 @@ export function conditionMet(cond: Cond | undefined, facts: CondFacts): boolean 
     }
   });
 }
-
-/** Boxes ready to show: drafts left out, conditions checked. */
-export const shownBoxes = (boxes: Box[] | undefined, facts: CondFacts) => (boxes ?? []).filter((box) => !box.draft && conditionMet(box.requires, facts));

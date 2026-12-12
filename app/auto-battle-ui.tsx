@@ -15,7 +15,7 @@ import {
 import { AWAY_GRACE_MS, AwayClock } from "./auto-runner";
 import "./auto-battle.css";
 
-export type AutoVariant = "phone" | "desk";
+type AutoVariant = "phone" | "desk";
 
 /** A short buzz on a change of hands: a guarded extra, never the only signal, and never with reduced motion. */
 function buzz(still: boolean) {
@@ -29,7 +29,7 @@ const NEEDS_YOU = [
   ".qd-choice__sheet button", ".pm-slot.is-answer .pm-card", ".qd-hand-slot.is-answer .qd-hand-card-face",
   ".pm-dock-primary", ".qd-pill-primary", ".pm-slot.is-playable .pm-card", ".qd-hand-slot.is-playable .qd-hand-card-face", ".pm-card", ".qd-hand-card-face",
 ];
-export function focusWhatNeedsYou(root: HTMLElement | null) {
+function focusWhatNeedsYou(root: HTMLElement | null) {
   const scope = root ?? (typeof document === "undefined" ? null : document.body);
   for (const selector of NEEDS_YOU) {
     const target = scope?.querySelector<HTMLElement>(selector) ?? null;
@@ -39,7 +39,7 @@ export function focusWhatNeedsYou(root: HTMLElement | null) {
 
 // ---------- The mat's Auto state ----------
 
-export type AutoSeatOptions = {
+type AutoSeatOptions = {
   session: AutoCapableSession;
   /** The seat Auto may play for its person (the mat's own seat). */
   seat: number;
@@ -73,7 +73,7 @@ export type AutoSeatOptions = {
 };
 
 /** Why the style sheet is open: to hand the seat to Auto and watch, or to hand it over and leave the mat. */
-export type SheetPurpose = "play" | "leave";
+type SheetPurpose = "play" | "leave";
 
 export type AutoSeat = {
   allowed: boolean;
@@ -281,7 +281,7 @@ function StyleGauges({ gauges }: { gauges: AutoStyle["gauges"] }) {
   </span>;
 }
 
-export function AutoStyleSheet({ open, purpose = "play", initial, variant, onStart, onClose }: { open: boolean; purpose?: SheetPurpose; initial: string; variant: AutoVariant; onStart: (styleId: string) => void; onClose: () => void }) {
+function AutoStyleSheet({ open, purpose = "play", initial, variant, onStart, onClose }: { open: boolean; purpose?: SheetPurpose; initial: string; variant: AutoVariant; onStart: (styleId: string) => void; onClose: () => void }) {
   const leaving = purpose === "leave";
   const ref = useRef<HTMLDialogElement>(null);
   const radios = useRef<(HTMLButtonElement | null)[]>([]);
@@ -346,7 +346,7 @@ export function AutoTakeOverBar({ auto, variant }: { auto: AutoSeat; variant: Au
 
 // ---------- Take over: from here, or from the start ----------
 
-export function TakeOverDialog({ open, variant, style, onHere, onRestart, onClose }: { open: boolean; variant: AutoVariant; style: AutoStyle | null; onHere: () => void; onRestart: (() => void) | null; onClose: () => void }) {
+function TakeOverDialog({ open, variant, style, onHere, onRestart, onClose }: { open: boolean; variant: AutoVariant; style: AutoStyle | null; onHere: () => void; onRestart: (() => void) | null; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const [confirming, setConfirming] = useState(false);
@@ -412,4 +412,4 @@ export function AutoLogLines({ lines }: { lines: readonly AutoLogLine[] }) {
 
 // ---------- "Your fighter finished the bout." and the Merit split line: app/auto-finished-card.tsx ----------
 
-export { AutoFinishedCard, MeritSplitLine } from "./auto-finished-card";
+export { AutoFinishedCard } from "./auto-finished-card";

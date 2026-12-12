@@ -5,7 +5,7 @@ import { EngineSession, type EngineAction, type EngineGame, type SavedSession } 
 import { incomingAttack, livePreviews } from "./mat-view.ts";
 import { sessionCardName } from "./session-card-name.ts";
 
-export type ReviewNote = {
+type ReviewNote = {
   kind: "block" | "unthrown" | "promotion" | "focus" | "praise-hit" | "praise-block";
   round: number;
   /** The decision this note is about (its index in the saved decisions), for jumping there in a replay. */

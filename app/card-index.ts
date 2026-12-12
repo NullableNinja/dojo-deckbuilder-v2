@@ -5,8 +5,8 @@
 import index from "./data/card-index.json" with { type: "json" };
 
 export type IndexedFighter = { catalogId: string; name: string; cardType: string; deck: string; flavorText?: string | null; stats?: Record<string, string | number>; image?: string | null };
-export type IndexedRuntimeCard = { catalogId: string; name: string; subtype: string };
-export type IndexedCollectible = { catalogId: string; deck: string };
+type IndexedRuntimeCard = { catalogId: string; name: string; subtype: string };
+type IndexedCollectible = { catalogId: string; deck: string };
 
 /** Every fighter (the base catalog's Characters, app/data/cards.json), in catalog order, with its flavor, stats and image. */
 export const FIGHTER_CARDS = index.fighters as IndexedFighter[];

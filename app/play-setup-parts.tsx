@@ -11,7 +11,6 @@ import { addSavedTeam, loadSavedTeams, removeSavedTeam, storeSavedTeams, type Sa
 import "./play-setup.css";
 
 export type SetupFighter = ArtCard & { id: string; rulesText?: string | null; stats: Record<string, string | number | null | undefined> };
-export type SetupMode = { id: string; title: string; players: string; fighters: string; win: string };
 
 const stat = (fighter: SetupFighter, key: string) => Number.parseInt(String(fighter.stats[key] ?? 0), 10) || 0;
 export const fighterArt = (fighter: SetupFighter) => fighterIllustrationUrl(fighter) ?? artistUrl(fighter) ?? cardPlaceholderUrl;
@@ -37,7 +36,7 @@ export function FighterTile({ fighter, picked, order, locked, onPick }: { fighte
 }
 
 /** A fighter's powers, one row per Belt: what works from the start, and what a promotion unlocks. */
-export function PowerList({ fighter }: { fighter: SetupFighter }) {
+function PowerList({ fighter }: { fighter: SetupFighter }) {
   const powers = fighterPowers(fighter.rulesText);
   if (!powers.length) return <p className="play-powers__empty">No printed power. Pure fundamentals.</p>;
   return <ol className="play-powers">{powers.map((power, index) => <li key={index} className={`play-power belt-${(power.belt ?? "always").toLowerCase()}`}>
@@ -45,14 +44,6 @@ export function PowerList({ fighter }: { fighter: SetupFighter }) {
     {power.name && <b className="play-power__name">{power.name}</b>}
     <p>{power.text}</p>
   </li>)}</ol>;
-}
-
-export function FighterStats({ fighter }: { fighter: SetupFighter }) {
-  return <dl className="play-stats">
-    <div><dt>ATK</dt><dd>{stat(fighter, "ATK")}</dd></div>
-    <div><dt>DEF</dt><dd>{stat(fighter, "DEF")}</dd></div>
-    <div><dt>SPD</dt><dd>{stat(fighter, "Speed")}</dd></div>
-  </dl>;
 }
 
 /** Saved teams for the team formats: save the current three, load one with a tap, remove with ×. */

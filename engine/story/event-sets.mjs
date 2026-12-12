@@ -4,7 +4,7 @@
 // Which sets are on is decided once, when a chapter run starts (the date is the app's, never the engine's), and kept on
 // the run, so a replay deals the same events. No set, event or season is named in code. Pure.
 
-export const SET_MODES = Object.freeze(["add", "replace-global"]);
+const SET_MODES = Object.freeze(["add", "replace-global"]);
 const DAY = /^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
 
 /** "MM-DD" as a number that orders days within a year (Jan 1 = 101 ... Dec 31 = 1231). */
@@ -26,7 +26,7 @@ export function activeEventSets(pkg, { date, switches = {} } = {}) {
 }
 
 /** The pool name a set's events are dealt from. */
-export const setPool = (id) => `set:${id}`;
+const setPool = (id) => `set:${id}`;
 
 /** The run's pools with its active sets layered on: each set at its weight; a replace-global set mutes the general pool. */
 export function layerSets(pkg, pools, active = []) {

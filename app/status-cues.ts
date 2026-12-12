@@ -5,9 +5,9 @@
 // with the debuff look, on either side of the table. Presentation only; nothing here decides a rule.
 import effectsJson from "../content/experimental/status-effects.json" with { type: "json" };
 
-export type Polarity = "positive" | "negative";
+type Polarity = "positive" | "negative";
 export type Side = "human" | "computer";
-export type StatusCue = { cue: string; accent: string; shake: boolean; rank: number; polarity: Polarity | null; lands: boolean };
+type StatusCue = { cue: string; accent: string; shake: boolean; rank: number; polarity: Polarity | null; lands: boolean };
 /** A status landing on one fighter, for the fighter's own moment (the phone mat's glow or ink wash). */
 export type StatusMoment = { side: Side; polarity: Polarity; effect: string };
 type ArenaEvent = { type: string; [key: string]: unknown };
@@ -31,7 +31,7 @@ const LAND_WORD: Record<string, string> = { burn: "FWOOSH!", poison: "SPLORT!", 
 const HEAVY = new Set(["stapled", "denied", "shock", "brittle"]);
 
 /** The cue for one status event, or null for an event the mat does not announce. */
-export function statusCueFor(event: ArenaEvent): StatusCue | null {
+function statusCueFor(event: ArenaEvent): StatusCue | null {
   const effect = String(event.effect ?? ""); const amount = Number(event.amount ?? 0);
   const polarity = statusPolarity(effect);
   switch (event.kind) {

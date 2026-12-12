@@ -17,7 +17,7 @@ export const ALL_TOURS: readonly Tour[] = [
 ];
 
 /** The printing a tour's match deals, or null for a tour with no match of its own. */
-export const tourEdition = (tour: Tour): string | null => (tour.extra.match as { edition?: string } | undefined)?.edition ?? null;
+const tourEdition = (tour: Tour): string | null => (tour.extra.match as { edition?: string } | undefined)?.edition ?? null;
 
 /** The tours in force under a policy: a printing-bound tour only while the policy deals Orientation Day that printing. */
 export const toursUnder = (policy: EditionPolicy): readonly Tour[] => ALL_TOURS.filter((tour) => tourEdition(tour) === null || tourEdition(tour) === editionFor("orientation", undefined, policy));

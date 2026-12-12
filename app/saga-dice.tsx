@@ -18,7 +18,7 @@ const stopWords = (stop: string) => (stop === "halt" ? "story stop first" : stop
 
 /** Auto-play in the dock (framework §7): whether it is moving the run now, and whether it steers. Its control is the
  * Autopilot (app/saga-autopilot.tsx), which stays in the dock whatever the dice show. */
-export type DockAuto = { steer: boolean; running: boolean };
+type DockAuto = { steer: boolean; running: boolean };
 
 export function SagaDice({ decision, pocket: pocketed = [], dieName, trayName, space, tumbling, busy, onAct, onFocusKeep, auto }: {
   decision: Extract<Decision, { kind: "roll" } | { kind: "keep" }>;

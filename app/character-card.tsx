@@ -17,7 +17,7 @@ import "./character-card.css";
 
 export type { CharacterCardData } from "./character-card-model.ts";
 
-export type CharacterCardProps = {
+type CharacterCardProps = {
   fighter: CharacterCardData;
   /** Stamps the place adds: a rank or grade, "STORY LOAN". Words, never colour alone. */
   stamps?: readonly string[];

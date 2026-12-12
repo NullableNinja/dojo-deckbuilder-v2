@@ -49,7 +49,7 @@ export function daysBetween(from, to) {
 }
 
 /** An empty ledger: a new career, or a record from before the Timesheet, starts with nothing banked. */
-export const emptyTimesheet = (day = null) => ({ day, used: 0, carried: 0, bySource: {} });
+const emptyTimesheet = (day = null) => ({ day, used: 0, carried: 0, bySource: {} });
 
 /**
  * A ledger read from storage (a save is data, so every field is checked). A career saved before the Timesheet has
