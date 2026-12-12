@@ -6,9 +6,10 @@
 import { useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { careerStore, economy } from "./career";
 import { useCareer } from "./use-career";
-import { cardRefinement, carryFirst, fighterCards, fighterCommendation, refinableCards, refineCard, returnable, returnSpend, stampLevels, stampWallet, UPGRADE_RULES, type RefinableCard, type Workshop, type WorkshopResult } from "./workshop";
+import { cardRefinement, carryFirst, fighterCards, fighterCommendation, refinableCards, refineCard, refinementKey, returnable, returnSpend, stampLevels, stampWallet, UPGRADE_RULES, type RefinableCard, type Workshop, type WorkshopResult } from "./workshop";
 import { commitWorkshop, useWorkshop, WORKSHOP_VISIT } from "./workshop-store";
-import { REFINEMENTS_REACH_MATCHES } from "./workshop-table";
+import { CardFace } from "./card-face";
+import { useCollectionFaces } from "./collection-shelf";
 import { FighterUpgrades } from "./fighter-upgrades-panel";
 import { CharacterCard } from "./character-card";
 import { BrassStamp } from "./workshop-stamp";
@@ -85,6 +86,30 @@ function RefineCompare({ entry, refined }: { entry: RefinableCard; refined: bool
   </div>;
 }
 
+/** The card's own face, printed and improved, side by side (the faces load with the screen; the words stand in until then). */
+function RefineFaces({ entry }: { entry: RefinableCard }) {
+  const faces = useCollectionFaces();
+  const face = faces?.get(entry.card.catalogId);
+  if (!face) return null;
+  const refined = { stat: entry.option.stat, amount: entry.option.amount };
+  return <div className="forge-gold-faces" aria-hidden="true">
+    <CardFace card={face} size="sm" stampKey={refinementKey(entry.card.catalogId)} />
+    <span className="forge-gold-arrow">→</span>
+    <CardFace card={{ ...face, refined }} size="sm" stampKey={refinementKey(entry.card.catalogId)} />
+  </div>;
+}
+
+/** "Your 2 improved cards moved to their reprinted cards", once a First Printing Workshop has been reprinted. */
+function ReprintNote({ workshop }: { workshop: Workshop }) {
+  const kept = workshop.reprint?.kept.length ?? 0;
+  const returned = workshop.reprint?.returned.length ?? 0;
+  if (!kept && !returned) return null;
+  return <p className="workshop-note" role="note">
+    {kept > 0 && `Your ${plural(kept, "improved card")} moved to ${kept === 1 ? "its reprinted card" : "their reprinted cards"} with the same improvement.`}
+    {returned > 0 && ` ${plural(returned, "Gold Star")} came back to you: ${returned === 1 ? "that card's" : "those cards'"} reprint can't be improved.`}
+  </p>;
+}
+
 /** Improve a card: pick one of your Market cards, then compare it with its improved copy and spend one Gold Star. */
 export function ForgeImproveScreen({ report, header }: { report: (notice: GoldNotice) => void; header: Header }) {
   const id = useId();
@@ -96,7 +121,7 @@ export function ForgeImproveScreen({ report, header }: { report: (notice: GoldNo
   const [shown, setShown] = useState(LIST_CHUNK);
   const [picked, setPicked] = useState<string | null>(null);
   const refined = workshop.refinements.flatMap((record) => { const entry = cardRefinement(workshop, record.catalogId); return entry ? [entry] : []; });
-  const candidates = useMemo(() => refinableCards().filter((entry) => owns(entry.card.catalogId) && !workshop.refinements.some((record) => record.catalogId === entry.card.catalogId)), [owns, workshop.refinements]);
+  const candidates = useMemo(() => refinableCards().filter((entry) => owns(refinementKey(entry.card.catalogId)) && !workshop.refinements.some((record) => record.catalogId === entry.card.catalogId)), [owns, workshop.refinements]);
   const words = query.trim().toLowerCase();
   const matching = words ? candidates.filter((entry) => `${entry.card.name} ${entry.card.subtype}`.toLowerCase().includes(words)) : candidates;
   const cap = UPGRADE_RULES.cardRefinement.maxPerMatch;
@@ -115,6 +140,7 @@ export function ForgeImproveScreen({ report, header }: { report: (notice: GoldNo
     <section className="workshop-section" aria-labelledby={`${id}-compare`}>
       <h2 id={`${id}-compare`}>{choice.card.name}</h2>
       <p className="workshop-note">{choice.card.subtype}{choice.card.zone ? ` · ${choice.card.zone}` : ""}. Only your copies, in your own matches against the computer, for good.</p>
+      <RefineFaces entry={choice} />
       <div className="forge-gold-compare" role="group" aria-label="Original and improved">
         <div><span className="forge-gold-label">Original</span><b>{choice.option.stat} {choice.stat}</b></div>
         <span aria-hidden="true" className="forge-gold-arrow">→</span>
@@ -135,19 +161,19 @@ export function ForgeImproveScreen({ report, header }: { report: (notice: GoldNo
   return <div className="workshop forge-gold">
     {header("Improve a card", ["Pick", "Compare"], 0)}
     <StampLedger workshop={workshop} />
+    <ReprintNote workshop={workshop} />
     {refined.length > 0 && <section className="workshop-section" aria-labelledby={`${id}-refined`}>
       <h2 id={`${id}-refined`}>Your improved cards</h2>
       <ul className="workshop-cards">
         {refined.map((entry, index) => <li key={entry.card.catalogId} className="workshop-card" data-refined>
           <div className="workshop-card__head"><strong>{entry.card.name}</strong><BrassStamp label="Improved">Improved</BrassStamp></div>
           <RefineCompare entry={entry} refined />
-          <p className="workshop-note">{!REFINEMENTS_REACH_MATCHES ? "Sits out of matches while card improvements are paused." : index < cap ? `Plays in your matches: placed once in your opening Market row while a Forge slot is free (${plural(cap, "improved card")} a match).` : `Waits: a match carries ${plural(cap, "improved card")} at most.`}</p>
-          {REFINEMENTS_REACH_MATCHES && index >= cap && <button type="button" className="button" onClick={() => lead(entry)}>Play this one instead<span className="sr-only">: {entry.card.name}</span></button>}
+          <p className="workshop-note">{index < cap ? `Plays in your matches: placed once in your opening Market row while a Forge slot is free (${plural(cap, "improved card")} a match).` : `Waits: a match carries ${plural(cap, "improved card")} at most.`}</p>
+          {index >= cap && <button type="button" className="button" onClick={() => lead(entry)}>Play this one instead<span className="sr-only">: {entry.card.name}</span></button>}
           {returnable(workshop, "refinement", entry.card.catalogId, WORKSHOP_VISIT) && <button type="button" className="button ghost" onClick={() => giveBack(entry)}>Return the Gold Star</button>}
         </li>)}
       </ul>
     </section>}
-    {REFINEMENTS_REACH_MATCHES ? <>
     <section className="workshop-section" aria-labelledby={`${id}-pick`}>
       <h2 id={`${id}-pick`}>Pick a card you own</h2>
       <p className="workshop-line">One Gold Star improves one Market card you own, for good: {UPGRADE_RULES.cardRefinement.options.map((option) => `+${option.amount} ${option.stat} on ${option.subtype === "Attack" ? "an Attack" : "a Defense"}`).join(", ")}.</p>
@@ -163,10 +189,6 @@ export function ForgeImproveScreen({ report, header }: { report: (notice: GoldNo
       </ul>
       {matching.length > shown && <button type="button" className="button ghost workshop-more" onClick={() => setShown((count) => count + LIST_CHUNK)}>Show {Math.min(LIST_CHUNK, matching.length - shown)} more</button>}
     </section>
-    </> : <section className="workshop-section" aria-labelledby={`${id}-pick`}>
-      <h2 id={`${id}-pick`}>Improving cards is paused</h2>
-      <p className="workshop-line">Card improvements are being moved onto the current cards, so no new improvement can be bought right now and improved cards sit out of matches until then. Your Gold Stars are kept for Field Commendations.</p>
-    </section>}
   </div>;
 }
 

@@ -399,9 +399,25 @@ update auth.users set raw_app_meta_data = jsonb_set(raw_app_meta_data, '{paper_f
 ```
 
 It shows the next time the site is opened while signed in (the site reads the account fresh once a visit), or right
-after signing in: the ID card wears the plate, and the Wardrobe lists the frame and the title (nobody else sees them
-listed). Equip them in the Wardrobe. It is cosmetic only: no mode, reward or rule depends on it, and it is kept in the
-private session record on the device, never in a save file or the cloud save.
+after signing in. The first time a device sees the entitlement it **puts the frame and the title on by itself**: the ID
+card wears the plate and the frame, the mat wears the frame (the phone mat too), and the Wardrobe lists both (nobody
+else sees them listed). Taking either off in the Wardrobe sticks; the site does not put it back. It is cosmetic only:
+no mode, reward or rule depends on it. The entitlement itself is kept in the private session record on the device,
+never in a save file or the cloud save; the save only remembers which items are worn and that the gift was put on
+once, which grants nothing (a save copied to another account wears the defaults there).
+
+If nothing shows after a reload, the grant is most likely on another account (Google, Discord and an e-mail link make
+separate accounts when their e-mails differ). Find the id this device uses: on the ID card's account page, **Your
+data, Download** saves a file, and its `account.id` is the id. Put it in place of the zeros and check that one account
+only:
+
+```sql
+select id, email, raw_app_meta_data -> 'providers' as providers, raw_app_meta_data -> 'paper_fu_entitlements' as entitlements from auth.users where id = '00000000-0000-0000-0000-000000000000';
+```
+
+No row: the id is from another project. No `["founder"]`: run the grant above with that id. Otherwise open the
+browser's console: a note starting "Paper-Fu: kept the saved sign-in details" says why the account could not be read
+fresh (an answer 401 or 403 means signing out and in again).
 
 ## Security checklist (dashboard)
 
