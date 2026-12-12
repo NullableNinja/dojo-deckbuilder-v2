@@ -31,5 +31,5 @@ test("the Story chunk carries only the outline; scripts, boards, chapter events 
   assert.doesNotMatch(later, /eager/);
   // Every way into a run loads its chapter first.
   const home = readFileSync("app/saga-home.tsx", "utf8");
-  for (const start of ["startChapter(ready", "startNight(ready", "startHandoff(ready"]) assert.ok(home.includes(start), start);
+  for (const start of ["playChapter(ready", "startNight(ready", "startHandoff(ready"]) assert.ok(home.includes(start), start);
 });

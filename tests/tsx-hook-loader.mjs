@@ -3,7 +3,8 @@
 // read as empty; styles and pictures are empty modules; extensionless relative imports find their .tsx or .ts file.
 // "react" itself resolves to a recorder whose hooks write down every call instead of rendering, so a test can call a
 // component as a plain function and compare the hooks one render made with another's (React #300: a component must
-// call the same hooks, in the same order, on every render).
+// call the same hooks, in the same order, on every render). A test that needs hooks to keep state across renders sets
+// `globalThis.__hookRuntime` to its own hooks (tests/hook-host.mjs); any hook it leaves out stays the still one.
 import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
@@ -61,7 +62,7 @@ function recordedReact() {
     `  useContext: (context) => context._currentValue, useSyncExternalStore: (subscribe, get) => get(),`,
     `};`,
     ...names.map((name) => HOOKS.includes(name)
-      ? `export const ${name} = (...args) => { record(${JSON.stringify(name)}); return fake.${name}(...args); };`
+      ? `export const ${name} = (...args) => { record(${JSON.stringify(name)}); return (globalThis.__hookRuntime?.${name} ?? fake.${name})(...args); };`
       : `export const ${name} = React.${name};`),
     `export default { ...React, ${HOOKS.filter((name) => names.includes(name)).join(", ")} };`,
   ].join("\n");

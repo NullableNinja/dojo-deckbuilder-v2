@@ -5,6 +5,7 @@
 import { useSyncExternalStore } from "react";
 import { careerStore } from "./career.ts";
 import { saveStorage } from "./save-store.ts";
+import { watchRecord } from "./watched-record.ts";
 import { cleanWorkshop, emptyWorkshop, forStorage, grantStamps, paidUpgrades, type Workshop } from "./workshop.ts";
 import { NO_UPGRADES, type UpgradeProfile } from "./workshop-table.ts";
 
@@ -17,6 +18,8 @@ let cached: Workshop | null = null;
 
 const storage = () => (saveStorage.available ? saveStorage : null);
 const notify = () => { for (const listener of listeners) listener(); };
+// A cloud merge, a loaded save or another tab may replace the record: drop the cached copy and read it again.
+watchRecord(WORKSHOP_KEY, () => { cached = null; notify(); });
 
 /**
  * The stored record, made safe. A First Printing record is moved onto the Second Printing on the way in
@@ -69,9 +72,7 @@ export function currentUpgrades(): UpgradeProfile {
 
 function subscribe(listener: () => void) {
   listeners.add(listener);
-  const onStorage = (event: StorageEvent) => { if (event.key === null || event.key === WORKSHOP_KEY) { cached = null; listener(); } };
-  window.addEventListener("storage", onStorage);
-  return () => { listeners.delete(listener); window.removeEventListener("storage", onStorage); };
+  return () => { listeners.delete(listener); };
 }
 
 const serverWorkshop = emptyWorkshop();

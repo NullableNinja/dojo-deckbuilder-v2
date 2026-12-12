@@ -183,14 +183,16 @@ export function mergeTwists(a, b) {
 export function sumEffects(effects) {
   const out = [];
   const numeric = new Map();
-  const edges = new Map();
+  const edgeAt = new Map();
   for (const effect of effects ?? []) {
     if (NUMERIC_KINDS.includes(effect.kind)) {
       if (!numeric.has(effect.kind)) { numeric.set(effect.kind, { kind: effect.kind, amount: 0 }); out.push(numeric.get(effect.kind)); }
       numeric.get(effect.kind).amount += effect.amount;
     } else if (EDGE_KINDS[effect.kind]) {
-      if (!edges.has(effect.kind)) { edges.set(effect.kind, { kind: effect.kind }); out.push(edges.get(effect.kind)); }
-      Object.assign(edges.get(effect.kind), mergeTwists(edges.get(effect.kind), effect));
+      // Replace the merged edge rather than assign into it: a seat that nets to zero must go, not keep its old value.
+      if (!edgeAt.has(effect.kind)) { edgeAt.set(effect.kind, out.length); out.push({ kind: effect.kind }); }
+      const at = edgeAt.get(effect.kind);
+      out[at] = { kind: effect.kind, ...mergeTwists(out[at], effect) };
     } else out.push({ ...effect });
   }
   return out.filter((effect) => !NUMERIC_KINDS.includes(effect.kind) || effect.amount !== 0);

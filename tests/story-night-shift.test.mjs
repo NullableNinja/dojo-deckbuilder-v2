@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { demoEnv } from "./story-fixtures.mjs";
 import { emptySaga, parseSaga } from "../engine/story/saga.mjs";
 import { fileNight, nightRota, nightShiftFor, nightsOf } from "../engine/story/night-shift.mjs";
-import { finishRun, runState, sagaProgress, startNight, startRun } from "../app/saga-store.ts";
+import { finishRun, playChapter, reconcileSaga, runState, sagaProgress, startNight, startRun } from "../app/saga-store.ts";
 import { autoAction, simBout } from "../engine/story/sim.mjs";
 import { step } from "../engine/story/chapter-run.mjs";
 
@@ -54,4 +54,50 @@ test("a night parks the arc run, files only into the archive, and gives the arc 
   // Starting the parked chapter from the picker brings the parked run back instead of a new one.
   const again = startRun(ENV, startNight(ENV, done.saga, "2026-12-14"), "arc-parry", "parry-1", 99);
   assert.deepEqual(again.run, arcRun);
+});
+
+test("a chapter renamed by a package update moves the arc run parked behind a Night Shift too, so it is not lost", () => {
+  const renamed = { ...ENV, pkg: { ...ENV.pkg, meta: { ...ENV.pkg.meta, renamed: { "bento-one-old": "bento-1" } } } };
+  const parked = { arcId: "arc-bento", chapterId: "bento-one-old", seed: 5, actions: [], carry: {}, snapshot: null, bout: null };
+  const night = startNight(ENV, emptySaga(ENV.pkg), "2026-12-12").run;
+  const saga = { ...emptySaga(ENV.pkg), run: night, parkedRun: parked, arcRun: { "arc-bento": { drawn: [] } } };
+  const reconciled = reconcileSaga(renamed, saga);
+  assert.equal(reconciled.parkedRun.chapterId, "bento-1");
+  assert.ok(runState(renamed, reconciled.parkedRun), "the parked run replays on its new id");
+  assert.equal(sagaProgress(reconciled).current, "bento-1", "the picker offers Continue on the renamed chapter");
+  assert.equal(startRun(renamed, reconciled, "arc-bento", "bento-1", 99).run.seed, 5, "pressing Play there resumes it");
+});
+
+/** The run with one more action taken (the simulator's choice), so a resumed run can be told from a fresh one. */
+function oneStepOn(run) {
+  const state = runState(ENV, run);
+  return { ...run, actions: [...run.actions, state.queue[0]?.kind === "bout" ? simBout(ENV, state) : autoAction(ENV, state)] };
+}
+
+test("Continue on the parked arc chapter during a Night Shift resumes the arc run, even when tonight deals the same chapter", () => {
+  let saga = startRun(ENV, emptySaga(ENV.pkg), "arc-parry", "parry-1", 21);
+  const arcRun = saga.run;
+  // A night that deals the arc run's own chapter, found from the rota (the package's size decides which day that is).
+  const day = Array.from({ length: 2000 }, (_, n) => new Date(Date.UTC(2026, 11, 12 + n)).toISOString().slice(0, 10)).find((date) => nightShiftFor(ENV.pkg, date).chapterId === "parry-1");
+  assert.ok(day, "some night deals parry-1");
+  saga = startNight(ENV, saga, day);
+  assert.equal(saga.run.chapterId, "parry-1", "tonight deals the arc run's own chapter");
+  const resumed = playChapter(ENV, saga, "arc-parry", "parry-1", 99);
+  assert.deepEqual(resumed.run, arcRun, "the board plays the arc run, not the night");
+  assert.equal(playChapter(ENV, resumed, "arc-parry", "parry-1", 100), resumed, "continuing the run in play changes nothing");
+});
+
+test("leaving a Night Shift for the arc keeps the night parked: working it again carries on where it stood", () => {
+  let saga = startRun(ENV, emptySaga(ENV.pkg), "arc-parry", "parry-1", 21);
+  saga = startNight(ENV, saga, "2026-12-13");
+  saga = { ...saga, run: oneStepOn(saga.run) };
+  const night = saga.run;
+  const arc = playChapter(ENV, saga, "arc-parry", "parry-1", 99);
+  assert.equal(arc.run.night, undefined, "the arc run is in play");
+  assert.equal(sagaProgress(arc).current, "parry-1");
+  const back = startNight(ENV, arc, "2026-12-13");
+  assert.deepEqual(back.run, night, "the night comes back with its progress");
+  assert.equal(back.parkedRun.chapterId, "parry-1", "and the arc run is parked again");
+  const other = playChapter(ENV, saga, "arc-parry", "parry-2", 7);
+  assert.deepEqual(startNight(ENV, other, "2026-12-13").run, night, "a new arc run does not drop the night either");
 });

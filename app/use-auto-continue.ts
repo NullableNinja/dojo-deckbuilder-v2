@@ -76,14 +76,15 @@ export function useAutoContinue({ run, best, save, table, names }: {
     if (shown && view === "watch" && !result.stop && !cardMotionDisabled()) setReel(shown);
   }
 
-  // The loop: one step per tick while the chain runs, the tab is visible and no bout is playing in the reel.
+  // The loop: one step per tick while the chain runs, the tab is visible and no bout is playing in the reel. Toggling
+  // "Fight the next bout myself" schedules the step again, so the step already pending reads the switch as it now is.
   useEffect(() => {
     if (!run || !running || reel || !visible || failed) return;
     const timer = window.setTimeout(() => {
       try { step(run); } catch (error) { console.error("Corporate Ladder auto-continue", error); setFailed(true); halt(run, "you"); }
     }, STEP_MS[view]);
     return () => window.clearTimeout(timer);
-  }, [run, running, reel, visible, failed]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [run, running, reel, visible, failed, handBack]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const begin = (current: FieldRun, orders: StandingOrders, unpaid = false) => {
     ack.current = current.stop;

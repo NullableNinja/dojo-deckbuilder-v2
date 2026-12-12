@@ -92,6 +92,12 @@ test("effects: legacy form converts; validate, describe and the summing gamble",
   for (const event of events) for (const option of event.options) assert.doesNotThrow(() => describeEffects(option.effects), event.id);
 });
 
+test("sumEffects: two edges of one kind that cancel on a seat leave that seat out, as applying them does", () => {
+  const cancelling = [{ kind: "bout.next", them: { hp: -3 } }, { kind: "bout.next", them: { hp: 3 } }];
+  assert.deepEqual(sumEffects(cancelling), [{ kind: "bout.next" }]);
+  assert.deepEqual(sumEffects([{ kind: "bout.next", you: { focus: 1 }, them: { hp: -3 } }, { kind: "bout.next", them: { hp: 3 } }]), [{ kind: "bout.next", you: { focus: 1 } }]);
+});
+
 test("effects: deal by rule, apply to the kit with cash, flags and edges", () => {
   const kit = { hp: 20, maxHp: 25, focus: 0, spares: 1, rerolls: 1, added: [], removed: [], equipment: [], picks: [] };
   const pools = { market: ["M1", "M2"], equipment: ["E1"], starter: ["S1"] };
