@@ -5,7 +5,7 @@ import { NEEDS_THE_PLAYER, queueLaunch } from "./launch-queue.ts";
 import { matchTable } from "./match-edition";
 import { navigate } from "./routing";
 import { saveStorage } from "./save-store.ts";
-import { fileTour } from "./tour/tour-progress.ts";
+import { startTour } from "./tour/tour-progress.ts";
 import { FIRST_MATCH_TOUR } from "./tour/tours.ts";
 
 const KEY = "dojo-deckbuilder-v2:paper-fu-orientation-v1";
@@ -28,7 +28,7 @@ export function completeOrientation(won: boolean) {
 
 /** Orientation Day: the seeded first match, with Auto hidden (decision 249) and the spotlight tour from its first step. */
 export function launchOrientation() {
-  fileTour(FIRST_MATCH_TOUR.id, { status: "in-progress", version: FIRST_MATCH_TOUR.version, step: FIRST_MATCH_TOUR.steps[0].id });
+  startTour(FIRST_MATCH_TOUR);
   queueLaunch({ mode: "quick-duel", fighterId: ORIENTATION.fighterId, opponentId: ORIENTATION.opponentId, seed: ORIENTATION.seed, table: matchTable("orientation", { ...ORIENTATION.table, houseRules: [] }), difficulty: ORIENTATION.difficulty, event: { kind: "orientation" }, auto: NEEDS_THE_PLAYER, ...orientationSetup() });
   navigate({ page: "playtest" });
 }

@@ -12,6 +12,7 @@
 //     opens straight onto it without asking.
 import { blankDesign, cleanDesign, type ForgeDesign } from "./card-forge.ts";
 import type { Binder, BinderOrigin } from "./forge-binder.ts";
+import { isForgeStep, type ForgeStep } from "./forge-flow.ts";
 
 export const DRAFT_KEY = "paper-fu-forge-draft-v2";
 /** The draft of one visit (sessionStorage): opened again without asking when the player comes back to the Forge. */
@@ -23,8 +24,11 @@ const STORAGE_PREFIX = "dojo-deckbuilder-v2:";
 export const DRAFT_WRITE_MS = 500;
 const ORIGINS: BinderOrigin[] = ["share", "import", "template"];
 
-/** The desk as the page holds it: the draft, its editable starting point, and the binder design it saves over. */
-export type Desk = { design: ForgeDesign; original: ForgeDesign; openUid: string | null; fromShare: boolean; origin?: BinderOrigin };
+/**
+ * The desk as the page holds it: the draft, its editable starting point, the binder design it saves over, and the
+ * builder step it was last on (so "Continue" opens there).
+ */
+export type Desk = { design: ForgeDesign; original: ForgeDesign; openUid: string | null; fromShare: boolean; origin?: BinderOrigin; step?: ForgeStep };
 /** A desk as stored: designs without an inline picture, `picture` true when the draft has one in IndexedDB. */
 export type DraftRecord = { v: 2; savedAt: string; desk: Desk; picture: boolean };
 
@@ -42,7 +46,8 @@ function cleanDesk(raw: Partial<Desk> | null | undefined): Desk | null {
   if (!raw || typeof raw !== "object" || !raw.design) return null;
   const design = cleanDesign(raw.design);
   const origin = ORIGINS.includes(raw.origin as BinderOrigin) ? { origin: raw.origin as BinderOrigin } : {};
-  return { design, original: raw.original ? cleanDesign(raw.original) : design, openUid: typeof raw.openUid === "string" ? raw.openUid : null, fromShare: Boolean(raw.fromShare), ...origin };
+  const step = isForgeStep(raw.step) ? { step: raw.step } : {};
+  return { design, original: raw.original ? cleanDesign(raw.original) : design, openUid: typeof raw.openUid === "string" ? raw.openUid : null, fromShare: Boolean(raw.fromShare), ...origin, ...step };
 }
 
 /** A stored record, cleaned; null when there is none or it is broken. */

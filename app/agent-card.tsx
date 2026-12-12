@@ -40,6 +40,8 @@ export type AgentCardProps = {
   onClose: () => void;
   /** The change-name form (app/agent-name-form.tsx): roll a new handle or file your own. */
   nameForm?: ReactNode;
+  /** More of the Field Agent's own things: the Timesheet, Before you go, While you were out (decision 263). */
+  extras?: ReactNode;
 };
 
 export function AgentCard(props: AgentCardProps) {
@@ -84,6 +86,7 @@ function FrontC(props: FrontProps) {
     {props.nameForm && <details className="agent-card-rename"><summary>Change your name</summary>{props.nameForm}</details>}
     <AccountStripButton {...props} />
     <QuickRow {...props} />
+    {props.extras && <div className="agent-card-extras">{props.extras}</div>}
     <Lighting choice={props.themeChoice} onChoice={props.onThemeChoice} />
     <i className="agent-card-barcode" aria-hidden="true" />
   </>;

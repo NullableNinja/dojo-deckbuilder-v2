@@ -47,7 +47,7 @@ export function SeriesBinder({ series, edition, state }: { series: SeriesStatus;
     </ul> : <p className="series-binder-empty">No cards in this series match that filter.</p>}
     <footer className="series-binder-foot">
       {series.rewards.length > 0 && <div><h3>{series.complete ? "Paid on completion" : "Completing it pays"}</h3><ul>{series.rewards.map((reward, index) => <li key={`${reward.kind}-${index}`}>{certificateLabel(reward)}</li>)}</ul></div>}
-      {refinable > 0 && <p>{refinable} of your {refinable === 1 ? "card" : "cards"} from this series can be refined in the Workshop. <button type="button" className="text-link" onClick={() => navigate({ page: "forge", tab: "workshop" })}>Open the Workshop →</button></p>}
+      {refinable > 0 && <p>{refinable} of your {refinable === 1 ? "card" : "cards"} from this series can be improved with a Gold Star in the Forge. <button type="button" className="text-link" onClick={() => navigate({ page: "forge", screen: "improve" })}>Improve a card →</button></p>}
     </footer>
   </section>;
 }

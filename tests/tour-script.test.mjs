@@ -4,8 +4,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
-import { afterNext, fillText, holds, litTargets, parseTour, tourErrors, tourPosition, tourProgress } from "../app/tour/tour-script.ts";
-import { fileTour, parseTours, readTours } from "../app/tour/tour-progress.ts";
+import { afterNext, fillText, guideFor, holds, litTargets, parseTour, tourErrors, tourPosition, tourProgress } from "../app/tour/tour-script.ts";
+import { fileTour, parseTours, readTours, startTour, tourEntry } from "../app/tour/tour-progress.ts";
+import { TourRunner } from "../app/tour/tour-runner.ts";
 import { GUTTER, holePath, placeNote, targetSelector, unionBox } from "../app/tour/spotlight-geometry.ts";
 import { TOURS } from "../app/tour/tours.ts";
 import { recordSpec } from "../app/save-manifest.ts";
@@ -30,7 +31,8 @@ test("the JSON schema and the loader agree on what a tour and a step require", (
   const schema = read("tour.schema.json");
   assert.deepEqual([...schema.required].sort(), ["guide", "id", "outro", "steps", "summary", "surface", "title", "version"]);
   assert.deepEqual([...schema.definitions.step.required].sort(), ["advance", "id", "text", "title"]);
-  assert.deepEqual(Object.keys(schema.definitions.target.properties).sort(), ["card", "kind", "look", "tour", "when"]);
+  assert.deepEqual(Object.keys(schema.definitions.target.properties).sort(), ["card", "kind", "look", "tour", "value", "when"]);
+  assert.deepEqual(Object.keys(schema.definitions.guide.properties).sort(), ["art", "name", "outro", "say"]);
 });
 
 const minimal = (steps) => ({ id: "t", version: 1, surface: "mat", title: "T", summary: "S", guide: { name: "G" }, outro: "O", steps });
@@ -201,4 +203,67 @@ test("the scrim's cut-outs and the target selector", () => {
   assert.equal(holePath({ width: 100, height: 50 }, [{ left: 10, top: 5, width: 20, height: 10 }, { left: 25, top: 5, width: 20, height: 10 }]), "M0 0H100V50H0ZM10 5h35v10h-35Z", "overlapping holes merge, so neither is filled in again");
   assert.equal(targetSelector({ tour: "hand-card", card: "DDB-STA-CORE-004" }), '[data-tour~="hand-card"][data-tour-card="DDB-STA-CORE-004"]');
   assert.equal(targetSelector({ tour: "hand-card", kind: "attack" }), '[data-tour~="hand-card"][data-tour-kind="attack"]');
+  assert.equal(targetSelector({ tour: "forge-zone", value: "Low" }), '[data-tour~="forge-zone"][data-tour-value="Low"]', "a value narrows a hook to one choice");
+});
+
+// ---------- Guides who take turns, the Next label, and the run count ----------
+
+const memoryStore = () => { const data = new Map(); return { getItem: (key) => data.get(key) ?? null, setItem: (key, value) => data.set(key, value) }; };
+const cast = (steps) => ({ ...minimal(steps), guide: [{ name: "A", say: { hello: "A says hello to {who}." }, outro: "A signs off." }, { name: "B", art: "Bee" }, { name: "C" }] });
+
+test("several guides take turns, one per run, in the file's order; a guide's own words replace a step's text", () => {
+  const tour = parseTour(cast([step("hello"), step("bye", { nextLabel: "Finish" })]));
+  assert.deepEqual([1, 2, 3, 4, 7].map((run) => guideFor(tour, run).name), ["A", "B", "C", "A", "A"]);
+  assert.equal(guideFor(tour, 0).name, "A", "a tour never started reads as its first run");
+  assert.equal(guideFor(parseTour(minimal([step("x")])), 5).name, "G", "one guide guides every run");
+  const store = memoryStore();
+  assert.equal(startTour(tour, store), 1);
+  const first = new TourRunner(tour, store);
+  assert.equal(first.guide.name, "A");
+  const view = first.view({ who: "you" }, false);
+  assert.equal(view.step.text, "A says hello to you.");
+  assert.equal(view.step.nextLabel, "Next");
+  assert.equal(startTour(tour, store), 2, "Show me again counts a new run");
+  const second = new TourRunner(tour, store);
+  assert.equal(second.guide.name, "B");
+  assert.equal(second.view({}, false).step.text, "hello", "a guide without words for a step says the step's own text");
+  second.settle({}, false);
+  assert.equal(tourEntry(tour.id, store).runs, 2, "the run count survives every save of the step");
+  assert.equal(new TourRunner(tour, store).guide.name, "B", "a reload keeps the run's guide");
+});
+
+test("Next on the last step (or the last of its ending's branch) completes the tour; elsewhere an empty tail is the outro", () => {
+  const tour = parseTour(cast([step("hello"), step("end-a", { branch: "end", showIf: { fact: "a", is: true }, nextLabel: "Finish" }), step("end-b", { branch: "end", showIf: { fact: "a", is: false }, nextLabel: "Finish" })]));
+  const store = memoryStore();
+  startTour(tour, store);
+  const runner = new TourRunner(tour, store);
+  runner.settle({ a: true }, false);
+  runner.next({ a: true }, false);
+  assert.equal(runner.view({ a: true }, false).step.nextLabel, "Finish");
+  runner.next({ a: true }, false);
+  assert.equal(runner.outcome, "completed");
+  assert.equal(tourEntry(tour.id, store).status, "completed");
+  const tail = parseTour(cast([step("hello"), step("press", { advance: { when: { fact: "p", is: true } } })]));
+  const fresh = memoryStore();
+  startTour(tail, fresh);
+  const early = new TourRunner(tail, fresh);
+  early.next({ p: true }, false);
+  assert.equal(early.view({ p: true }, false).status, "outro", "the player already did the rest: the outro says so");
+  assert.equal(early.view({ p: true }, false).text, "A signs off.", "in the guide's own words");
+  startTour(tail, fresh);
+  assert.equal(new TourRunner(tail, fresh).view({ p: true }, false).status, "running");
+  const second = new TourRunner(tail, fresh);
+  second.next({ p: true }, false);
+  assert.equal(second.view({ p: true }, false).text, "O", "a guide with no outro of their own says the tour's");
+});
+
+test("guides, values and Next labels are checked like everything else in a tour file", () => {
+  const errors = tourErrors({ ...minimal([step("a"), step("b", { advance: { when: { fact: "x", is: 1 } }, nextLabel: "Go" })]), guide: [{ name: "A", say: { nope: "Hi" }, hat: 1 }, {}] });
+  assert.ok(errors.some((line) => line.includes('"nope" is not a step')));
+  assert.ok(errors.some((line) => line.includes('unknown field "hat"')));
+  assert.ok(errors.some((line) => line.includes("guide[1].name")));
+  assert.ok(errors.some((line) => line.includes("steps[1].nextLabel")), "a Next label belongs to an explain step");
+  assert.match(tourErrors({ ...minimal([step("a")]), guide: [] }).join(), /non-empty list of guides/);
+  assert.match(tourErrors(minimal([step("a", { target: { tour: "x", value: "" } })])).join(), /value/);
+  assert.deepEqual(parseTours(JSON.stringify({ a: { status: "in-progress", version: 1, runs: 3 }, b: { status: "skipped", version: 1, runs: -1 } })), { a: { status: "in-progress", version: 1, runs: 3 }, b: { status: "skipped", version: 1 } });
 });

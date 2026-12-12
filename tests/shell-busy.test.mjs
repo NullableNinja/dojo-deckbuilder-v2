@@ -66,6 +66,7 @@ test("a broken listener never stops the others", () => {
 test("overlays hold back toasts; a match or a tour does not", () => {
   assert.equal(isOverlayReason("match"), false);
   assert.equal(isOverlayReason("tour"), false);
+  assert.equal(isOverlayReason("forge"), false, "building a card is an activity: toasts still show");
   for (const reason of ["modal", "desk", "agent-card", "search", "sealed", "pack", "reveal"]) assert.equal(isOverlayReason(reason), true, reason);
   const match = holdShell("match");
   assert.equal(shellOverlayHeld(), false);
@@ -100,8 +101,10 @@ test("modal surfaces and live mats adopt the registry", () => {
     "app/pack-ceremony.tsx": "pack", "app/unlock-reveal.tsx": "reveal", "app/scene-reveal.tsx": "reveal", "app/ko-comic.tsx": "reveal",
     "app/face-off.tsx": "reveal", "app/series-celebration-host.tsx": "reveal", "app/detail-modal.tsx": "modal", "app/fight-log-dialog.tsx": "modal",
     "app/loadout-panel.tsx": "modal", "app/combo-offer-sheet.tsx": "modal", "app/story-runner.tsx": "modal", "app/personnel-page.tsx": "modal",
-    "app/card-inspector.tsx": "modal", "app/tour/spotlight-overlay.tsx": "tour",
+    "app/card-inspector.tsx": "modal", "app/tour/spotlight-overlay.tsx": "tour", "app/forge-builder.tsx": "forge",
   };
   for (const [path, reason] of Object.entries(holders)) assert.match(read(path), new RegExp(`useShellHold\\("${reason}"`), path);
+  assert.match(read("app/tour/spotlight-overlay.tsx"), /useShellHold\("tour", view\.status !== "ended"\)/, "a finished tour lets go");
+  assert.match(read("app/forge-how-to.tsx"), /<SpotlightTour /, "the Forge how-to tour is a spotlight tour, so it holds too");
   for (const path of ["app/quick-duel-table.tsx", "app/clash-table.tsx", "app/playtest.tsx"]) assert.match(read(path), /<ShellHold reason="match" \/>/, path);
 });

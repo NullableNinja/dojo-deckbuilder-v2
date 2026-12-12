@@ -77,18 +77,22 @@ function usePrefetchedThumbnails(member: CastMember) {
   }, [member]);
 }
 
-/** The Pose button for the selected character, and its sheet. `pose` null is the ready stance. */
-export function ForgePosePicker({ member, pose, retired, onPick }: { member: CastMember; pose: string | null; retired: boolean; onPick: (pose: string | null) => void }) {
+/**
+ * The Pose button for a character, and its sheet. `pose` null is the ready stance. `label` replaces the button's
+ * thumbnail and pose name with plain words ("Change pose") where the pose is already named beside it.
+ */
+export function ForgePosePicker({ member, pose, retired, onPick, label, tour }: { member: CastMember; pose: string | null; retired: boolean; onPick: (pose: string | null) => void; label?: string; tour?: string }) {
   const [open, setOpen] = useState(false);
   usePrefetchedThumbnails(member);
   const current = pose && !retired ? pose : DEFAULT_POSE;
   const shown = member.poses.find((entry) => entry.id === current) ?? member.poses[0];
   const pick = (id: string) => { setOpen(false); onPick(id === DEFAULT_POSE ? null : id); };
   return <>
-    <button type="button" className="button ghost forge-pose-button" aria-haspopup="dialog" onClick={() => setOpen(true)}>
-      {shown && <img src={shown.thumb} alt="" width={64} height={48} />}
-      <span><small>Pose{retired ? " · retired, showing the ready stance" : ""}</small>{shown?.name ?? "Ready stance"}</span>
-    </button>
+    {label ? <button type="button" className="button ghost" aria-haspopup="dialog" data-tour={tour} onClick={() => setOpen(true)}>{label}<span className="sr-only">: {member.name}, {shown?.name ?? "Ready stance"}</span></button>
+      : <button type="button" className="button ghost forge-pose-button" aria-haspopup="dialog" data-tour={tour} onClick={() => setOpen(true)}>
+        {shown && <img src={shown.thumb} alt="" width={64} height={48} />}
+        <span><small>Pose{retired ? " · retired, showing the ready stance" : ""}</small>{shown?.name ?? "Ready stance"}</span>
+      </button>}
     {open && <PoseSheet member={member} current={current} onPick={pick} onClose={() => setOpen(false)} />}
   </>;
 }

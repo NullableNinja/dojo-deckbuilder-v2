@@ -49,6 +49,7 @@
   .agent-card-quick b { font: 700 15px/1 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; }
   .agent-card-quick small { color: var(--pf-muted); font-size: 12px; }
   .agent-card-quick .is-sealed { border-style: dashed; background: var(--pf-surface); box-shadow: none; }
+  .agent-card-extras { display: grid; gap: 6px; }
   .agent-card-lighting { display: grid; gap: 6px; }
   .agent-card-lighting > span { font: 700 12px/1 var(--pf-label); letter-spacing: .12em; text-transform: uppercase; color: var(--pf-muted); }
   .agent-card-lighting [role="radiogroup"] { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 2px; border: 1.5px solid var(--pf-line-strong); border-radius: 6px; background: var(--pf-surface); }

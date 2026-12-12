@@ -1,20 +1,20 @@
-// The Card Forge's Binder page: every design kept on this device, without a limit. The Forge Five slots sit on top
+// The Card Forge's My cards screen (#forge/binder): every design kept on this device, without a limit. The Forge Five slots sit on top
 // (filled, empty, or waiting for a Clearance Level), then the designs, sorted and filtered, 48 at a time. A design is
 // opened by tapping its card, starred into the Forge Five with its ★ toggle, and removed with an Undo that waits in
 // the card's place in the grid; focus moves to the next card, and back to the card when it is undone. Under each card its record strip (app/forge-ledger.ts) opens its Performance Review. Binder tools export
-// and import the binder as a file. While the binder is empty it offers the templates.
+// and import the binder as a file. While the binder is empty it offers the page's ways to start (`empty`).
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { CardFace } from "./card-face";
 import { DetailModal } from "./detail-modal";
-import { BINDER_MATCH, costOf, faceFor, type ForgeDesign } from "./card-forge";
+import { BINDER_MATCH, costOf, faceFor } from "./card-forge";
 import { activeFive, arrangeBinder, BINDER_FILTERS, BINDER_SORTS, fiveEntries, GRID_CHUNK, serialLabel, type Binder, type BinderEntry, type BinderFilter, type BinderMeasures, type BinderSort, type Removal } from "./forge-binder";
 import { allEditions, earnedStamps, fieldStrip, type ForgeLedger } from "./forge-ledger";
 import { ForgePerformanceReview } from "./forge-review";
 import "./forge-stamps.css";
 import "./forge-record.css";
 import { nextSlotLine, slotsLine, type ForgeSlots } from "./forge-five";
-import { ForgeStarters } from "./forge-rules-panel";
 import { forgeReadiness } from "./forge-readiness";
+import { FiveMatches } from "./forge-words";
 
 type FiveSlotsProps = {
   binder: Binder;
@@ -29,7 +29,7 @@ export function ForgeFiveSlots({ binder, slots, onMove, onUnstar }: FiveSlotsPro
   const next = nextSlotLine(slots);
   return <section className="forge-five" aria-labelledby="forge-five-title">
     <h3 id="forge-five-title"><span aria-hidden="true">★ </span>Your Forge Five <small>{slotsLine(five.length, slots)}{next ? ` · ${next}` : ""}</small></h3>
-    <p className="forge-hint">Starred cards join the Market in your own matches: Quick Duel, career matches, Story Mode chapters and the Corporate Ladder (not Story Mode runs yet). Either side may buy them at the Forge's price, and those matches pay as usual. More slots open as your Clearance Level rises.</p>
+    <FiveMatches />
     <ol className="forge-five-slots">
       {slots.levels.map((level, index) => {
         const entry = five[index];
@@ -69,7 +69,8 @@ type BinderPanelProps = {
   onToggleFive: (entry: BinderEntry) => void;
   onMoveFive: (uid: string, step: -1 | 1) => void;
   onPlay: () => void;
-  onStart: (design: ForgeDesign, label: string) => void;
+  /** What an empty binder offers instead of the grid: the ways to make a first card. */
+  empty: ReactNode;
   onExport: () => void;
   onImport: (file: File) => void;
 };
@@ -111,7 +112,7 @@ function BinderCard({ entry, open, inFive, pictures, ledger, onOpen, onToggleFiv
   const field = allEditions(ledger, entry.uid);
   const stamps = earnedStamps(field);
   return <li className={open ? "is-open" : ""}>
-    <button type="button" className="forge-binder-card" data-uid={entry.uid} onClick={() => onOpen(entry)} aria-label={`Open ${name}, ${serialLabel(entry.serial)}`}><CardFace card={faceFor(entry.design, pictures)} finish={entry.design.foil ? "foil" : "plain"} size="sm" /></button>
+    <button type="button" className="forge-binder-card" data-uid={entry.uid} onClick={() => onOpen(entry)} aria-label={`${name}, ${serialLabel(entry.serial)}: open`}><CardFace card={faceFor(entry.design, pictures)} finish={entry.design.foil ? "foil" : "plain"} size="sm" /></button>
     <span className="forge-serial" aria-hidden="true">{serialLabel(entry.serial)}</span>
     <BinderCardNotes entry={entry} inFive={inFive} />
     {stamps.length > 0 && <span className="forge-binder-stamps">{stamps.slice(-2).map((stamp) => <span key={stamp.id} className="forge-pride-stamp" data-ink={stamp.ink}>{stamp.label}</span>)}</span>}
@@ -124,7 +125,7 @@ function BinderCard({ entry, open, inFive, pictures, ledger, onOpen, onToggleFiv
 }
 
 export function ForgeBinderPanel(props: BinderPanelProps) {
-  const { binder, slots, openUid, pictures, ledger, removal, focus, onFocused, storedBytes, onOpen, onRemove, onUndo, onToggleFive, onMoveFive, onPlay, onStart, onExport, onImport } = props;
+  const { binder, slots, openUid, pictures, ledger, removal, focus, onFocused, storedBytes, onOpen, onRemove, onUndo, onToggleFive, onMoveFive, onPlay, empty, onExport, onImport } = props;
   const [sort, setSort] = useState<BinderSort>("newest");
   const [filter, setFilter] = useState<BinderFilter>("all");
   const [shown, setShown] = useState(GRID_CHUNK);
@@ -172,13 +173,10 @@ export function ForgeBinderPanel(props: BinderPanelProps) {
   const cards: ReactNode[] = designs.slice(0, shown).map((entry) => <BinderCard key={entry.uid} entry={entry} open={entry.uid === openUid} inFive={starred.has(entry.uid)} pictures={pictures} ledger={ledger} onOpen={onOpen} onToggleFive={onToggleFive} onRemove={remove} onReview={setReviewing} />);
   if (undoHere >= 0) cards.splice(undoHere, 0, undoStrip("li"));
   return <section ref={sectionRef} className="forge-binder" aria-labelledby="forge-binder-title">
-    <h2 id="forge-binder-title" ref={headingRef} tabIndex={-1}>My binder <small>{count === 1 ? "1 design" : `${count} designs`}</small></h2>
+    <h1 id="forge-binder-title" ref={headingRef} tabIndex={-1}>My cards <small>{count === 1 ? "1 card" : `${count} cards`}</small></h1>
     {undoHere < 0 && undoStrip("p")}
     <ForgeFiveSlots binder={binder} slots={slots} onMove={onMoveFive} onUnstar={onToggleFive} />
-    {count === 0 ? <div className="forge-binder-empty">
-      <p className="forge-hint">Your binder is empty. Start from a template or a surprise, then Save: a playable card in two taps.</p>
-      <ForgeStarters onStart={onStart} />
-    </div> : <>
+    {count === 0 ? <div className="forge-binder-empty">{empty}</div> : <>
       <div className="forge-binder-bar">
         <div className="forge-chips" role="group" aria-label="Show">
           {BINDER_FILTERS.map((option) => <button type="button" key={option.id} aria-pressed={filter === option.id} onClick={() => { setFilter(option.id); setShown(GRID_CHUNK); }}>{option.label}</button>)}

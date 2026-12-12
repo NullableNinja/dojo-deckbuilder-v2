@@ -66,7 +66,7 @@ const calm = (now) => ({ holds: [], domModal: false, typing: false, hidden: fals
 
 test("every blocker in the plan holds it", () => {
   assert.equal(reminderBlocker(calm(10_000)), null);
-  for (const reason of ["match", "tour", "pack", "modal", "desk", "agent-card", "search", "sealed", "reveal"]) assert.equal(reminderBlocker({ ...calm(10_000), holds: [reason] }), reason);
+  for (const reason of ["match", "tour", "forge", "pack", "modal", "desk", "agent-card", "search", "sealed", "reveal"]) assert.equal(reminderBlocker({ ...calm(10_000), holds: [reason] }), reason);
   assert.equal(reminderBlocker({ ...calm(10_000), domModal: true }), "modal", "the DOM safety net");
   assert.equal(reminderBlocker({ ...calm(10_000), typing: true }), "typing");
   assert.equal(reminderBlocker({ ...calm(10_000), lastInputAt: 9_000 }), "input", "a tap in the last 2.5 seconds");

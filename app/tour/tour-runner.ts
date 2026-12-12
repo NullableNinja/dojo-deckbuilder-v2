@@ -1,7 +1,7 @@
 // One run of a spotlight tour (docs/spotlight-tutorial-plan.md §3.3): where it stands, what Next, Pause, Resume and Skip
 // do, and what is saved. Framework-free, so Node tests drive it with real match facts; app/tour/use-tour.ts wraps it
 // for React. Saved progress goes through app/tour/tour-progress.ts and is written only when it changes.
-import { afterNext, fillText, isDoStep, litTargets, stepIndex, tourPosition, tourProgress, type Facts, type Tour, type TourStep, type TourTarget } from "./tour-script.ts";
+import { afterNext, fillText, guideFor, isDoStep, litTargets, stepIndex, tourPosition, tourProgress, type Facts, type Tour, type TourGuide, type TourStep, type TourTarget } from "./tour-script.ts";
 import { fileTour, tourEntry, type TourStatus } from "./tour-progress.ts";
 import type { StorageBackend } from "../save-store.ts";
 
@@ -16,6 +16,8 @@ export type StepView = {
   /** The action in one line, for a note folded to a strip; null when the step has none. */
   brief: string | null;
   kind: "do" | "explain";
+  /** The Next button's words on an explain step. */
+  nextLabel: string;
   targets: TourTarget[];
   number: number;
   total: number;
@@ -29,6 +31,8 @@ export class TourRunner {
   status: RunStatus;
   index: number;
   readonly tour: Tour;
+  /** This run's guide: the tour's guides take turns, one per run (guideFor). */
+  readonly guide: TourGuide;
   private readonly store: Store | undefined;
   private reached: string[] = [];
   private ending: TourStatus | null = null;
@@ -40,14 +44,17 @@ export class TourRunner {
     const entry = tourEntry(tour.id, store);
     this.status = entry?.status === "in-progress" ? "running" : "ended";
     this.index = stepIndex(tour, entry?.step);
+    this.guide = guideFor(tour, entry?.runs ?? 1);
   }
+
+  private get outro() { return this.guide.outro ?? this.tour.outro; }
 
   /** The step that applies now (catching up past steps the player already did), without changing anything. */
   view(facts: Facts, done: boolean): TourView {
     if (this.status === "ended") return { status: "ended" };
-    if (this.status === "outro") return { status: "outro", text: this.tour.outro };
+    if (this.status === "outro") return { status: "outro", text: this.outro };
     const position = done ? null : tourPosition(this.tour, facts, this.index);
-    if (!position) return this.status === "paused" ? { status: "paused", step: null } : done ? { status: "ended" } : { status: "outro", text: this.tour.outro };
+    if (!position) return this.status === "paused" ? { status: "paused", step: null } : done ? { status: "ended" } : { status: "outro", text: this.outro };
     const step = this.stepView(position.step, position.index, facts, position.waiting);
     return this.status === "paused" ? { status: "paused", step } : { status: "running", step };
   }
@@ -68,12 +75,22 @@ export class TourRunner {
     return moved;
   }
 
-  /** Next, on an explain step. */
+  /**
+   * Next, on an explain step. On the tour's last step (or the last of its ending's branch, the Forge's "Finish") it
+   * completes the tour; elsewhere, with no step left, the outro says so.
+   */
   next(facts: Facts, done: boolean) {
     if (this.status !== "running") return;
     const position = afterNext(this.tour, facts, this.index);
+    if (!position && this.atLastStep()) { this.end("completed"); return; }
     this.index = position ? position.index : this.tour.steps.length;
     this.settle(facts, done);
+  }
+
+  /** Whether every step after this one is another way of ending (the same branch), so this step closes the tour. */
+  private atLastStep() {
+    const current = this.tour.steps[this.index];
+    return this.tour.steps.slice(this.index + 1).every((step) => Boolean(current?.branch) && step.branch === current.branch);
   }
 
   /** Escape or Pause: the page is the player's again until they resume. Nothing is lost. */
@@ -101,7 +118,7 @@ export class TourRunner {
     const reached = this.reached.includes(step.id) ? this.reached : [...this.reached, step.id];
     const { number, total } = tourProgress(this.tour, reached, index);
     return {
-      id: step.id, title: step.title, text: fillText(step.text, facts), brief: step.brief ? fillText(step.brief, facts) : null, kind: isDoStep(step) ? "do" : "explain", targets: litTargets(step, facts),
+      id: step.id, title: step.title, text: fillText(this.guide.say?.[step.id] ?? step.text, facts), nextLabel: step.nextLabel ?? "Next", brief: step.brief ? fillText(step.brief, facts) : null, kind: isDoStep(step) ? "do" : "explain", targets: litTargets(step, facts),
       number, total, waiting: waiting ? fillText(step.waitText ?? "", facts) : null,
     };
   }
