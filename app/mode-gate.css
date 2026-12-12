@@ -1,4 +1,4 @@
-/* A locked mode's page and the small level seal (app/mode-gate.tsx). Paper card, brass "Sealed" stamp, ember action.
+/* A closed mode's page, for direct links only (app/mode-gate.tsx). Paper card, brass "Early" stamp, ember action.
    Tokens only, so light and dark both hold; the stamp does not move under reduced motion. */
 @layer components {
   .mode-gate { display: grid; place-items: start center; padding-block: clamp(20px, 5vw, 48px) 72px; }
@@ -9,16 +9,6 @@
   .mode-gate-pitch { margin: 0; font-size: clamp(16px, 4vw, 19px); line-height: 1.45; }
   .mode-gate-where { margin: 0; color: var(--pf-ink-soft); }
   .mode-gate-stamp { position: absolute; top: clamp(14px, 4vw, 28px); right: clamp(12px, 4vw, 26px); padding: 4px 10px; border: 3px double var(--pf-brass-text); border-radius: 4px; color: var(--pf-brass-text); font: 400 18px/1 var(--pf-display); letter-spacing: .08em; text-transform: uppercase; transform: rotate(8deg); }
-  .mode-gate-also { display: grid; gap: 4px; padding: 10px 12px; border: 1px dashed var(--pf-line-strong); border-radius: 4px; background: var(--pf-surface); }
-  .mode-gate-also b { font: 800 12px/1.2 var(--pf-label); letter-spacing: .08em; text-transform: uppercase; }
-  .mode-gate-also ul { margin: 0; padding-left: 18px; }
   .mode-gate-actions { display: flex; flex-wrap: wrap; gap: 8px; }
   .mode-gate-actions .button { min-height: 44px; }
-
-  /* The seal on a locked item in menus, Home and Play: brass on paper, readable in both themes. */
-  .mode-seal { display: inline-flex; align-items: center; gap: 3px; margin-inline-start: 6px; padding: 1px 6px; border: 1px solid var(--pf-brass-text); border-radius: 999px; color: var(--pf-brass-text); background: var(--pf-surface); font: 800 11px/1.4 var(--pf-label); letter-spacing: .04em; white-space: nowrap; vertical-align: middle; }
-  .mode-seal::before { content: ""; width: 7px; height: 8px; border: 1.5px solid currentColor; border-top-width: 3px; border-radius: 2px 2px 1px 1px; }
-  .mode-seal.is-compact { margin: 0; padding: 0 5px; font-size: 10px; }
-  .is-mode-locked { opacity: .78; }
-  .is-mode-locked:hover, .is-mode-locked:focus-visible { opacity: 1; }
 }

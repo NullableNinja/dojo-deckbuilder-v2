@@ -1,25 +1,17 @@
 // The level-up, amped (owner, Dec 11: "amp up the rewards at level time"): after the payroll slip files, a new
 // Clearance Level gets its own moment. A brass seal is stamped with the level, party poppers fire, and the level's
-// rewards are laid out by what matters most: modes opened (each with an "Open it" button), fighters, Forge slots and
-// Gold Stars, then tickets, Foil Sheets and keepsakes. Fighters are then unmasked one by one (app/unlock-reveal.tsx).
+// rewards are laid out by what matters most: a sealed envelope for any mode it opened (the mode itself stays a
+// surprise for the unlock reveal on Home, app/mode-reveal.tsx), fighters, Forge slots and Gold Stars, then tickets,
+// Foil Sheets and keepsakes. Fighters are then unmasked one by one (app/unlock-reveal.tsx).
 // Reduced motion: no stamp slam, no confetti, the same content at once. Presentation only.
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import type { Reward } from "./career";
-import { modeName, rewardLabel } from "./career-labels";
+import { rewardLabel } from "./career-labels";
 import { cardMotionDisabled } from "./card-motion";
-import { modeById } from "./mode-unlocks";
 import { PaperConfetti } from "./paper-confetti";
 import { playFoley } from "./paper-foley";
-import { navigate, type SiteRoute } from "./routing";
 import "./level-up-ceremony.css";
-
-/** Where "Open it" goes for a newly opened mode: its own page, or Play for a format such as Boss Blitz. */
-function modeRoute(id: string): SiteRoute {
-  const page = modeById(id)?.pages[0];
-  if (page === "campaigns") return { page: "campaigns", story: {} };
-  return { page: (page ?? "playtest") as Exclude<SiteRoute["page"], "campaigns"> } as SiteRoute;
-}
 
 /** Tab and Shift+Tab cycle through the sheet's buttons, so focus never slips behind the celebration. */
 function keepFocusInside(container: HTMLElement | null, event: KeyboardEvent) {
@@ -50,20 +42,16 @@ export function LevelUpCeremony({ level, rewards, motion, onDone }: { level: num
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
-  const open = (id: string) => { onDone(); navigate(modeRoute(id)); };
   return createPortal(<div className={`level-up${still ? " is-still" : ""}`} role="dialog" aria-modal="true" aria-labelledby="level-up-title" onClick={(event) => { if (event.target === event.currentTarget) onDone(); }}>
     {!still && <PaperConfetti seed={level * 97} count={70} mode="poppers" gold />}
     <section ref={paperRef} className="level-up-paper">
       <span className="level-up-seal" aria-hidden="true"><small>Clearance</small><b>{level}</b><small>Level</small></span>
       <span className="eyebrow">Promoted · new file cleared</span>
       <h2 id="level-up-title">Clearance Level {level}</h2>
-      {modes.length > 0 && <ul className="level-up-modes" aria-label="Modes opened">{modes.map((reward) => <li key={reward.mode}>
-        <span><b>{modeName(reward.mode)}</b><small>{modeById(reward.mode!)?.pitch}</small></span>
-        <button type="button" className="button primary" onClick={() => open(reward.mode!)}>Open it <span aria-hidden="true">→</span></button>
-      </li>)}</ul>}
+      {modes.length > 0 && <p className="level-up-surprise"><b>{modes.length === 1 ? "Something new just opened." : `${modes.length} new things just opened.`}</b><small>It's waiting for you on Home.</small></p>}
       {big.length > 0 && <ul className="level-up-big">{big.map((reward, index) => <li key={index} className={`is-${reward.kind}`}>{rewardLabel(reward)}</li>)}</ul>}
       {rest.length > 0 && <ul className="level-up-rest">{rest.map((reward, index) => <li key={index}>{rewardLabel(reward)}</li>)}</ul>}
-      <button type="button" ref={doneRef} className={`button ${modes.length ? "ghost" : "primary"} level-up-done`} onClick={onDone}>File it <span aria-hidden="true">→</span></button>
+      <button type="button" ref={doneRef} className="button primary level-up-done" onClick={onDone}>File it <span aria-hidden="true">→</span></button>
     </section>
   </div>, document.body);
 }

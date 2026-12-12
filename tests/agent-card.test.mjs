@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { CARD_VARIANT, LIGHTING_CHOICES, accountStrip, nextUnlockLine, packsButton, photoStamp } from "../app/agent-card-model.ts";
+import { CARD_VARIANT, LIGHTING_CHOICES, accountStrip, meritLine, packsButton, photoStamp } from "../app/agent-card-model.ts";
 
 test("the stamp on the photo says the account state at a glance", () => {
   assert.deepEqual(photoStamp("local", "off"), { word: "Saved here", kind: "local" });
@@ -23,11 +23,12 @@ test("the account strip leads to sign-in when signed out, to the account when on
   assert.equal(accountStrip("framed", "signed-out", null).goesTo, null, "no account buttons inside a frame");
 });
 
-test("the next unlock, Packs and Lighting read honestly", () => {
-  assert.equal(nextUnlockLine({ level: 15, names: ["Quarterly Review"] }), "Lv 15 opens Quarterly Review");
-  assert.equal(nextUnlockLine(null), "Every mode is open");
-  assert.deepEqual(packsButton(1, 2), { label: "Packs", note: "Opens Lv 2", sealedAt: 2 });
-  assert.deepEqual(packsButton(3, null), { label: "Packs", note: "3 ready", sealedAt: null });
+test("the Merit line, Packs and Lighting read honestly, and no closed mode is named or shown", () => {
+  assert.equal(meritLine(1250, 8), "1,250 Merit to Level 8");
+  assert.equal(meritLine(null, null), "Top clearance");
+  assert.equal(packsButton(1, false), null, "no Packs button at all while the Collection is closed");
+  assert.deepEqual(packsButton(3, true), { label: "Packs", note: "3 ready" });
+  assert.deepEqual(packsButton(0, true), { label: "Packs", note: "None waiting" });
   assert.deepEqual(LIGHTING_CHOICES.map((choice) => choice.id), ["system", "light", "dark"], "Device keeps following the device");
 });
 
