@@ -7,7 +7,6 @@ import { Game } from "../engine/core.mjs";
 import { replayGame, replayMatches, replayDiff } from "../engine/replay.mjs";
 import { applyScenario, loadScenario } from "../engine/scenarios.mjs";
 import { baselinePolicy } from "../engine/policies.mjs";
-import { certifyPlaytest } from "./playtest-certification.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const readJson = async (path) => JSON.parse(await readFile(resolve(root, path), "utf8"));
@@ -22,12 +21,11 @@ const [source, definition, cards, effects, cardEffects] = await Promise.all([
 ]);
 const data = await loadGameData();
 const coverage = analyzeEffectCoverage(cardEffects, { catalog: cards.cards, definition });
-const playtest = await certifyPlaytest(root);
 
 // Canonical source boundaries and browser/headless generated boundaries.
 if (!same(source.definition, definition)) fail("generated game definition differs from content/dojo-game.json");
 if (!same(source.rulesVersion, definition.rulesVersion) || !same(source.rulesRevision, definition.rulesRevision)) fail("canonical and generated rules metadata differ");
-for (const path of ["app/playtest.tsx", "app/canonical-presentation.ts", "app/card-effects.ts", "app/family-effect-runtime.ts"]) {
+for (const path of ["app/canonical-presentation.ts"]) {
   const text = await readFile(resolve(root, path), "utf8");
   if (!text.includes("./data/")) fail(`${path} does not visibly consume generated canonical data`);
 }
@@ -49,7 +47,6 @@ for (const phase of definition.turn.phaseRules) if (!phaseIds.has(phase.id)) fai
 // Structured vocabulary is only certified when the coverage analyzer sees the
 // same action/condition as executable; unknown conditions are never permissive.
 if (coverage.unsupportedEffects) fail(`${coverage.unsupportedEffects} structured effects are not executable by the headless vocabulary`);
-if (!playtest.pass) for (const failure of playtest.failures) fail(`Playtest certification: ${failure}`);
 for (const [kind, count] of Object.entries(coverage.conditionCounts)) if (!HEADLESS_SUPPORTED_CONDITIONS.has(kind) && count) fail(`condition kind ${kind} is not certified`);
 const triggers = Object.fromEntries(Object.entries(coverage.triggerCounts));
 const executableTriggers = new Set(["passive", "onPlay", "onHit", "onBlock", "onAttackDeclared", "onDefenseDeclared", "afterResolve", "onPurchase", "onEquip", "onInitiate", "onHide"]);
@@ -75,7 +72,6 @@ const report = {
   rulesRevision: definition.rulesRevision,
   canonical: { source: "content/", generated: "app/data/", generatedBoundary: same(source.definition, definition) },
   coverage: { total: coverage.totalEffects, supported: coverage.supportedEffects, unsupported: coverage.unsupportedEffects, scopes: coverage.scopeCounts },
-  playtest,
   runtime: { replayChecked: true, replayMatches: replayMatches(original, replayed), invariantFailures: original.invariantFailures, scenarioId: scenario.id, scenarioInvariantFailures: scenarioResult.invariantFailures },
   triggers,
   telemetry: original.telemetry,

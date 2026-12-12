@@ -20,7 +20,7 @@ import { HitFeedback, type Impact } from "./hit-feedback";
 import { FighterSprite, useFighterPose, type LivePose } from "./fighter-sprite";
 import type { PoseId } from "./fighter-sprites";
 import { BEAT_GAP_MS, beatLength } from "./pose-sequence.ts";
-import { comboRequirementText } from "./combo-engine.ts";
+import { comboRequirementText } from "./combo-requirement-text.ts";
 import { beltRequirements, beltRoad, promotionThisTurn, stripeStatus, type BeltRequirements, type BeltStop, type StripeStatus } from "./belt-progress.ts";
 import { arenaCardDecor, arenaMomentsFor, type ArenaSeatState } from "./arena-card-fx";
 import { statusTakesOverAttack, statusVfx, type StatusVfx } from "./status-cues";

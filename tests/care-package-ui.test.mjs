@@ -6,7 +6,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { CARE_PACKAGE, CARE_PACKAGE_USED, assistsAllowed, carePackageOf, carePackageOn, carePackageUsed, countsAsClean, loanedInstanceIds, withAllowedAssists } from "../app/care-package.ts";
-import { QUICK_DUEL_HOUSE_RULES, classicMatHouseRules, houseRulesForEdition, sanitizeQuickDuelHouseRuleIds } from "../app/playtest-house-rules.ts";
+import { QUICK_DUEL_HOUSE_RULES, houseRulesForEdition, sanitizeQuickDuelHouseRuleIds } from "../app/playtest-house-rules.ts";
 import { EngineSession } from "../app/engine-session.ts";
 import { withEdition } from "../app/editions.ts";
 import { MATCH_EVENTS, eventIsShared } from "../app/match-events.ts";
@@ -54,8 +54,8 @@ test("Play setup offers the Care Package as an assist switch right after Durabil
   assert.equal(rule.editions, undefined);
   assert.deepEqual(sanitizeQuickDuelHouseRuleIds([CARE_PACKAGE]), [CARE_PACKAGE], "remembered on the device like the other switches");
   for (const edition of ["first-printing", "second-printing"]) assert.deepEqual(houseRulesForEdition([CARE_PACKAGE], edition), [CARE_PACKAGE], edition);
-  assert.deepEqual(classicMatHouseRules(["fast-belts", CARE_PACKAGE]), ["fast-belts"], "the retiring classic mat does not run it, so it never claims to");
   const playtest = readFileSync(new URL("../app/playtest.tsx", import.meta.url), "utf8");
+  assert.doesNotMatch(playtest, /classicMat|classicSkips/, "no classic mat is left to skip it (cut-over M12)");
   assert.match(playtest, /rule\.assist \? "Assist"/, "the switch carries an Assist tag");
 });
 
