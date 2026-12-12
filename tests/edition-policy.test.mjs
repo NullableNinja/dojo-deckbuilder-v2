@@ -22,7 +22,7 @@ test("the switch is off today, and it is the only switch: the policy names the m
   assert.equal(EDITION_POLICY.secondPrintingPlayable, false);
   assert.equal(EDITION_POLICY.mainEdition, "second-printing");
   assert.equal(EDITION_POLICY.libraryEdition, "second-printing");
-  assert.deepEqual(EDITION_POLICY.secondPrintingModes, ["quick-duel", "dojo-drama"]);
+  assert.deepEqual(EDITION_POLICY.secondPrintingModes, ["quick-duel", "dojo-drama", "tag-team", "standard-clash"]);
   for (const activity of ACTIVITIES) assert.ok(["player", "main", "first-printing"].includes(EDITION_POLICY.activities[activity].rule), activity);
 });
 
@@ -45,7 +45,8 @@ test("switch off, preview on: only a player who picks the Second Printing gets i
     const expected = rule === "player" ? editionForMode("second-printing", "quick-duel", preview) : "first-printing";
     assert.equal(editionFor(activity, picksSecond, preview), expected, `${activity} (${rule})`);
   }
-  assert.equal(editionFor("play", picksSecond, preview, "tag-team"), "first-printing", "a mode the Second Printing engine does not run stays on the First Printing");
+  assert.equal(editionFor("play", picksSecond, preview, "tag-team"), "second-printing", "Tag Team runs on the Second Printing engine (M9)");
+  assert.equal(editionFor("play", picksSecond, preview, "dojo-war"), "first-printing", "a mode the Second Printing engine does not run stays on the First Printing");
   assert.equal(defaultMatchEdition(preview), "first-printing");
   assert.equal(printingLock("second-printing", newcomer, preview), null, "the preview can be picked");
   assert.equal(printingLock("first-printing", newcomer, preview), null, "the First Printing stays free");
@@ -73,11 +74,14 @@ test("switch on: the First Printing is the player's only after Clearance Level 5
   assert.equal(playerEdition({ pick: "nonsense", firstPrintingCleared: true }, ON), "second-printing");
 });
 
-test("a mode the Second Printing engine does not run, or that still waits, deals the First Printing (the module preview is retired)", () => {
+test("a mode the Second Printing engine does not run, the policy does not list, or that still waits, deals the First Printing (the module preview is retired)", () => {
+  const unlisted = { ...ON, secondPrintingModes: ["quick-duel", "dojo-drama"] };
   for (const mode of ["tag-team", "standard-clash"]) {
-    assert.equal(editionFor("play", newcomer, ON, mode), "first-printing", mode);
-    assert.equal(editionForMode("second-printing", mode, ON), "first-printing", mode);
+    assert.equal(editionFor("play", newcomer, ON, mode), "second-printing", `${mode} runs (M9)`);
+    assert.equal(editionFor("play", newcomer, unlisted, mode), "first-printing", `${mode} unlisted`);
+    assert.equal(editionForMode("second-printing", mode, unlisted), "first-printing", mode);
   }
+  assert.equal(editionForMode("second-printing", "dojo-war", { ...ON, secondPrintingModes: [...ON.secondPrintingModes, "dojo-war"] }), "first-printing", "listed, but no engine plays it");
   const waiting = { ...ON, secondPrintingWaits: { "dojo-drama": ["a Boss piece that does not run"] } };
   assert.equal(editionFor("case", newcomer, waiting, "dojo-drama"), "first-printing", "Case Files are Boss Fights, and wait for the ladder");
   assert.equal(editionFor("case", newcomer, { ...ON, secondPrintingWaits: { "dojo-drama": [] } }, "dojo-drama"), "second-printing");

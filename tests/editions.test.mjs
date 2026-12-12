@@ -26,10 +26,10 @@ test("no edition switches on a v1.7 module: First Printing is canonical, Second 
   assert.equal(withEdition(base, "second-printing").tempo, true, "other table options are kept");
 });
 
-test("a Second Printing table in a mode its engine does not run plays the canonical First Printing, labelled so", () => {
-  const roster = (table) => ({ mode: "tag-team", seed: 9, fighters: ["DDB-CHR-CORE-001", "DDB-CHR-CORE-006"], rosters: [["DDB-CHR-CORE-001", "DDB-CHR-CORE-002", "DDB-CHR-CORE-003"], ["DDB-CHR-CORE-006", "DDB-CHR-CORE-007", "DDB-CHR-CORE-008"]], humanSeats: [], rulesVersion: "test", table, difficulty: "certified" });
+test("a Second Printing table the engine does not run (the Test Arena variant) plays the canonical First Printing, labelled so", () => {
+  const arena = (table) => ({ mode: "quick-duel", variant: "arena", seed: 9, fighters: ["DDB-CHR-CORE-001", "DDB-CHR-CORE-006"], humanSeats: [], rulesVersion: "test", table, difficulty: "certified" });
   const play = (table) => {
-    const session = new EngineSession(roster(table));
+    const session = new EngineSession(arena(table));
     for (let step = 0; step < 60 && session.game.winner === null; step += 1) session.stepBots(50);
     return { edition: session.setup.edition, log: JSON.stringify(session.game.events.map((event) => [event.type, event.damage ?? null])) };
   };
@@ -37,6 +37,17 @@ test("a Second Printing table in a mode its engine does not run plays the canoni
   const first = play(withEdition(base, "first-printing"));
   assert.equal(second.edition, "first-printing");
   assert.equal(second.log, first.log, "no modules ride along with the Second Printing label");
+});
+
+test("a Second Printing table in Tag Team or Free-for-All plays the Second Printing engine, labelled so (cut-over M9)", () => {
+  const tag = { mode: "tag-team", seed: 9, fighters: ["DDB-CHR-CORE-001", "DDB-CHR-CORE-006"], rosters: [["DDB-CHR-CORE-001", "DDB-CHR-CORE-002", "DDB-CHR-CORE-003"], ["DDB-CHR-CORE-006", "DDB-CHR-CORE-007", "DDB-CHR-CORE-008"]], humanSeats: [], rulesVersion: "test", table: withEdition(base, "second-printing"), difficulty: "certified" };
+  const brawl = { mode: "standard-clash", seed: 9, fighters: ["DDB-CHR-CORE-001", "DDB-CHR-CORE-006", "DDB-CHR-CORE-010", "DDB-CHR-CORE-012", "DDB-CHR-CORE-014", "DDB-CHR-CORE-016"], humanSeats: [], rulesVersion: "test", table: withEdition(base, "second-printing"), difficulty: "certified" };
+  for (const setup of [tag, brawl]) {
+    const session = new EngineSession(setup);
+    assert.equal(session.setup.edition, "second-printing", setup.mode);
+    assert.equal(session.game.constructor.name, "SecondPrintingGame", setup.mode);
+    assert.equal(session.game.players.length, setup.fighters.length);
+  }
 });
 
 test("an older module-preview save (full v1.7 module set on its table) still replays exactly, and keeps its label", () => {
@@ -64,7 +75,8 @@ test("every session is stamped with its edition, and an unlabelled older save is
   assert.equal(editionOf({ table: { experiments: { modules: ["status-effects"] } } }), "first-printing");
   assert.equal(editionOf({ table: withEdition(base, "second-printing") }), "second-printing");
   assert.equal(editionOf({ table: { experiments: { modules: [...STANDARD_EXPERIMENTS.modules] } } }), "second-printing", "an older module-preview save");
-  assert.equal(editionOf({ mode: "tag-team", table: withEdition(base, "second-printing") }), "first-printing", "the pack only plays Quick Duel");
+  assert.equal(editionOf({ mode: "tag-team", table: withEdition(base, "second-printing") }), "second-printing", "the pack plays Tag Team");
+  assert.equal(editionOf({ mode: "quick-duel", variant: "arena", table: withEdition(base, "second-printing") }), "first-printing", "the Test Arena never plays the pack");
   assert.equal(editionOf({ table: {} }), "first-printing");
   assert.equal(editionOf({ edition: "nonsense", table: {} }), "first-printing");
 });

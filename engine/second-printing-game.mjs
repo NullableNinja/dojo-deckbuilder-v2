@@ -74,6 +74,8 @@ const EQUIPMENT_KINDS = ["Weapon", "Gear", "Armor"];
 /** An Equipment card, of `type` when given (its printed design type or subtype). */
 const isEquipmentOf = (card, type) => (type ? [type] : EQUIPMENT_KINDS).some((kind) => card?.designType === kind || card?.subtype === kind);
 const clone = (value) => structuredClone(value);
+/** The piles an eliminated player's cards leave the game from (engine/core.mjs processKnockouts). */
+const ELIMINATED_ZONES = Object.freeze(["hand", "deck", "discard", "played"]);
 
 /** The engine's card for a Second Printing card: printed values only; equipment bonuses come from the program. */
 function engineCard(card) {
@@ -249,6 +251,75 @@ export class SecondPrintingGame extends Game {
   /** Second Printing state, created on first use (the base constructor calls overridden methods before ours runs). */
   sp() {
     return this._sp ??= { ledger: createStatusLedger(this.players?.length ?? 2), usage: {}, precommit: {}, action: 0, used: {}, items: {}, attack: null, strikeCap: Infinity, restrictions: [], finite: [], reserved: [], escrow: [], played: {}, hitSinceHide: {}, blockedSinceHide: {}, turnBound: {}, declaredHand: {}, cleansed: {}, discounts: [], blockedAttacks: {}, whollyBlocked: {}, blockingDefenses: {}, playBonus: {}, deferred: [], guardStamps: [], riders: [], kataBonus: {}, strikeMods: {}, weaponSuppressions: [], known: {}, momentum: {}, offers: {}, breakthrough: { seen: {}, queue: [], turn: {} }, comboCycleUsed: {}, comboAttacks: {}, sceneAttacks: {}, yellDraws: {}, yellStrikes: {} };
+  }
+
+  // ---------- Seats, targets and rosters (Tag Team, Free-for-All) ----------
+  // Seats, teams, turn order, legal targets, the opposing-fighter list and the mode's victory are the shared engine's
+  // (engine/core.mjs), read from the mode's data in content/dojo-game.json. What the Second Printing adds is below.
+
+  /**
+   * Whether statuses belong to the fighter, not the seat (the mode's `roster.statusesStayWithFighter`): a tagged-out
+   * fighter takes its statuses to the bench and brings them back, a benched fighter's statuses neither tick nor expire,
+   * and a knocked-out fighter's statuses leave play with it. Boss fights keep the seat's statuses until that mode opts in.
+   */
+  get statusesStayWithFighter() { return this.mode.roster?.statusesStayWithFighter === true; }
+
+  swapActive(player, index) {
+    if (this.statusesStayWithFighter && player.roster) this.swapFighterStatuses(player, index);
+    super.swapActive(player, index);
+  }
+
+  /** Move the seat's status tokens to the fighter leaving (unless knocked out) and load the incoming fighter's. */
+  swapFighterStatuses(player, incoming) {
+    const seat = this.sp().ledger.seats[player.id];
+    const benched = this.sp().benchedStatuses ??= {};
+    const key = (index) => `${player.id}:${index}`;
+    if (!player.roster[player.activeIndex]?.knockedOut) benched[key(player.activeIndex)] = { tokens: seat.tokens, laminateLockedUntilHonor: seat.laminateLockedUntilHonor };
+    const returning = benched[key(incoming)] ?? { tokens: {}, laminateLockedUntilHonor: 0 };
+    delete benched[key(incoming)];
+    Object.assign(seat, returning);
+  }
+
+  processKnockouts() {
+    const outcome = super.processKnockouts();
+    if (this.statusesStayWithFighter) for (const victim of outcome.eliminated ?? []) this.sp().ledger.seats[victim.id].tokens = {};
+    return outcome;
+  }
+
+  /**
+   * A fighter eliminated in the middle of a strike (a direct HP loss while it defends) still has the strike's cards to
+   * settle: the strike discards its Defense card after elimination swept the player's cards out of the game. Such a
+   * card leaves the game with the rest of them, once the decision is over.
+   */
+  settleEliminatedCards() {
+    for (const player of this.players) {
+      if (!player.eliminated || !Array.isArray(player.leftGame)) continue;
+      const stray = ELIMINATED_ZONES.flatMap((zone) => player[zone] ?? []);
+      if (!stray.length) continue;
+      const gone = new Set(player.leftGame.map((card) => card.instanceId));
+      player.leftGame.push(...stray.filter((card) => !gone.has(card.instanceId)));
+      for (const zone of ELIMINATED_ZONES) player[zone] = [];
+    }
+  }
+
+  /** The opponents a player may name as their target: only when there is more than one to choose from. */
+  targetChoices(player) {
+    const opponents = this.legalTargets(player).filter((target) => this.isOpponent(player, target));
+    return opponents.length > 1 ? opponents : [];
+  }
+
+  /**
+   * "The acting player chooses" (a mode's `targeting.unnamedOpponent`): the active player names the opponent their
+   * untargeted effects and their next Attack go to until their Hide. A decision of its own, so saves replay it; bots
+   * never need it (they choose when they attack).
+   */
+  setTarget(action) {
+    const player = this.players[action.playerId];
+    if (!player || action.playerId !== this.activePlayer || this.phase === "Honor" || this.winner !== null) return false;
+    if (player.targetId === action.targetId || !this.targetChoices(player).some((target) => target.id === action.targetId)) return false;
+    player.targetId = action.targetId;
+    this.emit({ type: "target", player: player.id, target: action.targetId });
+    return true;
   }
 
   get statusRules() { return this.data.secondPrinting.rules; }
@@ -2570,12 +2641,14 @@ export class SecondPrintingGame extends Game {
     const yell = action?.type === "activate-equipment" && this.yellActivations(player).some((legal) => legal.cardId === action.cardId);
     const result = yell ? this.activateEquipment(player, player.equipment.find((card) => card.instanceId === action.cardId)) : super.applyAction(action);
     this.settleWear();
+    this.settleEliminatedCards();
     this.settleSceneEvents();
     this.settleSceneExit();
     this.settleBreakthroughs();
     return result;
   }
   applyActionInner(action) {
+    if (action?.type === "set-target" && !this.pendingChoice) return this.setTarget(action);
     if (action?.type === "use-location" && !this.pendingChoice) return this.useLocation(action);
     if (action?.type === "activate-combo" && !this.pendingChoice) return this.activateLearnedCombo(action);
     if (action?.type === "answer-combo-offer" && !this.pendingChoice) return this.answerComboOffer(action);
@@ -2586,6 +2659,7 @@ export class SecondPrintingGame extends Game {
     const result = super.resolveChoice(choice);
     this.resumeDeferredUse();
     this.settleWear();
+    this.settleEliminatedCards();
     this.settleSceneEvents();
     this.settleSceneExit();
     this.settleBreakthroughs();
