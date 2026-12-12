@@ -63,6 +63,18 @@ export function wrapLines(measure: (text: string) => number, text: string, width
   return kept;
 }
 
+/**
+ * The largest size from `size` down to `min` (by 2 px) at which `text` fits `width` in at most `max` lines. Text is
+ * never cut: at `min` it takes the lines it needs (mobile audit mat-16: no "…" on the K.O. poster).
+ */
+export function fitText(measureAt: (px: number) => (text: string) => number, text: string, width: number, max: number, size: number, min: number): { size: number; lines: string[] } {
+  for (let px = size; px >= min; px -= 2) {
+    const lines = wrapLines(measureAt(px), text, width, Number.MAX_SAFE_INTEGER);
+    if (lines.length <= max) return { size: px, lines };
+  }
+  return { size: min, lines: wrapLines(measureAt(min), text, width, Number.MAX_SAFE_INTEGER) };
+}
+
 function cover(ctx: CanvasRenderingContext2D, image: HTMLImageElement, x: number, y: number, w: number, h: number) {
   const scale = Math.max(w / image.naturalWidth, h / image.naturalHeight);
   const sw = w / scale, sh = h / scale;
@@ -132,7 +144,9 @@ export async function renderPosterPng(model: PosterModel, art: PosterArt, themed
   const band = [model.band.mode, model.band.round].map((text) => text.toUpperCase());
   ctx.textAlign = "left"; ctx.fillText(band[0], 36, bandH / 2);
   ctx.textAlign = "right"; ctx.fillText(band[1], W - 64, bandH / 2);
-  ctx.textAlign = "center"; ctx.fillText(wrapLines(measure(`700 30px ${LABEL}`), model.band.place.toUpperCase(), 480, 1)[0], W / 2, bandH / 2);
+  const place = fitText((px) => measure(`700 ${px}px ${LABEL}`), model.band.place.toUpperCase(), 480, 1, 30, 20);
+  ctx.textAlign = "center"; ctx.font = `700 ${place.size}px ${LABEL}`;
+  place.lines.forEach((line, index) => ctx.fillText(line, W / 2, bandH / 2 + (index - (place.lines.length - 1) / 2) * (place.size + 2)));
 
   // Stage.
   const stage = { x: 0, y: bandH, w: W, h: 600 };
@@ -165,16 +179,18 @@ export async function renderPosterPng(model: PosterModel, art: PosterArt, themed
   // The finishing move on tape.
   if (model.move) {
     const plateW = 430, px = left ? W - plateW - 40 : 40, py = stage.y + 36;
-    const nameLines = wrapLines(measure(`48px ${DISPLAY}`), model.move.name, plateW - 150, 2);
-    const plateH = 70 + nameLines.length * 50;
+    const name = fitText((px) => measure(`${px}px ${DISPLAY}`), model.move.name, plateW - 150, 2, 48, 34);
+    const nameLines = name.lines;
+    const step = name.size + 2;
+    const plateH = 70 + nameLines.length * step;
     ctx.save(); ctx.translate(px + plateW / 2, py + plateH / 2); ctx.rotate((left ? 2 : -2) * Math.PI / 180); ctx.translate(-plateW / 2, -plateH / 2);
     ctx.fillStyle = c.ink; ctx.fillRect(8, 8, plateW, plateH);
     ctx.fillStyle = c.paper; ctx.fillRect(0, 0, plateW, plateH);
     ctx.strokeStyle = c.ink; ctx.lineWidth = 4; ctx.strokeRect(0, 0, plateW, plateH);
     ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
     ctx.fillStyle = c.muted; ctx.font = `700 24px ${LABEL}`; ctx.fillText("FINISHED WITH", 22, 40);
-    ctx.fillStyle = c.ink; ctx.font = `48px ${DISPLAY}`;
-    nameLines.forEach((line, index) => ctx.fillText(line, 22, 92 + index * 50));
+    ctx.fillStyle = c.ink; ctx.font = `${name.size}px ${DISPLAY}`;
+    nameLines.forEach((line, index) => ctx.fillText(line, 22, 44 + step + index * step));
     ctx.fillStyle = c.emberText; ctx.font = `64px ${IMPACT}`; ctx.textAlign = "right";
     ctx.fillText(`−${model.move.damage}`, plateW - 20, plateH - 26);
     ctx.restore();
@@ -207,22 +223,33 @@ export async function renderPosterPng(model: PosterModel, art: PosterArt, themed
   ctx.strokeStyle = model.verdict.won ? c.brassText : c.ink; ctx.lineWidth = 3; ctx.strokeRect(40, y, vw, 44);
   ctx.fillStyle = model.verdict.won ? c.ink : c.ink; ctx.fillText(verdict, 54, y + 33);
   y += 62;
-  ctx.fillStyle = c.ink; ctx.font = `70px ${DISPLAY}`;
-  const headline = wrapLines(measure(`70px ${DISPLAY}`), model.headline, W - 80, 2);
-  headline.forEach((line, index) => ctx.fillText(line, 40, y + 60 + index * 68));
-  y += 60 + (headline.length - 1) * 68 + 18;
-  ctx.fillStyle = c.inkSoft; ctx.font = `500 30px ${SANS}`;
-  // The deck takes the lines left above the stat boxes (at least one).
-  const deckRoom = Math.max(1, Math.min(2, Math.floor((H - 72 - 150 - 16 - y) / 40)));
-  const deck = wrapLines(measure(`500 30px ${SANS}`), model.deck, W - 80, deckRoom);
-  deck.forEach((line, index) => ctx.fillText(line, 40, y + 30 + index * 40));
-  y += 30 + (deck.length - 1) * 40 + 14;
+  // Headline, deck and the winner's line share the room above the stat boxes: everything shrinks together until it
+  // fits, and the line is left out only if it still does not. Nothing is cut with "…".
   const statsY = H - 72 - 150;
-  // The winner's line only when it clears the stat boxes (a two-line headline and deck can fill the space).
-  if (model.quote && y + 56 <= statsY - 12) {
-    ctx.fillStyle = c.ember; ctx.fillRect(40, y + 6, 8, 46);
-    ctx.fillStyle = c.ink; ctx.font = `36px ${DISPLAY}`;
-    ctx.fillText(wrapLines(measure(`36px ${DISPLAY}`), `“${model.quote.text}” — ${model.quote.by}`, W - 110, 1)[0], 66, y + 42);
+  const quoteText = model.quote ? `“${model.quote.text}” — ${model.quote.by}` : null;
+  const layout = (scale: number, withQuote: boolean) => {
+    const headline = fitText((px) => measure(`${px}px ${DISPLAY}`), model.headline, W - 80, 2, Math.round(70 * scale), Math.round(52 * scale));
+    const deck = fitText((px) => measure(`500 ${px}px ${SANS}`), model.deck, W - 80, 2, Math.round(30 * scale), Math.round(24 * scale));
+    const quote = withQuote && quoteText ? fitText((px) => measure(`${px}px ${DISPLAY}`), quoteText, W - 110, 2, Math.round(36 * scale), Math.round(28 * scale)) : null;
+    const height = headline.lines.length * (headline.size - 2) + 16 + deck.lines.length * (deck.size + 10) + 8 + (quote ? quote.lines.length * (quote.size + 6) + 12 : 0);
+    return { headline, deck, quote, height };
+  };
+  const room = statsY - 14 - y;
+  let copy = layout(1, true);
+  for (const scale of [0.95, 0.9, 0.85, 0.8, 0.75]) if (copy.height > room) copy = layout(scale, true);
+  if (copy.height > room) copy = layout(1, false);
+  for (const scale of [0.9, 0.8, 0.75]) if (copy.height > room) copy = layout(scale, false);
+  ctx.fillStyle = c.ink; ctx.font = `${copy.headline.size}px ${DISPLAY}`;
+  copy.headline.lines.forEach((line) => { y += copy.headline.size - 2; ctx.fillText(line, 40, y); });
+  y += 16;
+  ctx.fillStyle = c.inkSoft; ctx.font = `500 ${copy.deck.size}px ${SANS}`;
+  copy.deck.lines.forEach((line) => { y += copy.deck.size + 10; ctx.fillText(line, 40, y - 8); });
+  y += 8;
+  if (copy.quote) {
+    const top = y;
+    ctx.fillStyle = c.ink; ctx.font = `${copy.quote.size}px ${DISPLAY}`;
+    copy.quote.lines.forEach((line) => { y += copy.quote!.size + 6; ctx.fillText(line, 66, y); });
+    ctx.fillStyle = c.ember; ctx.fillRect(40, top + 8, 8, y - top);
   }
 
   // Three stat callouts, then the footer.
@@ -235,7 +262,10 @@ export async function renderPosterPng(model: PosterModel, art: PosterArt, themed
     ctx.textAlign = "left";
     ctx.fillStyle = c.muted; ctx.font = `700 24px ${LABEL}`; ctx.fillText(stat.word.toUpperCase(), x + 16, statsY + 44);
     ctx.fillStyle = c.ink; ctx.font = `52px ${DISPLAY}`; ctx.fillText(stat.big, x + 16, statsY + 96);
-    ctx.fillStyle = c.inkSoft; ctx.font = `600 22px ${SANS}`; ctx.fillText(wrapLines(measure(`600 22px ${SANS}`), stat.note, sw - 32, 1)[0], x + 16, statsY + 130);
+    const note = fitText((px) => measure(`600 ${px}px ${SANS}`), stat.note, sw - 32, 1, 22, 16);
+    ctx.fillStyle = c.inkSoft; ctx.font = `600 ${note.size}px ${SANS}`;
+    // One line sits at the foot of the box; two start a little higher, under the big number.
+    note.lines.forEach((line, row) => ctx.fillText(line, x + 16, statsY + (note.lines.length > 1 ? 120 : 130) + row * (note.size + 3)));
   });
   ctx.strokeStyle = c.muted; ctx.setLineDash([12, 8]); ctx.lineWidth = 2;
   ctx.beginPath(); ctx.moveTo(0, H - 60); ctx.lineTo(W, H - 60); ctx.stroke(); ctx.setLineDash([]);
