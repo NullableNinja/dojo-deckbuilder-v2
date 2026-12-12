@@ -22,7 +22,7 @@
 .is-lost .field-stamp { color: var(--pf-danger); }
 @keyframes field-stamp { from { transform: scale(1.8) rotate(-12deg); opacity: 0; } to { transform: rotate(-4deg); opacity: 1; } }
 
-.field-abandon { grid-area: abandon; justify-self: start; }
+.field-abandon { grid-area: abandon; justify-self: start; align-self: start; }
 .field-page :is(button, summary):focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 3px; }
 
 .field-verdict { margin-top: 12px; padding: 12px 14px; border-left: 4px solid var(--pf-action); background: var(--pf-surface); }
