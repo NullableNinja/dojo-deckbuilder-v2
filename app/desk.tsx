@@ -21,7 +21,7 @@ import { ShellIcon } from "./shell-icons";
 // The search index (cards, rules, places) loads the first time someone types; the shell keeps only the light half
 // (docs/performance-audit.md).
 import { SEARCH_GROUP_LABELS, groupSearchResults, type SearchResult } from "./search-text";
-import { DESK_DRAWERS, PLACES, placeRoute, type DeskDrawer, type Place } from "./site-navigation";
+import { COLOPHON, DESK_DRAWERS, PLACES, SHELL_RAIL_QUERY, placeRoute, type DeskDrawer, type Place } from "./site-navigation";
 import { serializeRoute, topLevelRoute, type SiteRoute } from "./routing";
 import { visitStorage } from "./save-store.ts";
 
@@ -36,6 +36,8 @@ type Props = {
   sealOf: SealOf;
   onNavigate: (route: SiteRoute) => void;
   onClose: (restoreFocus: boolean) => void;
+  /** Sign-in on the ID card's back, when this build offers it ("sign in" in search finds it). */
+  onSignIn?: () => void;
 };
 
 const DRAWER_KEY = "dojo-deckbuilder-v2:desk-drawer";
@@ -44,11 +46,14 @@ const readDrawer = (): DeskDrawer => {
   return "play";
 };
 
+/** Words that mean the account: they find sign-in on the ID card. */
+const SIGN_IN_WORDS = /^(sign|log)[ -]?in|account|sync|on file|login/i;
+
 /** The page behind the Desk: inert while it is open, so Tab and screen readers stay on the Desk and the bar. */
 const BEHIND = ".view-stage, .site-footer, .back-to-top, .live-dock";
 
-export function Desk({ route, focusSearch, live, summary, sealOf, onNavigate, onClose }: Props) {
-  const wide = useMediaQuery("(min-width: 1100px)");
+export function Desk({ route, focusSearch, live, summary, sealOf, onNavigate, onClose, onSignIn }: Props) {
+  const wide = useMediaQuery(SHELL_RAIL_QUERY);
   const [drawer, setDrawer] = useState<DeskDrawer>(readDrawer);
   const [query, setQuery] = useState("");
   const [selection, setSelection] = useState(-1);
@@ -180,13 +185,17 @@ export function Desk({ route, focusSearch, live, summary, sealOf, onNavigate, on
       <div id={resultsId} className="desk-results" role="listbox" aria-label="Search results" hidden={!searching}>
         {searching && query.trim().length < 2 && <p className="desk-empty">Keep typing: a mode, a card or a rules word.</p>}
         {searching && query.trim().length >= 2 && !searchIndex && <p className="desk-empty" role="status">Searching the cabinet…</p>}
-        {searching && query.trim().length >= 2 && searchIndex && !ordered.length && <p className="desk-empty">Nothing on file for “{query.trim()}”. Try a mode, a card or a rules word.</p>}
+        {searching && query.trim().length >= 2 && searchIndex && !ordered.length && !(onSignIn && SIGN_IN_WORDS.test(query.trim())) && <p className="desk-empty">Nothing on file for “{query.trim()}”. Try a mode, a card or a rules word.</p>}
         {groups.map((group) => <div key={group.type} role="group" aria-labelledby={`${resultsId}-${group.type}`} className="desk-result-group">
           <h3 id={`${resultsId}-${group.type}`}>{SEARCH_GROUP_LABELS[group.type]}</h3>
           {group.results.map((result) => { const index = ordered.indexOf(result); const seal = result.type === "place" ? placeSeal(result.route, sealOf) : null; return <button key={`${result.type}-${result.title}-${result.detail}`} id={`${resultsId}-option-${index}`} type="button" role="option" tabIndex={-1} aria-selected={index === selection} className={index === selection ? "is-selected" : ""} onMouseDown={(event) => event.preventDefault()} onMouseEnter={() => setSelection(index)} onClick={() => choose(result)}>
             <span><b>{result.title}</b><small>{seal ? `Sealed until Level ${seal}: the page says how to open it` : result.detail}</small></span>{seal ? <span className="desk-mini-seal" aria-hidden="true">{seal}</span> : <span className="desk-chev" aria-hidden="true">›</span>}
           </button>; })}
         </div>)}
+        {onSignIn && SIGN_IN_WORDS.test(query.trim()) && <div role="group" aria-labelledby={`${resultsId}-file`} className="desk-result-group">
+          <h3 id={`${resultsId}-file`}>Your file</h3>
+          <button type="button" role="option" aria-selected={false} tabIndex={-1} onMouseDown={(event) => event.preventDefault()} onClick={() => { onClose(false); onSignIn(); }}><span><b>Sign in · keep your progress safe</b><small>On the back of your ID card</small></span><span className="desk-chev" aria-hidden="true">›</span></button>
+        </div>}
         {query.trim().length >= 2 && <button type="button" className="desk-all-results" onClick={openFullSearch}>See every result for “{query.trim()}” <span aria-hidden="true">→</span></button>}
       </div>
       {!searching && (wide
@@ -200,6 +209,8 @@ export function Desk({ route, focusSearch, live, summary, sealOf, onNavigate, on
           <small>{summary.merit.toLocaleString()} Merit{summary.progress.next !== null ? ` · ${Math.max(0, summary.progress.next - summary.merit).toLocaleString()} to Level ${summary.level + 1}` : ""}</small>
         </span>
       </div>}
+      {/* Below the rail there is no site footer: its lines close the Desk instead. */}
+      {!searching && !wide && <p className="desk-colophon"><b>DOJO · Paper-Fu // Deckbuilder</b><span>{COLOPHON.motto}</span><small>{COLOPHON.filing}</small></p>}
     </div>
     <SealedEnvelope place={sealedPlace} onClose={() => setSealedPlace(null)} onGo={go} />
   </div>;

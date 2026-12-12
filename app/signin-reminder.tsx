@@ -21,6 +21,11 @@ let shownInMemory = false;
 const shownThisVisit = () => { if (shownInMemory) return true; try { return visitStorage.getItem(REMINDER_VISIT_KEY) === "1"; } catch { return false; } };
 const markShown = () => { shownInMemory = true; try { visitStorage.setItem(REMINDER_VISIT_KEY, "1"); } catch { /* storage blocked: kept in memory */ } };
 
+/** Sign in from the memo, then the ID card closed unfinished: that counts as Not now, with no extra toast. */
+export function snoozeAfterSignInClosed() {
+  writeRecord(snoozeNotNow(readRecord() ?? parseReminderRecord(null), Date.now()).record);
+}
+
 const typingIn = (element: Element | null) => Boolean(element && (element.matches("input, textarea, select") || (element as HTMLElement).isContentEditable));
 
 type Props = {

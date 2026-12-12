@@ -344,7 +344,10 @@ test("the curve: typical play with time away reaches each anchor level near the 
 test("a player below a mode's level is never offered a plain link into it after a match, in the Field Agent menu or on Home", () => {
   const source = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
   assert.match(source("../app/career-payroll.tsx"), /modeIsOpen\("collection"\) && <button[^>]*>[^]*?See your Collection/, "the payroll slip hides a sealed Collection");
-  assert.match(source("../app/career-ui.tsx"), /Collection<LockSeal access=\{collection\} \/>/, "the Field Agent menu seals the Collection");
+  // The Field Agent menu became the ID card (docs/design/nav-shell/plan.md, M5): its Packs button wears the Collection's
+  // seal instead of linking to a sealed page.
+  assert.match(source("../app/agent-card.tsx"), /packs\.sealedAt !== null\s*\? <button type="button" className="is-sealed"/, "the ID card seals Packs");
+  assert.match(source("../app/companion-app.tsx"), /packsSealedAt=\{packsLockedAt\(\)\}/, "from the Collection's lock");
   const shell = source("../app/companion-app.tsx");
   // Replays and Personnel Files moved from the Field Agent menu to the Desk (docs/design/nav-shell/plan.md, M4): the
   // menu no longer links to them, and the Desk shows a sealed mode as a sealed tile or chip, never a plain link.

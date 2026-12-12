@@ -77,7 +77,11 @@ export function PrintingBadge({ edition, onCard = false }: { edition: Edition; o
  * your matches deal, and what each printing is. Every clause comes from the edition policy, so it stays true when the
  * switch moves.
  */
-export function PrintingBanner() {
+/**
+ * `compact` (the Collection): one line saying which printing your matches deal, with what each printing is a tap away.
+ * The Card Library keeps the whole explainer, so it is said in full once.
+ */
+export function PrintingBanner({ compact = false }: { compact?: boolean }) {
   const titleId = useId();
   const yours = editionForMode(useMatchEdition("play"), "quick-duel");
   const modes = runningModes();
@@ -88,11 +92,16 @@ export function PrintingBanner() {
       ? `The redesign. Collect it now. To play it, pick it in Play (step 3)${modes ? `; ${modes} then deal it` : ""}. Cards marked Not in play yet are still being wired in.`
       : "The redesign. Collect it now; it becomes playable later.";
   const first = playable ? "The original cards. Some formats still deal it; every card in it plays." : "The original cards. Every match deals it unless you pick the Second Printing, and every card in it plays.";
+  const both = <dl>
+    <div><dt><PrintingBadge edition="first-printing" /> First Printing</dt><dd>{first}</dd></div>
+    <div><dt><PrintingBadge edition="second-printing" /> Second Printing</dt><dd>{second}</dd></div>
+  </dl>;
+  if (compact) return <details className="printing-banner is-compact">
+    <summary><b>Your matches deal the {EDITIONS[yours].name}.</b> <span>What are the printings?</span></summary>
+    {both}
+  </details>;
   return <aside className="printing-banner" aria-labelledby={titleId}>
     <h2 id={titleId}>Your matches deal the {EDITIONS[yours].name}.</h2>
-    <dl>
-      <div><dt><PrintingBadge edition="first-printing" /> First Printing</dt><dd>{first}</dd></div>
-      <div><dt><PrintingBadge edition="second-printing" /> Second Printing</dt><dd>{second}</dd></div>
-    </dl>
+    {both}
   </aside>;
 }

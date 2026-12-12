@@ -1,6 +1,6 @@
 "use client";
 
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ComponentProps, type CSSProperties, type MouseEvent as ReactMouseEvent } from "react";
 import { lazyWithRetry } from "./lazy-with-retry";
 import { AVATAR_IMAGES } from "./avatar-catalog";
 import headerCardsUrl from "./assets/art/cards-archive-v3.webp";
@@ -16,7 +16,7 @@ import { facingProps } from "./fighter-art";
 import { TodayChecklist } from "./today-checklist";
 import "./rulings-docket.css";
 import "./shell.css";
-import { AgentHandle, AgentNameForm } from "./agent-name-form";
+import { AgentNameForm } from "./agent-name-form";
 import { generatedIdentity, renamedIdentity, type AgentIdentity } from "./agent-identity.ts";
 import { newAgentSeed } from "./agent-name.ts";
 import { homeHero, type HomeHero } from "./home-hero";
@@ -26,12 +26,12 @@ import { BulletinBoard } from "./bulletin-board";
 import { applyCosmetics, equipped } from "./cosmetics";
 import "./cosmetics.css";
 import { launchOrientation, orientationStatus, skipOrientation } from "./orientation-launch";
-import { CareerBand, CareerPanel, useCareerSummary } from "./career-ui";
+import { CareerBand, useCareerSummary } from "./career-ui";
 import { SeriesCelebrationHost } from "./series-celebration-host";
 import { classicPage, isClassicStory, navigate, readRoute, replaceRoute, subscribeToRoute, topLevelRoute, type SitePage, type SiteRoute, type StoryActId } from "./routing";
-import { pageLabel, type Place } from "./site-navigation";
+import { COLOPHON, PLACES, SHELL_RAIL_QUERY, pageLabel, type Place } from "./site-navigation";
 import type { DeskLive } from "./desk";
-import { AVATAR_OPTIONS, applyThemeToDocument, readThemeChoice, readUserPreferences, resolveTheme, saveThemeChoice, updateUserPreferences, type AccentKey, type AvatarKey, type PresentationPreferences, type ThemeChoice } from "./user-preferences";
+import { applyThemeToDocument, readThemeChoice, readUserPreferences, resolveTheme, saveThemeChoice, updateUserPreferences, type AccentKey, type AvatarKey, type PresentationPreferences, type ThemeChoice } from "./user-preferences";
 import { useMediaQuery } from "./use-media-query";
 import { saveStorage, visitStorage } from "./save-store.ts";
 import { restoredOnStart } from "./save-startup.ts";
@@ -43,6 +43,15 @@ import { promptInstall, useInstallOffer } from "./install-app.ts";
 import { useShellHold, useShellMatch, useShellOverlay } from "./shell-busy-hooks";
 import { ShellBar } from "./shell-bar";
 import { ShellTop } from "./shell-top";
+import { CARD_VARIANT } from "./agent-card-model";
+import { badgeAccount } from "./agent-badge";
+import { OFFICE_STAMP, type OfficeAction, type OfficeStep } from "./badge-office";
+import { nextUnlock as deskNextUnlock } from "./desk-drawers";
+import { OPEN_ID_CARD_EVENT, type OpenIdCardDetail } from "./id-card-events";
+import { TimesheetMeter } from "./timesheet-meter";
+import { cloudEnabled, framedPage } from "./cloud-config";
+import { onCloudArrival, useCloudStatus } from "./cloud-runtime";
+import { snoozeAfterSignInClosed } from "./signin-reminder.tsx";
 import { SignInReminder } from "./signin-reminder.tsx";
 import { useCareer } from "./use-career";
 import { AgentBadge } from "./agent-badge-button";
@@ -99,6 +108,18 @@ const prefetchDesk = () => {
   if (typeof window.requestIdleCallback === "function") window.requestIdleCallback(run, { timeout: 4000 });
   else window.setTimeout(run, 2000);
 };
+// Home's lower half on a phone (the Dojo Record line and the Bulletin · Card of the day · Forge Five folder) draws card
+// faces and reads the Forge: one chunk of its own, like the stacked Home's card panels (docs/performance-audit.md).
+const loadHomeFolder = () => import("./home-folder");
+const LazyHomeRecordStamp = lazyWithRetry(() => loadHomeFolder().then((module) => ({ default: module.HomeRecordStamp })));
+const LazyHomeLowerFolder = lazyWithRetry(() => loadHomeFolder().then((module) => ({ default: module.HomeLowerFolder })));
+const HomeRecordStamp = () => <Suspense fallback={null}><LazyHomeRecordStamp /></Suspense>;
+const HomeLowerFolder = (props: { oriented: boolean; onBrowse: () => void }) => <Suspense fallback={null}><LazyHomeLowerFolder {...props} /></Suspense>;
+// The Field Agent ID card and its back (the Badge Office) open on a tap: their own chunk, fetched right after first paint.
+const LazyAgentCard = lazyWithRetry(() => import("./agent-card").then((module) => ({ default: module.AgentCard })));
+const LazyBadgeOffice = lazyWithRetry(() => import("./badge-office-view").then((module) => ({ default: module.BadgeOffice })));
+const AgentCard = (props: ComponentProps<typeof LazyAgentCard>) => <Suspense fallback={null}><LazyAgentCard {...props} /></Suspense>;
+const BadgeOffice = (props: ComponentProps<typeof LazyBadgeOffice>) => <Suspense fallback={null}><LazyBadgeOffice {...props} /></Suspense>;
 const MatLoading = () => <div className="mat-loading" role="status"><b>Unfolding the mat…</b><span>Filing your fighter paperwork.</span></div>;
 /** The Card Forge's own words while its page loads (the mat's would promise a match). */
 /** A reference page's words while its file loads. */
@@ -133,11 +154,6 @@ const initialAvatar = (): AvatarKey => readUserPreferences().avatar;
 function BrandMark() {
   // Origami shuriken: the same mark as public/favicon.svg.
   return <span className="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#0e2943"/><path transform="translate(3 4)" fill="#050d17" opacity=".65" d="M21 21h22V3Zm22 0v22h18ZM43 43H21v18ZM21 43V21H3Z"/><g stroke="#17263a" strokeWidth="2.4" strokeLinejoin="round"><path d="M21 21h22L43 3Z" fill="#c84c35"/><path d="M43 21v22h18Z" fill="#fffaf0"/><path d="M43 43H21v18Z" fill="#c84c35"/><path d="M21 43V21H3Z" fill="#fffaf0"/><path d="M21 21h22v22H21Z" fill="#f0dca9"/><path d="M21 21 43 43M43 21 21 43" strokeWidth="1.6" opacity=".55"/></g></svg></span>;
-}
-
-function ThemeToggle({ theme, onToggle, full = false }: { theme: Theme; onToggle: () => void; full?: boolean }) {
-  const next = theme === "dark" ? "light" : "dark";
-  return <button className={`theme-toggle${full ? " theme-toggle-full" : ""}`} type="button" onClick={onToggle} aria-label={`Switch to ${next} mode`} title={`Switch to ${next} mode`}><span aria-hidden="true">{theme === "dark" ? "☀" : "◐"}</span>{full && <b>{theme === "dark" ? "Light mode" : "Dark mode"}</b>}</button>;
 }
 
 function PaperToastItem({ toast, onDismiss }: { toast: PaperToast; onDismiss: (id: number) => void }) {
@@ -296,30 +312,39 @@ function HomeView({ goTo, displayName, avatar }: { goTo: (view: ViewId) => void;
       <div className="orientation-band-actions"><button type="button" className="button primary" onClick={launchOrientation}>Start Orientation Day</button><button type="button" className="button ghost" onClick={() => { setOriented(true); skipOrientation(); }}>I know the drill</button></div>
     </section>}
 
-    {!compact && <TodayChecklist />}
+    {/* Phones: the Dojo Record said once as one line, then one small folder (docs/design/pages/pages-plan.md, M9). */}
+    {compact ? <>
+      <HomeRecordStamp />
+      <HomeLowerFolder oriented={oriented} onBrowse={() => goTo("cards")} />
+    </> : <>
+      <TodayChecklist />
 
-    <BulletinBoard />
+      <BulletinBoard />
 
-    {careerSummary && <CareerBand summary={careerSummary} onGo={(page) => goTo(page)} />}
+      {careerSummary && <CareerBand summary={careerSummary} onGo={(page) => goTo(page)} />}
 
-    {/* Card of the day, from the Second Printing (the Card Library's main catalog). */}
-    <Suspense fallback={<CardOfTheDayLoading />}><HomeCardOfTheDay onBrowse={() => goTo("cards")} /></Suspense>
+      {/* Card of the day, from the Second Printing (the Card Library's main catalog). */}
+      <Suspense fallback={<CardOfTheDayLoading />}><HomeCardOfTheDay onBrowse={() => goTo("cards")} /></Suspense>
 
-    {/* Your Forge Five, beside the card of the day: once you have been through Orientation Day or a match. */}
-    <Suspense fallback={null}><HomeForgeFive oriented={oriented} /></Suspense>
+      {/* Your Forge Five, beside the card of the day: once you have been through Orientation Day or a match. */}
+      <Suspense fallback={null}><HomeForgeFive oriented={oriented} /></Suspense>
+    </>}
 
-    {/* Send them to the mat. */}
-    <section className="home-final" aria-labelledby="final-title">
+    {/* Send them to the mat (wide screens: on a phone the hero, Today and the Thumb Tabs already do). */}
+    {!compact && <section className="home-final" aria-labelledby="final-title">
       <div className="shell home-final-inner"><h2 id="final-title">The mat is waiting.<em>The clipboard is not.</em></h2><div><button type="button" className="bout-fight" onClick={() => goTo("playtest")}>Play Quick Duel <span aria-hidden="true">→</span></button><button type="button" className="button ghost" onClick={() => navigate({ page: "duel" })}>Fight a friend<LockSeal access={access.forPage("duel")} /></button><button type="button" className="button ghost" onClick={() => goTo("quickstart")}>Learn in 10 minutes</button><button type="button" className="button ghost" onClick={() => goTo("story")}>Read the backstory</button></div></div>
-    </section>
+    </section>}
   </main>;
 }
 
-/** "Install the app" in the Field Agent menu: the browser's prompt where there is one, the Home Screen steps on iOS. */
+/** The page a route shows: #save is Settings opened on "Your saves", one page with Settings. */
+const samePage = (page: SitePage) => (page === "save" ? "settings" : page);
+
+/** "Install the app" on the Field Agent ID card: the browser's prompt where there is one, the Home Screen steps on iOS. */
 function InstallAppRow() {
   const offer = useInstallOffer();
-  if (offer === "prompt") return <button type="button" className="user-menu-settings" onClick={() => { void promptInstall(); }}>Install the app <span>↓</span></button>;
-  if (offer === "ios") return <p className="user-menu-install-note">Install the app: tap Share, then <b>Add to Home Screen</b>. It keeps your save safer on this device.</p>;
+  if (offer === "prompt") return <button type="button" className="agent-card-link" onClick={() => { void promptInstall(); }}>Install the app <small>Keeps your save safer on this device</small> <span aria-hidden="true">↓</span></button>;
+  if (offer === "ios") return <p className="agent-card-note">Install the app: tap Share, then <b>Add to Home Screen</b>. It keeps your save safer on this device.</p>;
   return null;
 }
 
@@ -367,16 +392,9 @@ export default function CompanionApp() {
     setToasts((current) => [...current.filter((entry) => !replaces(entry)), toast].slice(-4));
   }, [presentationPreferences.toastDuration]);
   const dismissToast = useCallback((id: number) => setToasts((current) => current.filter((toast) => toast.id !== id)), []);
-  // Once per visit, on the way in, remind the player that Booster Tickets are waiting. Never during a match or on the pages that already show them.
+  // Booster Tickets waiting are lasting state, not an event (docs/design/pages/design.md, B10): no toast over the first
+  // screen. The Field Agent badge carries a dot, the ID card says how many, and Home shows the note.
   const ticketsWaiting = careerSummary?.tickets ?? 0;
-  useEffect(() => {
-    if (!ticketsWaiting || route.page === "playtest" || route.page === "cards" || route.page === "collection" || route.page === "forge") return;
-    try {
-      if (visitStorage.getItem("dojo-deckbuilder-v2:ddb-ticket-toast")) return;
-      visitStorage.setItem("dojo-deckbuilder-v2:ddb-ticket-toast", "1");
-    } catch { /* storage blocked: the reminder simply shows on each visit */ }
-    pushToast({ kind: "note", eyebrow: "Dojo record", title: `${ticketsWaiting} Booster ${ticketsWaiting === 1 ? "Ticket" : "Tickets"} waiting`, message: packsLockedAt() ? `Packs open with the Card Library at Clearance Level ${packsLockedAt()}: finish a match or two and they are yours.` : "Open packs from your Field Agent menu or the Card Library.", duration: 5200 });
-  }, [ticketsWaiting, route.page]); // eslint-disable-line react-hooks/exhaustive-deps
   // Saves (app/save-startup.ts): say when the device copy brought a cleared save back, point once per visit to an
   // older save from before the Dec 3 update, and start cloud sync (inert unless this build has sign-in settings).
   useEffect(() => {
@@ -403,7 +421,17 @@ export default function CompanionApp() {
     window.addEventListener(PAPER_FU_TOAST_EVENT, handlePaperFuToast);
     return () => window.removeEventListener(PAPER_FU_TOAST_EVENT, handlePaperFuToast);
   }, [pushToast]);
+  // The Field Agent ID card (variant C, the owner's pick): its face, and on the back what the player last did there.
+  const [cardFace, setCardFace] = useState<"front" | "back">("front");
+  const [officeAction, setOfficeAction] = useState<OfficeAction>(null);
+  const [officeStep, setOfficeStep] = useState<OfficeStep>("pitch");
+  const cardFromReminder = useRef(false);
   const closeUserMenu = useCallback(() => setUserMenuOpen(false), []);
+  const openCard = useCallback((face: "front" | "back", action: OfficeAction = null) => {
+    setCardFace(face);
+    setOfficeAction(action);
+    setUserMenuOpen(true);
+  }, []);
   const closeDesk = useCallback((restoreFocus = true) => {
     setDesk(null);
     const opener = deskOpenerRef.current;
@@ -429,10 +457,10 @@ export default function CompanionApp() {
   }, []);
   // A new page starts at its top, whichever way it was reached (menu, a button on another page, a link, Back).
   // Changes within a page (a card, a rules section, a search term) keep their place; those pages scroll themselves.
-  const shownPage = useRef(route.page);
+  const shownPage = useRef(samePage(route.page));
   useEffect(() => {
-    if (shownPage.current === route.page) return;
-    shownPage.current = route.page;
+    if (shownPage.current === samePage(route.page)) return;
+    shownPage.current = samePage(route.page);
     if (route.page === "rules" && route.sectionId) return;
     window.scrollTo({ top: 0, behavior: "auto" });
   }, [route]);
@@ -484,31 +512,6 @@ export default function CompanionApp() {
     return identity;
   }, [fileAgent]);
 
-  useEffect(() => {
-    if (!userMenuOpen) return;
-    const close = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        closeUserMenu();
-        userMenuButtonRef.current?.focus({ preventScroll: true });
-      }
-    };
-    const outside = (event: Event) => {
-      const target = event.target as Node | null;
-      if (target && !document.querySelector("[data-user-menu]")?.contains(target)) closeUserMenu();
-    };
-    // Focus moves into the panel when it opens (its first button outside the closed "Change your name"), and the panel
-    // closes (leaving focus where it went) once Tab carries focus out of it, so it never sits over the focused control.
-    window.requestAnimationFrame(() => document.querySelector<HTMLElement>(".user-menu-panel button:not(details:not([open]) *)")?.focus({ preventScroll: true }));
-    window.addEventListener("keydown", close);
-    document.addEventListener("pointerdown", outside, { passive: true });
-    document.addEventListener("focusin", outside);
-    return () => {
-      window.removeEventListener("keydown", close);
-      document.removeEventListener("pointerdown", outside);
-      document.removeEventListener("focusin", outside);
-    };
-  }, [closeUserMenu, userMenuOpen]);
 
   useEffect(() => {
     const press = (event: PointerEvent) => {
@@ -567,30 +570,61 @@ export default function CompanionApp() {
   };
   const toggleTheme = () => chooseTheme(theme === "light" ? "dark" : "light");
   // Rules and Glossary keep their own state (search, hovercards, open term) across in-page routes.
-  const routeKey = view;
+  // #save is Settings' "Your saves" tab: turning between it and the other tabs keeps the one Settings page mounted.
+  const routeKey = samePage(view);
   // A page listed on two floors (Story Mode is in Play and Story) is "here" only on the first, so the Index has one
   // aria-current="page" and one "You are here".
   const modeAccessNow = useModeAccess();
   // Sign-in opens in one place. Until the Field Agent ID card carries the Badge Office (M6), that is Settings › Your saves.
-  const openSignIn = () => goRoute({ page: "save" });
+  // Sign-in opens in one place: the back of the ID card. From the reminder, closing the card unfinished counts as Not now.
+  const openSignIn = () => { cardFromReminder.current = true; openCard("back"); };
+  const cloud = useCloudStatus();
+  const cloudSignedIn = cloud.state !== "off" && cloud.state !== "signed-out";
+  const cardAccount = badgeAccount({ configured: cloudEnabled, framed: cloudEnabled && framedPage(), state: cloud.state });
+  const closeCard = () => {
+    setUserMenuOpen(false);
+    if (cardFromReminder.current && !cloudSignedIn) snoozeAfterSignInClosed();
+    cardFromReminder.current = false;
+    window.requestAnimationFrame(() => userMenuButtonRef.current?.focus({ preventScroll: true }));
+  };
+  useEffect(() => {
+    const open = (event: Event) => openCard((event as CustomEvent<OpenIdCardDetail>).detail?.face ?? "front");
+    window.addEventListener(OPEN_ID_CARD_EVENT, open);
+    const stop = onCloudArrival((arrival) => openCard("back", arrival));
+    return () => { window.removeEventListener(OPEN_ID_CARD_EVENT, open); stop(); };
+  }, [openCard]);
   const careerNow = useCareer();
   const reminderProgress = careerSummary && careerNow.state ? { level: careerSummary.level, cards: careerSummary.owned, finishedMatches: careerNow.state.stats.wins + careerNow.state.stats.losses } : null;
   const sealOf = useCallback((place: Place) => { const lock = place.mode ? modeAccessNow.forMode(place.mode) : null; return lock && !lock.open ? { level: lock.level } : null; }, [modeAccessNow]);
   const deskLive = desk ? deskLiveStrip() : null;
+  // The footer is drawn only beside the desktop rail. On phones and portrait tablets the Thumb Tabs bar is the page's
+  // foot, and the Desk closes with the footer's lines (decision 271).
+  const footer = useMediaQuery(SHELL_RAIL_QUERY);
 
   return <ToastContext.Provider value={pushToast}><div className={`site-frame${shellMatch ? " site-frame--match" : ""}`}>
     <ShellTop route={route} match={shellMatch} deskOpen={deskOpen} brand={<BrandMark />} onNavigate={goRoute} onDesk={toggleDesk} onSearch={openDeskSearch}
-      badge={<div className="user-menu-wrap" data-user-menu><AgentBadge ref={userMenuButtonRef} name={agent.displayName} avatarSrc={AVATAR_IMAGES[avatar]} level={careerSummary?.level ?? null} open={userMenuOpen} controls="agent-card" onToggle={() => setUserMenuOpen((current) => !current)} />{userMenuOpen && <aside id="agent-card" className="user-menu-panel" role="dialog" aria-label="Your Field Agent ID card"><header><img src={AVATAR_IMAGES[avatar]} alt="" /><div><span>Current filing</span><strong><AgentHandle agent={agent} /></strong><small>{AVATAR_OPTIONS.find((option) => option.id === avatar)?.quip}</small></div></header><details className="user-menu-rename"><summary>Change your name</summary><AgentNameForm agent={agent} onRename={renameAgent} onRoll={rollAgentName} compact /></details>{careerSummary && <CareerPanel summary={careerSummary} onGo={(page) => { setUserMenuOpen(false); goTo(page); }} />}<div className="user-menu-links"><button type="button" className="user-menu-settings" onClick={() => goTo("settings")}>Settings <span>→</span></button><button type="button" className="user-menu-settings" onClick={() => { setUserMenuOpen(false); openBeforeYouGo(); }}>Before you go <span>→</span></button><button type="button" className="user-menu-settings" onClick={() => goTo("save")}>Your saves <span>→</span></button><InstallAppRow /></div><div className="user-menu-lighting"><span>Lighting</span><ThemeToggle theme={theme} onToggle={toggleTheme} full /></div></aside>}</div>} />
+      badge={<div className="agent-badge-wrap"><AgentBadge ref={userMenuButtonRef} name={agent.displayName} avatarSrc={AVATAR_IMAGES[avatar]} level={careerSummary?.level ?? null} ticketsWaiting={ticketsWaiting} open={userMenuOpen} controls="agent-card" onToggle={() => (userMenuOpen ? closeCard() : openCard("front"))} />
+        <AgentCard open={userMenuOpen} variant={CARD_VARIANT} agent={agent} avatarSrc={AVATAR_IMAGES[avatar]} summary={careerSummary} career={careerNow.state ?? null} nextUnlock={deskNextUnlock(sealOf, PLACES)} packsSealedAt={packsLockedAt()}
+          account={cardAccount} cloudState={cloud.state} lastSynced={cloud.lastSynced ? new Date(cloud.lastSynced).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }) : null}
+          themeChoice={themeChoice} onThemeChoice={chooseTheme} onClose={closeCard}
+          onSettings={() => goTo("settings")} onPacks={() => goTo("collection")} onSaves={() => goTo("save")} onSealedPacks={() => goTo("collection")}
+          onAccount={() => setCardFace("back")}
+          nameForm={<AgentNameForm agent={agent} onRename={renameAgent} onRoll={rollAgentName} compact />}
+          extras={<><TimesheetMeter className="agent-card-timesheet" /><button type="button" className="agent-card-link" onClick={() => { closeCard(); openBeforeYouGo(); }}>Before you go <small>Set up sparring while you're away</small> <span aria-hidden="true">›</span></button><InstallAppRow /></>}
+          face={cardFace} onFront={() => setCardFace("front")} backStamp={OFFICE_STAMP[officeStep]}
+          back={<BadgeOffice configured={cloudEnabled} framed={cloudEnabled && framedPage()} status={cloud} signedIn={cloudSignedIn} action={officeAction} onAction={setOfficeAction} onStep={setOfficeStep}
+            progress={reminderProgress && reminderProgress.finishedMatches > 0 ? { level: reminderProgress.level, cards: reminderProgress.cards } : null} onSaves={() => goTo("save")} onDone={closeCard} />} />
+      </div>} />
     <SignInReminder progress={reminderProgress} badgeRef={userMenuButtonRef} onSignIn={openSignIn} onToast={pushToast} />
     {/* A bout handed to Auto plays on here, above whatever page you are on, and its result waits here
         (docs/auto-battle-reel-plan.md §3.1). Right after the top bar, so it comes early in the tab order. */}
     <LiveBoutMount onPlay={route.page === "playtest"} />
     {/* Sparring reports played while you were out, and the sheet that picks who trains (docs/offline-play.md). */}
     <Suspense fallback={null}><AwayLane quiet={route.page === "playtest"} /></Suspense>
-    {desk && <Suspense fallback={null}><Desk route={route} focusSearch={desk.search} live={deskLive} summary={careerSummary} sealOf={sealOf} onNavigate={goRoute} onClose={closeDesk} /></Suspense>}
+    {desk && <Suspense fallback={null}><Desk route={route} focusSearch={desk.search} live={deskLive} summary={careerSummary} sealOf={sealOf} onNavigate={goRoute} onClose={closeDesk} onSignIn={cloudEnabled && !framedPage() && !cloudSignedIn ? () => openCard("back") : undefined} /></Suspense>}
     <div key={routeKey} className="view-stage"><ModeGate route={route}>{route.page === "home" && <HomeView goTo={goTo} displayName={agent.displayName} avatar={avatar} />}{route.page === "playtest" && <Suspense fallback={<MatLoading />}><PlaytestView goTo={goTo} /></Suspense>}{route.page === "quickstart" && <Suspense fallback={<PageLoading />}><QuickStartView goTo={goTo} /></Suspense>}{route.page === "story" && <Suspense fallback={<PageLoading />}><BackstoryView goTo={goTo} /></Suspense>}{route.page === "rules" && <Suspense fallback={<PageLoading />}><RulesReader initialChapterId={route.chapterId ?? ""} initialSectionId={route.sectionId ?? ""} headerArt={headerRulesUrl} /></Suspense>}{route.page === "cards" && <Suspense fallback={<PageLoading />}><CardsPage cardId={route.cardId} edition={libraryEditionFor(route)} headerArt={headerCardsUrl} /></Suspense>}{route.page === "collection" && <Suspense fallback={<PageLoading />}><CollectionPage /></Suspense>}{route.page === "daily" && <Suspense fallback={<MatLoading />}><DailyBoutPage /></Suspense>}{route.page === "replay" && <Suspense fallback={<MatLoading />}><ReplayPage code={route.code} /></Suspense>}{route.page === "duel" && <Suspense fallback={<MatLoading />}><FriendsPage code={route.code} /></Suspense>}{route.page === "kata" && <Suspense fallback={<MatLoading />}><KataPage edition={route.edition} /></Suspense>}{route.page === "fieldtest" && <Suspense fallback={<MatLoading />}><FieldTestPage /></Suspense>}{route.page === "forge" && <Suspense fallback={<ForgeLoading />}><CardForgePage route={route} /></Suspense>}{route.page === "personnel" && <Suspense fallback={<MatLoading />}><PersonnelPage fighterId={route.fighterId} /></Suspense>}{route.page === "campaigns" && <Suspense fallback={<MatLoading />}>{isClassicStory(route.story) ? <StoryModePage act={route.story.act} view={classicPage(route.story.view)} fighter={route.story.fighter} /> : <SagaHome board={route.story.view === "board"} />}</Suspense>}{route.page === "cases" && <Suspense fallback={<MatLoading />}><CasesPage /></Suspense>}{route.page === "jobs" && <Suspense fallback={<MatLoading />}><JobBoardPage /></Suspense>}{route.page === "fundamentals" && <Suspense fallback={<MatLoading />}><FundamentalsPage /></Suspense>}{route.page === "review" && <Suspense fallback={<MatLoading />}><ReviewPage /></Suspense>}{route.page === "rulings" && <Suspense fallback={<PageLoading />}><RulingsView initialTab={route.tab ?? "official"} initialQuery={route.query ?? ""} /></Suspense>}{route.page === "glossary" && <Suspense fallback={<PageLoading />}><GlossaryPage initialQuery={route.term ?? ""} headerArt={headerGlossaryUrl} /></Suspense>}{route.page === "lab" && DesignLab && <Suspense fallback={null}><DesignLab theme={theme} onToggleTheme={toggleTheme} onToast={pushToast} /></Suspense>}{(route.page === "settings" || route.page === "save") && <Suspense fallback={<PageLoading />}><SettingsPage saveCode={route.page === "save" ? route.code : undefined} openSaves={route.page === "save"} theme={theme} themeChoice={themeChoice} onThemeChoice={chooseTheme} accent={accent} agent={agent} onRename={renameAgent} onRollName={rollAgentName} avatar={avatar} presentationPreferences={presentationPreferences} onPresentationPreferencesChange={changePresentationPreferences} onAccentChange={(next) => { setAccent(next); pushToast({ kind: "stamp", eyebrow: "Personal settings", title: `${next.toLocaleUpperCase()} accent filed`, message: "The whole website has received the memo.", duration: 2800 }); }} onAvatarChange={(next) => { setAvatar(next); pushToast({ kind: "stamp", eyebrow: "Personal settings", title: "Avatar filed", message: "The new field agent has been cleared for the dojo.", duration: 2800 }); }} onToast={pushToast} /></Suspense>}{route.page === "search" && <Suspense fallback={<PageLoading />}><SearchPage query={route.query ?? ""} /></Suspense>}</ModeGate></div>
     {!shellMatch && <ShellBar route={route} deskOpen={deskOpen} brand={<BrandMark />} summary={careerSummary} onNavigate={goRoute} onDesk={toggleDesk} onSearch={openDeskSearch} sealedAt={(page) => { const lock = modeAccessNow.forPage(page); return lock && !lock.open ? lock.level : null; }} />}
-    <footer className="site-footer"><div className="shell footer-inner"><div className="brand footer-brand"><BrandMark /><span><b>DOJO</b><em>PAPER-FU // DECKBUILDER</em></span></div><p>Build your deck. Earn your belt. File the incident.</p><span>Filed with the Department. Probably correctly.</span></div></footer>
+    {footer && <footer className="site-footer"><div className="shell footer-inner"><div className="brand footer-brand"><BrandMark /><span><b>DOJO</b><em>PAPER-FU // DECKBUILDER</em></span></div><p>{COLOPHON.motto}</p><span>{COLOPHON.filing}</span></div></footer>}
     {scrollProgress > .2 && !(route.page === "campaigns" && !isClassicStory(route.story)) && <button className="back-to-top" onClick={() => window.scrollTo({ top: 0, behavior: paperScrollBehavior() })} aria-label="Back to top"><span aria-hidden="true">↑</span><b>Top</b></button>}
     <PaperToastStack toasts={toasts} onDismiss={dismissToast} />
     <SeriesCelebrationHost />

@@ -104,6 +104,8 @@ test("modal surfaces and live mats adopt the registry", () => {
     "app/card-inspector.tsx": "modal", "app/tour/spotlight-overlay.tsx": "tour", "app/forge-builder.tsx": "builder",
   };
   for (const [path, reason] of Object.entries(holders)) assert.match(read(path), new RegExp(`useShellHold\\("${reason}"`), path);
+  assert.match(read("app/tour/spotlight-overlay.tsx"), /useShellHold\("tour", view\.status !== "ended"\)/, "a finished tour lets go");
+  assert.match(read("app/forge-how-to.tsx"), /<SpotlightTour /, "the Forge how-to tour is a spotlight tour, so it holds too");
   for (const path of ["app/quick-duel-table.tsx", "app/clash-table.tsx", "app/playtest.tsx"]) assert.match(read(path), /<ShellHold reason="match" \/>/, path);
 });
 

@@ -28,6 +28,8 @@
   }
   /* A live match owns the whole screen: no bar, no rail, and the top bar folds to its pull tab. */
   :root:has(.site-frame--match) { --pf-shell-bar: 0px; --pf-shell-rail: 0px; --pf-mobile-header-space: 0px; }
+  /* A sticky folder strip (PageTabs `sticky`, app/globals.css) sits under the top bar on phones: focus clears it too. */
+  @media (max-width: 860px) { :root:has(.page-tabs-shell.is-sticky) { scroll-padding-top: calc(var(--pf-mobile-header-space) + 52px + 8px); } }
 
   /* The page's foot clears the bar and the auto-battle pop-up (--pf-dock-space, set by app/live-bout-dock.tsx). */
   .site-frame { padding-bottom: calc(var(--pf-thumb-bar-space) + var(--pf-dock-space, 0px)); }
@@ -46,9 +48,9 @@
     border-bottom: 2px solid var(--pf-blue);
   }
   :root[data-theme="dark"] .shell-top { background: var(--pf-surface); border-bottom-color: var(--pf-line-strong); }
-  /* The ID card hangs from the top bar, so the bar rises while it is open: the auto-battle pop-up (z 50, later in the
-     page) would otherwise cover Settings, "Before you go" and Your saves. Still under the Thumb Tabs bar and notes. */
-  .shell-top:has(.user-menu-panel) { z-index: var(--pf-z-top-open); }
+  /* The ID card is a modal dialog in the top layer; where a browser lacks showModal it opens in the page, inside the top
+     bar, so the bar rises while it is open: the auto-battle pop-up (z 50, later in the page) would otherwise cover it. */
+  .shell-top:has(.agent-card[open]) { z-index: var(--pf-z-top-open); }
   .shell-brand, .shell-back, .shell-search {
     flex: none; min-width: 44px; min-height: 44px; display: grid; place-items: center;
     border: 0; border-radius: 50%; color: var(--pf-ink); background: transparent; text-decoration: none; cursor: pointer;
@@ -63,7 +65,7 @@
   .shell-title b { overflow: hidden; font: 400 21px/1.05 var(--pf-display); text-transform: uppercase; white-space: nowrap; text-overflow: ellipsis; }
 
   /* The Field Agent badge: a clipped mini ID that says where the file lives, in words. */
-  .user-menu-wrap { position: relative; flex: none; }
+  .agent-badge-wrap { position: relative; flex: none; }
   .agent-badge {
     position: relative; min-height: 46px; display: flex; align-items: center; gap: 8px; padding: 3px 12px 3px 4px;
     border: 1.5px solid var(--pf-line-strong); border-radius: 4px; color: var(--pf-ink); background: var(--pf-surface);
@@ -77,6 +79,8 @@
   .agent-badge-photo::after { content: ""; position: absolute; inset: -3px; border: 2px solid var(--pf-brass); border-radius: 5px; }
   .agent-badge[data-account="out"] .agent-badge-photo::after { border-style: dashed; }
   .agent-badge[data-account="attention"] .agent-badge-photo::after { border-color: var(--pf-action); }
+  /* Booster Tickets waiting: an ember dot on the photo's corner, ringed in the bar's paper so it reads on any avatar. */
+  .agent-badge-dot { position: absolute; top: -6px; right: -6px; z-index: 1; width: 13px; height: 13px; background: var(--pf-action); border: 2px solid var(--pf-surface); border-radius: 50%; }
   .agent-badge-text { display: grid; gap: 1px; line-height: 1; }
   .agent-badge-text b { font: 400 17px/1 var(--pf-display); }
   .agent-badge-text small { color: var(--pf-brass-text); font: 700 12px/1 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
@@ -84,28 +88,6 @@
   .agent-badge[data-account="attention"] .agent-badge-text small { color: var(--pf-action-text); }
   .agent-badge-name { display: none; }
 
-  /* The Field Agent menu until the ID card replaces it (M5): a paper sheet under the badge. */
-  .user-menu-panel {
-    position: absolute; top: calc(100% + 10px); right: 0; z-index: 100; width: min(360px, calc(100vw - 16px));
-    max-height: calc(100dvh - var(--pf-mobile-header-space) - var(--pf-thumb-bar-space) - 16px); overflow-y: auto;
-    display: grid; gap: 12px; padding: 14px; color: var(--pf-ink); background: var(--pf-surface-raised);
-    border: 1.5px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); box-shadow: 4px 5px 0 var(--pf-shadow-ink-color);
-  }
-  .user-menu-panel > header { display: flex; align-items: center; gap: 12px; }
-  .user-menu-panel > header img { width: 56px; height: 56px; border-radius: 4px; object-fit: cover; object-position: top; background: var(--pf-manila); border: 2px solid var(--pf-brass); }
-  .user-menu-panel > header div { display: grid; gap: 2px; min-width: 0; }
-  .user-menu-panel > header span { color: var(--pf-muted); font: 700 11px/1.2 var(--pf-label); letter-spacing: .12em; text-transform: uppercase; }
-  .user-menu-panel > header strong { font: 400 22px/1 var(--pf-display); text-transform: uppercase; overflow-wrap: anywhere; }
-  .user-menu-panel > header small { color: var(--pf-ink-soft); font-size: 13px; }
-  .user-menu-links { display: grid; border: 1px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); background: var(--pf-surface); }
-  .user-menu-settings { min-height: 48px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; border: 0; border-bottom: 1px solid var(--pf-line); color: var(--pf-ink); background: transparent; font: 700 15px/1 var(--pf-label); letter-spacing: .05em; text-transform: uppercase; text-align: left; cursor: pointer; }
-  .user-menu-settings:last-child { border-bottom: 0; }
-  .user-menu-settings:hover { background: var(--pf-surface-raised); }
-  .user-menu-settings span { color: var(--pf-muted); }
-  .user-menu-install-note { margin: 0; padding: 10px 12px; color: var(--pf-ink-soft); font-size: 13px; }
-  .user-menu-lighting { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .user-menu-lighting > span { font: 700 13px/1 var(--pf-label); letter-spacing: .08em; text-transform: uppercase; }
-  .theme-toggle { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 12px; border: 1.5px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); color: var(--pf-ink); background: var(--pf-surface); font: 700 14px/1 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
 
   /* ---------- Thumb Tabs bar: Home · Story · PLAY · Cards · Desk ---------- */
   .shell-bar {
@@ -250,6 +232,11 @@
   .desk-clearance-copy b { font: 700 13px/1.2 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; }
   .desk-clearance-copy small { color: var(--pf-muted); }
   .shell-level-seal { flex: none; display: inline-grid; place-items: center; width: 40px; height: 40px; border: 2px solid var(--pf-brass-text); border-radius: 50%; color: var(--pf-brass-text); font: 400 15px/1 var(--pf-display); }
+  /* The site footer's lines, where there is no footer (below the rail): a filing slip, not a button. */
+  .desk-colophon { margin: 0; display: grid; gap: 4px; padding: 12px 14px 4px; border-top: 1.5px dashed var(--pf-line-strong); color: var(--pf-ink-soft); text-align: center; }
+  .desk-colophon b { font: 700 11px/1.2 var(--pf-label); letter-spacing: .14em; text-transform: uppercase; color: var(--pf-ink); }
+  .desk-colophon span { font: 400 16px/1.25 var(--pf-display); }
+  .desk-colophon small { color: var(--pf-brass-text); font: 700 11px/1.3 var(--pf-mono); letter-spacing: .06em; text-transform: uppercase; }
   .shell-meter { display: block; height: 8px; border: 1px solid var(--pf-ink); background: var(--pf-surface); }
   .shell-meter i { display: block; height: 100%; background: var(--pf-brass); }
 
