@@ -109,13 +109,13 @@ test("a draft survives a closed tab: written to localStorage, read back cleaned,
   assert.equal(back.desk.design.name, "Desk Lamp Lariat");
   assert.equal(back.desk.design.power, 5);
   assert.equal(back.savedAt, NOW);
-  assert.ok([...store.map.keys()].every((key) => key.startsWith("dojo-deckbuilder-v2:")));
+  assert.ok([...store.map.keys()].every((key) => key.startsWith("paper-fu:")));
   clearDraftFrom(store);
   assert.equal(readDraftFrom(store), null);
   // A visit's desk sits in its own key; the earlier releases' sessionStorage draft is still read.
   writeDraftTo(store, record, VISIT_KEY);
   assert.equal(readDraftFrom(store, VISIT_KEY).desk.design.name, "Desk Lamp Lariat");
-  const legacy = memory({ "dojo-deckbuilder-v2:paper-fu-forge-draft": JSON.stringify(deskOf(design("Old Visit"), { openUid: "ABCD1234", origin: "template" })) });
+  const legacy = memory({ "paper-fu:paper-fu-forge-draft": JSON.stringify(deskOf(design("Old Visit"), { openUid: "ABCD1234", origin: "template" })) });
   const old = readLegacyVisitFrom(legacy);
   assert.equal(old.desk.design.name, "Old Visit");
   assert.equal(old.desk.openUid, "ABCD1234");

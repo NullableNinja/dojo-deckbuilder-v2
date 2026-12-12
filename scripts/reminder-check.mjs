@@ -25,7 +25,7 @@ execFileSync(process.execPath, ["node_modules/vite/bin/vite.js", "build", "--out
 const port = await new Promise((resolve) => { const server = createServer(); server.listen(0, () => { const { port: free } = server.address(); server.close(() => resolve(free)); }); });
 const preview = spawn(process.execPath, ["node_modules/vite/bin/vite.js", "preview", "--outDir", dist, "--port", String(port), "--strictPort"], { stdio: ["ignore", "pipe", "pipe"] });
 await new Promise((resolve, reject) => { const timer = setTimeout(() => reject(new Error("preview did not start")), 20000); preview.stdout.on("data", (chunk) => { if (String(chunk).includes(String(port))) { clearTimeout(timer); resolve(); } }); });
-const base = `http://localhost:${port}/dojo-deckbuilder-v2/`;
+const base = `http://localhost:${port}/dojo-deckbuilder/`;
 
 const failures = [];
 const browser = await chromium.launch();
@@ -68,7 +68,7 @@ try {
     if (!back.open || !/on file/i.test(back.title)) failures.push(`${where}: Sign in did not open the Badge Office (${JSON.stringify(back)})`);
     await tab.keyboard.press("Escape");
     await tab.clock.runFor(500);
-    const record = await tab.evaluate(() => JSON.parse(localStorage.getItem("dojo-deckbuilder-v2:signin-reminder-v1") ?? "null"));
+    const record = await tab.evaluate(() => JSON.parse(localStorage.getItem("paper-fu:signin-reminder-v1") ?? "null"));
     if (record?.notNow !== 1) failures.push(`${where}: closing the card unfinished did not count as Not now (${JSON.stringify(record)})`);
     await second.close();
   }

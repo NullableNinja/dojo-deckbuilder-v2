@@ -9,7 +9,7 @@
 const { chromium, devices } = require('playwright');
 const OUT = process.argv[2];
 const BASE = process.argv[3] ?? 'http://localhost:4470/';
-const KEY = 'dojo-deckbuilder-v2:paper-fu-forge-v1';
+const KEY = 'paper-fu:paper-fu-forge-v1';
 const results = [];
 const check = (label, ok, detail = '') => { results.push(`${ok ? 'PASS' : 'FAIL'} ${label}${detail ? ` — ${detail}` : ''}`); };
 

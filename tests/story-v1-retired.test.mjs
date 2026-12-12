@@ -15,8 +15,8 @@ import { campaignDone, parseLivingSave, recordOpen } from "../app/living-dojo.ts
 import { SAVE_RECORDS } from "../app/save-manifest.ts";
 
 const ENV = demoEnv();
-const LIVING_KEY = "dojo-deckbuilder-v2:paper-fu-living-dojo-v1";
-const CAREER_KEY = "dojo-deckbuilder-v2:paper-fu-career-v1";
+const LIVING_KEY = "paper-fu:paper-fu-living-dojo-v1";
+const CAREER_KEY = "paper-fu:paper-fu-career-v1";
 const STAMP = "2026-11-20T10:00:00Z";
 
 function memoryStorage(seed = {}) {

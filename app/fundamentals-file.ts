@@ -5,6 +5,7 @@
 import { certified, EXAMINERS, examOpen, type FundamentalsProgress } from "./fundamentals.ts";
 import { visitStorage } from "./save-store.ts";
 
+import { saveKey } from "./save-manifest.ts";
 /** Page ids, in order: the four examiners, then the certificate. */
 export const CERTIFICATE = "certificate";
 export const FILE_PAGES = [...EXAMINERS.map((examiner) => examiner.id), CERTIFICATE];
@@ -53,7 +54,7 @@ export function shiftAnnouncement(to: number) {
 
 // ---------- The visit's note (sessionStorage; lost when the tab closes, which is the point) ----------
 
-const SEEN_KEY = "dojo-deckbuilder-v2:fundamentals-file-seen";
+const SEEN_KEY = saveKey("fundamentals-file-seen");
 
 /** The exams that were passed when the file was last open this visit, or null when it was not open yet. */
 export function readSeenPassed(): string[] | null {

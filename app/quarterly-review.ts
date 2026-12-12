@@ -10,6 +10,7 @@ import { Rng } from "../engine/rng.mjs";
 import type { Edition } from "./editions.ts";
 import { saveStorage } from "./save-store.ts";
 
+import { saveKey } from "./save-manifest.ts";
 const FIGHTERS = FIGHTER_CARDS.map((card) => card.catalogId);
 /** The Equipment the Regional Manager may carry: the Second Printing cards that run (the runtime pack), in its order. */
 const EQUIPMENT = SECOND_PRINTING_RUNTIME_CARDS.filter((card) => config.bossEquipment.subtypes.includes(card.subtype)).map((card) => card.catalogId);
@@ -56,7 +57,7 @@ export function reviewSetup(week: string, fighterId: string, edition: Edition = 
 
 // ---------- Store ----------
 export type ReviewRecord = { week: string; best: number; bestFighter: string | null; attempts: Record<string, number>; lastWeek: { week: string; best: number } | null };
-const KEY = "dojo-deckbuilder-v2:paper-fu-quarterly-review-v1";
+const KEY = saveKey("paper-fu-quarterly-review-v1");
 const blank = (week: string): ReviewRecord => ({ week, best: 0, bestFighter: null, attempts: {}, lastWeek: null });
 
 /** The record for `week`: a new week starts fresh and keeps the previous week's best as last week's. */

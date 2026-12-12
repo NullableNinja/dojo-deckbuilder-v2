@@ -6,10 +6,11 @@
 // while the player types or has just tapped, and 5 seconds after the last of those ends.
 import type { ShellHoldReason } from "./shell-busy.ts";
 
+import { saveKey } from "./save-manifest.ts";
 export const REMINDER_RECORD = "signin-reminder-v1";
-export const REMINDER_KEY = "dojo-deckbuilder-v2:signin-reminder-v1";
+export const REMINDER_KEY = saveKey("signin-reminder-v1");
 /** The visit flag: the reminder has shown in this tab already. */
-export const REMINDER_VISIT_KEY = "dojo-deckbuilder-v2:signin-reminder-shown";
+export const REMINDER_VISIT_KEY = saveKey("signin-reminder-shown");
 
 export const VISIBLE_MS = 30_000;
 export const SETTLE_MS = 5_000;

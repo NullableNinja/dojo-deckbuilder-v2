@@ -4,11 +4,12 @@ import casesJson from "../content/case-files.json" with { type: "json" };
 import type { TableOptions } from "./engine-session.ts";
 import { saveStorage } from "./save-store.ts";
 
+import { saveKey } from "./save-manifest.ts";
 export type CaseFile = { id: string; number: string; title: string; bosses: [string, string, string]; briefing: string; twist: string; table: TableOptions; team: [string, string, string] };
 export const CASE_FILES = casesJson.cases as unknown as CaseFile[];
 
 export type CaseProgress = Record<string, { closed: boolean; bestStage: number; attempts: number }>;
-const KEY = "dojo-deckbuilder-v2:paper-fu-cases-v1";
+const KEY = saveKey("paper-fu-cases-v1");
 
 export function readCaseProgress(): CaseProgress {
   try { const parsed = JSON.parse(saveStorage.getItem(KEY) ?? "{}"); return parsed && typeof parsed === "object" ? parsed : {}; } catch { return {}; }

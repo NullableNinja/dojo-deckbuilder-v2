@@ -8,6 +8,7 @@ import { readWatched, watchRecord, writeWatched } from "./watched-record.ts";
 export type AccentKey = "ember" | "crimson" | "hot-pink" | "cobalt" | "brass" | "plum" | "guard";
 import type { Theme } from "./theme-choice.ts";
 import { HAND_LAYOUTS, type HandLayout } from "./hand-layouts.ts";
+import { saveKey } from "./save-manifest.ts";
 export type { Theme } from "./theme-choice.ts";
 export type AvatarKey = "baron-von-backflip" | "blurry-monk" | "boo-fu" | "century-bob" | "coach-karen" | "crash-test-dummy" | "disco-dojo-dan" | "doodle-bopper" | "dopplebopper" | "flaming-monk-dude-broski" | "glitterpunch" | "honorable-trash-panda" | "ink-fist" | "janitor-joe" | "karatesaurus" | "master-mimefu" | "miss-direction" | "paper-crain" | "punchline-pete" | "sleepy-chad" | "the-belt-collector" | "the-nerfhammer" | "the-rebooter" | "el-pollo-rojo" | "mr-bobby" | "sensei-ducktape" | "wavey-davey";
 export type PreferenceDensity = "roomy" | "tight";
@@ -41,8 +42,8 @@ export type PresentationPreferences = Pick<UserPreferences, "density" | "reduced
 export const presentationOf = ({ density, reducedMotion, toastDuration, effectIntensity, displayFace }: UserPreferences): PresentationPreferences =>
   ({ density, reducedMotion, toastDuration, effectIntensity, displayFace });
 
-export const USER_PREFERENCES_STORAGE_KEY = "dojo-deckbuilder-v2:paper-fu-user-profile-v1";
-export const LEGACY_LAB_STORAGE_KEY = "dojo-deckbuilder-v2:paper-fu-design-lab-v2";
+export const USER_PREFERENCES_STORAGE_KEY = saveKey("paper-fu-user-profile-v1");
+export const LEGACY_LAB_STORAGE_KEY = saveKey("paper-fu-design-lab-v2");
 export { THEME_STORAGE_KEY } from "./theme-choice.ts";
 
 /* Browser chrome colour per theme: the light header's --pf-surface-raised and the dark --pf-canvas-deep. index.html sets

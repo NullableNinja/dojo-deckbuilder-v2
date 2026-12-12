@@ -1,7 +1,8 @@
 // Kata Problems progress on this device: attempts, the first solve, and whether it was a clean solve (first try,
 // no hint). Kept apart from the solver so the Wardrobe can read the tally without loading the engine.
 import { saveStorage } from "./save-store.ts";
-const KEY = "dojo-deckbuilder-v2:paper-fu-kata-v1";
+import { saveKey } from "./save-manifest.ts";
+const KEY = saveKey("paper-fu-kata-v1");
 
 export type KataEntry = { solvedAt: string; attempts: number; clean?: boolean };
 export type KataProgress = Record<string, KataEntry>;

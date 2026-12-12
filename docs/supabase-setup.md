@@ -344,9 +344,9 @@ so.
 
 **Authentication, URL Configuration**:
 
-- *Site URL*: `https://nullableninja.github.io/dojo-deckbuilder-v2/`
-- *Redirect URLs*: exactly `https://nullableninja.github.io/dojo-deckbuilder-v2/` (no wildcards). For testing a
-  local build you may add `http://localhost:4173/dojo-deckbuilder-v2/` and remove it again afterwards.
+- *Site URL*: `https://nullableninja.github.io/dojo-deckbuilder/`
+- *Redirect URLs*: exactly `https://nullableninja.github.io/dojo-deckbuilder/` (no wildcards). For testing a
+  local build you may add `http://localhost:4173/dojo-deckbuilder/` and remove it again afterwards.
 - Later, the Android app (Capacitor) adds its own address here, for example `com.nullableninja.dojo://auth-callback`,
   and the build sets `VITE_SUPABASE_REDIRECT_URL` to it.
 

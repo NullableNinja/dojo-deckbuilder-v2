@@ -8,7 +8,8 @@
 //     the page this build kept at install opens, so the page and its files always match.
 const BUILD = "__SW_BUILD__";
 const ASSETS = __SW_ASSETS__;
-const CACHE_PREFIX = "dojo-deckbuilder-v2-companion-";
+// Not "dojo-deckbuilder-companion-": the classic game on the same origin deletes caches with that prefix.
+const CACHE_PREFIX = "paper-fu-companion-";
 const CACHE_NAME = `${CACHE_PREFIX}${BUILD}`;
 const ASSET_CACHE = `${CACHE_PREFIX}assets`;
 const NAVIGATION_WAIT_MS = 4000;

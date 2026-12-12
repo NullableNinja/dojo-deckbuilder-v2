@@ -3,7 +3,8 @@
 import config from "../content/field-test.json" with { type: "json" };
 import { saveStorage } from "./save-store.ts";
 
-export const FIELD_TEST_KEY = "dojo-deckbuilder-v2:paper-fu-field-test-v1";
+import { saveKey } from "./save-manifest.ts";
+export const FIELD_TEST_KEY = saveKey("paper-fu-field-test-v1");
 export type FieldTestStatus = { active: { fighterId: string; floor: number; floorName: string; hp: number; maxHp: number } | null; bestFloor: number; runsPassed: number; floors: number };
 
 const STOP_FLOORS = config.floors.flatMap((floor, index) => floor.stops.map(() => index));
