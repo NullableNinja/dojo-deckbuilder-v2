@@ -27,6 +27,8 @@ export type CharacterCardProps = {
   face?: CardFaceStyle;
   /** Image loading: a grid of fighters loads lazily, a result certificate eagerly. */
   lazy?: boolean;
+  /** Inside a control that names the fighter itself (a picker button): the card is hidden from screen readers. */
+  decorative?: boolean;
   className?: string;
   style?: CSSProperties;
 };
@@ -38,14 +40,15 @@ export const characterArt = (fighter: CharacterCardData) =>
 /** The printed First Printing card, which the Case File face keeps showing. */
 const printedCard = (fighter: CharacterCardData) => fighter.edition === "second-printing" ? undefined : artistUrl(fighter);
 
-export function CharacterCard({ fighter, stamps = [], art, face: faceProp, lazy = true, className = "", style }: CharacterCardProps) {
+export function CharacterCard({ fighter, stamps = [], art, face: faceProp, lazy = true, decorative = false, className = "", style }: CharacterCardProps) {
   const worn = useCardFace();
   const face = faceProp ?? worn;
   const model = characterModel(fighter);
   const label = characterSpeech(fighter, model, stamps);
+  const named = decorative ? { "aria-hidden": true } as const : { "aria-label": label };
   const loading = lazy ? "lazy" : undefined;
   const printed = face === "case-file" ? printedCard(fighter) : undefined;
-  if (printed) return <article className={`pf-face cf-printed ${className}`} data-face="case-file" data-family="fighter" style={style} aria-label={label}>
+  if (printed) return <article className={`pf-face cf-printed ${className}`} data-face="case-file" data-family="fighter" style={style} {...named}>
     <img src={printed} alt="" loading={loading} decoding="async" />
     {stamps.length > 0 && <span className="cf-stamps" aria-hidden="true">{stamps.map((stamp) => <b key={stamp}>{stamp}</b>)}</span>}
   </article>;
@@ -53,7 +56,7 @@ export function CharacterCard({ fighter, stamps = [], art, face: faceProp, lazy 
   const portrait = art ?? characterArt(fighter);
   const shapes = { "--cf-badge": badgeMask(frame.badge), "--cf-icon": iconMask(frame.icon), ...style } as CSSProperties;
   return <article className={`pf-face ${className}`} data-face="character" data-family="fighter" data-worn={face} data-badge={frame.badge} data-silhouette={frame.silhouette} data-spine={frame.spine} data-colour={frame.colour} data-powers={model.powers.length}
-    style={shapes} aria-label={label}>
+    style={shapes} {...named}>
     <div className="cf-card">
       <span className="cf-edge" aria-hidden="true" />
       <div className="cf-paper">

@@ -107,3 +107,26 @@ test("the face text keeps the 10 px floor in its stylesheet", () => {
   for (const [, size] of css.matchAll(/--(?:num|name|word):\s*([\d.]+)px/g)) assert.ok(Number(size) >= 10, `size variable ${size}px`);
   for (const [, size] of css.matchAll(/max\(([\d.]+)px/g)) assert.ok(Number(size) >= 4, "floors are real px values");
 });
+
+test("every place a fighter is shown as a card wears the character face, and the result never shows the old printed card", () => {
+  const places = {
+    "app/quick-duel-table.tsx": "result certificate and the mat's fighter inspector",
+    "app/playtest.tsx": "legacy result certificate and the Play dossier",
+    "app/play-setup-parts.tsx": "the Play fighter picker",
+    "app/personnel-page.tsx": "the Personnel file",
+    "app/card-library.tsx": "the Card Library's fighters",
+    "app/field-test-page.tsx": "the Corporate Ladder pick",
+    "app/fundamentals-page.tsx": "the Fundamentals examiners",
+    "app/saga-card.tsx": "Story Mode's Who fights",
+    "app/forge-gold-stars.tsx": "the Forge's fighter upgrade",
+    "app/card-face.tsx": "any Second Printing fighter dealt to CardFace",
+  };
+  for (const [file, place] of Object.entries(places)) assert.match(read(file), /<CharacterCard\b/, `${place} (${file}) uses the character card`);
+  for (const file of ["app/quick-duel-table.tsx", "app/playtest.tsx"]) {
+    const source = read(file);
+    const frame = source.slice(source.indexOf('className="victory-art-frame"'), source.indexOf('className="victory-art-frame"') + 300);
+    assert.doesNotMatch(frame, /artistUrl|<img/, `${file}: the winner is the character card, not the printed raster`);
+    assert.match(frame, /Official winner/);
+  }
+  assert.match(read("app/saga-arc.tsx"), /stamps=\{\["Story loan"\]\}/, "Story Mode's lead wears its Story loan stamp");
+});

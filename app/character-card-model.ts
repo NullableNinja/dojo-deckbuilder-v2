@@ -10,7 +10,7 @@ import { fighterPowers, type FighterPower } from "./fighter-abilities.ts";
 export type CharacterStatData = { label: string; value: string | number; role?: string };
 export type CharacterCardData = {
   catalogId: string; id?: string; name: string; cardType?: string; designType?: string; edition?: string;
-  stats?: Record<string, string | number> | null; rail?: CharacterStatData[] | null;
+  stats?: Record<string, unknown> | null; rail?: CharacterStatData[] | null;
   rulesText?: string | null; flavorText?: string | null; image?: string | null;
   /** The series line, when the fighter is not a printing's card (a Fundamentals examiner). */
   series?: string;
