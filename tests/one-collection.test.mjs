@@ -22,7 +22,10 @@ test("the Second Printing series are their own lists, valid, with the ids and ke
   const mirrorIds = new Set(series.series.filter((entry) => entry.from).map((entry) => entry.id));
   const ids = (econ) => econ.seriesStatus(fresh(econ)).filter((entry) => mirrorIds.has(entry.id)).map((entry) => [entry.id, entry.total, entry.unlockLevel]);
   assert.equal(ids(economy).length, 8, "the eight mirrored series");
-  assert.deepEqual(ids(economy), ids(mirrored), "same series, sizes and Clearance Levels as the mirrors: collections carry over");
+  // Same series and Clearance Levels as the mirrors; three also carry the retired starter kits' cards (cut-over M12).
+  const kitCards = new Set(packs.packs.filter((pack) => pack.grant === "retired").flatMap((pack) => pack.cards.map((card) => `${prefix}${card.catalogId}`)));
+  const listed = new Map(series.series.map((entry) => [entry.id, entry.cards.filter((card) => kitCards.has(card.catalogId)).length]));
+  assert.deepEqual(ids(economy).map(([id, total, level]) => [id, total - listed.get(id), level]), ids(mirrored), "same series, sizes (less the kit cards) and Clearance Levels as the mirrors");
   const names = new Map(collectible.cards.map((card) => [card.catalogId, card.name]));
   for (const entry of series.series) for (const card of entry.cards) assert.equal(card.name, names.get(card.catalogId), "named with its Second Printing name");
   // A list can now differ from its First Printing booster: drop a card and the economy follows the list.
@@ -155,8 +158,12 @@ test("a series already claimed in the First Printing is not paid again when the 
   assert.ok(before.claimedSeries.includes("iron-wall"));
   const { state, summary } = economy.migrateToOneCollection(before);
   assert.deepEqual(summary.series, ["iron-wall-second-printing"]);
-  assert.ok(economy.seriesStatus(state).find((entry) => entry.id === "iron-wall-second-printing").complete);
-  const settled = economy.settle(state);
+  // The list also holds the retired Guardian Kit's cards now: file them so the list is complete, then settle.
+  const missing = economy.seriesStatus(state).find((entry) => entry.id === "iron-wall-second-printing");
+  const listed = series.series.find((entry) => entry.id === "iron-wall-second-printing").cards.map((card) => card.catalogId);
+  const complete = { ...state, opened: [...new Set([...state.opened, ...listed])] };
+  assert.ok(missing && economy.seriesStatus(complete).find((entry) => entry.id === "iron-wall-second-printing").complete);
+  const settled = economy.settle(complete);
   assert.equal(settled.state.wallet[economy.FOIL_SHEET] ?? 0, before.wallet[economy.FOIL_SHEET] ?? 0, "no Foil Sheets minted");
   assert.deepEqual(settled.report.series, []);
 });
@@ -248,6 +255,16 @@ test("after the migration a Foil Sheet never draws a card that has a Second Prin
   const pool = economy.foilPool(migrated);
   assert.ok(pool.length > 0);
   for (const key of pool) assert.ok(key.startsWith(prefix) || !collectible.cards.some((card) => card.catalogId === `${prefix}${key}`), key);
+});
+
+test("every Second Printing twin of a retired starter kit's cards is in a series, so a new career can collect it", () => {
+  const inSeries = new Set(series.series.flatMap((entry) => entry.cards.map((card) => card.catalogId)));
+  const kits = packs.packs.filter((pack) => pack.grant === "retired");
+  assert.equal(kits.length, 3);
+  for (const kit of kits) for (const { catalogId } of kit.cards) {
+    const twin = `${prefix}${catalogId}`;
+    if (collectible.cards.some((card) => card.catalogId === twin)) assert.ok(inSeries.has(twin), `${kit.id}: ${twin}`);
+  }
 });
 
 test("the series check catches a misnamed card, a card in two series, two series replacing one booster and a short list", () => {
