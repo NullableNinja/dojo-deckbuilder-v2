@@ -1,6 +1,7 @@
 # Second Printing cut-over plan: one printing for everyone
 
-Status (Dec 12, branch `sp-cutover-1`): **M1, M2, M3, M4 and M8 are built**; M9 (Tag Team and Free-for-All) was built in
+Status (Dec 12, branch `sp-cutover-1`): **M1, M2, M3, M4 and M8 are built**; M5 and M10 were built after them on
+`story-v2-next` (see each milestone); M9 (Tag Team and Free-for-All) was built in
 another session. The edition switch (`secondPrintingPlayable` in `content/edition-policy.json`) is still **off**.
 - **M1:** every Second Printing match deals the rewritten starters (a generic overlay at the loader seam; table revision 6
   keeps older saves and Kata Problems on the canonical starters); the Library's Second Printing tab has a Starter deck
@@ -200,7 +201,16 @@ fighters, 3-6 seats, "each player" effects in seat order (decision 226) and the 
 Likely two sittings (Tag Team, then Free-for-All). *Acceptance:* seeded matches in each mode finish clean and replay
 exactly. *Browser:* a Six-Fighter Brawl on desktop and a Tag Team match on a phone, both themes.
 
-**M10. One collection.** Second Printing booster series become their own lists (not mirrors); search reads the Second
+**M10. One collection.** *Done (Dec 12, branch `story-v2-next`):* the eight Second Printing series are their own lists in
+`content/editions/second-printing/series.json` (same ids, keys and Clearance offsets as the mirrors they replace, cards
+named with their Second Printing names; seeded and checked by `scripts/build-second-printing-series.mjs`, edit by hand
+from now on); search reads each Second Printing card's rules text and tags (`app/search-second-printing.ts`, the fields
+added to `collectible.json`); `economy.migrateToOneCollection` (engine/collection.mjs, `COLLECTION_MIGRATION` 1) is
+written and tested in `tests/one-collection.test.mjs` but not run for anyone: M11 calls it on load. It adds each owned
+First Printing card's Second Printing twin, carries foils, sums stamp plays and wins into the twin, removes nothing,
+lists renamed cards for the summary, and a second run changes nothing. Note: the cards it adds may complete Second
+Printing series, which pay their completion rewards at the career's next settle.
+*Original brief:* Second Printing booster series become their own lists (not mirrors); search reads the Second
 Printing list and rules text; and the collection migration (section 3) is written and tested, but not yet run for
 players. *Acceptance:* a test migrates a fixture career with First Printing cards, stamps and foils and checks nothing
 is lost and that running it twice changes nothing.
