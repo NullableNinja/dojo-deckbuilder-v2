@@ -54,7 +54,7 @@ import { EventContextStrip } from "./event-context-strip";
 import { playFoleyCues, setFoleySettings, useFoleySettings } from "./paper-foley";
 import { BossTelegraphStrip } from "./boss-telegraph";
 import { CharacterCard, type CharacterCardData } from "./character-card";
-import { CardPicture, isDigitalCard, DockButton, tourCard, MomentumMeter, OfferChip, useHpTrail, type DeskView, type Vfx, type VfxKind, TargetChips, dockButtons, dockExtras, PHASE_WORD, PREVIEW_ICON, SeatContext, StatGlyph, actionHint, answerHint, bossTitle, cardKind, coachLine, dockLabel, handHeading, healthTier, healthTierWord, hpValueText, hpBand, hpMood, hpText, previewClass, previewSentence, primaryAction, useSeats, zoneText, type MatCard } from "./mat-parts";
+import { CardPicture, GoesFirstNote, isDigitalCard, DockButton, tourCard, MomentumMeter, OfferChip, useHpTrail, type DeskView, type Vfx, type VfxKind, TargetChips, dockButtons, dockExtras, PHASE_WORD, PREVIEW_ICON, SeatContext, StatGlyph, actionHint, answerHint, bossTitle, cardKind, coachLine, dockLabel, handHeading, healthTier, healthTierWord, hpValueText, hpBand, hpMood, hpText, previewClass, previewSentence, primaryAction, useSeats, zoneText, type MatCard } from "./mat-parts";
 import { PhoneDesk, PhoneMat, usePhoneMat, type PhoneDeskProps, type PhoneMatProps } from "./phone-mat";
 import { brokenItems, buyLabel, durabilityOn, wearPrice, wearTableOf } from "./durability";
 import { DurabilityStamp, useWearTable, WearGlyph, WearTableContext } from "./durability-parts";
@@ -995,7 +995,7 @@ function SeatPanel({ game, seat, label, enemy, vfx, vfxVariant, onInspect, onOpe
   const xpProgress = nextBelt ? Math.max(0, Math.min(100, (seat.xp - belt.xp) / Math.max(1, nextBelt.xp - belt.xp) * 100)) : 100;
   const hpProgress = Math.max(0, Math.min(100, seat.hp / Math.max(1, seat.maxHp) * 100));
   const stats = seatStats(game, seat);
-  const statuses = statusLabels(seat);
+  const statuses = statusLabels(seat, game);
   // What the player's Gold Stars bought for this seat's fighter (app/workshop-table.ts), as the table recorded it.
   const commendation = carriedUpgrades((game as unknown as { tableOptions?: Parameters<typeof carriedUpgrades>[0] }).tableOptions, seat.id, fighter.catalogId).commendation;
   // Where the table has no Combo step at Ascend, the Combos a fighter knows are looked up in their loadout.
@@ -1057,6 +1057,7 @@ function CombatStage({ game, phase, location, selected, incoming, exchange, log,
         <small><i>SCENE RULE</i>{location?.rulesText ?? "Locations are switched off for this table. No scene rules apply."}</small>
       </button>
       <div><span>ROUND</span><b>{game.round}</b><small>{PHASE_WORD[phase]}</small></div>
+      <GoesFirstNote game={game} me={HUMAN} them={COMPUTER} variant="desk" />
     </header>
     <div className="clash-field" onDragOver={(event) => event.preventDefault()} onDrop={handleDrop} aria-label="Combat stage. Drag a playable card here or use its button.">
       <StageSlot card={humanCard as MatCard | null} side="player" label={incoming ? "Your response" : "Your declaration"} onInspect={onInspect} />

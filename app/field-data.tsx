@@ -1,19 +1,22 @@
-// Field Data in a card's Dossier: what thousands of seeded bot games on the real engine say about the card
-// (app/data/field-data.json, made by scripts/field-data.mjs). Bots, not people, so it reads as a lead, not a verdict.
-import fieldData from "./data/field-data.json";
+// Field Data in a card's Dossier: what thousands of seeded bot games on the real engine say about the card, in the
+// card's own printing (app/data/field-data.json and field-data-second-printing.json, made by scripts/field-data.mjs).
+// Bots, not people, so it reads as a lead, not a verdict.
 import { clashCardByCatalogId } from "./clash-engine.ts";
+import { FIELD_DATA, fieldEntry } from "./field-data-files.ts";
+import { SECOND_PRINTING_CARDS } from "./search-second-printing.ts";
+import type { Edition } from "./editions.ts";
 import "./field-data.css";
 
-type FieldEntry = { offered: number; bought: number; buyRate: number; winRate: number; avgRound: number; played: number; damagePerPlay: number; preventedPerPlay: number; bestWith: { fighter: string; games: number; winRate: number } | null; pairedWith: string | null };
-const DATA = fieldData as { generated: { games: number; note: string }; cards: Record<string, FieldEntry> };
-
 const percent = (value: number) => `${Math.round(value * 100)}%`;
-const name = (id: string | null | undefined) => (id && clashCardByCatalogId(id)?.name) || "—";
+const SECOND_NAMES = new Map(SECOND_PRINTING_CARDS.map((card) => [card.sourceCatalogId, card.name]));
+/** A card's name in that printing (a fighter's is the same in both). */
+const nameIn = (edition: Edition) => (id: string | null | undefined) => (id && ((edition === "second-printing" && SECOND_NAMES.get(id)) || clashCardByCatalogId(id)?.name)) || "—";
 
-
-export function FieldDataPanel({ catalogId }: { catalogId: string }) {
-  const entry = DATA.cards[catalogId];
+export function FieldDataPanel({ catalogId, edition = "first-printing" }: { catalogId: string; edition?: Edition }) {
+  const entry = fieldEntry(catalogId, edition);
   if (!entry) return null;
+  const DATA = FIELD_DATA[edition];
+  const name = nameIn(edition);
   const edge = entry.winRate - 0.5;
   return <section className="field-data" aria-labelledby={`field-data-${catalogId}`}>
     <header><span className="eyebrow">Field data · {DATA.generated.games.toLocaleString()} simulated bouts</span><h3 id={`field-data-${catalogId}`}>What the bots learned</h3></header>

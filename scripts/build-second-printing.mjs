@@ -192,7 +192,9 @@ const DEALT_TYPES = new Set(["Attack", "Defense", "Kata", "Consumable", "Weapon"
 const running = perCard.filter((card) => card.status === "runs" && (DEALT_TYPES.has(card.type) || card.coreRule)).map((card) => card.catalogId);
 const runtimeCard = (card) => card.combo ? { ...card, combo: Object.fromEntries(Object.entries(card.combo).filter(([key]) => key !== "comboMode")) } : card;
 const learnedCombos = JSON.parse(readFileSync(`${OUT}/learned-combos.json`, "utf8"));
-write("runtime.json", { schemaVersion: 1, edition: "second-printing", source: sha256, cards: cards.filter((card) => running.includes(card.catalogId)).map(runtimeCard), programs: Object.fromEntries(running.map((id) => [id, effects[id]])), learnedCombos });
+// The printing's Tempo rule (hand-authored tempo.json, without its comment): createSecondPrintingData lays it over turn.tempo.
+const { $comment: _tempoNote, ...tempo } = JSON.parse(readFileSync(`${OUT}/tempo.json`, "utf8"));
+write("runtime.json", { schemaVersion: 1, edition: "second-printing", source: sha256, cards: cards.filter((card) => running.includes(card.catalogId)).map(runtimeCard), programs: Object.fromEntries(running.map((id) => [id, effects[id]])), learnedCombos, tempo });
 const statuses = { schemaVersion: 1, edition: "second-printing", statuses: contract.statuses, removed: contract.removedActiveStatuses ?? [] };
 write("statuses.json", statuses);
 // What the collection deals in packs (engine/collection.mjs mirrors each First Printing booster): every printed card
@@ -203,7 +205,7 @@ write("manifest.json", { schemaVersion: 1, edition: "second-printing", source: S
 // What still keeps each Second Printing mode from being dealt (engine/game-factory.mjs), from the runtime pack the
 // browser deals, with every Boss fight content plans by catalog ID (scripts/planned-boss-fights.mjs). The edition policy
 // (app/edition-policy.ts) deals the First Printing in a mode that still waits.
-const runtimeData = createSecondPrintingData(await loadGameData(), { cards: cards.filter((card) => running.includes(card.catalogId)), programs: Object.fromEntries(running.map((id) => [id, effects[id]])), statuses, learnedCombos });
+const runtimeData = createSecondPrintingData(await loadGameData(), { cards: cards.filter((card) => running.includes(card.catalogId)), programs: Object.fromEntries(running.map((id) => [id, effects[id]])), statuses, learnedCombos, tempo });
 const readiness = secondPrintingReadiness(runtimeData, { bossFights: readPlannedBossFights() });
 write("modes.json", { schemaVersion: 1, edition: "second-printing", source: sha256, waitsFor: readiness });
 const bossReasons = readiness["dojo-drama"];

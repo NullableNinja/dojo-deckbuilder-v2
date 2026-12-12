@@ -1,0 +1,94 @@
+{
+  "variant": "richer",
+  "bouts": "real",
+  "style": "balanced",
+  "fork": "prize",
+  "runs": 60,
+  "seconds": 121.7,
+  "plan": {
+    "stops": 57,
+    "forks": 7,
+    "incidentPool": 60,
+    "threads": 4,
+    "memos": 16,
+    "cases": 16,
+    "deskItems": 12
+  },
+  "passRate": 50,
+  "floorReached": {
+    "mean": 4.5,
+    "median": 7
+  },
+  "lostOnFloor": {
+    "1": 8,
+    "2": 15,
+    "3": 6,
+    "4": 1
+  },
+  "lossesByKind": {
+    "bout": 17,
+    "elite": 41,
+    "boss": 10
+  },
+  "stopsSeen": {
+    "mean": 34.4,
+    "median": 57
+  },
+  "boutsPerRun": 16.9,
+  "boutsPassedRun": 27.2,
+  "winRate": 80,
+  "roundsPerBout": 4.5,
+  "eventStopsPerRun": 6.5,
+  "eventStopsPassedRun": 11,
+  "distinctEventsPerRun": 6.5,
+  "eventBeatsPerRun": 6.7,
+  "eventRepeatsPer10Runs": {
+    "shownPer10": 64.8,
+    "distinctPer10": 39.3,
+    "repeatsPer10": 25.5,
+    "repeatShare": 39.1
+  },
+  "repeatsInsideOneRun": 0,
+  "runsToSeeWholeEventPool": 57,
+  "threadsClosedPerRun": 0.6,
+  "threadsClosedPassedRun": 1.1,
+  "deskItemsPerRun": 2.1,
+  "decisionsPerRun": 23.8,
+  "decisionsPassedRun": 39.3,
+  "distinctContentPerRun": 29.5,
+  "newContentPerRun": {
+    "runs1to10": 9,
+    "runs11to30": 0.7,
+    "runs31to60": 0.1
+  },
+  "flavorRepeatShareInRun": {
+    "bout": 5.3,
+    "event": 85.1,
+    "boon": 5.4,
+    "supply": 4.1,
+    "break": 23,
+    "boss": 24.2,
+    "elite": 16.8,
+    "vending": 20
+  },
+  "houseRuleBoutShare": 52.8,
+  "minutes": {
+    "hand": 160.4,
+    "handPassedRun": 258.8,
+    "autoWatch1x": 5.5,
+    "autoWatch1xPassed": 8.2,
+    "autoWatch2x": 3,
+    "autoBriefSec": 7.1
+  },
+  "decisionsPerHandHour": 8.9,
+  "newContentPerHandHourRuns1to10": 3.5,
+  "merit": {
+    "handPerRun": 2778,
+    "handPassedRun": 4850,
+    "handPerHour": 1039,
+    "autoPerRun": 1179,
+    "autoPassedRun": 2065,
+    "timesheetDaily": 750,
+    "timesheetDaysPerPassedAutoRun": 2.8
+  }
+}

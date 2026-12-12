@@ -32,11 +32,6 @@ export function accountStrip(account: BadgeAccount, state: CloudState, lastSynce
   }
 }
 
-/** How far to the next Clearance Level. It never names what that level opens: a new mode is a surprise (the unlock reveal). */
-export function meritLine(toGo: number | null, nextLevel: number | null) {
-  return toGo === null || nextLevel === null ? "Top clearance" : `${Math.max(0, toGo).toLocaleString()} Merit to Level ${nextLevel}`;
-}
-
 /** The Packs quick button, or none while the Collection is still closed: a closed mode is never shown. */
 export type PacksButton = { label: string; note: string };
 export function packsButton(tickets: number, packsOpen: boolean): PacksButton | null {

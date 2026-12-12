@@ -17,7 +17,7 @@ Background and design: `docs/platform-plan.md` (section 2). Code: `app/cloud-con
 | Stored in the cloud | One row per player: the sign-in id (a random UUID), the save (the same records as a save file, minus device-only ones and heavy replays), a revision number, and two timestamps. No e-mail address or Google / Discord profile (name, picture) is copied into our table. The save does carry what the player typed or picked in the game, like any save file: the agent name and avatar choice from Settings. |
 | Stored by Supabase Auth | The sign-in account itself (e-mail address and the provider's id). That is Supabase's `auth.users`, which our site never reads back except as "Signed in as" on the player's own device. |
 | Public profile (migration 2, not used by the site yet) | The agent name, its four-digit number, avatar and board token, readable by signed-in players for friend search. Keyed by the sign-in id; no e-mail. See step 2b. |
-| Stored on the device | The session tokens, in the storage adapter under a private record (`cloud-session-v1`). They are never put in a save file, the device mirror or the cloud, and signing out revokes the session and deletes them. |
+| Stored on the device | The session tokens, in the storage adapter under a private record (`cloud-session-v1`). They are never put in a save file or the cloud, and signing out revokes the session and deletes them. |
 | Sent before sign-in | Nothing. No analytics, no anonymous sessions, no request at all. |
 | Who can read a save | Only its owner. Row-level security is on and forced; there is no policy for signed-out visitors, so the public key alone reads nothing. |
 | What the database checks on every write | It is the owner's row (and not an anonymous sign-in); the save is a Paper-Fu save (format, version, only known fields, at most 200 records, record names in the site's pattern, every record and change time text, at most 200 change times); at most 1 MB; at most one write every 5 seconds; the revision moves forward by exactly one (two devices cannot silently overwrite each other); `created_at`, `updated_at` and the owner are set by the database, not the browser. |
@@ -387,8 +387,9 @@ To give it to an account, run this once in the **SQL Editor**, with the e-mail t
 update auth.users set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb) || '{"paper_fu_entitlements": ["founder"]}'::jsonb where email = 'you@example.com';
 ```
 
-It shows after the next sign-in, or within the hour as the session refreshes: the ID card wears the plate, and the
-Wardrobe lists the frame and the title (nobody else sees them listed). To take it back, run the same statement with
+It shows the next time the site is opened while signed in (the site reads the account fresh once a visit), or right
+after signing in: the ID card wears the plate, and the Wardrobe lists the frame and the title (nobody else sees them
+listed). Equip them in the Wardrobe. To take it back, run the same statement with
 `'{"paper_fu_entitlements": []}'`. It is cosmetic only: no mode, reward or rule depends on it, and it is kept in the
 private session record on the device, never in a save file or the cloud save.
 
