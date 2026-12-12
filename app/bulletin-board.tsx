@@ -11,7 +11,7 @@ import { OFFERS_AUTO, queueLaunch } from "./launch-queue.ts";
 import { withMatchTable } from "./match-tables";
 import { navigate } from "./routing";
 import { useModeAccess } from "./mode-gate";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { markBulletinRead, pinnedBulletins } from "./world-state.ts";
 import { Term } from "./term";
 
@@ -48,6 +48,7 @@ export function BulletinBoard({ inFolder = false }: { inFolder?: boolean }) {
   const filesOpen = access.forMode("personnel")?.open !== false;
   const rivalry = rivalries[board.rivalryIndex];
   // A Story Mode World Change pins its Bulletin here until it is read (framework §1.3, home.pin).
+  const cork = useRef<HTMLDivElement>(null);
   const [pinned, setPinned] = useState(() => pinnedBulletins() as { id: string; headline: string; body: string }[]);
   const read = (id: string) => { markBulletinRead(id); setPinned((now) => now.filter((entry) => entry.id !== id)); };
   const answer = () => withMatchTable((matchTable) => {
@@ -57,7 +58,7 @@ export function BulletinBoard({ inFolder = false }: { inFolder?: boolean }) {
   const head = <header className="bulletin-head"><span className="home-block-tab" aria-hidden="true" /><div><h2 id="bulletin-title">Department Bulletin</h2><p>Week of {dayLabel(board.startDay)}. New notices every Monday, the same for every agent.</p></div></header>;
   return <section className={inFolder ? "bulletin is-in-folder" : "shell bulletin"} aria-labelledby={inFolder ? undefined : "bulletin-title"} aria-label={inFolder ? `Department Bulletin, week of ${dayLabel(board.startDay)}` : undefined}>
     {!inFolder && head}
-    <div className="bulletin-cork" data-pager-ignore={inFolder ? "" : undefined}>
+    <div ref={cork} className="bulletin-cork" data-pager-ignore={inFolder ? "" : undefined}>
       {pinned.map((notice) => <article key={notice.id} className="bulletin-notice bulletin-notice--world">
         <i className="bulletin-pin" aria-hidden="true" />
         <span className="bulletin-kicker">Story Mode · the world changed</span>
@@ -100,7 +101,37 @@ export function BulletinBoard({ inFolder = false }: { inFolder?: boolean }) {
         <p><b>{byId.get(rivalry.fighters[1])?.name}</b>: “{rivalry.lines[1]}”</p>
       </article>}
     </div>
+    <BulletinSteps cork={cork} />
   </section>;
+}
+
+/**
+ * On a phone the notices swipe sideways one at a time: this says which one is showing and steps with 44px buttons, so
+ * the board is not swipe-only (mobile audit shell-9). Hidden wider than a phone, where every notice shows.
+ */
+function BulletinSteps({ cork }: { cork: React.RefObject<HTMLDivElement | null> }) {
+  const [at, setAt] = useState(0);
+  const [count, setCount] = useState(0);
+  useEffect(() => {
+    const strip = cork.current;
+    if (!strip) return;
+    const read = () => {
+      const notes = Array.from(strip.children) as HTMLElement[];
+      setCount(notes.length);
+      const centre = strip.scrollLeft + strip.clientWidth / 2;
+      setAt(Math.max(0, notes.findIndex((note) => note.offsetLeft + note.offsetWidth > centre)));
+    };
+    read();
+    strip.addEventListener("scroll", read, { passive: true });
+    return () => strip.removeEventListener("scroll", read);
+  }, [cork]);
+  const go = (index: number) => (cork.current?.children[index] as HTMLElement | undefined)?.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+  if (count < 2) return null;
+  return <div className="bulletin-steps">
+    <button type="button" onClick={() => go(at - 1)} disabled={at <= 0} aria-label="Previous notice">‹</button>
+    <span aria-live="polite">{at + 1} of {count}</span>
+    <button type="button" onClick={() => go(at + 1)} disabled={at >= count - 1} aria-label="Next notice">›</button>
+  </div>;
 }
 
 /**

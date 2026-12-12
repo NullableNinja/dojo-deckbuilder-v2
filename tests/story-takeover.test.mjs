@@ -10,15 +10,16 @@ import { EngineSession } from "../app/engine-session.ts";
 import { economy } from "../app/career.ts";
 import { matchReceipt } from "../app/career-match.ts";
 
-const TABLE = withEdition({ tempo: true, locations: false, balancedMarket: true, houseRules: [] }, "first-printing");
+const TABLE = withEdition({ tempo: true, locations: false, balancedMarket: true, houseRules: [] }, "second-printing");
 const BOUT = { protagonistId: "DDB-CHR-CORE-001", opponentId: "DDB-CHR-CORE-006", difficulty: "student", seed: 9, seats: [{ hp: 25, maxHp: 25 }, { hp: 14, maxHp: 14 }], kind: "fight", chapterId: "parry-1" };
 const EVENT = { kind: "saga", id: "parry-1:9:3", chapter: "parry-1" };
 
-function watched() {
+/** The watched bout, stopped at a strike `share` of the way through (the middle one by default). */
+function watched(share = 0.5) {
   const { session, game } = sagaBoutSession(BOUT, TABLE, EVENT);
   playToEnd(session, game);
   const strikes = game.events.map((event, index) => ({ event, index })).filter(({ event }) => event.type === "attack");
-  return { session, game, mid: strikes[Math.floor(strikes.length / 2)].index };
+  return { session, game, mid: strikes[Math.floor(strikes.length * share)].index };
 }
 
 test("the save resumes at exactly the beat on screen: the fewest decisions after which that beat has happened", () => {
@@ -76,7 +77,9 @@ test("handed straight back, a taken-over bout ends exactly as watching it would 
 
 test("a hand-back keeps the turns played by hand as the player's on the receipt", async () => {
   const { handBackReceipt, handBackSession } = await import("../app/saga-bout-play.ts");
-  const { session, mid } = watched();
+  // Taken over a quarter of the way in: on the Second Printing table the middle strike leaves too few turns for two
+  // played by hand before the knockout.
+  const { session, mid } = watched(0.25);
   const save = takeOverSave(session, mid);
   // The player plays on by hand on the mat until a few turns are theirs, then hands back.
   const onMat = EngineSession.restore(save);

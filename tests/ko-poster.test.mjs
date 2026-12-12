@@ -32,7 +32,7 @@ import { koStory } from "../app/ko-story.ts";
 import { matchHighlights } from "../app/match-highlights.ts";
 import { koOnlySource, posterModel, posterSeats } from "../app/ko-poster-model.ts";
 
-const TABLE = withEdition({ tempo: true, locations: true, balancedMarket: true, houseRules: [] }, "first-printing");
+const TABLE = withEdition({ tempo: true, locations: true, balancedMarket: true, houseRules: [] }, "second-printing");
 const IDS = ["DDB-CHR-CORE-001", "DDB-CHR-CORE-016", "DDB-CHR-CORE-027", "DDB-CHR-CORE-019", "DDB-CHR-CORE-014", "DDB-CHR-CORE-030"];
 function played(setup) {
   const session = new EngineSession({ humanSeats: [], rulesVersion: "test", table: TABLE, difficulty: "certified", ...setup });

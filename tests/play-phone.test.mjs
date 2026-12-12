@@ -1,7 +1,7 @@
 // #play on a phone (the owner, Dec 12: "I think the play screen needs a do-over for mobile"): one screen, a ticket and
 // one Fight, each choice a sheet away. Presentation only; the browser walk is scripts/play-phone-check.mjs.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
@@ -13,6 +13,13 @@ test("phones get the one-screen ticket; wider screens keep the three-step desk",
   assert.match(setup, /useMediaQuery\("\(max-width: 760px\)"\)/);
   assert.match(setup, /if \(phone\) return <><FirstMatchOffer \/><PlayPhone /);
   assert.match(setup, /<SetupStep id="play-step-mode"/, "the desk is still there for tablets and desktops");
+});
+
+test("Play is the setup and the routing to the shared-engine mats: the classic mat is gone (cut-over M12)", () => {
+  for (const mat of ["quick-duel-table", "friend-table", "kata-mat"]) assert.match(setup, new RegExp(`import\\("\\./${mat}\\.tsx"\\)`), mat);
+  assert.match(setup, /return <SetupView /, "no match open: the setup");
+  assert.doesNotMatch(setup, /rulesEngine|classicTable|clash-table|ClashTable|playtest-shell--live/);
+  assert.equal(existsSync(new URL("../app/clash-table.tsx", import.meta.url)), false);
 });
 
 test("a new player is asked \"First match?\" on the phone ticket as on the desk (the one-screen Play had dropped it)", () => {

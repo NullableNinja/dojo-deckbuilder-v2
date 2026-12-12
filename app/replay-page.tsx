@@ -13,8 +13,11 @@ import { EngineSession, type EngineEvent, type SavedSession } from "./engine-ses
 import { commentaryFor, ANNOUNCERS, type CommentaryLine } from "./commentary.ts";
 import { foleyCuesFor } from "./foley-cues.ts";
 import { playFoleyCues } from "./paper-foley";
-import { decodeReplay, REPLAY_PREFIX } from "./replay-code.ts";
-import { useArchivedMatches } from "./replay-archive.ts";
+import { decodeReplayOutcome, REPLAY_PREFIX } from "./replay-code.ts";
+import { archivedMatches, removeArchivedMatch, useArchivedMatches } from "./replay-archive.ts";
+import { readBinder, removeHighlight } from "./saga-binder.ts";
+import { RetiredMatchNotice } from "./retired-match-notice";
+import { useRetiredCodes } from "./use-retired-codes.ts";
 import { incidentReport } from "./incident-report.ts";
 import { CARE_PACKAGE_USED, carePackageUsed } from "./care-package.ts";
 import { IncidentFindings, replayLink } from "./incident-report-ui";
@@ -151,6 +154,7 @@ function Viewer({ saved, code }: { saved: SavedSession; code: string | null }) {
 
 function Archive() {
   const matches = useArchivedMatches();
+  const retired = useRetiredCodes(matches.map((match) => match.code));
   const [paste, setPaste] = useState("");
   const pasted = paste.trim();
   const codeFromPaste = pasted.includes("#replay/") ? decodeURIComponent(pasted.split("#replay/")[1] ?? "") : pasted;
@@ -159,6 +163,7 @@ function Archive() {
       <h2 id="archive-title">Incident Archive</h2>
       <p>{matches.length === 1 ? "Your last finished match on this device." : `Your last ${matches.length || "few"} finished matches on this device.`} Watch any of them again, or share its link.</p>
       {matches.length ? <ol>{matches.map((match) => {
+        if (retired.has(match.code)) return <li key={match.id}><RetiredMatchNotice action={{ label: "Remove", onClick: () => removeArchivedMatch(match.id), ariaLabel: "Remove this match from the Incident Archive" }} /></li>;
         const names = match.fighters.map((id) => clashCardByCatalogId(id)?.name ?? "A fighter");
         const won = match.winner === match.human;
         return <li key={match.id}><button type="button" onClick={() => navigate({ page: "replay", code: match.code })}>
@@ -175,20 +180,37 @@ function Archive() {
   </>;
 }
 
+/**
+ * A retired First Printing replay (app/retired-match.ts): the one message, and Remove where this device files the code
+ * (the Incident Archive, the Highlight Binder), which takes it out of both and goes back to the archive.
+ */
+function RetiredReplay({ code }: { code: string }) {
+  const filed = archivedMatches().filter((match) => match.code === code);
+  const kept = readBinder().filter((entry) => entry.code === code);
+  const remove = () => {
+    for (const match of filed) removeArchivedMatch(match.id);
+    for (const entry of kept) removeHighlight(entry.id);
+    navigate({ page: "replay" });
+  };
+  const label = filed.length ? "Remove" : "Take out";
+  return <RetiredMatchNotice action={filed.length || kept.length ? { label, onClick: remove, ariaLabel: filed.length ? "Remove this match from this device" : "Take this match out of the Highlight Binder" } : undefined} />;
+}
+
 export default function ReplayPage({ code }: { code?: string }) {
   // Opened from a match result: the way back reopens that result (app/result-return.ts).
   const backTo = useMemo(() => resultFor(code), [code]);
-  const [saved, setSaved] = useState<SavedSession | null | "loading" | "invalid">(code ? "loading" : null);
+  const [saved, setSaved] = useState<SavedSession | null | "loading" | "invalid" | "retired">(code ? "loading" : null);
   useEffect(() => {
     if (!code) { setSaved(null); return; }
     let live = true;
     setSaved("loading");
-    void decodeReplay(code).then((result) => { if (live) setSaved(result ?? "invalid"); });
+    void decodeReplayOutcome(code).then((result) => { if (live) setSaved(result ?? "invalid"); });
     return () => { live = false; };
   }, [code]);
   return <main className="page-shell shell replay-page" aria-labelledby="replay-title">
     <header className="page-hero"><div><span className="eyebrow">Department film room</span><h1 id="replay-title">Instant Replay</h1><HeroIntro>Every match is its setup plus its moves, so the engine can play any of them back exactly. Watch a one-on-one bout again the way the Corporate Ladder plays it, trash talk and all, or step through it move by move.</HeroIntro></div>{code && <div className="replay-hero-actions">{backTo && <button type="button" className="button primary" onClick={() => { forgetResult(); openFinishedResult(backTo); }}><span aria-hidden="true">‹</span> Back to the result</button>}<button type="button" className="button ghost" onClick={() => navigate({ page: "replay" })}>All replays</button></div>}</header>
     {saved === "loading" && <p className="replay-quiet">Unsealing the evidence…</p>}
+    {saved === "retired" && code && <RetiredReplay code={code} />}
     {saved === "invalid" && <p className="replay-error">That replay code could not be read. It may be cut short, or from a different version of the rules.</p>}
     {saved && typeof saved === "object" && <Viewer saved={saved} code={code ?? null} />}
     {!code && <Archive />}

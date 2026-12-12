@@ -11,9 +11,8 @@
 import config from "../content/field-test.json" with { type: "json" };
 import { cardScore } from "../engine/bots.mjs";
 import { autoStyleById, AUTO_STYLES, ladderHabitsOf } from "./auto-styles.ts";
-import { cardIn, takeOfferInto, type Offer } from "./run-kit.ts";
-import type { Edition } from "./editions.ts";
-import { afterBuying, BOONS, buyOffer, canAfford, chooseIncident, chooseInfirmary, chooseLane, currentStop, FLOORS, forkFor, incidentFor, infirmaryFor, isFight, leaveShop, offersFor, outcomesOf, passStop, recordBout, rerollOffers, rerollsLeft, resolverOf, runEdition, shopFor, spendsCash, takeOffer, type FieldRun, type RouteCardData, type Twist } from "./field-test.ts";
+import { runCard, takeOfferInto, type Offer } from "./run-kit.ts";
+import { afterBuying, BOONS, buyOffer, canAfford, chooseIncident, chooseInfirmary, chooseLane, currentStop, FLOORS, forkFor, incidentFor, infirmaryFor, isFight, leaveShop, offersFor, outcomesOf, passStop, recordBout, rerollOffers, rerollsLeft, resolverOf, shopFor, spendsCash, takeOffer, type FieldRun, type RouteCardData, type Twist } from "./field-test.ts";
 
 type Option = { id: string; label: string };
 type OrderRow = { id: string; label: string; default: string; options: Option[] };
@@ -95,9 +94,8 @@ const FEATURES: Record<string, (card: Card) => number> = {
 };
 
 /** What a card is worth to a style: its printed balance score, tilted by the style's Market weights on the Ladder. */
-export function styleCardScore(catalogId: string, styleId: string, edition: Edition = "first-printing") {
-  // Read as the run's printing prints it: the two printings share catalog IDs for different cards.
-  const card = cardIn(catalogId, edition) as Card | undefined;
+export function styleCardScore(catalogId: string, styleId: string) {
+  const card = runCard(catalogId) as Card | undefined;
   if (!card) return 0;
   const weights = (ladderHabitsOf(autoStyleById(styleId)).marketWeights ?? {}) as Record<string, number>;
   return cardScore(card, "balanced") + Object.entries(weights).reduce((sum, [feature, weight]) => sum + weight * (FEATURES[feature]?.(card) ?? 0), 0);
@@ -125,8 +123,8 @@ export function gainValue(before: FieldRun, after: FieldRun, styleId: string) {
     + value.focus * (after.focus - before.focus)
     + (value.spare ?? 0) * ((after.spares ?? 0) - (before.spares ?? 0))
     + value.shred * fresh(after.removed, before.removed).length
-    + value.card * fresh(after.added, before.added).reduce((sum, id) => sum + styleCardScore(id, styleId, runEdition(after)), 0)
-    + value.equipment * fresh(after.equipment, before.equipment).reduce((sum, id) => sum + styleCardScore(id, styleId, runEdition(after)), 0);
+    + value.card * fresh(after.added, before.added).reduce((sum, id) => sum + styleCardScore(id, styleId), 0)
+    + value.equipment * fresh(after.equipment, before.equipment).reduce((sum, id) => sum + styleCardScore(id, styleId), 0);
 }
 
 type Valued = { index: number; value: number; heal: number; maxHp: number; cards: number; hpAfter: number; offer: Offer };

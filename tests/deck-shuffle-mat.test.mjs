@@ -7,8 +7,8 @@ import { freshShuffles, latestShuffle, shuffleAnnouncement } from "../app/deck-s
 import { foleyCuesFor } from "../app/foley-cues.ts";
 import { commentaryFor } from "../app/commentary.ts";
 import { fightLogEntries, shuffleLine } from "../app/mat-view.ts";
-import { createModeGame } from "../engine/game-factory.mjs";
-import { loadGameData } from "../engine/rules-loader.mjs";
+import { createSecondPrintingModeGame } from "../engine/game-factory.mjs";
+import { loadSecondPrintingGameData } from "../engine/rules-loader.mjs";
 
 const refill = (player, cards = 18) => ({ type: "shuffle", player, reason: "refill", cards, round: 3 });
 const setup = (player) => ({ type: "shuffle", player, reason: "setup", cards: 15, round: 1 });
@@ -55,9 +55,9 @@ test("the fight log says who shuffled and how many cards, in the player's words"
 });
 
 test("a real match's fight log carries its refills, and they are never marked as an Auto play", async () => {
-  const data = await loadGameData();
+  const data = await loadSecondPrintingGameData();
   const fighters = data.cards.filter((card) => card.cardType === "Character");
-  const game = createModeGame(data, { seed: 5, characters: [fighters[2], fighters[3]] });
+  const game = createSecondPrintingModeGame(data, { seed: 5, characters: [fighters[2], fighters[3]] });
   const player = game.players[1];
   player.discard.push(...player.deck.splice(0));
   game.draw(player, 1);

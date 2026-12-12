@@ -3,7 +3,7 @@
 // roster; one seat (alternating by seed, so the seat advantage cancels) is the "commended" fighter. Every seed is
 // played once without an upgrade (the baseline) and once per upgrade, with the same bot in both seats, and the
 // commended seat's win rate is compared with the baseline on the same seeds.
-//   node scripts/commendation-probe.mjs [matches=400] [printing=first|second|both] [difficulty=certified]
+//   node scripts/commendation-probe.mjs [matches=400] [printing=second] [difficulty=certified]
 // Upgrades: +1 and +2 max HP; a signature card added to the starting deck (16 cards); the same card in place of one
 // Bad Habit (15 cards); one starter Attack refined by +1 Attack Power (the first in the starter list); the Green Belt
 // ability registered from the first turn (measured only on seeds whose commended fighter has one). The signature card
@@ -11,13 +11,14 @@
 // "small" upgrade would print at. Nothing here names a card. 2,000 seeds take about 15 minutes per printing.
 import { readFileSync } from "node:fs";
 import { loadGameData } from "../engine/rules-loader.mjs";
-import { createModeGame } from "../engine/game-factory.mjs";
 import { createSecondPrintingData, SecondPrintingGame } from "../engine/second-printing-game.mjs";
 import { difficultyPolicy } from "../engine/difficulty.mjs";
 import { Rng } from "../engine/rng.mjs";
 
 const matches = Math.max(1, Number.parseInt(process.argv[2] ?? "400", 10) || 400);
-const printings = (process.argv[3] ?? "both") === "both" ? ["first", "second"] : [process.argv[3]];
+// The First Printing is retired (cut-over M12): only the Second Printing is measured.
+if ((process.argv[3] ?? "second") !== "second") throw new Error(`Unknown printing ${process.argv[3]}: only "second" is measured`);
+const printings = ["second"];
 const policy = difficultyPolicy(process.argv[4] ?? "certified");
 const MAX_STEPS = 60000;
 const SIGNATURE_STREAM = 0x5164a7;
@@ -26,10 +27,8 @@ const SIGNATURE_COSTS = new Set([3, 4]);
 
 const readJson = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
 
-async function printingTable(printing) {
+async function printingTable() {
   const base = await loadGameData();
-  // The class the Play mat's Quick Duel builds for this printing's default table (the factory picks it).
-  if (printing === "first") return { data: base, GameClass: createModeGame(base, { mode: "quick-duel" }).constructor };
   const pack = { cards: readJson("../content/editions/second-printing/cards.json").cards, programs: readJson("../content/editions/second-printing/effects.json").programs, statuses: readJson("../content/editions/second-printing/statuses.json") };
   return { data: createSecondPrintingData(base, pack), GameClass: SecondPrintingGame };
 }
@@ -117,7 +116,7 @@ function summarise(label, outcomes) {
 }
 
 async function probe(printing) {
-  const { data, GameClass } = await printingTable(printing);
+  const { data, GameClass } = await printingTable();
   const fighters = data.cards.filter((card) => card.cardType === "Character");
   const pool = signaturePool(data);
   const outcomes = Object.fromEntries(UPGRADES.map((upgrade) => [upgrade.id, []]));

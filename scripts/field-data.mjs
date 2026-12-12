@@ -1,21 +1,19 @@
 // Field Data: plays seeded bot games of Quick Duel and files, for every Market card, how often it was bought, how its
 // buyers fared, when it was bought, what it did per play, which fighter won most with it and what it was bought
-// alongside. One file per printing (generated; commit them):
-//   First Printing:  app/data/field-data.json, on the canonical engine
-//   Second Printing: app/data/field-data-second-printing.json, on the Second Printing engine at the table a new
-//                    Second Printing Quick Duel deals (app/engine-session.ts, current table revision)
+// alongside. The file (generated; commit it): app/data/field-data-second-printing.json, on the Second Printing engine at
+// the table a new Quick Duel deals (app/engine-session.ts, current table revision). The First Printing's file went with
+// that printing (cut-over M12).
 // Run: node --experimental-strip-types scripts/field-data.mjs [games=1500] [--printing second-printing]
 // Deterministic: seat fighters and game seeds come from the seed alone, so the same rules give the same file.
 import { writeFile } from "node:fs/promises";
 import { loadGameData } from "../engine/rules-loader.mjs";
-import { createModeGame } from "../engine/game-factory.mjs";
 import { difficultyPolicy } from "../engine/difficulty.mjs";
 import { Rng } from "../engine/rng.mjs";
 
 export const PRINTINGS = Object.freeze({
-  "first-printing": { file: "field-data.json" },
   "second-printing": { file: "field-data-second-printing.json" },
 });
+const DEFAULT_PRINTING = "second-printing";
 const NOTE = "Bots, not people: read these as the engine's opinion of a card, not a verdict.";
 /** A card needs at least this many buyers to be filed: fewer is noise. */
 const MIN_BUYERS = 5;
@@ -36,17 +34,7 @@ async function printingTable(printing) {
     if (b === a) b = fighters[(fighters.indexOf(a) + 1) % fighters.length];
     return [a, b];
   };
-  if (printing === "first-printing") {
-    return {
-      data: base, rulesVersion: base.definition.rulesVersion,
-      deal(seed) {
-        const characters = pick(seed);
-        const result = createModeGame(base, { seed, mode: "quick-duel", characters }).run({ policy, maxSteps: 60000 });
-        return { ...result, fighters: characters.map((card) => card.catalogId) };
-      },
-    };
-  }
-  // The Second Printing is dealt the way a player's new Quick Duel is: through the session, at the current table.
+  // Dealt the way a player's new Quick Duel is: through the session, at the current table.
   const { EngineSession } = await import("../app/engine-session.ts");
   const { withEdition } = await import("../app/editions.ts");
   const table = { ...withEdition({ tempo: true, locations: true, balancedMarket: true, houseRules: [] }, printing), cardPool: null };
@@ -62,7 +50,7 @@ async function printingTable(printing) {
 }
 
 /** Play `games` seeded games of a printing and file every Market card with enough buyers. */
-export async function measureFieldData({ games, printing = "first-printing", minBuyers = MIN_BUYERS }) {
+export async function measureFieldData({ games, printing = DEFAULT_PRINTING, minBuyers = MIN_BUYERS }) {
   if (!PRINTINGS[printing]) throw new Error(`Unknown printing ${printing}`);
   const { data, rulesVersion, deal } = await printingTable(printing);
   const cards = new Map();
@@ -112,8 +100,9 @@ export async function measureFieldData({ games, printing = "first-printing", min
 if (import.meta.url === `file://${process.argv[1]}`) {
   const args = process.argv.slice(2);
   const at = args.indexOf("--printing");
-  const printing = at >= 0 ? args[at + 1] : "first-printing";
-  const games = Math.max(100, Number.parseInt(args.find((arg, index) => /^\d+$/.test(arg) && index !== at + 1) ?? "1500", 10) || 1500);
+  const printing = at >= 0 ? args[at + 1] : DEFAULT_PRINTING;
+  // The games count is the first number that is not the --printing value (with no --printing, any first number).
+  const games = Math.max(100, Number.parseInt(args.find((arg, index) => /^\d+$/.test(arg) && !(at >= 0 && index === at + 1)) ?? "1500", 10) || 1500);
   const report = await measureFieldData({ games, printing });
   await writeFile(new URL(`../app/data/${PRINTINGS[printing].file}`, import.meta.url), `${JSON.stringify(report)}\n`);
   console.log(`Field Data (${printing}): ${report.generated.games} games, ${Object.keys(report.cards).length} cards filed.`);

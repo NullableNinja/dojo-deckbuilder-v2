@@ -1,8 +1,8 @@
 // Cut-over milestone 2 (docs/second-printing-cutover-plan.md): the after-match screens name the cards the match's own
 // printing dealt. The Second Printing reuses First Printing catalog IDs for different cards, so a lookup that forgets
 // the printing names the wrong card: the Instant Replay reel, the Incident Report, Sensei's Review, the K.O. Comic
-// (sessionCard) and the Personnel favourites must all read the match's printing, and a First Printing match must
-// read exactly as before.
+// (sessionCard) and the Personnel favourites must all read the match's printing. The First Printing is retired (cut-over
+// M12): a First Printing save opens nowhere (tests/retired-matches.test.mjs), so only the Second Printing is checked here.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { EngineSession } from "../app/engine-session.ts";
@@ -36,7 +36,6 @@ function secondPrintingMatchWithSharedId() {
 
 const { session: spMatch, shared } = secondPrintingMatchWithSharedId();
 const spSaved = spMatch.save();
-const fpMatch = finishedMatch(77, "first-printing");
 
 test("the Instant Replay reel names a Second Printing match's cards from the Second Printing", () => {
   const reel = buildReel(spSaved);
@@ -44,8 +43,6 @@ test("the Instant Replay reel names a Second Printing match's cards from the Sec
   for (const [id, name] of shared) {
     assert.equal(reel.cardName(id), name, `${id} is ${name} in this match, not ${clashCardByCatalogId(id).name}`);
   }
-  const first = buildReel(fpMatch.save());
-  for (const id of hitsBy(fpMatch, 0).keys()) assert.equal(first.cardName(id), clashCardByCatalogId(id).name, "a First Printing match reads as before");
 });
 
 test("the Incident Report names the biggest hit, the MVP and the damage by card from the match's printing", () => {
@@ -54,8 +51,6 @@ test("the Incident Report names the biggest hit, the MVP and the damage by card 
   for (const entry of report.cardDamage) assert.equal(report.cardNames[entry.card], spMatch.game.data.byId.get(entry.card).name);
   assert.ok(report.cardDamage.some((entry) => shared.has(entry.card)), "a reused ID is in the report");
   assert.equal(report.cardNames[report.mvp.card], spMatch.game.data.byId.get(report.mvp.card).name);
-  const first = incidentReport(fpMatch.save(), 0);
-  for (const entry of first.cardDamage) assert.equal(first.cardNames[entry.card], clashCardByCatalogId(entry.card).name);
 });
 
 test("Sensei's Review frames the hit of the match with the card's name in the match's printing", () => {
@@ -69,7 +64,6 @@ test("Sensei's Review frames the hit of the match with the card's name in the ma
 
 test("the K.O. Comic's finishing card comes from the match's own printing", () => {
   for (const [id, name] of shared) assert.equal(sessionCard(spMatch.game, id).name, name);
-  for (const id of hitsBy(fpMatch, 0).keys()) assert.equal(sessionCard(fpMatch.game, id).name, clashCardByCatalogId(id).name);
 });
 
 test("Personnel favourites file a Second Printing match's plays under their Second Printing key", () => {
@@ -77,6 +71,4 @@ test("Personnel favourites file a Second Printing match's plays under their Seco
   const keys = Object.keys(filed.fighters["DDB-CHR-CORE-001"].cards);
   assert.ok(keys.length > 0);
   assert.ok(keys.every((key) => key.startsWith("SP:")), keys.join());
-  const first = fileMatch(emptyPersonnel(), { id: "fp", saved: fpMatch.save(), events: fpMatch.game.events, winner: fpMatch.game.winner, rounds: fpMatch.game.round, seat: 0, at: "2026-12-11" });
-  assert.ok(Object.keys(first.fighters["DDB-CHR-CORE-001"].cards).every((key) => !key.startsWith("SP:")), "a First Printing match files bare IDs as before");
 });

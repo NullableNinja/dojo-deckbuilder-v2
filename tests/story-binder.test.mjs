@@ -49,7 +49,7 @@ test("never grows past 64 KB, and an unreadable record is an empty binder", () =
 
 test("only Story bouts are offered, and a watched Story bout's code replays", async () => {
   assert.deepEqual(storyBouts([match("a"), match("b", { event: "daily" }), match("c", { event: "story" }), match("d", { event: undefined })]).map((entry) => entry.id), ["a", "c"]);
-  const TABLE = withEdition({ tempo: true, locations: false, balancedMarket: true, houseRules: [] }, "first-printing");
+  const TABLE = withEdition({ tempo: true, locations: false, balancedMarket: true, houseRules: [] }, "second-printing");
   const { session, game } = sagaBoutSession({ protagonistId: "DDB-CHR-CORE-001", opponentId: "DDB-CHR-CORE-006", difficulty: "student", seed: 9, seats: [{ hp: 25, maxHp: 25 }, { hp: 14, maxHp: 14 }] }, TABLE, { kind: "saga", id: "watch" });
   playToEnd(session, game);
   const code = await encodeReplay(session.save());

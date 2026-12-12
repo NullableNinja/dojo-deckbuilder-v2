@@ -163,25 +163,13 @@ function checkPackFields(ctx, fail) {
   const knownBuildPaths = new Set(ctx.cards.flatMap((card) => card.buildPaths ?? []));
   for (const pack of ctx.packs.packs) {
     if (pack.kind === "starter" && !pack.grant) fail(`starter pack "${pack.id}" needs a grant`);
-    if (pack.kind === "booster" && (pack.grant || pack.choiceGroup)) fail(`booster "${pack.id}" cannot have a grant or choiceGroup`);
-    if (pack.grant === "choose-one" && !pack.choiceGroup) fail(`starter pack "${pack.id}" is choose-one but has no choiceGroup`);
-    if (pack.grant === "every-profile" && pack.choiceGroup) fail(`starter pack "${pack.id}" is every-profile and cannot have a choiceGroup`);
+    if (pack.kind === "booster" && pack.grant) fail(`booster "${pack.id}" cannot have a grant`);
     for (const { reward, where } of completionRewardsOf(pack)) {
       if (pack.kind !== "booster") fail(`starter pack "${pack.id}" cannot have a completion reward`);
       checkReward(ctx, reward, where, fail);
     }
     for (const path of pack.themeBuildPaths) if (!knownBuildPaths.has(path)) fail(`pack "${pack.id}" theme build path "${path}" is used by no card`);
   }
-  for (const [group, members] of choiceGroups(ctx.packs)) {
-    const sizes = new Set(members.map((pack) => pack.cards.length));
-    if (sizes.size > 1) fail(`choice group "${group}" offers packs of different sizes (${[...sizes].join(", ")}); every choice should be worth the same`);
-  }
-}
-
-function choiceGroups(packs) {
-  const groups = new Map();
-  for (const pack of packs.packs.filter((candidate) => candidate.choiceGroup)) groups.set(pack.choiceGroup, [...(groups.get(pack.choiceGroup) ?? []), pack]);
-  return groups;
 }
 
 function checkStarterPool(ctx, fail) {
@@ -269,10 +257,6 @@ function checkLevelTrack(ctx, fail) {
   checkModes(ctx, rewards, fail);
   checkTrackCosmetics(ctx, fail);
   checkPreviousRevisions(ctx, fail);
-  for (const [group, members] of choiceGroups(ctx.packs)) {
-    const choices = rewards.filter(({ reward }) => reward.kind === "starter-kit-choice" && reward.choiceGroup === group).length;
-    if (choices < 1 || choices > members.length) fail(`choice group "${group}" is offered ${choices} times; expected 1..${members.length}`);
-  }
 }
 
 const QUARTERS = ["25", "50", "75"];
@@ -295,7 +279,7 @@ function completionRewardsOf(pack) {
 }
 
 const REWARD_FIELDS = {
-  "booster-ticket": ["count"], "unlock-booster": ["pack"], "starter-kit-choice": ["choiceGroup"],
+  "booster-ticket": ["count"], "unlock-booster": ["pack"],
   "unlock-character": ["catalogId", "name"], "unlock-boss": ["catalogId", "name"], cosmetic: ["id"], title: ["id"],
   "unlock-edition": ["edition", "name"], "forge-slot": ["slot"], "gold-star": ["count"], "foil-sheet": ["count"], "unlock-mode": ["mode"],
 };
@@ -353,7 +337,6 @@ function checkReward(ctx, reward, where, fail) {
   const optional = REWARD_OPTIONAL[reward.kind] ?? [];
   for (const field of Object.keys(reward)) if (field !== "kind" && !needs.includes(field) && !optional.includes(field)) fail(`${where}: ${reward.kind} reward does not take "${field}"`);
   if (reward.kind === "unlock-booster" && ctx.packById.get(reward.pack)?.kind !== "booster") fail(`${where}: "${reward.pack}" is not a booster`);
-  if (reward.kind === "starter-kit-choice" && !choiceGroups(ctx.packs).has(reward.choiceGroup)) fail(`${where}: unknown choice group "${reward.choiceGroup}"`);
   if (reward.kind === "unlock-edition" && !EDITION_IDS.has(reward.edition)) fail(`${where}: unknown edition "${reward.edition}"`);
   // A fighter still being written reserves its ID and is checked once its card exists (the flag is then ignored).
   if (reward.comingSoon && !ctx.cardsById.has(reward.catalogId)) return;

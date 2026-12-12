@@ -2,7 +2,6 @@ import { attackPower, chooseAttack, chooseDefense, choosePractice, choosePurchas
 import { comboTimingAllows, comboContext, comboEffects, evaluateCombo } from "./combo-runtime.mjs";
 import { CHARACTER_ABILITIES, ZONE_GRANT_SPENT_ON_ELIGIBLE_ATTACK, characterZoneGrants } from "./character-abilities.mjs";
 import { applyHouseRuleCosts, effectiveDefinition, pooledDecks, resolveTableOptions, tableOption, tableOptionsAreDefault } from "./table-options.mjs";
-import { applyExperiments } from "./experiments.mjs";
 import { guaranteePriceCap } from "./market-guarantees.mjs";
 import { applyCustomCards, marketRules } from "./custom-cards.mjs";
 import { openingPacks } from "./opening-pack.mjs";
@@ -222,12 +221,11 @@ export function resolveMode(definition, requested = null) {
 
 export class Game {
   constructor(data, { seed = 1, strategies = ["balanced", "balanced"], characters = [], mode = null, players: playerCount = null, rosters = [], teams = null, table = {} } = {}) {
-    // Table options (definition.tableOptions) are resolved first: house rules can change the definition,
-    // and experiments (engine/experiments.mjs) can add or retune cards. A house rule may also set the price a card
+    // Table options (definition.tableOptions) are resolved first: house rules can change the definition, and custom
+    // cards (engine/custom-cards.mjs) can add cards. A house rule may also set the price a card
     // is bought at (its fpCostByHouseRule), so every later reader of fpCost (Market, discounts, bots) sees that price.
     this.tableOptions = resolveTableOptions(data.definition, table, data.edition, data.forge, data.upgrades);
     const printing = data;
-    data = applyExperiments(data, this.tableOptions.experiments);
     data = applyCustomCards(data, this.tableOptions.customCards);
     data = applyHouseRuleCosts(data, this.tableOptions.houseRules);
     this.data = data;
@@ -267,7 +265,7 @@ export class Game {
       families: Object.fromEntries(CARD_FAMILIES.map((family) => [family, emptyFamilyTelemetry()])),
     };
     // An opening pack (the Care Package house rule) comes from the printing's own Market cards, never from
-    // experimental or forged ones, and is dealt into its seat's deck before the opening hand.
+    // forged ones, and is dealt into its seat's deck before the opening hand.
     this.openingPacks = openingPacks(printing.cards.filter((card) => this.definition.economy.market.decks.includes(card.deck)), this.definition.openingPack, { seed: this.seed, players: this.playerCount });
     const charactersCatalog = data.cards.filter((card) => card.cardType === "Character");
     const rosterCards = Array.from({ length: this.playerCount }, (_, id) => this.rosterCardsFor(id, rosters[id], characters[id], charactersCatalog));
@@ -309,8 +307,7 @@ export class Game {
 
   /** True when a card may be used at this table: no pool, a deck the pool does not filter, or a pooled card. */
   inCardPool(card) {
-    // Experimental cards (engine/experiments.mjs) are on the table whenever their module is on, whatever the pool.
-    return !this.cardPool || card.experiment?.kind === "card" || !this.cardPool.decks.has(card.deck) || this.cardPool.ids.has(card.catalogId);
+    return !this.cardPool || !this.cardPool.decks.has(card.deck) || this.cardPool.ids.has(card.catalogId);
   }
 
   /** Whether this table deals its custom cards (the Forge Five) into the Market rather than into a seat's deck. */
@@ -2023,7 +2020,7 @@ export class Game {
       if (effect.resolver === "attack.final.hitChoice") action = "hitChoice";
       if (REVERSAL_BONUS_RESOLVERS[effect.resolver]) action = "reversalBonus";
       if (TARGETED_COMBO_RESOLVERS.has(effect.resolver)) action = "structured";
-      // Rule extensions (the status layer, engine/arena-rules.mjs) claim their own "status.*" effects.
+      // Rule extensions (a subclass overriding applyStatusEffect) claim their own "status.*" effects.
       if (typeof action === "string" && action.startsWith("status.")) { if (!this.applyStatusEffect(player, card, effect, effectContext)) this.unsupportedEffect(card, effect); }
       else if (action === "gainFocus") { const gained = effect.resolver === "consumable.revealTopFocusValue" ? Math.max(1, Number(effectContext.revealedFocusValue ?? amount)) : amount; player.focus += gained; player.turnStats.focusGenerated = (player.turnStats.focusGenerated ?? 0) + gained; this.telemetry.focusGenerated += gained; }
       else if (action === "draw") this.draw(player, Math.max(0, amount));

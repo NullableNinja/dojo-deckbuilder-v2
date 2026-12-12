@@ -300,7 +300,8 @@
     {
       "id": "title:first-printing-curator",
       "name": "Classic Curator",
-      "printing": "first-printing"
+      "printing": "first-printing",
+      "retired": true
     },
     {
       "id": "title:second-printing-curator",

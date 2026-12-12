@@ -21,18 +21,10 @@ export async function loadGameData() {
   const cardEffectById = new Map(Object.entries(cardEffects.cards ?? {}));
   const comboRequirements = await readJson("app/data/combo-requirements.json");
   if (comboRequirements.rulesVersion !== definition.rulesVersion || comboRequirements.rulesRevision !== definition.rulesRevision) throw new Error("Combo requirement registry version does not match engine definition");
-  const [registry, experimentalCards, retunes, statusEffects] = await Promise.all([
-    readJson("content/experimental/experiments.json"),
-    readJson("content/experimental/experimental-cards.json"),
-    readJson("content/experimental/retunes.json"),
-    readJson("content/experimental/status-effects.json"),
-  ]);
-  // Experiments (engine/experiments.mjs) stay inert until a table switches them on.
-  const experiments = { registry, cards: experimentalCards, retunes, statusEffects };
   // The Card Forge menu (engine/custom-cards.mjs) builds a table's custom cards when it brings some.
   const forge = await readJson("content/card-forge.json");
   const upgrades = await readJson("content/fighter-upgrades.json");
-  return { definition, cards: catalog.cards, rules, cardEffects, cardEffectById, comboRequirements, byId, experiments, forge, upgrades };
+  return { definition, cards: catalog.cards, rules, cardEffects, cardEffectById, comboRequirements, byId, forge, upgrades };
 }
 
 /**

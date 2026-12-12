@@ -432,14 +432,13 @@
       "required": ["kind"],
       "additionalProperties": false,
       "properties": {
-        "kind": { "enum": ["booster-ticket", "unlock-booster", "starter-kit-choice", "unlock-character", "unlock-boss", "cosmetic", "title", "unlock-edition", "forge-slot", "gold-star", "foil-sheet", "unlock-mode"] },
+        "kind": { "enum": ["booster-ticket", "unlock-booster", "unlock-character", "unlock-boss", "cosmetic", "title", "unlock-edition", "forge-slot", "gold-star", "foil-sheet", "unlock-mode"] },
         "mode": { "$ref": "#/$defs/id", "description": "unlock-mode: a mode in content/modes.json that this Clearance Level opens (Level 1: open from the start)." },
         "comingSoon": { "const": true, "description": "unlock-character: a fighter whose card is still being written. Its ID is reserved; until the card exists the reward shows a silhouette and unlocks nothing." },
         "slot": { "$ref": "#/$defs/positiveInteger", "description": "forge-slot: the Forge Five slot this Clearance Level opens (app/forge-five.ts), in order, slot 1 with the Card Forge itself; a slot past content/card-forge.json market.maxCards adds nothing." },
         "edition": { "enum": ["first-printing", "second-printing"], "description": "unlock-edition: the printing a Clearance Level clears for play (app/edition-policy.ts enforces it once the Second Printing is playable)." },
         "count": { "$ref": "#/$defs/positiveInteger" },
         "pack": { "$ref": "#/$defs/id" },
-        "choiceGroup": { "$ref": "#/$defs/id" },
         "catalogId": { "$ref": "#/$defs/catalogId" },
         "name": { "type": "string", "minLength": 1 },
         "id": { "type": "string", "pattern": "^[a-z-]+:[a-z0-9-]+$" }
@@ -537,8 +536,7 @@
       "properties": {
         "id": { "$ref": "#/$defs/id" },
         "kind": { "enum": ["starter", "booster"] },
-        "grant": { "enum": ["every-profile", "choose-one"], "description": "Starter packs only: granted to every new profile, or chosen from a choice group." },
-        "choiceGroup": { "$ref": "#/$defs/id" },
+        "grant": { "enum": ["every-profile", "retired"], "description": "Starter packs only: granted to every new profile, or retired (a Starter Kit no longer offered; its list is read only by the one-collection migration, for a career that chose it before cut-over M12)." },
         "name": { "type": "string", "minLength": 1 },
         "tagline": { "type": "string" },
         "description": { "type": "string" },

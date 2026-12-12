@@ -1,29 +1,15 @@
-// Field Data: the generated file only names real Market cards and fighters, and every rate is a rate.
+// Field Data (scripts/field-data.mjs): the generated file only names real Market cards and fighters, and every rate is
+// a rate. It measures the Second Printing, the cards matches deal; the First Printing's file went with that printing
+// (cut-over M12), and the Dossier and the Forge's sparring read this one.
 import test from "node:test";
 import assert from "node:assert/strict";
-import fieldData from "../app/data/field-data.json" with { type: "json" };
 import cards from "../content/cards.json" with { type: "json" };
-
-const all = cards.cards ?? cards;
-const byId = new Map(all.map((card) => [card.catalogId, card]));
-
-test("field data covers Market cards with sane numbers", () => {
-  const entries = Object.entries(fieldData.cards);
-  assert.ok(fieldData.generated.games >= 1000, "built from a real sample");
-  assert.ok(entries.length > 200);
-  for (const [id, entry] of entries) {
-    const card = byId.get(id);
-    assert.ok(card && ["Technique Deck", "Item Deck"].includes(card.deck), id);
-    for (const rate of [entry.winRate, entry.buyRate]) assert.ok(rate >= 0 && rate <= 1, id);
-    if (entry.bestWith) assert.equal(byId.get(entry.bestWith.fighter)?.cardType, "Character");
-    if (entry.pairedWith) assert.ok(byId.has(entry.pairedWith));
-  }
-});
-
-// The Second Printing's Field Data (scripts/field-data.mjs --printing second-printing): its own Market cards, by the
-// catalog IDs its engine deals, measured on the Second Printing engine at the current table.
 import secondField from "../app/data/field-data-second-printing.json" with { type: "json" };
 import runtime from "../content/editions/second-printing/runtime.json" with { type: "json" };
+
+const all = cards.cards ?? cards;
+/** The roster (content/cards.json): a `bestWith` names one of its fighters, whom the Second Printing deals as they are. */
+const byId = new Map(all.map((card) => [card.catalogId, card]));
 
 test("Second Printing field data covers its own Market cards with sane numbers", () => {
   const spById = new Map(runtime.cards.map((card) => [card.catalogId, card]));
@@ -39,19 +25,22 @@ test("Second Printing field data covers its own Market cards with sane numbers",
   }
 });
 
-test("the generator measures either printing from the seed alone: a short Second Printing run repeats exactly", async () => {
+test("the generator measures the Second Printing from the seed alone: a short run repeats exactly", async () => {
   const { measureFieldData } = await import("../scripts/field-data.mjs");
-  const run = () => measureFieldData({ games: 4, printing: "second-printing", minBuyers: 1 });
+  const run = () => measureFieldData({ games: 4, minBuyers: 1 });
   const once = await run();
   assert.equal(once.generated.games, 4);
+  assert.equal(once.generated.printing, "second-printing", "the Second Printing by default");
   assert.ok(Object.keys(once.cards).length > 0);
   assert.deepEqual(await run(), once);
+  await assert.rejects(measureFieldData({ games: 1, printing: "first-printing" }), "the retired printing is not measured");
   await assert.rejects(measureFieldData({ games: 1, printing: "third-printing" }));
 });
 
-test("the Dossier and sparring read each printing's file", async () => {
+test("the Dossier and sparring read the Second Printing file", async () => {
   const { FIELD_DATA, fieldEntry } = await import("../app/field-data-files.ts");
   const [id] = Object.keys(secondField.cards);
-  assert.equal(fieldEntry(`SP:${id}`, "second-printing"), secondField.cards[id], "a collection key reads the same entry");
-  assert.equal(FIELD_DATA["first-printing"], fieldData);
+  assert.equal(FIELD_DATA, secondField);
+  assert.equal(fieldEntry(id), secondField.cards[id]);
+  assert.equal(fieldEntry(`SP:${id}`), secondField.cards[id], "a collection key reads the same entry");
 });

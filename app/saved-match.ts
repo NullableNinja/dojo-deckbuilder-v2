@@ -4,6 +4,7 @@
 // pure, so Node tests can call it, with one storage read on top.
 import gameDefinition from "./data/game-definition.json" with { type: "json" };
 import { eventLabel } from "./match-events.ts";
+import { isRetiredSave } from "./retired-match.ts";
 import { saveKey, saveStorage } from "./save-store.ts";
 
 export const SAVED_MATCH_RECORD = "ddb-engine-duel";
@@ -25,20 +26,21 @@ const MODE_LABELS: Record<string, string> = {
 /** What a match is called: the event's name (Daily Bout, Job Board...) or the mode's. */
 export const matchLabelOf = (kind: string | undefined, mode: unknown) => eventLabel(kind) ?? MODE_LABELS[String(mode)] ?? "Quick Duel";
 
-type StoredSession = { format?: unknown; unattended?: unknown; reel?: unknown; setup?: { fighters?: unknown; mode?: unknown; rulesVersion?: unknown; event?: { kind?: unknown } }; decisions?: unknown };
+type StoredSession = { format?: unknown; unattended?: unknown; reel?: unknown; setup?: { fighters?: unknown; mode?: string; rulesVersion?: unknown; event?: { kind?: unknown } }; decisions?: unknown };
 
 /**
  * The kept match in a stored save, or null when there is none or the mat would not resume it: unreadable, or saved
  * under another rules revision (the mat discards those, so Home must not offer them), or handed to Auto (marked
  * unattended: Auto finishes and files it, and its result waits in the pop-up instead; or marked reel: it is playing in
- * the pop-up, docs/auto-battle-reel-plan.md §3.6).
+ * the pop-up, docs/auto-battle-reel-plan.md §3.6), or a retired match (app/retired-match.ts: dealt in the First
+ * Printing; Play still opens the mat on it, which shows the retired notice with Remove).
  */
 export function savedMatchFrom(raw: string | null, rulesVersion: string): SavedMatch | null {
   if (!raw) return null;
   let saved: StoredSession | null;
   try { saved = JSON.parse(raw) as StoredSession | null; } catch { return null; }
   const setup = saved?.setup;
-  if (saved?.format !== 1 || saved.unattended === true || saved.reel === true || !setup || setup.rulesVersion !== rulesVersion || !Array.isArray(setup.fighters)) return null;
+  if (saved?.format !== 1 || saved.unattended === true || saved.reel === true || !setup || setup.rulesVersion !== rulesVersion || !Array.isArray(setup.fighters) || isRetiredSave(saved)) return null;
   const [fighterId, opponentId] = setup.fighters as unknown[];
   if (typeof fighterId !== "string") return null;
   const kind = typeof setup.event?.kind === "string" ? setup.event.kind : undefined;

@@ -19,7 +19,7 @@ import { CAMPAIGNS, STORY, campaignById } from "../app/story-mode-data.ts";
 
 const FIGHTER = "DDB-CHR-CORE-001";
 const AT = "2026-12-12T08:00:00Z";
-const TABLE = withEdition({ tempo: true, locations: false, balancedMarket: true, houseRules: [] }, "first-printing");
+const TABLE = withEdition({ tempo: true, locations: false, balancedMarket: true, houseRules: [] }, "second-printing");
 const names = (id) => id;
 
 test("the opponent's seat: full HP on a first try; on a retry the HP at the knockout, at least 1 and never above full", () => {

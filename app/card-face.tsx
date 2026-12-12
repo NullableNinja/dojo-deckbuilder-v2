@@ -5,7 +5,7 @@
 // readers. `finish="foil"` adds the collectible foil. Presentation only.
 import type { CSSProperties } from "react";
 import { useCardFace, useCardLook, useDefaultPrint, type CardFaceStyle, type CardPrint } from "./card-style";
-import { faceModel, faceSpeech, type FaceCard } from "./card-face-model.ts";
+import { faceModel, faceSpeech, refinedFace, type FaceCard } from "./card-face-model.ts";
 import { useCardProgram } from "./card-programs";
 import type { PlayState } from "./why-chip.ts";
 import { CaseFileFace } from "./card-face-case-file";
@@ -46,10 +46,12 @@ export function CardFace(props: CardFaceProps) {
     : <PlayingCardFace {...props} />;
 }
 
-function PlayingCardFace({ card, finish: finishProp, size = "md", className = "", style, face: faceProp, print: printProp, stampKey, price = false, state }: CardFaceProps) {
+function PlayingCardFace({ card: printed, finish: finishProp, size = "md", className = "", style, face: faceProp, print: printProp, stampKey, price = false, state }: CardFaceProps) {
   const worn = useCardFace();
   const defaultPrint = useDefaultPrint();
   const look = useCardLook(stampKey);
+  // A refined copy shows its raised number on the badge and rail, and a Gold Star mark on its art.
+  const card = refinedFace(printed);
   const program = useCardProgram(card.program ? undefined : card.catalogId);
   const face = faceProp ?? worn;
   const print = printProp ?? look?.print ?? defaultPrint;
