@@ -3,7 +3,7 @@
 // they cannot play. The switch is the binder's `fiveOn`: it lives here, never in Settings.
 import { commitBinder, useForgeBinder } from "./forge-binder-store";
 import { fiveEntries } from "./forge-binder";
-import { fiveNeedsStatuses, forgeFiveHand, forgeFiveSitsOut, forgeSlots, nextSlotLine, slotsLine, type ForgeSlots } from "./forge-five";
+import { forgeFiveHand, forgeFiveSitsOut, forgeSlots, nextSlotLine, slotsLine, type ForgeSlots } from "./forge-five";
 import { Switch } from "./play-setup-parts";
 import { navigate } from "./routing";
 import { useCareer } from "./use-career";
@@ -25,6 +25,7 @@ export const forgeBadge = (binder: Binder, slots: ForgeSlots) => binder.designs.
 function sitOutNote(reason: ReturnType<typeof forgeFiveSitsOut>, slots: ForgeSlots) {
   if (reason === "empty") return slots.open === 1 ? "Star a card in the Card Forge to fill your slot." : `Pick up to ${slots.open} in the Card Forge.`;
   if (reason === "excluded") return "This format keeps the table the same for everyone.";
+  if (reason === "printing") return "Forged cards don't play in this format yet.";
   return null;
 }
 
@@ -34,15 +35,12 @@ export function ForgeFiveRow({ edition, mode }: { edition: Edition; mode: string
   const hand = forgeFiveHand(binder, slots);
   const printing = edition === "second-printing" ? { printing: "combat-v3" } : {};
   const reason = forgeFiveSitsOut("play", printing, { ...hand, on: true }, mode);
-  // The First Printing turns its status layer on for a forged status; the Second Printing has statuses built in.
-  const statuses = !reason && edition !== "second-printing" && fiveNeedsStatuses(hand.specs);
   const next = nextSlotLine(slots);
   const waiting = fiveEntries(binder, slots.open).length - hand.specs.length;
   const description = [
     `Either side may buy them at the Forge's price; the match pays as usual. ${slotsLine(hand.specs.length, slots)}${next ? ` · ${next}` : ""}.`,
     sitOutNote(reason, slots),
     waiting ? `${plural(waiting)} starred ${waiting === 1 ? "sits" : "sit"} out until fixed in the Card Forge.` : null,
-    statuses && binder.fiveOn ? "One of them uses a status, so status effects are on for this match." : null,
   ].filter(Boolean).join(" ");
   return <div className="play-forge-five">
     <Switch label={`Your Forge Five in the Market · ${plural(hand.specs.length)}`} description={description} checked={binder.fiveOn && !reason} disabled={Boolean(reason)} onChange={(on) => commitBinder({ ...binder, fiveOn: on })} />

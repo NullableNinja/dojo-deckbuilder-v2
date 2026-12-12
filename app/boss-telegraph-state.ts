@@ -1,5 +1,5 @@
 // What the mat can show of a Boss encounter (docs/boss-encounter-contract.md, "Events the mat can show"): the phase
-// the Boss is in and the Attack it has telegraphed, read from the engine's encounter state (engine/boss-blitz.mjs).
+// the Boss is in and the Attack it has telegraphed, read from the engine's encounter state (engine/boss-seat.mjs).
 // Pure and framework-free, so Node tests read a real session with it. Presentation only: nothing here changes a rule.
 
 type Intent = { id: string; name: string; telegraph: string; power?: number; target?: string | null };

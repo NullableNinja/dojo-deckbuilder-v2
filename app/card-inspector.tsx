@@ -4,9 +4,6 @@ import { Component, useEffect, useRef, useState, type ErrorInfo, type ReactNode 
 import type { Edition } from "./editions";
 import { FieldDataPanel } from "./field-data";
 import { fieldEntry } from "./field-data-files.ts";
-
-/** The field data the Dossier reads: the simulations of the cards matches deal. */
-const FIELD_PRINTING: Edition = "second-printing";
 import { PageTabs, type PageTab } from "./page-tabs";
 import { useShellHold } from "./shell-busy-hooks";
 import { LAYER, TopLayer } from "./top-layer";
@@ -432,7 +429,7 @@ function CardInspectorContent({
 }: CardInspectorProps) {
   const dialogRef = useInspectorDialog(onClose, { onPrevious, onNext, previousDisabled, nextDisabled });
   const freshlyFiled = useFiledStamp(card.catalogId, saved);
-  const section = useInspectorSection(fieldData && Boolean(fieldEntry(card.catalogId, FIELD_PRINTING)));
+  const section = useInspectorSection(fieldData && Boolean(fieldEntry(card.catalogId)));
   const statPairs = Object.entries(card.stats ?? {});
   const tags = Array.isArray(card.tags) ? card.tags : [];
   const buildPaths = Array.isArray(card.buildPaths) ? card.buildPaths : [];

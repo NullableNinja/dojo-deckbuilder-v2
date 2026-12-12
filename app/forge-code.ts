@@ -1,7 +1,8 @@
 // The Card Forge's short share link, `#forge/c/<code>`: a design packed into bytes, then base64url. Format 2:
 //
-//   byte 0   format (2; format 1 is the same without the printing byte, and opens as a First Printing card)
-//   printing 0 First Printing, 1 Second Printing (cut-over M7: a code records the printing it was forged for)
+//   byte 0   format (2; format 1 is the same without the printing byte)
+//   printing written as 1 (Second Printing). Codes from cut-over M7 on recorded the printing a design was forged for;
+//            every design is a Second Printing card now, so it is read past and its value ignored
 //   byte 1   kind (2 bits) · zone (3 bits) · foil · has flavor · has backdrop
 //   byte 2   power (3 bits) · effect count (2 bits) · layer count (3 bits)
 //   effects  word (the effect id) + amount, each
@@ -16,13 +17,15 @@
 // when the flavor would take the link past its budget it is left out (and the player told), and the full link from
 // app/card-forge.ts still carries everything. Old full links (f1., f2.) still open: decodeShared reads both.
 import wordsJson from "../content/forge-code-words.json" with { type: "json" };
-import { cleanDesign, decodeDesign, printingOf, type ForgeDesign, type ForgeKind, type ForgePrinting } from "./card-forge.ts";
+import { cleanDesign, decodeDesign, type ForgeDesign, type ForgeKind } from "./card-forge.ts";
 import type { SceneLayer } from "./forge-scene.ts";
 
 const FORMAT = 2;
 /** Format 1 codes (before M7) carry no printing byte. */
-const FORMAT_FIRST_PRINTING_ONLY = 1;
-const PRINTINGS: ForgePrinting[] = ["first-printing", "second-printing"];
+const FORMAT_WITHOUT_PRINTING = 1;
+/** The printing byte a format-2 code carries: 1, the Second Printing (0, the retired First Printing, still reads). */
+const SECOND_PRINTING_BYTE = 1;
+const PRINTING_BYTES = 2;
 /** The route prefix of a short code (`#forge/c/<code>`). */
 export const SHORT_PREFIX = "c/";
 /** A short link stays under this many characters, the whole URL included. */
@@ -88,7 +91,7 @@ function packDesign(raw: ForgeDesign, withFlavor: boolean): Uint8Array {
   const backdrop = design.scene.backdrop ?? "";
   const out = new Writer();
   out.byte(FORMAT);
-  out.byte(PRINTINGS.indexOf(printingOf(design)));
+  out.byte(SECOND_PRINTING_BYTE);
   out.byte((DICTIONARY.kinds.indexOf(design.kind) << 6) | (Math.max(0, DICTIONARY.zones.indexOf(design.zone)) << 3) | (design.foil ? 4 : 0) | (flavor ? 2 : 0) | (backdrop ? 1 : 0));
   out.byte((design.power << 5) | (design.effects.length << 3) | design.scene.layers.length);
   for (const effect of design.effects) { out.word(effect.id); out.byte(effect.amount); }
@@ -99,14 +102,14 @@ function packDesign(raw: ForgeDesign, withFlavor: boolean): Uint8Array {
   return out.done();
 }
 
-/** A design from format-2 (or format-1) bytes; null when they are not one. */
+/** A design from format-2 (or format-1) bytes; null when they are not one. Either opens as a Second Printing card. */
 function unpackDesign(bytes: Uint8Array): ForgeDesign | null {
   try {
     const input = new Reader(bytes);
     const format = input.byte();
-    if (format !== FORMAT && format !== FORMAT_FIRST_PRINTING_ONLY) return null;
-    const printing = format === FORMAT ? PRINTINGS[input.byte()] : undefined;
-    if (format === FORMAT && !printing) return null;
+    if (format !== FORMAT && format !== FORMAT_WITHOUT_PRINTING) return null;
+    // Every design is a Second Printing card: the printing byte is read past, and only an unknown value refused.
+    if (format === FORMAT && input.byte() >= PRINTING_BYTES) return null;
     const head = input.byte(), counts = input.byte();
     const effects = Array.from({ length: (counts >> 3) & 3 }, () => ({ id: input.word(), amount: input.byte() }));
     const name = input.text();
@@ -115,7 +118,7 @@ function unpackDesign(bytes: Uint8Array): ForgeDesign | null {
     const flavor = head & 2 ? input.text() : "";
     return cleanDesign({
       name, kind: DICTIONARY.kinds[head >> 6], zone: DICTIONARY.zones[(head >> 3) & 7], power: counts >> 5, effects, flavor,
-      scene: { layers, ...(backdrop ? { backdrop } : {}) }, foil: Boolean(head & 4), picture: null, printing,
+      scene: { layers, ...(backdrop ? { backdrop } : {}) }, foil: Boolean(head & 4), picture: null,
     });
   } catch { return null; }
 }

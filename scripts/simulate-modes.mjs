@@ -1,14 +1,14 @@
-// Seeded simulations for every executable roster/multiplayer mode.
+// Seeded Second Printing simulations for every executable roster/multiplayer mode.
 //   node scripts/simulate-modes.mjs [games=200] [mode=all]
 // Reports completion, winners, reasons, rounds, KOs, tags, invariant failures and stuck games.
-import { loadGameData } from "../engine/rules-loader.mjs";
-import { createModeGame } from "../engine/game-factory.mjs";
+import { loadSecondPrintingGameData } from "../engine/rules-loader.mjs";
+import { createSecondPrintingModeGame } from "../engine/game-factory.mjs";
 import { baselinePolicy } from "../engine/policies.mjs";
 import { STRATEGIES } from "../engine/bots.mjs";
 
 const games = Number(process.argv[2] ?? 200);
 const only = process.argv[3] ?? "all";
-const data = await loadGameData();
+const data = await loadSecondPrintingGameData();
 const fighters = data.cards.filter((card) => card.cardType === "Character").map((card) => card.catalogId);
 // Deterministic per-seed roster draw so every seat sees every fighter across a batch.
 const rostersFor = (seed, players, size) => {
@@ -38,7 +38,7 @@ for (const config of configs) {
     const strategies = Array.from({ length: players }, (_, index) => STRATEGIES[(seed + index * 3) % STRATEGIES.length]);
     try {
       const size = data.definition.modes.find((mode) => mode.id === config.mode).roster.size;
-      const game = createModeGame(data, { seed, strategies, mode: config.mode, players: config.players, teams: config.teams, rosters: rostersFor(seed, players, size) });
+      const game = createSecondPrintingModeGame(data, { seed, strategies, mode: config.mode, players: config.players, teams: config.teams, rosters: rostersFor(seed, players, size) });
       const result = game.run({ policy: baselinePolicy, maxSteps: 200000 });
       tally.complete += result.winner !== null ? 1 : 0;
       tally.reasons[result.reason] = (tally.reasons[result.reason] ?? 0) + 1;
