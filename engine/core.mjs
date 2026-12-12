@@ -141,7 +141,7 @@ export const HEADLESS_GENERIC_ACTIONS = new Set([
   "discard", "destroy", "ready", "exhaust", "reveal", "gainXP", "spendFocus", "modifyDefenseContribution", "grantFlow", "modifyCost", "cycleDiscardDraw", "deckLook", "structured",
   "removeTemporaryNegativeStatModifier", "removeTemporaryStatus", "recoverThenDiscard", "recycle", "equipFromHand", "equipFromDiscard", "setSpeed", "modifyDefenseUntilNextTurn", "restrictAttack",
   "restrictReaction", "restrictConsumable", "restrictWeapon", "untargetable", "reactionDefense", "grantKataFocus", "hitChoice", "equipmentToggle", "discardOrDestroy", "incomingAttackChoice",
-  "moveCard", "starter.gainFocusIfFastest",
+  "moveCard", "shuffleDeck", "starter.gainFocusIfFastest",
 ]);
 
 export const HEADLESS_STRUCTURED_RESOLVERS = new Set([
@@ -163,7 +163,7 @@ export const HEADLESS_STRUCTURED_RESOLVERS = new Set([
   "combo.nextRoundSpeed", "combo.nextReactionPenalty",
 ]);
 
-const SEMANTIC_EFFECT_ACTIONS = Object.freeze({ "equipment.modifyDefenseContribution": "modifyDefenseContribution", "combat.modifyDefense": "modifyDefense", "combat.grantFlow": "grantFlow", "core.gainXP": "gainXP", "core.reveal": "reveal", "economy.modifyCost": "modifyCost", "economy.spendFocus": "spendFocus", "core.moveCard": "moveCard" });
+const SEMANTIC_EFFECT_ACTIONS = Object.freeze({ "equipment.modifyDefenseContribution": "modifyDefenseContribution", "combat.modifyDefense": "modifyDefense", "combat.grantFlow": "grantFlow", "core.gainXP": "gainXP", "core.reveal": "reveal", "economy.modifyCost": "modifyCost", "economy.spendFocus": "spendFocus", "core.moveCard": "moveCard", "core.shuffle": "shuffleDeck" });
 
 /** The engine action an effect resolves as: the dispatch key of `applyCardEffects`. */
 function effectAction(effect) {
@@ -205,7 +205,7 @@ const structuredParameterKinds = new Set([
   "cardSubtypeOrTagAny", "comboIsLearned", "printedFocusAtLeast",
   "firstAcrossPlayersPerRound", "equipmentExhaustedEarlierThisRound", "firstEquipmentExhaustThisRound",
   "equippedCardTagAny", "firstMatchingPerSceneStay", "attackUsesEquipmentTagAny", "equipmentReadiedOutsideInitiate",
-  "itemPlayedBeforeFirstAttack", "reveal",
+  "itemPlayedBeforeFirstAttack", "reveal", "includeDiscard",
 ]);
 
 export function resolveMode(definition, requested = null) {
@@ -247,6 +247,7 @@ export class Game {
     this.statusSerial = 0;
     this.round = 1; this.roundLimitReached = false; this.turns = 0; this.winner = null; this.reason = "";
     this.events = []; this.decisions = []; this.lastPresentedChoice = null; this.cardStats = new Map(); this.marketPurchasedThisRound = false;
+    this.shuffleStats = Game.emptyShuffleStats();
     this.invariantFailure = null;
     this.phase = this.definition.turn.phases[0]; this.activePlayer = 0; this.turnOrder = Array.from({ length: this.playerCount }, (_, index) => index); this.turnOrderPosition = 0; this.pendingChoice = null; this.choiceQueue = []; this.declaredAttack = null; this.status = "active";
     this.telemetry = {
@@ -379,13 +380,14 @@ export class Game {
     for (const entry of this.definition.starterDeck) for (let copy = 0; copy < entry.copies; copy += 1) deck.push(this.cardInstance(this.data.byId.get(entry.catalogId)));
     deck.push(...this.openingPackCards(id));
     this.rng.shuffle(deck);
+    this.reportShuffle(id, "setup", deck.length);
     const startingHp = this.seatStartingHp(id, character);
     const player = { id, name: `Player ${id + 1}`, character, strategy, hp: startingHp, maxHp: startingHp, atk: num(character?.stats?.ATK), def: num(character?.stats?.DEF), speed: num(character?.stats?.Speed), deck, hand: [], discard: [], destroyed: [], box: [], played: [], equipment: [], exhaustedEquipment: [], statuses: [], revealed: [], learnedCombos: [], comboOffered: null, comboAttemptedThisTurn: false, comboTriggeredTurn: [], comboTriggeredRound: [], comboTriggeredThisGame: false, comboFacts: this.emptyComboFacts(), examProgress: { zones: [], purchasedTypes: [], koWhileBrown: false }, honorStats: { attacked: false, blocked: false }, completedTasks: [], trainingStripes: { held: 0, awarded: 0, provisional: false, spentTurnKey: null, spendsThisTurn: 0 }, beltCheckActionUsed: false, effectUsage: { turn: {}, round: {}, game: {} }, lastTurnWasHit: false, lastTurnWasBlocked: false, lastTurnAttacked: false, dealtCombatDamageLastTurn: true, characterMarks: {}, anyZoneGrant: null, focus: 0, xp: 0, beltIndex: 0, tempo: true, purchases: 0, plays: 0, openingPurchase: false, firstMarketPurchaseRound: null, firstNonStarterCardPlayedRound: null, marketPurchasesThisAscend: 0, badHabitFocusUsed: false, practiceUsed: false, attackCount: 0, nextAttackPower: 0, nextAttackFlow: false, tempSpeed: 0, turnStats: { zones: new Set(), attacked: false, hit: false, blocked: false, damageTaken: 0, hitCount: 0, incomingAttackCount: 0, kataCount: 0, focusGenerated: 0, playedDefenseSinceLastTurn: false, previousAttackHit: false, previousAttackBlocked: false, previousCardType: null, previousZone: null, flowDrawUsed: false, boughtCardThisTurn: false, boughtCardThisAscend: false, usedConsumableThisRound: false, consumableCount: 0, completedBeltExamThisRound: false, playsThisTurn: 0, attacksThisTurn: 0, beltCheckActionUsed: false } };
     this.draw(player, this.definition.turn.handSize);
     player.promotionHistory = [];
     player.reversalUsedThisRound = false;
     const required = this.definition.openingMulligan.requiredTypes;
-    if (required.length && !required.some((type) => new Set(player.hand.map(cardType)).has(type))) { player.deck.push(...player.hand); player.hand = []; this.rng.shuffle(player.deck); this.draw(player, this.definition.turn.handSize); }
+    if (required.length && !required.some((type) => new Set(player.hand.map(cardType)).has(type))) { player.deck.push(...player.hand); player.hand = []; this.rng.shuffle(player.deck); this.reportShuffle(id, "setup", player.deck.length); this.draw(player, this.definition.turn.handSize); }
     return player;
   }
 
@@ -407,9 +409,46 @@ export class Game {
     }
   }
 
+  /**
+   * A seat's deck was shuffled (docs/deck-shuffle.md). Says so on the event stream as `{ type: "shuffle", player,
+   * reason, cards }` (`reason`: "setup" for the opening deal, a mulligan or a redeal; "refill" when the discard pile is
+   * shuffled back in because the deck ran out; "effect" for a card or rule that shuffles) and counts it in
+   * `shuffleStats`. It only reports: the caller has already shuffled with the seeded RNG, and nothing here draws from it.
+   * A shuffle is presentation news, not a match fact: it bumps no telemetry and `result()` leaves it out of the record,
+   * so recorded matches, replays and golden digests read exactly as before shuffles were reported.
+   */
+  reportShuffle(seat, reason, cards) {
+    this.events.push({ type: "shuffle", player: seat, reason, cards, round: this.round });
+    const stats = this.shuffleStats;
+    stats.total += 1; stats.byReason[reason] = (stats.byReason[reason] ?? 0) + 1; stats.bySeat[seat] = (stats.bySeat[seat] ?? 0) + 1;
+  }
+
+  /** Fresh shuffle counts, for a new table or a private copy of one (engine/game-clone.mjs). */
+  static emptyShuffleStats() { return { total: 0, byReason: { setup: 0, refill: 0, effect: 0 }, bySeat: {} }; }
+
+  /**
+   * How many events the match record holds: the event log without shuffle reports. Anything that keys a decision on
+   * the log's length (the bots' replay-safe randomness) reads this, so reporting shuffles never changes how anyone plays.
+   */
+  recordedEventCount() { return this.events.length - this.shuffleStats.total; }
+
+  /**
+   * The generic shuffle effect (core.shuffle; Second Printing programs: action "shuffleDeck"): a seat's deck, with its
+   * discard pile first put into it when `includeDiscard`, shuffled with the seeded RNG. An empty deck is left alone
+   * (no dice, no report).
+   */
+  shuffleDeck(seat, { includeDiscard = false } = {}) {
+    if (!seat) return false;
+    if (includeDiscard) seat.deck.push(...seat.discard.splice(0));
+    if (!seat.deck.length) return false;
+    this.rng.shuffle(seat.deck);
+    this.reportShuffle(seat.id, "effect", seat.deck.length);
+    return true;
+  }
+
   draw(player, amount) {
     for (let count = 0; count < amount; count += 1) {
-      if (!player.deck.length && player.discard.length) player.deck = this.rng.shuffle(player.discard.splice(0));
+      if (!player.deck.length && player.discard.length) { player.deck = this.rng.shuffle(player.discard.splice(0)); this.reportShuffle(player.id, "refill", player.deck.length); }
       const card = player.deck.pop(); if (!card) break; player.hand.push(card); this.track(card, "drawn", player);
       // "If you drew a card earlier this turn": draws during your own Yell or Ascend (not the Initiate or Hide draw).
       if (player.turnStats && player.id === this.activePlayer && (this.phase === "Yell" || this.phase === "Ascend")) player.turnStats.extraDraws = (player.turnStats.extraDraws ?? 0) + 1;
@@ -1975,7 +2014,7 @@ export class Game {
       if (!conditions.pass) continue;
       const unsupportedBefore = this.telemetry.unsupportedEffects;
       const amount = num(effect.amount); const rawAction = effect.action ?? effect.effect; const semanticAction = rawAction === "custom" ? effect.effect : rawAction;
-      let action = ({ "equipment.modifyDefenseContribution": "modifyDefenseContribution", "combat.modifyDefense": "modifyDefense", "combat.grantFlow": "grantFlow", "core.gainXP": "gainXP", "core.reveal": "reveal", "economy.modifyCost": "modifyCost", "economy.spendFocus": "spendFocus", "core.moveCard": "moveCard" })[semanticAction] ?? HEADLESS_RESOLVER_ACTIONS[effect.resolver] ?? semanticAction;
+      let action = SEMANTIC_EFFECT_ACTIONS[semanticAction] ?? HEADLESS_RESOLVER_ACTIONS[effect.resolver] ?? semanticAction;
       if ((rawAction === "custom" || [undefined, "custom", "core.custom", "core.choice"].includes(action)) && HEADLESS_STRUCTURED_RESOLVERS.has(String(effect.resolver ?? ""))) action = "structured";
       if (effect.resolver === "attack.final.hitChoice") action = "hitChoice";
       if (REVERSAL_BONUS_RESOLVERS[effect.resolver]) action = "reversalBonus";
@@ -1984,6 +2023,7 @@ export class Game {
       if (typeof action === "string" && action.startsWith("status.")) { if (!this.applyStatusEffect(player, card, effect, effectContext)) this.unsupportedEffect(card, effect); }
       else if (action === "gainFocus") { const gained = effect.resolver === "consumable.revealTopFocusValue" ? Math.max(1, Number(effectContext.revealedFocusValue ?? amount)) : amount; player.focus += gained; player.turnStats.focusGenerated = (player.turnStats.focusGenerated ?? 0) + gained; this.telemetry.focusGenerated += gained; }
       else if (action === "draw") this.draw(player, Math.max(0, amount));
+      else if (action === "shuffleDeck") this.shuffleDeck(effect.target === "opponent" ? effectContext.opponent : player, { includeDiscard: effect.conditions?.some((condition) => condition.kind === "includeDiscard" && condition.value !== false) });
       else if (action === "reversalBonus") this.armReversalBonus(player, effectContext.opponent, effect, card);
       else if (action === "reveal") this.reveal(effect.target === "opponent" ? effectContext.opponent : player, Math.max(1, amount));
       else if (action === "moveCard") {
@@ -3490,7 +3530,7 @@ export class Game {
   }
 
   // Quick Duel results omit `setup` (bit-for-bit legacy output) unless a table option changed it.
-  result() { return { ...(this.legacyQuickDuel ? {} : { setup: structuredClone(this.setup), winningTeam: this.winningTeam ?? null }), ...(this.legacyQuickDuel && !tableOptionsAreDefault(this.data.definition, this.tableOptions, this.data.edition) ? { setup: structuredClone(this.setup) } : {}), seed: this.seed, winner: this.winner, reason: this.reason, rounds: this.round, turns: this.turns, phase: this.phase, players: this.players.map((player) => ({ id: player.id, strategy: player.strategy, hp: player.hp, xp: player.xp, beltIndex: player.beltIndex, completedTasks: [...player.completedTasks], promotionHistory: structuredClone(player.promotionHistory), learnedCombos: player.learnedCombos.map((card) => card.catalogId), comboTriggered: Boolean(player.comboTriggeredThisGame), promotions: player.promotionHistory.length, purchases: player.purchases, plays: player.plays, openingPurchase: player.openingPurchase, firstMarketPurchaseRound: player.firstMarketPurchaseRound, firstNonStarterCardPlayedRound: player.firstNonStarterCardPlayedRound })), cards: [...this.cardStats.values()], telemetry: { ...this.telemetry }, invariantFailures: this.checkInvariants(), unsupportedEffects: this.telemetry.unsupportedEffects, decisions: this.decisions, events: this.events, state: this.getState() }; }
+  result() { return { ...(this.legacyQuickDuel ? {} : { setup: structuredClone(this.setup), winningTeam: this.winningTeam ?? null }), ...(this.legacyQuickDuel && !tableOptionsAreDefault(this.data.definition, this.tableOptions, this.data.edition) ? { setup: structuredClone(this.setup) } : {}), seed: this.seed, winner: this.winner, reason: this.reason, rounds: this.round, turns: this.turns, phase: this.phase, players: this.players.map((player) => ({ id: player.id, strategy: player.strategy, hp: player.hp, xp: player.xp, beltIndex: player.beltIndex, completedTasks: [...player.completedTasks], promotionHistory: structuredClone(player.promotionHistory), learnedCombos: player.learnedCombos.map((card) => card.catalogId), comboTriggered: Boolean(player.comboTriggeredThisGame), promotions: player.promotionHistory.length, purchases: player.purchases, plays: player.plays, openingPurchase: player.openingPurchase, firstMarketPurchaseRound: player.firstMarketPurchaseRound, firstNonStarterCardPlayedRound: player.firstNonStarterCardPlayedRound })), cards: [...this.cardStats.values()], telemetry: { ...this.telemetry }, invariantFailures: this.checkInvariants(), unsupportedEffects: this.telemetry.unsupportedEffects, decisions: this.decisions, events: this.events.filter((event) => event.type !== "shuffle"), state: this.getState() }; }
 }
 
 export const createGame = (data, config = {}) => new Game(data, config);
