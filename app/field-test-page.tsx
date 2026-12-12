@@ -26,7 +26,7 @@ import { useFaceOffBanter } from "./banter-runtime";
 import { fighterShortName, ownedFighters } from "./fighter-roster";
 import { matchTable } from "./match-edition";
 import { opponentHpWords } from "./spare-uniform";
-import { bossTitle, boutSetup, buyOffer, canAfford, chooseInfirmary, chooseLane, eliteDrops, errandOutcome, forkFor, halfFloorFor, infirmaryFor, leaveShop, pettyCash, rivalFor, cardName, chooseIncident, currentStop, endingFor, incidentFor, isFight, rerollOffers, rerollsLeft, flavorFor, floorsCleared, FLOORS, newRun, offersFor, passStop, readFieldTest, recordBout, references, runForgeFive, shopFor, stopsFor, takeOffer, todaysNotice, twistFor, writeFieldTest, type FieldBest, type FieldRun, type Stop } from "./field-test";
+import { bossTitle, boutSetup, buyOffer, canAfford, chooseInfirmary, chooseLane, eliteDrops, errandOutcome, forkFor, halfFloorFor, infirmaryFor, leaveShop, pettyCash, rivalFor, cardName, chooseIncident, currentStop, endingFor, incidentFor, isFight, rerollOffers, rerollsLeft, flavorFor, floorsCleared, FLOORS, newRun, offersFor, passStop, placeWords, readFieldTest, recordBout, references, runForgeFive, shopFor, stopsFor, takeOffer, todaysNotice, twistFor, writeFieldTest, type FieldBest, type FieldRun, type Stop } from "./field-test";
 import config from "../content/field-test.json";
 import { currentForgeFive } from "./forge-five";
 import { autoBattle, type Reel } from "./ladder-bout";
@@ -299,15 +299,6 @@ function RunLines({ run }: { run: FieldRun }) {
   </section>;
 }
 
-/** Where the run stands on the floor (or half floor) it is on: "Stop 3 of 7 on this floor", counting only the lane taken. */
-function floorPlace(run: FieldRun, stops: readonly Stop[]) {
-  const here = stops[Math.min(run.stop, stops.length - 1)];
-  const visited = (stop: Stop) => !stop.lane || (run.lanes?.[stop.half!] ?? "a") === stop.lane;
-  const sameStretch = (stop: Stop) => Boolean(here) && stop.segment === here.segment && (here.segment === "half" ? stop.half === here.half : stop.floor === here.floor);
-  const stretch = stops.map((stop, index) => ({ stop, index })).filter(({ stop }) => visited(stop) && sameStretch(stop));
-  return { at: stretch.filter(({ index }) => index <= run.stop).length, of: stretch.length, half: here?.segment === "half" };
-}
-
 /** A finished run: its ending, what it achieved, the fighter's record, and the commendation it filed. */
 function RunReport({ run, best, commendation, onNew, onRunItBack, compact }: { run: FieldRun; best: FieldBest; commendation: Payroll | null; onNew: () => void; onRunItBack: (() => void) | null; compact: boolean }) {
   const won = run.status === "won";
@@ -458,7 +449,6 @@ export function FieldTestPage() {
     }, 60);
   };
 
-  const walk = run ? floorPlace(run, stopsFor(run)) : { at: 0, of: 0, half: false };
   const fork = run && stop?.kind === "fork" ? forkFor(run) : null;
   const shop = run && stop?.kind === "shop" ? shopFor(run) : null;
   const grudgeKey = run ? `${run.id}:${run.stop}` : "";
@@ -498,7 +488,7 @@ export function FieldTestPage() {
         {!report && !chain.running && run.status === "active" && stop && <>
           {run.stop === 0 && run.bouts.length === 0 && run.buildingNotice && !(compact && isFight(stop.kind)) && <NoticeSlip title={run.buildingNotice.title} line={run.buildingNotice.line} />}
           <StopHeader run={run} stop={stop} compact={compact} />
-          <span className="field-stop-label">Stop {walk.at} of {walk.of} on this {walk.half ? "half floor" : "floor"} · {stopLabel(stop)}</span>
+          <span className="field-stop-label">{placeWords(run)} · {stopLabel(stop)}</span>
           {run.notice?.at === run.stop && <p className="field-notice" role="status"><b>{run.notice.title}.</b> {run.notice.text}</p>}
           {stop.kind !== "event" && flavorFor(run) && <p className="field-flavor">{flavorFor(run)}</p>}
           {isFight(stop.kind) && (() => {
