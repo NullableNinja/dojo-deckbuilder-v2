@@ -810,7 +810,8 @@
       "A choice the orders cannot answer"
     ],
     "infirmary": "Always rest",
-    "incidentRule": "safe-above-line"
+    "incidentRule": "safe-above-line",
+    "infirmaryRestBelow": 0.7
   },
   "halfFloors": [
     {

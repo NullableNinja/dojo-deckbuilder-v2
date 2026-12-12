@@ -4,7 +4,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { BOONS, boutSetup, canAfford, readFieldTest, chooseIncident, currentStop, FLOORS, handFloorOf, handShare, incidentFor, isFight, newRun, nextBest, offersFor, passStop, recordBout, rerollOffers, STOPS, takeOffer } from "../app/field-test.ts";
+import { BOONS, boutSetup, buyOffer, canAfford, readFieldTest, chooseIncident, chooseInfirmary, chooseLane, currentStop, leaveShop, FLOORS, handFloorOf, handShare, incidentFor, isFight, newRun, nextBest, offersFor, passStop, recordBout, rerollOffers, STOPS, takeOffer } from "../app/field-test.ts";
 import { afterHandBack, AUTO_CONTINUE, decide, defaultOrders, RESUMES_AFTER_ANSWER, STOP_WORDS, readOrders, readOrdersPreference, validateAutoContinue, writeOrdersPreference, ORDERS_KEY } from "../app/ladder-orders.ts";
 import { chainStep, chainTally, fileChainBout, logBeforeReel, startChain, stopChain } from "../app/auto-continue.ts";
 import { autoBattle } from "../app/ladder-bout.ts";
@@ -39,11 +39,23 @@ function runChain(run, { context = CONTEXT, deps = fakeDeps(), limit = 400 } = {
   return { run, reason };
 }
 const strip = ({ orders, orderLog, autoContinue, ...rest }) => rest;
+/** A logged step made by hand, through the calls the page's buttons make. */
+function byHand(hand, entry) {
+  if (entry.kind === "take") return takeOffer(hand, offersFor(hand)[entry.index]);
+  if (entry.kind === "incident") return chooseIncident(hand, entry.index);
+  if (entry.kind === "reroll") return rerollOffers(hand);
+  if (entry.kind === "lane") return chooseLane(hand, entry.lane);
+  if (entry.kind === "buy") return buyOffer(hand, entry.index);
+  if (entry.kind === "leave") return leaveShop(hand);
+  if (entry.kind === "infirmary") return chooseInfirmary(hand, entry.index);
+  return passStop(hand);
+}
 /** The orders' own choices, varied by seed so every option is walked. */
 function ordersFor(seed) {
   const orders = defaultOrders();
   for (const row of AUTO_CONTINUE.orders) orders.choices[row.id] = row.options[seed % row.options.length].id;
   if (orders.choices.incident === "ask") orders.choices.incident = "safe";
+  if (orders.choices.fork === "ask") orders.choices.fork = "quiet";
   orders.stops = Object.fromEntries(Object.keys(orders.stops).map((id) => [id, false]));
   orders.style = ["balanced", "offensive", "defensive", "tempo", "combo-hunter"][seed % 5];
   return orders;
@@ -80,10 +92,7 @@ test("200 seeds: a run on orders equals the same choices made by hand, and every
       assert.equal(entry.stop, hand.stop, `seed ${seed}: the log follows the run stop by stop`);
       const kind = currentStop(hand).kind;
       if (entry.kind === "fight") { assert.ok(isFight(kind)); hand = recordBout(hand, { stop: hand.stop, auto: true, ...fakeBout(hand) }); }
-      else if (entry.kind === "take") hand = takeOffer(hand, offersFor(hand)[entry.index]);
-      else if (entry.kind === "incident") hand = chooseIncident(hand, entry.index);
-      else if (entry.kind === "reroll") hand = rerollOffers(hand);
-      else if (entry.kind === "pass") hand = passStop(hand);
+      else hand = byHand(hand, entry);
     }
     assert.deepEqual(strip(auto), strip(hand), `seed ${seed}`);
     assert.equal(auto.orderLog.filter((entry) => entry.kind === "fight").length, auto.bouts.length);
@@ -93,19 +102,16 @@ test("200 seeds: a run on orders equals the same choices made by hand, and every
   assert.deepEqual(decide(run, run.orders, { ...CONTEXT, timesheetFull: false }), decide(structuredClone(run), structuredClone(run.orders), { ...CONTEXT, timesheetFull: false }));
 });
 
-test("on the real engine, a run on orders equals the same bouts and choices by hand (two floors)", () => {
+test("on the real engine, a run on orders equals the same bouts and choices by hand (a floor, its half floor and on)", () => {
   for (const seed of [5]) {
     const orders = defaultOrders("defensive");
     const fight = (run, { style }) => { const bout = autoBattle(run, { table: TABLE, style, names: String }); return { won: bout.won, hpAfter: bout.hpAfter, opponentId: bout.setup.opponentId, text: "bout", merit: null, unpaid: false }; };
-    const { run: auto } = runChain(startChain(newRun(FIGHTER, seed, AT), orders), { deps: fakeDeps({ fight }), limit: 15 });
+    const { run: auto } = runChain(startChain(newRun(FIGHTER, seed, AT), orders), { deps: fakeDeps({ fight }), limit: 28 });
     assert.ok(auto.orderLog.filter((entry) => entry.kind === "fight").length >= 5);
     let hand = newRun(FIGHTER, seed, AT);
     for (const entry of auto.orderLog) {
       if (entry.kind === "fight") { const bout = autoBattle(hand, { table: TABLE, style: "defensive", names: String }); hand = recordBout(hand, { stop: hand.stop, won: bout.won, hpAfter: bout.hpAfter, opponentId: bout.setup.opponentId, auto: true }); }
-      else if (entry.kind === "take") hand = takeOffer(hand, offersFor(hand)[entry.index]);
-      else if (entry.kind === "incident") hand = chooseIncident(hand, entry.index);
-      else if (entry.kind === "reroll") hand = rerollOffers(hand);
-      else hand = passStop(hand);
+      else hand = byHand(hand, entry);
     }
     assert.deepEqual(strip(auto), strip(hand));
   }
@@ -279,7 +285,7 @@ test("a stop card after the player moves the run on: a one-choice stop (ask, rar
   assert.equal(afterHandBack("ask", at, run(5, { status: "lost" })), "clear", "a run that ended never resumes");
   assert.equal(afterHandBack("ask", at, { ...run(5), id: "run-2" }), "clear", "a new run never resumes");
   assert.equal(afterHandBack("ask", at, null), "clear");
-  assert.deepEqual([...RESUMES_AFTER_ANSWER].sort(), ["ask", "rare-find"]);
+  assert.deepEqual([...RESUMES_AFTER_ANSWER].sort(), ["ask", "fork", "rare-find"]);
   for (const reason of RESUMES_AFTER_ANSWER) assert.match(STOP_WORDS[reason].text, /picks up again/);
 });
 
