@@ -3,8 +3,14 @@
 // --pf-chart-them pair (passes CVD and contrast checks in both themes); text always wears text tokens; one axis per
 // chart; bars have 4px rounded ends at the data end, square at the baseline, and a 2px gap between neighbours.
 // Every chart has a hover tooltip and a table view, so nothing is colour-only or pointer-only.
-import { useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import type { IncidentReport } from "./incident-report.ts";
+import { createContext, useContext, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { tapeRows, type IncidentReport } from "./incident-report.ts";
+
+/**
+ * "Numbers as tables" (one switch for the whole report): every chart shows its table instead of its picture. Off, each
+ * chart keeps its own "Show as a table".
+ */
+export const ChartTables = createContext(false);
 
 /** A card the report mentions, as the match's own printing named it. */
 const nameOf = (report: IncidentReport, catalogId: string) => report.cardNames[catalogId] ?? "A card";
@@ -28,6 +34,10 @@ function Legend({ series }: { series: Series[] }) {
 }
 
 function TableView({ head, rows }: { head: string[]; rows: (string | number)[][] }) {
+  const tables = useContext(ChartTables);
+  const table = <table><thead><tr>{head.map((cell, index) => <th scope="col" key={index}>{cell}</th>)}</tr></thead>
+    <tbody>{rows.map((row, index) => <tr key={index}>{row.map((cell, column) => column === 0 ? <th scope="row" key={column}>{cell}</th> : <td key={column}>{cell}</td>)}</tr>)}</tbody></table>;
+  if (tables) return <div className="hp-chart-table is-open">{table}</div>;
   return <details className="hp-chart-table"><summary>Show as a table</summary>
     <table><thead><tr>{head.map((cell, index) => <th scope="col" key={index}>{cell}</th>)}</tr></thead>
       <tbody>{rows.map((row, index) => <tr key={index}>{row.map((cell, column) => column === 0 ? <th scope="row" key={column}>{cell}</th> : <td key={column}>{cell}</td>)}</tr>)}</tbody></table>
@@ -76,26 +86,26 @@ export function DamageByRound({ report, series }: { report: IncidentReport; seri
 
 const TAPE = [["Damage dealt", "dealt"], ["Hits landed", "hits"], ["Blocks", "blocks"], ["Cards bought", "purchases"], ["Promotions", "promotions"], ["Combos", "combos"]] as const;
 
-/** The tale of the tape: for each total, how it split between the two fighters. */
+/** The tale of the tape: each total as a pair of bars from the middle, each row scaled to its own larger number, both
+ * numbers always printed (0 against 28 is no bar against a full one, never one bar that reads as "28"). */
 export function TaleOfTheTape({ report, series }: { report: IncidentReport; series: Series[] }) {
-  const { box, show, hide, layer } = useTip();
+  const tables = useContext(ChartTables);
   const [a, b] = series;
+  const rows = tapeRows(report.totals, a.seat, TAPE);
   return <figure className="incident-chart">
     <figcaption className="hp-chart-head"><b>Tale of the tape</b><Legend series={series} /></figcaption>
-    <div className="chart-box tape" ref={box} onPointerLeave={hide}>
-      {TAPE.map(([label, key]) => {
-        const left = report.totals[a.seat][key]; const right = report.totals[b.seat][key]; const sum = left + right;
-        const share = sum ? left / sum : .5;
-        return <div className="tape-row" key={key} onPointerMove={(event) => show(event, <><span>{label}</span><span className={a.className}><i aria-hidden="true" /><b>{left}</b> {a.label}</span><span className={b.className}><i aria-hidden="true" /><b>{right}</b> {b.label}</span></>)}>
-          <span className="tape-name">{label}</span>
-          <span className="tape-value">{left}</span>
-          <span className="tape-track">{sum ? <><i className={`tape-seg ${a.className}`} style={{ flexGrow: share }} /><i className={`tape-seg ${b.className}`} style={{ flexGrow: 1 - share }} /></> : <i className="tape-seg is-none" />}</span>
-          <span className="tape-value">{right}</span>
-        </div>;
-      })}
-      {layer}
-    </div>
-    <TableView head={["", a.label, b.label]} rows={TAPE.map(([label, key]) => [label, report.totals[a.seat][key], report.totals[b.seat][key]])} />
+    {!tables && <div className="chart-box tape">
+      {rows.map((row) => <div className="tape-row" key={row.label} role="group" aria-label={`${row.label}: ${a.label} ${row.you}, ${b.label} ${row.them}`}>
+        <span className="tape-name" aria-hidden="true">{row.label}</span>
+        <span className={`tape-value${row.you >= row.them ? " is-lead" : ""}`} aria-hidden="true">{row.you}</span>
+        <span className="tape-track" aria-hidden="true">
+          <span className="tape-half is-left"><i className={`tape-seg ${a.className}`} style={{ width: `${row.youPct}%` }} /></span>
+          <span className="tape-half is-right"><i className={`tape-seg ${b.className}`} style={{ width: `${row.themPct}%` }} /></span>
+        </span>
+        <span className={`tape-value${row.them >= row.you ? " is-lead" : ""}`} aria-hidden="true">{row.them}</span>
+      </div>)}
+    </div>}
+    <TableView head={["", a.label, b.label]} rows={rows.map((row) => [row.label, row.you, row.them])} />
   </figure>;
 }
 

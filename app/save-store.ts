@@ -169,9 +169,13 @@ function areaStorage(area: SaveArea): SaveStorage {
     getItem(key: string) { try { return backend()?.getItem(key) ?? null; } catch { return null; } },
     setItem(key: string, value: string) {
       const target = required();
+      // Writing the text a record already holds is not a change: it keeps the change time of the last real one, so an
+      // older choice written again (a page saving what it loaded) never reads as newer than a choice made on another
+      // device (decision 307).
+      const unchanged = target.getItem(key) === value;
       // Call the method on the store itself: the live mat's effects watch `localStorage.setItem` for the match record.
       target.setItem(key, value);
-      afterChange(area, target, key, false);
+      if (!unchanged) afterChange(area, target, key, false);
     },
     removeItem(key: string) {
       const target = required();

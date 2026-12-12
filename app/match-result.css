@@ -215,3 +215,17 @@
   }
   @keyframes mr-slide { from { translate: 40px 0; opacity: 0; } to { translate: 0 0; opacity: 1; } }
 }
+
+@layer components {
+  /* A sheet's pinned foot (the Incident Report: Watch the replay, Copy link). */
+  .mr-sheet-foot { display: flex; gap: 10px; padding: 10px 16px max(12px, env(safe-area-inset-bottom)); background: var(--pf-surface); border-top: 1.5px solid var(--pf-line-strong); }
+  .mr-sheet-foot .mr-btn-primary:focus-visible { outline: none; box-shadow: inset 0 0 0 3px var(--pf-on-action), inset 0 0 0 6px var(--pf-focus); }
+  .mr-sheet-note { margin: 0; color: var(--pf-ink-soft); font-size: 14px; line-height: 1.35; }
+  .mr-sheet-body > .incident-case .sensei-review, .mr-sheet-body > .incident-case .incident-chart { margin: 0; }
+}
+
+@layer components {
+  /* A verdict's own pay (a Job Board fee, a Quarterly Review milestone), listed under the match's slip. */
+  .mr-sheet-extra { display: grid; gap: 8px; }
+  .mr-sheet-extra h3 { margin: 0; font: 700 13px/1 var(--pf-label); letter-spacing: .1em; text-transform: uppercase; color: var(--pf-ink); }
+}

@@ -90,12 +90,14 @@ test("every layout keeps the hand's keys, touch rules and reduced motion", () =>
   assert.match(source("app/phone-hand-card.tsx"), /slot\.behind && <span className=\{`pm-card-name is-\$\{slot\.behind < 0 \? "left" : "right"\}`\} aria-hidden="true">\{card\.name\}<\/span>/);
 });
 
-test("the chosen hand layout survives page changes: the app's presentation state holds only its own keys", () => {
-  // The app writes its presentation state back on every page change; holding the whole saved record there undid a hand
-  // layout chosen in Settings > Play on the next page (decision 295).
+test("the chosen hand layout survives page changes: the app keeps no copy of the profile and writes none back", () => {
+  // The app used to write its presentation state back on every page change; holding the whole saved record there undid a
+  // hand layout chosen in Settings > Play on the next page (decision 295). Since decision 307 the app reads the profile
+  // from storage and files only the field the player chose (tests/profile-persistence.test.mjs).
   const app = source("app/companion-app.tsx");
-  assert.doesNotMatch(app, /useState<PresentationPreferences>\(\(\) => readUserPreferences\(\)\)/, "no whole-record presentation state");
-  const init = app.slice(app.indexOf("useState<PresentationPreferences>("), app.indexOf("const [accent, setAccent]"));
-  assert.match(init, /return \{ density, reducedMotion, toastDuration, effectIntensity, displayFace \};/);
-  assert.doesNotMatch(init, /handLayout/);
+  assert.doesNotMatch(app, /useState<PresentationPreferences>\(/, "no presentation state of its own");
+  assert.match(app, /presentationOf\(profile\)/);
+  const pick = source("app/user-preferences.ts").match(/export const presentationOf = [^;]+;/)[0];
+  assert.match(pick, /\(\{ density, reducedMotion, toastDuration, effectIntensity, displayFace \}\)/);
+  assert.doesNotMatch(pick, /handLayout/);
 });
