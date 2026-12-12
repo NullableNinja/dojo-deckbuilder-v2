@@ -1,6 +1,6 @@
 // The Second Printing effect-program interpreter (docs/second-printing-plan.md, Phase 3).
 //
-// A card's effectProgram (redesign/combat-v3/authoring-contract.json) is an array of operations:
+// A card's effectProgram (content/editions/second-printing/source/authoring-contract.json) is an array of operations:
 //   { trigger, action, target?, amount?, status?, conditions?, limit?, options?, then?, else?, duration? }
 // This module does two things with one vocabulary, so what the coverage report says runs is exactly what runs:
 //   - inspectProgram(program): every piece it cannot execute faithfully, as short reasons ("handler x", "condition y").
@@ -666,7 +666,7 @@ function limitKeywords(node, found = new Set()) {
 }
 
 /**
- * The keywords a limit may be shared by (the authoring vocabulary's `keywords` in redesign/shared-effects/standard.mjs).
+ * The keywords a limit may be shared by (the authoring vocabulary's `keywords` in scripts/card-authoring/standard.mjs).
  * A card's tags mix keywords with type tags ("Weapon", "Focus"), so a tag alone is not enough: a limit naming a type
  * tag would quietly share one limit across every card of that type.
  */

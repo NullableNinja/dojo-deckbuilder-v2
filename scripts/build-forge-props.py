@@ -2,7 +2,7 @@
 - props:  app/assets/forge/props/*.png        ->  app/assets/forge/props-runtime/<prop>.webp, plus
           app/assets/forge/props-runtime/manifest.json (each prop's opaque box).
 - actors: app/assets/forge/actors/<actor>/*.png ->  app/assets/forge/actors-runtime/<actor>/<pose>.webp, plus
-          app/assets/forge/actors-runtime/manifest.json (actor and pose names from redesign/card-forge-actors, and each
+          app/assets/forge/actors-runtime/manifest.json (actor and pose names from art-sources/forge-actors/manifest.json, and each
           pose's opaque box).
 Each copy is 768 x 576 lossy WebP (about 30 KB). The originals stay untouched; the Forge composes these copies.
 - thumbnails: app/assets/forge/actors-thumbs/<actor>/<pose>.webp, 192 x 144 lossy WebP (about 3 KB) for the pose
@@ -70,7 +70,7 @@ for png in sorted((forge / "props").glob("*.png")):
 write_json(forge / "props-runtime" / "manifest.json", {"description": f"{GENERATED}: each Forge prop's opaque box ([left, top, right, bottom] shares of the 4:3 canvas).", "props": props})
 
 names = {}
-source_manifest = root / "redesign/card-forge-actors/manifest.json"
+source_manifest = root / "art-sources/forge-actors/manifest.json"
 if source_manifest.exists():
     for actor in json.loads(source_manifest.read_text())["actors"]:
         names[actor["slug"]] = {"name": actor["name"], "poses": {pose["id"]: pose["name"] for pose in actor["poses"]}}

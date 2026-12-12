@@ -4,12 +4,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { COVERAGES, coverageOf, deriveRates, meanUses, meanUsesWithWear, quarter } from "../redesign/shared-effects/lifetime.mjs";
-import { PERMANENT_PRICE_BAND, costByHouseRule, equipmentPriceFindings, permanentPrice, validate, wearPrice, wears } from "../redesign/shared-effects/standard.mjs";
+import { COVERAGES, coverageOf, deriveRates, meanUses, meanUsesWithWear, quarter } from "../scripts/card-authoring/lifetime.mjs";
+import { PERMANENT_PRICE_BAND, costByHouseRule, equipmentPriceFindings, permanentPrice, validate, wearPrice, wears } from "../scripts/card-authoring/standard.mjs";
 
 const readJson = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
-const model = readJson("../redesign/shared-effects/lifetime-model.json");
-const authored = readJson("../redesign/shared-effects/cards.json");
+const model = readJson("../scripts/card-authoring/lifetime-model.json");
+const authored = readJson("../content/editions/second-printing/source/shared-effects-cards.json");
 const dealt = new Map(readJson("../content/editions/second-printing/cards.json").cards.map((card) => [card.catalogId, card]));
 const wearing = authored.filter(wears);
 
