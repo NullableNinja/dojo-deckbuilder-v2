@@ -8,12 +8,13 @@ import { jobTally, type JobTally } from "./job-progress.ts";
 import { examsPassed } from "./fundamentals-progress.ts";
 import { saveStorage } from "./save-store.ts";
 import { seriesName, seriesTally, type SeriesTally } from "./series-progress.ts";
+import { hasEntitlement } from "./account-identity.ts";
 
 /**
  * An item is paid by one of: a Clearance Level, Kata Problems solved, clean solves, different Job Board contracts
  * completed, a completed booster series (`series`), or every series of a printing (`printing`).
  */
-export type Cosmetic = { id: string; name: string; level?: number; kata?: number; clean?: number; contracts?: number; exams?: number; series?: string; printing?: string; blurb?: string };
+export type Cosmetic = { id: string; name: string; level?: number; kata?: number; clean?: number; contracts?: number; exams?: number; series?: string; printing?: string; entitlement?: string; blurb?: string };
 export type Slot = "cardBack" | "matFrame" | "boardToken" | "title";
 export type Equipped = Record<Slot, string>;
 /** Every cosmetic by slot, in the Wardrobe's order. A board token is the piece that hops along the roguelike boards. */
@@ -25,6 +26,7 @@ export const DIPLOMAS = catalog.diplomas as { belt: string; level: number; color
 
 /** Whether the player has earned an item: their level, the Kata tally on this device, and their completed series. */
 export function isUnlocked(item: Cosmetic, level: number, tally: KataTally = kataTally(), jobs: Pick<JobTally, "ledger"> = jobTally(), series: SeriesTally = seriesTally()) {
+  if (item.entitlement !== undefined) return hasEntitlement(item.entitlement);
   if (item.series !== undefined) return series.complete.has(item.series);
   if (item.printing !== undefined) return series.printings.has(item.printing);
   if (item.contracts !== undefined) return jobs.ledger >= item.contracts;
@@ -33,6 +35,9 @@ export function isUnlocked(item: Cosmetic, level: number, tally: KataTally = kat
   if (item.clean !== undefined) return tally.clean >= item.clean;
   return (item.level ?? Infinity) <= level;
 }
+
+/** Whether a player sees an item listed at all: an entitlement item (the Founder's) only by the account that holds it. */
+export const listedFor = (item: Cosmetic, level: number) => item.entitlement === undefined || isUnlocked(item, level);
 
 /** What still pays for a locked item, in the words the Wardrobe and the Kata ladder use. */
 export function requirementLabel(item: Cosmetic) {

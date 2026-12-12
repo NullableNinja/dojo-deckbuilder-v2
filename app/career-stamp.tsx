@@ -34,12 +34,13 @@ export function CareerStamp({ summary = null, onOpen }: { summary?: CareerSummar
   </button>;
 }
 
-/** What the Booster Ticket note says: nothing with no tickets; where to open them; or when packs open. */
+/** What the Booster Ticket note says: nothing with no tickets; where to open them; or that they keep (while packs are
+ *  still closed, without naming when or where they open: that place arrives with the unlock reveal). */
 export function ticketNoteText(tickets: number, packsAt: number | null) {
   if (tickets <= 0) return null;
   const count = `${tickets} Booster ${tickets === 1 ? "Ticket" : "Tickets"}`;
   return packsAt !== null
-    ? { title: `${count} saved`, detail: `Packs open at Clearance Level ${packsAt}.`, action: null }
+    ? { title: `${count} saved`, detail: "Kept safe for later. Keep playing.", action: null }
     : { title: `${count} waiting`, detail: "Open them at the Pack Counter.", action: ticketActionLabel(null, tickets) };
 }
 

@@ -675,15 +675,17 @@
      quiet tabs as they are. */
   @media (max-width: 860px) {
     .page-tabs-shell.is-sticky { --pf-strip-height: 52px; }
-    .page-tabs-shell.is-sticky > .page-tabs-bar { position: sticky; top: var(--pf-mobile-header-space); z-index: 9; display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: stretch; column-gap: 2px; margin: 0 0 12px; padding: 0; background: var(--pf-canvas); border-bottom: 1.5px solid var(--pf-line-strong); }
+    .page-tabs-shell.is-sticky > .page-tabs-bar { position: sticky; top: var(--pf-mobile-header-space); z-index: 9; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: stretch; column-gap: 2px; margin: 0 0 12px; padding: 0; background: var(--pf-canvas); border-bottom: 1.5px solid var(--pf-line-strong); }
     .page-tabs-shell.is-sticky > .page-tabs-bar > .page-tabs { grid-column: 2; grid-row: 1; margin: 0; border-bottom: 0; scroll-snap-type: x proximity; overscroll-behavior-x: contain; }
     .page-tabs-shell.is-sticky > .page-tabs-bar > .page-tabs button { min-height: var(--pf-strip-height); scroll-snap-align: start; }
-    .page-tabs-shell.is-sticky > .page-tabs-bar:has(> .page-tabs-pager) > .page-tabs { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent); }
+    .page-tabs-shell.is-sticky > .page-tabs-bar:has(> .page-tabs-pager) > .page-tabs { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent); padding-inline-end: 26px; scroll-padding-inline-end: 26px; }
     .page-tabs-shell.is-sticky > .page-tabs-bar > .page-tabs-pager { display: contents; }
     .page-tabs-shell.is-sticky .page-tabs-step { grid-row: 1; align-self: center; min-height: 44px; border-width: 1.5px; font-size: 24px; }
     .page-tabs-shell.is-sticky .page-tabs-step:first-child { grid-column: 1; }
-    .page-tabs-shell.is-sticky .page-tabs-count { grid-column: 3; grid-row: 1; align-self: center; min-width: 0; padding-inline: 4px; white-space: nowrap; }
-    .page-tabs-shell.is-sticky .page-tabs-step:last-child { grid-column: 4; }
+    /* The counter sits under the strip's right end, small, so the steps never squeeze the tabs (decision 201: a label is
+       never cut mid-word; the open tab is kept clear of the fade, app/page-tabs.tsx). */
+    .page-tabs-shell.is-sticky .page-tabs-count { grid-column: 1 / -1; grid-row: 2; justify-self: end; min-width: 0; padding: 0 6px 3px; font-size: 10px; line-height: 12px; white-space: nowrap; }
+    .page-tabs-shell.is-sticky .page-tabs-step:last-child { grid-column: 3; }
     .page-tabs-shell.is-sticky > .page-tabpanel { scroll-margin-top: calc(var(--pf-mobile-header-space) + var(--pf-strip-height) + 8px); }
   }
   @keyframes page-turn-right { from { transform: translateX(28px); opacity: .35; } }

@@ -6,7 +6,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CardFace, type FaceCard } from "./card-face";
 import { DailyClaim } from "./daily-claim";
-import { LockSeal, useModeAccess } from "./mode-gate";
+import { useModeAccess } from "./mode-gate";
 import { dayNumber, pickBySeed } from "./daily-card";
 import { navigate } from "./routing";
 import { saveKey, saveStorage } from "./save-store.ts";
@@ -71,7 +71,7 @@ function useNearScreen<T extends Element>() {
  */
 export function HomeCardOfTheDay({ onBrowse, inFolder = false }: { onBrowse: () => void; inFolder?: boolean }) {
   const [ref, near] = useNearScreen<HTMLElement>();
-  const library = useModeAccess().forMode("card-library");
+  const libraryOpen = useModeAccess().forMode("card-library")?.open !== false;
   const { cards, failed, retry } = useSecondPrintingCards(near);
   const [today] = useState(dayNumber);
   const [cached] = useState(() => readCachedCard(today));
@@ -84,7 +84,9 @@ export function HomeCardOfTheDay({ onBrowse, inFolder = false }: { onBrowse: () 
   const waiting = !card && !failed;
   return <section ref={ref} className={inFolder ? "cotd is-in-folder" : "shell home-block cotd"} aria-labelledby="cotd-title" aria-busy={waiting}>
     <div className="cotd-card">
-      {card
+      {card && !libraryOpen
+        ? <div className="cotd-print cotd-print--face" key={card.catalogId} data-card-motion="fold-in"><CardFace card={card} stampKey={claimKey(card)} /></div>
+        : card
         ? <button type="button" className="cotd-print cotd-print--face" key={card.catalogId} data-card-motion="fold-in" onClick={open} aria-label={`Open ${card.name} in the Card Library`}><CardFace card={card} stampKey={claimKey(card)} /></button>
         : <div className={`cotd-print cotd-print--pending${failed ? " is-failed" : ""}`} aria-hidden="true"><i /><i /><i /><i /></div>}
       <span className="cotd-pin" aria-hidden="true" />
@@ -103,7 +105,7 @@ export function HomeCardOfTheDay({ onBrowse, inFolder = false }: { onBrowse: () 
       <div className="cotd-actions">
         {failed ? <button type="button" className="button primary" onClick={retry}>Try again <span aria-hidden="true">↻</span></button>
           : <button type="button" className="button primary" disabled={!cards?.length} onClick={() => setSeed((current) => current + 1)}>Draw another <span aria-hidden="true">↻</span></button>}
-        <button type="button" className="button ghost" onClick={onBrowse}>Browse the Card Library<LockSeal access={library} /></button>
+        {libraryOpen && <button type="button" className="button ghost" onClick={onBrowse}>Browse the Card Library</button>}
       </div>
     </div>
   </section>;

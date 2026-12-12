@@ -74,13 +74,16 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
   // cards the catalog holds are dealt, so the mirrors follow content/editions/second-printing/collectible.json.
   const mirrorRules = packs.secondPrinting ?? null;
   // Cut-over M10: the Second Printing series are their own card lists (content/editions/second-printing/series.json),
-  // passed in as `secondPrintingSeries`; a booster with no list of its own still gets the computed mirror.
+  // passed in as `secondPrintingSeries`; a booster with no list of its own still gets the computed mirror. A series with
+  // no First Printing original (no `from`, such as the Paperwork series) names its own `unlockLevel`. Any series may carry
+  // its own `boosterRules` (cardsPerPack, foil.chance) over packs.json's, and a `look` (its bag's colours) for the app.
   const explicit = !mirrorRules ? [] : (secondPrintingSeries?.series ?? []).map((entry) => ({
-    id: entry.id, kind: "booster", edition: "second-printing", mirrorOf: entry.from, name: entry.name, tagline: entry.tagline, description: entry.description,
+    id: entry.id, kind: "booster", edition: "second-printing", mirrorOf: entry.from ?? null, name: entry.name, tagline: entry.tagline, description: entry.description,
     themeBuildPaths: entry.themeBuildPaths ?? [], completionRewards: entry.completionRewards ?? mirrorRules.mirrorCompletionRewards ?? [],
+    ...(entry.unlockLevel !== undefined ? { unlockLevel: entry.unlockLevel } : {}), ...(entry.boosterRules ? { boosterRules: entry.boosterRules } : {}), ...(entry.look ? { look: entry.look } : {}),
     cards: (entry.cards ?? []).filter((card) => cardsById.has(card.catalogId)),
   })).filter((pack) => pack.cards.length);
-  const listed = new Set(explicit.map((pack) => pack.mirrorOf));
+  const listed = new Set(explicit.map((pack) => pack.mirrorOf).filter(Boolean));
   const mirrors = !mirrorRules ? [] : [...explicit, ...packs.packs.filter((pack) => pack.kind === "booster" && !listed.has(pack.id)).map((pack) => ({
     id: `${pack.id}${mirrorRules.idSuffix}`, kind: "booster", edition: "second-printing", mirrorOf: pack.id,
     name: `${pack.name}${mirrorRules.nameSuffix}`, tagline: pack.tagline, description: pack.description, themeBuildPaths: pack.themeBuildPaths,
@@ -133,7 +136,8 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
   for (const pack of boosters) for (const reward of seriesRewards(pack)) if (reward.kind === "unlock-character" && reward.catalogId) rosterSource.set(reward.catalogId, { kind: "series", series: pack.id });
   const seriesLevel = new Map();
   for (const { level, rewards } of levels) for (const reward of rewards) if (reward.kind === "unlock-booster" && !seriesLevel.has(reward.pack)) seriesLevel.set(reward.pack, level);
-  for (const mirror of mirrors) if (seriesLevel.has(mirror.mirrorOf)) seriesLevel.set(mirror.id, Math.min(finalLevel.level, seriesLevel.get(mirror.mirrorOf) + mirrorRules.unlockLevelOffset));
+  for (const mirror of mirrors) if (mirror.unlockLevel !== undefined) seriesLevel.set(mirror.id, Math.min(finalLevel.level, Math.max(levels[0].level, mirror.unlockLevel)));
+    else if (seriesLevel.has(mirror.mirrorOf)) seriesLevel.set(mirror.id, Math.min(finalLevel.level, seriesLevel.get(mirror.mirrorOf) + mirrorRules.unlockLevelOffset));
   const packOfCard = new Map(allPacks.flatMap((pack) => packIds(pack).map((catalogId) => [catalogId, pack])));
   // Printings cleared for play on the level track (an "unlock-edition" reward); a printing with no such reward needs none.
   const editionLevel = new Map();
@@ -260,7 +264,7 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
       const have = ids.filter((id) => owned.has(id)).length;
       const foiled = ids.filter((id) => (state.foils ?? []).includes(id)).length;
       const rewards = seriesRewards(pack);
-      return { id: pack.id, name: pack.name, edition: pack.edition ?? "first-printing", foils: foiled, gilded: Boolean(foilRules) && ids.length > 0 && foiled === ids.length, unlockLevel: seriesLevel.get(pack.id) ?? null, unlocked: unlockEverything || (seriesLevel.has(pack.id) && level >= seriesLevel.get(pack.id)), owned: have, total: ids.length, complete: have === ids.length, rewards, completionReward: rewards.find((reward) => reward.kind === "unlock-character") ?? null };
+      return { id: pack.id, name: pack.name, edition: pack.edition ?? "first-printing", foils: foiled, gilded: Boolean(foilRules) && ids.length > 0 && foiled === ids.length, unlockLevel: seriesLevel.get(pack.id) ?? null, unlocked: unlockEverything || (seriesLevel.has(pack.id) && level >= seriesLevel.get(pack.id)), owned: have, total: ids.length, complete: have === ids.length, rewards, completionReward: rewards.find((reward) => reward.kind === "unlock-character") ?? null, cardsPerPack: pack.boosterRules?.cardsPerPack ?? cardsPerPack, look: pack.look ?? null };
     });
   }
 
@@ -494,10 +498,13 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
     const series = packIds(packById.get(seriesId));
     const sealed = series.filter((id) => !owned.has(id));
     const rng = packRng(state.rngSeed, state.packSerial);
-    const drawn = new Set(rng.shuffle([...sealed]).slice(0, cardsPerPack));
+    // A series' own boosterRules (content/editions/second-printing/series.json) override packs.json's for its packs.
+    const own = packById.get(seriesId).boosterRules ?? {};
+    const drawn = new Set(rng.shuffle([...sealed]).slice(0, own.cardsPerPack ?? cardsPerPack));
     const pack = series.filter((id) => drawn.has(id));
     // Foil rolls come after the shuffle from the same pack seed, so a pack's cards never depend on foils.
-    const foils = foilRules ? pack.filter(() => rng.next() < foilRules.chance) : [];
+    const foilChance = own.foil?.chance ?? foilRules?.chance;
+    const foils = foilRules ? pack.filter(() => rng.next() < foilChance) : [];
     const serial = state.packSerial + 1;
     const opened = { ...state, packSerial: serial, opened: [...state.opened, ...pack], ...(foils.length ? { foils: [...(state.foils ?? []), ...foils] } : {}), wallet: addWallet(state.wallet, TICKET, -1), packHistory: [...state.packHistory, { serial, series: seriesId, cards: pack, ...(foils.length ? { foils } : {}), at }] };
     const settled = settle(opened);
@@ -1112,8 +1119,10 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
 
   function mergeCareers(localState, importedState) {
     // Both copies move to this track first, so Merit is compared on one curve.
-    const local = migrateCurve(localState);
-    const imported = migrateCurve(importedState);
+    // Once either copy holds one collection, both do, so an older import never arrives half-moved.
+    const oneCollection = [localState, importedState].some((state) => state.collectionMigration?.version >= COLLECTION_MIGRATION);
+    const local = migrateCurve(oneCollection ? migrateToOneCollection(localState).state : localState);
+    const imported = migrateCurve(oneCollection ? migrateToOneCollection(importedState).state : importedState);
     const sameProfile = local.profileId === imported.profileId;
     const currencies = new Set([...Object.keys(local.wallet), ...Object.keys(imported.wallet)]);
     const wallet = Object.fromEntries([...currencies].map((currency) => {
@@ -1142,6 +1151,7 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
       levelFloor: Math.max(Number(local.levelFloor) || 1, Number(imported.levelFloor) || 1),
       keptRoster: [...new Set([...(local.keptRoster ?? []), ...(imported.keptRoster ?? [])])].sort(),
       modesUsed: [...new Set([...(local.modesUsed ?? []), ...(imported.modesUsed ?? [])])].sort(),
+      ...(oneCollection ? { collectionMigration: [local.collectionMigration, imported.collectionMigration].filter(Boolean).sort((left, right) => right.version - left.version)[0] } : {}),
       bonusRewards: Math.max(local.bonusRewards, imported.bonusRewards),
       streak: { current: Math.max(local.streak.current, imported.streak.current), best: Math.max(local.streak.best, imported.streak.best), lastWinDay: [local.streak.lastWinDay, imported.streak.lastWinDay].filter(Boolean).sort().pop() ?? null },
       stats: { wins: Math.max(local.stats.wins, imported.stats.wins), losses: Math.max(local.stats.losses, imported.stats.losses), byMode: Object.fromEntries([...modes].map((mode) => [mode, maxStats(local.stats.byMode[mode], imported.stats.byMode[mode])])) },
@@ -1160,12 +1170,15 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
    * Moves a career to one collection: every First Printing card it owns also becomes its Second Printing card of the
    * same catalog ID ("SP:" key), a First Printing foil becomes that card's Second Printing foil, and First Printing card
    * stamps (plays and wins) are added into the Second Printing key so no card loses a rung. Nothing is removed: the
-   * career owns the union. Versioned and idempotent (`collectionMigration`), so a second run changes nothing. Returns
-   * the new state and a summary: the cards added, the foils carried, the stamps merged and the cards whose name changed.
+   * career owns the union. A Second Printing series whose First Printing series was already claimed counts as claimed
+   * (its Foil Sheets are not paid twice), and every fighter and Boss unlocked now is kept. Versioned and idempotent
+   * (`collectionMigration`, which the career store keeps through every reload), so a second run changes nothing; merging
+   * an older career into a migrated one migrates it first. Returns the new state and a summary: the cards added, the
+   * foils carried, the stamps merged, the series counted as claimed and the cards whose name changed.
    */
   function migrateToOneCollection(state) {
     const prefix = mirrorRules?.keyPrefix ?? "SP:";
-    if (state.collectionMigration?.version >= COLLECTION_MIGRATION) return { state, summary: { already: true, added: [], foils: [], stamps: [], renamed: [] } };
+    if (state.collectionMigration?.version >= COLLECTION_MIGRATION) return { state, summary: { already: true, added: [], foils: [], stamps: [], series: [], renamed: [] } };
     const twin = (id) => (id.startsWith(prefix) ? null : cardsById.has(`${prefix}${id}`) ? `${prefix}${id}` : null);
     const owned = ownedCards(state);
     const added = [...owned].map(twin).filter((key) => key && !owned.has(key));
@@ -1182,11 +1195,19 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
     }
     const renamed = added.map((key) => ({ catalogId: key.slice(prefix.length), from: cardsById.get(key.slice(prefix.length))?.name, to: cardsById.get(key)?.name }))
       .filter((entry) => entry.from && entry.to && entry.from !== entry.to);
+    // A Second Printing series whose First Printing series was already claimed is recorded as claimed, so the cards
+    // this adds never pay its Foil Sheets a second time; every fighter and Boss unlocked now is kept, whatever happens
+    // to the First Printing series that unlocked it.
+    const claimed = new Set(state.claimedSeries ?? []);
+    const series = mirrors.filter((pack) => claimed.has(pack.mirrorOf) && !claimed.has(pack.id)).map((pack) => pack.id);
+    const roster = unlockedRoster(state);
     const next = {
       ...state, opened: [...state.opened, ...added], ...(foils.length || state.foils ? { foils: [...(state.foils ?? []), ...foils] } : {}),
-      ...(stamps.length || state.usage ? { usage } : {}), collectionMigration: { version: COLLECTION_MIGRATION, added: added.length, foils: foils.length, renamed: renamed.length },
+      ...(stamps.length || state.usage ? { usage } : {}),
+      claimedSeries: sortedUnique([...claimed, ...series]), keptRoster: sortedUnique([...(state.keptRoster ?? []), ...roster.characters, ...roster.bosses]),
+      collectionMigration: { version: COLLECTION_MIGRATION, added: added.length, foils: foils.length, renamed: renamed.length },
     };
-    return { state: next, summary: { already: false, added, foils, stamps, renamed } };
+    return { state: next, summary: { already: false, added, foils, stamps, series, renamed } };
   }
 
   return {

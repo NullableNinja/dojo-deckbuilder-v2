@@ -12,10 +12,12 @@ import {
 import { navigate, replaceRoute } from "./routing";
 import { escapeRegExp } from "./rule-chapters";
 import { PERSONAL_STORAGE_KEYS, readStoredList, writeStoredList } from "./personal-record";
+import { sealedResult, type SealOf } from "./desk-drawers";
+import { useModeAccess } from "./mode-gate";
 import "./search-page.css";
 
 const RECENT_LIMIT = 6;
-const SUGGESTIONS = ["Flow", "Reversal", "Market Mercy", "Tempo", "Belt Exam", "Boss Blitz", "DDB-RUL-001"];
+const SUGGESTIONS = ["Flow", "Reversal", "Market Mercy", "Tempo", "Belt Exam", "Quick Duel", "DDB-RUL-001"];
 
 
 
@@ -43,7 +45,10 @@ export default function SearchPage({ query = "" }: { query?: string }) {
   useEffect(() => setDraftQuery(query), [query]);
 
   const normalizedQuery = normalizeSearchQuery(draftQuery);
-  const results = useMemo(() => searchDojo(draftQuery), [draftQuery]);
+  // A place the player has not opened yet is never listed: it arrives with the unlock reveal (app/mode-reveal.tsx).
+  const access = useModeAccess();
+  const sealOf = useMemo<SealOf>(() => (place) => (place.mode && access.forMode(place.mode)?.open === false ? { level: 0 } : null), [access]);
+  const results = useMemo(() => searchDojo(draftQuery).filter((result) => !sealedResult(result, sealOf)), [draftQuery, sealOf]);
   const typeCounts = useMemo(() => SEARCH_GROUP_ORDER.reduce<Record<SearchResultType, number>>((counts, type) => {
     counts[type] = results.filter((result) => result.type === type).length;
     return counts;

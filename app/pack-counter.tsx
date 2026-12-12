@@ -67,7 +67,7 @@ function SeriesPicker({ series, chosen, onChoose }: { series: SeriesStatus[]; ch
   return <div className="pack-counter-picker" role="radiogroup" aria-label="Choose a series">
     {series.map((entry, index) => <button key={entry.id} type="button" role="radio" data-series={entry.id} aria-checked={entry.id === chosen} tabIndex={entry.id === chosen ? 0 : -1}
       className={`${entry.unlocked ? "" : "is-locked"}${entry.complete ? " is-complete" : ""}`} onClick={() => onChoose(entry.id)} onKeyDown={(event) => move(event, index)}>
-      <PaperBag name={collectionSeriesName(entry.name)} size="sm" />
+      <PaperBag name={collectionSeriesName(entry.name)} size="sm" look={entry.look} />
       <b>{collectionSeriesName(entry.name)}</b>
       <small>{!entry.unlocked ? `Level ${entry.unlockLevel}` : entry.complete ? "Filed" : `${entry.owned}/${entry.total}`}</small>
     </button>)}
@@ -126,11 +126,11 @@ export function PackCounter({ edition, series, state, readOnly }: { edition: Edi
           <small>{action.note}</small>
         </button>
       </div>
-      <div className="pack-counter-bag"><PaperBag name={name} note={`${economy.cardsPerPack} cards you do not own`} /></div>
+      <div className="pack-counter-bag"><PaperBag name={name} note={`${chosen.cardsPerPack} cards you do not own`} look={chosen.look} /></div>
     </div>
     <SeriesPicker series={series} chosen={chosen.id} onChoose={choose} />
     {opened && source && live && <PackCeremony key={opened.serial}
-      source={{ id: source.id, kind: "booster", name: collectionSeriesName(source.name), tagline: source.tagline, catalogIds: source.cards.map((card) => card.catalogId) }}
+      source={{ id: source.id, kind: "booster", name: collectionSeriesName(source.name), tagline: source.tagline, catalogIds: source.cards.map((card) => card.catalogId), look: live.look }}
       cards={opened.keys.map(entryFor)} packNumber={opened.serial} mode="career"
       remaining={live.total - live.owned} progress={{ owned: live.owned, total: live.total }}
       tickets={careerStore.get().state?.wallet[TICKET] ?? 0} foils={opened.foils} plan={opened.plan} completion={opened.completion}

@@ -233,7 +233,10 @@ test("a returned code is exchanged only with this device's fresh verifier; the a
   assert.equal(done.session.userId, USER);
   assert.equal(storage.has(saveKey("cloud-pkce-v1")), false, "the verifier is used once");
   const kept = JSON.parse(storage.get(saveKey("cloud-session-v1")));
-  assert.deepEqual(Object.keys(kept).sort(), ["accessToken", "email", "expiresAt", "provider", "refreshToken", "userId"]);
+  // The sign-in photo (https on a known host) and the account's entitlements (app_metadata) ride with it
+  // (app/account-identity.ts); nothing else of the user object is kept.
+  assert.deepEqual(Object.keys(kept).sort(), ["accessToken", "email", "entitlements", "expiresAt", "photo", "provider", "refreshToken", "userId"]);
+  assert.deepEqual([kept.photo, kept.entitlements], [null, []]);
 });
 
 test("a failed sign-in shows the site's own words, never text from the address", async () => {

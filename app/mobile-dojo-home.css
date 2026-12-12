@@ -131,6 +131,8 @@
 
   .mobile-dojo-today h2::after { content: ""; flex: 1; height: 2px; background: var(--pf-brass); }
   .mobile-dojo-today-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  /* Closed modes are not drawn, so an odd last card (Story Mode alone at Level 1) spans the row: no orphan. */
+  .mobile-dojo-today-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
   .mobile-dojo-today-card {
     display: grid;
