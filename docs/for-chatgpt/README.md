@@ -15,7 +15,7 @@ Status values:
 | 3 | Story Mode v2 story package format: how to deliver the script, arcs, chapters, events and world changes so they drop in without code (an example package is in tests/fixtures/story-packages/late-shift/) | [../story/story-package-guide.md](../story/story-package-guide.md) | ready | Dec 11 |
 | 4 | Card frame art for the new shape-language card faces (type icons, badge silhouettes, spine edges, textures, tape, stamp) plus 20 card backs (8 repainted, 12 new) | [card-frame-and-backs.md](card-frame-and-backs.md) | ready | Dec 11 |
 | 5 | The four Fundamentals examiners (the Dummy, Alice, Bob, the Formless) as playable level-30 fighters: Personnel Files, Second Printing fighter cards, voice lines, banter, poses | [fundamentals-examiners-fighters.md](fundamentals-examiners-fighters.md) | ready | Dec 11 |
-| 6 | Signature moves: each fighter's own Signature Guard (50 Momentum) and Signature Super (100 Momentum, a real martial-arts technique), in waves; also a rules name for the guard ("Cover Up" is taken) | [signature-moves.md](signature-moves.md) | ready once the owner approves docs/proposals/progression-plan.md | Dec 11 |
+| 6 | Signature moves: each fighter's own Signature Guard (50 Momentum) and Signature Super (100 Momentum, a real martial-arts technique), in waves; also a rules name for the guard ("Cover Up" is taken) | [signature-moves.md](signature-moves.md) | ready | Dec 11 |
 | 7 | Story Mode v2 copy: rewrite pass on the 47 chapter events, 31 perks and 5 Torn Pages (ids and numbers unchanged), plus four seasonal event packs (winter party, spring clean, Halloween copier, summer picnic) | [story-events-and-seasonal.md](story-events-and-seasonal.md) | ready | Dec 11 |
 
 ## How to add to this list

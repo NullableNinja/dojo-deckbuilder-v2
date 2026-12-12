@@ -1,12 +1,22 @@
 // Story Mode v2 after M2a (framework §11, M2b and M3): what is left of the M2a ledger rows, phone polish and the
 // connected Saga. Each block names the ledger rows it checks.
 import test from "node:test";
+import { readFileSync, readdirSync } from "node:fs";
 import assert from "node:assert/strict";
-import { demoEnv } from "./story-fixtures.mjs";
+import { demoEnv, demoRaw } from "./story-fixtures.mjs";
+import { checkPackage } from "../engine/story/package-check.mjs";
+import { indexPackage } from "../engine/story/package.mjs";
+import { LINE_LIMIT, withContinuations } from "../engine/story/lines.mjs";
+import { carryFor, emptySaga, recordChapterResult } from "../engine/story/saga.mjs";
+import { storyStopWaiting } from "../engine/story/board.mjs";
+import { loadRefs } from "../scripts/story-package-fs.mjs";
 import { createChapterRun, describe, step, winPreview } from "../engine/story/chapter-run.mjs";
 import { runDeck } from "../engine/story/run-state.mjs";
 import { spaceInfo } from "../engine/story/spaces.mjs";
+import { bandFailures, simulateMany } from "../engine/story/sim.mjs";
 import { SPACE_KINDS } from "../engine/story/board.mjs";
+import { fileChapterWin } from "../app/saga-store.ts";
+import { reelBeats } from "../app/bout-reel.ts";
 import { deckRows, namedPrizes, spaceRows, starterDeckOf } from "../app/saga-view.ts";
 
 const ENV = demoEnv();
@@ -91,4 +101,115 @@ test("a bout's setup lists both decks: the run's deck and the opponent's starter
   const theirs = deckRows(bout.decks[1]);
   assert.ok(theirs.every((row, at) => at === 0 || theirs[at - 1].copies <= row.copies), "the rarest cards first");
   assert.equal(theirs.reduce((sum, row) => sum + row.copies, 0), bout.decks[1].length);
+});
+
+// SM2-113: art references are checked: a pose the sprite packs do not have is an error, missing art a warning.
+test("a scene's pose must be one the sprite packs know", () => {
+  const refs = loadRefs(".");
+  assert.ok(refs.poses.has("ready-stance") && refs.poses.has("taunt"), "both pose lists are read");
+  const raw = demoRaw();
+  assert.deepEqual(checkPackage(raw, refs).errors, []);
+  const chapter = Object.values(raw.chapters)[0];
+  const [sceneId, scene] = Object.entries(chapter.script.scenes)[0];
+  scene.beats[0].pose = "strike-hihg";
+  scene.cast[0].pose = "victory";
+  scene.cast[1].pose = "dancing";
+  const errors = checkPackage(raw, refs).errors.filter((line) => /sprite pose/.test(line));
+  assert.equal(errors.length, 2, errors.join("\n"));
+  assert.ok(errors.some((line) => line.includes(`scenes.${sceneId}.beats[0].pose`) && line.includes('"strike-high"')));
+  assert.ok(errors.some((line) => line.includes("cast[1].pose")));
+});
+
+// SM2-070: four rarity tiers, and no lap without something uncommon or better (or a chain's payoff).
+test("every lap of every demo chapter deals something uncommon or better", () => {
+  for (const chapter of playableChapters()) {
+    const arc = [...ENV.pkg.arcs.values()].find((entry) => entry.chapters.includes(chapter.id));
+    const summary = simulateMany(ENV, { arcId: arc.id, chapterId: chapter.id }, 60);
+    assert.equal(summary.plainLaps, 0, `${chapter.id}: ${summary.plainLaps} of ${summary.lapsPlayed} laps`);
+    assert.deepEqual(bandFailures(summary).filter((line) => /uncommon/.test(line)), []);
+  }
+});
+
+// SM2-155: a lost chapter keeps the story you saw: the retry's story stops already seen do not halt the peg again.
+test("a retry after a loss does not re-lock the story stops already seen, unless the stop asks a choice", () => {
+  const chapter = ENV.pkg.chapters.get("parry-2");
+  const stops = chapter.storyStops.map((stop) => stop.scene);
+  const seen = stops.slice(0, 2);
+  let saga = emptySaga(ENV.pkg);
+  saga = recordChapterResult(ENV.pkg, saga, { arcId: "arc-parry", chapterId: "parry-2", won: false, consolation: { run: "t1", xp: 3, spareUniforms: 1 }, carry: { scenes: seen } }).saga;
+  const carry = carryFor(ENV.pkg, saga, "arc-parry", [], "parry-2");
+  const asks = (scene) => (chapter.script.scenes[scene]?.beats ?? []).some((beat) => beat.kind === "choice");
+  assert.deepEqual(carry.seenScenes ?? [], seen.filter((scene) => !asks(scene)));
+  assert.ok(carry.seenScenes?.length, "at least one seen stop is kept");
+  const retry = createChapterRun(ENV, { arcId: "arc-parry", chapterId: "parry-2", seed: 4, carry });
+  const tiles = [...chapter.board.tiles.values()].filter((tile) => tile.kind === "story" && tile.scene);
+  for (const tile of tiles) {
+    const kept = (carry.seenScenes ?? []).includes(tile.scene);
+    const opens = (chapter.storyStops.find((stop) => stop.scene === tile.scene)?.opensOnLap ?? 1) <= 1;
+    if (kept) assert.equal(storyStopWaiting(ENV, retry, tile.id), false, `${tile.scene} was seen`);
+    else if (opens) assert.equal(storyStopWaiting(ENV, retry, tile.id), true, `${tile.scene} was not seen`);
+  }
+  const fresh = carryFor(ENV.pkg, emptySaga(ENV.pkg), "arc-parry", [], "parry-2");
+  assert.equal(fresh.seenScenes, undefined, "a first try keeps nothing");
+});
+
+// SM2-243: speech lines fit a 360 px phone: an over-long line plays as continuation beats.
+test("an over-long speech line plays as continuation beats that keep its speaker and voice", () => {
+  const long = "First, the ladle. Then the second ladle, which nobody ordered. Then a third ladle, because the form had a box for it and the box was empty. Steve signed for all three.";
+  const beats = withContinuations([{ id: "b1", kind: "line", speaker: "PARRY", pose: "thinking", text: long }, { id: "b2", kind: "choice", prompt: "x".repeat(200), options: [] }]);
+  const pieces = beats.filter((beat) => beat.kind === "line");
+  assert.ok(pieces.length >= 2);
+  assert.ok(pieces.every((beat) => beat.text.length <= LINE_LIMIT && beat.speaker === "PARRY" && beat.pose === "thinking"));
+  assert.equal(pieces.map((beat) => beat.text).join(" "), long);
+  assert.deepEqual(pieces.map((beat) => beat.id), ["b1", ...pieces.slice(1).map((_, index) => `b1~${index + 2}`)]);
+  assert.ok(pieces.slice(1).every((beat) => beat.continues));
+  assert.equal(beats.at(-1).kind, "choice", "a choice is never split");
+  const raw = demoRaw();
+  const chapter = Object.values(raw.chapters)[0];
+  const [sceneId, scene] = Object.entries(chapter.script.scenes)[0];
+  scene.beats[0] = { ...scene.beats[0], text: long };
+  const pkg = indexPackage(raw);
+  const played = pkg.chapters.get(chapter.chapter.id).script.scenes[sceneId].beats;
+  assert.ok(played.every((beat) => !beat.text || beat.text.length <= LINE_LIMIT), "the loader splits it");
+  assert.deepEqual(checkPackage(raw, loadRefs(".")).errors, [], "a long line is a warning, not an error");
+});
+
+// SM2-146: a watched or quick-filed boss counts as won: the Living Dojo chapter and the first-completion foil file once.
+test("winning an arc's chapters files the Living Dojo campaign and pays the lead's foil once, however each was won", () => {
+  const arc = ENV.pkg.arcs.get("arc-parry");
+  const filed = new Map();
+  const foils = new Set();
+  const nodesOf = () => arc.chapters.map((id) => ENV.pkg.chapters.get(id)?.livingDojoNode).filter(Boolean);
+  const done = (id) => (filed.get(id)?.size ?? 0) >= nodesOf().length;
+  // The campaign filing as app/campaign-rewards.ts does it: the chapter, then the foil on the first completion.
+  const deps = (id, node) => {
+    const wasDone = done(id);
+    filed.set(id, new Set([...(filed.get(id) ?? []), node]));
+    const first = !wasDone && done(id);
+    return { foil: first && (foils.has(id) ? false : (foils.add(id), true)) };
+  };
+  const results = arc.chapters.map((chapterId) => fileChapterWin(ENV, { arcId: arc.id, chapterId }, deps));
+  const withNode = arc.chapters.filter((id) => ENV.pkg.chapters.get(id)?.livingDojoNode);
+  assert.ok(withNode.length > 0);
+  assert.equal(results.filter(Boolean).length, 1, "one foil for the campaign's first completion");
+  assert.equal(results[arc.chapters.indexOf(withNode.at(-1))], arc.protagonistId);
+  assert.equal(fileChapterWin(ENV, { arcId: arc.id, chapterId: withNode.at(-1) }, deps), null, "a replayed win pays no second foil");
+  assert.equal(foils.size, 1);
+});
+
+// SM2-132: a watched bout's reel carries the status strip's facts on every beat; reels without them are unchanged.
+test("a watched bout's reel carries the bout's status on each beat", () => {
+  const status = (n) => ({ belts: ["White", "Gold"], stripes: [n, 0], momentum: null, momentumCap: null, location: "Break room", hands: [5, 5 - n] });
+  const events = [{ type: "attack", round: 1, attacker: 0, damage: 3, card: "x" }, { type: "attack", round: 2, attacker: 1, damage: 2, card: "y" }];
+  const beats = reelBeats({ events, snapshots: [{ events: 1, hp: [25, 15], status: status(1) }, { events: 2, hp: [23, 15], status: status(2) }], start: [25, 18], winner: 0, reason: "knockout" });
+  assert.deepEqual(beats.map((beat) => beat.status?.hands[1]), [4, 3, 3]);
+  const plain = reelBeats({ events, snapshots: [{ events: 2, hp: [23, 15] }], start: [25, 18], winner: 0, reason: "knockout" });
+  assert.ok(plain.every((beat) => !("status" in beat)), "a reel without status is as before");
+});
+
+// SM2-038: Story Mode's HP bars are ink, ember when low; green stays the guard colour.
+test("no Story Mode v2 style borrows the guard or health green", () => {
+  const files = readdirSync("app").filter((name) => /^saga-.*\.css$|^saga\.css$/.test(name));
+  assert.ok(files.length > 0);
+  for (const name of files) assert.doesNotMatch(readFileSync(`app/${name}`, "utf8"), /--pf-health-high|--pf-guard|--green|#(?:2e7d32|3a7d44|4caf50)\b/i, name);
 });

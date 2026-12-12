@@ -66,6 +66,7 @@
     ],
     "xp": {
       "lapBonus": 5
-    }
+    },
+    "pityAfter": 0
   }
 }

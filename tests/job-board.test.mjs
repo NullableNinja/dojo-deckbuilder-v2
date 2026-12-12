@@ -39,7 +39,10 @@ test("every contract is posted before any repeats, and none two days running", (
   const firstSeen = new Map();
   let previous = new Set();
   let day0 = 0;
-  for (let offset = 0; firstSeen.size < board.contracts.length; offset += 1) {
+  // The daily rotation: every contract but those a Story Mode World Change posts (requires.worldFlag), which are
+  // posted for that player only and never enter the shared shuffle (tests/story-world.test.mjs).
+  const rotation = board.contracts.filter((contract) => !contract.requires);
+  for (let offset = 0; firstSeen.size < rotation.length && offset < 400; offset += 1) {
     const posted = boardFor(day(offset)).map((contract) => contract.id);
     for (const id of posted) { assert.ok(!previous.has(id), `${id} two days running`); if (!firstSeen.has(id)) firstSeen.set(id, offset); }
     previous = new Set(posted);
