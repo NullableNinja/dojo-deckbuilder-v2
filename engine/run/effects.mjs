@@ -8,16 +8,16 @@
 /** Effect kinds whose `amount` is a number added to the kit. */
 export const NUMERIC_KINDS = Object.freeze(["hp", "maxHp", "focus", "spare", "rerolls", "cash"]);
 /** Effect kinds that deal a card by rule, and the rule each one takes. */
-export const CARD_KINDS = Object.freeze({ card: "market", equipment: "random", shred: "starter", copy: "added" });
+const CARD_KINDS = Object.freeze({ card: "market", equipment: "random", shred: "starter", copy: "added" });
 /** Effect kinds that change the next bout (or the next floor boss) through seat fields. */
-export const EDGE_KINDS = Object.freeze({ "bout.next": "next", "bout.boss": "boss" });
+const EDGE_KINDS = Object.freeze({ "bout.next": "next", "bout.boss": "boss" });
 /** The seat fields a twist, a Case, a Notice or an edge may change: valid on both printings (engine/positions.mjs). */
-export const SEAT_FIELDS = Object.freeze(["hp", "focus", "equipment"]);
+const SEAT_FIELDS = Object.freeze(["hp", "focus", "equipment"]);
 /** Every effect kind the run engine knows. */
 export const EFFECT_KINDS = Object.freeze([...NUMERIC_KINDS, ...Object.keys(CARD_KINDS), "flag.set", "flag.clear", ...Object.keys(EDGE_KINDS), "gamble"]);
 
 /** The kit never drops below these: an incident can hurt but never knocks you out (app/run-kit.ts applyEffects). */
-export const KIT_FLOORS = Object.freeze({ hp: 1, maxHp: 10 });
+const KIT_FLOORS = Object.freeze({ hp: 1, maxHp: 10 });
 
 // ---------- Validation ----------
 
@@ -76,7 +76,7 @@ const CARD_WORDS = {
 const SEAT_WORDS = { hp: (n) => `${signed(n)} HP`, focus: (n) => `${signed(n)} Focus`, equipment: (n) => (n > 0 ? `${n} Equipment` : `${signed(n)} Equipment`) };
 
 /** A seat-only change in words ("you +2 Focus, opponent −3 HP"), or "" when it changes nothing. */
-export function describeTwist(twist) {
+function describeTwist(twist) {
   const seat = (label, change) => {
     const parts = Object.entries(change ?? {}).filter(([, value]) => value).map(([key, value]) => SEAT_WORDS[key](value));
     return parts.length ? `${label} ${parts.join(" and ")}` : "";

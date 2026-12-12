@@ -9,6 +9,8 @@
 // and boss Cases, and the day's Building Notice. Every stop is drawn from what app/field-test.ts deals; nothing here
 // reads a card, event or layout ID.
 import { useEffect, useMemo, useRef, useState } from "react";
+import { FIELD_TEST_KEY } from "./field-test-status";
+import { watchRecord } from "./watched-record";
 import cardsJson from "./data/cards.json";
 import { artistUrl, facingProps, fighterIllustrationUrl } from "./card-art";
 import { CharacterCard } from "./character-card";
@@ -267,9 +269,8 @@ function RunLines({ run }: { run: FieldRun }) {
   </section>;
 }
 
-/** Where the stop stands on the walk: its number among the stops this run visits, and how many it visits in all. */
 /** Where the run stands on the floor (or half floor) it is on: "Stop 3 of 7 on this floor", counting only the lane taken. */
-function walkPlace(run: FieldRun, stops: readonly Stop[]) {
+function floorPlace(run: FieldRun, stops: readonly Stop[]) {
   const here = stops[Math.min(run.stop, stops.length - 1)];
   const visited = (stop: Stop) => !stop.lane || (run.lanes?.[stop.half!] ?? "a") === stop.lane;
   const sameStretch = (stop: Stop) => Boolean(here) && stop.segment === here.segment && (here.segment === "half" ? stop.half === here.half : stop.floor === here.floor);
@@ -322,7 +323,10 @@ export function FieldTestPage() {
   /** The grudge match's sheet, open on arriving at a rival stop (keyed by run and stop, so it opens once per stop). */
   const [grudgeClosed, setGrudgeClosed] = useState<string | null>(null);
   const run = saved.run as FieldRun | null;
-  const save = (next: FieldRun | null) => setSaved(writeFieldTest(next));
+  // Each save names the run this page shows, so a page that fell behind gets the saved run back instead of writing.
+  const save = (next: FieldRun | null) => setSaved(writeFieldTest(next, run));
+  // Another tab, or a cloud restore, changed the run: show what is saved now.
+  useEffect(() => watchRecord(FIELD_TEST_KEY, () => setSaved(readFieldTest())), []);
   const stop = run ? currentStop(run) : null;
   const chain: AutoContinue = useAutoContinue({ run, best: saved.best, save, table: TABLE, names: shortName });
   const stageRef = useRef<HTMLElement>(null);
@@ -424,8 +428,7 @@ export function FieldTestPage() {
     }, 60);
   };
 
-  const stops = run ? stopsFor(run) : [];
-  const walk = run ? walkPlace(run, stops) : { at: 0, of: 0, half: false };
+  const walk = run ? floorPlace(run, stopsFor(run)) : { at: 0, of: 0, half: false };
   const fork = run && stop?.kind === "fork" ? forkFor(run) : null;
   const shop = run && stop?.kind === "shop" ? shopFor(run) : null;
   const grudgeKey = run ? `${run.id}:${run.stop}` : "";

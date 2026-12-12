@@ -50,7 +50,7 @@ export function unknownConditionKeys(condition, path = "") {
 }
 
 /** The flags a condition reads (for the validator's chain checks). */
-export function flagsRead(condition) {
+function flagsRead(condition) {
   if (!condition || typeof condition !== "object") return [];
   return Object.entries(condition).flatMap(([key, value]) => {
     if (key === "flag" || key === "notFlag") return [value];

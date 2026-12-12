@@ -114,7 +114,7 @@ function GoldStarLine({ card, owned, refined }: { card: ProofCard; owned: boolea
 /** Where these cards play today. */
 const WHERE_IT_PLAYS = "Matches deal every card that runs; collecting them earns stamps, styles and foils.";
 
-export function SecondPrintingPage({ embedded = false, cardId, binder }: { embedded?: boolean; cardId?: string; binder?: Binder }) {
+function SecondPrintingPage({ embedded = false, cardId, binder }: { embedded?: boolean; cardId?: string; binder?: Binder }) {
   const cards = useProofs();
   const running = useRunning();
   const career = useCareer();

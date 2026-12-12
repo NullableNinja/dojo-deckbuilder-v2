@@ -8,7 +8,7 @@ import { freshShuffles, shuffleAnnouncement, type LogEvent, type ShownShuffle } 
 import "./deck-shuffle.css";
 
 /** How long the riffle plays, and how long the reduced-motion stamp stays. */
-export const RIFFLE_MS = 640;
+const RIFFLE_MS = 640;
 const STAMP_MS = 1500;
 const SLIVERS = 6;
 

@@ -16,7 +16,7 @@ export type MatLaunch = {
 };
 
 /** The player's settings a launch falls back on, and whose remembered Auto style a bout launched on Auto plays. */
-export type MatDefaults = { rulesVersion: string; table: TableOptions; difficulty: string; player: string };
+type MatDefaults = { rulesVersion: string; table: TableOptions; difficulty: string; player: string };
 
 /** The setup a launch names. `offer: false` is stored on the setup, so a resumed save still offers no Auto. */
 export function matSetup(start: MatLaunch, { rulesVersion, table, difficulty }: Omit<MatDefaults, "player">): SessionSetup {

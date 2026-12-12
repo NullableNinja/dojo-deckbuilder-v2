@@ -29,11 +29,6 @@ export function CareerRing({ fraction, size = 56, stroke = 4, children, classNam
   </em>;
 }
 
-/** "340 / 525 Merit" or "Merit 12,400" once the level track ends. */
-export function meritText(summary: CareerSummary) {
-  return summary.progress.next !== null ? `${summary.merit.toLocaleString()} / ${summary.progress.next.toLocaleString()} Merit` : `${summary.merit.toLocaleString()} Merit`;
-}
-
 /** The ticket and stub holdings in one phrase. */
 export function holdingsText(summary: CareerSummary) {
   const tickets = `${summary.tickets} Booster Ticket${summary.tickets === 1 ? "" : "s"}`;

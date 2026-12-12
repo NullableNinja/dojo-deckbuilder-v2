@@ -25,7 +25,7 @@ export function useRefinedCards(): RefinedCards {
 }
 
 /** What the Gold Star can do for this card: improved already (`refined`), or improvable, or nothing. */
-export type GoldStarStatus = { kind: "refined"; entry: RefinableCard } | { kind: "refinable"; entry: RefinableCard } | null;
+type GoldStarStatus = { kind: "refined"; entry: RefinableCard } | { kind: "refinable"; entry: RefinableCard } | null;
 export function goldStarStatus(workshop: Workshop, refined: RefinedCards, catalogId: string): GoldStarStatus {
   const entry = refinableCard(catalogId);
   if (!entry) return null;

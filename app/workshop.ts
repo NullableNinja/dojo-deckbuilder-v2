@@ -22,12 +22,12 @@ import { economy, type CareerState } from "./career.ts";
 
 // ---------- The rules (content/fighter-upgrades.json) ----------
 
-export type CommendationEffect = { kind: string; amount?: number; [key: string]: unknown };
-export type CommendationOption = { id: string; label: string; line: string; requires?: "beltAbility" | "noBeltAbility"; effect: CommendationEffect };
-export type RefinementOption = { id: string; subtype: string; stat: string; amount: number; line: string };
+type CommendationEffect = { kind: string; amount?: number; [key: string]: unknown };
+type CommendationOption = { id: string; label: string; line: string; requires?: "beltAbility" | "noBeltAbility"; effect: CommendationEffect };
+type RefinementOption = { id: string; subtype: string; stat: string; amount: number; line: string };
 /** A seeded probe result: win-rate points gained, its 95% margin, and the seeds it was measured on. */
-export type Measurement = { seeds: number; change: number; margin: number };
-export type UpgradeRules = {
+type Measurement = { seeds: number; change: number; margin: number };
+type UpgradeRules = {
   material: { id: string; name: string; plural: string; summary: string };
   sizeLimit: { winRatePoints: number; probe: string };
   fighterCommendation: { name: string; price: number; options: CommendationOption[] };
@@ -41,7 +41,7 @@ export type UpgradeRules = {
 };
 export const UPGRADE_RULES = upgradesJson as unknown as UpgradeRules;
 /** The career reward kind that grants Gold Stars (content/packs.json, and Story Mode v2's own data). */
-export const STAMP_REWARD = UPGRADE_RULES.material.id;
+const STAMP_REWARD = UPGRADE_RULES.material.id;
 
 type PrintedCard = { catalogId: string; name: string; cardType: string; subtype?: string; deck: string; fpCost?: number | string; zone?: string; stats?: Record<string, string>; rulesText?: string | null };
 const CARDS = (cardsJson as unknown as { cards: PrintedCard[] }).cards;
@@ -52,9 +52,9 @@ const DEFINITION = definitionJson as unknown as { economy: { market: { decks: st
 
 // ---------- The record ----------
 
-export type StampGrant = { source: string; count: number; at: string | null };
-export type StampSpend = { kind: "commendation" | "refinement"; target: string; option: string; at: string; visit?: string };
-export type Refinement = { catalogId: string; option: string; at: string };
+type StampGrant = { source: string; count: number; at: string | null };
+type StampSpend = { kind: "commendation" | "refinement"; target: string; option: string; at: string; visit?: string };
+type Refinement = { catalogId: string; option: string; at: string };
 /**
  * `commendations`: the option each opened fighter carries, by catalog ID. `upgradesOn`: the Play setup's "My
  * upgrades" switch (off: a printed-stat match).
@@ -64,10 +64,10 @@ export type Refinement = { catalogId: string; option: string; at: string };
  * `reprint`: what that one-time check kept and returned, for the receipts.
  */
 export type Workshop = { v: WorkshopVersion; grants: StampGrant[]; spends: StampSpend[]; commendations: Record<string, string>; refinements: Refinement[]; upgradesOn: boolean; reprint?: Reprint };
-export type WorkshopVersion = 1 | 2;
+type WorkshopVersion = 1 | 2;
 /** The Workshop version whose refinements name Second Printing cards. */
 export const REPRINTED: WorkshopVersion = 2;
-export type Reprint = { kept: string[]; returned: string[] };
+type Reprint = { kept: string[]; returned: string[] };
 
 export const emptyWorkshop = (): Workshop => ({ v: REPRINTED, grants: [], spends: [], commendations: {}, refinements: [], upgradesOn: true });
 
@@ -133,8 +133,6 @@ export function commendationOptions(fighterId: string): CommendationOption[] {
   const belt = hasBeltAbility(fighterId);
   return UPGRADE_RULES.fighterCommendation.options.filter((option) => !option.requires || (option.requires === "beltAbility") === belt);
 }
-
-export const commendationOption = (id: string | undefined) => UPGRADE_RULES.fighterCommendation.options.find((option) => option.id === id) ?? null;
 export const fighterCards = () => CARDS.filter((card) => card.cardType === "Character");
 const fighterExists = (fighterId: string) => CARDS.some((card) => card.cardType === "Character" && card.catalogId === fighterId);
 
@@ -186,7 +184,7 @@ export function levelStamps(state: CareerState | null): { level: number; quarter
 }
 
 /** Gold Stars completed booster series have granted this career: their `gold-star` completion rewards. */
-export function seriesStamps(state: CareerState | null): { series: string; name: string; count: number }[] {
+function seriesStamps(state: CareerState | null): { series: string; name: string; count: number }[] {
   if (!state) return [];
   return economy.seriesStatus(state).filter((series) => series.complete).flatMap((series) => series.rewards
     .filter((reward) => reward.kind === STAMP_REWARD).map((reward) => ({ series: series.id, name: series.name, count: reward.count ?? 1 })));

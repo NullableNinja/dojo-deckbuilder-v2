@@ -44,7 +44,7 @@ function fetchSprite(url: string) {
 }
 
 /** Settles once `url` is decoded and can be painted at once (or failed to load: the standee then shows what it can). */
-export function decodeSprite(url: string): Promise<void> {
+function decodeSprite(url: string): Promise<void> {
   if (typeof Image === "undefined") return Promise.resolve();
   const entry = fetchSprite(url);
   entry.decoded ??= typeof entry.image.decode === "function" ? entry.image.decode().catch(() => undefined) : Promise.resolve();
@@ -52,7 +52,7 @@ export function decodeSprite(url: string): Promise<void> {
 }
 
 /** Decodes the poses about to go up (a moment's frames), so each is ready by the time its frame comes. */
-export function warmPoses(card: ArtCard | null | undefined, poses: PoseId[]) {
+function warmPoses(card: ArtCard | null | undefined, poses: PoseId[]) {
   if (!card) return;
   for (const pose of poses) {
     const { url } = resolveSprite(card, pose);

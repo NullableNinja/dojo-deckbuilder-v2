@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { useShellHold } from "./shell-busy-hooks";
 import { LAYER, TopLayer } from "./top-layer";
 
-export type SceneRevealCard = { name: string; rulesText?: string | null; flavorText?: string | null; catalogId: string };
+type SceneRevealCard = { name: string; rulesText?: string | null; flavorText?: string | null; catalogId: string };
 
 type SceneRevealProps = {
   card: SceneRevealCard;

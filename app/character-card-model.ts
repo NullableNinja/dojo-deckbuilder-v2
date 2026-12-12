@@ -7,7 +7,7 @@
 import { FRAMES, type CardFrame } from "./card-frame.ts";
 import { fighterPowers, type FighterPower } from "./fighter-abilities.ts";
 
-export type CharacterStatData = { label: string; value: string | number; role?: string };
+type CharacterStatData = { label: string; value: string | number; role?: string };
 export type CharacterCardData = {
   catalogId: string; id?: string; name: string; cardType?: string; designType?: string; edition?: string;
   stats?: Record<string, unknown> | null; rail?: CharacterStatData[] | null;
@@ -17,8 +17,8 @@ export type CharacterCardData = {
 };
 
 /** One stat with its word: "25" "HP". `label` is the data's own label, for speech and the full card. */
-export type CharacterStat = { value: string; word: string; label: string };
-export type CharacterModel = {
+type CharacterStat = { value: string; word: string; label: string };
+type CharacterModel = {
   frame: CardFrame;
   typeWord: string;
   /** The first stat in the data (both printings lead with HP): the number the crest badge holds. */
@@ -45,7 +45,7 @@ export function characterStats(card: Pick<CharacterCardData, "rail" | "stats">):
   return entries.filter(([, value]) => shown(value)).map(([label, value]) => ({ value: String(value), word: statWord(label), label }));
 }
 
-export function characterSummary(powers: readonly FighterPower[]): string | null {
+function characterSummary(powers: readonly FighterPower[]): string | null {
   if (!powers.length) return null;
   if (powers.every((power) => power.name)) return powers.map((power) => power.name).join(" · ");
   return powers.map((power) => power.text).join(" ");

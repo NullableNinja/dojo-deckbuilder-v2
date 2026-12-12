@@ -1,6 +1,6 @@
 // The match result (docs/design/result-page/plan.md §4): one primary per mode, the order after a knockout, the
 // deferred level-up ceremony, and the Incident Report's one-line answer. Pure modules only; the page itself is checked
-// in the browser (scripts/measure-result.mjs).
+// in the browser (scripts/probes/measure-result.mjs).
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";

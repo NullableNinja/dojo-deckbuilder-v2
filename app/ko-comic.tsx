@@ -22,7 +22,7 @@ import "./ko-comic.css";
 
 type Seat = 0 | 1;
 
-export type KoComicProps = {
+type KoComicProps = {
   game: EngineGame;
   story: KoStory;
   /** Reduced motion: the poster prints whole, nothing moves. */

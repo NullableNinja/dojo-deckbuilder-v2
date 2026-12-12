@@ -6,7 +6,7 @@
 import { useEffect, useState } from "react";
 
 /** The visible figure inside the canvas, as fractions of its width and height, plus the canvas aspect (w / h). */
-export type SpriteBounds = { top: number; bottom: number; left: number; right: number; aspect: number };
+type SpriteBounds = { top: number; bottom: number; left: number; right: number; aspect: number };
 
 const SAMPLE_WIDTH = 120;
 const ALPHA_FLOOR = 24;
@@ -40,7 +40,7 @@ function measure(url: string): Promise<SpriteBounds | null> {
   });
 }
 
-export function spriteBounds(url: string) {
+function spriteBounds(url: string) {
   let known = cache.get(url);
   if (!known) { known = measure(url); cache.set(url, known); }
   return known;

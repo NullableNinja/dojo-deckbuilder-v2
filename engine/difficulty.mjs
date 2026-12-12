@@ -92,8 +92,8 @@ const drawsCards = (game, card) => allEffects(game, card).some((effect) => effec
 
 // ---- Effect programs (Second Printing) ----------------------------------------------------
 // A Second Printing card carries its rules as an effect program (engine/effect-program.mjs) instead of structured
-// effects, and its game hands it out plain (game.program). A First Printing game has no programs, so nothing here
-// changes how its bots play. Programs are read generically: by trigger, action, target and amount.
+// effects, and its game hands it out plain (game.program). Programs are read generically: by trigger, action, target
+// and amount.
 
 /** What one unit of each action is worth to the card's owner, on the owner's side ("self"/"source"). */
 const PROGRAM_ACTION_VALUE = Object.freeze({ draw: 1.5, gainFocus: 1, heal: 0.7, applyStatus: 0.8, modifyAttackPower: 1, modifyGuard: 0.8, piercing: 0.8, grantFlow: 0.6, modifySpeed: 0.4, destroyJunk: 0.8, removeStatus: 0.4, loseHP: 1.5 });
@@ -926,7 +926,7 @@ const isIntegerIn = (value, low, high) => Number.isInteger(value) && value >= lo
 const isWeights = (value, keys, low, high) => Boolean(value) && typeof value === "object" && !Array.isArray(value)
   && Object.entries(value).every(([key, weight]) => keys.includes(key) && isNumberIn(weight, low, high));
 
-export const GAME_PLAN_HABITS = Object.freeze({
+const GAME_PLAN_HABITS = Object.freeze({
   skipDefenseChance: (value) => isNumberIn(value, 0, 1),
   reactionChance: (value) => isNumberIn(value, 0, 1),
   defenseStyle: (value) => value === "efficient" || value === "biggest",

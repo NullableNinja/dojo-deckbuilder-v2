@@ -6,7 +6,7 @@ const NUMBER_WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven
 const words = (count: number) => NUMBER_WORDS[count] ?? String(count);
 const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
-export const FIELD_TEST_FLOORS = config.floors.length;
+const FIELD_TEST_FLOORS = config.floors.length;
 const spares = Number((config as { spareUniforms?: number }).spareUniforms ?? 0);
 const second = spares === 1 ? "a Spare Uniform gives you one second chance" : spares > 1 ? `${words(spares)} Spare Uniforms give you second chances` : "lose once and it's over";
 

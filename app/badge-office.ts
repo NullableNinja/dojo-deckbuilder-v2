@@ -16,7 +16,7 @@ export type OfficeStep =
 /** What the player last did on the card's back (null: nothing yet, show the step the cloud state calls for). */
 export type OfficeAction = null | "sent" | "senderror" | "linking" | "merged" | "welcome" | "failed" | "delete" | "shredded";
 
-export type OfficeFacts = { configured: boolean; framed: boolean; state: CloudState; signedIn: boolean; action: OfficeAction };
+type OfficeFacts = { configured: boolean; framed: boolean; state: CloudState; signedIn: boolean; action: OfficeAction };
 
 /** The step the back of the card shows. The safety rules come first; then what the player just did; then the state. */
 export function officeStep({ configured, framed, state, signedIn, action }: OfficeFacts): OfficeStep {
@@ -60,7 +60,7 @@ export function emailProblem(value: string): string | null {
 }
 
 /** "Send it again" waits a minute after each link. */
-export const RESEND_SECONDS = 60;
+const RESEND_SECONDS = 60;
 export const resendLeft = (sentAt: number | null, now: number) => (sentAt === null ? 0 : Math.max(0, Math.ceil(RESEND_SECONDS - (now - sentAt) / 1000)));
 export const resendLabel = (left: number) => (left > 0 ? `Send it again in 0:${String(left).padStart(2, "0")}` : "Send it again");
 
@@ -68,7 +68,7 @@ export const resendLabel = (left: number) => (left > 0 ? `Send it again in 0:${S
 export const deleteEnabled = (understood: boolean, busy: boolean) => understood && !busy;
 
 /** Social sign-in buttons: only providers the build lists, in a fixed order. */
-export const SOCIAL_ORDER = ["google", "discord"] as const;
+const SOCIAL_ORDER = ["google", "discord"] as const;
 export const socialButtons = (listed: readonly string[]) => SOCIAL_ORDER.filter((provider) => listed.includes(provider));
 
 /** A masked address for the card's back: f•••••@example.com. */

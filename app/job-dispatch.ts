@@ -26,7 +26,7 @@ const HOSTILE = new Set(["rival", "professional_rival"]);
 
 /** A relationship tie between two fighters, as the Personnel Files record it. */
 export type Tie = { a: string; b: string; type: string };
-export type Synergy = { friends: Tie[]; rivals: Tie[]; focus: number; hpPenalty: number };
+type Synergy = { friends: Tie[]; rivals: Tie[]; focus: number; hpPenalty: number };
 export type Dispatch = {
   id: string; day: string; contractId: string; crew: string[]; team: string[]; opponents: string[];
   pack: string; kits: Record<string, string[]>; synergy: Synergy; startedAt: string; readyAt: string;

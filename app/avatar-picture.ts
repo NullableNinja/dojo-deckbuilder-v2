@@ -22,7 +22,7 @@ const HASH = /^[0-9a-f]{64}$/;
 /** WebP, or JPEG where the browser cannot write WebP (Safari). Never SVG or anything that can carry script. */
 const PICTURE_DATA = /^data:image\/(webp|jpeg);base64,[A-Za-z0-9+/]+={0,2}$/;
 
-export const isGravatarHash = (value: unknown): value is string => typeof value === "string" && HASH.test(value);
+const isGravatarHash = (value: unknown): value is string => typeof value === "string" && HASH.test(value);
 export const isUploadedPicture = (value: unknown): value is string => typeof value === "string" && value.length <= UPLOAD_LIMIT && PICTURE_DATA.test(value);
 
 /** The stored picture choice, defensively: anything odd is the built-in avatar. */

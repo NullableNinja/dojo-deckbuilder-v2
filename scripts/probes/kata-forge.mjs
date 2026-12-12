@@ -2,8 +2,8 @@
 // of order-sensitive cards, lets the solver (app/kata-problems.ts) measure the most damage each can deal, sets the
 // defender's HP to exactly that, and keeps the positions where only a few lines of play win. Text (title, brief,
 // hint, lesson) is written by a person afterwards: the forge only proves that a puzzle exists.
-//   node --experimental-strip-types scripts/kata-forge.mjs [tries=200] [seed=1]
-import { solveProblem } from "../app/kata-problems.ts";
+//   node --experimental-strip-types scripts/probes/kata-forge.mjs [tries=200] [seed=1]
+import { solveProblem } from "../../app/kata-problems.ts";
 
 const ATTACKS = ["DDB-ATK-CORE-005", "DDB-ATK-CORE-029", "DDB-ATK-CORE-022", "DDB-ATK-CORE-018", "DDB-ATK-CORE-045", "DDB-ATK-CORE-030", "DDB-ATK-CORE-050", "DDB-ATK-CORE-056", "DDB-ATK-CORE-061", "DDB-ATK-CORE-053", "DDB-ATK-CORE-025", "DDB-ATK-CORE-027", "DDB-ATK-CORE-009", "DDB-ATK-CORE-028", "DDB-ATK-CORE-035", "DDB-ATK-CORE-054", "DDB-ATK-CORE-023", "DDB-STA-CORE-002", "DDB-STA-CORE-003", "DDB-STA-CORE-004"];
 const SETUPS = ["DDB-KAT-CORE-007", "DDB-KAT-CORE-008", "DDB-KAT-CORE-003", "DDB-KAT-CORE-015", "DDB-KAT-CORE-016", "DDB-KAT-CORE-026", "DDB-KAT-CORE-032", "DDB-KAT-CORE-040", "DDB-KAT-CORE-044", "DDB-KAT-CORE-049", "DDB-KAT-CORE-057", "DDB-KAT-CORE-062", "DDB-CON-CORE-052", "DDB-CON-CORE-037", "DDB-CON-CORE-007", "DDB-CON-CORE-004", "DDB-CON-CORE-062", "DDB-CON-CORE-013", "DDB-STA-CORE-005"];

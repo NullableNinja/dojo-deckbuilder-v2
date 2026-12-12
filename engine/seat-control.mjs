@@ -20,7 +20,7 @@ export const isAuto = (controller) => controller?.kind === "auto";
 export const sameController = (left, right) => left?.kind === right?.kind && (left?.style ?? null) === (right?.style ?? null);
 
 /** Whether a stored controller is well formed (a save is data from storage, so it is checked before use). */
-export function validController(controller) {
+function validController(controller) {
   if (!controller || typeof controller !== "object") return false;
   if (controller.kind === "person" || controller.kind === "computer") return true;
   return controller.kind === "auto" && typeof controller.style === "string" && controller.style.length > 0;

@@ -5,7 +5,7 @@ import { saveKey } from "./save-manifest.ts";
 export type FundamentalsProgress = { version: 1; passed: Record<string, string>; attempts: Record<string, number> };
 const KEY = saveKey("paper-fu-fundamentals-v1");
 export const emptyFundamentals = (): FundamentalsProgress => ({ version: 1, passed: {}, attempts: {} });
-export function parseFundamentals(raw: unknown): FundamentalsProgress {
+function parseFundamentals(raw: unknown): FundamentalsProgress {
   const value = raw as Partial<FundamentalsProgress> | null;
   if (!value || value.version !== 1 || typeof value.passed !== "object") return emptyFundamentals();
   return { version: 1, passed: { ...value.passed }, attempts: typeof value.attempts === "object" && value.attempts ? { ...value.attempts } : {} };

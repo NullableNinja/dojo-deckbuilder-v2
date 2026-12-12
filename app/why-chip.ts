@@ -7,13 +7,13 @@ import words from "../content/why-chips.json" with { type: "json" };
 import { whyNotPlayableHand } from "../engine/why-not.mjs";
 
 /** A turn window a card is used in (engine/why-not.mjs `timing`). */
-export type WhyWindow = "Initiate" | "Yell" | "Ascend" | "Defense";
+type WhyWindow = "Initiate" | "Yell" | "Ascend" | "Defense";
 
 export type WhyReason =
   | { kind: "zone"; incoming: string }
   | { kind: "timing"; window: WhyWindow }
   | { kind: "their-turn" | "waiting" | "answer-first" | "react-first" | "no-target" | "restricted" | "cost" | "condition" | "used" | "focus" | "not-now" };
-export type WhyKind = WhyReason["kind"];
+type WhyKind = WhyReason["kind"];
 
 /** A card's state in a match: playable, or not and why. Outside a match a face has no state. */
 export type PlayState = { playable: true } | { playable: false; why: WhyReason };

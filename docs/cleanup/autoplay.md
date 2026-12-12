@@ -37,7 +37,7 @@ replays. **Pay** is how Merit is filed. **TO/HB** is Take over and Hand back sup
 | 9 | **Job Board "dispatch a team"** | `app/job-dispatch-panel.tsx sendCrew` (**engine play inside a React component**): **`seatPolicy` copy #5** with its own `stepBots(200)` loop | master vs tier difficulty | Text report only, **no reel** | **Only `won` and `rounds` are kept**: no save, it cannot be watched or replayed | `settleContract(..., dispatched=true)`: `dispatchShare` 0.5 of the fee, **no match receipt** | None. The crew is locked for N minutes. |
 | 10 | Orientation Day | mat | Auto **off** (`match-events.ts` `auto:false`) + tour shield | mat | mat save | pays | Auto hidden |
 | 11 | Daily Bout | mat (#1) | Auto allowed | mat | mat save | "Assisted" mark when Auto played a turn | native |
-| 12 | Kata Problems + solver | Mat with Auto off. `kata-problems.ts solveProblem` walks every line via `EngineSession.restore` + its own `settle` loop. `scripts/kata-forge.mjs` dev tool. | Certified answers | mat | position + decisions | pays nothing (shared puzzle) | n/a |
+| 12 | Kata Problems + solver | Mat with Auto off. `kata-problems.ts solveProblem` walks every line via `EngineSession.restore` + its own `settle` loop. `scripts/probes/kata-forge.mjs` dev tool. | Certified answers | mat | position + decisions | pays nothing (shared puzzle) | n/a |
 | 13 | Card Forge sparring | `forge-sparring.ts` in `forge-sparring.worker.ts`, its own loop | session computer policy (Certified both seats) | panel stats | none | none | n/a |
 | 14 | **Simulators** | `engine/simulate.mjs`, `parallel-simulate/worker.mjs`, `second-printing-fingerprint.mjs`, `scripts/simulate-modes`, `balance-report`, `field-data`, `commendation-probe` use **`Game.run({policy})`**. `difficulty-benchmark.mjs` has **`seatedPolicy` (copy #6)**. `auto-styles-report.mjs` uses `stepBots({maxSteps:1})`. `ladder-measure.mjs` uses `autoBattle`. `measure-result.mjs` drives the browser. | baseline / difficulty / style | reports | `Game.run` decision shape (`{step, kind, choice}`) differs from the session's (`{kind, optionId}`) | none | n/a |
 | 15 | Story sim | `engine/story/sim.mjs simBout` is a **dice stand-in, not the engine**. `autoPlayStep` plays the *board*, not bouts. Also used by `saga-dev.tsx`. | n/a | n/a | n/a | n/a | n/a |
@@ -47,7 +47,7 @@ replays. **Pay** is how Merit is filed. **TO/HB** is Take over and Hand back sup
 ### What differs today, in one place
 
 - **Seat policy wrappers:** `ladder-bout.ts`, `saga-bout-play.ts`, `quarterly-coaching.ts`, `away-sim.ts`,
-  `job-dispatch-panel.tsx` and `scripts/difficulty-benchmark.mjs` each define the same "seat 0 by one policy, seat 1 by
+  `job-dispatch-panel.tsx` and `scripts/probes/difficulty-benchmark.mjs` each define the same "seat 0 by one policy, seat 1 by
   another" function. The session already has the right idea (`controllerPolicies`), but only for `person`/`auto`
   controllers on owned seats.
 - **Play-on loops:** `ladder-bout`, `saga-bout-play.playToEnd`, `CoachedBout.playStretch`, `sendCrew`, `forge-sparring`,

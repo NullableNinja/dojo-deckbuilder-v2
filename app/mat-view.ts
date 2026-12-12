@@ -39,7 +39,7 @@ export function seatStats(game: EngineGame, seat: EngineSeat) {
   return { atk: ledger.atk.total, def: seat.def + game.statusValue(seat, "modifyDefense"), speed: ledger.speed.total };
 }
 
-export type LedgerPart = { label: string; value: number; detail?: string };
+type LedgerPart = { label: string; value: number; detail?: string };
 export type LedgerLine = { total: number; parts: LedgerPart[] };
 type LedgerEngine = EngineGame & {
   weaponAttackBonus?: (seat: EngineSeat, context: object) => number;
@@ -186,7 +186,7 @@ function tempoChip(seat: EngineSeat, game?: EngineGame): string {
 export const isTempoChip = (label: string) => /^Tempo (\+\d+ )?ready$/.test(label);
 
 /** Who goes first this round between two seats, and why: the order Honor locked and the Speeds it read. */
-export type FirstSeat = { firstId: number; name: string; reason: string; spoken: string };
+type FirstSeat = { firstId: number; name: string; reason: string; spoken: string };
 export function goesFirst(game: EngineGame, me: number, them: number): FirstSeat | null {
   const firstId = (game.turnOrder ?? []).find((id) => id === me || id === them);
   const speeds = game.turnOrderSpeeds;
@@ -379,7 +379,7 @@ const WINDOW_ANSWER_KINDS: { prefix: string; kicker: string }[] = [
   // A Learned Combo that makes this Reversal ("Reversal with <Combo>", Second Printing).
   { prefix: "combo:", kicker: "Learned Combo" },
 ];
-export type WindowAnswer = { id: string; kicker: string; label: string; title?: string };
+type WindowAnswer = { id: string; kicker: string; label: string; title?: string };
 
 /** A Defense, Reaction or Reversal window's answers besides the hand cards, each named by the card it uses. */
 export function windowAnswers(game: EngineGame, pending: EnginePending | null): WindowAnswer[] {
@@ -516,10 +516,6 @@ export function findInstance(game: EngineGame, instanceId: string): EngineCard |
   return game.market.find((card) => card.instanceId === instanceId) ?? null;
 }
 
-export function reasonLabel(reason: string) {
-  return ({ knockout: "knockout", "round-limit": "round limit", "last-fighter-standing": "last fighter standing", "black-belt": "Black Belt Victory" } as Record<string, string>)[reason] ?? reason;
-}
-
 // ---- Live damage previews ------------------------------------------------------------------
 // "What would this card do right now?", read from the engine's own combat numbers (engine/preview.mjs)
 // and worded for the hand and the combat stage. Nothing here decides a rule.
@@ -545,7 +541,7 @@ export type PreviewLine = {
   zones?: { zone: string; amount: number }[];
   zone?: string | null;
 };
-export type MatPreviews = {
+type MatPreviews = {
   /** Keyed by the hand card's instanceId. */
   byCard: Record<string, PreviewLine>;
   /** While a strike is incoming: what taking it leaves you with. */

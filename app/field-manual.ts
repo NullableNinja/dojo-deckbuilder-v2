@@ -20,7 +20,7 @@ export type ManualTab = "terms" | "house" | "rulings" | "rewards" | "mat" | "mod
 export const MANUAL_TABS = manualJson.tabs as { id: ManualTab; label: string }[];
 export const isManualTab = (value: string | undefined): value is ManualTab => MANUAL_TABS.some((tab) => tab.id === value);
 
-export type ManualSource = "glossary" | "house" | "ruling" | "draft" | "style" | "mode";
+type ManualSource = "glossary" | "house" | "ruling" | "draft" | "style" | "mode";
 export type ManualEntry = {
   id: string;
   term: string;
@@ -47,7 +47,7 @@ export type ManualEntry = {
 export { slugOf };
 
 /** The first sentence of a definition, for a slip; a long one is cut at a word and given an ellipsis. */
-export function firstSentence(text: string, limit = 140) {
+function firstSentence(text: string, limit = 140) {
   const sentence = text.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? text;
   if (sentence.length <= limit) return sentence;
   return `${sentence.slice(0, limit).replace(/\s+\S*$/, "")}…`;
@@ -209,6 +209,3 @@ export function searchManual(query: string): ManualEntry[] {
     .sort((a, b) => a.score - b.score || a.entry.term.localeCompare(b.entry.term))
     .map((hit) => hit.entry);
 }
-
-/** Where the Manual files an old Glossary term name, ruling id or house rule name (the redirects' targets). */
-export const tabOfEntry = (id: string): ManualTab | null => manualEntry(id)?.tab ?? null;
