@@ -17,6 +17,7 @@ const OWN_PORTALS = {
   "app/term.tsx": "a non-modal slip that portals into the open dialog it sits in",
   "app/paper-confetti.tsx": "decoration, aria-hidden and click-through",
   "app/tour/spotlight-overlay.tsx": "portals into the top modal dialog (topModalDialog)",
+  "app/saga-stopbar.tsx": "a non-modal bar that portals into the top modal dialog (topModalDialog) so Stop stays reachable",
   "app/design-lab.tsx": "the internal Design Lab, never in production",
 };
 

@@ -8,6 +8,7 @@ import { createChapterRun, describe, replay, step } from "../engine/story/chapte
 import { SagaBoard, type BoardLight } from "./saga-board";
 import { SagaDice } from "./saga-dice";
 import { Autopilot, autopilotMode, autopilotPrefs } from "./saga-autopilot";
+import { StopAutopilot } from "./saga-stopbar";
 import { BoutSheet, BranchSheet, ChoiceSheet, LevelUpSheet, MenuSheet, SpaceSheet } from "./saga-sheet";
 import { spaceInfo } from "../engine/story/spaces.mjs";
 import { SagaStage, type ScenePick } from "./saga-stage";
@@ -187,7 +188,7 @@ export function SagaChapterPlay({ env, arcId, chapterId, seed, actions: savedAct
       <SagaBoard env={env} described={described} pegAt={pegAt} hopMs={still ? 0 : paced(ROLL_MS.hop, prefs.fast)} lights={lights} protagonistId={run.state.protagonistId}
         onSpace={(id) => { if (!busy) setPeek(id); }} />
       {notes.length > 0 && <p className="saga-ticker" aria-live="polite">{notes.join(" · ")}</p>}
-    </div>
+    </div>{/* Pinned Stop bar while Autopilot runs (saga-stopbar.tsx). */}<StopAutopilot on={prefs.autoRoll} busy={busy} onStop={() => savePrefs({ ...prefs, autoRoll: false, autoSteer: false })} />
     <footer className="saga-dock">
       {/* Always mounted while the run is on the board: rolls, hops and sheets never take it away (owner, Dec 12). */}
       <Autopilot mode={autopilotMode({ roll: prefs.autoRoll, steer: prefs.autoSteer })} running={Boolean(autoNext) || (prefs.autoRoll && busy)} onHold={setAutoHeld}
