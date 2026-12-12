@@ -80,16 +80,7 @@ export function playLabel(card: EngineCard, handChoice: EnginePending | null, ac
   return `${actionHint(action) ?? "Play"} · ${card.name}`;
 }
 
-export function healthTier(hp: number, maxHp: number) {
-  const ratio = maxHp > 0 ? hp / maxHp : 0;
-  return ratio <= .34 ? "critical" : ratio <= .66 ? "warning" : "healthy";
-}
-
-/** The HP tier in words, so it never rests on colour alone (outside UX review, accessibility). */
-const HP_TIER_WORDS: Record<ReturnType<typeof healthTier>, string> = { healthy: "Steady", warning: "Hurt", critical: "Critical" };
-export const healthTierWord = (hp: number, maxHp: number) => HP_TIER_WORDS[healthTier(hp, maxHp)];
-/** What a screen reader hears for an HP bar: the number and the tier. */
-export const hpValueText = (hp: number, maxHp: number) => `${hp} of ${maxHp} HP, ${healthTierWord(hp, maxHp)}`;
+export { healthTier, healthTierWord, hpValueText } from "./hp-words.ts";
 
 export function dockLabel(game: EngineGame, phase: MatPhase, selected: EngineCard | null, handChoice: EnginePending | null, HUMAN: number) {
   if (handChoice) return handChoice.kind === "defense" ? `Defend ${handChoice.zone ?? ""} or take it` : handChoice.kind === "reversal" ? "Counter or decline" : "React or pass";

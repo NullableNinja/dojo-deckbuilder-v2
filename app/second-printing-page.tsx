@@ -8,7 +8,7 @@ import { lazyWithRetry } from "./lazy-with-retry";
 import { CardFace, familyOf, hasFinishedArt } from "./card-face";
 import { economy } from "./career";
 import { useCareer } from "./use-career";
-import { FoilOrder } from "./foil-order";
+import { FoilStatus } from "./foil-draw";
 import { readCollection } from "./collection";
 import { passesFilter, useOwnershipFilter } from "./collection-filter";
 import { OwnershipFilterChips } from "./ownership-filter-chips";
@@ -169,7 +169,6 @@ export default SecondPrintingPage;
  *  the Dojo Binder star and its own address (#cards/second-printing/<id>). */
 function Dossier({ card, cards, runs, series, owned, foil, binder, onOpen, onClose }: { card: ProofCard; cards: ProofCard[]; runs: boolean | null; series?: string; owned: boolean | null; foil: boolean; binder?: Binder; onOpen: (card: ProofCard) => void; onClose: () => void }) {
   const programs = usePrograms(true);
-  const [foilPreview, setFoilPreview] = useState(false);
   const at = cards.findIndex((entry) => entry.catalogId === card.catalogId);
   const previous = at > 0 ? cards[at - 1] : undefined;
   const next = at >= 0 && at < cards.length - 1 ? cards[at + 1] : undefined;
@@ -179,7 +178,7 @@ function Dossier({ card, cards, runs, series, owned, foil, binder, onOpen, onClo
   return <Suspense fallback={null}><CardInspector
     card={dossierEntry(card, runs, series)}
     imageUrl=""
-    face={<CardFace card={card} size="lg" finish={foilPreview || foil ? "foil" : undefined} stampKey={stampKeyOf(card)} className="sp-detail-face" price />}
+    face={<CardFace card={card} size="lg" finish={foil ? "foil" : undefined} stampKey={stampKeyOf(card)} className="sp-detail-face" price />}
     effectEntry={{ name: card.name, effects: (program ?? []) as never }}
     effectRevision={programs ? "Second Printing" : "loading…"}
     effectSource="editions/second-printing/effects.json"
@@ -193,8 +192,7 @@ function Dossier({ card, cards, runs, series, owned, foil, binder, onOpen, onClo
     onClose={onClose}
     reveal
     provenance={<div className={`dossier-provenance${owned === false ? " is-sealed" : ""}`}><p><b>{series ? `Found in ${series} packs (Second Printing).` : "Second Printing."}</b> {status}{runs === false ? " Not in play yet." : ""}</p>
-      <button type="button" className="button ghost sp-foil-toggle" aria-pressed={foilPreview} onClick={() => setFoilPreview(!foilPreview)} disabled={foil}>{foil ? "Foil printing on file" : foilPreview ? "Show the plain printing" : "Preview the foil printing"}</button>
-      {owned !== null && series && <FoilOrder cardKey={key} name={card.name} />}</div>}
+      {owned !== null && <FoilStatus cardKey={key} />}</div>}
     related={<><PriceExplainer card={card} /><ProofNotes card={card} runs={runs} /><CardStylePicker stampKey={stampKeyOf(card)} /></>}
   /></Suspense>;
 }

@@ -26,7 +26,7 @@ export function CareerRecord({ onToast }: { onToast: (toast: ToastInput) => void
     </section>;
   }
 
-  const progress = economy.levelProgress(state.merit);
+  const progress = economy.progressOf(state);
   const diploma = economy.diplomaFor(progress.level);
   const wallet = walletOf(state);
   const owned = economy.ownedCards(state).size;

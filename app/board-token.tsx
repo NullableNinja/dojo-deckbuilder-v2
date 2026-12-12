@@ -29,8 +29,8 @@ export function BoardTokenArt({ id }: { id: string }) {
 
 /** The token the player wears: their choice, or the starting crane if their level no longer pays for it. */
 export function useWornToken() {
-  const level = useCareerSummary()?.level ?? 1;
-  const id = worn(useEquipped(), level).boardToken;
+  const position = useCareerSummary()?.position ?? 1;
+  const id = worn(useEquipped(), position).boardToken;
   return { id, name: findCosmetic(id)?.item.name ?? "Paper Crane" };
 }
 
@@ -100,7 +100,7 @@ export function AgentBadge() {
   const token = useWornToken();
   return <div className="run-agent">
     <img className="run-agent-face" src={AVATAR_IMAGES[avatar]} alt="" />
-    <span className="run-agent-name"><small>Played by</small><b>{displayName || "Paper-Fu Agent"}</b></span>
+    <span className="run-agent-name"><small>Played by</small><b>{displayName}</b></span>
     <span className="run-agent-token" title={`Board token: ${token.name}`}><BoardTokenArt id={token.id} /><span className="sr-only">Board token: {token.name}</span></span>
   </div>;
 }

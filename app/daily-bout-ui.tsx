@@ -12,7 +12,7 @@ import { faceOff } from "./fighter-voices.ts";
 import { playFoley } from "./paper-foley";
 import type { EngineGame, SessionSetup } from "./engine-session.ts";
 import "./daily-bout.css";
-import { saveStorage } from "./save-store.ts";
+import { storedDuelToResume } from "./saved-match.ts";
 
 export { dailyResultOf };
 
@@ -128,8 +128,8 @@ export default function DailyBoutPage() {
   const result = record.results[today];
   const streak = streaks(record, today);
   const history = Array.from({ length: 14 }, (_, index) => today - 13 + index);
-  let savedGame = false;
-  try { savedGame = Boolean(saveStorage.getItem("dojo-deckbuilder-v2:ddb-engine-duel")); } catch { /* storage blocked */ }
+  // A duel playing in the live bout pop-up is not "a game in progress" on the mat (docs/auto-battle-reel-plan.md §3.6).
+  const savedGame = storedDuelToResume();
   return <main className="page-shell shell daily-page" aria-labelledby="daily-title">
     <section className="daily-hero" aria-labelledby="daily-title">
       <header className="daily-hero-heading">
