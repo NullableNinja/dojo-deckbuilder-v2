@@ -46,7 +46,8 @@ function leader(hp: [number, number], max: [number, number]): Seat | null {
   return Math.abs(gap) < 1e-9 ? null : gap > 0 ? 0 : 1;
 }
 
-export function matchHighlights(reel: HighlightSource): Highlights | null {
+/** `you`: the person's seat, when there is one, so a loss is told from their side. */
+export function matchHighlights(reel: HighlightSource, you: Seat | null = null): Highlights | null {
   const finish = reel.beats.at(-1);
   if (!finish || finish.kind !== "finish") return null;
   const max: [number, number] = [reel.fighters[0].maxHp, reel.fighters[1].maxHp];
@@ -79,8 +80,14 @@ export function matchHighlights(reel: HighlightSource): Highlights | null {
   if (winner !== null) {
     let hp = reel.start[winner];
     let round = 1;
-    for (const beat of landed) if (beat.hp[winner] < hp) { hp = beat.hp[winner]; round = beat.round; }
-    low = { hp, round, comeback: hp <= Math.floor(max[winner] * 0.25) && hp < reel.start[winner] };
+    let behind = false;
+    for (const beat of landed) if (beat.hp[winner] < hp) {
+      hp = beat.hp[winner];
+      round = beat.round;
+      behind = share(beat.hp[winner], max[winner]) + 0.125 <= share(beat.hp[loser!], max[loser!]);
+    }
+    // A comeback: at their lowest (a quarter of full HP or less), the winner was also clearly behind.
+    low = { hp, round, comeback: behind && hp <= Math.floor(max[winner] * 0.25) && hp < reel.start[winner] };
   }
 
   const tally = (pick: (beat: Attack) => number): [number, number] => [0, 1].map((side) => attacks.filter((beat) => beat.attacker === side).reduce((sum, beat) => sum + pick(beat), 0)) as [number, number];
@@ -125,6 +132,16 @@ export function matchHighlights(reel: HighlightSource): Highlights | null {
   if (winner === null) {
     headline = "Double knockout";
     deck = `${names[0]} and ${names[1]} go down together in round ${rounds}.`;
+  } else if (you !== null && you === loser) {
+    // A loss is told from the person's side: how close they came, or their best moment.
+    const yours = landed.filter((beat) => beat.attacker === you).reduce<Attack | null>((best, beat) => (!best || beat.damage > best.damage ? beat : best), null);
+    if (low && low.hp <= Math.floor(max[winner] * 0.25)) {
+      headline = `You had ${W} at ${low.hp} HP`;
+      deck = `${W} held on and dropped ${L} in round ${rounds}${finisher ? ` with ${move(finisher)}` : ""}.`;
+    } else {
+      headline = `${W} beats ${L} in ${rounds} rounds`;
+      deck = yours ? `Your best: ${move(yours)} for ${yours.damage} in round ${yours.round}. ${W} finished on ${left} HP.` : `${W} finished on ${left} HP.`;
+    }
   } else if (low?.comeback) {
     headline = `${W} comes back from ${low.hp} HP`;
     deck = `Down to ${low.hp} in round ${low.round}, ${W} drops ${L} in round ${rounds}${finisher ? ` with ${move(finisher)}` : ""}.`;

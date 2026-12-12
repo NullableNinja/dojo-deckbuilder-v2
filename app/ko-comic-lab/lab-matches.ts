@@ -44,7 +44,7 @@ export function labMatch(id: ScenarioId): LabMatch {
   for (let seed = 11; seed < 41; seed += 1) {
     const session = play(scenario, seed);
     const reel = session.game.winner === scenario.want ? buildReel(session.save()) : null;
-    const hl = reel ? matchHighlights(reel) : null;
+    const hl = reel ? matchHighlights(reel, 0) : null;
     if (!reel || !hl || !hl.finisher) continue;
     const score = scenario.prefer?.(hl) ?? 0;
     if (!best || score > best.score) best = { seed, score, session, reel, hl };
