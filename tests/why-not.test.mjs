@@ -134,7 +134,11 @@ test("first printing: a Defense practised once this Yell is \"used\"; a Reaction
 test("second printing: a mandatory cost it cannot pay, a \"play only if\" that does not hold, a fighter restriction", () => {
   const { game, me } = atYell("second", 53);
   const coffee = give(game, me, "DDB-KAT-PPR-001"); // "discard another card": nothing else in hand
+  const before = snapshot(game);
+  const dice = game.rng.state;
   assert.deepEqual(why(game, me, coffee), { kind: "cost" });
+  assert.equal(game.rng.state, dice, "asking through a failing preflight rolls no dice");
+  assert.deepEqual(snapshot(game), before, "asking through a failing preflight changes nothing");
   give(game, me, "DDB-STA-CORE-003");
   assert.equal(why(game, me, coffee), null);
 
@@ -164,6 +168,20 @@ function matPlayable(game, seatId) {
   if (pending) return new Set(pending.playerId === seatId && HAND_WINDOWS.includes(pending.kind) ? pending.options.map((option) => option.id) : []);
   if (game.activePlayer !== seatId || game.phase === "Honor") return new Set();
   return new Set(game.getLegalActions(seatId).map((action) => action.cardId).filter(Boolean));
+}
+
+/** Each reason is true of the position it was given in: the words never contradict whose turn or which window it is. */
+function assertReasonHolds(game, seat, reason) {
+  const pending = game.pendingChoice;
+  const active = game.activePlayer === seat.id;
+  const where = `${reason.kind} in ${game.phase}`;
+  if (reason.kind === "their-turn") assert.ok(!active, where);
+  if (reason.kind === "waiting") assert.ok(active && pending && pending.playerId !== seat.id, where);
+  if (reason.kind === "answer-first") assert.ok(pending && pending.playerId === seat.id, where);
+  if (reason.kind === "zone" || reason.kind === "react-first") assert.ok(pending && pending.playerId === seat.id && HAND_WINDOWS.includes(pending.kind), where);
+  if (reason.kind === "zone") assert.equal(reason.incoming, pending.zone, where);
+  if (reason.kind === "timing") assert.ok(active && !pending && reason.window !== game.phase, where);
+  if (["no-target", "restricted", "cost", "condition", "used"].includes(reason.kind)) assert.ok(active && !pending, where);
 }
 
 const SNAPSHOT_SKIP = new Set(["data", "definition", "effects", "mode", "cardStats", "rng"]);
@@ -201,7 +219,7 @@ for (const [printing, makeGame] of Object.entries(SWEEPS)) {
           const reason = reasons.get(card.instanceId);
           assert.equal(reason === null, playable.has(card.instanceId), `${card.name} in ${game.phase}: ${JSON.stringify(reason)}`);
           assert.deepEqual(whyNotPlayable(game, seat.id, card), reason, "one card asks the same as the whole hand");
-          if (reason) { assert.ok(WHY_NOT_KINDS.includes(reason.kind), reason.kind); seen.add(reason.kind); }
+          if (reason) { assert.ok(WHY_NOT_KINDS.includes(reason.kind), reason.kind); seen.add(reason.kind); assertReasonHolds(game, seat, reason); }
         }
       }
     });
