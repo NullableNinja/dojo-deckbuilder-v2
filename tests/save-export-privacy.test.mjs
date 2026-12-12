@@ -85,3 +85,18 @@ test("a save file from an older build that carried the last-sync record loads wi
   assert.ok(![...fresh.map.values()].some((value) => value.includes(A)), "no account id reaches the new browser");
   assert.equal(enterAccount(B, { signingIn: true }), "offer");
 });
+
+test("no export carries this device's ledger source or an account id, even after a save was loaded here", async () => {
+  // A loaded save lands through careerStore.mergedWith, which books the wallet to this device's ledger source.
+  const fresh = device({ [saveKey("cloud-session-v1")]: JSON.stringify({ userId: B }), [saveKey("cloud-sync-v1")]: JSON.stringify({ account: B }) });
+  await loadBundle(collectBundle(signedInAsA()), fresh);
+  const own = fresh.getItem(saveKey("paper-fu-career-v1-source"));
+  assert.equal(JSON.parse(fresh.getItem(saveKey(CAREER))).data.ledgerSource, undefined, "the stored career never holds the device's source");
+  for (const bundle of [collectBundle(fresh), collectBundle(fresh, { light: true })]) {
+    for (const text of [bundleToFile(bundle), JSON.stringify(await decodeTransfer(await encodeTransfer(bundle)))]) {
+      assert.ok(!text.includes("ledgerSource"), "no ledger-source field travels");
+      assert.ok(!text.includes(A) && !text.includes(B), "no account id travels");
+    }
+    assert.equal(bundle.keys["paper-fu-career-v1-source"], undefined, own ? `the device's source (${own}) stays behind` : "no source record travels");
+  }
+});
