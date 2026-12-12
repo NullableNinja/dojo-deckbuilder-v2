@@ -74,7 +74,7 @@ test("a series' own boosterRules and unlockLevel are read from the data, so the 
   assert.deepEqual(opened.foils, opened.cards, "foil chance 1 foils every card");
   const broken = { ...series, series: [...series.series, { id: "x", name: "X", cards: [series.series[0].cards[0]] }] };
   const problems = seriesProblems(broken, packs, collectible);
-  assert.ok(problems.some((line) => line.includes("unlockLevel")) && problems.some((line) => line.includes("already in")), problems.join("; "));
+  assert.ok(problems.some((line) => line.includes("unlockLevel")) && problems.some((line) => line.includes("also in")), problems.join("; "));
 });
 
 test("the collection migration keeps every First Printing card, foil and stamp and adds each one's Second Printing twin", () => {
@@ -133,4 +133,79 @@ test("search finds the Paperwork series by name, and a Paperwork card names its 
   assert.deepEqual(searchSecondPrintingSeries(short.toLowerCase()).map((entry) => entry.id), [paperwork.id]);
   assert.equal(secondPrintingSeriesOf(paperwork.cards[0].catalogId.replace(/^SP:/, "")), short);
   assert.equal(searchSecondPrintingSeries("iron wall").length, 1, "every series is findable, not only the new one");
+});
+
+// ---- Reconciled from the sp-cutover-2 branch: what else the migration and the lists must hold -------------------------
+
+const prefix = collectible.keyPrefix;
+const boosterIds = (id) => packs.packs.find((pack) => pack.id === id).cards.map((card) => card.catalogId);
+/** An old career: a chosen kit, one First Printing series finished and claimed, foils, stamps in both printings. */
+function oldCareer() {
+  let state = economy.newCareer({ profileId: "old", createdAt: "2026-11-01T00:00:00Z", rngSeed: 7 });
+  state = economy.settle({ ...state, merit: economy.levels.find((entry) => entry.level === 12).meritTotal }).state;
+  state = economy.chooseStarterKit(state, "kit-striker");
+  state = economy.settle({ ...state, opened: [...state.opened, ...boosterIds("iron-wall")] }).state;
+  const [first] = boosterIds("iron-wall");
+  return { ...state, foils: [first, "DDB-CHR-CORE-001"], usage: { [first]: { plays: 5, wins: 3 }, [`${prefix}${first}`]: { plays: 2, wins: 1 }, "DDB-CHR-CORE-001": { plays: 9, wins: 4 } } };
+}
+
+test("a series already claimed in the First Printing is not paid again when the migration completes its Second Printing list", () => {
+  const before = oldCareer();
+  assert.ok(before.claimedSeries.includes("iron-wall"));
+  const { state, summary } = economy.migrateToOneCollection(before);
+  assert.deepEqual(summary.series, ["iron-wall-second-printing"]);
+  assert.ok(economy.seriesStatus(state).find((entry) => entry.id === "iron-wall-second-printing").complete);
+  const settled = economy.settle(state);
+  assert.equal(settled.state.wallet[economy.FOIL_SHEET] ?? 0, before.wallet[economy.FOIL_SHEET] ?? 0, "no Foil Sheets minted");
+  assert.deepEqual(settled.report.series, []);
+});
+
+test("the migration keeps every unlocked fighter and Boss, and fighters keep their own stamps and foils", () => {
+  const before = oldCareer();
+  const { state } = economy.migrateToOneCollection(before);
+  const roster = economy.unlockedRoster(before);
+  assert.ok(roster.characters.has("DDB-CHR-CORE-026"), "Iron Wall's fighter");
+  for (const id of [...roster.characters, ...roster.bosses]) assert.ok(state.keptRoster.includes(id), id);
+  assert.deepEqual(state.usage["DDB-CHR-CORE-001"], before.usage["DDB-CHR-CORE-001"]);
+  assert.ok(!state.foils.includes(`${prefix}DDB-CHR-CORE-001`));
+  const [first] = boosterIds("iron-wall");
+  assert.deepEqual(state.usage[`${prefix}${first}`], { plays: 7, wins: 4 }, "summed into the Second Printing card");
+});
+
+test("merging an older career into a migrated one migrates it first, so nothing arrives half-moved", () => {
+  const migrated = economy.migrateToOneCollection(oldCareer()).state;
+  const other = economy.settle({ ...economy.newCareer({ profileId: "other", createdAt: "2026-11-02T00:00:00Z", rngSeed: 5 }), opened: boosterIds("flow-state").slice(0, 5) }).state;
+  const merged = economy.mergeCareers(migrated, other);
+  for (const id of boosterIds("flow-state").slice(0, 5)) assert.ok(merged.opened.includes(`${prefix}${id}`), id);
+  assert.equal(merged.collectionMigration.version, COLLECTION_MIGRATION);
+  const [first] = boosterIds("iron-wall");
+  assert.deepEqual(merged.usage[`${prefix}${first}`], { plays: 7, wins: 4 }, "stamps are not added twice by the merge");
+});
+
+test("the migration stamp survives the career store's reload and a Dojo Record code, so the migration never runs twice", async () => {
+  const { normalizeState, exportCode, parseCode } = await import("../app/career.ts");
+  const migrated = economy.migrateToOneCollection(oldCareer()).state;
+  const reloaded = normalizeState(JSON.parse(JSON.stringify(migrated)));
+  assert.equal(reloaded.collectionMigration?.version, COLLECTION_MIGRATION);
+  const [first] = boosterIds("iron-wall");
+  assert.equal(economy.migrateToOneCollection(reloaded).state.usage[`${prefix}${first}`].plays, 7, "a reload does not add stamps again");
+  assert.equal((await parseCode(await exportCode(migrated))).collectionMigration?.version, COLLECTION_MIGRATION);
+  assert.equal(normalizeState(JSON.parse(JSON.stringify(oldCareer()))).collectionMigration, undefined);
+});
+
+test("the series check catches a misnamed card, a card in two series, two series replacing one booster and a short list", () => {
+  const edit = (change) => { const copy = structuredClone(series); change(copy.series); return seriesProblems(copy, packs, collectible); };
+  assert.ok(edit((list) => { list[0].cards[0].name = "Wrong Name"; }).some((line) => /is named ".*" in the Second Printing, not "Wrong Name"/.test(line)));
+  assert.ok(edit((list) => { list[1].cards.push({ ...list[0].cards[0] }); }).some((line) => /is also in/.test(line)));
+  assert.ok(edit((list) => { list[1].from = list[0].from; }).some((line) => /another series already replaces/.test(line)));
+  assert.ok(edit((list) => { list[0].cards = list[0].cards.slice(0, 2); }).some((line) => /fewer than one pack/.test(line)));
+  assert.ok(edit((list) => { list[0].id = "iron-wall"; }).some((line) => /used twice/.test(line)), "a Second Printing id may not reuse a First Printing pack's");
+});
+
+test("search finds a Second Printing card by its flavour text and its zone", async () => {
+  const { searchSecondPrinting } = await import("../app/search-second-printing.ts");
+  const card = collectible.cards.find((entry) => entry.flavorText && entry.flavorText.length > 30);
+  const phrase = card.flavorText.slice(0, 24).toLocaleLowerCase();
+  assert.ok(searchSecondPrinting(phrase).some((entry) => entry.sourceCatalogId === card.sourceCatalogId));
+  assert.ok(collectible.cards.some((entry) => entry.zone), "zones are in the list");
 });

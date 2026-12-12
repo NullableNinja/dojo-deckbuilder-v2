@@ -17,7 +17,7 @@ import { matchEdition, matchTable } from "./match-edition";
 import { withEdition } from "./editions.ts";
 import { opponentHpWords } from "./spare-uniform";
 import { boutSetup, canAfford, eliteReward, runCardName, runEdition, chooseIncident, currentStop, endingFor, incidentFor, isFight, rerollOffers, rerollsLeft, flavorFor, floorsCleared, FLOORS, INFIRMARY_HEAL, newRun, offersFor, passStop, readFieldTest, recordBout, references, runForgeFive, STOPS, takeOffer, writeFieldTest, type FieldBest, type FieldRun } from "./field-test";
-import { currentForgeFive } from "./forge-five";
+import { currentForgeFive, forgeFiveSitsOut } from "./forge-five";
 import type { BoutStory } from "./field-test-story";
 import { autoBattle, type Reel } from "./ladder-bout";
 import { BoutReelDialog } from "./bout-reel-dialog";
@@ -48,7 +48,8 @@ const FIGHTERS = CARDS.filter((card) => card.cardType === "Character");
 /** A bout's table: the run's own copy of the Forge Five joins its Market (app/forge-five.ts). */
 // The bout table in the printing the run was dealt when it started, whatever the policy says now (a run never mixes
 // printings; an older run is a First Printing run).
-const TABLE = (run: FieldRun) => withEdition(matchTable("field-test", { tempo: true, locations: false, balancedMarket: true, houseRules: [] as string[] }, "quick-duel", runForgeFive(run)), runEdition(run));
+// The run's printing is set before the Forge Five is added, so the Five sits out of a Second Printing run's table (M7).
+const TABLE = (run: FieldRun) => matchTable("field-test", { tempo: true, locations: false, balancedMarket: true, houseRules: [] as string[] }, "quick-duel", runForgeFive(run), undefined, runEdition(run));
 const portrait = (id: string) => { const card = BY_ID.get(id); return card ? fighterIllustrationUrl(card) ?? artistUrl(card) : undefined; };
 const AUTO_TABLE = economy.packs.earnRules.tables.find((table) => table.id === "auto-battle");
 const AUTO_SHARE = AUTO_TABLE?.meritShare ?? 0;
@@ -67,7 +68,9 @@ type Report = { won: boolean; hpAfter: number; opponentHpAfter: number; rounds: 
 function Kit({ run }: { run: FieldRun }) {
   const forge = run.forge?.specs.length ? [{ term: "Forge Five", text: `Forge Five on this run: ${run.forge.specs.length} (${run.forge.specs.map((spec) => spec.name).join(", ")}), in every bout's Market` }] : [];
   const references = (run.references ?? 0) > 0 ? [{ term: "References", text: `+${run.references} Max HP from fighters who vouched for you` }] : [];
-  return <RunKitPanel kit={run} fighterName={BY_ID.get(run.fighterId)?.name ?? ""} portrait={portrait(run.fighterId)} rerolls={rerollsLeft(run)} rerollText="swap all three finds at a stop for new ones" rows={[...forge, ...references]} />;
+  // The run's printing, said once it is not the First Printing every older run was on.
+  const printing = runEdition(run) === "second-printing" ? [{ term: "Printing", text: "Second Printing: finds, Locker Keys and bouts deal the redesigned cards" }] : [];
+  return <RunKitPanel kit={run} fighterName={BY_ID.get(run.fighterId)?.name ?? ""} portrait={portrait(run.fighterId)} rerolls={rerollsLeft(run)} rerollText="swap all three finds at a stop for new ones" rows={[...printing, ...forge, ...references]} nameOf={runCardName(run)} />;
 }
 
 /** Who vouches for the next run, and how to earn more references. */
@@ -239,7 +242,14 @@ export function FieldTestPage() {
     save({ ...run, commended: true });
   }, [run?.id, run?.status]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const freshRun = (fighterId: string) => newRun(fighterId, newRunSeed(), undefined, references(saved.best).bonusHp, currentForgeFive(), [...currentWorldFlags()], matchEdition("field-test"));
+  // A new run records the printing the policy deals now; the Forge Five rides along only where it can sit at the table
+  // (it sits out of Second Printing tables until forged cards are Second Printing programs, cut-over M7, app/forge-five.ts).
+  const freshRun = (fighterId: string) => {
+    const edition = matchEdition("field-test");
+    const five = currentForgeFive();
+    const forge = forgeFiveSitsOut("field-test", withEdition({}, edition), five) === "second-printing" ? null : five;
+    return newRun(fighterId, newRunSeed(), undefined, references(saved.best).bonusHp, forge, [...currentWorldFlags()], edition);
+  };
   // Run it back: after a run on orders, the same fighter straight onto orders again, while the Timesheet has room.
   const runItBack = run && run.status !== "active" && run.orderLog?.length && chain.handFloor >= 1 && !careerStore.timesheet()?.full
     ? () => { setCommendation(null); chain.runItBack(freshRun(run.fighterId)); }

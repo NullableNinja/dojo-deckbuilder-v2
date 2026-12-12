@@ -27,8 +27,11 @@ export type Card = { catalogId: string; name: string; cardType: string; subtype:
 const FIRST_CARDS = (cardsJson as unknown as { cards: Card[] }).cards;
 const SECOND_CARDS = (secondPrintingPack as unknown as { cards: Card[] }).cards;
 const FIRST_MARKET = FIRST_CARDS.filter((card) => card.deck === "Technique Deck" || card.deck === "Item Deck");
-// The Second Printing runtime pack holds only the market cards its engine runs (Techniques and Items).
-const SECOND_MARKET = SECOND_CARDS.filter((card) => card.cardType === "Technique" || card.cardType === "Item");
+/** The starter deck's catalog IDs (content/dojo-game.json): never in a Market, in either printing. */
+const STARTER_IDS = new Set((gameDefinition as unknown as { starterDeck: { catalogId: string }[] }).starterDeck.map((entry) => entry.catalogId));
+// The Second Printing runtime pack holds only the market cards its engine runs (Techniques and Items), plus the
+// rewritten starters it deals as the starter deck (cut-over M1), which a run never offers.
+const SECOND_MARKET = SECOND_CARDS.filter((card) => (card.cardType === "Technique" || card.cardType === "Item") && !STARTER_IDS.has(card.catalogId));
 const EQUIPMENT_SUBTYPES = ["Weapon", "Gear", "Defense Equipment"];
 const NAMES = new Map([...SECOND_CARDS, ...FIRST_CARDS].map((card) => [card.catalogId, card.name]));
 
@@ -43,6 +46,9 @@ export const equipmentFor = (edition: Edition = "first-printing"): Card[] => mar
 const NAMES_IN: Record<Edition, Map<string, string>> = { "first-printing": new Map(FIRST_CARDS.map((card) => [card.catalogId, card.name])), "second-printing": new Map(SECOND_CARDS.map((card) => [card.catalogId, card.name])) };
 export const cardNameIn = (catalogId: string, edition: Edition) => NAMES_IN[edition]?.get(catalogId) ?? NAMES.get(catalogId) ?? catalogId;
 export const cardName = (catalogId: string) => NAMES.get(catalogId) ?? catalogId;
+const BY_ID_IN: Record<Edition, Map<string, Card>> = { "first-printing": new Map(FIRST_CARDS.map((card) => [card.catalogId, card])), "second-printing": new Map(SECOND_CARDS.map((card) => [card.catalogId, card])) };
+/** A card by catalog ID as a printing prints it; a card that printing does not deal (a fighter) falls back to the First Printing. */
+export const cardIn = (catalogId: string, edition: Edition = "first-printing"): Card | undefined => BY_ID_IN[edition]?.get(catalogId) ?? BY_ID_IN["first-printing"].get(catalogId) ?? BY_ID_IN["second-printing"].get(catalogId);
 /** The Character cards (every fighter). */
 export const FIGHTERS = FIRST_CARDS.filter((card) => card.cardType === "Character").map((card) => card.catalogId);
 
@@ -111,8 +117,8 @@ export function dealCardOffers(rng: SeededRng, count: number, { edition = "first
 }
 
 /** Up to `count` different starter cards to shred (never more than the deck still holds). */
-export const dealShredOffers = (kit: Pick<RunKit, "removed">, rng: SeededRng, count: number): Offer[] =>
-  distinctOffers(Math.min(count, shreddable(kit).length), () => offerFor(kit, SHREDDER, rng));
+export const dealShredOffers = (kit: Pick<RunKit, "removed">, rng: SeededRng, count: number, edition: Edition = "first-printing"): Offer[] =>
+  distinctOffers(Math.min(count, shreddable(kit).length), () => offerFor(kit, SHREDDER, rng, edition));
 
 /** How far apart the salts of successive rerolls sit, so each reroll of the same offers deals from a fresh generator. */
 const REROLL_SALT = 1000;
@@ -206,11 +212,11 @@ export function applyEffects<K extends RunKit>(kit: K, effects: Dealt): K {
 }
 
 /** A gamble's roll: its dealt effects merged with the outcome's, and the words for what happened. */
-export function settleGamble(effects: Dealt, lucky: boolean): { effects: Dealt; outcome: string } {
-  if (!effects.gamble) return { effects, outcome: describeEffects(effects) };
+export function settleGamble(effects: Dealt, lucky: boolean, edition?: Edition): { effects: Dealt; outcome: string } {
+  if (!effects.gamble) return { effects, outcome: describeEffects(effects, edition) };
   const { gamble, ...rest } = effects;
   const result = lucky ? gamble.win : gamble.lose;
-  return { effects: { ...rest, ...result, hp: (rest.hp ?? 0) + (result.hp ?? 0) }, outcome: `${lucky ? "It worked" : "It did not work"}: ${describeEffects(result)}.` };
+  return { effects: { ...rest, ...result, hp: (rest.hp ?? 0) + (result.hp ?? 0) }, outcome: `${lucky ? "It worked" : "It did not work"}: ${describeEffects(result, edition)}.` };
 }
 
 // ---------- Bouts ----------
