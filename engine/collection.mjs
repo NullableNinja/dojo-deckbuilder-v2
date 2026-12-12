@@ -22,6 +22,8 @@ const FOIL_SHEET = "foil-sheet";
 /** Series rewards paid into the wallet once, when the series completes; the other kinds are derived from completion. */
 const WALLET_REWARDS = new Set([TICKET, STUB, FOIL_SHEET]);
 const QUARTERS = [25, 50, 75];
+/** The wallet ledger source of the starter grant: the same for every career, so it is never counted twice. */
+const STARTER_SOURCE = "starter";
 const ZONES = ["High", "Mid", "Low"];
 
 const cardZones = (card) => (String(card.zone ?? "").trim() === "Any" ? ZONES : String(card.zone ?? "").split(/,\s*/).filter((zone) => ZONES.includes(zone)));
@@ -337,6 +339,83 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
   /** A reward's wallet effect: every earn-rule currency (Booster Tickets, Ticket Stubs, Foil Sheets) adds its count. */
   const payRewards = (wallet, rewards) => rewards.reduce((next, reward) => (walletCurrencies.has(reward.kind) ? addWallet(next, reward.kind, reward.count ?? 1) : next), wallet);
 
+  // ---- The wallet ledger --------------------------------------------------------------------
+  // The wallet is a balance derived from a ledger: per source, the totals of each currency earned and spent
+  // (`{ [source]: { earned: { currency: n }, spent: { currency: n } } }`). A source is a device (the career store stamps
+  // `ledgerSource`, which never travels in a record), the starter grant every new career shares, or a career saved
+  // before the ledger. Totals only grow, so copies merge by the larger total of each source and currency (a PN
+  // counter): a spend is never undone, the same copy merged twice adds nothing, and two devices' earnings add up.
+  /** The source a career's own wallet changes are booked to: its device, or (engine callers with none) its profile. */
+  const sourceOf = (state) => state.ledgerSource ?? `profile:${state.profileId}`;
+  const sortedObject = (object) => Object.fromEntries(Object.entries(object).sort(([left], [right]) => (left < right ? -1 : left > right ? 1 : 0)));
+  const currenciesOf = (...wallets) => [...new Set(wallets.flatMap((wallet) => Object.keys(wallet ?? {})))];
+
+  const LEGACY_PREFIX = "legacy:";
+  /**
+   * The sources a balance counts. A career saved before the ledger already holds its starter grant inside its
+   * `legacy:` baseline, so once any such baseline is in the ledger the shared starter grant is not counted again: a
+   * fresh device signing in to an old career adds nothing, and two old careers still add up in full.
+   */
+  const countedEntries = (ledger) => {
+    const hasLegacy = Object.keys(ledger).some((source) => source.startsWith(LEGACY_PREFIX));
+    return Object.entries(ledger).filter(([source]) => !(hasLegacy && source === STARTER_SOURCE)).map(([, entry]) => entry);
+  };
+
+  /** Each currency's balance: everything earned less everything spent, over every counted source. */
+  function ledgerBalance(ledger) {
+    const balance = {};
+    for (const { earned = {}, spent = {} } of countedEntries(ledger)) {
+      for (const [currency, amount] of Object.entries(earned)) balance[currency] = (balance[currency] ?? 0) + amount;
+      for (const [currency, amount] of Object.entries(spent)) balance[currency] = (balance[currency] ?? 0) - amount;
+    }
+    return balance;
+  }
+
+  /** A `wallet` difference as one source's earned and spent totals. */
+  function asEntry(difference) {
+    const entry = { earned: {}, spent: {} };
+    for (const [currency, amount] of Object.entries(difference)) if (amount) entry[amount > 0 ? "earned" : "spent"][currency] = Math.abs(amount);
+    return entry;
+  }
+
+  /**
+   * A career saved before the ledger: what it holds today is its baseline, earned under `legacy:<profileId>` with
+   * nothing spent, so nothing is clawed back. Two copies of the same old career merge to the same balance (never twice
+   * it), and two different old careers add up as they always did.
+   */
+  function openLedger(state) {
+    if (state.ledger) return state;
+    return { ...state, ledger: { [`${LEGACY_PREFIX}${state.profileId}`]: asEntry(state.wallet ?? {}) } };
+  }
+
+  /**
+   * Book the wallet's change since the ledger last saw it to `source` (earned when it grew, spent when it shrank). A
+   * ledger below zero (two devices spent the same tickets before they met) shows an empty wallet and keeps the debt:
+   * what is earned next pays it off first, so a merge never forgives a spend by minting it back.
+   */
+  function bookWallet(state, source = sourceOf(state)) {
+    const opened = openLedger(state);
+    const held = walletOfLedger(opened.ledger);
+    const change = asEntry(Object.fromEntries(currenciesOf(opened.wallet, held).map((currency) => [currency, (opened.wallet[currency] ?? 0) - (held[currency] ?? 0)])));
+    if (!Object.keys(change.earned).length && !Object.keys(change.spent).length) return opened;
+    const entry = opened.ledger[source] ?? { earned: {}, spent: {} };
+    const add = (totals, more) => sortedObject(Object.fromEntries(currenciesOf(totals, more).map((currency) => [currency, (totals[currency] ?? 0) + (more[currency] ?? 0)])));
+    const ledger = sortedObject({ ...opened.ledger, [source]: { earned: add(entry.earned, change.earned), spent: add(entry.spent, change.spent) } });
+    return { ...opened, ledger, wallet: walletOfLedger(ledger, opened.wallet) };
+  }
+
+  /** Two ledgers: the larger total of each source and currency. */
+  function mergeLedgers(left, right) {
+    const sources = currenciesOf(left, right).sort();
+    return Object.fromEntries(sources.map((source) => [source, {
+      earned: sortedObject(mergeCounts(left[source]?.earned, right[source]?.earned)),
+      spent: sortedObject(mergeCounts(left[source]?.spent, right[source]?.spent)),
+    }]));
+  }
+
+  /** The wallet a ledger holds, with every currency either side named (never below zero). */
+  const walletOfLedger = (ledger, ...wallets) => { const balance = ledgerBalance(ledger); return Object.fromEntries(currenciesOf(...wallets, balance).map((currency) => [currency, Math.max(0, balance[currency] ?? 0)])); };
+
   /**
    * Claim every milestone the Merit total has reached, once each, in Merit order: each level-up and each quarter
    * milestone (25, 50 and 75 per cent of the way to the next level), plus bonus rewards after the last level.
@@ -381,7 +460,7 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
     const from = Number(state.curveRevision) || 1;
     if (from >= curveRevision) return state.claimedQuarters ? state : { ...state, claimedQuarters: [] };
     const old = previousRevisions.get(from);
-    const base = { ...state, curveRevision, claimedQuarters: state.claimedQuarters ?? [], keptRoster: state.keptRoster ?? [] };
+    const base = { ...openLedger(state), curveRevision, claimedQuarters: state.claimedQuarters ?? [], keptRoster: state.keptRoster ?? [] };
     if (!old) return base;
     const totals = old.meritTotals;
     const oldLevel = totals.reduce((reached, total, index) => (state.merit >= total ? index + 1 : reached), 1);
@@ -416,7 +495,8 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
     // The level and the share of the way to the next are kept. A track that needs more Merit for that raises it; one
     // that needs less keeps the rest as Merit only, so lifetime Merit (and Petty Cash) never drops.
     const meritOnly = (Number(state.meritOnly) || 0) + Math.max(0, state.merit - merit);
-    return { ...base, merit: Math.max(0, merit), meritOnly, wallet, levelFloor: Math.max(Number(state.levelFloor) || 1, oldLevel), keptRoster: [...new Set([...base.keptRoster, ...kept])].sort() };
+    // The back pay is booked once per career and revision, so two copies of the same career moving merge to one.
+    return bookWallet({ ...base, merit: Math.max(0, merit), meritOnly, wallet, levelFloor: Math.max(Number(state.levelFloor) || 1, oldLevel), keptRoster: [...new Set([...base.keptRoster, ...kept])].sort() }, `curve:${curveRevision}:${state.profileId}`);
   }
 
   /**
@@ -439,7 +519,7 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
    * whole collection is owned every ticket turns into Merit (which can reach a level, and so on).
    */
   function settle(state) {
-    let next = migrateCurve(state);
+    let next = migrateCurve(openLedger(state));
     const report = { stubsExchanged: 0, ticketsConverted: 0, meritFromTickets: 0, levels: [], series: [] };
     for (let guard = 0; guard < 1000; guard += 1) {
       if (!unlockEverything) { const paid = claimSeries(next); next = paid.state; report.series.push(...paid.claimed); }
@@ -453,19 +533,22 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
       next = { ...next, merit: next.merit + merit, wallet: addWallet(next.wallet, TICKET, -tickets) };
       report.ticketsConverted += tickets; report.meritFromTickets += merit;
     }
-    return { state: next, report };
+    return { state: bookWallet(next), report };
   }
 
   // ---- Profiles -----------------------------------------------------------------------------
   /** A brand-new profile: the every-profile packs, the starting roster and the level-1 rewards. */
   function newCareer({ profileId, createdAt, rngSeed }) {
     const blank = {
+      ledger: {}, ledgerSource: STARTER_SOURCE,
       schema: CAREER_SCHEMA, profileId, createdAt, packsRevision: packs.packsRevision, rngSeed: Number(rngSeed) >>> 0 || 1,
       packSerial: 0, starterKits: [], opened: [], packHistory: [], wallet: { [TICKET]: 0, [STUB]: 0 }, merit: 0, meritOnly: 0,
       claimedLevels: [], claimedQuarters: [], curveRevision, levelFloor: levels[0].level, keptRoster: [], modesUsed: [], claimedSeries: [], purchases: [], bonusRewards: 0, streak: { current: 0, best: 0, lastWinDay: null },
       stats: { wins: 0, losses: 0, byMode: {} }, receipts: [], openDojo: false,
     };
-    return settle(blank).state;
+    // The level-1 rewards are the starter grant, booked to the source every career shares.
+    const { ledgerSource: _starter, ...career } = settle(blank).state;
+    return career;
   }
 
   // ---- Boosters -----------------------------------------------------------------------------
@@ -504,7 +587,9 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
     const pack = series.filter((id) => drawn.has(id));
     // Foil rolls come after the shuffle from the same pack seed, so a pack's cards never depend on foils.
     const foilChance = own.foil?.chance ?? foilRules?.chance;
-    const foils = foilRules ? pack.filter(() => rng.next() < foilChance) : [];
+    // Every card is rolled, so the draws stay the same; a card already held in foil is not filed or shown again.
+    const held = ownedFoils(state);
+    const foils = foilRules ? pack.filter(() => rng.next() < foilChance).filter((id) => !held.has(id)) : [];
     const serial = state.packSerial + 1;
     const opened = { ...state, packSerial: serial, opened: [...state.opened, ...pack], ...(foils.length ? { foils: [...(state.foils ?? []), ...foils] } : {}), wallet: addWallet(state.wallet, TICKET, -1), packHistory: [...state.packHistory, { serial, series: seriesId, cards: pack, ...(foils.length ? { foils } : {}), at }] };
     const settled = settle(opened);
@@ -826,7 +911,7 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
     if (unlockEverything) return none("unlock-everything");
     if (tableRewards === "none") return none("open-dojo");
     if ((Number(receipt.rounds) || 0) < earn.eligibility.minimumCompletedRounds) return none("too-short");
-    if (state.receipts.some((entry) => entry.matchId === receipt.matchId)) return none("already-paid");
+    if (alreadyPaid(state, receipt.matchId)) return none("already-paid");
 
     const won = receipt.result === "win";
     const mode = modeRule(receipt.mode);
@@ -929,7 +1014,7 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
     const none = (reason) => ({ state, payroll: { eligible: false, reason, lines: [], merit: 0, counted: 0, meritOnly: 0, tickets: 0, stubs: 0, levelBefore: level, levelAfter: level, levels: [], stubsExchanged: 0, ticketsConverted: 0, meritFromTickets: 0, unlocked: { characters: [], bosses: [] } } });
     if (unlockEverything) return none("unlock-everything");
     const matchId = `field-run:${runId}`;
-    if (!rules || state.receipts.some((entry) => entry.matchId === matchId)) return none("already-paid");
+    if (!rules || alreadyPaid(state, matchId)) return none("already-paid");
     // The commendation scales with the bouts you fought yourself. The auto-battled share pays at the auto-battle
     // table's rate and is charged to the Timesheet, so auto-played runs cannot farm Merit past it.
     const fought = Math.min(1, Math.max(0, Number(foughtShare) || 0));
@@ -983,7 +1068,7 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
     const none = (reason) => ({ ...noGrant(state, reason), perReport: reports.map(() => 0) });
     if (unlockEverything) return none("unlock-everything");
     if (!reports.length) return none("too-short");
-    if (state.receipts.some((entry) => entry.matchId === receiptId)) return none("already-paid");
+    if (alreadyPaid(state, receiptId)) return none("already-paid");
     const rate = (earn.difficultyMeritMultipliers[difficulty] ?? 1) * tableShare("auto-battle");
     const earned = reports.map((report) => wholeMerit((earn.matchResults[report.won ? "win" : "loss"].merit ?? 0) * rate));
     const wins = reports.filter((report) => report.won).length;
@@ -1010,6 +1095,11 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
     };
   }
 
+  // Receipts are a display list of the last 100 payouts. Grants whose id can come round again (a week's milestones,
+  // Orientation, a day's contract, a punch card, an event) are also kept in `claimedGrants`, which is never trimmed.
+  const alreadyPaid = (state, id) => (state.claimedGrants ?? []).includes(id) || state.receipts.some((entry) => entry.matchId === id);
+  const withGrants = (state, ids) => sortedUnique([...(state.claimedGrants ?? []), ...ids]);
+
   /**
    * The Quarterly Review (packs.json earnRules.weeklyBoss): every milestone this week's best damage reaches pays once.
    * Each milestone is its own receipt, `weekly:<week>:<damage>`, so a second attempt pays only milestones it newly
@@ -1021,7 +1111,7 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
     if (unlockEverything) return none("unlock-everything");
     const milestones = earn.weeklyBoss?.milestones ?? [];
     const receiptId = (milestone) => `weekly:${week}:${milestone.damage}`;
-    const reached = milestones.filter((milestone) => Number(damage) >= milestone.damage && !state.receipts.some((entry) => entry.matchId === receiptId(milestone)));
+    const reached = milestones.filter((milestone) => Number(damage) >= milestone.damage && !alreadyPaid(state, receiptId(milestone)));
     if (!reached.length) return none("already-paid");
     const lines = reached.map((milestone) => ({ id: "weekly-milestone", merit: milestone.merit ?? 0, tickets: milestone[TICKET] ?? 0, stubs: milestone[STUB] ?? 0, times: milestone.damage }));
     const totals = tally(lines);
@@ -1032,6 +1122,7 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
       ...credit(state, totals),
       wallet: addWallet(addWallet(state.wallet, TICKET, tickets), STUB, stubs),
       receipts: [...state.receipts, ...reached.map((milestone, index) => ({ matchId: receiptId(milestone), mode: "weekly-boss", result: "win", merit: lines[index].merit, tickets: lines[index].tickets, stubs: lines[index].stubs, at }))].slice(-100),
+      claimedGrants: withGrants(state, reached.map(receiptId)),
     });
     const after = unlockedRoster(settled.state);
     const fresh = (key) => [...after[key]].filter((id) => !before[key].has(id));
@@ -1052,7 +1143,7 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
   function grantOnce(state, { receiptId, mode, line, at = null }) {
     const level = levelOf(state);
     if (unlockEverything) return noGrant(state, "unlock-everything");
-    if (state.receipts.some((entry) => entry.matchId === receiptId)) return noGrant(state, "already-paid");
+    if (alreadyPaid(state, receiptId)) return noGrant(state, "already-paid");
     const before = unlockedRoster(state);
     const totals = tally([line]);
     const settled = settle({
@@ -1060,6 +1151,7 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
       ...credit(state, totals),
       wallet: addWallet(addWallet(state.wallet, TICKET, line.tickets), STUB, line.stubs),
       receipts: [...state.receipts, { matchId: receiptId, mode, result: "win", merit: line.merit, tickets: line.tickets, stubs: line.stubs, at }].slice(-100),
+      claimedGrants: withGrants(state, [receiptId]),
     });
     const after = unlockedRoster(settled.state);
     const fresh = (key) => [...after[key]].filter((id) => !before[key].has(id));
@@ -1077,7 +1169,7 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
    */
   function grantRewards(state, { receiptId, mode, rewards, at = null }) {
     if (unlockEverything) return noGrant(state, "unlock-everything");
-    if (state.receipts.some((entry) => entry.matchId === receiptId)) return noGrant(state, "already-paid");
+    if (alreadyPaid(state, receiptId)) return noGrant(state, "already-paid");
     const merit = rewards.filter((reward) => reward.kind === packs.levelTrack.currency).reduce((sum, reward) => sum + (reward.count ?? 0), 0);
     const paid = grantOnce({ ...state, wallet: payRewards(state.wallet, rewards.filter((reward) => ![TICKET, STUB].includes(reward.kind))) }, { receiptId, mode, at, line: { id: "event-grant", merit, tickets: rewards.filter((reward) => reward.kind === TICKET).reduce((sum, reward) => sum + (reward.count ?? 1), 0), stubs: rewards.filter((reward) => reward.kind === STUB).reduce((sum, reward) => sum + (reward.count ?? 1), 0) } });
     return paid;
@@ -1137,8 +1229,9 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
   // ---- Import -------------------------------------------------------------------------------
   /**
    * Merge an imported career into this one. Nothing is ever lost: opened cards and kits are
-   * unioned, the higher Merit wins, and unspent wallets are added together only when the two
-   * records are different profiles (the same profile keeps the larger of each).
+   * unioned, the higher Merit wins, and the wallet ledgers merge source by source (see "The wallet ledger"), so a
+   * spend stays spent, the same copy adds nothing twice and each device's earnings count once. `source`: the device
+   * the merged career is booked to from here on (default: the local copy's).
    */
   /** Shop receipts: the union by receipt id, oldest first, so two devices' purchases are both kept and none twice. */
   function mergePurchases(local = [], imported = []) {
@@ -1152,18 +1245,14 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
     return Object.fromEntries([...keys].map((key) => [key, Math.max(Number(left?.[key]) || 0, Number(right?.[key]) || 0)]));
   }
 
-  function mergeCareers(localState, importedState) {
-    // Both copies move to this track first, so Merit is compared on one curve.
+  function mergeCareers(localState, importedState, { source = localState.ledgerSource } = {}) {
+    // Both copies move to this track first, so Merit is compared on one curve, each with its wallet booked first.
     // Once either copy holds one collection, both do, so an older import never arrives half-moved.
     const oneCollection = [localState, importedState].some((state) => state.collectionMigration?.version >= COLLECTION_MIGRATION);
-    const local = migrateCurve(oneCollection ? migrateToOneCollection(localState).state : localState);
-    const imported = migrateCurve(oneCollection ? migrateToOneCollection(importedState).state : importedState);
-    const sameProfile = local.profileId === imported.profileId;
-    const currencies = new Set([...Object.keys(local.wallet), ...Object.keys(imported.wallet)]);
-    const wallet = Object.fromEntries([...currencies].map((currency) => {
-      const mine = local.wallet[currency] ?? 0; const theirs = imported.wallet[currency] ?? 0;
-      return [currency, sameProfile ? Math.max(mine, theirs) : mine + theirs];
-    }));
+    const ready = (state) => { const booked = bookWallet(state); return migrateCurve(oneCollection ? migrateToOneCollection(booked).state : booked); };
+    const local = ready(localState);
+    const imported = ready(importedState);
+    const ledger = mergeLedgers(local.ledger, imported.ledger);
     const modes = new Set([...Object.keys(local.stats.byMode), ...Object.keys(imported.stats.byMode)]);
     const maxStats = (left = { wins: 0, losses: 0 }, right = { wins: 0, losses: 0 }) => ({ wins: Math.max(left.wins, right.wins), losses: Math.max(left.losses, right.losses) });
     const histories = [...local.packHistory, ...imported.packHistory.filter((entry) => !local.packHistory.some((mine) => mine.serial === entry.serial && mine.series === entry.series))];
@@ -1176,7 +1265,9 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
       foils: [...new Set([...(local.foils ?? []), ...(imported.foils ?? [])])],
       usage: mergeUsage(local.usage, imported.usage),
       packHistory: histories,
-      wallet,
+      ledger,
+      wallet: walletOfLedger(ledger, local.wallet, imported.wallet),
+      ...(source ? { ledgerSource: source } : {}),
       merit: Math.max(local.merit, imported.merit),
       meritOnly: Math.max(Number(local.meritOnly) || 0, Number(imported.meritOnly) || 0),
       claimedLevels: [...new Set([...local.claimedLevels, ...imported.claimedLevels].map(Number))].sort((left, right) => left - right),
@@ -1191,6 +1282,7 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
       streak: { current: Math.max(local.streak.current, imported.streak.current), best: Math.max(local.streak.best, imported.streak.best), lastWinDay: [local.streak.lastWinDay, imported.streak.lastWinDay].filter(Boolean).sort().pop() ?? null },
       stats: { wins: Math.max(local.stats.wins, imported.stats.wins), losses: Math.max(local.stats.losses, imported.stats.losses), byMode: Object.fromEntries([...modes].map((mode) => [mode, maxStats(local.stats.byMode[mode], imported.stats.byMode[mode])])) },
       receipts,
+      claimedGrants: sortedUnique([...(local.claimedGrants ?? []), ...(imported.claimedGrants ?? [])]),
       // Two devices' Timesheets: the later day, the larger use and the smaller bank (engine/timesheet.mjs).
       timesheet: mergeTimesheets(ledgerOf(local), ledgerOf(imported)),
       capped: undefined,
@@ -1250,7 +1342,7 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
   return {
     packs, unlockEverything, cardsPerPack, boosters, everyProfile, levels, migrateToOneCollection,
     stampLadder: ladder, levelFor, levelOf, levelProgress, progressOf, quarterThreshold, trackPosition, earnedTrackRewards, upcomingMilestones, modeUnlockLevel, curveRevision, diplomaFor, ownedCards, seriesStatus, unlockedRoster, editionUnlockLevel, editionUnlocked, forgeSlotLevels, forgeSlotsOpen, unlockSource,
-    seriesRewards, revealPlan, collectionScore, FOIL_SHEET,
+    seriesRewards, revealPlan, collectionScore, FOIL_SHEET, bookWallet,
     collectionComplete, foilRules, foilCurrency, ownedFoils, foilsComplete, nothingLeftToCollect, foilPool, foilDrawBlocker, drawFoil, ticketUse, foilTally, settle, migrateCurve, newCareer, boosterBlocker, openBooster, claimCard, isCollectible: (catalogId) => collectibleSet.has(catalogId), applyMatchResult, applyFieldTestRun, applyWeeklyBoss, applyJobBoard, applyPunchCard, grantRewards, timesheet, timesheetRules, paidTimeOff, clearanceRules, clearanceWeight, lifetimeMerit, applyPaidTimeOffHours, applySparringSheet,
     manifest, poolIsPlayable, resolveMatchPool, mergeCareers, chapterReplayShare,
   };
