@@ -54,7 +54,8 @@
     "ladder:check": "node scripts/ladder-check.mjs",
     "ladder:balance": "node --experimental-strip-types --no-warnings scripts/ladder-balance.mjs",
     "check:story-budget": "node scripts/check-bundle-budget.mjs",
-    "content:check": "node --experimental-strip-types --no-warnings scripts/content-check.mjs"
+    "content:check": "node --experimental-strip-types --no-warnings scripts/content-check.mjs",
+    "art:intake": "node scripts/build/art-intake.mjs"
   },
   "dependencies": {
     "qrcode-generator": "2.0.4",

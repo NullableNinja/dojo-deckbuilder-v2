@@ -181,10 +181,10 @@ https://github.com/NullableNinja/dojo-deckbuilder/blob/main/docs/story/story-pac
    | Examiners and other new fighters (#5) | The request's template as `fighter.json` (no IDs, no `effects`: Claude writes those), plus art in the same folder | `content/additions/fighters/<card-name-slug>/fighter.json`, `…/portrait.png`, `…/sprites/NN-<pose>.png` |
    | Signature moves (#6) | JSON blocks in the request file's shape | The fighter's name (they need a new engine rule first) |
    | New-feature writing (#10) | A YAML brief, or JSON entries for "Exists" rows | The brief id, or the drop-in path when the row's kind has a folder above |
-   | Card art | PNG master 1536x1152 | `app/assets/editions/second-printing/<catalog id lowercase>.png` (Claude converts to the 640x480 webp) |
+   | Card art | PNG master 1536x1152 | `app/assets/editions/second-printing/<catalog id lowercase>.png` (upload the PNG to the folder; it converts itself on the next push, to the 640x480 webp) |
    | Fighter sprites and portraits | PNG masters at the request's sizes | `app/assets/fighters/<fighter-slug>/sprites/NN-<pose>.png`, `…/portrait.png` |
    | Location backdrops | PNG master, about 16:9, at least 1280x720 | `app/assets/locations/backdrops/<location-slug>.png` |
-   | Story art (#2): covers, boards, event art, vignettes, stamps, pegs, Story backdrops | PNG masters at 2x the listed size | `app/assets/story/<kind>/<id>.png`, where the kind is covers, boards, events, vignettes, stamps, pegs or backdrops (Claude converts to webp) |
+   | Story art (#2): covers, boards, event art, vignettes, stamps, pegs, Story backdrops | PNG masters at 2x the listed size | `app/assets/story/<kind>/<id>.png`, where the kind is covers, boards, events, vignettes, stamps, pegs or backdrops (upload the PNG to the folder; it converts itself on the next push) |
    | Steve's and other fighters' sprite poses | PNG at 1147x1372 | `app/assets/fighters/<fighter-slug>/sprites/NN-<pose>.png` |
    | Other art (card frame, backs) | PNG masters (SVG for the card frame) at the sizes and names the request lists | The request's file names; Claude converts to webp and places them |
 

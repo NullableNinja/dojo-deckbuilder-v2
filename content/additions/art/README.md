@@ -2,7 +2,10 @@
 
 Art is dropped straight into the folders the game already finds by file name; there is no copy under `content/`.
 `npm run content:check` reads every image in these folders (format and size from the file header) and checks the name
-and what it points at. PNG masters from a request are converted to WebP before they land here.
+and what it points at. Upload the PNG to the folder; it converts itself on the next push to main (`npm run art:intake`, run by CI): the WebP
+lands next to it at the size below and the full-size master moves to `art-sources/<same path>`. Numbered sprite PNGs
+(`sprites/NN-<pose>.png`) are the V2 sprite packs and stay PNG. Until the push, `content:check` lists the PNG as
+`WAIT: converted on the next push`.
 
 | Art | Folder | File name | Format and size |
 |---|---|---|---|
