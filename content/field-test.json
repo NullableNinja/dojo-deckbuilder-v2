@@ -39,7 +39,7 @@
         "boss"
       ],
       "difficulty": "student",
-      "opponentHp": 16,
+      "opponentHp": 15,
       "bossHpBonus": 4,
       "band": "early",
       "eliteTwists": "early",
@@ -62,8 +62,8 @@
         "boss"
       ],
       "difficulty": "certified",
-      "opponentHp": 21,
-      "bossHpBonus": 8,
+      "opponentHp": 18,
+      "bossHpBonus": 9,
       "band": "mid",
       "eliteTwists": "mid",
       "boss": {
@@ -88,7 +88,7 @@
       "opponentHp": 28,
       "bossHpBonus": 10,
       "band": "mid",
-      "eliteTwists": "mid",
+      "eliteTwists": "upper",
       "boss": {
         "title": "The Fridge Monitor"
       }
@@ -108,11 +108,11 @@
         "infirmary",
         "boss"
       ],
-      "difficulty": "certified",
+      "difficulty": "master",
       "opponentHp": 30,
       "bossHpBonus": 11,
       "band": "mid",
-      "eliteTwists": "mid",
+      "eliteTwists": "upper",
       "boss": {
         "title": "The Grievance Officer"
       }
@@ -1601,7 +1601,7 @@
     ]
   },
   "eliteTwists": {
-    "summary": "Every elite carries one named twist, dealt from its floor's band (floors[].eliteTwists). Early twists are the fair ones, so the Floor 2 wall gets no taller. Seat fields only (you / them: hp, focus, equipment); prize effects on a win; rewardOffers adds Trophy Case offers; noReward drops the Locker Key; difficultyStep overrides the elite's step up.",
+    "summary": "Every elite carries one named twist, dealt from its floor's band (floors[].eliteTwists). Early twists are the fair ones, so the Floor 2 wall gets no taller; mid twists add a piece of Equipment (Floor 3), upper two (Floors 4-5) and late three (Floors 6-7), because Equipment is the pressure that still reaches a snowballed run. Seat fields only (you / them: hp, focus, equipment); prize effects on a win; rewardOffers adds Trophy Case offers; noReward drops the Locker Key; difficultyStep overrides the elite's step up.",
     "early": [
       {
         "id": "off-the-clock",
@@ -1741,7 +1741,7 @@
         ]
       }
     ],
-    "late": [
+    "upper": [
       {
         "id": "employee-of-the-month",
         "name": "Employee of the Month",
@@ -1816,16 +1816,92 @@
           "equipment": 2
         }
       }
+    ],
+    "late": [
+      {
+        "id": "employee-of-the-month",
+        "name": "Employee of the Month",
+        "text": "+4 HP and three pieces of Equipment. Beat them and the Trophy Case deals one more Equipment.",
+        "them": {
+          "hp": 4,
+          "equipment": 3
+        },
+        "rewardOffers": 1
+      },
+      {
+        "id": "duplex",
+        "name": "Printed Twice",
+        "text": "+3 HP, +1 Focus and three pieces of Equipment. A copy of their best card joins your deck if you win.",
+        "them": {
+          "hp": 3,
+          "focus": 1,
+          "equipment": 3
+        },
+        "prize": [
+          {
+            "kind": "card",
+            "from": "market"
+          }
+        ]
+      },
+      {
+        "id": "reply-all",
+        "name": "Reply-All",
+        "text": "They start with four pieces of Equipment dealt from the run's printing.",
+        "them": {
+          "equipment": 4
+        }
+      },
+      {
+        "id": "corner-office",
+        "name": "Corner Office",
+        "text": "+2 Focus, +2 HP and three pieces of Equipment. Win for a free reroll.",
+        "them": {
+          "focus": 2,
+          "hp": 2,
+          "equipment": 3
+        },
+        "prize": [
+          {
+            "kind": "rerolls",
+            "amount": 1
+          }
+        ]
+      },
+      {
+        "id": "shift-supervisor",
+        "name": "Shift Supervisor",
+        "text": "+5 HP and three pieces of Equipment. Win for a Spare Uniform.",
+        "them": {
+          "hp": 5,
+          "equipment": 3
+        },
+        "prize": [
+          {
+            "kind": "spare",
+            "amount": 1
+          }
+        ]
+      },
+      {
+        "id": "forklift-certified",
+        "name": "Forklift Certified",
+        "text": "+1 Focus and three pieces of Equipment.",
+        "them": {
+          "focus": 1,
+          "equipment": 3
+        }
+      }
     ]
   },
   "bossCases": [
     {
       "id": "middle-manager",
       "name": "Middle Manager",
-      "text": "Delegates everything except violence. Starts with +1 Focus and three random pieces of Equipment.",
+      "text": "Delegates everything except violence. Starts with +1 Focus and four random pieces of Equipment.",
       "them": {
         "focus": 1,
-        "equipment": 3
+        "equipment": 4
       },
       "bands": [
         "mid",
@@ -1841,7 +1917,7 @@
     {
       "id": "the-auditor",
       "name": "The Auditor",
-      "text": "Finds the discrepancy, which is you. You start 3 HP down and they carry two pieces of Equipment; win for +2 Max HP.",
+      "text": "Finds the discrepancy, which is you. You start 3 HP down and they carry three pieces of Equipment; win for +2 Max HP.",
       "bands": [
         "mid",
         "late"
@@ -1850,7 +1926,7 @@
         "hp": -3
       },
       "them": {
-        "equipment": 2
+        "equipment": 3
       },
       "prize": [
         {
@@ -1862,7 +1938,7 @@
     {
       "id": "regional-rep",
       "name": "The Regional Rep",
-      "text": "Flew in for this. Has 5 more HP, a lanyard and two pieces of Equipment. You start with +1 Focus.",
+      "text": "Flew in for this. Has 5 more HP, a lanyard and three pieces of Equipment. You start with +1 Focus.",
       "bands": [
         "mid",
         "late"
@@ -1872,7 +1948,7 @@
       },
       "them": {
         "hp": 5,
-        "equipment": 2
+        "equipment": 3
       },
       "prize": [
         {
@@ -1884,10 +1960,10 @@
     {
       "id": "founders-portrait",
       "name": "The Founder's Portrait",
-      "text": "The eyes follow you. So does the opponent, who starts with +1 Focus and two pieces of Equipment.",
+      "text": "The eyes follow you. So does the opponent, who starts with +1 Focus and three pieces of Equipment.",
       "them": {
         "focus": 1,
-        "equipment": 2
+        "equipment": 3
       },
       "prize": [
         {
@@ -1899,10 +1975,10 @@
     {
       "id": "performance-bonus",
       "name": "Performance Bonus",
-      "text": "Ten minutes of overtime pay on the line. Opponent +3 HP and two pieces of Equipment; win for a Desk Item.",
+      "text": "Ten minutes of overtime pay on the line. Opponent +3 HP and three pieces of Equipment; win for a Desk Item.",
       "them": {
         "hp": 3,
-        "equipment": 2
+        "equipment": 3
       },
       "bands": [
         "mid",
@@ -1916,7 +1992,7 @@
       ]
     }
   ],
-  "bossCasesFrom": 2,
+  "bossCasesFrom": 3,
   "reputation": {
     "summary": "From fromFloor (index), an opponent's HP rises by this share of the Max HP gained this run. Off by default (owner decision: the easier band); the knob stays in data.",
     "fromFloor": 3,
