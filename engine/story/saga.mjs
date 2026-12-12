@@ -271,7 +271,7 @@ export function sagaSpine(pkg, saga) {
     let previousWon = true;
     const chapters = arc.chapters.map((id) => {
       const won = Boolean(arcSave?.chapters?.[id]?.won);
-      const playable = Boolean(pkg.chapters.get(id)?.board);
+      const playable = Boolean(pkg.chapters.get(id)?.playable);
       const entry = { id, won, playable, open: open && playable && (won || previousWon) };
       previousWon = won;
       return entry;
@@ -290,7 +290,7 @@ export function arcHandoff(pkg, saga, arcId) {
   for (const next of pkg.arcs.get(arcId)?.next ?? []) {
     const to = pkg.arcs.get(next.arcId);
     if (!to || !conditionMet(next.when, facts) || !conditionMet(to.opensAfter, facts)) continue;
-    const chapterId = next.chapterId ?? to.chapters.find((id) => pkg.chapters.get(id)?.board);
+    const chapterId = next.chapterId ?? to.chapters.find((id) => pkg.chapters.get(id)?.playable);
     if (!chapterId) continue;
     return { arcId: to.id, chapterId, protagonistId: to.protagonistId, title: to.title, tease: next.tease ?? to.tease ?? null, scene: next.scene ?? null, stamp: next.stamp ?? null };
   }

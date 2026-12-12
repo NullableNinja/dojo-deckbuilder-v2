@@ -3,7 +3,7 @@
 // with the Story loan badge, the Keepsake and kept card the next chapter starts with, and its chapters: won, now, open,
 // locked (the chapter before is not won yet) or planned, each with its boss and the Gold Stars a first clear pays.
 // What is open is the engine's (engine/story/saga.mjs sagaSpine); won and current come from the save.
-import { useId, useState } from "react";
+import { Fragment, useId, useState } from "react";
 import { sagaChapterArt, sagaNames, sagaPortrait, sagaSprite } from "./saga-assets";
 import { arcChapters, arcStars, deckRows, starterDeckOf, type RunEnv } from "./saga-view.ts";
 import { LeadFile } from "./saga-card";
@@ -38,20 +38,26 @@ export function SagaArcPicker({ env, progress, shelf, onPlay, initialArc }: { en
   const listId = useId();
   if (!arc) return <section className="saga-arcs"><p>No story package is installed.</p></section>;
   const locked = !spineArc?.open;
-  const opener = locked ? env.pkg.arcs.get(arc.opensAfter?.arcComplete ?? "") : null;
+  // What opens a locked arc: one arc (the hand-off before it), or every key arc of the act before (an act's gate).
+  const gate: string[] = locked ? [arc.opensAfter?.arcComplete, ...(arc.opensAfter?.allOf ?? []).map((entry: { arcComplete?: string }) => entry.arcComplete)].filter(Boolean) : [];
+  const opener = gate.length === 1 ? env.pkg.arcs.get(gate[0]) : null;
+  const gateAct = gate.length > 1 ? env.pkg.arcs.get(gate[0])?.act : null;
+  const gateDone = gate.filter((arcId) => spine.find((entry) => entry.id === arcId)?.complete).length;
   return <section className="saga-arcs" aria-labelledby={`${listId}-title`}>
     <header className="saga-arcs-head">
-      <span className="saga-eyebrow">The Saga · {env.pkg.title}</span>
+      <span className="saga-eyebrow">The Saga{arc.act ? ` · Act ${arc.act}` : ""}</span>
       <div className="saga-covers" role="tablist" aria-label="Arcs">
-        {spine.map((entry) => {
+        {spine.map((entry, index) => {
           const cover = env.pkg.arcs.get(entry.id);
           const portrait = entry.open ? sagaPortrait(cover?.protagonistId) : undefined;
-          return <button key={entry.id} type="button" role="tab" aria-selected={entry.id === arc.id} className={`saga-cover${entry.open ? "" : " is-locked"}${entry.complete ? " is-complete" : ""}`} onClick={() => { setArcId(entry.id); setPicked(null); }}
-            aria-label={`${entry.open ? sagaNames.fighter(cover?.protagonistId) : "Locked arc"}: ${entry.won} of ${entry.chapters.length} chapters won${entry.complete ? ", complete" : ""}`}>
+          const act = cover?.act;
+          const actStart = act && act !== env.pkg.arcs.get(spine[index - 1]?.id ?? "")?.act;
+          return <Fragment key={entry.id}>{actStart && <span className="saga-covers-act" aria-hidden="true">Act {act}</span>}<button type="button" role="tab" aria-selected={entry.id === arc.id} className={`saga-cover${entry.open ? "" : " is-locked"}${entry.complete ? " is-complete" : ""}`} onClick={() => { setArcId(entry.id); setPicked(null); }}
+            aria-label={`${act ? `Act ${act}, ` : ""}${entry.open ? sagaNames.fighter(cover?.protagonistId) : "Locked arc"}: ${entry.won} of ${entry.chapters.length} chapters won${entry.complete ? ", complete" : ""}`}>
             {portrait ? <img src={portrait} alt="" decoding="async" /> : <span className="saga-silhouette" aria-hidden="true" />}
             <b>{entry.open ? sagaNames.fighter(cover?.protagonistId) : "Locked"}</b>
             <small>{entry.won}/{entry.chapters.length} ★</small>
-          </button>;
+          </button></Fragment>;
         })}
       </div>
     </header>
@@ -60,7 +66,7 @@ export function SagaArcPicker({ env, progress, shelf, onPlay, initialArc }: { en
       <div>
         <h1 id={`${listId}-title`}>{arc.title}</h1>
         {arc.tease && <p>{arc.tease}</p>}
-        {locked ? <p className="saga-note">Opens when {opener ? `${sagaNames.fighter(opener.protagonistId)}'s arc` : "an earlier arc"} is complete.</p>
+        {locked ? <p className="saga-note">{gateAct ? `Opens when Act ${gateAct}'s key arcs are complete: ${gateDone} of ${gate.length} done.` : `Opens when ${opener ? `${sagaNames.fighter(opener.protagonistId)}'s arc` : "an earlier arc"} is complete.`}</p>
           : <p className="saga-note"><span className="saga-loan">Story loan</span> You play {lead?.name} in this arc.</p>}
         {!locked && (kept.deskItem || kept.card) && <p className="saga-note saga-kept">Carried in: {[kept.deskItem ? `Keepsake ${env.pkg.deskItems.get(kept.deskItem)?.name ?? kept.deskItem}` : "", kept.card ? `card ${sagaNames.card(kept.card)}` : ""].filter(Boolean).join(" · ")}</p>}
       </div>

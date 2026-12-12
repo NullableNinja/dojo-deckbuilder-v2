@@ -151,7 +151,8 @@ test("a level-up previews the boss as each pick would leave it, and the bout car
 
 test("Arc 1 complete pays its Gold Stars once and hands off to Bento's Crossed Paths chapter with the perspective switch", () => {
   const before = sagaSpine(ENV.pkg, emptySaga(ENV.pkg));
-  assert.deepEqual(before.map((arc) => [arc.id, arc.open]), [["arc-parry", true], ["arc-bento", false]]);
+  assert.deepEqual(before.slice(0, 2).map((arc) => [arc.id, arc.open]), [["arc-parry", true], ["arc-bento", false]]);
+  assert.deepEqual(before.filter((arc) => arc.open).map((arc) => arc.id), ["arc-parry"], "Parry's arc is the way in");
   assert.deepEqual(before[0].chapters.map((chapter) => chapter.open), [true, false, false, false], "each chapter opens when the one before is won");
   assert.equal(arcHandoff(ENV.pkg, emptySaga(ENV.pkg), "arc-parry"), null);
   const { saga, grants } = sagaWithArcWon(ENV, PARRY);

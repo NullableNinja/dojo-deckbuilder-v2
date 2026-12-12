@@ -49,7 +49,7 @@ export function arcLedger(pkg, saga, { acts = [], finale = null } = {}) {
       const record = saved.chapters?.[id] ?? {};
       const stars = starsIn(chapter?.rewards?.firstClear);
       return {
-        id, number: index + 1, title: chapter?.title ?? id, playable: Boolean(chapter?.board), won: Boolean(record.won), fromV1: Boolean(record.fromV1),
+        id, number: index + 1, title: chapter?.title ?? id, playable: Boolean(chapter?.playable), won: Boolean(record.won), fromV1: Boolean(record.fromV1),
         stars: { paid: paid(chapterGrantKey(pkg, id)) ? stars : 0, possible: stars }, shards: saga.shards?.[id] ?? 0, best: receiptLine(record.bestReceipt),
       };
     });
