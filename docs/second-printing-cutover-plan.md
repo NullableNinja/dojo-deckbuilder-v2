@@ -168,7 +168,7 @@ the Daily Bout stays one table (recommended: yes, one printing now).
 *Acceptance:* a test plays every Incident and a week of Daily Bouts to a finish on the Second Printing with the switch
 on; the notices match the rules data.
 
-**M5. The Corporate Ladder.** The run records its printing when it starts; finds, Locker, elite rewards, shredder and
+**M5. The Corporate Ladder.** *Done (Dec 12, branch `story-v2-next`; see backlog item 4).* The run records its printing when it starts; finds, Locker, elite rewards, shredder and
 incidents draw from that printing's dealt cards by data rule (subtype, rarity, price), not by catalog ID; stories and
 the bout reel name cards from that printing. `field-test` becomes rule `"main"`.
 *Acceptance:* `tests/field-test.test.mjs` runs a whole seeded run on each printing; an old First Printing run in
