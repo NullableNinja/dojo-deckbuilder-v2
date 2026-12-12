@@ -7,7 +7,8 @@ import { readFileSync } from "node:fs";
 import { BADGE_PATHS, FRAMES, ICON_PATHS, familyOf, frameOf, spineWord } from "../app/card-frame.ts";
 import { faceModel, faceSpeech, keyStatOf, limitOf, zoneWordOf } from "../app/card-face-model.ts";
 import { phraseStep, summarize } from "../app/card-summary.ts";
-import { NOT_NOW, handWhy, marketWhy, stateSpeech, whyChip, whySentence } from "../app/why-chip.ts";
+import { NOT_NOW, handReasons, marketWhy, stateSpeech, whyChip, whySentence } from "../app/why-chip.ts";
+import { WHY_NOT_KINDS } from "../engine/why-not.mjs";
 import { CARD_FACES, CARD_PRINTS, faceIdOf, faceRequirement, faceUnlocked, migrateFaceRecord, parseFaceRecord, printOf, wornFace } from "../app/card-style-rules.ts";
 import { recordSpec } from "../app/save-manifest.ts";
 import { softBreak } from "../app/card-name-breaks.ts";
@@ -157,27 +158,40 @@ test("a forged card's one-line effect comes from its own effects, not a catalog 
 // ---------- Why-chips ----------
 
 test("why-chips are a fixed vocabulary of at most two words of at most eight letters", () => {
-  const reasons = [{ kind: "their-turn" }, { kind: "zone", incoming: "High" }, { kind: "zone", incoming: "Mid" }, { kind: "zone", incoming: "Low" }, { kind: "initiate" }, { kind: "focus" }, { kind: "used" }, { kind: "answer-first" }, NOT_NOW];
+  const windows = ["Initiate", "Yell", "Ascend", "Defense"].map((window) => ({ kind: "timing", window }));
+  const zones = ["High", "Mid", "Low"].map((incoming) => ({ kind: "zone", incoming }));
+  const reasons = [...WHY_NOT_KINDS.filter((kind) => !["zone", "timing"].includes(kind)).map((kind) => ({ kind })), ...zones, ...windows];
   const chips = reasons.map(whyChip);
-  assert.deepEqual(chips, ["THEIR TURN", "NOT HIGH", "NOT MID", "NOT LOW", "INITIATE", "NEEDS FOCUS", "USED", "ANSWER FIRST", "NOT NOW"]);
+  assert.deepEqual(chips.slice(-7), ["NOT HIGH", "NOT MID", "NOT LOW", "IN INITIATE", "IN YELL", "IN ASCEND", "ON DEFENSE"]);
+  assert.equal(new Set(chips).size, chips.length, "every reason has its own words");
   for (const chip of chips) {
     const words = chip.split(" ");
     assert.ok(words.length <= 2 && words.every((word) => word.length <= 8), chip);
   }
 });
 
+test("every reason the engine can give has words in content/why-chips.json", () => {
+  const words = JSON.parse(read("content/why-chips.json"));
+  for (const kind of WHY_NOT_KINDS.filter((kind) => kind !== "timing")) assert.ok(words.reasons[kind]?.chip && words.reasons[kind]?.sentence, kind);
+  for (const window of ["Initiate", "Yell", "Ascend", "Defense"]) assert.ok(words.timing[window]?.chip && words.timing[window]?.sentence, window);
+});
+
 test("the lifted card says why as a sentence, in the card's own words", () => {
   assert.equal(whySentence({ kind: "zone", incoming: "High" }, { designType: "Defense", zone: "Low" }), "Can't play: the incoming strike is High, and this Defense covers Low.");
+  assert.equal(whySentence({ kind: "zone", incoming: "High" }, { zone: "Low" }), "Can't play: the incoming strike is High, and this card covers Low.", "a raster card has no design type");
+  assert.equal(whySentence({ kind: "timing", window: "Yell" }, { designType: "Attack" }), "Can't play now: play it in your Yell.");
   assert.equal(whySentence(NOT_NOW, { designType: "Kata" }), "Can't play this right now.");
   assert.equal(stateSpeech({ playable: false, why: NOT_NOW }), "Not playable now.");
   assert.equal(stateSpeech({ playable: false, why: { kind: "their-turn" } }), "Not playable now: their turn.");
 });
 
-test("the mat's own facts pick the reason; anything that needs the rules says NOT NOW", () => {
-  assert.deepEqual(handWhy({ yourTurn: false, answering: false, openChoice: false }), { kind: "their-turn" });
-  assert.deepEqual(handWhy({ yourTurn: true, answering: false, openChoice: true }), { kind: "answer-first" });
-  assert.deepEqual(handWhy({ yourTurn: false, answering: true, openChoice: false }), NOT_NOW, "a Defense window is not their turn for the hand");
-  assert.deepEqual(handWhy({ yourTurn: true, answering: false, openChoice: false }), NOT_NOW);
+test("the hand reads its reasons from the engine; a card the engine has no reason for says NOT NOW", () => {
+  const card = { instanceId: "a" };
+  const game = { winner: null, status: "active", pendingChoice: null, activePlayer: 1, phase: "Yell", players: [{ id: 0, hand: [card] }, { id: 1, hand: [] }] };
+  const why = handReasons(game, 0);
+  assert.deepEqual(why("a"), { kind: "their-turn" });
+  assert.deepEqual(why("missing"), NOT_NOW);
+  assert.deepEqual(why(undefined), NOT_NOW);
   assert.deepEqual(marketWhy(5, 3), { kind: "focus" });
   assert.deepEqual(marketWhy(3, 5), NOT_NOW);
 });

@@ -1,59 +1,7 @@
-/* Home's lower half on a phone (app/home-folder.tsx): the Dojo Record as one stamped line, then one small folder of
+/* Home's lower half on a phone (app/home-folder.tsx): the career stamp (app/career-stamp.css), then one small folder of
    Bulletin · Card of the day · Forge Five on the shell's quiet page tabs. Light and dark come from the same tokens. */
 @layer components {
-  .home-record-stamp {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto auto;
-    align-items: center;
-    gap: 10px;
-    width: calc(100% - 28px);
-    max-width: 650px;
-    min-height: 56px;
-    margin: 12px auto 0;
-    padding: 7px 12px 7px 8px;
-    color: var(--pf-ink);
-    background: var(--pf-surface-raised);
-    border: 1.5px solid var(--pf-line-strong);
-    border-radius: var(--pf-radius-small);
-    box-shadow: 3px 4px 0 var(--pf-shadow-ink-color);
-    text-decoration: none;
-  }
-
-  .home-record-stamp:hover { border-color: var(--pf-action); }
-  .home-record-stamp:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
-
-  /* The level as a brass seal: certification, never an action. */
-  .home-record-seal {
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    border: 2px solid var(--pf-brass);
-    border-radius: 50%;
-    color: var(--pf-ink);
-    background: var(--pf-brass-soft);
-    box-shadow: inset 0 0 0 2px var(--pf-surface-raised);
-    font: 400 19px/1 var(--pf-display);
-  }
-
-  .home-record-words { display: grid; gap: 2px; min-width: 0; }
-  .home-record-words b { font: 700 13px/1.15 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; overflow-wrap: anywhere; }
-  .home-record-words span { color: var(--pf-ink-soft); font: 600 13px/1.25 var(--pf-sans); }
-
-  /* Tickets waiting ride on the same line as a small red ticket tab (an event to act on, so ember). */
-  .home-record-tickets b {
-    display: inline-grid;
-    place-items: center;
-    min-width: 36px;
-    padding: 4px 6px;
-    color: var(--pf-on-action);
-    background: var(--pf-action);
-    border-radius: 3px;
-    clip-path: polygon(0 0, 100% 0, 100% 35%, 92% 50%, 100% 65%, 100% 100%, 0 100%, 0 65%, 8% 50%, 0 35%);
-    font: 400 15px/1 var(--pf-display);
-  }
-
-  .home-record-go { color: var(--pf-action-text); font: 400 22px/1 var(--pf-display); }
+  .home-record { display: grid; gap: 8px; width: calc(100% - 28px); max-width: 650px; margin: 12px auto 0; }
 
   .home-folder { width: calc(100% - 28px); max-width: 650px; margin-block: 4px 8px; }
 

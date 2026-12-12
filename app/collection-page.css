@@ -161,5 +161,18 @@
     .unlock-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 132px; overflow-x: auto; overscroll-behavior-x: contain; padding-bottom: 8px; }
     .kit-requisition-options { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(240px, 80vw); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; padding-bottom: 8px; }
     .kit-requisition-options > li { scroll-snap-align: start; }
+    /* The series picker and the binder page's first eight cards are sideways strips; the whole page opens in a sheet. */
+    .series-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(200px, 66vw); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; padding-bottom: 6px; }
+    .series-grid > * { scroll-snap-align: start; }
+    .series-binder-grid.is-preview { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 128px; overflow-x: auto; overscroll-behavior-x: contain; padding-bottom: 6px; }
   }
+}
+
+/* Phones: each Wardrobe slot is one sideways row of items (a radio group that scrolls on its own, data-pager-ignore),
+   so the tab never grows with what you earn. Outside the layers, like app/cosmetics.css and app/board-token.css. */
+@media (max-width: 520px) {
+  .collection-folder .wardrobe-row ul,
+  .collection-folder .wardrobe-row[data-slot] ul { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 128px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; padding-bottom: 6px; }
+  .collection-folder .wardrobe-row li { scroll-snap-align: start; }
+  .collection-folder .wardrobe > header p { font-size: 14px; line-height: 1.45; }
 }
