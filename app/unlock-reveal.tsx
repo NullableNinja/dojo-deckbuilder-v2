@@ -2,7 +2,6 @@
 // line item. The silhouette waits under a spotlight, shakes, the paper mask tears away, the name is stamped and
 // confetti falls. One unlock at a time; Next moves on. With reduced motion it shows the revealed state at once.
 import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
 import { artistUrl, fighterIllustrationUrl } from "./card-art";
 import { clashCardByCatalogId } from "./clash-engine.ts";
 import { cardMotionDisabled } from "./card-motion";
@@ -11,6 +10,7 @@ import cardPlaceholderUrl from "./assets/art/card-placeholder-v2.webp";
 import { playFoley } from "./paper-foley";
 import "./unlock-reveal.css";
 import { useShellHold } from "./shell-busy-hooks";
+import { LAYER, TopLayer } from "./top-layer";
 
 export type Unlock = { catalogId: string; kind: "fighter" | "boss" };
 
@@ -53,7 +53,7 @@ export function UnlockReveal({ unlocks, level, motion, onDone }: { unlocks: Unlo
   const powers = unlock.kind === "fighter" ? fighterPowers(card.rulesText) : [];
   const last = index >= unlocks.length - 1;
   const advance = () => (stage !== "reveal" ? setStage("reveal") : last ? onDone() : setIndex(index + 1));
-  return createPortal(<div className={`unlock-reveal is-${stage}${still ? " is-still" : ""}`} role="dialog" aria-modal="true" aria-labelledby="unlock-reveal-title" onClick={(event) => { if (event.target === event.currentTarget) advance(); }}>
+  return <TopLayer rank={LAYER.unlock}><div className={`unlock-reveal is-${stage}${still ? " is-still" : ""}`} role="dialog" aria-modal="true" aria-labelledby="unlock-reveal-title" onClick={(event) => { if (event.target === event.currentTarget) advance(); }}>
     <div className="unlock-reveal__rays" aria-hidden="true" />
     {stage === "reveal" && !still && <div className="unlock-reveal__confetti" aria-hidden="true">{Array.from({ length: 48 }, (_, bit) => <i key={`${index}-${bit}`} style={{ "--x": `${(bit * 37) % 100}%`, "--d": `${(bit % 12) * 0.07}s`, "--r": `${(bit * 47) % 360}deg`, "--c": bit % 4 } as React.CSSProperties} />)}</div>}
     <section className="unlock-reveal__stage">
@@ -71,5 +71,5 @@ export function UnlockReveal({ unlocks, level, motion, onDone }: { unlocks: Unlo
       </div>}
       <button type="button" ref={buttonRef} className="button primary unlock-reveal__next" onClick={advance}>{stage !== "reveal" ? "Reveal now" : last ? (unlock.kind === "fighter" ? "Welcome to the dojo" : "File it") : "Next unlock"} <span aria-hidden="true">→</span></button>
     </section>
-  </div>, document.body);
+  </div></TopLayer>;
 }

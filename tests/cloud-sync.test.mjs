@@ -3,6 +3,7 @@
 // sign-in and storage rules (app/cloud-supabase.ts) with a fake network.
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { crc32, economy, parseStoredRecord } from "../app/career.ts";
 import { CLOUD_SAVE_LIMIT, cloudSaveOf, isCloudSave, mergeSaves, syncOnce } from "../app/cloud-sync.ts";
 import { readCloudConfig, withoutTokenFragment } from "../app/cloud-config.ts";
@@ -295,4 +296,25 @@ test("a revoked session signs the player out instead of retrying", async () => {
   advance(2 * 3600_000);
   assert.equal(await cloud.session(), null);
   assert.equal(storage.has(saveKey("cloud-session-v1")), false);
+});
+
+test("once a visit the account is read fresh: an entitlement set in SQL shows without waiting for the token to refresh", async () => {
+  const fresh = { status: 200, body: { id: USER, app_metadata: { provider: "google", paper_fu_entitlements: ["founder"] }, user_metadata: { picture: "https://lh3.googleusercontent.com/a/me", is_founder: true, paper_fu_entitlements: ["root"] } } };
+  const { cloud, storage, calls } = client({ "/auth/v1/user": () => fresh });
+  storage.set(saveKey("cloud-session-v1"), JSON.stringify({ accessToken: "access", refreshToken: "refresh", expiresAt: 1_000_000 + 3_600_000, userId: USER, email: null, provider: "google" }));
+  const session = await cloud.identity();
+  assert.deepEqual([session.entitlements, session.photo], [["founder"], "https://lh3.googleusercontent.com/a/me"], "app_metadata only; user_metadata grants nothing");
+  assert.equal(calls.at(-1).init.headers.Authorization, "Bearer access");
+  assert.deepEqual(JSON.parse(storage.get(saveKey("cloud-session-v1"))).entitlements, ["founder"], "kept for the next load");
+  const runtime = readFileSync(new URL("../app/cloud-runtime.ts", import.meta.url), "utf8");
+  assert.match(runtime, /const session = identityRead \? await api\.session\(\) : await api\.identity\(\);/);
+});
+
+test("a failed or mismatched account read keeps the session as it was", async () => {
+  for (const answer of [{ status: 500, body: {} }, { status: 200, body: { id: "00000000-0000-0000-0000-00000000beef", app_metadata: { paper_fu_entitlements: ["founder"] } } }]) {
+    const { cloud, storage } = client({ "/auth/v1/user": () => answer });
+    storage.set(saveKey("cloud-session-v1"), JSON.stringify({ accessToken: "access", refreshToken: "refresh", expiresAt: 1_000_000 + 3_600_000, userId: USER, email: null, provider: "google", entitlements: [] }));
+    const session = await cloud.identity();
+    assert.deepEqual(session.entitlements, [], `answer ${answer.status}`);
+  }
 });

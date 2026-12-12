@@ -35,7 +35,7 @@ test("the policy is data: every activity is either in or out, and the shared one
   assert.deepEqual(FORGE_MARKET, { copiesEach: 1, openingRow: 1, maxCards: 5 });
 });
 
-test("walking every activity: excluded ones never get customCards; included ones do unless the switch is off, nothing is starred, or the deal is the Second Printing", () => {
+test("walking every activity: excluded ones never get customCards; included ones do, in either printing, unless the switch is off or nothing is starred", () => {
   for (const activity of ACTIVITIES) {
     const first = withEdition(TABLE, "first-printing");
     const table = withForgeFive(activity, first, THREE);
@@ -45,9 +45,12 @@ test("walking every activity: excluded ones never get customCards; included ones
     assert.match(table.customCards[0].catalogId, /^FORGE-[A-Z0-9]{8}$/);
     assert.equal(withForgeFive(activity, first, { ...THREE, on: false }), first, `${activity}: switch off`);
     assert.equal(withForgeFive(activity, first, { specs: [], on: true }), first, `${activity}: nothing starred`);
+    // Cut-over M7: a Second Printing table deals them too, as effect programs, and needs no status experiment.
     const second = withEdition(TABLE, "second-printing");
-    assert.equal(withForgeFive(activity, second, THREE), second, `${activity}: Second Printing deals sit them out`);
-    assert.equal(forgeFiveSitsOut(activity, second, THREE), "second-printing");
+    const secondTable = withForgeFive(activity, second, THREE);
+    assert.equal(forgeFiveSitsOut(activity, second, THREE), null, activity);
+    assert.equal(secondTable.customCards.length, 3, `${activity}: Second Printing deals take them`);
+    assert.equal("experiments" in secondTable, false);
   }
 });
 
