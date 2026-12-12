@@ -75,7 +75,8 @@
 
 @layer responsive {
   @media (max-width: 700px) {
-    .pack-ceremony-backdrop { padding: 8px; }
+    /* Clear of the notch and home bar in the installed app (mobile audit collection-7). */
+    .pack-ceremony-backdrop { padding: max(8px, env(safe-area-inset-top, 0px)) max(8px, env(safe-area-inset-right, 0px)) max(8px, env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px)); }
     .pack-ceremony { max-height: calc(100dvh - 16px); }
     .pack-ceremony-head { padding: 16px 16px 2px; }
     .pack-ceremony-stage { padding: 12px 12px 14px; gap: 12px; }
@@ -95,6 +96,16 @@
     .pack-card-back small { display: none; }
     .pack-ceremony-actions { padding: 12px 14px 14px; }
     .pack-ceremony-actions > div, .pack-ceremony-actions .button { flex: 1 1 auto; }
+  }
+  /* Phone landscape (collection-6): the sealed bag is sized by the height and its "Tap to tear" sits beside it, so neither
+     runs under the action bar. */
+  @media (orientation: landscape) and (max-height: 500px) {
+    .pack-ceremony-backdrop { padding: 8px max(8px, env(safe-area-inset-right, 0px)) 8px max(8px, env(safe-area-inset-left, 0px)); }
+    .pack-ceremony-head { padding: 10px 16px 0; }
+    .pack-ceremony-stage { min-height: 0; padding-block: 8px; }
+    .pack-bag-button { grid-auto-flow: column; align-items: center; }
+    .pack-bag-button .paper-bag { --bag-w: min(168px, calc((100dvh - 210px) * 5 / 7)); }
+    .pack-ceremony-actions { padding-block: 8px; }
   }
 }
 

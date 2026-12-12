@@ -390,6 +390,21 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
 .pm-desk-finish.is-quiet { color: #fffaf0; background: transparent; border-color: color-mix(in srgb, #fffaf0 55%, transparent); box-shadow: none; }
 .pm-desk :is(button):focus-visible { outline: 3px solid var(--pf-action); outline-offset: 2px; }
 @media (max-width: 360px) { .pm-desk-market { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Phone landscape (mobile audit mat-7, mat-13): the Market fills the left of the screen four cards a row, with the title,
+   Focus, tabs and Finish stacked in a column on the right, so a row of cards and their Buy buttons are in view at once;
+   the mat menu is wider and its actions sit four abreast, so Back to the fight and Leave the mat are on screen. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .pm-desk[open] { grid-template-columns: minmax(0, 1fr) minmax(220px, 30%); grid-template-rows: auto auto minmax(0, 1fr) auto; grid-template-areas: "body head" "body tabs" "body ." "body foot"; }
+  .pm-desk-head { grid-area: head; padding: 8px max(12px, env(safe-area-inset-right)) 8px 12px; }
+  .pm-desk-head h2 { font-size: 20px; }
+  .pm-desk-tabs { grid-area: tabs; grid-auto-flow: row; padding-right: max(12px, env(safe-area-inset-right)); }
+  .pm-desk-body { grid-area: body; padding: 8px 12px 12px max(12px, env(safe-area-inset-left)); }
+  .pm-desk-foot { grid-area: foot; padding-right: max(12px, env(safe-area-inset-right)); }
+  .pm-desk-market { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 8px; padding-top: 8px; }
+  .pm-menu { max-width: min(760px, calc(100vw - 24px)); }
+  .pm-menu-sheet { gap: 10px; padding-block: 12px calc(12px + env(safe-area-inset-bottom)); }
+  .pm-menu-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 /* The menu says so: an icon alone was easy to miss, and it is the only way off the mat. */
 .phone-mat .pm-menu-button { display: inline-flex; align-items: center; gap: 4px; width: auto; padding: 0 10px 0 8px; }
 .phone-mat .pm-menu-button span { font: 800 12px/1 var(--pf-label); letter-spacing: .02em; text-transform: uppercase; }

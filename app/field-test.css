@@ -149,3 +149,10 @@
 }
 /* A heading focused after a step clears the sticky top bar. */
 .field-stage h2 { scroll-margin-top: 84px; }
+
+/* Phone landscape: the shell's two bars already take about 100 of 390px, so the Ladder's pinned bout bar stays pinned but
+   as one row of three buttons, 60px instead of 111px (mobile audit ladder-3, modes-11). */
+@media (max-width: 1099px) and (max-height: 500px) and (orientation: landscape) {
+  .field-page .field-bout-controls { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .field-page .field-bout-controls .field-chain-start { grid-column: auto; }
+}

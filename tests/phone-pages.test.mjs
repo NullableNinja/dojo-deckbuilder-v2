@@ -187,3 +187,19 @@ test("mobile audit batch 7: the phone mat, reference pages and Collection keep r
   assert.match(read("app/forge-builder.tsx"), /window\.scrollTo\(\{ top: 0, behavior: "instant" \}\);/, "the step jump ends before the how-to scrolls (collection-1)");
   assert.match(read("app/card-forge.css"), /html:has\(main\.forge-page \.forge-dock\.is-fixed\) \{ scroll-padding-bottom: 128px; \}/);
 });
+
+test("mobile audit batch 8: phone landscape keeps actions in reach without stacking bars", () => {
+  const LAND = /@media \(max-width: 1099px\) and \(max-height: 500px\) and \(orientation: landscape\)/;
+  const ladder = read("app/field-test.css");
+  assert.match(ladder, LAND);
+  assert.match(ladder, /\.field-page \.field-bout-controls \{ grid-template-columns: repeat\(3, minmax\(0, 1fr\)\); \}/, "one row of bout buttons (ladder-3)");
+  assert.match(read("app/saga.css"), /\.saga-sheet-actions\.is-docked \{ padding-block: 6px calc\(6px \+ env\(safe-area-inset-bottom\)\);/, "a slim Play chapter bar (story-5)");
+  const mat = read("app/phone-mat.css");
+  assert.match(mat, /grid-template-areas: "body head" "body tabs" "body \." "body foot";/, "the Market beside its controls (mat-7)");
+  assert.match(mat, /\.pm-menu-grid \{ grid-template-columns: repeat\(4, minmax\(0, 1fr\)\); \}/, "menu actions four abreast (mat-13)");
+  assert.match(read("app/card-inspector.css"), /\.card-inspector-card-wrap \{ width: min\(100%, calc\(\(100dvh - 130px\) \* \.66\)\); \}/, "the card sized by the height (collection-5)");
+  assert.match(read("app/card-inspector.css"), /top: calc\(9px \+ env\(safe-area-inset-top, 0px\)\)/, "the close button clears the notch (collection-7)");
+  assert.match(read("app/pack-ceremony.css"), /--bag-w: min\(168px, calc\(\(100dvh - 210px\) \* 5 \/ 7\)\)/, "the bag sized by the height (collection-6)");
+  assert.match(read("app/shell.css"), /padding: 12px max\(var\(--pf-shell-gutter\), env\(safe-area-inset-right, 0px\)\) 24px max\(var\(--pf-shell-gutter\), env\(safe-area-inset-left, 0px\)\)/, "the Desk clears the notch (shell-12)");
+  assert.match(read("app/saga-board.tsx"), /frame\.scrollTo\(\{ top: Math\.max\(0, top\), behavior: hopMs \? "smooth" : "auto" \}\);/, "the board window follows the peg (story-3)");
+});
