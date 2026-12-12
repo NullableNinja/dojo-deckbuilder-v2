@@ -367,7 +367,7 @@ export function subscribeToRoute(listener: (route: SiteRoute) => void) {
   };
 }
 
-/** The history-state key an open sheet marks its own entry with (app/use-back-closes.ts); a new page never inherits it. */
+/** The history-state key an open sheet marks its own entry with (app/overlay-history.ts); a new page never inherits it. */
 export const OVERLAY_STATE_KEY = "paperFuOverlay";
 
 const routeState = (transient = false) => {
@@ -402,7 +402,8 @@ const writeRoute = (route: SiteRoute, replace: boolean) => {
     notify();
     return;
   }
-  if (replace) window.history.replaceState(routeState(), "", hash);
+  // A page opened from a sheet takes over the sheet's entry, so no dead entry is left behind it for Back or Forward.
+  if (replace || window.history.state?.[OVERLAY_STATE_KEY]) window.history.replaceState(routeState(), "", hash);
   else window.history.pushState(routeState(), "", hash);
   notify();
 };

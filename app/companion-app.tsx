@@ -49,7 +49,7 @@ import { ShellBar } from "./shell-bar";
 import { ShellTop } from "./shell-top";
 import { CARD_VARIANT } from "./agent-card-model";
 import { badgeAccount } from "./agent-badge";
-import { OFFICE_STAMP, type OfficeAction, type OfficeStep } from "./badge-office";
+import { OFFICE_STAMP, reopenedAction, type OfficeAction, type OfficeStep } from "./badge-office";
 import { OPEN_ID_CARD_EVENT, type OpenIdCardDetail } from "./id-card-events";
 import { TimesheetMeter } from "./timesheet-meter";
 import { cloudEnabled, framedPage } from "./cloud-config";
@@ -465,9 +465,9 @@ export default function CompanionApp() {
   const [officeStep, setOfficeStep] = useState<OfficeStep>("pitch");
   const cardFromReminder = useRef(false);
   const closeUserMenu = useCallback(() => setUserMenuOpen(false), []);
-  const openCard = useCallback((face: "front" | "back", action: OfficeAction = null) => {
+  const openCard = useCallback((face: "front" | "back", action?: OfficeAction) => {
     setCardFace(face);
-    setOfficeAction(action);
+    setOfficeAction((last) => reopenedAction(last, action));
     setUserMenuOpen(true);
   }, []);
   // Where focus goes when the Desk closes: set by closeDesk, taken by the effect below once the Desk has left the page
