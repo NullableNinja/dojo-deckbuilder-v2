@@ -1,14 +1,18 @@
 // The Forge binder on this device, shared by every screen that shows it (the Card Forge, the Play setup's Forge Five
 // row): one cached copy, written through app/forge-binder.ts and announced to the others. Another tab's change is
-// picked up through the storage event.
+// picked up like a cloud merge or a loaded save: the cached copy is dropped and read again.
 import { useSyncExternalStore } from "react";
-import { emptyBinder, readBinderFrom, writeBinderTo, type Binder } from "./forge-binder";
+import { BINDER_KEY, BINDER_V1_KEY, emptyBinder, readBinderFrom, writeBinderTo, type Binder } from "./forge-binder.ts";
+import { saveKey } from "./save-store.ts";
+import { watchRecord } from "./watched-record.ts";
 
 const listeners = new Set<() => void>();
 let cached: Binder | null = null;
 
 const storage = () => { try { return window.localStorage; } catch { return null; } };
 const notify = () => { for (const listener of listeners) listener(); };
+const forget = () => { cached = null; notify(); };
+for (const name of [BINDER_KEY, BINDER_V1_KEY]) watchRecord(saveKey(name), forget);
 
 /** The binder as it stands. */
 export function binderNow(): Binder {
@@ -24,9 +28,7 @@ export function commitBinder(next: Binder): { ok: boolean } {
 
 function subscribe(listener: () => void) {
   listeners.add(listener);
-  const onStorage = (event: StorageEvent) => { if (event.key === null || event.key.includes("paper-fu-forge")) { cached = null; listener(); } };
-  window.addEventListener("storage", onStorage);
-  return () => { listeners.delete(listener); window.removeEventListener("storage", onStorage); };
+  return () => { listeners.delete(listener); };
 }
 
 const serverBinder = emptyBinder();

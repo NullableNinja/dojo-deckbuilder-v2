@@ -121,14 +121,19 @@ function payWin(env, state, kind, how, hpBefore, hpAfter, log) {
   const xp = how === "quick" ? prizes.quickXp : prizes.xp;
   if (xp) gainXp(env, state, xp, log);
   applyEffects(env, state, [{ kind: "receipts", amount: prizes.receipts }], log);
-  if (kind === "elite") enqueue(state, eliteReward(env, state));
+  if (kind === "elite") enqueueReward(state, eliteReward(env, state));
   if (prizes.cards) applyEffects(env, state, [{ kind: "card.add", pool: "market", offer: prizes.cards }], log);
+}
+
+/** Queues a reward choice, unless it has nothing left to offer: an empty choice could never be answered. */
+function enqueueReward(state, reward) {
+  if (reward.options.length) enqueue(state, reward);
 }
 
 /**
  * An elite's reward (framework §3.6, SM2-089): two Desk Items to choose from and one rare perk, drawn on the offers
  * stream. Taking the perk counts as a perk pick (its Mastery tags count); a run with every rare perk taken is offered the
- * Desk Items alone.
+ * Desk Items alone, and one with nothing left to offer gets no reward step at all.
  */
 function eliteReward(env, state) {
   const rng = nextRng(state, "offers");

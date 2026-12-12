@@ -2,10 +2,13 @@
 import { useSyncExternalStore } from "react";
 import { emptyRecord, parseRecord, withResult, type DailyRecord, type DailyResult } from "./daily-bout.ts";
 import { saveStorage } from "./save-store.ts";
+import { watchRecord } from "./watched-record.ts";
 
 const KEY = "dojo-deckbuilder-v2:paper-fu-daily-v1";
 const listeners = new Set<() => void>();
 let cached: DailyRecord | null = null;
+// A cloud merge, a loaded save or another tab may replace the record: read it again, never file over a stale copy.
+watchRecord(KEY, () => { cached = null; for (const listener of listeners) listener(); });
 
 export function readDailyRecord(): DailyRecord {
   if (cached) return cached;
