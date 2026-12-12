@@ -120,8 +120,9 @@ const refinementFor = (card: PrintedCard) => UPGRADE_RULES.cardRefinement.option
 
 /**
  * The printed Market cards a refinement may take (Attacks and Defenses that print the stat it raises). Starter cards,
- * Bad Habits, Locations, bosses and forged cards are never in the Market decks, so they are never offered. First
- * Printing only for now: a Second Printing refinement waits until the Workshop can tell which of its cards run.
+ * Bad Habits, Locations, bosses and forged cards are never in the Market decks, so they are never offered. Read from
+ * the base catalog (app/data/cards.json), which holds no Market card since the First Printing was retired, so nothing
+ * is offered: a Second Printing refinement waits until the Workshop can tell which of its cards run.
  */
 export function refinableCards(): RefinableCard[] {
   return CARDS.flatMap((card) => {

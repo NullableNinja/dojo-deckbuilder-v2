@@ -112,7 +112,7 @@ test("every booster series pays a list of rewards, and a retired booster a caree
     assert.equal(entry.complete, false, `${entry.id} is complete for nobody who never opened it`);
     assert.ok(entry.completionReward?.kind === "unlock-character", `${entry.id} still pays its fighter`);
     const title = entry.rewards.find((reward) => reward.kind === "title");
-    assert.ok(cosmetics.titles.some((item) => item.id === title?.id && item.series === entry.id), `${entry.id}'s title is in the Wardrobe and unlocks with the series`);
+    assert.ok(cosmetics.titles.some((item) => item.id === title?.id && item.series === entry.successor), `${entry.id}'s title is in the Wardrobe and unlocks with the series it became (${entry.successor})`);
   }
 });
 
@@ -163,15 +163,25 @@ test("Gold Stars and titles from a series are derived from completion, so they n
   const done = fileSeries(fresh(), series);
   assert.ok(tallySeries(economy.seriesStatus(done)).complete.has(series));
   assert.equal(economy.mergeCareers(done, done).claimedSeries.filter((id) => id === series).length, 1);
-  // The series titles name the retired First Printing boosters (content/cosmetics.json): a career that completed one
-  // before the switch (its plain IDs opened) keeps the title, with no First Printing card data.
+  // The series titles name the Second Printing series (content/cosmetics.json): a career that completed one earns its
+  // title, and a career that completed the retired First Printing booster it replaced before the switch (its plain IDs
+  // opened) keeps it, with no First Printing card data.
   const retired = options.migration.retiredSeries[0];
+  const title = COSMETICS.title.find((item) => item.series === retired.series);
+  assert.ok(title, `${retired.series} has a series title`);
+  const finisher = fileSeries(fresh(), retired.series);
+  assert.equal(isUnlocked(title, 1, { solved: 0, clean: 0 }, { ledger: 0 }, tallySeries(economy.seriesStatus(finisher))), true, "finishing the series earns its title");
   const veteran = economy.settle({ ...fresh(), opened: [...fresh().opened, ...retired.cards] }).state;
   const tally = tallySeries(economy.seriesStatus(veteran));
   assert.ok(tally.complete.has(retired.id));
-  const title = COSMETICS.title.find((item) => item.series === retired.id);
+  assert.equal(tally.complete.has(retired.series), true, "the retired booster counts as the series it became");
   assert.equal(isUnlocked(title, 1, { solved: 0, clean: 0 }, { ledger: 0 }, tally), true);
   assert.equal(isUnlocked(title, 1, { solved: 0, clean: 0 }, { ledger: 0 }, tallySeries(economy.seriesStatus(fresh()))), false);
+});
+
+test("every series title names a booster series the economy offers", () => {
+  const offered = new Set(economy.boosters.map((pack) => pack.id));
+  for (const item of COSMETICS.title.filter((entry) => entry.series !== undefined)) assert.ok(offered.has(item.series), `${item.id} names ${item.series}`);
 });
 
 test("the collection score adds up from data", () => {

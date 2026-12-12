@@ -19,8 +19,11 @@ const caseFiles = read("case-files.json").caseFiles;
 const incidents = read("incidents.json").incidents;
 const supporting = read("supporting-cast.json").supportingCast;
 const contract = roster.runtimeContract ?? read("runtime-contract.json");
-const cards = JSON.parse(readFileSync("app/data/cards.json", "utf8")).cards;
-const cardById = new Map(cards.map((card) => [card.catalogId, card]));
+// The cards lore may link: the Second Printing's printed cards, each under the name it was first printed with (a
+// reprinted card's earlier name, content/editions/second-printing/reprints.json), as the dossiers have always named them.
+const reprints = JSON.parse(readFileSync("content/editions/second-printing/reprints.json", "utf8")).cards;
+const cards = JSON.parse(readFileSync("content/editions/second-printing/cards.json", "utf8")).cards;
+const cardById = new Map(cards.map((card) => [card.catalogId, { ...card, name: reprints[card.catalogId]?.from ?? card.name }]));
 const names = new Map(roster.fighters.map((fighter) => [fighter.id, fighter.name]));
 const junior = new Set(contract.audiencePolicy?.juniorFighterIds ?? []);
 const delivery = contract.audiencePolicy?.delivery ?? {};

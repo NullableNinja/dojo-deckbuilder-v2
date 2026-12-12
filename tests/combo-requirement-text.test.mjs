@@ -29,7 +29,9 @@ test("every Second Printing Learned Combo the engine deals shows its own require
   assert.ok(differs > 0, "the old registry would have shown other text for some of them");
 });
 
-test("a card without a printing reads its printed requirement, else the registry", () => {
+test("a card without a printing reads its printed requirement, never the registry", () => {
   assert.equal(comboRequirementText({ catalogId: "X", details: { Requirement: "Hit twice" } }), "Hit twice");
   assert.equal(comboRequirementText({ catalogId: "nope" }), "Canonical Combo requirement unavailable.");
+  const [registered] = Object.keys(firstPrintingRegistry);
+  assert.equal(comboRequirementText({ catalogId: registered }), "Canonical Combo requirement unavailable.", "the registry is the engine's, not the station's");
 });

@@ -2,7 +2,7 @@
 // pages, your Clearance Level and its track, the fighters and Bosses still locked, and how Merit is
 // earned (docs/collection-packs-plan.md). Presentation only: every number comes from the career store and the data.
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
-import cardsJson from "./data/cards.json";
+import { BOSS_PROFILE_CARDS, FIGHTER_CARDS } from "./card-index";
 import { artistUrl, fighterIllustrationUrl } from "./card-art";
 import { CareerRing, holdingsText, useCareerSummary } from "./career-ui";
 import { plural, rewardLabel, SURPRISE_LABEL, titleCase } from "./career-labels";
@@ -35,8 +35,9 @@ const COLLECTION_TAB_IDS: CollectionTab[] = ["packs", "supply", "record", "unloc
 const COLLECTION_TAB_LABELS: Record<CollectionTab, string> = { packs: "Packs", supply: "Supply", record: "Record", unlocks: "Unlocks", cards: "Series", wardrobe: "Wardrobe" };
 const BLANK_TABS: PageTab<CollectionTab>[] = COLLECTION_TAB_IDS.map((id) => ({ id, label: COLLECTION_TAB_LABELS[id] }));
 
-type CatalogCard = { catalogId: string; name: string; image?: string };
-const CARDS = new Map((cardsJson as unknown as { cards: CatalogCard[] }).cards.map((card) => [card.catalogId, card]));
+type CatalogCard = { catalogId: string; name: string; image?: string | null };
+/** The roster cards an unlock names: the fighters and the Second Printing's Boss Profiles (pictured by name). */
+const CARDS = new Map<string, CatalogCard>([...FIGHTER_CARDS, ...BOSS_PROFILE_CARDS].map((card) => [card.catalogId, card]));
 const starting = (economy.packs.unlockables as unknown as { characters: { starting: { catalogId: string }[] }; bosses: { starting: { catalogId: string }[] } });
 
 /** `comingSoon`: a fighter whose card is still being written (its ID is reserved on the track). */

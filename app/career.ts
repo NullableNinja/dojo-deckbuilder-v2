@@ -11,7 +11,7 @@
 //   - A corrupt primary is restored from the backup. A record from a newer schema is never overwritten:
 //     the career opens read-only so it can still be exported.
 import packsJson from "../content/packs.json" with { type: "json" };
-import { FIRST_PRINTING_CARDS, SECOND_PRINTING_COLLECTIBLE, SECOND_PRINTING_RUNTIME_CARDS } from "./card-index.ts";
+import { FIGHTER_CARDS, SECOND_PRINTING_COLLECTIBLE, SECOND_PRINTING_RUNTIME_CARDS } from "./card-index.ts";
 import cardStamps from "../content/card-stamps.json" with { type: "json" };
 import { CAREER_SCHEMA, createEconomy, economyCards } from "../engine/collection.mjs";
 import { readTimesheet } from "../engine/timesheet.mjs";
@@ -131,7 +131,7 @@ export type Payroll = {
  */
 export type MatchReceipt = { matchId: string; mode: string; table: string; result: "win" | "loss"; rounds: number; difficulty?: string; promotions: number; opponents: number; bossStage?: string; day: string; at: string; played?: Record<string, number>; event?: string; chapter?: string; finishes?: boolean; finishedBefore?: number; assist?: string; control?: TurnControl; timesheet?: { source: TimesheetSource; unpaid?: boolean } };
 /** `retired`: a First Printing booster no longer opened (migration data), listed for the careers that completed it before the switch. */
-export type SeriesStatus = { id: string; name: string; edition: string; retired?: boolean; unlockLevel: number | null; unlocked: boolean; owned: number; total: number; complete: boolean; rewards: Reward[]; completionReward: Reward | null; foils: number; gilded: boolean; cardsPerPack: number; look: SeriesLook | null };
+export type SeriesStatus = { id: string; name: string; edition: string; retired?: boolean; /** A retired booster's: the series it became. */ successor?: string; unlockLevel: number | null; unlocked: boolean; owned: number; total: number; complete: boolean; rewards: Reward[]; completionReward: Reward | null; foils: number; gilded: boolean; cardsPerPack: number; look: SeriesLook | null };
 /** A series' bag colours (content/editions/second-printing/series.json `look`): a printed object, the same in both themes. */
 export type SeriesLook = { tape: string; ink: string; stamp: string };
 export type Teaser = { when: string; glow: "prismatic" | "brass"; stamp: string };
@@ -237,7 +237,7 @@ export type FieldRunFiling = { runId: string; floorsCleared: number; passed: boo
 // The economy reads no First Printing card but the shared fighters: the collectible cards are the Second Printing's
 // ("SP:" keys), its Boss Profiles come from the cards the browser deals, and the series, the migration's lists and the
 // renamed cards' names are their own files.
-const ECONOMY_CARDS = economyCards(packsJson, { fighters: FIRST_PRINTING_CARDS, printed: SECOND_PRINTING_RUNTIME_CARDS, collectible: SECOND_PRINTING_COLLECTIBLE });
+const ECONOMY_CARDS = economyCards(packsJson, { fighters: FIGHTER_CARDS, printed: SECOND_PRINTING_RUNTIME_CARDS, collectible: SECOND_PRINTING_COLLECTIBLE });
 export const economy = createEconomy(packsJson, ECONOMY_CARDS, cardStamps, { secondPrintingSeries, migration: collectionMigration, reprints }) as Economy;
 export const TICKET = "booster-ticket";
 export const STUB = "ticket-stub";

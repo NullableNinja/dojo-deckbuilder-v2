@@ -268,23 +268,14 @@ test("a commendation costs one Stamp to open, changes for free, and can be retur
   assert.ok(returnSpend(stored, "commendation", fighter, "visit-a").error, "after a reload the spend is permanent");
 });
 
-test("refinement: owned Market Attacks and Defenses only, once per card; starter cards are never offered", () => {
-  const offered = new Set(refinableCards().map((entry) => entry.card.catalogId));
-  for (const entry of data.definition.starterDeck) assert.equal(offered.has(entry.catalogId), false, entry.catalogId);
-  assert.ok(offered.has(ATTACK.catalogId) && offered.has(DEFENSE.catalogId));
+test("refinement offers no card: the base catalog holds no Market card since the First Printing was retired", () => {
+  // Card refinement read the First Printing Market (app/workshop.ts refinableCards); a Second Printing refinement waits
+  // until the Workshop can tell which of its cards run. A stored refinement plays nowhere.
+  assert.deepEqual(refinableCards(), []);
   const state = careerAt(meritFor(12));
-  let workshop = emptyWorkshop();
-  const earned = stampWallet(workshop, state).balance;
-  assert.match(refineCard(workshop, stampWallet(workshop, state), ATTACK.catalogId, () => false, "x", "v").error, /Collect this card/);
-  workshop = refineCard(workshop, stampWallet(workshop, state), ATTACK.catalogId, () => true, "x", "v").workshop;
-  assert.equal(refineCard(workshop, stampWallet(workshop, state), ATTACK.catalogId, () => true, "x", "v").error, "This card is already refined.");
-  assert.equal(stampWallet(workshop, state).balance, earned - 1);
-  workshop = refineCard(workshop, stampWallet(workshop, state), DEFENSE.catalogId, () => true, "y", "v").workshop;
-  assert.deepEqual(workshop.refinements.map((entry) => entry.catalogId), [ATTACK.catalogId, DEFENSE.catalogId]);
-  const picked = carryFirst(workshop, DEFENSE.catalogId).workshop;
-  assert.deepEqual(picked.refinements.map((entry) => entry.catalogId), [DEFENSE.catalogId, ATTACK.catalogId], "the player picks which refined card a match carries");
-  assert.equal(stampWallet(picked, state).balance, earned - 2, "picking is free");
-  assert.deepEqual(playerSeatUpgrades({ commendations: {}, refinements: picked.refinements, upgradesOn: true }, {})[0].refinements.map((entry) => entry.catalogId), [DEFENSE.catalogId]);
+  const workshop = emptyWorkshop();
+  assert.ok(refineCard(workshop, stampWallet(workshop, state), ATTACK.catalogId, () => true, "x", "v").error, "nothing can be refined");
+  assert.deepEqual(playerSeatUpgrades({ commendations: {}, refinements: [{ catalogId: ATTACK.catalogId, option: "power", at: "x" }], upgradesOn: true }, {})?.[0]?.refinements ?? [], []);
 });
 
 test("a stored upgrade without the Stamp spent on it is dropped, never granted", () => {
@@ -345,12 +336,12 @@ test("refined cards share the five Forge slots with the Forge Five, at most one 
   assert.equal(refinementRoom({ customCards: [1, 2, 3, 4], customCardPlacement: "market" }), 1);
   assert.equal(refinementRoom({ customCards: [1, 2, 3, 4, 5], customCardPlacement: "market" }), 0);
   assert.equal(refinementRoom({ customCards: [1, 2, 3, 4, 5], customCardPlacement: "deck" }), 1, "the test bench's deck cards are not in the Market");
-  assert.equal(playerSeatUpgrades(profile, { customCards: [1, 2, 3, 4], customCardPlacement: "market" })[0].refinements.length, 1);
+  assert.equal(playerSeatUpgrades(profile, { customCards: [1, 2, 3, 4], customCardPlacement: "market" })[0].refinements.length, 0, "no card is refinable (the base catalog holds no Market card)");
   const sp = playerSeatUpgrades(profile, { printing: "combat-v3" });
   assert.deepEqual([sp[0].commendations.length, sp[0].refinements.length], [1, 0]);
   const table = withUpgrades("play", {}, profile);
   assert.doesNotThrow(() => game(table), "what the host sends, the engine accepts");
   assert.equal(carriedUpgrades(table, 0, FIGHTERS[0].catalogId).commendation.id, "conditioning");
-  assert.deepEqual(carriedUpgrades(table, 0, FIGHTERS[0].catalogId).refined, [ATTACK.catalogId], "the first refined card, as many as the Market has room for");
+  assert.deepEqual(carriedUpgrades(table, 0, FIGHTERS[0].catalogId).refined, [], "a stored refinement plays nowhere");
   assert.equal(UPGRADE_RULES.material.id, "gold-star");
 });

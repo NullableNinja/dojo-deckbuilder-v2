@@ -309,7 +309,7 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
     }));
     const opened = new Set(state.opened ?? []);
     const closed = retired.map((entry) => ({
-      id: entry.id, name: entry.name, edition: "first-printing", retired: true, ...standing(entry.ids, (id) => opened.has(id)),
+      id: entry.id, name: entry.name, edition: "first-printing", retired: true, successor: entry.successor, ...standing(entry.ids, (id) => opened.has(id)),
       unlockLevel: null, unlocked: false, ...paid(seriesRewards(packById.get(entry.successor))), cardsPerPack, look: null,
     }));
     return [...closed, ...open];
