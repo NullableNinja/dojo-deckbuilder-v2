@@ -48,7 +48,8 @@ import { homeHero, type HomeHero } from "./home-hero";
 import { usePersonnel } from "./personnel";
 import { storyModeStatus } from "./story-mode-status";
 import { BulletinBoard } from "./bulletin-board";
-import { applyCosmetics, equipped } from "./cosmetics";
+import { applyCosmetics, COSMETICS, equipped, useEquipped, worn } from "./cosmetics";
+import { useEntitlements } from "./use-entitlements";
 import "./cosmetics.css";
 import { launchOrientation, orientationStatus, skipOrientation } from "./orientation-launch";
 import { CareerBand, useCareerSummary } from "./career-ui";
@@ -702,8 +703,13 @@ export default function CompanionApp() {
   const [avatar, setAvatar] = useState<AvatarKey>(initialAvatar);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const careerSummary = useCareerSummary();
-  // Worn cosmetics (card back, mat frame) follow the Clearance Level as it changes.
-  useEffect(() => { applyCosmetics(equipped(), careerSummary?.position ?? 1); }, [careerSummary?.position]);
+  // Worn cosmetics (card back, mat frame) follow the Clearance Level as it changes, and the account's entitlements
+  // (the Founder's frame) as the sign-in session arrives or leaves.
+  const held = useEntitlements();
+  const equippedNow = useEquipped();
+  useEffect(() => { applyCosmetics(equipped(), careerSummary?.position ?? 1); }, [careerSummary?.position, held]);
+  const wornNow = worn(equippedNow, careerSummary?.position ?? 1);
+  const wornTitle = wornNow.title === "title:none" ? null : COSMETICS.title.find((entry) => entry.id === wornNow.title)?.name ?? null;
   const [scrollProgress, setScrollProgress] = useState(0);
   const [toasts, setToasts] = useState<PaperToast[]>([]);
   const userMenuButtonRef = useRef<HTMLButtonElement>(null);
@@ -940,7 +946,7 @@ export default function CompanionApp() {
   return <ToastContext.Provider value={pushToast}><div className={`site-frame${shellMatch ? " site-frame--match" : ""}`}>
     <ShellTop route={route} match={shellMatch} deskOpen={deskOpen} brand={<BrandMark />} onNavigate={goRoute} onDesk={toggleDesk} onSearch={openDeskSearch}
       badge={<div className="agent-badge-wrap"><AgentBadge ref={userMenuButtonRef} name={agent.displayName} avatarSrc={AVATAR_IMAGES[avatar]} level={careerSummary?.level ?? null} ticketsWaiting={ticketsWaiting} open={userMenuOpen} controls="agent-card" onToggle={() => (userMenuOpen ? closeCard() : openCard("front"))} />
-        <AgentCard open={userMenuOpen} variant={CARD_VARIANT} agent={agent} avatarSrc={AVATAR_IMAGES[avatar]} summary={careerSummary} career={careerNow.state ?? null} packsOpen={packsLockedAt() === null}
+        <AgentCard title={wornTitle} founderTitle={wornNow.title === "title:founder"} founderFrame={wornNow.matFrame === "mat-frame:founder"} open={userMenuOpen} variant={CARD_VARIANT} agent={agent} avatarSrc={AVATAR_IMAGES[avatar]} summary={careerSummary} career={careerNow.state ?? null} packsOpen={packsLockedAt() === null}
           account={cardAccount} cloudState={cloud.state} lastSynced={cloud.lastSynced ? new Date(cloud.lastSynced).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }) : null}
           themeChoice={themeChoice} onThemeChoice={chooseTheme} onClose={closeCard}
           onSettings={() => goTo("settings")} onPacks={() => goTo("collection")} onSaves={() => goTo("save")}
