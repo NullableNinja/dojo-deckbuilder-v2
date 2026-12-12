@@ -64,12 +64,13 @@ function playOut(session) {
 
 // ---- 3a: the engine's modes, one factory, the generated readiness ------------------------------
 
-test("the Second Printing engine plays Quick Duel and Boss fights, one factory builds each, and any other mode is refused", () => {
-  assert.deepEqual([...SECOND_PRINTING_ENGINE_MODES], ["quick-duel", "dojo-drama"]);
+test("the Second Printing engine plays Quick Duel, Boss fights, Tag Team and Free-for-All, one factory builds each, and any other mode is refused", () => {
+  assert.deepEqual([...SECOND_PRINTING_ENGINE_MODES], ["quick-duel", "dojo-drama", "tag-team", "standard-clash"]);
   assert.equal(createSecondPrintingModeGame(completed, { seed: 3 }).constructor, SecondPrintingGame);
   assert.equal(createSecondPrintingModeGame(completed, { seed: 3, mode: "quick-duel" }).constructor, SecondPrintingGame);
   assert.ok(createSecondPrintingModeGame(completed, { seed: 3, mode: "dojo-drama", players: 1 }) instanceof SecondPrintingBossGame);
-  for (const mode of ["tag-team", "standard-clash"]) assert.throws(() => createSecondPrintingModeGame(completed, { seed: 3, mode }), /does not play/);
+  for (const mode of ["tag-team", "standard-clash"]) assert.equal(createSecondPrintingModeGame(completed, { seed: 3, mode, players: 3 }).constructor, SecondPrintingGame, mode);
+  for (const mode of ["boss-blitz", "dojo-war"]) assert.throws(() => createSecondPrintingModeGame(completed, { seed: 3, mode }), /does not play/);
 });
 
 test("the runtime pack carries the Boss pieces that run, and modes.json is the readiness of exactly that pack", () => {
@@ -128,7 +129,8 @@ test("Boss pieces in the runtime pack never reach a Quick Duel's Market", () => 
 
 test("a saved setup replays on the engine that played it: the engine's modes decide, not the policy", () => {
   for (const mode of SECOND_PRINTING_ENGINE_MODES) assert.equal(playsSecondPrintingPack({ mode, table: SP_TABLE }), true, mode);
-  for (const mode of ["tag-team", "standard-clash"]) assert.equal(playsSecondPrintingPack({ mode, table: SP_TABLE }), false, mode);
+  assert.equal(playsSecondPrintingPack({ mode: "boss-blitz", table: SP_TABLE }), false, "a mode the engine does not list");
+  assert.equal(playsSecondPrintingPack({ mode: "quick-duel", variant: "arena", table: SP_TABLE }), false, "the Test Arena");
   assert.equal(playsSecondPrintingPack({ mode: "dojo-drama", table: withEdition(SP_TABLE, "first-printing") }), false);
   assert.equal(editionOf({ mode: "dojo-drama", table: SP_TABLE }), "second-printing");
 });
@@ -156,7 +158,7 @@ test("once the ladder runs, Boss Blitz, Story Mode and the Case Files follow the
   }
   assert.equal(runEdition(newcomer, ready(ON)), "second-printing");
   assert.equal(editionForMode("second-printing", "dojo-drama", ready(ON)), "second-printing");
-  assert.equal(editionForMode("second-printing", "tag-team", ready(ON)), "first-printing", "a mode the engine does not play still falls back");
+  assert.equal(editionForMode("second-printing", "dojo-war", ready(ON)), "first-printing", "a mode the engine does not play still falls back");
   const unlisted = { ...ready(ON), secondPrintingModes: ["quick-duel"] };
   assert.equal(editionFor("case", newcomer, unlisted, "dojo-drama"), "first-printing", "the policy still decides what new matches deal");
 });

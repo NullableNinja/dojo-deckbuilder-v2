@@ -8,10 +8,17 @@
 // remaining card at once. Reduced motion (the system, the site setting or the caller's `still`): no drop, tear, deal,
 // glow animation, shimmer or confetti; the bag is still a button, the cards arrive face down at once and flips are
 // instant. A loan (the Care Package) is opened for one bout and filed nowhere; the Card of the Day is one card.
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+//
+// A face-up card is read, not flipped again: a tap (or Enter/Space) opens the Dossier for it (app/pack-card-dossier.tsx,
+// the Card Library's inspector), in the printing it was pulled in and as a foil when it came foil, paging through the
+// cards that are up. Closing it (Escape, the close button, the scrim) leaves the reveal exactly as it was and puts focus
+// back on the card that was read; while it is open the ceremony's own Escape and focus trap stand aside.
+import { Suspense, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import type { RevealPlan, Teaser } from "./career";
 import type { UnlockSource } from "./collection";
+import { lazyWithRetry } from "./lazy-with-retry";
+import { closeReading, readingNeighbours, readTarget, tapRevealCard } from "./pack-reading";
 import type { SeriesCompletion } from "./pack-reveal";
 import { prefersReducedMotion } from "./paper-toast-context";
 import type { CardEntry } from "./search";
@@ -22,6 +29,8 @@ import { holdCelebrations, markCelebrated } from "./series-celebration";
 import { completionAnnouncement, SeriesCertificates } from "./series-certificates";
 import "./foil.css";
 import "./pack-ceremony.css";
+
+const PackCardDossier = lazyWithRetry(() => import("./pack-card-dossier"));
 
 type PackCeremonyProps = {
   source: UnlockSource;
@@ -50,6 +59,8 @@ type PackCeremonyProps = {
   completion?: SeriesCompletion | null;
   /** "Iron Wall 30 / 42" for the summary line. */
   progress?: { owned: number; total: number };
+  /** The collection key a card is read by in the Dossier (`SP:<id>` for a Second Printing card); its catalogId by default. */
+  cardKeyOf?: (card: CardEntry) => string;
 };
 
 type Phase = "sealed" | "dealt" | "summary";
@@ -71,7 +82,9 @@ function eyebrowFor({ mode, daily, packNumber }: Pick<PackCeremonyProps, "mode" 
   return mode === "career" ? `Pack ${packNumber} · already filed` : `Preview only · pack ${packNumber}`;
 }
 
-export function PackCeremony({ source, cards, packNumber, remaining, mode, tickets = 0, imageUrlFor, faceFor, onKeepGoing, onDone, daily = false, foils = [], still = false, plan, completion = null, progress }: PackCeremonyProps) {
+const catalogKey = (card: CardEntry) => card.catalogId;
+
+export function PackCeremony({ source, cards, packNumber, remaining, mode, tickets = 0, imageUrlFor, faceFor, onKeepGoing, onDone, daily = false, foils = [], still = false, plan, completion = null, progress, cardKeyOf = catalogKey }: PackCeremonyProps) {
   const career = mode === "career";
   const loan = mode === "loan";
   const canKeepGoing = !daily && !loan && remaining > 0 && (!career || tickets > 0);
@@ -85,12 +98,17 @@ export function PackCeremony({ source, cards, packNumber, remaining, mode, ticke
   const [flipped, setFlipped] = useState<ReadonlySet<number>>(() => new Set());
   const [turning, setTurning] = useState<ReadonlySet<number>>(() => new Set());
   const [spotlight, setSpotlight] = useState<number | null>(null);
+  // The face-up card open in the Dossier. A ref too, so the ceremony's key handler (bound once) can stand aside.
+  const [reading, setReading] = useState<number | null>(null);
+  const readingRef = useRef<number | null>(null);
+  readingRef.current = reading;
   const timers = useRef<number[]>([]);
   // Flips overlap (a quick tapper never has a tap swallowed), so the cards started and turned live in refs, not in a
   // closure that a later timer would read stale.
   const started = useRef<Set<number>>(new Set());
   const turned = useRef<Set<number>>(new Set());
   const finished = useRef(false);
+  const summaryWaiting = useRef(false);
   const faceDown = slots.map((_, index) => index).filter((index) => !flipped.has(index));
 
   // While the pack opening is on screen the page-wide celebration waits. A completion counts as celebrated only once
@@ -106,6 +124,7 @@ export function PackCeremony({ source, cards, packNumber, remaining, mode, ticke
     const overflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKeyDown = (event: KeyboardEvent) => {
+      if (readingRef.current !== null) return; // the Dossier is open: its Escape closes it, its trap holds focus
       if (event.key === "Escape") { event.preventDefault(); onDoneRef.current(); return; }
       if (event.key !== "Tab") return;
       const controls = Array.from(dialogRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? []);
@@ -127,8 +146,8 @@ export function PackCeremony({ source, cards, packNumber, remaining, mode, ticke
 
   // Each new pack arrives sealed, with focus on the bag so Enter tears it.
   useEffect(() => {
-    setPhase("sealed"); setFlipped(new Set()); setTurning(new Set()); setSpotlight(null);
-    started.current = new Set(); turned.current = new Set(); finished.current = false;
+    setPhase("sealed"); setFlipped(new Set()); setTurning(new Set()); setSpotlight(null); setReading(null);
+    started.current = new Set(); turned.current = new Set(); finished.current = false; summaryWaiting.current = false;
     focusSoon(".pack-bag-button");
   }, [packNumber]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -136,8 +155,11 @@ export function PackCeremony({ source, cards, packNumber, remaining, mode, ticke
     if (reduced || delay <= 0) { run(); return; }
     timers.current.push(window.setTimeout(run, delay));
   }
+  /** Focus a control of the ceremony on the next frame, unless a card is being read then (the Dossier keeps focus). */
   function focusSoon(selector: string) {
-    window.requestAnimationFrame(() => dialogRef.current?.querySelector<HTMLElement>(selector)?.focus({ preventScroll: true }));
+    window.requestAnimationFrame(() => {
+      if (readingRef.current === null) dialogRef.current?.querySelector<HTMLElement>(selector)?.focus({ preventScroll: true });
+    });
   }
 
   const tear = () => {
@@ -148,13 +170,19 @@ export function PackCeremony({ source, cards, packNumber, remaining, mode, ticke
     focusSoon(".pack-card-button");
   };
 
+  const showSummary = () => {
+    setPhase("summary");
+    if (completion) playFoley("fanfare", 1, reduced ? 0 : 300);
+    focusSoon(".pack-ceremony-actions .button.primary");
+  };
+  // The last beat waits while a card is being read (a quick second tap on the last card): it plays, once, when the
+  // Dossier closes, never under it.
   const finish = () => {
     if (finished.current || turned.current.size < slots.length) return;
     finished.current = true;
     later(450, () => {
-      setPhase("summary");
-      if (completion) playFoley("fanfare", 1, reduced ? 0 : 300);
-      focusSoon(".pack-ceremony-actions .button.primary");
+      if (readingRef.current !== null) summaryWaiting.current = true;
+      else showSummary();
     });
   };
 
@@ -178,6 +206,21 @@ export function PackCeremony({ source, cards, packNumber, remaining, mode, ticke
     });
   };
 
+  /** A tap on a card: a face-down card flips, a face-up card opens in the Dossier. */
+  const tapCard = (index: number) => {
+    const { tap } = tapRevealCard({ faceUp: turned.current, reading }, index);
+    if (tap.kind === "read") setReading(index); else flip(index);
+  };
+
+  /** Close the Dossier: the reveal is as it was, and focus goes back to the card that was read. */
+  const stopReading = () => {
+    const { focus } = closeReading({ faceUp: turned.current, reading });
+    setReading(null);
+    readingRef.current = null;
+    if (summaryWaiting.current) { summaryWaiting.current = false; showSummary(); return; }
+    if (focus !== null) focusSoon(`.pack-card-button[data-index="${focus}"]`);
+  };
+
   const revealAll = () => {
     timers.current.forEach((timer) => window.clearTimeout(timer));
     timers.current.length = 0;
@@ -190,7 +233,7 @@ export function PackCeremony({ source, cards, packNumber, remaining, mode, ticke
   const shown = spotlight !== null ? slots[spotlight] : null;
   const face = (card: CardEntry) => faceFor?.(card) ? <span className="pack-card-front pack-card-face">{faceFor(card)}</span> : <img className="pack-card-front" src={imageUrlFor(card)} alt="" decoding="async" />;
   const cardLabel = (slot: Slot, index: number) => flipped.has(index)
-    ? `${slot.card.name}.${career && !daily ? " New." : ""}${slot.foil ? " Foil." : ""} Show it large.`
+    ? `Read ${slot.card.name}.${career && !daily ? " New." : ""}${slot.foil ? " Foil." : ""}`
     : `Card ${index + 1} of ${slots.length}, face down${slot.teaser ? ", something good" : ""}. Flip it.`;
   const summaryLine = loan ? "Shuffled into your deck for this bout. Gone when it ends."
     : daily ? "Yours to keep. It is in your collection now."
@@ -199,7 +242,10 @@ export function PackCeremony({ source, cards, packNumber, remaining, mode, ticke
   const announcement = phase === "sealed" ? `${source.name}: a sealed pack. Tear it open to deal the cards face down.`
     : phase === "dealt" ? (turnedNames.length ? `${turnedNames.join(", ")}.` : `${slots.length} cards face down.${slots.some((slot) => slot.teaser) ? " Something good is in there." : ""}`)
       : `${summaryLine}.${completion ? ` ${completionAnnouncement(completion.seriesName, completion.rewards)}` : ""}`;
-  const footNote = phase === "summary" ? summaryLine : phase === "dealt" ? `${faceDown.length} face down · tap a card or press Enter` : career && !daily ? "Already filed: leaving early loses nothing" : "";
+  const allUp = phase !== "sealed" && faceDown.length === 0;
+  const read = reading !== null ? slots[reading] : undefined;
+  const neighbours = readingNeighbours({ faceUp: flipped, reading }, slots.length);
+  const footNote = phase === "summary" ? summaryLine : phase === "dealt" ? (allUp ? "" : `${faceDown.length} face down · tap a card or press Enter`) : career && !daily ? "Already filed: leaving early loses nothing" : "";
 
   return createPortal(<div className="pack-ceremony-backdrop" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && onDone()}>
     <div ref={dialogRef} className={`pack-ceremony is-${phase}${daily ? " pack-ceremony--daily" : ""}${reduced ? " is-still" : ""}`} role="dialog" aria-modal="true" aria-labelledby="pack-ceremony-title" aria-describedby="pack-ceremony-reveal">
@@ -217,7 +263,8 @@ export function PackCeremony({ source, cards, packNumber, remaining, mode, ticke
           {!reduced && <div className="pack-burst" aria-hidden="true" />}
           {phase === "summary" && completion && <div className="pack-completion"><SeriesCertificates seriesName={completion.seriesName} rewards={completion.rewards} /></div>}
           {shown && (phase === "dealt" || !completion) && <div className={`pack-spotlight${shown.foil ? " is-foil" : ""}`} aria-hidden="true" key={spotlight}>
-            <span className="pack-spotlight-card">{face(shown.card)}{shown.foil && <span className="foil-sheen pack-card-foil" />}</span>
+            {/* A pointer shortcut to the card in the row below (that button is the keyboard and screen reader route). */}
+            <span className="pack-spotlight-card" onClick={() => spotlight !== null && tapCard(spotlight)}>{face(shown.card)}{shown.foil && <span className="foil-sheen pack-card-foil" />}</span>
             {shown.teaser && <span className={`pack-teaser-stamp is-${shown.teaser.glow}`}>{shown.teaser.stamp}</span>}
           </div>}
           <ol className="pack-row" style={{ ["--count" as string]: slots.length }}>
@@ -225,7 +272,7 @@ export function PackCeremony({ source, cards, packNumber, remaining, mode, ticke
               const up = flipped.has(index);
               const classes = ["pack-card", up ? "is-up" : "is-down", turning.has(index) ? "is-turning" : "", slot.teaser && !up ? `is-teased glow-${slot.teaser.glow}` : "", slot.foil && up ? "is-foil" : "", spotlight === index ? "is-spotlit" : ""].filter(Boolean).join(" ");
               return <li key={slot.card.catalogId} className={classes} style={{ ["--i" as string]: index }}>
-                <button type="button" className="pack-card-button" data-index={index} aria-label={cardLabel(slot, index)} onClick={() => (up ? setSpotlight(index) : flip(index))}>
+                <button type="button" className="pack-card-button" data-index={index} aria-label={cardLabel(slot, index)} onClick={() => tapCard(index)}>
                   <span className="pack-card-inner">
                     <span className="pack-card-back" aria-hidden="true"><b>Paper-Fu</b><small>Department issue</small></span>
                     {up && face(slot.card)}
@@ -238,6 +285,7 @@ export function PackCeremony({ source, cards, packNumber, remaining, mode, ticke
               </li>;
             })}
           </ol>
+          {allUp && <p className="pack-read-hint">Tap a card to read it</p>}
         </>}
       </div>
       <p className="sr-only" id="pack-ceremony-reveal" aria-live="polite">{announcement}</p>
@@ -252,5 +300,14 @@ export function PackCeremony({ source, cards, packNumber, remaining, mode, ticke
       </footer>
     </div>
     {phase === "summary" && completion && !reduced && <PaperConfetti key={packNumber} seed={packNumber + slots.length} count={110} delay={150} gold />}
+    {read && reading !== null && <Suspense fallback={null}><PackCardDossier
+      target={readTarget(cardKeyOf(read.card), read.foil)}
+      from={daily ? "Card of the day." : `Pulled from ${source.name}.`} note={`${eyebrowFor({ mode, daily, packNumber })}.`}
+      positionLabel={`Card ${reading + 1} of ${slots.length}`}
+      previousName={neighbours.previous !== null ? slots[neighbours.previous].card.name : undefined}
+      nextName={neighbours.next !== null ? slots[neighbours.next].card.name : undefined}
+      onPrevious={neighbours.previous !== null ? () => setReading(neighbours.previous) : undefined}
+      onNext={neighbours.next !== null ? () => setReading(neighbours.next) : undefined}
+      onClose={stopReading} still={reduced} /></Suspense>}
   </div>, document.body);
 }

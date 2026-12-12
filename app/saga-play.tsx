@@ -7,12 +7,13 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createChapterRun, describe, replay, step } from "../engine/story/chapter-run.mjs";
 import { SagaBoard, type BoardLight } from "./saga-board";
 import { SagaDice } from "./saga-dice";
-import { BoutSheet, BranchSheet, ChoiceSheet, LevelUpSheet, MenuSheet } from "./saga-sheet";
+import { BoutSheet, BranchSheet, ChoiceSheet, LevelUpSheet, MenuSheet, SpaceSheet } from "./saga-sheet";
+import { spaceInfo } from "../engine/story/spaces.mjs";
 import { SagaStage, type ScenePick } from "./saga-stage";
 import { SagaStrip } from "./saga-strip";
 import { SagaReceipt } from "./saga-receipt";
 import { sagaBackdrop, sagaNames, sagaPlaceName } from "./saga-assets";
-import { ROLL_MS, boutPay, decisionOf, goldStarsOf, levelUpPreviews, logNotes, spaceName, travelOf, travelTimes, type Decision, type LogEntry, type Option, type RunAction, type RunEnv, type RunState } from "./saga-view.ts";
+import { ROLL_MS, boutPay, namedPrizes, decisionOf, goldStarsOf, levelUpPreviews, logNotes, travelOf, travelTimes, type Decision, type LogEntry, type Option, type RunAction, type RunEnv, type RunState } from "./saga-view.ts";
 import { GambleWheel, type WheelDraw } from "./saga-wheel";
 import { quickFileBout, useOddsList } from "./saga-odds";
 import { oddsChange } from "../engine/story/odds.mjs";
@@ -61,7 +62,7 @@ export function SagaChapterPlay({ env, arcId, chapterId, seed, actions: savedAct
   const [anim, setAnim] = useState<Anim>(null);
   const [notes, setNotes] = useState<string[]>([]);
   const [focusKeep, setFocusKeep] = useState<number | null>(null);
-  const [info, setInfo] = useState<string | null>(null);
+  const [peek, setPeek] = useState<string | null>(null);
   const [menu, setMenu] = useState(false);
   const [wheel, setWheel] = useState<WheelDraw | null>(null);
   const [quickBusy, setQuickBusy] = useState(false);
@@ -90,7 +91,6 @@ export function SagaChapterPlay({ env, arcId, chapterId, seed, actions: savedAct
     const drawn = result.log.find((entry) => entry.kind === "gamble");
     if (drawn && Array.isArray(drawn.shares)) setWheel({ label: String(drawn.label), index: Number(drawn.index), shares: drawn.shares as WheelDraw["shares"] });
     setFocusKeep(null);
-    setInfo(null);
     animate(from, result.log);
   };
 
@@ -116,6 +116,7 @@ export function SagaChapterPlay({ env, arcId, chapterId, seed, actions: savedAct
     : !busy && decision.kind === "branch" ? decision.options.map((id) => ({ id, die: "→", stop: "land", focus: false })) : [];
   const dieName = (id: string) => env.pkg.dice.get(id)?.name ?? (id === "d6" ? "Plain die" : id);
   const trayName = (index: number) => dieName(run.state.tray[index]);
+  const wingLabel = (id: string) => { const wing = spaceOf(id)?.wing; return wing ? chapter?.board?.wings?.[wing]?.label ?? wing : null; };
   const curseLabels = described.strip.curses.map((id: string) => env.pkg.curses?.[id]?.label ?? id);
 
   if (decision.kind === "over" && !busy) {
@@ -138,8 +139,8 @@ export function SagaChapterPlay({ env, arcId, chapterId, seed, actions: savedAct
     <SagaStrip chapterLabel={`Ch ${chapterNumber} · ${chapter?.title ?? chapterId}`} strip={{ ...described.strip, curses: curseLabels }} objective={described.objective} gate={described.gate} loan={sagaNames.fighter(run.state.protagonistId)} onMenu={() => setMenu(true)} />
     <div className="saga-board-wrap">
       <SagaBoard env={env} described={described} pegAt={pegAt} hopMs={still ? 0 : ROLL_MS.hop} lights={lights} protagonistId={run.state.protagonistId}
-        onSpace={(id) => { const space = spaceOf(id); if (space) setInfo(`${space.label ?? spaceName(space.kind)}${space.story ? " · story stop" : ""} · ${space.visited ? "landed" : space.passed ? "passed" : "ahead"}`); }} />
-      {(info || notes.length > 0) && <p className="saga-ticker" aria-live="polite">{info ?? notes.join(" · ")}</p>}
+        onSpace={(id) => { if (!busy) setPeek(id); }} />
+      {notes.length > 0 && <p className="saga-ticker" aria-live="polite">{notes.join(" · ")}</p>}
     </div>
     <footer className="saga-dock">
       {(decision.kind === "roll" || decision.kind === "keep") ? <SagaDice decision={decision} pocket={described.strip.pocket} dieName={dieName} trayName={trayName} space={spaceOf} tumbling={Boolean(anim?.tumbling)} busy={busy && !anim?.tumbling} onAct={act} onFocusKeep={setFocusKeep} />
@@ -149,13 +150,14 @@ export function SagaChapterPlay({ env, arcId, chapterId, seed, actions: savedAct
     {sheetsOpen && decision.kind === "levelUp" && <LevelUpWithOdds key={run.actions.length} env={env} state={run.state} decision={decision} onChoose={(option) => act({ type: "choose", option })} />}
     {sheetsOpen && decision.kind === "branch" && <BranchSheet key={run.actions.length} decision={decision} space={spaceOf} onPick={(to) => act({ type: "branch", to })} />}
     {sheetsOpen && decision.kind === "bout" && <BoutSheet key={run.actions.length} decision={decision} scene={boutScene(env, chapterId, decision.bout?.scene)}
-      pay={boutPay(decision.bout, goldStarsOf(chapter))} printing={sagaPrinting()} quickBusy={quickBusy} onQuick={quickFile}
+      pay={boutPay(decision.bout, goldStarsOf(chapter))} prizes={namedPrizes(env, decision.bout?.named, sagaNames)} printing={sagaPrinting()} quickBusy={quickBusy} onQuick={quickFile}
       onResume={boutOnMat ? onResumeBout : undefined}
       onFight={() => onBout(decision.bout, "hand", (result) => act({ type: "boutResult", how: "hand", ...result }))}
       onWatch={() => onBout(decision.bout, "watched", (result) => act({ type: "boutResult", how: "watched", ...result }))} />}
     {sheetsOpen && decision.kind === "scene" && <SagaStage key={run.actions.length} env={env} state={run.state} sceneId={decision.scene} still={still} title={sceneTitle}
       onDone={(picks: ScenePick[]) => act({ type: "sceneDone", picks })} />}
     {wheel && !busy && <GambleWheel draw={wheel} still={still} onDone={() => setWheel(null)} />}
+    {peek && !busy && <SpaceSheet info={spaceInfo(env, run.state, peek)} wingLabel={wingLabel(peek)} onClose={() => setPeek(null)} />}
     {menu && <MenuSheet chapterTitle={chapter?.title ?? chapterId} onResume={() => setMenu(false)} onExit={onExit} />}
   </main>;
 }

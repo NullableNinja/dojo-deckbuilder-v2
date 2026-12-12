@@ -7,7 +7,8 @@ import type { EngineGame } from "./engine-session";
 import type { CardEntry } from "./search";
 import type { UnlockSource } from "./collection";
 import { CARE_PACKAGE_USED, carePackageOf, isCarePackageCard } from "./care-package";
-import { CardPicture } from "./mat-parts";
+import { CardPicture, isDigitalCard } from "./mat-parts";
+import { collectionKey } from "./pack-reading";
 import { PackCeremony } from "./pack-ceremony";
 import "./care-package.css";
 
@@ -69,6 +70,7 @@ export function CarePackageReveal({ game, seat, still, onDone }: { game: EngineG
   const byEntry = new Map(entries.map((entry, index) => [entry.id, cards[index]]));
   return <PackCeremony source={sourceOf(carePackageOf(game, seat), cards)} cards={entries} packNumber={1} remaining={0} mode="loan" still={still} imageUrlFor={() => ""}
     faceFor={(entry) => { const card = byEntry.get(entry.id); return card ? <CardPicture card={card} lazy={false} /> : null; }}
+    cardKeyOf={(entry) => { const card = byEntry.get(entry.id); return collectionKey(entry.catalogId, card && isDigitalCard(card) ? "second-printing" : "first-printing"); }}
     onKeepGoing={onDone} onDone={onDone} />;
 }
 

@@ -9,6 +9,9 @@ import "./printing-banner.css";
 
 const labelsWhere = (test: (activity: ActivityPolicy) => boolean) => Object.values(EDITION_POLICY.activities).filter(test).map((activity) => activity.label);
 const list = (items: string[]) => items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
+const MODE_NAMES: Record<string, string> = { "quick-duel": "Quick Duel", "dojo-drama": "Boss fights", "tag-team": "Tag Team", "standard-clash": "Free-for-All" };
+/** The formats new matches deal in the Second Printing right now, from the policy. */
+const runningModes = () => list(EDITION_POLICY.secondPrintingModes.filter((mode) => secondPrintingRuns(mode)).map((mode) => MODE_NAMES[mode] ?? mode));
 
 /** Why a printing cannot be picked, or what clears it for play. */
 export function printingNote(option: PrintingOption, firstPrintingCleared: boolean): string | null {
@@ -25,7 +28,7 @@ export function sharedTablesNote(): string {
   const shared = labelsWhere((activity) => activity.rule === "main");
   const first = labelsWhere((activity) => activity.rule === "first-printing");
   if (!EDITION_POLICY.secondPrintingPlayable) return EDITION_POLICY.secondPrintingPreview
-    ? `The Second Printing is a preview: pick it and your own matches deal it where its engine runs (Quick Duel today). ${list(shared)} and ${list(first)} stay on the First Printing for now.`
+    ? `The Second Printing is a preview: pick it and your own matches deal it where its engine runs (${runningModes() || "Quick Duel"}). ${list(shared)} and ${list(first)} stay on the First Printing for now.`
     : `The Second Printing is being rewritten, so every match deals the First Printing for now. Your pick applies once it is cleared for play.`;
   return `Your own matches use this printing. ${list(shared)} deal the ${main} to everyone, so all agents play the same table; ${list(first)} use the First Printing.`;
 }
@@ -62,7 +65,6 @@ export function PrintingField({ mode, modeName }: { mode: string; modeName: stri
   </div>;
 }
 
-const MODE_NAMES: Record<string, string> = { "quick-duel": "Quick Duel", "dojo-drama": "Boss fights", "tag-team": "Tag Team", "standard-clash": "Free-for-All" };
 
 /** The small printing badge: "1st" or "2nd". `onCard` pins it to a card tile's corner (the tile's label names the
  * printing, so the badge itself is hidden from screen readers there). */
@@ -78,7 +80,7 @@ export function PrintingBadge({ edition, onCard = false }: { edition: Edition; o
 export function PrintingBanner() {
   const titleId = useId();
   const yours = editionForMode(useMatchEdition("play"), "quick-duel");
-  const modes = list(EDITION_POLICY.secondPrintingModes.filter((mode) => secondPrintingRuns(mode)).map((mode) => MODE_NAMES[mode] ?? mode));
+  const modes = runningModes();
   const playable = EDITION_POLICY.secondPrintingPlayable;
   const second = playable
     ? `The main game: ${modes || "Quick Duel"} deal it.`

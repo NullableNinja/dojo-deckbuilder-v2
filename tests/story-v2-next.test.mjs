@@ -1,0 +1,94 @@
+// Story Mode v2 after M2a (framework §11, M2b and M3): what is left of the M2a ledger rows, phone polish and the
+// connected Saga. Each block names the ledger rows it checks.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { demoEnv } from "./story-fixtures.mjs";
+import { createChapterRun, describe, step, winPreview } from "../engine/story/chapter-run.mjs";
+import { runDeck } from "../engine/story/run-state.mjs";
+import { spaceInfo } from "../engine/story/spaces.mjs";
+import { SPACE_KINDS } from "../engine/story/board.mjs";
+import { deckRows, namedPrizes, spaceRows, starterDeckOf } from "../app/saga-view.ts";
+
+const ENV = demoEnv();
+const names = { fighter: (id) => `fighter:${id}`, card: (id) => `card:${id}` };
+const playableChapters = () => [...ENV.pkg.chapters.values()].filter((chapter) => chapter.board);
+const runOf = (chapter, seed = 7) => {
+  const arc = [...ENV.pkg.arcs.values()].find((entry) => entry.chapters.includes(chapter.id));
+  return createChapterRun(ENV, { arcId: arc.id, chapterId: chapter.id, seed });
+};
+
+// SM2-046, SM2-124: every space opens the same info sheet, with what it does on landing.
+test("every space on every demo board has an info sheet that says what landing there does", () => {
+  const seen = new Set();
+  for (const chapter of playableChapters()) {
+    const state = runOf(chapter);
+    for (const space of describe(ENV, state).spaces) {
+      const info = spaceInfo(ENV, state, space.id);
+      assert.equal(info.kind, space.kind);
+      const rows = spaceRows(info, names);
+      const land = rows.find((row) => row.heading === "Land here");
+      assert.ok(land && land.lines.length > 0 && land.lines.every((line) => line.length > 0), `${chapter.id}/${space.id} (${space.kind}) has no landing line`);
+      assert.ok(rows.some((row) => row.heading === "So far"));
+      seen.add(space.kind);
+    }
+  }
+  for (const kind of SPACE_KINDS) assert.ok(seen.has(kind), `no demo board shows a ${kind} space`);
+});
+
+test("reading a space's info never changes the run", () => {
+  for (const chapter of playableChapters()) {
+    const state = runOf(chapter, 11);
+    const before = JSON.stringify(state);
+    for (const space of describe(ENV, state).spaces) spaceInfo(ENV, state, space.id);
+    assert.equal(JSON.stringify(state), before);
+  }
+});
+
+test("a space's sheet names passing effects, exact landings and the goal from the board's data", () => {
+  let passing = 0, exact = 0, goal = 0, pinned = 0;
+  for (const chapter of playableChapters()) {
+    const state = runOf(chapter);
+    for (const tile of chapter.board.tiles.values()) {
+      const rows = spaceRows(spaceInfo(ENV, state, tile.id), names);
+      const headings = rows.map((row) => row.heading);
+      if ((tile.passing ?? []).length || ["hazard", "witness"].includes(tile.kind)) { passing += 1; assert.ok(headings.includes("Pass by"), `${tile.id} passing`); }
+      if (tile.exact) { exact += 1; assert.ok(headings.includes("Exact landing"), `${tile.id} exact`); }
+      if (tile.objective) { goal += 1; assert.ok(headings.includes("Goal"), `${tile.id} goal`); }
+      if (tile.kind === "bout" && tile.bout?.opponentId) { pinned += 1; assert.match(rows[0].lines.join(" "), new RegExp(`fighter:${tile.bout.opponentId}`)); }
+    }
+  }
+  assert.ok(passing > 0 && exact > 0 && goal > 0 && pinned > 0, `passing ${passing}, exact ${exact}, goal ${goal}, pinned ${pinned}`);
+});
+
+// SM2-127, SM2-165: the bout card names what a win pays and lists both decks.
+const withBout = (state, boutKind) => ({ ...structuredClone(state), queue: [{ kind: "bout", boutKind, tile: null, attempt: 0, opponentId: "DDB-CHR-CORE-006" }, ...state.queue] });
+
+test("the bout card names an elite's prize exactly as a win deals it", () => {
+  for (const seed of [3, 5, 9, 21]) {
+    const state = withBout(runOf(ENV.pkg.chapters.get("parry-1"), seed), "elite");
+    const named = winPreview(ENV, state);
+    const after = step(ENV, state, { type: "boutResult", won: true, hpAfter: state.hp, how: "hand" }).state;
+    const reward = after.queue.find((pending) => pending.source === "eliteReward");
+    assert.deepEqual(named.deskItems, reward.options.filter((option) => option.deskItem).map((option) => option.deskItem));
+    assert.deepEqual(named.perks, reward.options.filter((option) => option.perk).map((option) => option.perk));
+    assert.equal(named.deskItems.length, 2);
+    assert.match(namedPrizes(ENV, named, names), / or .*\(rare perk\)$/);
+  }
+  const fight = withBout(runOf(ENV.pkg.chapters.get("parry-1")), "fight");
+  assert.equal(namedPrizes(ENV, winPreview(ENV, fight), names), null, "a routine fight names no pick");
+});
+
+test("a bout's setup lists both decks: the run's deck and the opponent's starter deck", () => {
+  const start = runOf(ENV.pkg.chapters.get("parry-1"));
+  const state = withBout({ ...start, deck: { added: ["DDB-ATK-CORE-001"], removed: [start.deck.removed[0] ?? "DDB-STA-CORE-001"] } }, "fight");
+  const bout = describe(ENV, state).bout;
+  assert.deepEqual(bout.decks[0], runDeck(ENV, state));
+  assert.deepEqual(bout.decks[1], starterDeckOf(ENV));
+  assert.equal(bout.decks[0].length, starterDeckOf(ENV).length, "one added, one removed");
+  const rows = deckRows(bout.decks[0], ["DDB-ATK-CORE-001"]);
+  assert.equal(rows[0].cardId, "DDB-ATK-CORE-001", "an added card leads");
+  assert.ok(rows[0].added);
+  const theirs = deckRows(bout.decks[1]);
+  assert.ok(theirs.every((row, at) => at === 0 || theirs[at - 1].copies <= row.copies), "the rarest cards first");
+  assert.equal(theirs.reduce((sum, row) => sum + row.copies, 0), bout.decks[1].length);
+});

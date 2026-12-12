@@ -28,11 +28,14 @@ export function createModeGame(data, config = {}) {
  * The Second Printing engine for each mode it plays (engine/second-printing-modes.mjs): the game class, and what still
  * keeps the mode from being dealt on given Second Printing data (empty when it can be). A Boss fight waits for its whole
  * ladder to run (bossReadiness) and for every fight content plans by catalog ID (`bossFights`: Story Mode elites, Case
- * Files) to be dealable (plannedFightReasons); Quick Duel waits for nothing.
+ * Files) to be dealable (plannedFightReasons); Quick Duel, Tag Team and Free-for-All wait for nothing.
  */
 const SECOND_PRINTING_ENGINES = Object.freeze({
   "quick-duel": { Game: SecondPrintingGame, readiness: () => [] },
   "dojo-drama": { Game: SecondPrintingBossGame, readiness: (data, { bossFights = [] }) => [...bossReadiness(data), ...bossFights.flatMap((fight) => plannedFightReasons(data, fight))] },
+  // The plain game seats the mode's players, rosters and teams; nothing beyond Quick Duel's cards is needed.
+  "tag-team": { Game: SecondPrintingGame, readiness: () => [] },
+  "standard-clash": { Game: SecondPrintingGame, readiness: () => [] },
 });
 if (Object.keys(SECOND_PRINTING_ENGINES).join() !== SECOND_PRINTING_ENGINE_MODES.join()) throw new Error("engine/second-printing-modes.mjs and the Second Printing engines disagree");
 
