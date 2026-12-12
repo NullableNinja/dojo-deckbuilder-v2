@@ -7,19 +7,16 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import cardsJson from "./data/cards.json";
 import { artistUrl, facingProps, fighterIllustrationUrl } from "./card-art";
-import { careerStore, economy, matchIdFor, type MatchReceipt, type Payroll } from "./career";
-import { matchReceipt } from "./career-match";
+import { careerStore, economy, matchIdFor, type Payroll } from "./career";
 import { ForgeFiveReceipt, PayrollReceipt } from "./career-payroll";
 import { recordForgeMatch, type ForgeMatchRecord } from "./forge-ledger-record";
 import { useFaceOffBanter } from "./banter-runtime";
 import { fighterShortName, ownedFighters } from "./fighter-roster";
 import { matchTable } from "./match-edition";
-import { EngineSession, type BotPolicy } from "./engine-session";
-import { difficultyPolicy } from "../engine/difficulty.mjs";
 import { boutSetup, canAfford, eliteReward, cardName, chooseIncident, currentStop, endingFor, incidentFor, isFight, rerollOffers, rerollsLeft, flavorFor, floorsCleared, FLOORS, INFIRMARY_HEAL, newRun, offersFor, passStop, readFieldTest, recordBout, references, runForgeFive, STOPS, takeOffer, writeFieldTest, type FieldBest, type FieldRun } from "./field-test";
 import { currentForgeFive } from "./forge-five";
-import { boutStory, type BoutStory, type StoryEvent } from "./field-test-story";
-import { reelBeats, type HpSnapshot, type ReelBeat, type ReelEvent } from "./bout-reel";
+import type { BoutStory } from "./field-test-story";
+import { autoBattle, type Reel } from "./ladder-bout";
 import { BoutReelDialog } from "./bout-reel-dialog";
 import type { ArtCard } from "./card-art";
 import { OFFERS_AUTO, queueLaunch } from "./launch-queue";
@@ -33,6 +30,10 @@ import "./field-test.css";
 import { HeroIntro } from "./hero-intro";
 import { useMediaQuery } from "./use-media-query";
 import { saveStorage } from "./save-store.ts";
+import { TimesheetMeter } from "./timesheet-meter";
+import { useAutoContinue, type AutoContinue } from "./use-auto-continue";
+import { logBeforeReel } from "./auto-continue";
+import { ChainTicker, handFloorNote, liveLine, OrdersLog, OrdersSheet, OrdersTally, StopCard } from "./ladder-orders-ui";
 
 type Card = { catalogId: string; name: string; cardType: string; stats?: Record<string, string> };
 const CARDS = (cardsJson as unknown as { cards: Card[] }).cards;
@@ -44,12 +45,11 @@ const FIGHTERS = CARDS.filter((card) => card.cardType === "Character");
 const TABLE = (run: FieldRun) => matchTable("field-test", { tempo: true, locations: false, balancedMarket: true, houseRules: [] as string[] }, "quick-duel", runForgeFive(run));
 const portrait = (id: string) => { const card = BY_ID.get(id); return card ? fighterIllustrationUrl(card) ?? artistUrl(card) : undefined; };
 const AUTO_TABLE = economy.packs.earnRules.tables.find((table) => table.id === "auto-battle");
-const AUTO_CAP = AUTO_TABLE?.dailyMeritCap ?? 0;
 const AUTO_SHARE = AUTO_TABLE?.meritShare ?? 0;
+const TIMESHEET_DAILY = economy.timesheetRules?.dailyMerit ?? 0;
+const TIMESHEET_CARRY = economy.timesheetRules?.carryDays ?? 0;
 const shortName = fighterShortName;
 
-/** What the bout reel plays back. */
-type Reel = { beats: ReelBeat[]; start: [number, number]; maxHp: [number, number]; ids: [string, string]; place: string };
 const reelFighter = (reel: Reel, side: 0 | 1) => ({ card: BY_ID.get(reel.ids[side]) as unknown as ArtCard, name: shortName(reel.ids[side]), maxHp: reel.maxHp[side] });
 const WATCH_KEY = "dojo-deckbuilder-v2:paper-fu-field-test-watch";
 const readWatch = () => { try { return saveStorage.getItem(WATCH_KEY) !== "off"; } catch { return true; } };
@@ -57,35 +57,6 @@ const writeWatch = (on: boolean) => { try { saveStorage.setItem(WATCH_KEY, on ? 
 
 /** An auto-battled bout, already filed: what happened, the story, and what it paid. */
 type Report = { won: boolean; hpAfter: number; rounds: number; boss: boolean; opponentId: string; story: BoutStory; payroll: Payroll | null; forge: ForgeMatchRecord; outcome: "advanced" | "spare" | "over" | "lost" };
-
-/** Your agent plays its best on auto ("master"); the opponent plays at its floor's difficulty. */
-function seatPolicy(mine: BotPolicy, theirs: BotPolicy): BotPolicy {
-  const seatOf = (game: { pendingChoice?: { playerId: number } | null; activePlayer: number }) => game.pendingChoice ? game.pendingChoice.playerId : game.activePlayer;
-  return {
-    chooseAction: (game, legal) => (seatOf(game as never) === 0 ? mine : theirs).chooseAction(game, legal),
-    chooseChoice: (game, pending) => ((pending as { playerId: number }).playerId === 0 ? mine : theirs).chooseChoice(game, pending),
-  };
-}
-
-/** Play a whole bout on the engine with the computer on both seats, and tell it as a story. */
-function autoBattle(run: FieldRun) {
-  const setup = boutSetup(run);
-  const policy = seatPolicy(difficultyPolicy("master") as BotPolicy, difficultyPolicy(setup.difficulty) as BotPolicy);
-  const session = new EngineSession({ mode: "quick-duel", seed: setup.seed, fighters: [setup.fighterId, setup.opponentId], humanSeats: [], rulesVersion: "field-test", table: TABLE(run), difficulty: setup.difficulty, position: setup.position, event: setup.event }, policy);
-  const game = session.game as unknown as { winner: number | null; reason: string; round: number; players: { hp: number; maxHp: number }[]; events: StoryEvent[] & ReelEvent[] };
-  // HP after every step (a step stops at each visible beat), so the reel can show HP as the bout unfolds.
-  const hpNow = (): [number, number] => [game.players[0].hp, game.players[1].hp];
-  const start = hpNow();
-  const snapshots: HpSnapshot[] = [];
-  for (let guard = 0; guard < 3000 && session.game.winner === null; guard += 1) { session.stepBots(200); snapshots.push({ events: game.events.length, hp: hpNow() }); }
-  const ids: [string, string] = [setup.fighterId, setup.opponentId];
-  // A forged card in the Market is named from the run's Forge Five; every other card from the catalog.
-  const forgedName = new Map((run.forge?.specs ?? []).map((spec) => [spec.catalogId, spec.name]));
-  const nameOf = (catalogId: string) => forgedName.get(catalogId) ?? cardName(catalogId);
-  const story = boutStory({ events: game.events, ids, names: [shortName(ids[0]), shortName(ids[1])], cardName: nameOf, place: FLOORS[currentStop(run)!.floor].name, winner: game.winner, reason: game.reason, seed: setup.seed });
-  const reel: Reel = { beats: reelBeats({ events: game.events, snapshots, start, winner: game.winner, reason: game.reason }), start, maxHp: [game.players[0].maxHp, game.players[1].maxHp], ids, place: FLOORS[currentStop(run)!.floor].name };
-  return { session, setup, won: game.winner === 0, hpAfter: game.players[0].hp, rounds: game.round, story, reel, receipt: matchReceipt(session, { auto: true }) as Omit<MatchReceipt, "day" | "at"> | null };
-}
 
 function Kit({ run }: { run: FieldRun }) {
   const forge = run.forge?.specs.length ? [{ term: "Forge Five", text: `Forge Five on this run: ${run.forge.specs.length} (${run.forge.specs.map((spec) => spec.name).join(", ")}), in every bout's Market` }] : [];
@@ -206,7 +177,7 @@ function BoutReport({ report, fighterId, onContinue }: { report: Report; fighter
 }
 
 /** A finished run: its ending, what it achieved, the fighter's record, and the commendation it filed. */
-function RunReport({ run, best, commendation, onNew }: { run: FieldRun; best: FieldBest; commendation: Payroll | null; onNew: () => void }) {
+function RunReport({ run, best, commendation, onNew, onRunItBack }: { run: FieldRun; best: FieldBest; commendation: Payroll | null; onNew: () => void; onRunItBack: (() => void) | null }) {
   const won = run.status === "won";
   const wins = run.bouts.filter((bout) => bout.won).length;
   const record = best.byFighter[run.fighterId];
@@ -220,10 +191,12 @@ function RunReport({ run, best, commendation, onNew }: { run: FieldRun; best: Fi
       <div><dt>Finds taken</dt><dd>{run.picks.length}</dd></div>
       {record && <div><dt>{shortName(run.fighterId)}'s best</dt><dd>{record.passed ? `Passed ×${record.passed}` : `Floor ${record.bestFloor}`}</dd></div>}
     </dl>
+    <OrdersTally run={run} />
     {commendation ? <PayrollReceipt payroll={commendation} startDelay={300} /> : run.commended ? <p className="field-pay-note">This run's commendation is filed.</p> : null}
     <ReferencesNote best={best} />
     <div className="field-actions">
       <button type="button" className="button primary" onClick={onNew}>{won ? "Start a new run" : "Try again"}</button>
+      {onRunItBack && <button type="button" className="button ghost" onClick={onRunItBack}>Run it back on orders</button>}
       <button type="button" className="button ghost" onClick={() => navigate({ page: "personnel" })}>Personnel Files</button>
     </div>
   </div>;
@@ -243,6 +216,7 @@ export function FieldTestPage() {
   const run = saved.run;
   const save = (next: FieldRun | null) => setSaved(writeFieldTest(next));
   const stop = run ? currentStop(run) : null;
+  const chain: AutoContinue = useAutoContinue({ run, best: saved.best, save, table: TABLE, names: shortName });
 
   // A finished run files its commendation once, whether it ended here or on the mat. The ref keeps a re-run of the
   // effect (React's development double-run) from replacing the slip with "already paid".
@@ -253,13 +227,18 @@ export function FieldTestPage() {
     const passed = run.status === "won";
     const firstPassWithFighter = passed && saved.best.byFighter[run.fighterId]?.passed === 1;
     const foughtShare = run.bouts.length ? run.bouts.filter((bout) => !bout.auto).length / run.bouts.length : 0;
-    setCommendation(careerStore.get().status === "career" ? careerStore.recordFieldTestRun({ runId: run.id, floorsCleared: floorsCleared(run), passed, firstPassWithFighter, foughtShare }) : null);
+    setCommendation(careerStore.get().status === "career" ? careerStore.recordFieldTestRun({ runId: run.id, floorsCleared: floorsCleared(run), passed, firstPassWithFighter, foughtShare, timesheetSource: run.orders ? "auto-continue" : "ladder-auto" }) : null);
     save({ ...run, commended: true });
   }, [run?.id, run?.status]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  const freshRun = (fighterId: string) => newRun(fighterId, newRunSeed(), undefined, references(saved.best).bonusHp, currentForgeFive());
+  // Run it back: after a run on orders, the same fighter straight onto orders again, while the Timesheet has room.
+  const runItBack = run && run.status !== "active" && run.orderLog?.length && chain.handFloor >= 1 && !careerStore.timesheet()?.full
+    ? () => { setCommendation(null); chain.runItBack(freshRun(run.fighterId)); }
+    : null;
   const start = (fighterId: string) => {
     setCommendation(null);
-    save(newRun(fighterId, newRunSeed(), undefined, references(saved.best).bonusHp, currentForgeFive()));
+    save(freshRun(fighterId));
     if (compact) requestAnimationFrame(() => {
       title.current?.scrollIntoView({ block: "start", behavior: "instant" });
       title.current?.focus({ preventScroll: true });
@@ -277,7 +256,7 @@ export function FieldTestPage() {
     // Let the "battling" stamp paint before the engine runs the bout.
     window.setTimeout(() => {
       try {
-        const bout = autoBattle(run);
+        const bout = autoBattle(run, { table: TABLE(run), names: shortName });
         // File at once: the run moves on, the bout counts for the fighter, and the payroll lands with the story.
         const next = recordBout(run, { stop: run.stop, won: bout.won, hpAfter: bout.hpAfter, opponentId: bout.setup.opponentId, auto: true });
         const finished = bout.session.save();
@@ -302,6 +281,7 @@ export function FieldTestPage() {
         <h1 ref={title} id="field-title" tabIndex={-1}>The Corporate Ladder</h1>
         <HeroIntro>Climb seven floors of office trouble, one stop at a time: fight or auto-battle each bout, pick finds between them, and beat each floor's boss. Your HP and deck carry; one Spare Uniform buys a second chance. Every run pays a commendation.</HeroIntro>
       </div>
+      <TimesheetMeter className="field-timesheet" />
       <dl className="page-hero-tally"><div><dt>Furthest floor</dt><dd>{saved.best.floors}/{FLOORS.length}</dd></div><div><dt>Most bouts won</dt><dd>{saved.best.wins}</dd></div><div><dt>Runs passed</dt><dd>{saved.best.runsWon}</dd></div></dl>
     </header>
 
@@ -312,11 +292,19 @@ export function FieldTestPage() {
       {compact && stop && run.status === "active" && <RunStatusStrip run={run} floor={stop.floor} />}
       <LadderMap run={run} portrait={portrait} />
       <Kit run={run} />
-      <section className="field-stage paper-stack" aria-live="polite">
+      <section className="field-stage paper-stack" aria-live={chain.running ? "off" : "polite"}>
+        {chain.running && <ChainTicker entries={run.orderLog ?? []} view={chain.view} handBack={chain.handBack} onStop={chain.stopNow} onHandBack={chain.toggleHandBack} focusRef={chain.ticker} />}
+        {/* While a Watch reel plays its bout, the bout's line waits for the reel to finish (no spoiler). */}
+        <p className="sr-only" aria-live="polite">{chain.running && !chain.reel ? liveLine(run.orderLog?.at(-1)) : ""}</p>
+        {chain.stop && chain.stop !== "run-over" && run.status === "active" && !report && <StopCard reason={chain.stop} headingRef={chain.stopHeading} onResume={chain.resume} onUnpaid={chain.keepGoingUnpaid} onDismiss={chain.dismiss} />}
+        {chain.stop && chain.stop !== "run-over" && run.status === "active" && !report && <OrdersLog entries={run.orderLog ?? []} limit={5} label="Last steps on orders" />}
+        {chain.failed && <p className="field-auto-error" role="alert">Auto-continue could not finish that step. Nothing more was filed: try again, or take it from here.</p>}
+        {chain.reel && <BoutReelDialog beats={chain.reel.beats} start={chain.reel.start} place={chain.reel.place} cardName={cardName} fighters={[reelFighter(chain.reel, 0), reelFighter(chain.reel, 1)]} eyebrow={`Auto-continue · ${chain.reel.place}`} finishLabel="Carry on" fastStart closeAfterMs={1400} onClose={chain.reelDone}
+          ticker={<ChainTicker compact entries={logBeforeReel(run.orderLog ?? [])} view={chain.view} handBack={chain.handBack} onStop={chain.stopNow} onHandBack={chain.toggleHandBack} />} />}
         {reel && <><p className="field-flavor">The bout is under way…</p><BoutReelDialog beats={reel.beats} start={reel.start} place={reel.place} cardName={cardName} fighters={[reelFighter(reel, 0), reelFighter(reel, 1)]} onClose={() => setReel(null)} /></>}
         {report && !reel && <BoutReport report={report} fighterId={run.fighterId} onContinue={() => setReport(null)} />}
-        {!report && run.status !== "active" && <RunReport run={run} best={saved.best} commendation={commendation} onNew={() => { setCommendation(null); save(null); }} />}
-        {!report && run.status === "active" && stop && <>
+        {!report && run.status !== "active" && <RunReport run={run} best={saved.best} commendation={commendation} onNew={() => { setCommendation(null); save(null); }} onRunItBack={runItBack} />}
+        {!report && !chain.running && run.status === "active" && stop && <>
           {stop.index === 0 ? <FloorBriefing floorIndex={stop.floor} compact={compact} /> : !compact && <span className="eyebrow">{FLOORS[stop.floor].name} · Floor {stop.floor + 1} of {FLOORS.length}</span>}
           <span className="field-stop-label">Stop {run.stop + 1} of {STOPS.length} · {STOP_LABEL[stop.kind]}</span>
           {run.notice?.at === run.stop && <p className="field-notice" role="status"><b>{run.notice.title}.</b> {run.notice.text}</p>}
@@ -333,10 +321,13 @@ export function FieldTestPage() {
               <div className="field-bout-controls pf-pinned-cta">
                 <button type="button" className="button primary" onClick={auto} disabled={battling}>{battling ? "Battling…" : "Auto-battle"}</button>
                 <button type="button" className="button ghost" onClick={fightYourself} disabled={battling}>Fight it yourself</button>
+                <button type="button" className="button ghost field-chain-start" onClick={chain.press} disabled={battling || chain.handFloor < stop.floor + 1} aria-describedby="field-chain-note">Auto-continue <span aria-hidden="true">⇥</span></button>
               </div>
               <div className="field-actions">
+                <p className="field-chain-note" id="field-chain-note">Auto-continue plays stop after stop on your Standing Orders and hands the run back when one of your stops comes up. {handFloorNote(shortName(run.fighterId), chain.handFloor)}</p>
+                <button type="button" className="button ghost field-orders-link" onClick={chain.editOrders} aria-haspopup="dialog">Standing Orders</button>
                 <label className="field-watch"><input type="checkbox" checked={watch} onChange={(event) => { setWatch(event.target.checked); writeWatch(event.target.checked); }} /> Watch auto-battles play out</label>
-                <small className="field-pay-note">Fighting it yourself pays full Merit and stamps the cards you play. An auto-battle pays {Math.round(AUTO_SHARE * 100)}% of the Merit, with no bonuses or tickets, up to {AUTO_CAP} Merit a day. Both count as a match for {shortName(run.fighterId)}.</small>
+                <small className="field-pay-note">Fighting it yourself pays full Merit and stamps the cards you play. An auto-battle pays {Math.round(AUTO_SHARE * 100)}% of the Merit, with no bonuses or tickets, charged to your Timesheet: {TIMESHEET_DAILY} Merit a day for everything that plays without you, and unused days bank for up to {TIMESHEET_CARRY} days. Both count as a match for {shortName(run.fighterId)}.</small>
                 {autoError && <p className="field-auto-error" role="alert">That auto-battle could not finish. Nothing was filed: try again, or fight it yourself.</p>}
               </div>
             </div>;
@@ -358,8 +349,9 @@ export function FieldTestPage() {
           </div>}
         </>}
       </section>
-      {run.status === "active" && !report && <button type="button" className="button ghost field-abandon" onClick={() => { if (abandoning) { setAbandoning(false); save(null); } else setAbandoning(true); }} onBlur={() => setAbandoning(false)}>{abandoning ? "Press again to abandon the run" : "Abandon run"}</button>}
+      {run.status === "active" && !report && !chain.running && <button type="button" className="button ghost field-abandon" onClick={() => { if (abandoning) { setAbandoning(false); save(null); } else setAbandoning(true); }} onBlur={() => setAbandoning(false)}>{abandoning ? "Press again to abandon the run" : "Abandon run"}</button>}
     </div>}
+    <OrdersSheet open={chain.sheetOpen} orders={chain.orders} view={chain.view} fighterName={run ? shortName(run.fighterId) : "Your fighter"} handFloor={chain.handFloor} onStart={chain.startWith} onClose={chain.closeSheet} />
   </main>;
 }
 

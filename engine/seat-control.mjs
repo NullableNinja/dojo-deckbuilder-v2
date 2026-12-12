@@ -91,7 +91,9 @@ export function controllerPolicies({ computer, styles }) {
  * turn is its own turn plus every window it answers before its next one; windows before its first turn join the first.
  * A choice the seat answers as its own turn opens, before its first action (an upkeep program), belongs to that turn:
  * the engine's turn counter (`turn`) has already moved on to it. `marks`: one `{ seat, own, turn, auto }` per decision,
- * in order. Returns `{ turns, autoTurns }`: turns with any decision, and those in which Auto made at least one.
+ * in order. Returns `{ turns, autoTurns }`: turns with any decision, and those in which Auto made at least one; plus
+ * `unwatchedTurns` when Auto finished any of them with nobody watching (a mark with `unwatched`: Skip to result, a
+ * bout finished while its player was away). Their Merit is charged to the Timesheet (engine/timesheet.mjs).
  */
 export function turnSplit(marks, seat) {
   const mine = marks.filter((mark) => mark.seat === seat);
@@ -102,13 +104,15 @@ export function turnSplit(marks, seat) {
     const turn = ownTurns.has(mark.turn) ? mark.turn : openTurn;
     if (turn !== openTurn) {
       // The first own turn absorbs any windows answered before it.
-      if (openTurn !== null || !groups.length) groups.push({ auto: false });
+      if (openTurn !== null || !groups.length) groups.push({ auto: false, unwatched: false });
       openTurn = turn;
     }
-    if (!groups.length) groups.push({ auto: false });
+    if (!groups.length) groups.push({ auto: false, unwatched: false });
     if (mark.auto) groups.at(-1).auto = true;
+    if (mark.auto && mark.unwatched) groups.at(-1).unwatched = true;
   }
-  return { turns: groups.length, autoTurns: groups.filter((group) => group.auto).length };
+  const unwatchedTurns = groups.filter((group) => group.unwatched).length;
+  return { turns: groups.length, autoTurns: groups.filter((group) => group.auto).length, ...(unwatchedTurns ? { unwatchedTurns } : {}) };
 }
 
 /** The share of a seat's turns its person played themself: 1 with no Auto turns (or no turns at all). */

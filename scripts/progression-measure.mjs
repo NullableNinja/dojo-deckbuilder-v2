@@ -7,6 +7,7 @@
 //
 //   node scripts/progression-measure.mjs          # Merit per hour per mode, and the hours to reach each level
 //   node scripts/progression-measure.mjs --fit    # the Merit totals that put each level on the owner's targets
+//   node scripts/progression-measure.mjs --away   # the hours to each level with Paid Time Off and sparring reports
 //
 // Pure and deterministic (a seeded RNG), so tests/progression.test.mjs runs the same simulation.
 import { Rng } from "../engine/rng.mjs";
@@ -66,13 +67,16 @@ function modeLevels(packs) {
   return (mode) => levels.get(mode) ?? 1;
 }
 
-const dayName = (day) => `2027-01-${String((day % 28) + 1).padStart(2, "0")}#${day}`;
+// Real calendar days: the Timesheet (engine/timesheet.mjs) compares days to carry unused allowance, so names must not wrap.
+const dayName = (day) => new Date(Date.UTC(2027, 0, 1 + day)).toISOString().slice(0, 10);
 
 /**
  * One simulated player. `plan(state, clock)` is called each day; every activity files through the real economy.
  * Returns the Merit and level after every simulated minute block, so callers can read hours-to-level.
+ * `away` (off by default, as the curve was fitted): the rest of each day away from the app, banking Paid Time Off
+ * (`pto`) and filing a sheet of sparring reports at the sparring difficulty (`offline`), both through the real economy.
  */
-export function simulate(economy, { hours = 120, seed = 7, session = SESSION, only = null, auto = null } = {}) {
+export function simulate(economy, { hours = 120, seed = 7, session = SESSION, only = null, auto = null, away = null } = {}) {
   const rng = new Rng(seed);
   const opensAt = modeLevels(economy.packs);
   const open = (state, mode) => economy.unlockEverything || economy.levelFor(state.merit) >= opensAt(mode);
@@ -84,12 +88,13 @@ export function simulate(economy, { hours = 120, seed = 7, session = SESSION, on
   const turns = session.turnsPerMatch;
   const autoTurns = auto === "all" ? turns : auto === "none" ? 0 : Math.round(turns * session.autoTurnShare);
   const control = autoTurns ? { turns, autoTurns } : undefined;
-  // Turns on Auto play at its speed; a match handed off at once finishes in the background (half a minute of taps).
+  // Turns on Auto play at its speed; a match handed off at once finishes in the background (half a minute of taps), and
+  // the turns Auto finished there are unwatched: their Merit is charged to the Timesheet, as the game does.
   const autoMinutes = (base) => (auto === "handoff" ? 0.5 : base * (1 - (autoTurns / turns) * (1 - 1 / session.autoSpeed)));
   const match = (day, extra = {}) => {
     serial += 1;
     const won = rng.next() < session.winRate;
-    const receipt = { matchId: `sim-${serial}`, mode: "quick-duel", table: "vs-bots", result: won ? "win" : "loss", rounds: 7, difficulty: "certified", promotions: session.promotions, opponents: 1, day, at: null, ...(control || auto === "handoff" ? { control: auto === "handoff" ? { turns, autoTurns: turns - 1 } : control } : {}), ...extra };
+    const receipt = { matchId: `sim-${serial}`, mode: "quick-duel", table: "vs-bots", result: won ? "win" : "loss", rounds: 7, difficulty: "certified", promotions: session.promotions, opponents: 1, day, at: null, ...(control || auto === "handoff" ? { control: auto === "handoff" ? { turns, autoTurns: turns - 1, unwatchedTurns: turns - 1 } : control } : {}), ...extra };
     state = economy.applyMatchResult(state, receipt).state;
     return won;
   };
@@ -112,8 +117,17 @@ export function simulate(economy, { hours = 120, seed = 7, session = SESSION, on
     story: (day) => { match(day, { event: "story-mode" }); spend(autoMinutes(session.matchMinutes) + session.storyBoardMinutes); },
     ladder: ladderBout,
   };
+  const awayHours = Math.max(0, Math.floor(24 - session.minutesPerDay / 60));
+  const awayRng = new Rng(seed * 31 + 1);
   for (let day = 0; minutes < hours * 60; day += 1) {
     const today = dayName(day);
+    if (away && day > 0) {
+      if (away.pto) state = economy.applyPaidTimeOffHours(state, awayHours).state;
+      if (away.offline) {
+        const reports = Array.from({ length: Math.min(away.maxReports ?? 24, awayHours) }, () => ({ won: awayRng.next() < session.winRate }));
+        state = economy.applySparringSheet(state, { sheetId: `sim-${day}`, reports, difficulty: "certified", day: today, at: null }).state;
+      }
+    }
     const dayEnd = minutes + session.minutesPerDay;
     if (!only && open(state, "daily-bout")) { match(today, { event: "daily" }); spend(autoMinutes(session.matchMinutes)); }
     if (!only && open(state, "job-board")) {
@@ -170,8 +184,8 @@ export function typicalMerit(economy, hours, { seeds = SEEDS, horizon = Math.max
 }
 
 /** Median hours of typical play to reach each level, across SEEDS. */
-export function typicalHoursToLevels(economy, { seeds = SEEDS, horizon = 120 } = {}) {
-  const runs = seeds.map((seed) => hoursToLevels(economy, simulate(economy, { hours: horizon, seed }).trace));
+export function typicalHoursToLevels(economy, { seeds = SEEDS, horizon = 120, away = null } = {}) {
+  const runs = seeds.map((seed) => hoursToLevels(economy, simulate(economy, { hours: horizon, seed, away }).trace));
   return economy.levels.map((entry, index) => {
     const hours = runs.map((run) => run[index].hours).filter((value) => value !== null).sort((a, b) => a - b);
     return { level: entry.level, hours: hours.length === seeds.length ? hours[Math.floor(hours.length / 2)] : null };
@@ -241,8 +255,10 @@ async function main() {
   const merits = typicalMerit(economy, marks);
   console.log(`\nTypical player, average of ${SEEDS.length} (${SESSION.minutesPerDay} min a day; mix ${JSON.stringify(SESSION.mix)}; dailies once open):`);
   marks.forEach((hours, index) => console.log(`  after ${hours} h: ${merits[index]} Merit (${Math.round(merits[index] / hours)} an hour)`));
-  console.log("\nLevel, Merit total, median hours to reach it (target):");
-  for (const { level, hours } of typicalHoursToLevels(economy)) {
+  // --away: the same player, plus Paid Time Off and a sheet of sparring reports for the rest of each day away.
+  const away = process.argv.includes("--away") ? { pto: true, offline: true } : null;
+  console.log(`\nLevel, Merit total, median hours to reach it (target)${away ? ", with Paid Time Off and sparring reports" : ""}:`);
+  for (const { level, hours } of typicalHoursToLevels(economy, { away })) {
     const target = targetHours(level);
     console.log(`  ${String(level).padStart(2)} ${String(economy.levels[level - 1].meritTotal).padStart(6)}  ${hours === null ? "  -  " : hours.toFixed(1).padStart(5)} h  (${target.toFixed(1)} h)`);
   }

@@ -301,7 +301,7 @@
         "rewards": "merit-only",
         "meritShare": 0.6,
         "bonuses": false,
-        "dailyMeritCap": 750
+        "timesheet": "ladder-auto"
       },
       {
         "id": "open-dojo",
@@ -330,9 +330,26 @@
       "ticketsNeedFoughtShare": 0.5
     },
     "autoPlay": {
-      "summary": "A match whose player handed their seat to Auto for some turns (docs/auto-battle-plan.md §3.8). Every Merit line, bonuses included, is paid at allAutoMeritShare + (1 - allAutoMeritShare) x the share of turns played yourself: 100% for none on Auto, allAutoMeritShare for all of them, in a straight line between. Booster Tickets and Stubs need at least ticketsNeedSelfShare of the turns played yourself; below that the match pays Merit only. No daily cap. The Corporate Ladder's one-tap auto-battle keeps its own auto-battle table.",
+      "summary": "A match whose player handed their seat to Auto for some turns (docs/auto-battle-plan.md §3.8). Every Merit line, bonuses included, is paid at allAutoMeritShare + (1 - allAutoMeritShare) x the share of turns played yourself: 100% for none on Auto, allAutoMeritShare for all of them, in a straight line between. Booster Tickets and Stubs need at least ticketsNeedSelfShare of the turns played yourself; below that the match pays Merit only. Turns Auto played while you watched are never capped; Auto turns finished unwatched (Skip to result, a hidden tab, a relaunch) are charged to the Timesheet. The Corporate Ladder's one-tap auto-battle keeps its own auto-battle table.",
       "allAutoMeritShare": 0.75,
       "ticketsNeedSelfShare": 0.5
+    },
+    "timesheet": {
+      "summary": "The Timesheet (docs/proposals/progression-plan.md section 3.4, engine/timesheet.mjs): one daily Merit allowance for everything that plays without the player making the decisions. Today's allowance is spent first, then the bank; unused allowance banks for up to carryDays days. A source with dayShare may charge at most that share of one day's allowance per day. Hand play is never charged. Decision 209's 750 a day, now shared by every source.",
+      "dailyMerit": 750,
+      "carryDays": 3,
+      "sources": {
+        "ladder-auto": { "label": "Ladder auto-battle" },
+        "auto-continue": { "label": "Auto-continue" },
+        "offline": { "label": "Sparring reports", "dayShare": 0.334 },
+        "unwatched": { "label": "Auto turns you skipped" }
+      }
+    },
+    "paidTimeOff": {
+      "summary": "Paid Time Off (docs/proposals/progression-plan.md section 3.2, engine/paid-time-off.mjs): each whole hour away (the app closed or hidden) banks perHour Merit, up to bank (three days). A hand-played match draws bonus x its Merit x the share of turns played by hand from the bank until it is spent. Not on the Timesheet: only hand play spends it, and it never decays.",
+      "perHour": 10,
+      "bank": 720,
+      "bonus": 0.5
     },
     "jobBoard": {
       "summary": "The Job Board: a contract you win pays its tier's fee once per contract per day; a dispatched contract pays dispatchShare of the Merit and Stubs and no tickets. Every ten contracts fill a punch card, which pays punchCard once. The bout itself is paid as a match on top.",
