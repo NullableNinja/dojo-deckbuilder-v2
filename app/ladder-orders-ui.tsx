@@ -8,9 +8,9 @@ import { useEffect, useId, useRef, useState, type ReactNode, type RefObject } fr
 import { autoStyles } from "./auto-styles";
 import { careerStore } from "./career";
 import { useModalDialog } from "./modal-dialog";
-import { AUTO_CONTINUE, STOP_WORDS, type OrderLogEntry, type OrdersView, type StandingOrders, type StopReason } from "./ladder-orders-v2-shim";
+import { AUTO_CONTINUE, STOP_WORDS, type OrderLogEntry, type OrdersView, type StandingOrders, type StopReason } from "./ladder-orders";
 import { chainTally } from "./auto-continue";
-import { FLOORS, type FieldRun } from "./field-test-v2-shim";
+import { FLOORS, type FieldRun } from "./field-test";
 import { TimesheetGauge } from "./timesheet-meter";
 import "./ladder-orders.css";
 

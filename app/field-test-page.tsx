@@ -19,7 +19,7 @@ import { fighterShortName, ownedFighters } from "./fighter-roster";
 import { matchEdition, matchTable } from "./match-edition";
 import { withEdition } from "./editions.ts";
 import { opponentHpWords } from "./spare-uniform";
-import { bossTitle, boutSetup, buyOffer, canAfford, chooseInfirmary, chooseLane, eliteReward, forkFor, halfFloorFor, infirmaryFor, leaveShop, pettyCash, rivalFor, runCardName, runEdition, chooseIncident, currentStop, endingFor, incidentFor, isFight, rerollOffers, rerollsLeft, flavorFor, floorsCleared, FLOORS, newRun, offersFor, passStop, readFieldTest, recordBout, references, runForgeFive, shopFor, stopsFor, takeOffer, todaysNotice, twistFor, writeFieldTest, type FieldBest, type FieldRun, type Stop } from "./field-test-v2-shim";
+import { bossTitle, boutSetup, buyOffer, canAfford, chooseInfirmary, chooseLane, eliteReward, forkFor, halfFloorFor, infirmaryFor, leaveShop, pettyCash, rivalFor, runCardName, runEdition, chooseIncident, currentStop, endingFor, incidentFor, isFight, rerollOffers, rerollsLeft, flavorFor, floorsCleared, FLOORS, newRun, offersFor, passStop, readFieldTest, recordBout, references, runForgeFive, shopFor, stopsFor, takeOffer, todaysNotice, twistFor, writeFieldTest, type FieldBest, type FieldRun, type Stop } from "./field-test";
 import config from "../content/field-test.json";
 import { currentForgeFive } from "./forge-five";
 import type { BoutStory } from "./field-test-story";

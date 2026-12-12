@@ -6,7 +6,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { BoardToken, useTokenHop } from "./board-token";
 import { facingProps } from "./card-art";
-import { bossTitle, FLOORS, forkFor, halfFloorFor, opponentFor, stopsFor, twistFor, type FieldRun, type Stop, type StopKind } from "./field-test-v2-shim";
+import { bossTitle, FLOORS, forkFor, halfFloorFor, opponentFor, stopsFor, twistFor, type FieldRun, type Stop, type StopKind } from "./field-test";
 import { HALF_FLOOR_ICONS, HalfFloorPath, HalfStep, NoticeSlip, type MapState, type PathLane, type PathStop } from "./ladder-stops-ui";
 import "./ladder-map.css";
 

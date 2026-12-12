@@ -10,7 +10,7 @@ import { recordForgeMatch } from "./forge-ledger-record";
 import { handFloorOf, type FieldBest, type FieldRun } from "./field-test";
 import { autoBattle, type Reel, type SessionTable } from "./ladder-bout";
 import { chainStep, fileChainBout, nextIsFight, startChain, stopChain } from "./auto-continue";
-import { afterHandBack, readOrdersPreference, writeOrdersPreference, ORDERS_KEY, type OrdersView, type StandingOrders, type StopReason } from "./ladder-orders-v2-shim";
+import { afterHandBack, readOrdersPreference, writeOrdersPreference, ORDERS_KEY, type OrdersView, type StandingOrders, type StopReason } from "./ladder-orders";
 import { recordPersonnel } from "./personnel";
 import { saveStorage } from "./save-store.ts";
 
