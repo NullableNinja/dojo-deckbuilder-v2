@@ -60,7 +60,7 @@
   .pack-ceremony.is-summary .pack-row { grid-template-columns: repeat(var(--count, 5), minmax(0, 120px)); }
 
   .pack-ceremony-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; border-top: 1px solid var(--pf-line); padding: 14px 26px 18px; background: var(--pf-surface); }
-  .pack-ceremony-actions > span { color: var(--pf-muted); font-family: var(--pf-mono); font-size: 11px; text-transform: uppercase; }
+  .pack-ceremony-actions > span { color: var(--pf-muted); font-family: var(--pf-mono); font-size: 12px; text-transform: uppercase; }
   .pack-ceremony-actions > div { display: flex; flex-wrap: wrap; gap: 10px; }
   .pack-ceremony-actions .button { min-height: 44px; }
   .pack-ceremony-tickets { color: var(--pf-brass-text); font-weight: 700; }
