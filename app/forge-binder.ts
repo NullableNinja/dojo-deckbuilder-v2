@@ -14,9 +14,10 @@
 import { customCardProblems } from "../engine/custom-cards.mjs";
 import { cleanDesign, costOf, effectsFor, FORGE_KINDS, FORGE_MENU, MENU_REVISION, specOf, type ForgeDesign, type ForgeKind } from "./card-forge.ts";
 
+import { SAVE_PREFIX } from "./save-manifest.ts";
 export const BINDER_V1_KEY = "paper-fu-forge-v1";
 export const BINDER_KEY = "paper-fu-forge-v3";
-const STORAGE_PREFIX = "dojo-deckbuilder-v2:";
+const STORAGE_PREFIX = SAVE_PREFIX;
 const BINDER_FILE_FORMAT = "paper-fu-forge-binder";
 /** The largest binder file Import reads. */
 export const MAX_FILE_BYTES = 2_000_000;

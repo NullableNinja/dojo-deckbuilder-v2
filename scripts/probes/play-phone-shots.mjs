@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Screenshots of #play on phones (360/375/390/430), light and dark, new and veteran save. Report only.
-//   node scripts/probes/play-phone-shots.mjs --base http://localhost:4173/dojo-deckbuilder-v2/ --out DIR [--hash play] [--tag today]
+//   node scripts/probes/play-phone-shots.mjs --base http://localhost:4173/dojo-deckbuilder/ --out DIR [--hash play] [--tag today]
 import { mkdirSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { veteranRecords } from "../phone-budget-veteran.mjs";

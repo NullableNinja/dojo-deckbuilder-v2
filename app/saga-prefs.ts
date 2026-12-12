@@ -3,12 +3,13 @@
 // (app/save-manifest.ts). Presentation only: what auto-play may do is the engine's (engine/story/sim.mjs autoPlayStep).
 import { saveStorage } from "./save-store.ts";
 
+import { saveKey } from "./save-manifest.ts";
 /** Ringside's playback rate per bout kind (0 is Step), remembered when the player changes it (SM2-144). */
 type BoutSpeeds = Record<"fight" | "elite" | "boss" | "carbon", 0 | 1 | 2 | 4>;
 export type SagaPrefs = { autoRoll: boolean; autoSteer: boolean; fast: boolean; speeds: BoutSpeeds };
 /** Routine bouts play at 2×; elites and the boss at 1×, so the big moments can be read. */
 export const DEFAULT_SPEEDS: BoutSpeeds = Object.freeze({ fight: 2, elite: 1, boss: 1, carbon: 2 });
-export const SAGA_PREFS_KEY = "dojo-deckbuilder-v2:paper-fu-story-play-v1";
+export const SAGA_PREFS_KEY = saveKey("paper-fu-story-play-v1");
 export const DEFAULT_SAGA_PREFS: SagaPrefs = Object.freeze({ autoRoll: false, autoSteer: false, fast: false, speeds: DEFAULT_SPEEDS });
 const RATES = [0, 1, 2, 4];
 

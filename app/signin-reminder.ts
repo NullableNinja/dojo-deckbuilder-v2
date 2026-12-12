@@ -5,9 +5,10 @@
 // then waits for a calm moment: never over a match, a tour, a pack opening, a dialog, the Desk or the ID card, never
 // while the player types or has just tapped, and 5 seconds after the last of those ends.
 import type { ShellHoldReason } from "./shell-busy.ts";
-export const REMINDER_KEY = "dojo-deckbuilder-v2:signin-reminder-v1";
+import { saveKey } from "./save-manifest.ts";
+export const REMINDER_KEY = saveKey("signin-reminder-v1");
 /** The visit flag: the reminder has shown in this tab already. */
-export const REMINDER_VISIT_KEY = "dojo-deckbuilder-v2:signin-reminder-shown";
+export const REMINDER_VISIT_KEY = saveKey("signin-reminder-shown");
 
 export const VISIBLE_MS = 30_000;
 export const SETTLE_MS = 5_000;

@@ -28,7 +28,7 @@ const SIZES = [[360, 780], [375, 667], [390, 844], [430, 932], [820, 1180], [144
   .map(([width, height]) => [width, arg("tall") ? 2600 : height]);
 const THEMES = ["light", "dark"];
 const PORT = 5190 + Math.floor(Math.random() * 40);
-const BASE = `http://localhost:${PORT}/dojo-deckbuilder-v2/`;
+const BASE = `http://localhost:${PORT}/dojo-deckbuilder/`;
 
 const SCENARIOS = {
   win: { want: "win" },
@@ -58,7 +58,7 @@ async function openResult(page, scenario, { trim = 0 } = {}) {
   await page.goto(`${BASE}#home`);
   await page.waitForSelector(".shell-top, main", { timeout: 30000 });
   const found = await page.evaluate(async ({ scenario, trim }) => {
-    const base = "/dojo-deckbuilder-v2/app/";
+    const base = "/dojo-deckbuilder/app/";
     const [{ newMatSession }, { queueLaunch }, controls, def, orientation] = await Promise.all([
       import(`${base}mat-session.ts`), import(`${base}launch-queue.ts`), import(`${base}auto-battle-controls.ts`), import(`${base}data/game-definition.json`), import(`${base}orientation.ts`),
     ]);

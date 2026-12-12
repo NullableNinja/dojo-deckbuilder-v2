@@ -108,7 +108,7 @@ export default function SettingsPage({ theme, themeChoice, onThemeChoice, accent
   const handLayout = useHandLayout();
   // One tab at a time instead of eight sections in a row. Every tab has an address (#settings/look); #save (and a
   // #save/<code> link) is "Your saves". The address wins; with none, the tab is remembered for the visit.
-  const [tab, chooseTab] = usePageTab(SETTINGS_TABS, "dojo-deckbuilder-v2:paper-fu-settings-tab", saveCode || openSaves ? "save" : settingsTabOf(routeTab));
+  const [tab, chooseTab] = usePageTab(SETTINGS_TABS, "paper-fu-settings-tab", saveCode || openSaves ? "save" : settingsTabOf(routeTab));
   const selectedAccent = useMemo(() => ACCENT_OPTIONS.find((option) => option.id === accent) ?? ACCENT_OPTIONS[0], [accent]);
 
   useEffect(() => setSavedNotice("Saved locally · this dojo remembers"), [presentationPreferences]);

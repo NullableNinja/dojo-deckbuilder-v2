@@ -7,6 +7,7 @@ import { saveStorage, visitStorage } from "./save-store.ts";
 import { FIGHTER_CARDS } from "./card-index.ts";
 import { DIFFICULTIES } from "../engine/difficulty-levels.mjs";
 
+import { saveKey } from "./save-manifest.ts";
 /**
  * A launch's say over Auto battle (docs/auto-battle-plan.md §3.9). `offer: false` hides Auto for this bout (a mode that
  * needs its player); `offer: true` states that the mode offers it (the default for a match against the computer);
@@ -52,9 +53,9 @@ export const OFFERS_AUTO: AutoLaunch = { offer: true };
 /** The launch option of a mode that needs its player at the table (a puzzle, an exam, a lesson). */
 export const NEEDS_THE_PLAYER: AutoLaunch = { offer: false };
 
-const KEY = "dojo-deckbuilder-v2:paper-fu-launch-v1";
+const KEY = saveKey("paper-fu-launch-v1");
 /** Where the #play mat keeps the engine duel in progress (app/quick-duel-table.tsx), so a page can tell one is waiting. */
-export const ENGINE_DUEL_STORAGE_KEY = "dojo-deckbuilder-v2:ddb-engine-duel";
+export const ENGINE_DUEL_STORAGE_KEY = saveKey("ddb-engine-duel");
 
 /** The event of the engine duel the mat has saved mid-bout, if any (a mode offers "Back to the bout" for its own). */
 export function savedDuelEvent(): { kind?: string; id?: string } | null {

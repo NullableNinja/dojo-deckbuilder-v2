@@ -13,6 +13,7 @@ import { saveStorage } from "./save-store.ts";
 import { activeEventSets } from "../engine/story/event-sets.mjs";
 import { fileNight, nightShiftFor } from "../engine/story/night-shift.mjs";
 
+import { saveKey } from "./save-manifest.ts";
 /** A local date as "YYYY-MM-DD". */
 const localDay = (date: Date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
 
@@ -230,7 +231,7 @@ export function reconcileSaga(env: RunEnv, saga: Saga): Saga {
   return reassignRun(renamed) as Saga;
 }
 
-const LIVING_DOJO_KEY = "dojo-deckbuilder-v2:paper-fu-living-dojo-v1";
+const LIVING_DOJO_KEY = saveKey("paper-fu-living-dojo-v1");
 
 function readJson(store: SagaStore | null, key: string): any {
   try { const raw = store?.getItem(key); return raw ? JSON.parse(raw) : null; } catch { return null; }

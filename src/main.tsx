@@ -12,6 +12,7 @@ import { applyThemeToDocument, readInitialTheme, readUserPreferences } from "../
 import { visitStorage } from "../app/save-store.ts";
 import { prepareSaves } from "../app/save-startup.ts";
 
+import { saveKey } from "../app/save-manifest.ts";
 const buildMeta = document.querySelector<HTMLMetaElement>('meta[name="ddb-build"]');
 const currentBuild = buildMeta?.content;
 
@@ -21,7 +22,7 @@ if (import.meta.env.MODE !== "offline" && currentBuild && currentBuild !== "__DD
     .then((payload) => {
       const latestBuild = payload?.build;
       if (!latestBuild || latestBuild === currentBuild) return;
-      const reloadKey = `dojo-deckbuilder-v2:ddb-reloaded-${latestBuild}`;
+      const reloadKey = saveKey(`ddb-reloaded-${latestBuild}`);
       if (visitStorage.getItem(reloadKey)) return;
       visitStorage.setItem(reloadKey, "1");
       const refreshedUrl = new URL(window.location.href);
@@ -39,7 +40,7 @@ if (import.meta.env.DEV && "serviceWorker" in navigator) {
         const localRegistrations = registrations.filter((registration) => registration.scope.startsWith(scope));
         if (!localRegistrations.length) return;
         await Promise.all(localRegistrations.map((registration) => registration.unregister()));
-        const reloadKey = "dojo-deckbuilder-v2:ddb-dev-service-worker-cleared";
+        const reloadKey = saveKey("ddb-dev-service-worker-cleared");
         if (navigator.serviceWorker.controller && !visitStorage.getItem(reloadKey)) {
           visitStorage.setItem(reloadKey, "1");
           window.location.reload();

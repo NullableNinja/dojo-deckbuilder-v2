@@ -8,12 +8,13 @@ import { payrollSplitWords } from "./merit-split.ts";
 import type { SavedSession } from "./engine-session.ts";
 import { saveStorage } from "./save-store.ts";
 
+import { saveKey } from "./save-manifest.ts";
 /** The calls these records need; app/save-store.ts provides them in the browser, a test hands in its own. */
 type Store = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 
 /** The mat's in-progress duel (app/quick-duel-table.tsx keeps its save here after every move). */
-export const DUEL_SAVE_KEY = "dojo-deckbuilder-v2:ddb-engine-duel";
-const AWAY_KEY = "dojo-deckbuilder-v2:auto-finished-v1";
+export const DUEL_SAVE_KEY = saveKey("ddb-engine-duel");
+const AWAY_KEY = saveKey("auto-finished-v1");
 /** Fired on the window when a bout was finished away, so the page you are on shows the card at once. */
 export const AUTO_FINISHED_EVENT = "paper-fu-auto-finished";
 /** Fired on the window when a bout moves into the pop-up (app/live-bout.ts), so the shell loads the pop-up at once. */

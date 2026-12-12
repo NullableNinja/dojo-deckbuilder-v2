@@ -38,9 +38,10 @@ import { handReasons, marketWhy, type HandWhy, type WhyReason } from "./why-chip
 import "./phone-mat.css";
 import { saveStorage } from "./save-store.ts";
 
+import { saveKey } from "./save-manifest.ts";
 // ---------- Which layout ----------
 
-const LAYOUT_KEY = "dojo-deckbuilder-v2:paper-fu-mat-layout";
+const LAYOUT_KEY = saveKey("paper-fu-mat-layout");
 /** Phones in portrait, and phones on their side (short and touch-driven). */
 const PHONE_QUERY = "(max-width: 720px), (max-height: 520px) and (pointer: coarse)";
 type MatLayout = "auto" | "table";

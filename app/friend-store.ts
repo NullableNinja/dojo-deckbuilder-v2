@@ -3,8 +3,9 @@ import { useSyncExternalStore } from "react";
 import { saveStorage } from "./save-store.ts";
 import { watchRecord } from "./watched-record.ts";
 
+import { saveKey } from "./save-manifest.ts";
 type DuelEntry = { id: string; names: [string, string]; fighters: [string, string]; mySeat: number; code: string; status: "your-move" | "their-move" | "finished" | "invited"; winner: number | null; updatedAt: string };
-const KEY = "dojo-deckbuilder-v2:paper-fu-postcards-v1";
+const KEY = saveKey("paper-fu-postcards-v1");
 const listeners = new Set<() => void>();
 let cached: DuelEntry[] | null = null;
 // A cloud merge, a loaded save or another tab may replace the record: read it again, never file over a stale copy.

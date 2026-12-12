@@ -1,6 +1,6 @@
 // Every record the site keeps in browser storage, in one list (docs/platform-plan.md, section 2.1).
 //
-// Each record has a name (stored as `dojo-deckbuilder-v2:<name>`), the area it lives in (`local` survives closing the
+// Each record has a name (stored as `paper-fu:<name>`, see saveKey), the area it lives in (`local` survives closing the
 // browser, `visit` is sessionStorage and ends with the tab), and a policy that says where a copy may travel:
 //
 //   career   - the career: merged with the career merge (largest of each counter, union of cards; nothing removed)
@@ -16,7 +16,18 @@
 // has shipped disappears without a `renamedFrom` entry. That stops a repeat of Dec 3, when every record was renamed and
 // nothing carried the old saves over.
 
-export const SAVE_PREFIX = "dojo-deckbuilder-v2:";
+export const SAVE_PREFIX = "paper-fu:";
+/**
+ * Where releases before the repository move (Dec 12) kept every record. Save migration "prefix move" (app/save-store.ts
+ * moveSavePrefix) copies each one under SAVE_PREFIX once and never removes the old copy in this release.
+ *
+ * The site's origin (nullableninja.github.io) is shared with the classic game at /dojo-deckbuilder-classic/, which keeps
+ * bare `paper-fu-*` and `ddb-*` records (no colon). Never use a `dojo-deckbuilder:` prefix here.
+ */
+export const LEGACY_SAVE_PREFIX = "dojo-deckbuilder-v2:";
+
+/** The full storage key of a record: the one helper every module uses to name its storage key. */
+export const saveKey = (name: string) => `${SAVE_PREFIX}${name}`;
 
 export type SaveArea = "local" | "visit";
 type SavePolicy = "career" | "progress" | "setting" | "device" | "account" | "internal" | "private";
@@ -99,7 +110,7 @@ export const SAVE_RECORDS: readonly SaveRecordSpec[] = [
   ...local("device", ["auto-finished-v1", "filed-matches-v1"], { heavy: true }),
   // The career as it was before the one-collection migration (cut-over M11): kept once, in the save file, to restore by hand.
   ...local("device", ["paper-fu-career-v1-before-one-collection"], { heavy: true }),
-  ...local("internal", ["paper-fu-career-v1-backup", "paper-fu-career-v1-probe", "paper-fu-career-v1-source", "paper-fu-design-lab-v2", "save-format", "save-stamps", "save-prints", "paper-fu-cotd-v1"]),
+  ...local("internal", ["paper-fu-career-v1-backup", "paper-fu-career-v1-probe", "paper-fu-career-v1-source", "paper-fu-design-lab-v2", "save-format", "save-stamps", "save-prints", "save-prefix-moved", "paper-fu-cotd-v1"]),
   // The pre-Dec-3 rescue's answer. The rescue was retired Dec 12; the name stays listed so a stale copy is never exported.
   ...local("internal", ["save-rescue-v1"]),
   ...local("private", ["cloud-session-v1", "cloud-pkce-v1"]),

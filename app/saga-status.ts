@@ -2,7 +2,8 @@
 // progress, read from the Saga save's small snapshot (app/saga-store.ts snapshotOf). Pure `sagaStatusFrom` for tests.
 import { saveStorage } from "./save-store.ts";
 
-const SAGA_RECORD = "dojo-deckbuilder-v2:paper-fu-story-saga-v1";
+import { saveKey } from "./save-manifest.ts";
+const SAGA_RECORD = saveKey("paper-fu-story-saga-v1");
 
 export type SagaStatus = {
   /** The chapter run on the board (a Night Shift included), as of its last saved step; null when none is. */

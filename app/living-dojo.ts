@@ -6,6 +6,7 @@
 import { useSyncExternalStore } from "react";
 import { saveStorage } from "./save-store.ts";
 
+import { saveKey } from "./save-manifest.ts";
 // ---------- Content shapes (scripts/project-living-dojo.mjs writes them from roster.json) ----------
 
 /** `speakerName` is set for speakers who are not fighters (supporting cast and content/story/speakers.json). */
@@ -103,7 +104,7 @@ export function caseAccess(file: Pick<CaseFile, "unlock" | "partialReveal">, fac
 
 // ---------- Store ----------
 
-const KEY = "dojo-deckbuilder-v2:paper-fu-living-dojo-v1";
+const KEY = saveKey("paper-fu-living-dojo-v1");
 const listeners = new Set<() => void>();
 let cached: LivingSave | null = null;
 

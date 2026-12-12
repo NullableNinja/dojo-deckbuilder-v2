@@ -4,8 +4,9 @@
 import { saveStorage } from "./save-store.ts";
 import type { ArchivedMatch } from "./replay-archive.ts";
 
+import { saveKey } from "./save-manifest.ts";
 export type Highlight = { id: string; at: string; keptAt: string; code: string; fighters: string[]; human: number; winner: number | null; rounds: number; label: string };
-export const BINDER_KEY = "dojo-deckbuilder-v2:paper-fu-highlight-binder-v1";
+export const BINDER_KEY = saveKey("paper-fu-highlight-binder-v1");
 export const BINDER_LIMIT = 10;
 export const BINDER_BYTES = 64 * 1024;
 /** The archive's event kinds that are Story bouts (v2 and the Classic boards). */

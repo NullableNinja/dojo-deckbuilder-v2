@@ -2,9 +2,10 @@
 // Pure list helpers plus guarded storage; a team is always three distinct Character ids.
 
 import { saveStorage } from "./save-store.ts";
+import { saveKey } from "./save-manifest.ts";
 export type SavedTeam = { id: string; name: string; fighters: string[] };
 
-const SAVED_TEAMS_KEY = "dojo-deckbuilder-v2:ddb-saved-teams";
+const SAVED_TEAMS_KEY = saveKey("ddb-saved-teams");
 export const MAX_SAVED_TEAMS = 12;
 
 const isTeam = (value: unknown): value is SavedTeam => {

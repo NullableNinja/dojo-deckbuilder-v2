@@ -9,7 +9,8 @@ import { watchRecord } from "./watched-record.ts";
 import { cleanWorkshop, emptyWorkshop, forStorage, paidUpgrades, type Workshop } from "./workshop.ts";
 import { NO_UPGRADES, type UpgradeProfile } from "./workshop-table.ts";
 
-export const WORKSHOP_KEY = "dojo-deckbuilder-v2:paper-fu-forge-workshop-v1";
+import { saveKey } from "./save-manifest.ts";
+export const WORKSHOP_KEY = saveKey("paper-fu-forge-workshop-v1");
 /** This visit: a Gold Star spent during it can be returned until the page is left (app/workshop.ts returnSpend). */
 export const WORKSHOP_VISIT = `visit-${Date.now().toString(36)}-${Math.floor(Math.random() * 1e9).toString(36)}`;
 

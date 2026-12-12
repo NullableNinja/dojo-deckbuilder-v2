@@ -4,6 +4,7 @@
 // never over the result. This file is the bookkeeping, framework-free so node tests read it.
 import type { Payroll, Reward } from "./career.ts";
 
+import { saveKey } from "./save-manifest.ts";
 type CeremonyUnlock = { catalogId: string; kind: "fighter" | "boss" };
 export type PendingCeremony = { level: number; rewards: Reward[]; unlocks: CeremonyUnlock[] };
 
@@ -27,9 +28,9 @@ export function mergeCeremonies(owed: PendingCeremony | null, next: PendingCerem
 }
 
 type Storage = { getItem(key: string): string | null; setItem(key: string, value: string): void; removeItem(key: string): void };
-const KEY = "dojo-deckbuilder-v2:paper-fu-ceremony-owed-v1";
+const KEY = saveKey("paper-fu-ceremony-owed-v1");
 /** The highest level whose ceremony was already owed, so a result shown twice (a remount) never queues it twice. */
-const LEVEL_KEY = "dojo-deckbuilder-v2:paper-fu-ceremony-level-v1";
+const LEVEL_KEY = saveKey("paper-fu-ceremony-level-v1");
 
 const session = (): Storage | null => { try { return globalThis.sessionStorage ?? null; } catch { return null; } };
 let memory: PendingCeremony | null = null;
