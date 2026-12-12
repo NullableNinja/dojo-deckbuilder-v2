@@ -41,7 +41,7 @@ const PLACES = {
   },
   async personnelFile(page) { await page.goto(`${base}#personnel/DDB-CHR-CORE-030`, { waitUntil: "networkidle" }); return ".pf-open-left"; },
   async library(page) { await page.goto(`${base}#cards/DDB-CHR-CORE-030`, { waitUntil: "networkidle" }); return null; },
-  async ladder(page) { await page.goto(`${base}#ladder`, { waitUntil: "networkidle" }); return ".field-pick"; },
+  async ladder(page) { await page.goto(`${base}#ladder`, { waitUntil: "networkidle" }); await page.waitForSelector(".field-pick"); return ".field-pick"; },
   async fundamentals(page) { await page.goto(`${base}#fundamentals`, { waitUntil: "networkidle" }); return ".exhibit-photo, .exhibit"; },
   async story(page) {
     await page.goto(`${base}#campaigns/story`, { waitUntil: "networkidle" });
