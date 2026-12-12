@@ -14,7 +14,9 @@
 //   - The guest's progress is offered once, to the first account that signs in: Yes keeps it in use, so the first sync
 //     merges it into the account (as before slots); No puts it away as the guest's.
 //   - A device signed in before slots existed (no `paper-fu-slots-v1` yet, a kept session) adopts its records as that
-//     account's, so nothing moves and nothing is lost.
+//     account's, so nothing moves and nothing is lost. Records whose owner was never written down (a sign-out that
+//     could not write anything) belong to the last account the device noted (`cloud-sync-v1`), never to the guest:
+//     only progress from a browser that was never signed in is offered.
 //
 // Framework-free and synchronous: it works through the storage adapter, which Node tests point at a memory store. The
 // caller reloads the page after a switch, because every page keeps the records it read in memory. A stash is read back
@@ -99,6 +101,21 @@ function switchPlayers(from: string, to: string) {
   }
 }
 
+/**
+ * Who the records in use belong to when no owner was written down: the account `cloud-sync-v1` last noted (signing
+ * out keeps that note), or, for a device that synced under an older build, "someone": signed in before, account
+ * unknown. Null only for a browser that was never signed in.
+ */
+function lastAccountNoted(): { account: string | null } | null {
+  try {
+    const noted = JSON.parse(saveStorage.getItem(saveKey("cloud-sync-v1")) ?? "null") as { account?: unknown } | null;
+    if (!noted || typeof noted !== "object") return null;
+    return { account: typeof noted.account === "string" && noted.account ? noted.account : null };
+  } catch {
+    return null;
+  }
+}
+
 /** True when the guest has played: a career with Merit, a result or a pack. A new visitor's career is not progress. */
 export function guestHasProgress(): boolean {
   try {
@@ -117,7 +134,11 @@ export function guestHasProgress(): boolean {
 export function enterAccount(account: string, { signingIn = false } = {}): Entry {
   const state = readSlotState();
   if (!state && !signingIn) { writeState({ owner: account, guestOffered: true, pending: null }); return "ready"; }
-  const now = state ?? { owner: null, guestOffered: false, pending: null };
+  // No owner written down at sign-in: the last account noted owns the records. Signed in before with no account noted
+  // (an older build): the records wait as the guest's, never offered and never merged.
+  const noted = state ? null : lastAccountNoted();
+  const now = state ?? { owner: noted?.account ?? null, guestOffered: noted !== null, pending: null };
+  if (!state && now.owner === account) { writeState(now); return "ready"; }
   if (now.owner === account) return "ready";
   if (now.pending === account) return "offer";
   if (now.owner === null && !now.guestOffered && guestHasProgress()) { writeState({ ...now, pending: account }); return "offer"; }
@@ -147,6 +168,8 @@ export function leaveAccount(account: string | null): boolean {
     if (state?.pending) writeState({ ...state, pending: null });
     return false;
   }
+  // The owner is written down first (a small record): if the stash then does not fit, the records stay the account's.
+  if (!state) writeState({ owner, guestOffered: true, pending: null });
   switchPlayers(owner, GUEST);
   writeState({ owner: null, guestOffered: true, pending: null });
   return true;
