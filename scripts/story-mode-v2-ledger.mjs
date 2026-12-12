@@ -6,7 +6,7 @@
 //   node scripts/story-mode-v2-ledger.mjs --write   # validate, then re-render the Markdown table
 //
 // tests/story-mode-v2-ledger.test.mjs runs the same checks and fails when the Markdown is out of date.
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const ROOT = new URL("../", import.meta.url);
@@ -17,6 +17,8 @@ export const PLAN_MD = fileURLToPath(new URL("docs/story-mode-v2-framework.md", 
 export const MIN_CHANGES = 120;
 export const MILESTONES = ["M1", "M1.5", "M2a", "M2b", "M3", "M4"];
 export const BASELINE_KINDS = ["measured", "counted from code", "absent"];
+/** Where a row stands once its build has run: delivered, partly delivered (the note says what is left), or still open. */
+export const STATUSES = ["delivered", "partial", "open"];
 /** Areas the owner's briefs name (Dec 7 and the Dec 11 Saga vision); each must carry at least three changes. */
 export const REQUIRED_AREAS = [
   "Performance", "Pacing", "Board and dice", "Events", "Growth", "Saga and perspective", "World Changes",
@@ -30,10 +32,23 @@ const SCORECARD = ["Fun and pull", "The map", "Clarity", "Pop-up cards", "Auto-p
 
 export const loadLedger = () => JSON.parse(readFileSync(LEDGER_JSON, "utf8"));
 
+/** What a delivered row's check may name: the repository's test files and npm scripts as they are today. */
+export const repoChecks = () => ({
+  testExists: (file) => existsSync(fileURLToPath(new URL(file, ROOT))),
+  scripts: new Set(Object.keys(JSON.parse(readFileSync(fileURLToPath(new URL("package.json", ROOT)), "utf8")).scripts ?? {})),
+});
+
+/** The test files and npm scripts a delivered row names that do not exist (a check that has not been written). */
+function missingChecks(entry, { testExists, scripts }) {
+  const tests = (entry.verify.match(/tests\/[\w.-]+\.test\.mjs/g) ?? []).filter((file) => !testExists(file));
+  const npm = [...entry.verify.matchAll(/npm run ([\w:.-]*[\w])/g)].map((match) => match[1]).filter((name) => !scripts.has(name));
+  return [...tests, ...npm.map((name) => `npm run ${name}`)];
+}
+
 const normal = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
 /** Every problem with the ledger, as plain sentences; an empty list means it is valid. */
-export function ledgerProblems(ledger) {
+export function ledgerProblems(ledger, checks = repoChecks()) {
   const problems = [];
   const changes = ledger.changes ?? [];
   if (changes.length < MIN_CHANGES) problems.push(`${changes.length} changes; at least ${MIN_CHANGES} are required`);
@@ -44,9 +59,12 @@ export function ledgerProblems(ledger) {
     for (const field of FIELDS) if (typeof entry[field] !== "string" || !entry[field].trim()) problems.push(`${entry.id}: ${field} is empty`);
     if (!MILESTONES.includes(entry.milestone)) problems.push(`${entry.id}: unknown milestone ${entry.milestone}`);
     if (!BASELINE_KINDS.includes(entry.baselineKind)) problems.push(`${entry.id}: unknown baseline kind ${entry.baselineKind}`);
+    if (entry.status !== undefined && !STATUSES.includes(entry.status)) problems.push(`${entry.id}: unknown status ${entry.status}`);
+    if (entry.status && entry.status !== "delivered" && !entry.statusNote?.trim()) problems.push(`${entry.id}: a ${entry.status} row needs a statusNote saying what is left`);
     if (!Array.isArray(entry.scorecard) || entry.scorecard.some((n) => !Number.isInteger(n) || n < 1 || n > 12)) problems.push(`${entry.id}: scorecard must list measures 1-12`);
     if (/^\s*(works|looks|is fine) in dark mode/i.test(entry.change ?? "")) problems.push(`${entry.id}: "works in dark mode" alone is not a change`);
     if (!/(tests\/|npm run|audit)/.test(entry.verify ?? "")) problems.push(`${entry.id}: verify must name a test, an npm script or an audit`);
+    if (entry.status === "delivered") for (const check of missingChecks(entry, checks)) problems.push(`${entry.id}: delivered, but its check ${check} does not exist`);
     for (const key of ["change", "metric"]) {
       const value = normal(entry[key] ?? "");
       if (seen[key].has(value)) problems.push(`${entry.id}: same ${key} as ${seen[key].get(value)}`);
@@ -139,6 +157,13 @@ export function renderLedger(ledger) {
   const out = [];
   out.push("# Story Mode v2: the change ledger", "");
   out.push("<!-- Rendered from docs/story-mode-v2-changes.json by `node scripts/story-mode-v2-ledger.mjs --write`. Edit the JSON, not this file. -->", "");
+  // The running status: a short list kept in the JSON's `status` (the newest first), so the top of the ledger says where
+  // the work stands today.
+  if (ledger.status?.length) {
+    out.push("## Where it stands", "");
+    for (const line of ledger.status) out.push(`- ${line}`);
+    out.push("");
+  }
   out.push("Owner (Tommy), Dec 7: \"For story mode v2, I want to see at least a hundred measurable changes. This is not a",
     "fix or an update; this is a true v2. It needs to have dramatically improved performance. It needs to be significantly",
     "better in every aspect that's measurable.\"", "");
@@ -169,7 +194,9 @@ export function renderLedger(ledger) {
     "  exist yet are written in the build that delivers the change.",
     "- **No padding.** Two views of one change (raw and gzip bytes, open and close, taps and seconds on one path) are one",
     "  row. The scorecard's twelve scores are outcomes of these rows, not rows themselves: the last column says which",
-    "  scorecard measures a row moves. \"Works in dark mode\" alone is never a row; every row is verified in both themes.", "");
+    "  scorecard measures a row moves. \"Works in dark mode\" alone is never a row; every row is verified in both themes.",
+    "- **Status** is filled in when a row's build has run: **delivered**, **partial** (the note says what is left) or **open**",
+    "  (not built yet, with the reason). A row with no status belongs to a build that has not run.", "");
   out.push("## Totals", "");
   out.push("| Build | Changes |", "|---|---:|");
   for (const milestone of MILESTONES) out.push(`| ${milestone} | ${byMilestone.get(milestone) ?? 0} |`);
@@ -178,16 +205,24 @@ export function renderLedger(ledger) {
   for (const area of areas) out.push(`| ${area} | ${byArea.get(area)} |`);
   out.push("");
   out.push(`v1 baselines: ${byKind.get("measured") ?? 0} measured, ${byKind.get("counted from code") ?? 0} counted from code, ${byKind.get("absent") ?? 0} absent in v1.`, "");
+  out.push("| Build | Delivered | Partial | Open | Not yet built |", "|---|---:|---:|---:|---:|");
+  for (const milestone of MILESTONES) {
+    const rows = changes.filter((entry) => entry.milestone === milestone);
+    const counted = (status) => rows.filter((entry) => entry.status === status).length;
+    out.push(`| ${milestone} | ${counted("delivered")} | ${counted("partial")} | ${counted("open")} | ${rows.filter((entry) => !entry.status).length} |`);
+  }
+  out.push("");
   out.push("| Scorecard measure | Rows that move it |", "|---|---:|");
   SCORECARD.forEach((name, index) => out.push(`| ${index + 1}. ${name} | ${changes.filter((entry) => entry.scorecard.includes(index + 1)).length} |`));
   out.push("");
   for (const area of areas) {
     out.push(`## ${area}`, "");
-    out.push("| ID | Change | Metric | v1 | v2 target | M | Checked by | SC |", "|---|---|---|---|---|---|---|---|");
+    out.push("| ID | Change | Metric | v1 | v2 target | M | Checked by | SC | Status |", "|---|---|---|---|---|---|---|---|---|");
     for (const entry of changes.filter((item) => item.area === area)) {
       const v1 = `${entry.baseline} (${entry.baselineKind}; ${shortSource(entry.baselineSource)})`;
       const target = entry.interim ? `${entry.target} [${entry.interim}]` : entry.target;
-      out.push(`| ${entry.id} | ${cell(entry.change)} | ${cell(entry.metric)} | ${cell(v1)} | ${cell(target)} | ${entry.milestone} | ${cell(shortSource(entry.verify))} | ${entry.scorecard.join(", ") || "-"} |`);
+      const status = entry.status ? `${entry.status}${entry.statusNote ? `: ${entry.statusNote}` : ""}` : "-";
+      out.push(`| ${entry.id} | ${cell(entry.change)} | ${cell(entry.metric)} | ${cell(v1)} | ${cell(target)} | ${entry.milestone} | ${cell(shortSource(entry.verify))} | ${entry.scorecard.join(", ") || "-"} | ${cell(status)} |`);
     }
     out.push("");
   }

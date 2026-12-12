@@ -4,7 +4,7 @@
 import { readFileSync } from "node:fs";
 import { loadStoryModeContext, storyModeProblems } from "./story-mode-check.mjs";
 import { loadCatalog, loadPackage, loadRefs, packageIds } from "./story-package-fs.mjs";
-import { checkPackage } from "../engine/story/package-check.mjs";
+import { checkPackage, topologyReport } from "../engine/story/package-check.mjs";
 import { indexPackage } from "../engine/story/package.mjs";
 import { bandFailures, simulateMany } from "../engine/story/sim.mjs";
 
@@ -28,6 +28,7 @@ for (const id of packageIds(".")) {
   for (const line of warnings) console.log(`warning ${line}`);
   const events = (raw.events.global?.length ?? 0) + Object.values(raw.events.acts).flat().length + raw.chapters.reduce((sum, entry) => sum + (entry.events?.length ?? 0), 0);
   console.log(`Story Package ${id}: ${plural(raw.arcs.length, "arc")}, ${plural(raw.chapters.length, "chapter")}, ${plural(events, "event")}; ${plural(errors.length, "error")}, ${plural(warnings.length, "warning")}.`);
+  console.log(`  board shapes: ${Object.entries(topologyReport(raw)).map(([shape, chapters]) => `${shape} (${chapters.join(", ")})`).join("; ")}.`);
   failed ||= errors.length > 0;
   if (!simRuns || errors.length) continue;
   const env = { pkg: indexPackage(raw), catalog: loadCatalog(".") };
@@ -37,7 +38,7 @@ for (const id of packageIds(".")) {
     const failures = bandFailures(summary);
     const median = (key) => summary[key].median;
     const percent = (value) => `${Math.round(value * 100)}%`;
-    console.log(`sim ${id}/${chapterId}: ${summary.runs} seeds, ${summary.reachedGate} reached the gate (${percent(summary.reachRate)}); median rolls ${median("rolls")}, laps ${median("laps")}, bouts ${median("bouts")}, level-ups ${median("levelUps")}, events ${median("events")} (${summary.events.min}-${summary.events.max}); top voice ${summary.voices.top} ${percent(summary.voices.topShare)}; ${summary.offers} perk offers, ${summary.perkRepeats} repeats, ${summary.unlockedOffered} with a stronger version; ${summary.lost} lost, ${summary.lost - summary.wasted} paid a consolation; win rate ${percent(summary.winRate)}.`);
+    console.log(`sim ${id}/${chapterId}: ${summary.runs} seeds, ${summary.reachedGate} reached the gate (${percent(summary.reachRate)}); median rolls ${median("rolls")}, laps ${median("laps")}, bouts ${median("bouts")}, level-ups ${median("levelUps")}, events ${median("events")} (${summary.events.min}-${summary.events.max}); top voice ${summary.voices.top} ${percent(summary.voices.topShare)}; ${summary.offers} perk offers, ${summary.perkRepeats} repeats, ${summary.unlockedOffered} with a stronger version; ${summary.lost} lost, ${summary.lost - summary.wasted} paid a consolation; win rate ${percent(summary.winRate)}; goal done ${percent(summary.objectiveRate)}.`);
     for (const failure of failures) console.log(`error sim ${id}/${chapterId}: ${failure}.`);
     failed ||= failures.length > 0;
   }

@@ -1,6 +1,6 @@
 {
   "id": "parry-2-board",
-  "topology": "hand",
+  "topology": "figure-8",
   "art": "boards/parry-2",
   "start": "t00",
   "bossGate": "t01",
@@ -9,142 +9,58 @@
       "id": "t00",
       "kind": "start",
       "x": 50,
-      "y": 91
+      "y": 93
     },
     {
       "id": "t01",
       "kind": "boss-gate",
-      "x": 36.8,
-      "y": 91
+      "x": 32.5,
+      "y": 92.3
     },
     {
       "id": "t02",
       "kind": "event",
-      "x": 23.7,
-      "y": 91,
-      "label": "Canteen noticeboard",
-      "passing": [
-        {
-          "kind": "event.draw"
-        }
-      ]
+      "x": 17.2,
+      "y": 88
     },
     {
       "id": "t03",
-      "kind": "bout",
-      "x": 12,
-      "y": 89.5
+      "kind": "crossroads",
+      "x": 7.1,
+      "y": 79.5
     },
     {
       "id": "t04",
       "kind": "key",
-      "x": 12,
-      "y": 76.3,
+      "x": 7.8,
+      "y": 67.9,
+      "objective": true,
       "sets": "run.archive-key"
     },
     {
       "id": "t05",
-      "kind": "story",
-      "x": 12,
-      "y": 63.2,
-      "scene": "parry-2.open"
+      "kind": "bout",
+      "x": 17.7,
+      "y": 59.1
     },
     {
       "id": "t06",
-      "kind": "crossroads",
-      "x": 12,
-      "y": 50
+      "kind": "story",
+      "x": 31.5,
+      "y": 52.2,
+      "scene": "parry-2.open"
     },
     {
       "id": "t07",
-      "kind": "event",
-      "x": 12,
-      "y": 36.8
+      "kind": "crossroads",
+      "x": 47.2,
+      "y": 46.9
     },
     {
       "id": "t08",
-      "kind": "hazard",
-      "x": 12,
-      "y": 23.7,
-      "label": "Wet floor"
-    },
-    {
-      "id": "t09",
-      "kind": "witness",
-      "x": 12,
-      "y": 10.5,
-      "objective": true
-    },
-    {
-      "id": "t10",
-      "kind": "bout",
-      "x": 23.7,
-      "y": 9
-    },
-    {
-      "id": "t11",
       "kind": "event",
-      "x": 36.8,
-      "y": 9
-    },
-    {
-      "id": "t12",
-      "kind": "shortcut",
-      "x": 50,
-      "y": 9,
-      "exit": "b2",
-      "cost": 3,
-      "label": "Pneumatic tube"
-    },
-    {
-      "id": "t13",
-      "kind": "story",
-      "x": 63.2,
-      "y": 9,
-      "scene": "parry-2.mid"
-    },
-    {
-      "id": "t14",
-      "kind": "rest",
-      "x": 76.3,
-      "y": 9
-    },
-    {
-      "id": "t15",
-      "kind": "crossroads",
-      "x": 88,
-      "y": 10.5
-    },
-    {
-      "id": "t16",
-      "kind": "event",
-      "x": 88,
-      "y": 23.7
-    },
-    {
-      "id": "t17",
-      "kind": "treasure",
-      "x": 88,
-      "y": 36.8
-    },
-    {
-      "id": "t18",
-      "kind": "hazard",
-      "x": 88,
-      "y": 50,
-      "label": "Wet floor"
-    },
-    {
-      "id": "t19",
-      "kind": "bout",
-      "x": 88,
-      "y": 63.2
-    },
-    {
-      "id": "t20",
-      "kind": "event",
-      "x": 88,
-      "y": 76.3,
+      "x": 39.1,
+      "y": 39.8,
       "label": "Canteen noticeboard",
       "passing": [
         {
@@ -153,101 +69,189 @@
       ]
     },
     {
-      "id": "t21",
+      "id": "t09",
+      "kind": "hazard",
+      "x": 24,
+      "y": 34,
+      "label": "Wet floor"
+    },
+    {
+      "id": "t10",
+      "kind": "treasure",
+      "x": 12.4,
+      "y": 25.9
+    },
+    {
+      "id": "t11",
+      "kind": "event",
+      "x": 12.3,
+      "y": 15.8
+    },
+    {
+      "id": "t12",
+      "kind": "witness",
+      "x": 23.5,
+      "y": 7.9
+    },
+    {
+      "id": "t13",
+      "kind": "bout",
+      "x": 40.4,
+      "y": 5
+    },
+    {
+      "id": "t14",
+      "kind": "rest",
+      "x": 58,
+      "y": 5
+    },
+    {
+      "id": "t15",
+      "kind": "event",
+      "x": 74.9,
+      "y": 7.6
+    },
+    {
+      "id": "t16",
+      "kind": "shop",
+      "x": 86.9,
+      "y": 14.9
+    },
+    {
+      "id": "t17",
       "kind": "story",
-      "x": 88,
-      "y": 89.5,
-      "scene": "parry-2.pre-boss"
+      "x": 88.4,
+      "y": 24.9,
+      "scene": "parry-2.mid"
+    },
+    {
+      "id": "t18",
+      "kind": "event",
+      "x": 77.5,
+      "y": 33.5
+    },
+    {
+      "id": "t19",
+      "kind": "shortcut",
+      "x": 64.9,
+      "y": 39.5,
+      "exit": "t22",
+      "cost": 3,
+      "label": "Pneumatic tube"
+    },
+    {
+      "id": "t20",
+      "kind": "event",
+      "x": 71.6,
+      "y": 50.2
+    },
+    {
+      "id": "t21",
+      "kind": "rest",
+      "x": 82.3,
+      "y": 59.1
     },
     {
       "id": "t22",
-      "kind": "shop",
-      "x": 76.3,
-      "y": 91
+      "kind": "bout",
+      "x": 92.2,
+      "y": 67.9
     },
     {
       "id": "t23",
+      "kind": "story",
+      "x": 92.9,
+      "y": 79.5,
+      "scene": "parry-2.pre-boss"
+    },
+    {
+      "id": "t24",
       "kind": "event",
-      "x": 63.2,
-      "y": 91
+      "x": 82.8,
+      "y": 88,
+      "label": "Canteen noticeboard",
+      "passing": [
+        {
+          "kind": "event.draw"
+        }
+      ]
+    },
+    {
+      "id": "t25",
+      "kind": "treasure",
+      "x": 67.5,
+      "y": 92.3
     },
     {
       "id": "a1",
-      "kind": "shop",
-      "x": 32.4,
-      "y": 53.6,
-      "wing": "canteen"
-    },
-    {
-      "id": "a2",
-      "kind": "treasure",
-      "x": 47,
-      "y": 46.7,
-      "wing": "canteen"
-    },
-    {
-      "id": "a3",
-      "kind": "event",
-      "x": 42.5,
-      "y": 33.1,
-      "wing": "canteen"
-    },
-    {
-      "id": "a4",
-      "kind": "rest",
-      "x": 33.7,
-      "y": 20.7,
-      "wing": "canteen"
-    },
-    {
-      "id": "b1",
       "kind": "door",
-      "x": 76.6,
-      "y": 20,
+      "x": 20.6,
+      "y": 79.4,
       "wing": "archive",
       "opensWhen": {
         "flag": "run.archive-key"
       }
     },
     {
-      "id": "b2",
+      "id": "a2",
       "kind": "witness",
-      "x": 66.8,
-      "y": 29.7,
+      "x": 32.6,
+      "y": 76.5,
       "wing": "archive",
       "objective": true
     },
     {
-      "id": "b3",
-      "kind": "event",
-      "x": 59.4,
-      "y": 40.4,
-      "wing": "archive"
-    },
-    {
-      "id": "b4",
+      "id": "a3",
       "kind": "elite",
-      "x": 58.7,
-      "y": 52,
+      "x": 38.1,
+      "y": 68.8,
       "wing": "archive"
     },
     {
-      "id": "b5",
+      "id": "a4",
       "kind": "witness",
-      "x": 70.8,
+      "x": 36.2,
       "y": 60.2,
       "wing": "archive",
       "objective": true
+    },
+    {
+      "id": "b1",
+      "kind": "event",
+      "x": 52.1,
+      "y": 37.4,
+      "wing": "canteen"
+    },
+    {
+      "id": "b2",
+      "kind": "rest",
+      "x": 54.7,
+      "y": 28,
+      "wing": "canteen"
+    },
+    {
+      "id": "b3",
+      "kind": "treasure",
+      "x": 48.6,
+      "y": 18.9,
+      "wing": "canteen"
+    },
+    {
+      "id": "b4",
+      "kind": "event",
+      "x": 36.4,
+      "y": 13.2,
+      "wing": "canteen"
     }
   ],
   "wings": {
-    "canteen": {
-      "theme": "canteen",
-      "label": "The canteen counter"
-    },
     "archive": {
       "theme": "archive",
       "label": "The records room"
+    },
+    "canteen": {
+      "theme": "canteen",
+      "label": "The service corridor"
     }
   },
   "edges": [
@@ -345,10 +349,18 @@
     ],
     [
       "t23",
+      "t24"
+    ],
+    [
+      "t24",
+      "t25"
+    ],
+    [
+      "t25",
       "t00"
     ],
     [
-      "t06",
+      "t03",
       "a1"
     ],
     [
@@ -365,10 +377,10 @@
     ],
     [
       "a4",
-      "t10"
+      "t06"
     ],
     [
-      "t15",
+      "t07",
       "b1"
     ],
     [
@@ -385,11 +397,7 @@
     ],
     [
       "b4",
-      "b5"
-    ],
-    [
-      "b5",
-      "t19"
+      "t12"
     ]
   ]
 }

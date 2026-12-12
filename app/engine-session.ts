@@ -33,6 +33,8 @@ export type EngineSeat = {
   comboAttemptedThisTurn?: boolean; practiceUsed?: boolean; badHabitFocusUsed?: boolean; attackCount?: number;
   completedTasks: number[]; trainingStripes?: unknown; purchases?: number; plays?: number;
   roster?: { character: EngineCard; hp?: number; maxHp?: number; knockedOut: boolean }[] | null; activeIndex?: number; isBoss?: boolean;
+  /** Free-for-All: the opponent this seat's untargeted effects name this turn (null: the engine's default). */
+  targetId?: number | null;
 };
 export type EngineGame = {
   seed: number; players: EngineSeat[]; phase: string; activePlayer: number; round: number; turnOrder: number[];
@@ -60,6 +62,8 @@ export type SessionSetup = {
   fighters: string[];
   /** Tag Team and Boss Blitz: each player seat's three-fighter roster, by catalog ID. */
   rosters?: string[][];
+  /** Team play (Tag Team's 2v2 Dojo War): the seats of each team, e.g. [[0, 2], [1, 3]]. Left out, every seat is its own team. */
+  teams?: number[][];
   humanSeats: number[];
   rulesVersion: string;
   /** Table options from content/dojo-game.json `tableOptions` (tempo, locations, market, house rules, card pool). */
@@ -208,6 +212,7 @@ function seatsConfig(setup: SessionSetup) {
     mode: setup.mode,
     players: seats,
     ...(setup.rosters ? { rosters: setup.rosters } : { characters: setup.fighters.map((id) => characterFor(id, setup.characterCards)) }),
+    ...(setup.teams ? { teams: setup.teams } : {}),
     strategies: Array.from({ length: seats }, () => "balanced"),
   };
 }

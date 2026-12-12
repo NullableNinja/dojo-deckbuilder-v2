@@ -1,15 +1,17 @@
 // Bouts on the board (framework §3.6): what the engine hands the app to launch (`boutSetup`: who, how hard, the seats
 // as engine positions, the seed) and how a result is filed back. The bout math that v1 kept in app/story-bouts.ts
 // lives here: opponent HP by run level and lap, the elite's difficulty step, the win heal and the pay.
-import { hashText, stream } from "./streams.mjs";
+import { hashText, nextRng, sampleWeighted, stream } from "./streams.mjs";
 import { applyEffects } from "./effects.mjs";
 import { gainXp } from "./growth.mjs";
-import { emptyBoutNext, enqueue } from "./run-state.mjs";
+import { emptyBoutNext, enqueue, runDeck } from "./run-state.mjs";
 import { consolationFor } from "./consolation.mjs";
 
 export const BOUT_KINDS = Object.freeze(["fight", "elite", "boss", "carbon"]);
 /** How a bout was settled: on the mat by hand, watched, quick-filed (routine fights only), or by the simulator. */
 export const BOUT_HOW = Object.freeze(["hand", "watched", "quick", "sim"]);
+/** How many Desk Items an elite's reward offers, beside one rare perk (SM2-089). */
+const ELITE_DESK_ITEMS = 2;
 
 const chapterOf = (env, state) => env.pkg.chapters.get(state.chapterId);
 const boutData = (chapter, kind) => (kind === "boss" ? chapter.bouts.boss : kind === "elite" ? chapter.bouts.elite : chapter.bouts.fights) ?? {};
@@ -41,12 +43,25 @@ function curseTotal(env, state, seat, key) {
 
 const listed = (seat, key, list) => (list.length ? { ...seat, [key]: [...list] } : seat);
 
-/** The bout waiting at the front of the queue, described for the app to launch as the protagonist. */
-export function boutSetup(env, state) {
-  const pending = state.queue[0];
-  if (pending?.kind !== "bout") return null;
+/**
+ * What a bout pays when it is won, read from the package's numbers (the bout card prints it before you choose): XP by
+ * hand or watched, XP when quick-filed, Receipts, and the pick that follows (an elite's Desk Items and rare perk, a
+ * Carbon's card).
+ */
+export function boutPrizes(env, kind) {
+  const { rules } = env.pkg;
+  const xp = rules.xp[kind] ?? 0;
+  return {
+    xp, quickXp: kind === "fight" ? Math.floor(xp * rules.quickFile.xpShare) : null, receipts: rules.receipts[kind] ?? 0,
+    deskItems: kind === "elite" ? ELITE_DESK_ITEMS : 0, rarePerk: kind === "elite", cards: kind === "carbon" ? 3 : 0,
+  };
+}
+
+/** A bout described for the app to launch as the protagonist, from a pending bout (queued or previewed). */
+function setupFor(env, state, pending) {
   const chapter = chapterOf(env, state);
-  const data = pending.tile && pending.boutKind === "fight" ? { ...boutData(chapter, "fight"), ...env.pkg.chapters.get(state.chapterId).board.tiles.get(pending.tile)?.bout } : boutData(chapter, pending.boutKind);
+  const pinned = pending.tile && pending.boutKind === "fight" ? chapter.board.tiles.get(pending.tile)?.bout : null;
+  const data = pinned ? { ...boutData(chapter, "fight"), ...pinned } : boutData(chapter, pending.boutKind);
   const opponentHp = opponentHpFor(env, state, chapter, pending.boutKind);
   const next = state.boutNext.you;
   let you = { hp: state.hp, maxHp: state.maxHp, focus: Math.max(0, next.focus + state.modifiers.boutFocus + curseTotal(env, state, "you", "focus")) };
@@ -57,12 +72,29 @@ export function boutSetup(env, state) {
   you = listed(you, "equipment", next.equipment);
   return {
     kind: pending.boutKind, attempt: pending.attempt, tile: pending.tile, protagonistId: state.protagonistId, opponentId: pending.opponentId,
-    difficulty: difficultyFor(env, chapter, pending.boutKind), opponentHp,
+    difficulty: difficultyFor(env, chapter, pending.boutKind), opponentHp, lap: state.lapsDone + 1, level: state.level,
     seed: (stream(state.seed, `bout:${pending.tile ?? "event"}:${hashText(pending.boutKind)}`, pending.attempt + state.bouts.length).next() * 2 ** 31) >>> 0 || 1,
-    scene: data.scene ?? null, onWin: data.onWin ?? null, onLoss: data.onLoss ?? null, barks: data.barks ?? [],
-    quickFile: pending.boutKind === "fight", storyLoan: true,
+    scene: data.scene ?? null, onWin: data.onWin ?? null, onLoss: data.onLoss ?? null, barks: data.barks ?? [], pinned: Boolean(pinned),
+    quickFile: pending.boutKind === "fight" ? { minOdds: env.pkg.rules.quickFile.minOdds } : null, storyLoan: true, prizes: boutPrizes(env, pending.boutKind),
     seats: [you, { hp: opponentHp, maxHp: opponentHp }],
+    // Both decks as the bout deals them (the bout card lists them): the run's deck, and the opponent's starter deck.
+    decks: [runDeck(env, state), [...env.catalog.starterDeck]],
   };
+}
+
+/** The bout waiting at the front of the queue, described for the app to launch as the protagonist. */
+export function boutSetup(env, state) {
+  const pending = state.queue[0];
+  return pending?.kind === "bout" ? setupFor(env, state, pending) : null;
+}
+
+/**
+ * The chapter's boss bout as it would be dealt if the peg reached the gate now (the run's HP, deck, level and lap): what
+ * the boss odds on a level-up are measured against.
+ */
+export function bossPreview(env, state) {
+  const chapter = chapterOf(env, state);
+  return setupFor(env, state, { kind: "bout", boutKind: "boss", tile: chapter.board.bossGate, attempt: 0, opponentId: chapter.bouts.boss.opponentId });
 }
 
 /** Ends the chapter run (won or lost); IOUs due at the chapter's end settle first, and a loss proposes its consolation. */
@@ -83,17 +115,35 @@ function payWin(env, state, kind, how, hpBefore, hpAfter, log) {
   const heal = Math.floor(lost * (rules.winHealShareOfLost + state.modifiers.healOnWin));
   state.hp = Math.min(state.maxHp, Math.max(1, hpAfter) + heal);
   log.push({ kind: "winHeal", amount: heal, total: state.hp });
-  const xp = rules.xp[kind] ?? 0;
-  if (xp) gainXp(env, state, how === "quick" ? Math.floor(xp / 2) : xp, log);
-  applyEffects(env, state, [{ kind: "receipts", amount: rules.receipts[kind] ?? 0 }], log);
-  if (kind === "elite") applyEffects(env, state, [{ kind: "deskItem.add", offer: 2 }], log);
-  if (kind === "carbon") applyEffects(env, state, [{ kind: "card.add", pool: "market", offer: 3 }], log);
+  const prizes = boutPrizes(env, kind);
+  const xp = how === "quick" ? prizes.quickXp : prizes.xp;
+  if (xp) gainXp(env, state, xp, log);
+  applyEffects(env, state, [{ kind: "receipts", amount: prizes.receipts }], log);
+  if (kind === "elite") enqueue(state, eliteReward(env, state));
+  if (prizes.cards) applyEffects(env, state, [{ kind: "card.add", pool: "market", offer: prizes.cards }], log);
+}
+
+/**
+ * An elite's reward (framework §3.6, SM2-089): two Desk Items to choose from and one rare perk, drawn on the offers
+ * stream. Taking the perk counts as a perk pick (its Mastery tags count); a run with every rare perk taken is offered the
+ * Desk Items alone.
+ */
+function eliteReward(env, state) {
+  const rng = nextRng(state, "offers");
+  const items = sampleWeighted(rng, [...env.pkg.deskItems.values()].filter((item) => !item.liability && !state.deskItems.includes(item.id)).map((item) => item.id), ELITE_DESK_ITEMS);
+  const rares = [...env.pkg.perks.values()].filter((perk) => perk.rarity === "rare" && !perk.unlock && !state.perks.includes(perk.id) && !state.perksOffered.includes(perk.id));
+  const perk = rares.length ? rng.pick(rares) : null;
+  if (perk) state.perksOffered.push(perk.id);
+  const options = items.map((id) => ({ label: env.pkg.deskItems.get(id).name, text: env.pkg.deskItems.get(id).text, deskItem: id, effects: [{ kind: "deskItem.add", id }] }));
+  if (perk) options.push({ label: perk.name, text: perk.text, perk: perk.id, effects: perk.effects, board: Boolean(perk.board), tags: perk.tags ?? [], rarity: "rare" });
+  return { kind: "choice", source: "eliteReward", title: "Elite beaten: take one", text: "Two Desk Items, or a rare perk.", options };
 }
 
 /** Files a bout's result into the run: the pay and heal on a win; a Spare Uniform, a boss retry or the end on a loss. */
-export function fileBout(env, state, pending, { won, hpAfter, how = "hand" }, log, settle) {
+export function fileBout(env, state, pending, { won, hpAfter, how = "hand", odds }, log, settle) {
   if (!BOUT_HOW.includes(how)) throw new Error(`Unknown bout result source ${how}`);
   if (how === "quick" && pending.boutKind !== "fight") throw new Error("Only routine fights may be quick-filed");
+  if (how === "quick" && !(odds >= env.pkg.rules.quickFile.minOdds)) throw new Error(`A fight is quick-filed only at ${env.pkg.rules.quickFile.minOdds * 100}% odds or better`);
   if (!Number.isInteger(hpAfter) || hpAfter < 0 || hpAfter > state.maxHp) throw new Error(`hpAfter must be a whole number from 0 to ${state.maxHp}`);
   const hpBefore = state.hp;
   state.bouts.push({ kind: pending.boutKind, opponentId: pending.opponentId, tile: pending.tile, attempt: pending.attempt, won: Boolean(won), hpAfter, how });

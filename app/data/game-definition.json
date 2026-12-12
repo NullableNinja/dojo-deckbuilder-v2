@@ -70,7 +70,8 @@
       },
       "roster": {
         "size": 1,
-        "active": 1
+        "active": 1,
+        "statusesStayWithFighter": true
       },
       "startingHp": 25,
       "victory": {
@@ -128,7 +129,8 @@
         "size": 3,
         "active": 1,
         "chooseActiveBeforeOpeningHand": true,
-        "benchRecoversHp": false
+        "benchRecoversHp": false,
+        "statusesStayWithFighter": true
       },
       "startingHp": 25,
       "victory": {

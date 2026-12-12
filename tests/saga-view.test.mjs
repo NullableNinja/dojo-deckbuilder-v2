@@ -90,6 +90,12 @@ test("the receipt files the goal against its count and prints a short case numbe
   assert.equal(receipt.caseLabel, `No. ${state.seed}`);
 });
 
+test("the receipt says how each bout was played: by hand, watched or quick-filed", () => {
+  const { env, state } = playChapter(7);
+  const bouts = [{ how: "hand" }, { how: "watched" }, { how: "quick" }, { how: "quick" }].map((way, index) => ({ ...state.bouts[0], ...way, attempt: index }));
+  assert.equal(receiptView(env, { ...state, bouts }, names).boutsLine, "4 bouts (1 by hand, 1 watched, 2 quick-filed)");
+});
+
 test("the receipt says Gold Stars on a win, and the chapter list reads the data", () => {
   const { env, state } = playChapter(7);
   const receipt = receiptView(env, state, names);

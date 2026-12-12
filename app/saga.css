@@ -185,8 +185,6 @@
   color: var(--pf-ink); background: var(--pf-surface); border: 1.5px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); box-shadow: 2px 3px 0 var(--pf-line);
 }
 .saga-option b { font: 400 18px/1.15 var(--pf-display); }
-.saga-option.is-way { grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 10px; }
-.saga-option.is-way .saga-option-text { grid-column: 2; }
 .saga-option.is-quiet b { color: var(--pf-ink-soft); }
 .saga-option-text { color: var(--pf-ink-soft); font-size: 13px; line-height: 1.35; }
 .saga-option-terms { display: flex; flex-wrap: wrap; gap: 4px; }
@@ -196,6 +194,14 @@
 .saga-option-terms i.is-none { opacity: .7; }
 .saga-sheet-actions { display: grid; gap: 8px; }
 .saga-sheet-actions .saga-ghost { color: var(--pf-ink); }
+/* A space's info sheet: the space's glyph as a stamp beside its name, then what it does, row by row. */
+.saga-space-head { display: grid; grid-template-columns: 48px 1fr; column-gap: 10px; align-items: center; }
+.saga-space-head > .saga-space-badge { grid-row: span 2; display: grid; place-items: center; width: 48px; height: 48px; color: var(--pf-ink); background: var(--pf-surface); border: 1.5px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); box-shadow: var(--pf-stack-sheets); }
+.saga-space-head > .saga-space-badge .saga-glyph { width: 28px; height: 28px; }
+.saga-space-rows { display: grid; gap: 10px; margin: 12px 0 14px; }
+.saga-space-rows > div { display: grid; gap: 2px; padding-top: 8px; border-top: 1.5px dashed var(--pf-line); }
+.saga-space-rows dt { color: var(--pf-muted); font: 800 11px/1.3 var(--pf-label); letter-spacing: .12em; text-transform: uppercase; }
+.saga-space-rows dd { margin: 0; color: var(--pf-ink); font-size: 15px; line-height: 1.4; }
 .saga-note { margin: 0; color: var(--pf-ink-soft); font-size: 13px; line-height: 1.4; }
 /* Level up: three perks to pick from. */
 .saga-perks { display: grid; gap: 8px; }
@@ -334,7 +340,8 @@
 .saga-page .saga-arcs { min-height: 0; padding-top: 14px; padding-bottom: calc(var(--saga-chrome-bottom) + 96px); }
 .saga-page .saga-sheet-actions.is-docked { bottom: var(--saga-chrome-bottom); }
 .saga-page.is-board .saga-screen { height: calc(100dvh - var(--saga-chrome-top) - var(--saga-chrome-bottom)); padding-top: 0; }
-.saga-page.is-board .saga-screen.is-receipt { height: auto; min-height: calc(100dvh - var(--saga-chrome-top) - var(--saga-chrome-bottom)); }
+/* The receipt ends with room for the site's Top button, so it never sits over the last button when scrolled down. */
+.saga-page.is-board .saga-screen.is-receipt { height: auto; min-height: calc(100dvh - var(--saga-chrome-top) - var(--saga-chrome-bottom)); padding-bottom: calc(env(safe-area-inset-bottom) + 72px); }
 /* Tablet and desktop: the phone board stays a phone-shaped column under the site header. */
 @media (min-width: 861px) {
   .saga-page.is-board { --saga-chrome-top: 96px; }
@@ -363,3 +370,130 @@
   .saga-page.is-board .saga-screen { height: auto; min-height: 0; overflow: visible; }
   .saga-page.is-board .saga-board-wrap { height: max(420px, 70vw); max-height: 640px; }
 }
+
+/* ---------- M2a: the bout card's who-fights line, odds in brass and three ways in, each with its pay ---------- */
+.saga-who { margin: 8px 0 0; color: var(--pf-ink-soft); font-size: 13px; line-height: 1.4; }
+.saga-who b { color: var(--pf-ink); }
+.saga-odds-line { margin: 6px 0 0; padding: 6px 10px; color: var(--pf-ink); background: var(--pf-brass-soft); border: 1.5px solid var(--pf-brass); border-radius: var(--pf-radius-small); font: 700 13px/1.35 var(--pf-sans); }
+.saga-odds-line b { color: var(--pf-brass-text); font: 900 16px/1 var(--pf-mono); }
+.saga-sheet-actions.is-ways { grid-template-columns: 1fr 1fr; }
+.saga-sheet-actions.is-ways > :first-child { grid-column: 1 / -1; }
+.saga-way { display: grid; align-content: center; justify-items: center; gap: 3px; min-height: 52px; padding: 6px 8px; }
+.saga-way small { font: 700 11px/1.25 var(--pf-sans) !important; letter-spacing: 0; text-transform: none; opacity: .92; }
+.saga-primary.saga-way small { font-size: 12px !important; }
+.saga-ghost.saga-way:disabled { opacity: .62; }
+
+/* The crossroads shows the next spaces down each branch. */
+.saga-way-ahead { display: flex; flex-wrap: wrap; gap: 6px; }
+.saga-way-step { display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px 2px 3px; background: var(--pf-surface-raised); border: 1px solid var(--pf-line-strong); border-radius: 999px; }
+.saga-way-step .saga-glyph { width: 16px; height: 16px; stroke: var(--pf-ink); }
+.saga-way-step small { font: 800 10px/1.2 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; }
+.saga-way-step + .saga-way-step::before { content: "→"; margin: 0 4px 0 -2px; color: var(--pf-muted); font-weight: 800; }
+
+/* ---------- The gamble wheel: segments are the engine's odds ---------- */
+.saga-wheel { display: grid; grid-template-columns: minmax(120px, 160px) minmax(0, 1fr); align-items: center; gap: 14px; margin: 8px 0 12px; }
+.saga-wheel svg { width: 100%; overflow: visible; }
+.saga-wheel-disc { transform-box: view-box; transform-origin: 50% 50%; transition-property: transform; transition-timing-function: cubic-bezier(.2, .8, .25, 1); }
+.saga-wheel-seg { stroke: var(--pf-ink); stroke-width: 1.2; }
+.saga-wheel-seg.is-0, .saga-wheel-swatch.is-0 { fill: var(--pf-surface-raised); background: var(--pf-surface-raised); }
+.saga-wheel-seg.is-1, .saga-wheel-swatch.is-1 { fill: var(--pf-manila); background: var(--pf-manila); }
+.saga-wheel-seg.is-2, .saga-wheel-swatch.is-2 { fill: var(--pf-brass-soft); background: var(--pf-brass-soft); }
+.saga-wheel-seg.is-drawn { fill: var(--pf-brass); }
+.saga-wheel-hub { fill: var(--pf-ink-panel); stroke: var(--pf-brass); stroke-width: 2; }
+.saga-wheel-pointer { fill: var(--pf-action); stroke: var(--pf-ink); stroke-width: 1; }
+.saga-wheel-key { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: 14px; }
+.saga-wheel-key li { display: flex; align-items: center; gap: 8px; }
+.saga-wheel-key li b { margin-left: auto; font: 900 13px/1 var(--pf-mono); }
+.saga-wheel-key li.is-drawn { font-weight: 800; }
+.saga-wheel-swatch { flex: none; width: 14px; height: 14px; border: 1.5px solid var(--pf-ink); border-radius: 3px; }
+
+/* ---------- The Saga spine and the arc screen ---------- */
+.saga-cover small { color: var(--pf-muted); font: 800 11px/1 var(--pf-mono); }
+.saga-cover.is-locked { border-style: dashed; }
+.saga-cover.is-locked b { color: var(--pf-muted); }
+.saga-cover.is-complete small { color: var(--pf-brass-text); }
+.saga-lead.is-locked { background: var(--pf-surface); color: var(--pf-ink); border: 1.5px dashed var(--pf-line-strong); }
+.saga-lead.is-locked .saga-note { color: var(--pf-ink-soft); }
+.saga-kept { margin-top: 4px; }
+.saga-chapter-state.is-locked { color: var(--pf-muted); border-style: dashed; }
+.saga-stamp-word { display: inline-block; padding: 0 5px; color: var(--pf-action-text); border: 1.5px solid currentColor; border-radius: 2px; font: 800 10px/1.4 var(--pf-mono); font-style: normal; letter-spacing: .06em; text-transform: uppercase; transform: rotate(-2deg); }
+.saga-arc-pays { margin: 10px 2px 0; }
+
+/* ---------- Arc complete (S14) and the hand-off ---------- */
+.saga-arc-complete { display: grid; gap: 16px; max-width: 460px; margin: 0 auto; }
+.saga-arc-complete-paper { position: relative; display: grid; gap: 10px; padding: 18px 16px; background: var(--pf-surface-raised); border: 1.5px solid var(--pf-line-strong); border-top: 6px solid var(--pf-brass); border-radius: var(--pf-radius-small); box-shadow: var(--pf-stack-sheets); }
+.saga-arc-complete h1 { margin: 0; font: 400 28px/1.05 var(--pf-display); outline: none; }
+.saga-arc-hero { position: relative; display: grid; place-items: center; margin: 0; padding: 8px; background: radial-gradient(ellipse at 50% 75%, var(--pf-stage-glow), var(--pf-stage) 70%); border-radius: var(--pf-radius-small); }
+.saga-arc-hero img, .saga-arc-hero .saga-silhouette { width: 160px; height: 190px; object-fit: contain; object-position: 50% 100%; }
+.saga-arc-hero .saga-receipt-stamp { top: 10px; right: 10px; width: 92px; height: 92px; color: var(--pf-brass-on-ink); font-size: 12px; letter-spacing: .02em; }
+.saga-handoff { display: grid; grid-template-columns: 84px minmax(0, 1fr); align-items: center; gap: 12px; padding: 10px; color: var(--saga-on-ink); background: var(--pf-ink-panel); border-radius: var(--pf-radius-small); }
+.saga-handoff img, .saga-handoff .saga-silhouette { width: 84px; height: 104px; object-fit: contain; object-position: 50% 100%; }
+.saga-handoff > div { display: grid; gap: 3px; }
+.saga-handoff .saga-eyebrow { color: var(--pf-brass-on-ink); }
+.saga-handoff b { font: 400 20px/1.1 var(--pf-display); }
+.saga-handoff q { font-style: italic; }
+.saga-handoff .saga-stamp-word { justify-self: start; color: var(--pf-brass-on-ink); }
+
+/* ---------- The Keepsake pick on a won chapter's receipt ---------- */
+.saga-keepsake { display: grid; gap: 10px; padding: 14px; background: var(--pf-surface); border: 1.5px dashed var(--pf-line-strong); border-radius: var(--pf-radius-small); }
+.saga-keep-group { display: grid; gap: 6px; margin: 0; padding: 0; border: 0; }
+.saga-keep-group legend { margin-bottom: 4px; color: var(--pf-ink-soft); font: 800 12px/1.2 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; }
+.saga-keep-option { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 10px; background: var(--pf-surface-raised); border: 1.5px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); font-weight: 700; cursor: pointer; }
+.saga-keep-option.is-picked { border-color: var(--pf-action); }
+.saga-keep-option input { width: 20px; height: 20px; accent-color: var(--pf-action); }
+.saga-keep-option:has(input:focus-visible) { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
+.saga-keep-saved { margin: 0; color: var(--pf-ink-soft); font: 700 13px/1.35 var(--pf-sans); }
+
+/* ---------- Cards in offers and on the bout card (SM2-163, SM2-164, SM2-165) ---------- */
+/* One card per page in a snap-scrolled row: the picture (a tap inspects it), the rules as text, Take below. */
+.saga-card-pages { display: grid; gap: 8px; min-width: 0; }
+.saga-card-row { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+.saga-card-row::-webkit-scrollbar { display: none; }
+.saga-card-page { display: grid; grid-template-columns: minmax(96px, 38%) minmax(0, 1fr); gap: 10px 12px; align-items: start; scroll-snap-align: start; min-width: 0; }
+.saga-card-look { display: block; width: 100%; min-height: 44px; padding: 0; background: none; border: 0; border-radius: var(--pf-radius-small); cursor: zoom-in; }
+.saga-card-picture { display: block; aspect-ratio: 5 / 7; overflow: hidden; background: var(--pf-surface); border: 1.5px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); box-shadow: 3px 4px 0 var(--pf-line); }
+.saga-card-picture img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.saga-card-blank { display: grid; align-content: center; gap: 6px; height: 100%; padding: 10px; text-align: center; color: var(--pf-ink); background: repeating-linear-gradient(0deg, transparent 0 17px, color-mix(in srgb, var(--pf-line) 60%, transparent) 17px 18px), var(--pf-surface); }
+.saga-card-blank b { font: 400 16px/1.1 var(--pf-display); }
+.saga-card-blank small { color: var(--pf-muted); font: 800 10px/1.2 var(--pf-label); letter-spacing: .1em; text-transform: uppercase; }
+.saga-card-text { display: grid; gap: 6px; min-width: 0; }
+.saga-card-text h3 { margin: 0; font: 400 20px/1.1 var(--pf-display); overflow-wrap: anywhere; }
+.saga-card-stats { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.saga-card-stats li { display: grid; padding: 2px 6px; background: var(--pf-surface); border: 1px solid var(--pf-line); border-radius: 2px; }
+.saga-card-stats small { color: var(--pf-muted); font: 800 9px/1.2 var(--pf-label); letter-spacing: .1em; text-transform: uppercase; }
+.saga-card-stats b { font: 800 13px/1.2 var(--pf-mono); }
+.saga-card-rules { margin: 0; color: var(--pf-ink); font-size: 15px; line-height: 1.45; }
+.saga-card-flavor { margin: 0; color: var(--pf-ink-soft); font-size: 13px; font-style: italic; line-height: 1.4; }
+.saga-card-take { grid-column: 1 / -1; flex-direction: column; gap: 2px; }
+.saga-card-take small { font: 700 13px/1.2 var(--pf-sans); letter-spacing: 0; text-transform: none; }
+.saga-card-take:disabled { color: var(--pf-muted) !important; background: var(--pf-surface); border-color: var(--pf-line-strong); box-shadow: none; }
+.saga-card-nav { display: grid; grid-template-columns: 56px 1fr 56px; align-items: center; text-align: center; }
+.saga-card-nav span { color: var(--pf-muted); font: 800 12px/1 var(--pf-mono); }
+.saga-card-nav .saga-ghost { min-height: 44px; padding: 0; font-size: 24px; }
+/* The inspect view: big enough to read the printed card, its text beside it on wider screens. */
+.saga-card-inspect { max-width: 760px; }
+.saga-card-inspect-body { display: grid; gap: 12px; }
+.saga-card-inspect-body .saga-card-picture { width: min(100%, 320px, calc((80dvh - 200px) * 5 / 7)); justify-self: center; }
+@media (min-width: 600px) { .saga-card-inspect-body { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); align-items: start; } .saga-card-inspect-body .saga-card-picture { width: 100%; } }
+@media (prefers-reduced-motion: no-preference) { .saga-card-row { scroll-behavior: smooth; } }
+/* The bout card's named prize and both decks, folded under one line. */
+.saga-prize-line { margin: 0; font-size: 14px; line-height: 1.4; }
+.saga-prize-line b { margin-right: 4px; color: var(--pf-brass-text); font: 800 11px/1 var(--pf-label); letter-spacing: .1em; text-transform: uppercase; }
+.saga-decks { border: 1.5px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); background: var(--pf-surface); }
+.saga-decks > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 44px; padding: 6px 12px; cursor: pointer; }
+.saga-decks > summary b { font: 800 12px/1 var(--pf-label); letter-spacing: .1em; text-transform: uppercase; }
+.saga-decks > summary span { color: var(--pf-ink-soft); font-size: 13px; }
+.saga-decks-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 0 10px 8px; }
+.saga-decks-tabs button { min-height: 44px; color: var(--pf-ink); background: var(--pf-surface-raised); border: 1.5px solid var(--pf-line); border-radius: var(--pf-radius-small); font: 700 14px/1.1 var(--pf-sans); }
+.saga-decks-tabs button.is-on { border-color: var(--pf-ink); box-shadow: inset 0 -3px 0 var(--pf-action); }
+.saga-deck-list { display: grid; gap: 2px; max-height: 40dvh; margin: 0; padding: 0 10px 10px; overflow-y: auto; list-style: none; }
+.saga-deck-list button { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 4px 8px; text-align: left; color: var(--pf-ink); background: none; border: 0; border-bottom: 1px dashed var(--pf-line); }
+.saga-deck-list span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; }
+.saga-deck-list i { padding: 1px 5px; color: var(--pf-manila-ink); background: var(--pf-manila); font: 700 10px/1.3 var(--pf-sans); font-style: normal; border-radius: 2px; }
+.saga-deck-list b { font: 800 13px/1 var(--pf-mono); }
+/* The arc screen's "Who fights": the lead's card, ability and stats, then the starter deck. */
+.saga-lead-file { border: 1.5px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); background: var(--pf-surface); }
+.saga-lead-file > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 44px; padding: 6px 12px; cursor: pointer; }
+.saga-lead-file > summary b { font: 800 12px/1 var(--pf-label); letter-spacing: .1em; text-transform: uppercase; }
+.saga-lead-file > summary span { color: var(--pf-ink-soft); font-size: 13px; }
+.saga-lead-file-body { display: grid; grid-template-columns: minmax(96px, 36%) minmax(0, 1fr); gap: 12px; padding: 4px 12px 10px; }

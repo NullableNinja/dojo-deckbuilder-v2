@@ -2,7 +2,8 @@
 // Node. Every rule stays in engine/story: this file only names things (space kinds, effect words), classifies the
 // decision the engine is waiting on, and asks the engine itself where a die would land (by stepping a copy of the run:
 // `step` is pure), so nothing here prices, scores or moves anything. It never branches on a story, chapter or fighter id.
-import { describe, legalActions, runReceipt, step } from "../engine/story/chapter-run.mjs";
+import { bossPreview, describe, legalActions, runReceipt, step } from "../engine/story/chapter-run.mjs";
+import { gambleShares } from "../engine/story/events.mjs";
 import { sceneTree } from "../engine/story/scenes.mjs";
 import { conditionMet } from "../engine/story/conditions.mjs";
 import { runFacts } from "../engine/story/run-state.mjs";
@@ -115,9 +116,58 @@ export function optionView(option: Option, names?: Names) {
   const effects = option.effects ?? [];
   const costs = effects.filter((effect) => typeof effect.amount === "number" && effect.amount < 0 && effect.kind in NUMERIC_NAMES).map((effect) => effectWords(effect, names)!).filter(Boolean);
   const gains = effects.filter((effect) => !(typeof effect.amount === "number" && effect.amount < 0 && effect.kind in NUMERIC_NAMES)).map((effect) => effectWords(effect, names)).filter(Boolean) as string[];
-  const gamble = option.gamble?.map((outcome) => outcome.label) ?? [];
+  const gamble = gambleShares(option.gamble ?? []).map((outcome: { label: string; share: number }) => `${outcome.label} ${Math.round(outcome.share * 100)}%`);
   const label = option.card && names && option.label === option.card ? names.card(option.card) : option.label;
   return { label, text: option.text ?? null, costs, gains, gamble, walkAway: Boolean(option.walkAway), nothing: !costs.length && !gains.length && !gamble.length };
+}
+
+// ---------- A space's info sheet (the engine's spaceInfo, in words) ----------
+
+export type SpaceInfo = { id: string; kind: string; lap?: boolean; label: string | null; wing: string | null; land: any; extra: Effect[]; pass: Effect[]; passDeals: boolean; exact: Effect[]; objective: boolean; visited: number; passed: number; here: boolean };
+export type SpaceRow = { heading: string; lines: string[] };
+
+const BOUT_KIND_WORDS: Record<string, string> = { fight: "a fight", elite: "an elite fight", boss: "the boss fight" };
+const listWords = (effects: Effect[], names?: Names) => effects.map((effect) => effectWords(effect, names)).filter(Boolean) as string[];
+
+/** What landing on the space does now, in a line or two. */
+function landingLines(land: any, names?: Names): string[] {
+  switch (land?.does) {
+    case "bout": return [`Starts ${BOUT_KIND_WORDS[land.boutKind] ?? "a fight"}${land.opponentId && names ? ` against ${names.fighter(land.opponentId)}` : ""}.`];
+    case "event": return [land.closed ? "Closed this lap." : "Deals an event card."];
+    case "scene": return ["The story plays here: the peg stops, the scene plays, the move carries on."];
+    case "gateClosed": return [land.gate ?? "Gate closed.", land.effects ? `Meanwhile: ${listWords(land.effects, names).join(", ")}.` : "Meanwhile it deals an event card."];
+    case "shop": return [`Buy with Receipts: cards ${land.prices.card}, a Desk Item ${land.prices.deskItem}, a meal ${land.prices.heal} (heals ${land.prices.healAmount}), shred ${land.prices.remove}, copy ${land.prices.copy}${land.discount ? ` (${land.discount} off each)` : ""}.`];
+    case "pick": return [`Take one: a card, a Desk Item or ${listWords(land.effects, names).join(", ")}.`];
+    case "choice": return [
+      ...(land.spent ? ["No fights left on the docket: a training spar instead."] : []),
+      `${land.title}${land.exit ? " (to the far wing)" : ""}, pick one:`,
+      ...(land.options ?? []).map((option: Option) => {
+        const view = optionView(option, names);
+        const terms = [...view.costs, ...view.gains].filter((term) => term !== view.label);
+        return terms.length ? `${view.label}: ${terms.join(", ")}.` : `${view.label}.`;
+      }),
+    ];
+    case "effects": {
+      const words = listWords(land.effects ?? [], names);
+      if (land.closed) return ["Closed this lap.", ...words];
+      return words.length ? [words.join(", ") + "."] : ["Nothing."];
+    }
+    default: return [];
+  }
+}
+
+/** The rows a space's info sheet prints: what it is, landing, passing, an exact landing, the goal, the record. */
+export function spaceRows(info: SpaceInfo, names?: Names, wingLabel?: string | null): SpaceRow[] {
+  const rows: SpaceRow[] = [];
+  const kindLine = info.kind === "story" && info.land?.opensOnLap > 1 && info.land?.does !== "scene" && !info.land?.seen ? [`Opens on lap ${info.land.opensOnLap}.`] : [];
+  rows.push({ heading: "Land here", lines: [...landingLines(info.land, names), ...kindLine, ...(info.extra.length ? [`Also: ${listWords(info.extra, names).join(", ")}.`] : [])] });
+  const passing = [...(info.lap ? ["starts a new lap and pays the lap bonus (twice on an exact landing)"] : []), ...listWords(info.pass, names), ...(info.passDeals ? ["deals an event card"] : [])];
+  if (passing.length) rows.push({ heading: "Pass by", lines: [`${passing.join(", ").replace(/^./, (letter) => letter.toUpperCase())}.`] });
+  if (info.exact.length) rows.push({ heading: "Exact landing", lines: [`${listWords(info.exact, names).join(", ")}.`] });
+  if (info.objective) rows.push({ heading: "Goal", lines: ["Landing here counts toward the board goal."] });
+  rows.push({ heading: "So far", lines: [info.here ? "The peg is here." : info.visited ? `Landed ${info.visited === 1 ? "once" : `${info.visited} times`}.` : info.passed ? `Passed ${info.passed === 1 ? "once" : `${info.passed} times`}.` : "Not reached yet."] });
+  if (wingLabel) rows[0].lines.unshift(`In the ${wingLabel}.`);
+  return rows;
 }
 
 // ---------- What the engine is waiting on ----------
@@ -126,8 +176,10 @@ export type Decision =
   | { kind: "over"; status: string }
   | { kind: "roll"; pairs: number[][]; pockets: number[] }
   | { kind: "keep"; keeps: KeepChoice[]; reroll: boolean; nudges: number; pocketRoom: boolean }
-  | { kind: "branch"; at: string; options: string[] }
-  | { kind: "scene"; scene: string; vs: boolean; halt: boolean }
+  /** `ahead`: the spaces down each branch (the engine shows three), by the branch's first space. */
+  | { kind: "branch"; at: string; options: string[]; ahead: Record<string, { id: string; kind: string }[]> }
+  /** `intro`: the perspective switch a hand-off opens the chapter with. */
+  | { kind: "scene"; scene: string; vs: boolean; halt: boolean; intro: boolean }
   | { kind: "bout"; bout: any }
   /** `more`: level-ups queued behind this one (a big XP gain can cross two thresholds at once). */
   | { kind: "levelUp"; pending: any; options: { option: Option; index: number; legal: boolean }[]; more: number }
@@ -140,8 +192,8 @@ export function decisionOf(env: RunEnv, state: RunState): Decision {
   const legal = legalActions(env, state) as RunAction[];
   if (state.status !== "active" || !legal.length) return { kind: "over", status: state.status };
   const pending = state.queue[0];
-  if (pending?.kind === "branch") return { kind: "branch", at: pending.at, options: [...pending.options] };
-  if (pending?.kind === "scene") return { kind: "scene", scene: pending.scene, vs: Boolean(pending.vs), halt: Boolean(pending.halt) };
+  if (pending?.kind === "branch") return { kind: "branch", at: pending.at, options: [...pending.options], ahead: describe(env, state).pending?.ahead ?? {} };
+  if (pending?.kind === "scene") return { kind: "scene", scene: pending.scene, vs: Boolean(pending.vs), halt: Boolean(pending.halt), intro: Boolean(pending.intro) };
   if (pending?.kind === "bout") return { kind: "bout", bout: describe(env, state).bout };
   if (pending?.kind === "choice") {
     const legalIndex = new Set(legal.filter((action) => action.type === "choose").map((action) => action.option as number));
@@ -224,6 +276,11 @@ export function goldStarsOf(chapter: any): number {
   return (chapter?.rewards?.firstClear ?? []).filter((reward: any) => reward.kind === "forgeMaterial").reduce((sum: number, reward: any) => sum + (reward.amount ?? 0), 0);
 }
 
+/** The Gold Stars an arc's completion pays (its onComplete forgeMaterial rewards, read from the data). */
+export function arcStars(arc: any): number {
+  return (arc?.rewards?.onComplete ?? []).filter((reward: any) => reward.kind === "forgeMaterial").reduce((sum: number, reward: any) => sum + (reward.amount ?? 0), 0);
+}
+
 export type ChapterCard = { id: string; number: number; title: string; playable: boolean; won: boolean; current: boolean; goldStars: number; bossId: string | null };
 
 /** An arc's chapters for the picker: playable when the chapter has a board; `won` and `current` from the save. */
@@ -242,7 +299,9 @@ export const sagaArcs = (env: RunEnv): any[] => (env.pkg.meta?.saga?.arcs ?? [..
 export function receiptView(env: RunEnv, state: RunState, names: Names) {
   const receipt = runReceipt(env, state) as any;
   const chapter = env.pkg.chapters.get(state.chapterId);
-  const watched = receipt.bouts.filter((bout: any) => bout.how && bout.how !== "hand").length;
+  const quick = receipt.bouts.filter((bout: any) => bout.how === "quick").length;
+  const watched = receipt.bouts.filter((bout: any) => bout.how && bout.how !== "hand" && bout.how !== "quick").length;
+  const ways = [`${receipt.bouts.length - watched - quick} by hand`, watched ? `${watched} watched` : "", quick ? `${quick} quick-filed` : ""].filter(Boolean).join(", ");
   return {
     ...receipt,
     won: receipt.status === "won",
@@ -254,7 +313,7 @@ export function receiptView(env: RunEnv, state: RunState, names: Names) {
     goal: chapter?.objective ? { label: chapter.objective.label ?? "Goal", progress: receipt.objective.progress ?? 0, count: chapter.objective.count ?? null, done: Boolean(receipt.objective.done) } : null,
     /** The case number as printed: the seed only (the package and chapter are on the receipt already). */
     caseLabel: `No. ${String(receipt.caseNumber).split("/").at(-1)}`,
-    boutsLine: `${receipt.bouts.length} bout${receipt.bouts.length === 1 ? "" : "s"}${receipt.bouts.length ? ` (${receipt.bouts.length - watched} by hand${watched ? `, ${watched} watched` : ""})` : ""}`,
+    boutsLine: `${receipt.bouts.length} bout${receipt.bouts.length === 1 ? "" : "s"}${receipt.bouts.length ? ` (${ways})` : ""}`,
     perkNames: receipt.perks.map((id: string) => env.pkg.perks.get(id)?.name ?? id),
     deskItemNames: receipt.deskItems.map((id: string) => env.pkg.deskItems.get(id)?.name ?? id),
   };
@@ -284,4 +343,61 @@ export function logNotes(log: LogEntry[]): string[] {
     else if (entry.kind === "stuck") notes.push("No way on: the move ends here");
   }
   return notes;
+}
+
+// ---------- Boss odds on a level-up, and what a bout pays (asked of the engine) ----------
+
+/**
+ * The boss bout as it stands now and as it would stand after each option of a level-up (framework S7, SM2-235): the
+ * engine plays each pick on a copy of the run (`step` is pure) and deals the boss preview from it. The odds worker
+ * measures each setup; null for an option the engine refuses (or a reroll of the offer).
+ */
+export function levelUpPreviews(env: RunEnv, state: RunState, options: { option: Option; index: number; legal: boolean }[]) {
+  const after = options.map(({ option, index, legal }) => {
+    if (!legal || option.internal) return null;
+    try { return bossPreview(env, (step(env, state, { type: "choose", option: index }) as { state: RunState }).state); } catch { return null; }
+  });
+  return { before: bossPreview(env, state), after };
+}
+
+export type BoutPay = { fight: string; watch: string; quick: string | null };
+
+/** What a win hands over, by name (the engine's winPreview): "Laminated Badge, Stapler Nunchaku or Overtime (rare perk)". */
+export function namedPrizes(env: RunEnv, named: { deskItems: string[]; perks: string[]; cards: string[] } | null | undefined, names: Names): string | null {
+  if (!named) return null;
+  const items = [
+    ...named.deskItems.map((id) => env.pkg.deskItems.get(id)?.name ?? id),
+    ...named.perks.map((id) => `${env.pkg.perks.get(id)?.name ?? id} (rare perk)`),
+    ...named.cards.map((id) => names.card(id)),
+  ];
+  if (!items.length) return null;
+  return items.length === 1 ? items[0] : `${items.slice(0, -1).join(", ")} or ${items.at(-1)}`;
+}
+
+/** The starter deck every chapter of an arc begins with (the catalog the run deals from). */
+export const starterDeckOf = (env: RunEnv): string[] => (env.catalog as { starterDeck?: string[] } | null)?.starterDeck ?? [];
+
+/** A deck as rows of a card and its copies, the rarest first (the cards that make this deck itself before the basics). */
+export function deckRows(deck: string[], added: string[] = []): { cardId: string; copies: number; added: boolean }[] {
+  const counts = new Map<string, number>();
+  for (const id of deck) counts.set(id, (counts.get(id) ?? 0) + 1);
+  const extra = new Set(added);
+  return [...counts].map(([cardId, copies]) => ({ cardId, copies, added: extra.has(cardId) }))
+    .sort((a, b) => Number(b.added) - Number(a.added) || a.copies - b.copies || a.cardId.localeCompare(b.cardId));
+}
+
+/**
+ * What each way into a bout pays, printed on its button before you choose (SM2-128): the engine's prizes for the bout
+ * (XP by hand or watched, half on Quick-file, Receipts, an elite's pick, a Carbon's card) and, for the boss, the
+ * chapter's Gold Stars on a first clear.
+ */
+export function boutPay(bout: { kind: string; prizes?: { xp: number; quickXp: number | null; receipts: number; deskItems: number; rarePerk: boolean; cards: number } }, goldStars = 0): BoutPay {
+  const prizes = bout.prizes ?? { xp: 0, quickXp: null, receipts: 0, deskItems: 0, rarePerk: false, cards: 0 };
+  const extra = [
+    prizes.deskItems ? `pick of ${prizes.deskItems} Desk Items${prizes.rarePerk ? " or a rare perk" : ""}` : "",
+    prizes.cards ? `pick of ${prizes.cards} cards` : "",
+    bout.kind === "boss" ? `wins the chapter${goldStars ? ` · ${goldStars} Gold Star${goldStars === 1 ? "" : "s"} (first clear)` : ""}` : "",
+  ].filter(Boolean);
+  const line = (xp: number) => [xp ? `+${xp} XP` : "", prizes.receipts ? `+${prizes.receipts} Receipts` : "", ...extra].filter(Boolean).join(" · ") || "No pay";
+  return { fight: line(prizes.xp), watch: line(prizes.xp), quick: prizes.quickXp === null ? null : line(prizes.quickXp) };
 }

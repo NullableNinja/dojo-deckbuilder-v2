@@ -220,6 +220,11 @@ export function fightLogEntries(game: EngineGame, human: number, limit = 32): Fi
         ? `${name(event.attacker)} ${verb(event.attacker, "hit", "hits")} ${name(event.defender)} with ${cardName(event.card)} for ${event.damage}. Attack ${event.attack} vs Defense ${event.block}.`
         : `${name(event.defender)} ${verb(event.defender, "block", "blocks")} ${possessive(event.attacker)} ${cardName(event.card)}${event.defense ? ` with ${cardName(event.defense)}` : ""}. Attack ${event.attack} vs Defense ${event.block}.`;
       case "knockout": return `K.O.! ${name(event.player)} ${verb(event.player, "are", "is")} down.`;
+      // Tag Team and Free-for-All: who comes in, who is out, and whom a player names as their target.
+      case "tag": return `${name(event.player)} ${verb(event.player, "tag", "tags")} in ${cardName(event.character)}.`;
+      case "replacement": return `${cardName(event.character)} ${verb(event.player, "steps in for you", "steps in")}.`;
+      case "elimination": return `${name(event.player)} ${verb(event.player, "are", "is")} out of the match.`;
+      case "target": return `${name(event.player)} ${verb(event.player, "target", "targets")} ${name(event.target)}.`;
       case "promotion": return `${name(event.player)} ${verb(event.player, "promote", "promotes")} to ${event.belt} Belt.`;
       case "belt-exam": return `${name(event.player)} ${verb(event.player, "complete", "completes")} a Belt Exam.`;
       case "scene-change": return `Scene Change: ${placeName(event)}.`;

@@ -85,7 +85,7 @@ test("validator: events need a free walk-away, known effects, short lines and fa
 test("validator: boards must be connected, keep story stops and the gate on every lap, and junctions must differ by theme", () => {
   hasError(broken((raw) => { const board = chapter(raw, "parry-1").board; board.edges = board.edges.filter(([from]) => from !== "t05"); }), /has no way out/);
   hasError(broken((raw) => { const board = chapter(raw, "parry-1").board; board.edges.push(["t04", "t06"]); }), /the story space can be skipped by a branch/);
-  hasError(broken((raw) => { for (const tile of chapter(raw, "parry-1").board.tiles) delete tile.wing; chapter(raw, "parry-1").board.tiles.filter((tile) => tile.id.startsWith("a")).forEach((tile, index) => { tile.kind = ["treasure", "event", "hazard", "event", "treasure"][index]; }); }), /differ only by length or cost/);
+  hasError(broken((raw) => { for (const tile of chapter(raw, "parry-1").board.tiles) delete tile.wing; chapter(raw, "parry-1").board.tiles.filter((tile) => tile.id.startsWith("a")).forEach((tile, index) => { tile.kind = ["treasure", "shortcut", "hazard", "shortcut", "treasure"][index]; if (tile.kind === "shortcut") tile.exit = "t14"; }); }), /differ only by length or cost/);
   hasError(broken((raw) => { chapter(raw, "parry-1").board.tiles.length = 20; }), /a board has 24 to 40/);
 });
 

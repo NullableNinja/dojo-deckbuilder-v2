@@ -84,6 +84,15 @@ export function drawEvent(env, state, log) {
 /** Deals the next event as the run's next decision (an event space, a quiet landing, or a space that deals on passing). */
 export function dealEvent(env, state, log) { enqueue(state, drawEvent(env, state, log)); }
 
+/**
+ * A gamble's odds as the wheel draws them (SM2-073): each outcome's share of the total weight, so the wheel's segments
+ * are exactly the odds the engine draws with (pickWeighted on the gamble stream).
+ */
+export function gambleShares(gamble = []) {
+  const total = gamble.reduce((sum, outcome) => sum + Math.max(0, outcome.weight ?? 1), 0) || 1;
+  return gamble.map((outcome) => ({ label: outcome.label, share: Math.max(0, outcome.weight ?? 1) / total }));
+}
+
 /** How many events use each voice (an event's setup `delivery`), and the largest share any one voice takes. */
 export function voiceMix(events) {
   const counts = {};

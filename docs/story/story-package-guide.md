@@ -49,6 +49,24 @@ The JSON Schema for every file is `content/story/schema/story-package.schema.jso
   `{ "kind": "forgeMaterial", "id": "gold-star", "amount": 2, "for": "protagonist" }`, paid once per chapter
   and once per arc, ever.
 
+- Every board names its shape in `topology`: `hand` (positions placed by hand over the board art), `ring-wings`,
+  `figure-8`, `two-loops`, `switchback` or `hub-spokes`. A package's playable chapters use at least four shapes. The
+  shape is how the board is drawn; the rules read only the spaces and their edges.
+- Every board has at least one shortcut tube (`"kind": "shortcut"`, `exit`, `cost` in Receipts), and about one space in
+  six acts when the peg passes it (a hazard, a witness, the Front Desk, or a noticeboard with `passing`).
+- A board goal (`objective`) needs as many ways to progress as its `count`: spaces with `"objective": true`, or exact
+  landings that give progress (`"exact": { "effects": [{ "kind": "objective.progress" }] }`, on the Front Desk for "land
+  exactly on the Front Desk").
+- A fight space can pin its own bout: `"bout": { "opponentId": "<Catalog ID>" }` on a `bout` space (give it a `label`,
+  such as "Grudge match at the hatch"). Each bout kind can name its scenes: `scene` (before), `onWin`, `onLoss`.
+- An arc hands over to the next lead with `next`: `{ "arcId", "when": { "arcComplete": "<this arc>" }, "chapterId",
+  "scene", "stamp", "tease" }`. The `scene` is written in that chapter's `script.json`; it plays before the first roll
+  when the player meets the new lead from the arc complete screen (not when the chapter is replayed), and the chapter
+  is filed under the `stamp` ("Crossed Paths"). The next arc's `opensAfter` usually names the same condition.
+- An elite pays a pick of two Desk Items or one rare perk; a routine fight can be quick-filed at the package's
+  `rules.quickFile.minOdds` (default 75%) for `rules.quickFile.xpShare` of its XP (default half). Elites and the boss
+  are always fought on the mat or watched.
+
 Missing art is a warning, never an error: every screen has a paper placeholder.
 
 `npm run story:check -- --sim 200` also plays every chapter 200 times from seeds and checks the bands: 14-20 rolls,

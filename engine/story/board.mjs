@@ -9,6 +9,13 @@ import { landOn, passOver, enterStart } from "./spaces.mjs";
 
 /** Space kinds a board may use (§3.2). */
 export const SPACE_KINDS = Object.freeze(["start", "bout", "elite", "boss-gate", "event", "shop", "rest", "training", "story", "treasure", "hazard", "crossroads", "shortcut", "witness", "door", "key"]);
+/**
+ * Board shapes (§3.1, SM2-222): `hand` (positions authored by hand over the board art), a ring with themed wings, a
+ * figure-8 of two lobes crossing at the middle, two loops joined by one-way bridges, a ladder of switchbacks, and a hub
+ * with spokes that run in toward the middle and back out. The shape is how the board is drawn and how its wings sit; the
+ * rules read only the spaces and their edges.
+ */
+export const TOPOLOGIES = Object.freeze(["hand", "ring-wings", "figure-8", "two-loops", "switchback", "hub-spokes"]);
 /** Kinds an event may never plant over or swap: the board's skeleton. */
 export const FIXED_KINDS = Object.freeze(["start", "boss-gate", "story", "door", "key", "crossroads", "shortcut"]);
 
@@ -34,6 +41,22 @@ export function gateOpen(env, state) {
   const laps = { ...env.pkg.rules.laps, ...env.pkg.chapters.get(state.chapterId).laps };
   return state.lapsDone + 1 >= laps.max || conditionMet(laps.gateOpens, runFacts(env, state));
 }
+
+/** The laps the gate waits for: the `lapsDone` its condition asks (read from the data), or every lap but the last. */
+function lapsForGate(laps) {
+  const asked = (condition) => (condition ? Math.max(condition.lapsDone ?? 0, ...(condition.allOf ?? []).map(asked)) : 0);
+  return asked(laps.gateOpens) || laps.max - 1;
+}
+
+/** The gate in words: open, or what it still waits for. */
+export const gateText = (env, state) => {
+  const chapter = env.pkg.chapters.get(state.chapterId);
+  if (gateOpen(env, state)) return "Gate open: the boss is waiting.";
+  const stopsLeft = (chapter.storyStops ?? []).filter((stop) => !state.seenScenes.includes(stop.scene)).length;
+  const lapsLeft = Math.max(0, lapsForGate({ ...env.pkg.rules.laps, ...chapter.laps }) - state.lapsDone);
+  const parts = [stopsLeft ? `${stopsLeft} story stop${stopsLeft === 1 ? "" : "s"}` : "", lapsLeft ? `${lapsLeft} lap${lapsLeft === 1 ? "" : "s"}` : ""].filter(Boolean);
+  return `Gate closed: ${parts.join(" and ") || "almost there"} to go.`;
+};
 
 /** The story stop on a space, when it is one: its scene and the lap it opens on. */
 export function storyStopAt(env, state, id) {

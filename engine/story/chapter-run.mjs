@@ -5,23 +5,28 @@
 //
 // env = { pkg: indexPackage(raw), catalog: { starterDeck: [cardId], pools: { market: [cardId], equipment: [cardId] } } }
 import { applyEffects, receiptCost, scheduleEvent } from "./effects.mjs";
-import { continueMove, gateOpen, jumpTo, kindOf, startMove, storyStopAt } from "./board.mjs";
+import { aheadOf, continueMove, gateOpen, gateText, jumpTo, kindOf, startMove, storyStopAt } from "./board.mjs";
 import { keepActions, keptMove, throwDice, throwablePairs, trivialThrow } from "./dice.mjs";
 import { gainXp, levelUpChoice, takePerk } from "./growth.mjs";
 import { emptyBoutNext, enqueue, enqueueFirst, idle, runFacts } from "./run-state.mjs";
 import { finishScene, sceneChoices } from "./scenes.mjs";
-import { boutSetup, endChapter, fileBout } from "./bouts.mjs";
+import { boutSetup, bossPreview, endChapter, fileBout } from "./bouts.mjs";
 import { settleIous, shopChoice } from "./spaces.mjs";
 import { nextRng, pickWeighted } from "./streams.mjs";
 import { conditionMet } from "./conditions.mjs";
+import { gambleShares } from "./events.mjs";
 
 export const RUN_VERSION = 1;
-export { boutSetup };
+export { boutSetup, bossPreview };
+/** How many spaces a crossroads shows down each branch before you pick (SM2-057). */
+export const BRANCH_LOOK = 3;
 
 /**
  * A new chapter run. `carry` is what the arc and the saga bring in: arc flags, the arc's drawn events, world flags,
  * chapters won and arcs complete (for conditions), the Keepsake Desk Item and the kept card, and `retry`: what a lost
- * try of this chapter left for the next one (an XP head start and extra Spare Uniforms, consolation.mjs).
+ * try of this chapter left for the next one (an XP head start and extra Spare Uniforms, consolation.mjs). `introScene` is
+ * a scene of this chapter that plays before the first roll: the perspective switch when an arc hands over to the next
+ * lead (saga.mjs arcHandoff).
  */
 export function createChapterRun(env, { arcId, chapterId, seed, replay = false, protagonistTags, carry = {} }) {
   const { pkg } = env;
@@ -46,6 +51,7 @@ export function createChapterRun(env, { arcId, chapterId, seed, replay = false, 
   // The head start first: it is the XP a lost try kept, so a Keepsake's XP bonus does not grow it.
   applyRetry(env, state, carry.retry);
   if (carry.keepsake && pkg.deskItems.has(carry.keepsake)) applyEffects(env, state, [{ kind: "deskItem.add", id: carry.keepsake }], []);
+  if (carry.introScene && chapter.script?.scenes?.[carry.introScene]) enqueue(state, { kind: "scene", scene: carry.introScene, intro: true });
   return state;
 }
 
@@ -117,8 +123,8 @@ function chooseOption(env, state, pending, index, log) {
   const queuedBefore = state.queue.length;
   applyEffects(env, state, option.effects ?? [], log);
   if (option.gamble) {
-    const outcome = pickWeighted(nextRng(state, "gamble"), option.gamble, (entry) => entry.weight);
-    log.push({ kind: "gamble", label: outcome.label });
+    const outcome = pickWeighted(nextRng(state, "gamble"), option.gamble, (entry) => entry.weight ?? 1);
+    log.push({ kind: "gamble", label: outcome.label, index: option.gamble.indexOf(outcome), shares: gambleShares(option.gamble) });
     applyEffects(env, state, outcome.effects ?? [], log);
   }
   if (option.internal === "jump") jumpTo(env, state, option.to, log);
@@ -177,20 +183,21 @@ export function replay(env, start, actions) {
   return actions.reduce((state, action) => step(env, state, action).state, start);
 }
 
-/** The laps the gate waits for: the `lapsDone` its condition asks (read from the data), or every lap but the last. */
-function lapsForGate(laps) {
-  const asked = (condition) => (condition ? Math.max(condition.lapsDone ?? 0, ...(condition.allOf ?? []).map(asked)) : 0);
-  return asked(laps.gateOpens) || laps.max - 1;
+/**
+ * What winning the waiting bout would hand over, by name (SM2-127): the Desk Items and perk an elite offers and the
+ * cards a pick deals. A dry run of the win on a copy of the run (step never changes the state it is given), so the
+ * names are exactly the ones a win deals.
+ */
+export function winPreview(env, state) {
+  if (state.queue[0]?.kind !== "bout") return null;
+  const { state: after } = step(env, state, { type: "boutResult", won: true, hpAfter: state.hp, how: "hand" });
+  const picks = after.queue.filter((entry) => entry.kind === "choice" && (entry.source === "eliteReward" || entry.source === "offer")).flatMap((entry) => entry.options);
+  return {
+    deskItems: picks.filter((option) => option.deskItem).map((option) => option.deskItem),
+    perks: picks.filter((option) => option.perk).map((option) => option.perk),
+    cards: picks.filter((option) => option.card).map((option) => option.card),
+  };
 }
-
-const gateText = (env, state) => {
-  const chapter = env.pkg.chapters.get(state.chapterId);
-  if (gateOpen(env, state)) return "Gate open: the boss is waiting.";
-  const stopsLeft = (chapter.storyStops ?? []).filter((stop) => !state.seenScenes.includes(stop.scene)).length;
-  const lapsLeft = Math.max(0, lapsForGate({ ...env.pkg.rules.laps, ...chapter.laps }) - state.lapsDone);
-  const parts = [stopsLeft ? `${stopsLeft} story stop${stopsLeft === 1 ? "" : "s"}` : "", lapsLeft ? `${lapsLeft} lap${lapsLeft === 1 ? "" : "s"}` : ""].filter(Boolean);
-  return `Gate closed: ${parts.join(" and ") || "almost there"} to go.`;
-};
 
 /** Everything the app shows, computed by the rules: the run strip, the board's spaces as they stand, the decision waiting. */
 export function describe(env, state) {
@@ -200,15 +207,23 @@ export function describe(env, state) {
     status: state.status, chapterId: state.chapterId, arcId: state.arcId, protagonistId: state.protagonistId, seed: state.seed,
     strip: { hp: state.hp, maxHp: state.maxHp, xp: state.xp, level: state.level, nextLevelAt: env.pkg.rules.levels[state.level] ?? null, receipts: state.receipts, lap: state.lapsDone + 1, lapsMax: { ...env.pkg.rules.laps, ...chapter.laps }.max, tokens: { ...state.tokens }, pocket: state.pocket.map((entry) => entry.steps), deskItems: [...state.deskItems], curses: [...state.curses], ious: state.ious.map((iou) => ({ label: iou.label, dueAt: iou.dueAt })) },
     objective: chapter.objective ? { label: chapter.objective.label, progress: state.objective.progress, count: chapter.objective.count, done: state.objective.done } : null,
-    gate: { open: gateOpen(env, state), text: gateText(env, state) },
+    gate: { open: gateOpen(env, state), text: gateText(env, state), at: chapter.board.bossGate },
     peg: state.peg,
     spaces: [...chapter.board.tiles.values()].map((tile) => ({ id: tile.id, x: tile.x, y: tile.y, kind: kindOf(env, state, tile.id), wing: tile.wing ?? null, label: tile.label ?? null, visited: state.visited[tile.id] ?? 0, passed: state.passed[tile.id] ?? 0, story: storyStopAt(env, state, tile.id), dealsOnPass: (tile.passing ?? []).some((effect) => effect.kind === "event.draw") })),
-    pending: pending?.kind === "scene" ? { ...pending, choices: sceneChoices(env, state, pending.scene) } : pending,
-    bout: boutSetup(env, state),
+    pending: describePending(env, state, pending),
+    bout: pending?.kind === "bout" ? { ...boutSetup(env, state), named: winPreview(env, state) } : null,
     thrown: state.thrown,
     canRoll: idle(state),
     consolation: state.consolation,
   };
+}
+
+/** The decision waiting, with what the app shows beside it: a scene's choices, or the spaces down each branch. */
+function describePending(env, state, pending) {
+  if (pending?.kind === "scene") return { ...pending, choices: sceneChoices(env, state, pending.scene) };
+  if (pending?.kind !== "branch") return pending;
+  const ahead = Object.fromEntries(pending.options.map((first) => [first, [first, ...aheadOf(env, state, BRANCH_LOOK - 1, first)].map((id) => ({ id, kind: kindOf(env, state, id) }))]));
+  return { ...pending, ahead };
 }
 
 /** The printed receipt for a chapter run (framework §6.4), win or loss. */
