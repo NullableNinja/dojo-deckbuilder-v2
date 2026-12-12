@@ -41,7 +41,7 @@ function checkPose(report, file, path, pose, context) {
 }
 
 /** Where each outside-Story kind's content lives, and the list on the effect that names it (framework §1.3). */
-const OUTSIDE_CONTENT = { "jobBoard.add": ["jobContracts", "contracts", "content/job-board.json"], "ladder.eventAdd": ["ladderEvents", "events", "content/field-test.json"] };
+const OUTSIDE_CONTENT = { "jobBoard.add": ["jobContracts", "contracts", "content/job-board.json"], "ladder.eventAdd": ["ladderEvents", "events", "content/field-test.json"], "banter.add": ["banterLines", "lines", "content/world-banter.json"] };
 
 /**
  * A chapter's World Changes: unique ids, `when` a win or a canon event reveal, known effect kinds, world. flags, and

@@ -56,6 +56,7 @@ const parry = {
           { kind: "location.variant", location: "office-cubicle-maze", variant: "invoices-taped" },
           { kind: "jobBoard.add", contracts: ["job-world-wx19-refund"], flag: "world.wx19-everywhere" },
           { kind: "home.pin" },
+          { kind: "banter.add", lines: ["world-wx19-parry-1", "world-wx19-bento-1", "world-wx19-steve-1"], flag: "world.wx19-everywhere" },
         ],
       }],
       // A figure-8: the lower lobe climbs to the hub at the middle, the loop goes round the upper lobe (the canteen) and
@@ -83,6 +84,7 @@ const parry = {
         effects: [
           { kind: "flag.set", flag: "world.falling-class-audit" },
           { kind: "ladder.eventAdd", events: ["world-falling-class-audit"], flag: "world.falling-class-audit" },
+          { kind: "banter.add", lines: ["world-audit-gramma-1", "world-audit-parry-1", "world-audit-steve-1"], flag: "world.falling-class-audit" },
         ],
       }],
       // Two loops: one tall loop round the hall, crossed by the corridor, so the class downstairs and the first-aid room

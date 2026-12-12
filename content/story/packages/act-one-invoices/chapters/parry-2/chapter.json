@@ -144,6 +144,15 @@
         },
         {
           "kind": "home.pin"
+        },
+        {
+          "kind": "banter.add",
+          "lines": [
+            "world-wx19-parry-1",
+            "world-wx19-bento-1",
+            "world-wx19-steve-1"
+          ],
+          "flag": "world.wx19-everywhere"
         }
       ]
     }
