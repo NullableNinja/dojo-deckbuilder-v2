@@ -131,3 +131,5 @@
 .bout-reel__speeds { display: flex; gap: 4px; margin-right: auto; }
 .bout-reel__speeds .button { min-width: 44px; padding-inline: 10px; }
 .bout-reel__speeds .button[aria-checked="true"] { color: var(--pf-on-action); background: var(--pf-action); border-color: var(--pf-action); }
+/* Take over (Story Mode, SM2-133/139): the nudge at a big moment is a plain line beside the button, never a focus grab. */
+.bout-reel__nudge { flex: 1 1 100%; margin: 0; color: var(--pf-action-text); font-weight: 700; font-size: 14px; }

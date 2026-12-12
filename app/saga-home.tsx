@@ -20,7 +20,7 @@ import { sagaNames } from "./saga-assets";
 import { SAGA_KEY, arcGrantKey, arcHandoff, chapterStamp, nextOnDocket, sagaSpine } from "../engine/story/saga.mjs";
 import { usePaperToast } from "./paper-toast-context";
 import { SagaChapterPlay, type BoutResult } from "./saga-play";
-import { boutContext, boutOnMat, launchSagaBout, resumeSagaBout, sagaBoutResult, type SagaBout } from "./saga-launch";
+import { boutContext, boutOnMat, launchSagaBout, takeOverSagaBout, resumeSagaBout, sagaBoutResult, type SagaBout } from "./saga-launch";
 import {
   absorbV1, boutKey, fileChapterWin, commitSaga, fileBoutResult, finishRun, forgeMaterialIn, holdsLog, pickKeepsake, readSaga, reconcileSaga, runState, sagaProgress,
   startChapter, startHandoff, startNight, withActions, withBoutOut, type Saga, type SagaRun, type WorldBulletin as WorldBulletinRecord,
@@ -28,6 +28,8 @@ import {
 import type { RunAction, RunEnv, RunState } from "./saga-view.ts";
 import { NightShift } from "./saga-night";
 import { replayMeritLine } from "./replay-merit";
+import { sagaHaptic } from "./saga-foley";
+import type { SavedSession } from "./engine-session";
 import "./saga.css";
 
 const SagaWatch = lazyWithRetry(() => import("./saga-watch"));
@@ -191,6 +193,16 @@ export default function SagaHome({ board, ledger = false }: { board: boolean; le
     if (state) launchSagaBout(bout, key, boutContext(env, state, bout));
   };
 
+  /** Take over (SM2-133, SM2-176): the watched bout goes to the mat at the beat on screen, a short haptic marking it. */
+  const takeOver = (watched: Watching, save: SavedSession) => {
+    const state = saga.run ? runState(env, saga.run) : null;
+    setWatching(null);
+    if (!state) return;
+    sagaHaptic(still, [10, 40, 10]);
+    commitSaga((stored) => withBoutOut(stored, "hand"));
+    takeOverSagaBout(watched.bout, watched.key, boutContext(env, state, watched.bout), save);
+  };
+
   const toChapters = () => {
     setState((now) => ({ saga: now.saga, finished: null }));
     setCelebrating(null);
@@ -224,7 +236,8 @@ export default function SagaHome({ board, ledger = false }: { board: boolean; le
         boutOnMat={Boolean(saga.run?.bout && boutOnMat(key))} onResumeBout={resumeSagaBout}
         />
       {watching && <Suspense fallback={<p className="saga-watch-loading" role="status">Setting up the bout…</p>}>
-        <SagaWatch bout={watching.bout} boutKey={watching.key} place={chapterPlace} onDone={(result) => { const { file } = watching; setWatching(null); file({ ...result, how: "watched" }); }} />
+        <SagaWatch bout={watching.bout} boutKey={watching.key} place={chapterPlace} onDone={(result) => { const { file } = watching; setWatching(null); file({ ...result, how: "watched" }); }}
+          onTakeOver={(save) => takeOver(watching, save)} />
       </Suspense>}
     </div>;
   }

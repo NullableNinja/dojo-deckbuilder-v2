@@ -36,7 +36,7 @@ export const REEL_SPEEDS = [0, 1, 2, 4] as const;
 export type ReelSpeed = (typeof REEL_SPEEDS)[number];
 const SPEED_WORDS: Record<ReelSpeed, string> = { 0: "Step", 1: "1×", 2: "2×", 4: "4×" };
 
-export function BoutReelDialog({ beats, fighters, start, place, cardName, onClose, between, stamp, eyebrow, opening, closing, calls, finishLabel = "See the report", fastStart = false, closeAfterMs, ticker, startStatus, speed: initialSpeed, onSpeed, onSkip, onDismiss }: {
+export function BoutReelDialog({ beats, fighters, start, place, cardName, onClose, between, stamp, eyebrow, opening, closing, calls, finishLabel = "See the report", fastStart = false, closeAfterMs, ticker, startStatus, speed: initialSpeed, onSpeed, onSkip, onDismiss, onTakeOver }: {
   beats: ReelBeat[]; fighters: [Fighter, Fighter]; start: [number, number]; place: string; cardName: (id: string) => string; onClose: () => void;
   /**
    * A watch-it-back reel (nothing waits on its result) can be left at any moment: a close button in the header and a
@@ -70,6 +70,8 @@ export function BoutReelDialog({ beats, fighters, start, place, cardName, onClos
   onSpeed?: (speed: ReelSpeed) => void;
   /** Skip to the end was pressed: the share of the beats not shown (a host files them as unwatched). */
   onSkip?: (skippedShare: number) => void;
+  /** Take over (Story Mode): play on from the beat on screen; gets that beat's event index (-1 before the first). */
+  onTakeOver?: (eventIndex: number) => void;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [still] = useState(() => cardMotionDisabled());
@@ -116,6 +118,11 @@ export function BoutReelDialog({ beats, fighters, start, place, cardName, onClos
     else if (beat.kind === "finish") playFoley(beat.reason === "knockout" ? "knockout" : "bell");
   }, [index, impact]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // The big moments Ringside nudges you at (SM2-139), without moving focus or timing you out: your fighter at 30% HP or
+  // less, or the opponent at 25% or less.
+  const bigMoment = onTakeOver && !finished && index >= 0 ? (hp[0] <= fighters[0].maxHp * 0.3 ? "yours" : hp[1] <= fighters[1].maxHp * 0.25 ? "theirs" : null) : null;
+  /** The event index of the beat on screen (the opening face-off is before the first). */
+  const takeOverAt = () => onTakeOver?.(beat && "at" in beat ? beat.at : -1);
   const skip = () => { if (index < last) onSkip?.((last - Math.max(index, 0)) / Math.max(1, beats.length)); setImpact(false); setIndex(last); };
   const stepOn = () => { setImpact(false); setIndex((now) => Math.min(last, now + 1)); };
   // At 2× and 4× a screen reader hears one line a round, not every beat (SM2-193).
@@ -163,6 +170,8 @@ export function BoutReelDialog({ beats, fighters, start, place, cardName, onClos
         {REEL_SPEEDS.map((value) => <button key={value} type="button" role="radio" aria-checked={rate === value} className="button ghost" onClick={() => pickRate(value)}>{SPEED_WORDS[value]}</button>)}
       </div>}
       {!finished && speeds && rate === 0 && <button type="button" className="button primary" onClick={stepOn}>Next beat</button>}
+      {!finished && onTakeOver && <button type="button" className={`button ${bigMoment ? "primary" : "ghost"} bout-reel__takeover`} onClick={takeOverAt}>Take over</button>}
+      {bigMoment && <p className="bout-reel__nudge">{bigMoment === "yours" ? `${fighters[0].name} is in trouble: take over?` : `${fighters[1].name} is nearly down: finish it yourself?`}</p>}
       {!finished && <button type="button" className="button ghost" onClick={skip}>Skip to the end</button>}
       {onBreak && between}
       {finished && !onBreak && <button type="button" ref={finishRef} className="button primary" onClick={onClose}>{finishLabel} <span aria-hidden="true">→</span></button>}

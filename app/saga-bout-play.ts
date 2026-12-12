@@ -4,7 +4,7 @@
 // fixed seed set for the bout card's odds and Quick-file (app/saga-odds.worker.ts). No React, no storage: it runs in a
 // Web Worker. The same setup, seed and table always give the same result.
 import { difficultyPolicy } from "../engine/difficulty.mjs";
-import { EngineSession, type BotPolicy, type EngineGame, type TableOptions } from "./engine-session.ts";
+import { EngineSession, type BotPolicy, type EngineGame, type SavedSession, type TableOptions } from "./engine-session.ts";
 import type { ReelEvent } from "./bout-reel";
 import { boutChapter } from "./saga-chapter.ts";
 export { boutChapter };
@@ -105,4 +105,34 @@ export function quickFileSagaBout(bout: BoutToPlay, table: TableOptions): BoutOu
   const { session, game } = sagaBoutSession(bout, table, { kind: SAGA_EVENT, id: `quick:${bout.seed}`, ...boutChapter(bout) });
   playToEnd(session, game);
   return { ...outcomeOf(game), receipt: autoReceipt(session, game, "quick") };
+}
+
+/** The Auto style the watched protagonist is filed under before a take-over (content/auto-styles.json `default`). */
+const WATCHED_STYLE = "balanced";
+
+/**
+ * Take over (framework §7, SM2-133): the watched bout as a save the mat resumes with the player in the protagonist's
+ * seat, at the exact state of the beat on screen. The bout replays from setup + decisions, so the cut is found by
+ * replaying prefixes: the fewest decisions after which the game holds the beat's event (`eventIndex`). Every decision
+ * before the cut is filed as Auto's (watched at `speed` when faster than 1x), every one after it as the player's, so the
+ * payroll pays in proportion to the share played by hand (SM2-138). `event` is what the mat files the result under.
+ */
+export function takeOverSave(session: EngineSession, eventIndex: number, { speed = 1, event }: { speed?: number; event?: SavedSession["setup"]["event"] } = {}): SavedSession | null {
+  const saved = session.save();
+  const setup = { ...saved.setup, humanSeats: [0], ...(event ? { event } : {}) };
+  const reached = (count: number) => {
+    const probe = EngineSession.restore({ format: 1, setup: saved.setup, decisions: saved.decisions.slice(0, count) });
+    return Boolean(probe && (probe.game.events.length > eventIndex || probe.game.winner !== null));
+  };
+  let low = 0;
+  let high = saved.decisions.length;
+  while (low < high) { const mid = Math.floor((low + high) / 2); if (reached(mid)) high = mid; else low = mid + 1; }
+  const cut = low;
+  const decisions = saved.decisions.slice(0, cut);
+  const rate = Math.floor(speed);
+  const watched = rate > 1 && cut ? { speeds: Object.fromEntries(decisions.map((_, index) => [String(index), rate])) } : undefined;
+  const control = [{ at: 0, seat: 0, controller: { kind: "auto" as const, style: WATCHED_STYLE } }, { at: cut, seat: 0, controller: { kind: "person" as const } }];
+  const save: SavedSession = { format: 1, setup, decisions, control, ...(watched ? { watched } : {}) };
+  const check = EngineSession.restore(save);
+  return check && check.game.winner === null ? save : null;
 }
