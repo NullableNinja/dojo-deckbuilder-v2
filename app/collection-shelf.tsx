@@ -5,6 +5,7 @@
 import { useEffect, useState } from "react";
 import { artistUrl } from "./card-art";
 import { CardFace, type FaceCard } from "./card-face";
+import type { Refined } from "./card-face-model.ts";
 import { economy, type SeriesStatus } from "./career";
 import type { Edition } from "./editions";
 import { serializeRoute, type SiteRoute } from "./routing";
@@ -48,10 +49,13 @@ export function useCollectionFaces() {
   return faces;
 }
 
-/** A card's face for the pack opening and the binder: its digital face, or its illustration while the faces load. */
-export function CollectionCardArt({ cardKey, faces, size = "sm" }: { cardKey: string; faces?: Map<string, FaceCard>; size?: "sm" | "md" }) {
+/**
+ * A card's face for the pack opening and the binder: its digital face, or its illustration while the faces load.
+ * `refined`: the Gold Star refinement the player's copies carry (the face raises its number and wears the mark).
+ */
+export function CollectionCardArt({ cardKey, faces, size = "sm", refined }: { cardKey: string; faces?: Map<string, FaceCard>; size?: "sm" | "md"; refined?: Refined }) {
   const face = faces?.get(cardId(cardKey));
-  return face ? <CardFace card={face} size={size} stampKey={cardKey} /> : <img className="collection-binder-art" src={imageFor(cardKey)} alt="" loading="lazy" decoding="async" />;
+  return face ? <CardFace card={refined ? { ...face, refined } : face} size={size} stampKey={cardKey} /> : <img className="collection-binder-art" src={imageFor(cardKey)} alt="" loading="lazy" decoding="async" />;
 }
 
 export function RecentCards({ opened, faces }: { opened: string[]; faces?: Map<string, FaceCard> }) {
