@@ -143,3 +143,12 @@ test("Home's shell loads the note only on a device that may owe it (the gate rea
   assert.doesNotMatch(source("app/companion-app.tsx"), /from "\.\/reprinted-cards"/, "the note's module is lazy");
   assert.doesNotMatch(source("app/reprinted-cards-gate.ts"), /reprints\.json|from "\.\/career/, "the gate loads no card data");
 });
+
+test("the note is delivered once: leaving Home or the page while it is open closes it and marks it read", () => {
+  const sheet = read("app/reprinted-cards.tsx");
+  const mount = sheet.slice(sheet.indexOf("export function ReprintedCardsMount"), sheet.indexOf("export function ReprintedCardsLink"));
+  assert.match(mount, /const close = \(\) => \{ setOpen\(false\); markSeen\(\); \};/);
+  assert.match(mount, /useEffect\(\(\) => \{ if \(open && !onHome\) close\(\); \}, \[open, onHome\]\);/, "it belongs to Home: another page never opens under it");
+  assert.match(mount, /addEventListener\("pagehide", markSeen\)/, "a reload while it is open never brings it back");
+  assert.match(mount, /onClose=\{close\}/);
+});
