@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Load budgets for the built site (docs/performance-audit.md). Runs after `vite build` (npm run build), so a change that
-// drags the card databases or the rules runtime back into the shell fails CI.
+// drags the card databases or the rules runtime back into the shell, or bloats a Story route, fails CI.
 //
 //   node scripts/check-bundle-budget.mjs [dist]            check the budgets (exit 1 on a breach)
 //   node scripts/check-bundle-budget.mjs [dist] --report   also list every chunk with its sizes (Markdown)
@@ -21,6 +21,19 @@ export const BUDGETS = {
   /** No single file in the shell may be bigger than this (raw): a sign a database was inlined. */
   shellFileRaw: 700 * 1024,
 };
+
+/**
+ * Story Mode's routes, each loaded lazily on top of the shell (docs/story-mode-v2-plan.md, M4). A route is the static
+ * closure of its lazy entry chunk, minus the shell and minus the routes listed in `after` (already downloaded on the
+ * way in). `forbid` names the FORBIDDEN databases a route must not carry: the board paints without the rules runtime,
+ * the structured effects or the rulebook (those wait for a bout). It still reads the card list for its fighters' decks
+ * (SM2-210 keeps that printing; moving it out of the board is the bundle split's job, not this check's).
+ */
+export const STORY_ROUTES = [
+  { name: "Story board", entry: "saga-home", after: [], jsGzip: 300 * 1024, cssGzip: 40 * 1024, forbid: ["triggerLabel", "resolver", "meaning"] },
+  { name: "Story Ringside", entry: "saga-watch", after: ["saga-home"], jsGzip: 460 * 1024, cssGzip: 20 * 1024, forbid: [] },
+  { name: "Story Arc Ledger", entry: "saga-ledger", after: ["saga-home"], jsGzip: 32 * 1024, cssGzip: 10 * 1024, forbid: ["sourceRulesVersion", "triggerLabel", "resolver", "meaning"] },
+];
 
 /**
  * Databases that must never be in the shell, recognised by a key every record carries. A slim index of the same cards
@@ -77,6 +90,51 @@ export function checkShell({ js, css }, readAsset) {
   return { jsGzip, cssGzip, problems };
 }
 
+/** A chunk's name without its content hash ("saga-home-Bd43_KA4.js" → "saga-home"). */
+export const chunkName = (file) => file.replace(/-[\w-]{8}\.(?:js|css)$/, "");
+
+/**
+ * The files a lazy route adds: its entry chunk's static closure, minus `loaded` (files already downloaded). A chunk's
+ * stylesheet shares its name, so the route's CSS is every stylesheet named after one of its chunks.
+ */
+export function routeFiles(entry, assets, readAsset, loaded = []) {
+  const start = assets.filter((file) => file.endsWith(".js") && chunkName(file) === entry);
+  if (!start.length) return null;
+  const js = staticClosure(start, readAsset).filter((file) => !loaded.includes(file)).sort();
+  const names = new Set(js.map(chunkName));
+  const css = assets.filter((file) => file.endsWith(".css") && names.has(chunkName(file)) && !loaded.includes(file)).sort();
+  return { js, css };
+}
+
+/** Every breach of a Story route's budgets, as sentences. */
+export function checkRoute(route, files, readAsset) {
+  if (!files) return { jsGzip: 0, cssGzip: 0, problems: [`${route.name}: no chunk named ${route.entry} in the build; update STORY_ROUTES.`] };
+  const gzip = (file) => gzipSync(readAsset(file), { level: 9 }).length;
+  const jsGzip = files.js.reduce((sum, file) => sum + gzip(file), 0);
+  const cssGzip = files.css.reduce((sum, file) => sum + gzip(file), 0);
+  const problems = [];
+  if (jsGzip > route.jsGzip) problems.push(`${route.name} adds ${kb(jsGzip)} of JS gzip, over its ${kb(route.jsGzip)} budget.`);
+  if (cssGzip > route.cssGzip) problems.push(`${route.name} adds ${kb(cssGzip)} of CSS gzip, over its ${kb(route.cssGzip)} budget.`);
+  const rules = FORBIDDEN.filter((rule) => route.forbid.includes(rule.marker));
+  for (const file of files.js) {
+    for (const rule of rules) {
+      if (occurrences(readAsset(file), rule.marker) >= rule.limit) problems.push(`${route.name}: ${file} carries ${rule.name}; load it when a bout starts.`);
+    }
+  }
+  return { jsGzip, cssGzip, problems };
+}
+
+/** Check every Story route against the shell it loads on top of. */
+export function checkStoryRoutes(shell, assets, readAsset, routes = STORY_ROUTES) {
+  const shellLoaded = [...shell.js, ...shell.css];
+  const closures = new Map(routes.map((route) => [route.entry, routeFiles(route.entry, assets, readAsset, shellLoaded)]));
+  return routes.map((route) => {
+    const before = route.after.flatMap((entry) => { const files = closures.get(entry); return files ? [...files.js, ...files.css] : []; });
+    const files = routeFiles(route.entry, assets, readAsset, [...shellLoaded, ...before]);
+    return { route, files, ...checkRoute(route, files, readAsset) };
+  });
+}
+
 const kb = (bytes) => `${(bytes / 1024).toFixed(1)} KB`;
 
 function report(dist, shell) {
@@ -101,6 +159,11 @@ function main() {
   if (args.includes("--report")) console.log(`${report(dist, shell)}\n`);
   const { jsGzip, cssGzip, problems } = checkShell(shell, readAsset);
   console.log(`Shell (Home's first paint): ${shell.js.length} JS files, ${kb(jsGzip)} gzip (budget ${kb(BUDGETS.shellJsGzip)}); CSS ${kb(cssGzip)} gzip (budget ${kb(BUDGETS.shellCssGzip)}).`);
+  const assets = readdirSync(join(dist, "assets"));
+  for (const result of checkStoryRoutes(shell, assets, readAsset)) {
+    console.log(`${result.route.name}: ${result.files?.js.length ?? 0} more JS files, ${kb(result.jsGzip)} gzip (budget ${kb(result.route.jsGzip)}); CSS ${kb(result.cssGzip)} gzip (budget ${kb(result.route.cssGzip)}).`);
+    problems.push(...result.problems);
+  }
   if (problems.length) {
     for (const problem of problems) console.error(`  ✗ ${problem}`);
     process.exit(1);

@@ -51,7 +51,8 @@
     "perf:budget": "node scripts/check-bundle-budget.mjs dist --report",
     "perf:audit": "node scripts/perf-audit.mjs",
     "ladder:measure": "node --experimental-strip-types --no-warnings scripts/ladder-measure.mjs",
-    "ladder:check": "node scripts/ladder-check.mjs"
+    "ladder:check": "node scripts/ladder-check.mjs",
+    "check:story-budget": "node scripts/check-bundle-budget.mjs"
   },
   "dependencies": {
     "qrcode-generator": "2.0.4",
