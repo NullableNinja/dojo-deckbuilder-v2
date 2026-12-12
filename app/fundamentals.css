@@ -112,3 +112,14 @@
 @media (max-width: 760px) {
   .exhibit-action.pf-pinned-cta { padding: 10px 12px; border: 1.5px solid var(--pf-line-strong); border-radius: 4px; background: var(--pf-surface-raised); box-shadow: 0 6px 18px var(--pf-shadow-ink-color); }
 }
+
+/* Phones: the study notes fold behind one 48px row under the exam (mobile audit reference-5, owner calls). */
+.exhibit-study { margin-top: 12px; border: 1px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); background: var(--pf-surface); }
+.exhibit-study > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; min-height: 48px; padding: 6px 40px 6px 12px; position: relative; color: var(--pf-ink); font: 700 15px/1.2 var(--pf-sans); cursor: pointer; list-style: none; }
+.exhibit-study > summary::-webkit-details-marker { display: none; }
+.exhibit-study > summary small { color: var(--pf-ink-soft); font: 700 12px/1.2 var(--pf-mono); letter-spacing: .04em; }
+.exhibit-study > summary::after { content: "›"; position: absolute; right: 14px; top: 50%; translate: 0 -50%; font-size: 24px; transition: rotate .18s ease; }
+.exhibit-study[open] > summary::after { rotate: 90deg; }
+.exhibit-study > summary:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
+.exhibit-study > div { padding: 0 12px 12px; }
+@media (prefers-reduced-motion: reduce) { .exhibit-study > summary::after { transition: none; } }

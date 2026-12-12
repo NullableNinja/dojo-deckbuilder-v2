@@ -298,3 +298,14 @@ test("mobile audit batch 17: notes wait behind any open aria-modal sheet, not on
   assert.match(hooks, /attributeFilter: \["aria-modal", "open"\]/);
   assert.match(hooks, /window\.requestAnimationFrame\(\(\) => \{ frame = 0; listener\(\); \}\)/, "mutations are coalesced to one check a frame");
 });
+
+test("mobile audit batch 18: 44px word and permalink targets, folded study notes and glance, Forge sideways", () => {
+  const rules = read("app/rules-reader.css");
+  assert.match(rules, /\.section-permalink \{ flex: 0 0 auto; width: 44px; height: 44px;/, "the ¶ Copy link button is 44px");
+  assert.match(rules, /\.gloss-term::after \{ content: ""; position: absolute; inset: -12px -4px; \}/, "glossary words get a 44px hit area without moving the line");
+  assert.match(read("app/term.css"), /\.term-word::after \{ content: ""; position: absolute; inset: -14px -4px; \}/, "Clearance Level and Durability words clear 44px");
+  assert.match(read("app/fundamentals-page.tsx"), /<details className="exhibit-study">/, "Fundamentals study notes fold on phones");
+  assert.match(read("app/personnel-page.tsx"), /<details className="personnel-glance"><summary>At a glance<\/summary>\{glance\}<\/details>/, "Personnel At a glance folds on phones");
+  assert.doesNotMatch(read("app/personnel.css"), /font:[^;]*\b(9\.5|10)px/, "personnel labels at the 12px floor");
+  assert.match(read("app/card-forge.css"), /\.forge-builder-main:has\(> \.forge-bench\) \{ display: grid; grid-template-columns: 168px minmax\(0, 1fr\);/, "sideways the Forge bench stands beside the step");
+});
