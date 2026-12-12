@@ -7,7 +7,6 @@ import { cloudConfig, withoutTokenFragment } from "./cloud-config.ts";
 import { syncOnce, travelsToCloud, type SyncDevice, type SyncResult } from "./cloud-sync.ts";
 import type { Provider, SupabaseCloud } from "./cloud-supabase.ts";
 import { recordName } from "./save-manifest.ts";
-import { saveBackup } from "./profile-bundle.ts";
 import { applyRecords, listRecords, noticeOutsideWrites, onSaveChange, readStamps, saveKey, saveStorage, visitStorage } from "./save-store.ts";
 import type { ToastInput } from "./paper-toast-context.ts";
 import { entitlements, KNOWN_ENTITLEMENTS, safePhotoUrl, type Entitlement } from "./account-identity.ts";
@@ -50,22 +49,13 @@ function cloud(): Promise<SupabaseCloud> {
   return service;
 }
 
-/** True when writing `records` would replace a different record this device holds (the career is merged, never replaced). */
-const replacesLocal = (records: Record<string, string>) => {
-  const local = listRecords(saveStorage);
-  return Object.entries(records).some(([name, value]) => name !== CAREER && local[name] !== undefined && local[name] !== value);
-};
-let backedUpThisVisit = false;
-
 const device: SyncDevice = {
   read() {
     noticeOutsideWrites(); // Story Mode and the Forge write around the adapter: give their changes a time first
     return { records: listRecords(saveStorage), stamps: readStamps() };
   },
   apply(records, stamps) {
-    // Newest copy wins, so a record from another device can replace this one's. Keep a backup of this device first
-    // (once a visit; the bundle is taken before the call returns), so a wrong guess is always one Restore away.
-    if (!backedUpThisVisit && replacesLocal(records)) { backedUpThisVisit = true; void saveBackup("before-sync"); }
+    // The career is merged (app/cloud-sync.ts), never replaced; any other record takes the newest copy by its stamp.
     applyRecords(records, stamps);
     if (CAREER in records) careerStore.reload();
   },
@@ -85,12 +75,15 @@ let running: Promise<SyncResult | null> | null = null;
 let lastRun = 0;
 
 /** Sync now (or join the sync already running). */
+let identityRead = false;
 export function syncNow(): Promise<SyncResult | null> {
   running ??= (async () => {
     setStatus({ state: "working", message: null });
     try {
       const api = await cloud();
-      const session = await api.session();
+      // The first sync of a visit reads the account fresh (photo, entitlements); later ones use the kept session.
+      const session = identityRead ? await api.session() : await api.identity();
+      identityRead = true;
       if (!session) { entitlements.set([]); setStatus({ state: "signed-out", email: null, provider: null, photo: null }); return null; }
       entitlements.set(session.entitlements ?? []);
       setStatus({ email: session.email, provider: session.provider, photo: session.photo ?? null });

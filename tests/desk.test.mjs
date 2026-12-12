@@ -46,7 +46,7 @@ test("a drawer with nothing open is left out; Learn (reference) is always there;
 
 test("drawer hints count what is open, and never name a level", () => {
   assert.equal(drawerHint("play", drawerContent("play", sealsAt(1))), "3 open");
-  assert.equal(drawerHint("collect", drawerContent("collect", sealsAt(2))), "2 open");
+  assert.equal(drawerHint("collect", drawerContent("collect", sealsAt(2))), "3 open", "the Card Library, the Collection and the Wardrobe");
   assert.equal(drawerHint("learn", drawerContent("learn", sealsAt(15))), "Rules & exams");
 });
 

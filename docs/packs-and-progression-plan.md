@@ -315,7 +315,8 @@ New key: `paper-fu-career-v1`, separate from `paper-fu-user-profile-v1` (prefere
   added together only when the profile IDs differ. Importing can never lose progress.
 - **Persistence.** Call `navigator.storage.persist()` after the first pack. Prompt to export after the first
   pack and every 10 packs. Safari deletes script-written storage after 7 days without a visit unless the
-  site is installed to the home screen, so the iOS prompt says so.
+  site is installed to the home screen, so the iOS prompt says so. (Dec 12: the `persist()` call has been removed;
+  see docs/platform-plan.md, section 2.1.)
 - **Trust model.** Anyone can edit their own localStorage. A collection is personal progress, not a
   ranking, and under the pooled model it gives no PvP advantage.
 

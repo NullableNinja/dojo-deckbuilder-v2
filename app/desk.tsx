@@ -16,7 +16,7 @@ import { ShellIcon } from "./shell-icons";
 // The search index (cards, rules, places) loads the first time someone types; the shell keeps only the light half
 // (docs/performance-audit.md).
 import { SEARCH_GROUP_LABELS, groupSearchResults, type SearchResult } from "./search-text";
-import { COLOPHON, DESK_DRAWERS, SHELL_RAIL_QUERY, placeRoute, type DeskDrawer, type Place } from "./site-navigation";
+import { COLOPHON, DESK_DRAWERS, SHELL_RAIL_QUERY, placeIsHere, placeRoute, type DeskDrawer, type Place } from "./site-navigation";
 import { serializeRoute, type SiteRoute } from "./routing";
 import { visitStorage } from "./save-store.ts";
 
@@ -133,7 +133,7 @@ export function Desk({ route, focusSearch, live, summary, sealOf, onNavigate, on
   };
 
   const tile = (place: Place, lead = false) => {
-    const here = placeRoute(place).page === route.page && place.page !== "playtest" || (place.id === "playtest" && route.page === "playtest");
+    const here = placeIsHere(place, route);
     const target = placeRoute(place);
     const art = place.art ? fighterPortraitUrl(place.art) : undefined;
     return <a key={place.id} className={`desk-tile${lead ? " desk-tile--lead" : ""}`} href={serializeRoute(target)} aria-current={here ? "page" : undefined} onClick={(event) => routeClick(event, () => go(target))}>
