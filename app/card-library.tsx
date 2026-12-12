@@ -20,6 +20,7 @@ import { cardSearchText, type CardEntry } from "./search";
 import { SectionHeader } from "./section-header";
 import { useCareer } from "./use-career";
 import { useMediaQuery } from "./use-media-query";
+import { CharacterCard } from "./character-card";
 import "./foil.css";
 import { FoilStatus } from "./foil-draw";
 import "./card-library.css";
@@ -93,7 +94,7 @@ function CardTile({ card, art, saved, look, index, onOpen, foil = false, stamp =
     return <button type="button" className={`${classes} library-card--printed`} style={style} onClick={onOpen} aria-label={label}>
       {savedStar}
       <span className="library-card-print">
-        <img src={art.imageUrlFor(card)} alt="" loading="lazy" decoding="async" />
+        {card.cardType === "Character" ? <CharacterCard fighter={card} decorative /> : <img src={art.imageUrlFor(card)} alt="" loading="lazy" decoding="async" />}
         {foil && !unfiled && <span className="foil-sheen" aria-hidden="true" />}
         {stamp && <span className={`library-stamp is-${stamp.id}`} aria-hidden="true">{stamp.name}</span>}
         <OwnershipMark look={look} seriesName={source?.name} />
@@ -249,6 +250,7 @@ export function CardLibrary({ cardId = "", headerArt, imageUrlFor, hasArt, editi
     {activeCard && <Suspense fallback={null}><CardInspector
       card={activeCard}
       imageUrl={imageUrlFor(activeCard)}
+      face={activeCard.cardType === "Character" ? <CharacterCard fighter={activeCard} lazy={false} /> : undefined}
       saved={savedIds.has(activeCard.catalogId)}
       positionLabel={activeIndex >= 0 ? `${activeIndex + 1} of ${filtered.length}` : activeCard.catalogId}
       previousName={previousCard?.name}

@@ -3,11 +3,9 @@
 
 .field-pick h2 { margin: 26px 0 12px; font: 400 clamp(24px, 3vw, 34px)/1 var(--pf-display); text-transform: uppercase; }
 .field-pick ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
-.field-pick li > button { display: grid; gap: 4px; justify-items: center; width: 100%; min-height: 44px; padding: 10px 8px 12px; color: var(--pf-ink); background: var(--pf-surface-raised); border: 1px solid var(--pf-line); border-radius: var(--pf-radius); box-shadow: var(--pf-shadow-paper); cursor: pointer; font: inherit; text-align: center; transition: transform .15s ease; }
+.field-pick li > button { display: grid; gap: 6px; justify-items: center; width: 100%; min-height: 44px; padding: 8px 8px 10px; color: var(--pf-ink); background: var(--pf-surface-raised); border: 1px solid var(--pf-line); border-radius: var(--pf-radius); box-shadow: var(--pf-shadow-paper); cursor: pointer; font: inherit; text-align: center; transition: transform .15s ease; }
 .field-pick li > button:hover { transform: translateY(-3px); }
-.field-pick img { width: 100%; height: 120px; object-fit: contain; }
-.field-pick b { font-size: 13px; line-height: 1.2; }
-.field-pick small { color: var(--pf-muted); font-size: 11px; }
+.field-pick li > button > .pf-face { width: 100%; }
 
 .field-board { display: grid; grid-template-columns: 280px minmax(0, 1fr); grid-template-areas: "track track" "kit stage" "kit abandon"; gap: 18px 24px; }
 .field-bout-controls { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
@@ -69,7 +67,6 @@
 .field-references { margin: 12px 0; padding: 10px 12px; background: var(--pf-surface); border-left: 4px solid var(--pf-brass); border-radius: 0 var(--pf-radius-small) var(--pf-radius-small) 0; font-size: 14px; line-height: 1.5; }
 .field-pick-hint { margin: 0 0 12px; color: var(--pf-ink-soft); font-size: 14px; }
 .field-pick li > button.is-chosen { border: 2px solid var(--pf-action); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pf-action) 22%, transparent), var(--pf-shadow-paper); transform: translateY(-3px); }
-.field-pick li > button.is-chosen b::before { content: "✓ "; color: var(--pf-action-text); }
 .field-pick li > button:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
 /* The pinned start: sticky at the bottom of the window on every width, above the thumb bar on phones. */
 .field-clock-in { position: sticky; bottom: 16px; z-index: 5; display: flex; justify-content: center; margin-top: 16px; padding: 10px; border: 1px solid var(--pf-line-strong); border-radius: var(--pf-radius); background: var(--pf-surface-raised); box-shadow: var(--pf-shadow-lifted); }
@@ -99,7 +96,6 @@
   .field-page--run > .page-hero :is(.eyebrow, .page-hero-intro, .page-hero-more, .page-hero-tally) { display: none; }
   .field-page--run .field-board { grid-template-areas: "status" "track" "stage" "kit" "abandon"; gap: 12px; }
   .field-pick ul { grid-template-columns: repeat(auto-fit, minmax(min(125px, 100%), 1fr)); gap: 8px; }
-  .field-pick img { height: 96px; object-position: bottom; }
   .field-run-status {
     grid-area: status;
     display: grid;
@@ -155,3 +151,4 @@
   .field-reward-accept, .field-continue, .field-rest .button { width: 100%; min-height: 48px; margin-top: 10px; box-shadow: var(--pf-shadow-paper); }
   .field-reward-accept:disabled { opacity: .55; cursor: not-allowed; }
 }
+.field-pick-record b { color: var(--pf-action-text); }

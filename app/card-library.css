@@ -79,6 +79,8 @@
 /* The printing badge holds the top-left corner; the foil badge sits beside it. */
 /* Card stamps on printed tiles (content/card-stamps.json). */
 .library-card-print { position: relative; }
+/* A fighter's tile holds its character card (app/character-card.tsx), which brings its own paper, edge and shadow. */
+.library-card--printed .library-card-print:has(> .pf-face) { aspect-ratio: auto; overflow: visible; background: none; box-shadow: none; }
 .library-stamp { position: absolute; left: 8px; bottom: 10px; z-index: 4; padding: 2px 8px; color: var(--stamp-ink, var(--pf-blue)); background: color-mix(in srgb, var(--pf-surface) 78%, transparent); border: 3px double currentColor; border-radius: 4px; font: 900 11px/1.2 var(--pf-mono); letter-spacing: .1em; text-transform: uppercase; transform: rotate(-8deg); }
 .library-stamp.is-filed { --stamp-ink: var(--pf-muted); }
 .library-stamp.is-certified { --stamp-ink: var(--pf-action-deep); }
