@@ -119,10 +119,10 @@ test("each fighter keeps a Field Test record; a run counts as finished once", ()
   const empty = { floors: 0, wins: 0, runsWon: 0, byFighter: {} };
   const active = { ...newRun(FIGHTER, 5), stop: STOPS.findIndex((stop) => stop.floor === 2) };
   const midway = nextBest(empty, null, active);
-  assert.deepEqual(midway.byFighter[FIGHTER], { runs: 0, bestFloor: 3, passed: 0, wins: 0 });
+  assert.deepEqual(midway.byFighter[FIGHTER], { runs: 0, bestFloor: 3, passed: 0, wins: 0, handFloor: 0 }, "no bouts fought by hand: no floor opened for auto-continue");
   const won = { ...active, status: "won", stop: STOPS.length };
   const passed = nextBest(midway, active, won);
-  assert.deepEqual(passed.byFighter[FIGHTER], { runs: 1, bestFloor: FLOORS.length, passed: 1, wins: 0 });
+  assert.deepEqual(passed.byFighter[FIGHTER], { runs: 1, bestFloor: FLOORS.length, passed: 1, wins: 0, handFloor: 0 });
   assert.equal(passed.runsWon, 1);
   assert.deepEqual(nextBest(passed, won, { ...won, commended: true }), passed, "saving a finished run again changes nothing");
   assert.equal(floorsCleared(won), FLOORS.length);

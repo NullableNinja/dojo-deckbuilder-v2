@@ -113,7 +113,8 @@ export type Controller = { kind: "person" } | { kind: "auto"; style: string } | 
 export type ControlEntry = { at: number; seat: number; controller: Controller };
 /** Who made one decision, kept beside it: the seat, whether it was the seat's own turn (`turn`: the engine's turn
  * counter), the window it answered, and whether Auto made it. Rebuilt on restore from the decisions and the control log. */
-export type DecisionMark = { seat: number; own: boolean; turn: number; window: string | null; auto: boolean };
+/** `unwatched`: Auto made it while nobody watched (Skip to result, or a bout finished while its player was away). */
+export type DecisionMark = { seat: number; own: boolean; turn: number; window: string | null; auto: boolean; unwatched?: boolean };
 /**
  * A saved match: setup + decisions is the whole game. `control` (left out when a person played every decision, as in
  * every save made before Auto) says who played each owned seat when. `unattended`: Auto had the seat when the player
@@ -350,8 +351,11 @@ export class EngineSession {
     return this.setup.humanSeats.length > 0 && this.setup.humanSeats.every((seat) => this.game.players[seat]?.eliminated || isAuto(this.controllerOf(seat)));
   }
 
-  /** How many of an owned seat's turns it played, and in how many Auto made a decision (the Merit split, §3.8). */
-  turnSplit(seat = this.setup.humanSeats[0] ?? 0): { turns: number; autoTurns: number } {
+  /**
+   * How many of an owned seat's turns it played, in how many Auto made a decision (the Merit split, §3.8), and in how
+   * many Auto finished unattended (`unwatchedTurns`, only when there are any: their Merit goes on the Timesheet).
+   */
+  turnSplit(seat = this.setup.humanSeats[0] ?? 0): { turns: number; autoTurns: number; unwatchedTurns?: number } {
     return turnSplit(this.marks, seat);
   }
 
@@ -413,14 +417,21 @@ export class EngineSession {
    * is away). Bounded like the Corporate Ladder's auto-battle. Returns whether the match is over.
    */
   runToEnd(limit = 3000): boolean {
-    for (let guard = 0; guard < limit && !this.over && !this.personToAct(); guard += 1) {
-      const decisions = this.decisions.length;
-      const events = this.game.events.length;
-      this.stepBots(200);
-      if (this.stuck || (this.decisions.length === decisions && this.game.events.length === events)) break;
-    }
+    // Nobody watches these decisions: Auto's turns played here are charged to the Timesheet (§3.4 of the progression plan).
+    this.unwatched = true;
+    try {
+      for (let guard = 0; guard < limit && !this.over && !this.personToAct(); guard += 1) {
+        const decisions = this.decisions.length;
+        const events = this.game.events.length;
+        this.stepBots(200);
+        if (this.stuck || (this.decisions.length === decisions && this.game.events.length === events)) break;
+      }
+    } finally { this.unwatched = false; }
     return this.over;
   }
+
+  /** Set while runToEnd plays on with nobody watching. */
+  private unwatched = false;
 
   /** One decision by a seat's policy. If the policy picks something the engine refuses, try the other options. */
   private botMove(seat: number, policy: BotPolicy) {
@@ -473,7 +484,8 @@ export class EngineSession {
     const { game } = this;
     const pending = game.pendingChoice;
     const seat = decision.kind === "choice" ? pending?.playerId ?? game.activePlayer : decision.action.playerId;
-    return { seat, own: !pending && game.activePlayer === seat, turn: (game as unknown as { turns?: number }).turns ?? 0, window: pending?.kind ?? null, auto: isAuto(this.controllerOf(seat)) };
+    const auto = isAuto(this.controllerOf(seat));
+    return { seat, own: !pending && game.activePlayer === seat, turn: (game as unknown as { turns?: number }).turns ?? 0, window: pending?.kind ?? null, auto, ...(auto && this.unwatched ? { unwatched: true } : {}) };
   }
 }
 
