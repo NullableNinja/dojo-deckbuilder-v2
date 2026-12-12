@@ -11,6 +11,7 @@ import type { EngineGame, SessionSetup } from "./engine-session";
 import type { FiledMatch } from "./match-filing";
 import type { CaseFiling, ContractFiling, LadderFiling } from "./match-kind-filers";
 import { FieldTestVerdict } from "./field-test-verdict";
+import { knockoutHp } from "./spare-uniform";
 import { JobVerdict } from "./job-verdict";
 import { OrientationDiploma } from "./orientation-diploma";
 import { QuarterlyVerdict } from "./quarterly-review-panel";
@@ -31,7 +32,7 @@ const VERDICTS: Record<string, (match: Finished) => ReactNode> = {
   case: ({ game, human, id, filed }) => <CaseVerdict game={game} caseId={id} won={game.winner === human} filed={filed?.event as CaseFiling | undefined} />,
   story: ({ game, human, id, held }) => <StoryVerdict game={game} eventId={id} won={game.winner === human} held={held} />,
   "story-mode": ({ game, setup, human, id }) => <Suspense fallback={null}><StoryModeVerdict game={game} setup={setup} human={human} eventId={id} /></Suspense>,
-  "field-test": ({ game, setup, human, id, filed }) => <FieldTestVerdict eventId={id} opponentId={setup.fighters[1]} won={game.winner === human} hpAfter={game.players[human].hp} filed={filed?.event as LadderFiling | undefined} />,
+  "field-test": ({ game, setup, human, id, filed }) => <FieldTestVerdict eventId={id} opponentId={setup.fighters[1]} won={game.winner === human} hpAfter={game.players[human].hp} opponentHpAfter={knockoutHp(game.players as { hp?: number; isBoss?: boolean }[], human)} filed={filed?.event as LadderFiling | undefined} />,
   weekly: ({ game, setup, resultId, id }) => <QuarterlyVerdict week={id} damage={Math.max(0, game.players[1].maxHp - game.players[1].hp)} fighterId={setup.fighters[0]} resultId={resultId} />,
   exam: ({ game, human, resultId, id }) => <ExamVerdict examinerId={id} won={game.winner === human} resultId={resultId} />,
   contract: ({ game, setup, human, resultId, id, filed }) => <JobVerdict eventId={id} won={game.winner === human} resultId={resultId} fighterId={setup.fighters[0]} filed={filed?.event as ContractFiling | undefined} />,

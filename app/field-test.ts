@@ -2,7 +2,7 @@
 // Seven floors of stops. A bout (or an elite bout, or a floor boss) is a normal Quick Duel started from an engine
 // position (engine/positions.mjs) that carries the run: HP, Max HP, cards added and shredded, start-of-bout Focus and
 // Equipment. Between bouts: lucky finds (pick one of three), the Supply Closet, vending machines (cards that cost HP),
-// Office Incidents (a short story with a choice) and the Infirmary. A Spare Uniform sends you back in once at half HP;
+// Office Incidents (a short story with a choice) and the Infirmary. A Spare Uniform sends you back in once at half HP (the opponent keeps the damage);
 // a second knockout ends the run, and clearing the last floor's boss wins it.
 // Pure bookkeeping, seeded from the run's own seed (engine/rng.mjs), so a run replays the same offers. No new rules.
 // The run's kit (finds, rerolls, incident effects, the Spare Uniform, the engine position) is shared with Story Mode
@@ -10,6 +10,7 @@
 import config from "../content/field-test.json" with { type: "json" };
 import { FIELD_TEST_KEY } from "./field-test-status.ts";
 import type { ForgeFiveHand, ForgeSpec } from "./forge-five.ts";
+import { opponentSeat } from "./spare-uniform.ts";
 import { FIGHTERS, afterBout, applyEffects, canAfford as kitCanAfford, cardName, dealCardOffers, dealEffects, dealFinds, describeEffects, equipmentFor, grantReroll as kitGrantReroll, offerRng, rerollsAt, rerollsLeft as kitRerollsLeft, seatPosition, settleGamble, shreddable as kitShreddable, spendReroll, stepRng, stepUp, takeOfferInto, type Boon, type Dealt, type Effects, type Offer } from "./run-kit.ts";
 import { saveStorage } from "./save-store.ts";
 import type { OrderLogEntry, StandingOrders } from "./ladder-orders.ts";
@@ -23,7 +24,8 @@ export type StopKind = "bout" | "elite" | "boss" | "boon" | "supply" | "vending"
 export const isFight = (kind: StopKind | undefined) => kind === "bout" || kind === "elite" || kind === "boss";
 /** Stops that deal three offers (and can be rerolled). */
 const dealsOffers = (kind: StopKind | undefined) => kind === "boon" || kind === "supply" || kind === "vending";
-export type BoutRecord = { stop: number; opponentId: string; won: boolean; hpAfter: number; auto: boolean; attempt?: number };
+/** `opponentHpAfter`: the opponent's HP when the bout ended; a Spare Uniform retry starts them there (absent on older runs). */
+export type BoutRecord = { stop: number; opponentId: string; won: boolean; hpAfter: number; auto: boolean; attempt?: number; opponentHpAfter?: number };
 export type FieldRun = {
   version: 1; id: string; seed: number; fighterId: string; startedAt: string;
   stop: number; hp: number; maxHp: number;
@@ -31,7 +33,7 @@ export type FieldRun = {
   bouts: BoutRecord[]; picks: string[]; status: "active" | "won" | "lost";
   /** The Story Mode World Changes set when the run began (engine/world-flags.mjs): gated event stops may be dealt. */
   worldFlags?: string[];
-  /** Spare Uniforms left: a knockout spends one and retries the bout at half HP (content/field-test.json). */
+  /** Spare Uniforms left: a knockout spends one and retries the bout at half HP, the opponent still hurt (content/field-test.json). */
   spares?: number;
   /** Max HP added at the start by Department references (content/field-test.json references). */
   references?: number;
@@ -168,25 +170,28 @@ export function boutSetup(run: FieldRun) {
   const boss = stop.kind === "boss";
   const elite = stop.kind === "elite";
   const opponentHp = floor.opponentHp + (boss ? floor.bossHpBonus : 0) + (elite ? config.eliteHpBonus : 0);
+  const tries = run.bouts.filter((bout) => bout.stop === run.stop);
   return {
     fighterId: run.fighterId,
     opponentId: opponentFor(run),
-    seed: (rngFor(run, run.stop, 3 + run.bouts.filter((bout) => bout.stop === run.stop).length).next() * 2 ** 31) >>> 0 || 1,
+    seed: (rngFor(run, run.stop, 3 + tries.length).next() * 2 ** 31) >>> 0 || 1,
     // An elite plays one difficulty above its floor.
     difficulty: elite ? stepUp(floor.difficulty) : floor.difficulty,
-    position: { seats: [seatPosition(run), { maxHp: opponentHp, hp: opponentHp }] },
-    event: { kind: "field-test", id: `${run.id}:${run.stop}:${run.bouts.filter((bout) => bout.stop === run.stop).length}` },
+    // A Spare Uniform retry is the same fight going on: the opponent keeps the damage from the last try.
+    position: { seats: [seatPosition(run), opponentSeat(opponentHp, tries.at(-1)?.opponentHpAfter)] },
+    event: { kind: "field-test", id: `${run.id}:${run.stop}:${tries.length}` },
   };
 }
 
 /** File a bout's result once. A win heals a little and moves on; a loss spends a Spare Uniform, or ends the run. */
-export function recordBout(run: FieldRun, { stop, won, hpAfter, opponentId, auto, attempt: filedAttempt }: { stop: number; won: boolean; hpAfter: number; opponentId: string; auto: boolean; attempt?: number }): FieldRun {
+export function recordBout(run: FieldRun, { stop, won, hpAfter, opponentId, auto, attempt: filedAttempt, opponentHpAfter }: { stop: number; won: boolean; hpAfter: number; opponentId: string; auto: boolean; attempt?: number; opponentHpAfter?: number }): FieldRun {
   // A stop is filed once won; a lost attempt can be retried with a Spare Uniform.
   if (run.status !== "active" || stop !== run.stop || run.bouts.some((bout) => bout.stop === stop && bout.won)) return run;
   const attempt = run.bouts.filter((bout) => bout.stop === stop).length;
   // A result screen that renders twice must not file the same attempt twice.
   if (filedAttempt !== undefined && filedAttempt !== attempt) return run;
-  const bouts = [...run.bouts, { stop, opponentId, won, hpAfter, auto, attempt }];
+  const kept = typeof opponentHpAfter === "number" && Number.isFinite(opponentHpAfter) ? { opponentHpAfter: Math.max(0, Math.round(opponentHpAfter)) } : {};
+  const bouts = [...run.bouts, { stop, opponentId, won, hpAfter, auto, attempt, ...kept }];
   const { kit, outcome } = afterBout({ ...run, bouts }, { won, hpAfter }, config);
   if (outcome === "spare") return kit;
   if (outcome === "out") return { ...kit, status: "lost" };

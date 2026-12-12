@@ -68,7 +68,7 @@ export function useAutoContinue({ run, best, save, table, names }: {
         if (!unpaid) recordForgeMatch(played.session, { auto: true });
         shown = played.reel;
         const opponent = names(played.setup.opponentId);
-        return { won: played.won, hpAfter: played.hpAfter, opponentId: played.setup.opponentId, merit, unpaid, text: played.won ? `Beat ${opponent} in ${played.rounds} rounds, ${played.hpAfter} HP left.` : `Lost to ${opponent} in round ${played.rounds}.` };
+        return { won: played.won, hpAfter: played.hpAfter, opponentHpAfter: played.opponentHpAfter, opponentId: played.setup.opponentId, merit, unpaid, text: played.won ? `Beat ${opponent} in ${played.rounds} rounds, ${played.hpAfter} HP left.` : `Lost to ${opponent} in round ${played.rounds}.` };
       },
     });
     if (result.step.kind !== "stop") ack.current = null;
