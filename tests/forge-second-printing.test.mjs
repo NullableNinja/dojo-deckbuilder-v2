@@ -164,11 +164,13 @@ test("M7b: the Forge Five play in every Second Printing Play format, and either 
   }
 });
 
-test("M7b: sparring deals the card's printing; a Second Printing study is judged against an even match", async () => {
-  const { runSparring } = await import("../app/forge-sparring.ts");
+test("M7b: sparring deals the card's printing and compares it with that printing's printed peers (its Field Data)", async () => {
+  const { printedPeers, runSparring } = await import("../app/forge-sparring.ts");
   const spec = { catalogId: "FORGE-X", name: "Probe", kind: "Attack", zone: "Mid", power: 3, effects: [{ id: "papercut", amount: 1 }] };
   const report = runSparring(spec, 2, () => {}, "second-printing");
   assert.equal(report.pairs, 2);
-  assert.equal(report.peers, null);
+  assert.deepEqual(report.peers, printedPeers(spec, "second-printing"));
+  assert.ok(report.peers && report.peers.count >= 1, "Second Printing Attacks at that price have field data");
+  assert.notDeepEqual(printedPeers(spec, "second-printing"), printedPeers(spec, "first-printing"), "each printing has its own peers");
   assert.deepEqual(runSparring(spec, 2, () => {}, "second-printing"), report, "the same rules, the same report");
 });

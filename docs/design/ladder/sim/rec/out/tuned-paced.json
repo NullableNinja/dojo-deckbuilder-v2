@@ -1,0 +1,167 @@
+{
+  "mode": "rec",
+  "bouts": "real",
+  "style": "balanced",
+  "lane": "rich-above-line",
+  "shop": "style",
+  "bossFrom": 3,
+  "price": 1,
+  "twists": true,
+  "notice": true,
+  "infirmary": "choice",
+  "rivalStep": 1,
+  "stretch": 1,
+  "rep": 0.5,
+  "repFrom": 4,
+  "f1hp": -2,
+  "pace": true,
+  "runs": 60,
+  "seconds": 176.3,
+  "plan": {
+    "floors": 7,
+    "mezzanines": 6,
+    "mainStops": 57,
+    "mezzanineStopsVisited": 36,
+    "mezzanineNodesOnMap": 48,
+    "officeDeck": 49,
+    "eventPool": 89,
+    "eventPoolWithoutPayoffs": 83,
+    "coffeeBreakMenus": 8
+  },
+  "passRate": 50,
+  "floorReached": {
+    "mean": 4.7,
+    "median": 7
+  },
+  "lostOnFloor": {
+    "1": 5,
+    "2": 17,
+    "3": 4,
+    "4": 2,
+    "6": 2
+  },
+  "lossesByKind": {
+    "elite": 39,
+    "bout": 23,
+    "boss": 4
+  },
+  "lossesAt": {
+    "F2 elite": 27,
+    "F1 bout": 12,
+    "F2 bout": 10,
+    "F3 elite": 6,
+    "F5 elite": 3,
+    "F4 elite": 2,
+    "F6 boss": 2,
+    "F4 boss": 1
+  },
+  "stopsSeen": {
+    "mean": 57.7,
+    "median": 93,
+    "passedRun": 93
+  },
+  "kindsSeenMean": {
+    "bout": 9,
+    "event": 5.7,
+    "boon": 4.5,
+    "supply": 2.6,
+    "infirmary": 4.2,
+    "boss": 4.2,
+    "landing": 3.2,
+    "rival": 3.7,
+    "errand": 2,
+    "shop": 3.7,
+    "breakroom": 3.7,
+    "door": 2.4,
+    "elite": 3.6,
+    "vending": 1.8,
+    "wager": 1.7,
+    "payoff": 1.8
+  },
+  "boutsPerRun": 17.5,
+  "boutsPassedRun": 27.2,
+  "floorBoutWinRate": 81.2,
+  "twistsPerRun": 4,
+  "bossCasesPerRun": 2.7,
+  "rivals": {
+    "perRun": 3.7,
+    "winRate": 82.5,
+    "lanes": {
+      "fight": 3.7,
+      "quiet": 0
+    }
+  },
+  "pettyCash": {
+    "earnedFromFightsPerRun": 20.5,
+    "spentAtShopsPerRun": 22.3,
+    "itemsBoughtPerRun": 7.3,
+    "leftAtEnd": 15.4
+  },
+  "quests": {
+    "takenPerRun": 1.9,
+    "paidOffPerRun": 1.8
+  },
+  "decisions": {
+    "perRun": 41,
+    "passedRun": 66.3,
+    "perHandHour": 11.9
+  },
+  "distinctEventsPerRun": 16.7,
+  "distinctEventsPassedRun": 26.9,
+  "eventRepeatsInsideOneRun": 0,
+  "eventRepeatsPer10Runs": {
+    "windows": 6,
+    "shownPer10": 167.2,
+    "distinctPer10": 66.8,
+    "repeatsPer10": 100.3,
+    "repeatShare": 59.4
+  },
+  "officeIncidentsPer10Runs": {
+    "windows": 6,
+    "shownPer10": 62.2,
+    "distinctPer10": 32.2,
+    "repeatsPer10": 30,
+    "repeatShare": 47.7
+  },
+  "shareOfRunsEventsShownInPreviousRun": 24.7,
+  "newToYouPerRun": {
+    "runs1to10": 6.5,
+    "runs11to20": 2.1,
+    "runs11to30": 1.1,
+    "runs31to60": 0,
+    "perHandHourRuns1to10": 1.8
+  },
+  "runsToSeeWholeEventPool": "not within 60 (81/83)",
+  "coffeeBreak": {
+    "perRun": 3.7,
+    "repeatsPer10": {
+      "windows": 6,
+      "shownPer10": 36.8,
+      "distinctPer10": 8,
+      "repeatsPer10": 28.8,
+      "repeatShare": 77.7
+    }
+  },
+  "minutes": {
+    "hand": 206.9,
+    "handPassedRun": 325.4,
+    "handPassedRunGrudgeAsReel": 281,
+    "autoWatch1x": 7.3,
+    "autoWatch1xPassed": 10.7,
+    "autoWatch2xPassed": 6,
+    "autoBriefSecondsPassed": 17.9
+  },
+  "merit": {
+    "handPerRun": 2844,
+    "handPassedRun": 4779,
+    "handPerHour": 825,
+    "autoPerRun": 1202,
+    "autoPassedRun": 2025,
+    "timesheetDaysPerPassedAutoRun": 2.7
+  },
+  "endOfRunBuild": {
+    "maxHp": 47.5,
+    "cardsAdded": 9.2,
+    "equipment": 5.1
+  }
+}

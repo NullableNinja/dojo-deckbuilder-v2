@@ -132,6 +132,12 @@ Quick Duel fingerprint was then `28bbde920723dc2a96d66806`. Re-measured on Dec 6
 `npm run engine:fingerprint`): `faa460963bf8e556baf2bbbc`. The change came from work before the card-gap fixes below,
 which did not move it.
 
+Tempo held by whoever goes first (Dec 12, Speed & Tempo Option C; `turn.tempo`, `engine/tempo.mjs`): the default-table
+fingerprint moves from `faa460963bf8e556baf2bbbc` to `3a071142188c1d33e755e18d`, and the balanced-Market one below from
+`5b3430d35b11f3d30530d647` to `51e3b6e948edf0126fccf759`. Every seeded game moves because Tempo now goes to the fighter who
+acts first (a Speed tie alternates the first seat, so a tied match has Tempo every round) and grows to +2 at a Speed lead
+of 2, and the bot's strike estimate reads the same function.
+
 Balanced opening Market (Dec 7, table revision 3): `npm run engine:fingerprint -- 200 --table='{"balancedMarket":true}'`
 is now `5b3430d35b11f3d30530d647` (was `5d9c09c8377751fec241448b`), because each opening-row guarantee's price cap widens
 until `minChoices` different cards qualify, so the same few cheap cards no longer open most games. The default-table

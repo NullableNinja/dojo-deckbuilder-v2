@@ -134,7 +134,7 @@ export function marketLine(design: ForgeDesign, uid: string | null, binder: Bind
 // ---------- After the match ----------
 
 /** The catalog IDs of the forged cards on a table (engine/custom-cards.mjs): they have no card stamps or favourites. */
-export const forgedCardIds = (table: { customCards?: unknown[] } | null | undefined) => new Set(((table?.customCards ?? []) as { catalogId?: string }[]).map((spec) => String(spec?.catalogId)));
+export { forgedCardIds } from "./forge-table-ids.ts";
 
 /** Whether a table carried forged cards in its Market (the Forge Five), rather than in a deck (the Forge's test bench). */
 export const marketForged = (table: { customCards?: unknown[]; customCardPlacement?: string } | null | undefined) => Boolean(table?.customCards?.length) && table?.customCardPlacement === "market";
