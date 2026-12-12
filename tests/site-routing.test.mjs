@@ -1,5 +1,6 @@
 // The public hash routes: the game lives at #play, and old #playtest links still resolve to it.
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { parseRoute, serializeRoute, topLevelRoute } from "../app/routing.ts";
 
@@ -36,37 +37,27 @@ test("the Corporate Ladder lives at #ladder, and old #fieldtest links still open
 });
 
 test("the retired Campaigns home's links land in Story Mode: #campaigns and #campaigns/<fighter>", () => {
-  // Old bookmarks never land on a dead page: the bare home is Story Mode's home, a fighter's sheet carries the fighter
-  // for Story Mode to place (tests/story-mode-ui.test.mjs), and both are written back as #campaigns/story.
+  // Old bookmarks never land on a dead page: the bare home is Story Mode's home and a fighter's sheet its board (the
+  // picker when no run is on; tests/story-v1-retired.test.mjs).
   assert.deepEqual(parseRoute("#campaigns"), { page: "campaigns", story: {} });
   assert.deepEqual(parseRoute("#campaigns/"), { page: "campaigns", story: {} });
-  assert.deepEqual(parseRoute("#campaigns/DDB-CHR-CORE-001"), { page: "campaigns", story: { fighter: "DDB-CHR-CORE-001" } });
+  assert.deepEqual(parseRoute("#campaigns/DDB-CHR-CORE-001"), { page: "campaigns", story: { view: "board" } });
   assert.equal(serializeRoute(parseRoute("#campaigns")), "#campaigns/story");
-  assert.equal(serializeRoute(parseRoute("#campaigns/DDB-CHR-CORE-001")), "#campaigns/story");
+  assert.equal(serializeRoute(parseRoute("#campaigns/DDB-CHR-CORE-001")), "#campaigns/story/board");
   assert.deepEqual(topLevelRoute("campaigns"), { page: "campaigns", story: {} });
   assert.equal(serializeRoute(topLevelRoute("campaigns")), "#campaigns/story");
 });
 
-test("Story Mode keeps every #campaigns/story address: home, acts, the hearing and the Night Book", () => {
+test("Story Mode's addresses: the picker, the board and the Arc Ledger; the retired Classic boards' land on the board", () => {
   assert.equal(serializeRoute({ page: "campaigns", story: {} }), "#campaigns/story");
   assert.deepEqual(parseRoute("#campaigns/story"), { page: "campaigns", story: {} });
   assert.deepEqual(parseRoute("#campaigns/story/"), { page: "campaigns", story: {} });
-  assert.equal(serializeRoute({ page: "campaigns", story: { act: "II" } }), "#campaigns/story/ii");
-  assert.deepEqual(parseRoute("#campaigns/story/ii"), { page: "campaigns", story: { act: "II" } });
-  assert.deepEqual(parseRoute("#campaigns/STORY/VI"), { page: "campaigns", story: { act: "VI" } });
-  // An act that does not exist opens Story Mode's home.
-  assert.deepEqual(parseRoute("#campaigns/story/vii"), { page: "campaigns", story: {} });
-  // The Renewal Hearing and the Night Book (M3).
-  assert.equal(serializeRoute({ page: "campaigns", story: { view: "hearing" } }), "#campaigns/story/hearing");
-  assert.deepEqual(parseRoute("#campaigns/story/hearing"), { page: "campaigns", story: { view: "hearing" } });
-  assert.equal(serializeRoute({ page: "campaigns", story: { view: "night-book" } }), "#campaigns/story/night-book");
-  assert.deepEqual(parseRoute("#campaigns/story/Night-Book"), { page: "campaigns", story: { view: "night-book" } });
-  // Story Mode v2: the Saga's board, and the v1 boards kept as the Classic boards.
   assert.equal(serializeRoute({ page: "campaigns", story: { view: "board" } }), "#campaigns/story/board");
   assert.deepEqual(parseRoute("#campaigns/story/board"), { page: "campaigns", story: { view: "board" } });
-  assert.deepEqual(parseRoute("#campaigns/story/classic"), { page: "campaigns", story: { view: "classic" } });
-  // "story" is read before a fighter id, so no fighter link can shadow Story Mode.
-  assert.deepEqual(parseRoute("#campaigns/Story/ii"), { page: "campaigns", story: { act: "II" } });
+  assert.equal(serializeRoute({ page: "campaigns", story: { view: "ledger" } }), "#campaigns/story/ledger");
+  assert.deepEqual(parseRoute("#campaigns/Story/Ledger"), { page: "campaigns", story: { view: "ledger" } });
+  // The Classic boards (v1, retired Dec 12): their home, acts, hearing and Night Book, and anything else under story/.
+  for (const old of ["classic", "ii", "VI", "vii", "hearing", "Night-Book"]) assert.deepEqual(parseRoute(`#campaigns/story/${old}`), { page: "campaigns", story: { view: "board" } }, old);
 });
 
 test("Story Mode leads the Story tab and follows Quick Duel in the Play drawer; nothing offers the retired Campaigns", async () => {
@@ -87,14 +78,10 @@ test("a fighter's Personnel File has its own address", () => {
   assert.equal(serializeRoute({ page: "personnel" }), "#personnel");
 });
 
-test("the Saga is Story Mode's home; acts, the hearing, the Night Book and old fighter links stay on the Classic boards", async () => {
-  const { isClassicStory, classicPage } = await import("../app/routing.ts");
-  assert.equal(isClassicStory({}), false);
-  assert.equal(isClassicStory({ view: "board" }), false);
-  for (const story of [{ view: "classic" }, { view: "hearing" }, { view: "night-book" }, { act: "II" }, { fighter: "DDB-CHR-CORE-001" }]) assert.equal(isClassicStory(story), true, JSON.stringify(story));
-  assert.equal(classicPage("hearing"), "hearing");
-  assert.equal(classicPage("classic"), undefined);
-  assert.equal(classicPage("board"), undefined);
+test("the shell mounts Story Mode's home for every #campaigns address: no Classic page is left to choose", () => {
+  const shell = readFileSync(new URL("../app/companion-app.tsx", import.meta.url), "utf8");
+  assert.match(shell, /route\.page === "campaigns" && <Suspense fallback=\{<MatLoading \/>\}><SagaHome board=\{route\.story\.view === "board"\} ledger=\{route\.story\.view === "ledger"\} \/><\/Suspense>/);
+  assert.doesNotMatch(shell, /StoryModePage|isClassicStory|classicPage/);
 });
 
 test("every Settings tab has its own address; #save stays the Your saves tab", () => {

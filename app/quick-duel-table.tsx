@@ -4,8 +4,7 @@
 import { carriedUpgrades } from "./workshop-table";
 import { Suspense, useEffect, useMemo, useRef, useState, type CSSProperties, type DragEvent, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { lazyWithRetry } from "./lazy-with-retry";
-import { eventLabel, eventReturn, eventReturnHash } from "./match-events";
-import { storyModeStatus } from "./story-mode-status";
+import { eventLabel, eventReturn } from "./match-events";
 import { artistUrl, locationVariant, facingProps, fighterIllustrationUrl, hasLocationBackdrop, locationBackdropUrl, locationTheme, presentationSlug } from "./card-art";
 import { cardMotionDisabled } from "./card-motion";
 import { SceneReveal } from "./scene-reveal";
@@ -206,7 +205,7 @@ export default function QuickDuelMat(props: QuickDuelMatProps) {
 /** Where "Hand it to Auto and go" takes the player: the mode's home when it has one (Story Mode, the Ladder), else Home. */
 function goToModeHome(kind: string | undefined) {
   const returnTo = eventReturn(kind);
-  if (returnTo) window.location.hash = eventReturnHash(returnTo, storyModeStatus().active?.act ?? null);
+  if (returnTo) window.location.hash = returnTo.hash;
   else navigate({ page: "home" });
 }
 

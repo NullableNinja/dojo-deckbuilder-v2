@@ -13,7 +13,7 @@ setSaveBackend("visit", () => memory);
 const { peekLaunch, queueLaunch, takeLaunch } = await import("../app/launch-queue.ts");
 
 const KEY = "dojo-deckbuilder-v2:paper-fu-launch-v1";
-const good = { mode: "quick-duel", fighterId: "a", opponentId: "b", seed: 7, table: {}, difficulty: "normal", event: { kind: "daily", day: 3 } };
+const good = { mode: "quick-duel", fighterId: "DDB-CHR-CORE-001", opponentId: "DDB-CHR-CORE-002", seed: 7, table: {}, difficulty: "certified", event: { kind: "daily", day: 3 } };
 
 test("a well-formed request is handed over once", () => {
   queueLaunch(good);
@@ -28,4 +28,18 @@ test("an unreadable request is dropped and cleared, so #play and a reload start 
     assert.equal(peekLaunch(), null, raw);
     assert.equal(data.has(KEY), false, `${raw} is cleared`);
   }
+});
+
+test("a well-shaped request naming a fighter or difficulty this build does not know is dropped and cleared too", () => {
+  for (const request of [{ ...good, fighterId: "DDB-CHR-GONE-999" }, { ...good, opponentId: "nope" }, { ...good, difficulty: "nightmare" }, { ...good, team: [good.fighterId, "nope"] }]) {
+    data.set(KEY, JSON.stringify(request));
+    assert.equal(peekLaunch(), null, JSON.stringify(request));
+    assert.equal(data.has(KEY), false);
+  }
+});
+
+test("a fighter carried in the request itself (The Fundamentals' examiners) is known", () => {
+  const examiner = { ...good, opponentId: "EXAMINER-1", characterCards: [{ catalogId: "EXAMINER-1", cardType: "Character" }] };
+  queueLaunch(examiner);
+  assert.deepEqual(takeLaunch(), examiner);
 });

@@ -5,7 +5,7 @@ import { lazyWithRetry } from "./lazy-with-retry";
 import { MODE_META, type ModeMeta } from "./mode-card";
 import { ModeBoard, ReadyBar, SetupStep, plainModeName, type FormatCard, type SpecialCard } from "./play-stepper";
 import { launchDailyBout } from "./daily-launch";
-import { navigate, type StoryActId } from "./routing";
+import { navigate } from "./routing";
 import { Term } from "./term";
 import { saveStorage } from "./save-store.ts";
 const QuickDuelMat = lazyWithRetry(() => import("./quick-duel-table.tsx"));
@@ -32,7 +32,7 @@ import { ChoiceCards, FighterTile, MysteryTile, RandomButton, SavedTeams, Segmen
 import { loadExperimentSettings, saveExperimentSettings, visualOn } from "./experiment-settings";
 import { fieldTestPitch } from "./field-test-pitch";
 import { fieldTestStatus } from "./field-test-status";
-import { storyModeStatus } from "./story-mode-status";
+import { sagaRunLine, sagaStatus } from "./saga-status";
 import { attemptsLeft, readReview, REVIEW } from "./quarterly-review";
 import { withEdition, type Edition } from "./editions";
 import { useMatchEdition } from "./match-edition";
@@ -194,9 +194,9 @@ function SetupView({ selectedId, setSelectedId, settings, setSettings, begin, mo
   const jobsPosted = jobsToday.length;
   const jobsDone = jobsToday.filter((contract) => completedOn().has(contract.id)).length;
   const forgeBinder = useForgeBinder();
-  const storyMode = storyModeStatus();
+  const storyMode = sagaStatus();
   const specials: SpecialCard[] = [
-    { id: "story-mode", group: "practice", kicker: storyMode.active ? `Run in progress · Act ${storyMode.active.act}, ${storyMode.active.hp}/${storyMode.active.maxHp} HP` : storyMode.finale === "renewed" ? "Renewed · every act filed" : storyMode.finale === "hearing" ? "The Renewal Hearing is in session" : `${storyMode.actsFiled.length} of 6 acts filed`, title: "Story Mode", hook: "Every fighter's story in order as one board game: spin, take the risky or the safe route, fight Carbons and elites, and build a deck as you go.", action: storyMode.active ? "Continue Story Mode" : "Open Story Mode", badge: storyMode.active || storyMode.finale === "hearing" ? "Continue" : undefined, onSelect: () => navigate({ page: "campaigns", story: storyMode.active ? { act: storyMode.active.act as StoryActId } : storyMode.finale === "hearing" ? { view: "hearing" } : {} }) },
+    { id: "story-mode", group: "practice", kicker: storyMode.active ? `Run in progress · ${sagaRunLine(storyMode.active)}` : "One chapter, one board", title: "Story Mode", hook: "Each fighter's story as a board game: roll, pick your route, fight Carbons and elites, and build a deck as you go.", action: storyMode.active ? "Continue Story Mode" : "Open Story Mode", badge: storyMode.active ? "Continue" : undefined, onSelect: () => navigate({ page: "campaigns", story: storyMode.active ? { view: "board" } : {} }) },
     { id: "daily", group: "today", kicker: "Same matchup for everyone today", title: "Daily Bout", hook: "One fight a day. Your first finish is your score; keep a streak going.", action: "Fight today's bout", onSelect: () => launchDailyBout() },
     { id: "jobs", group: "today", kicker: `${jobsPosted} contracts posted today${jobsDone ? ` · ${jobsDone} done` : ""}`, title: "The Job Board", hook: "Short stories that end in a fight. Win a contract and the client pays a fee; new jobs every day.", action: "Read the board", onSelect: () => navigate({ page: "jobs" }) },
     { id: "friends", group: "today", kicker: "Same device or by link", title: "Fight a Friend", hook: "Pass one phone back and forth, or send a duel by link and take turns over days.", action: "Find an opponent", onSelect: () => navigate({ page: "duel" }) },

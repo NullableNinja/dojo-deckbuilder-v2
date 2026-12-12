@@ -23,7 +23,7 @@ import { matchTable } from "./match-edition";
 import { navigate, replaceRoute } from "./routing";
 import { campaignDone, caseAccess, recordOpen, unlockHint, useLivingSave, type CaseFile, type Dossier, type Facts, type LivingSave } from "./living-dojo";
 import { livingEntry, useArchive, useDossier } from "./living-dojo-load";
-import { StoryPanel, storyPlace } from "./personnel-story";
+import { hasStoryArc, StoryPanel } from "./personnel-story";
 import { CommendationLine } from "./workshop-commendation-line";
 import "./personnel.css";
 import { HeroIntro } from "./hero-intro";
@@ -63,10 +63,9 @@ const factsFor = (save: LivingSave, personnel: Personnel, jobs: JobProgress = re
   mastered: (id) => Boolean(sealsFor(personnel.fighters[id]).find((seal) => seal.id === "gold")?.earned),
 });
 
-/** The file's Story button: where the fighter's chapters are played now (their act in Story Mode). */
+/** The file's Story button: where the fighter's chapters are played now. */
 function storyButtonLabel(fighterId: string, done: boolean) {
-  const place = storyPlace(fighterId);
-  return `${place ? `Story Mode: Act ${place.act}` : "Story Mode"}${done ? " ✓" : ""}`;
+  return `Story Mode${hasStoryArc(fighterId) ? "" : ": later arc"}${done ? " ✓" : ""}`;
 }
 
 function SealRow({ record }: { record: FighterRecord | undefined }) {

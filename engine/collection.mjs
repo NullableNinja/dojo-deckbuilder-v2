@@ -9,7 +9,12 @@
  */
 import { Rng } from "./rng.mjs";
 
-export const CAREER_SCHEMA = 2;
+/**
+ * The career's schema. 3: the wallet ledger. A build from before it (schema 2) reads a ledger career as newer, so its
+ * guard stops it from storing or syncing a copy without the ledger. A schema-2 career opens its ledger on the way in
+ * (what it holds is the baseline), so nothing about reading older careers changes.
+ */
+export const CAREER_SCHEMA = 3;
 /** The version of the one-collection migration (cut-over M10), kept on the career as `collectionMigration.version`. */
 export const COLLECTION_MIGRATION = 1;
 import { mergeUsage, recordPlays, stampLadder, stampsOf } from "./card-stamps.mjs";

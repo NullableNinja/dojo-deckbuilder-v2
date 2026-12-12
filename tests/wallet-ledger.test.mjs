@@ -5,7 +5,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { CAREER_KEY, createCareerStore, crc32, economy, exportCode } from "../app/career.ts";
-import { mergeCareerRecords } from "../app/cloud-sync.ts";
+import { isNewerCareer, mergeCareerRecords } from "../app/cloud-sync.ts";
 
 const TICKET = "booster-ticket";
 const SHEET = economy.foilCurrency;
@@ -146,6 +146,43 @@ test("an old device that was offline syncs later: its own earnings are kept, the
   const merged = fromRecord(mergeCareerRecords(record(offline), record(cloud), "tablet"));
   assert.equal(merged.wallet[TICKET], old.wallet[TICKET] + 3 - 2);
   assert.equal(fromRecord(mergeCareerRecords(record(cloud), record(merged), "phone")).wallet[TICKET], merged.wallet[TICKET], "the other device agrees after its next sync");
+});
+
+// ---- Builds from before the ledger ------------------------------------------------------------------------------------
+// A build from before the ledger reads a career, drops the ledger it does not know and uploads it. The next ledger
+// build would then open a fresh baseline from that copy and count the device's earnings twice. So a ledger career is
+// written with a schema a pre-ledger build reads as newer: its guard stops it ("Reload this page to keep syncing").
+
+/** The career schema of the last build without the wallet ledger. */
+const PRE_LEDGER_SCHEMA = 2;
+/** What a pre-ledger build makes of a ledger career it reads and stores again. */
+const throughPreLedgerBuild = (state) => { const { ledger, claimedGrants, ...rest } = state; return { ...rest, schema: PRE_LEDGER_SCHEMA }; };
+
+test("a ledger career is written with a schema a pre-ledger build treats as newer, so its sync stops", () => {
+  const career = earn(newCareer("mixed"), 2);
+  assert.ok(career.schema > PRE_LEDGER_SCHEMA);
+  assert.equal(isNewerCareer(record(career), PRE_LEDGER_SCHEMA), true, "the old build's guard refuses it");
+  assert.equal(isNewerCareer(record(career)), false, "this build reads it");
+  const storage = memoryStorage();
+  createCareerStore({ storage: () => storage, now: () => new Date("2026-12-01T12:00:00Z"), random: () => 0.42 }).grantRewards({ receiptId: "e", mode: "event", rewards: [{ kind: TICKET, count: 1 }] });
+  assert.ok(fromRecord(storage.getItem(CAREER_KEY)).schema > PRE_LEDGER_SCHEMA, "what the store writes is marked too");
+});
+
+test("mixed builds never count a device's earnings twice: desktop earns 3, the old phone stops, the desktop still holds 10 + 3", () => {
+  const start = earn(newCareer("mixed-2"), 10 - newCareer("mixed-2").wallet[TICKET]);
+  const cloud = record(onDevice(start, "desktop"));
+  assert.equal(start.wallet[TICKET], 10);
+  const desktop = earn(onDevice(start, "desktop"), 3);
+  const uploaded = fromRecord(mergeCareerRecords(record(desktop), cloud, "desktop"));
+  assert.equal(uploaded.wallet[TICKET], 13);
+  // The old phone's guard refuses the uploaded career, so it uploads nothing and the cloud keeps the desktop's copy.
+  assert.equal(isNewerCareer(record(uploaded), PRE_LEDGER_SCHEMA), true);
+  const again = fromRecord(mergeCareerRecords(record(desktop), record(uploaded), "desktop"));
+  assert.equal(again.wallet[TICKET], 13);
+  // What the guard prevents: had the old phone stored and uploaded its stripped copy, the desktop's earnings would count
+  // again on top of the stripped copy's baseline.
+  const stripped = throughPreLedgerBuild(uploaded);
+  assert.ok(fromRecord(mergeCareerRecords(record(desktop), record(stripped), "desktop")).wallet[TICKET] > 13);
 });
 
 // ---- Merge properties ------------------------------------------------------------------------------------------------
