@@ -1,6 +1,7 @@
 // The mat names and shows cards from the session's printing (docs/second-printing-bosses-plan.md, step 3e). The Second
 // Printing reuses First Printing catalog IDs for different cards, so a Second Printing Boss fight's exchange receipt,
-// fight log and commentary look each card up in the data the game deals; a First Printing game looks it up as before.
+// fight log and commentary look each card up in the data the game deals. The First Printing is retired (cut-over M12),
+// so its Boss fights are no longer dealt and no longer checked here.
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
@@ -43,11 +44,10 @@ const renamed = (game, catalogId) => {
   return Boolean(first) && game.data.byId.get(catalogId)?.name !== first.name;
 };
 
-test("a Second Printing game names a shared catalog ID as its own card; a First Printing game as before", () => {
+test("a Second Printing game names a shared catalog ID as its own card", () => {
   const sp = playedOut("second-printing");
-  const fp = playedOut("first-printing");
   assert.equal(sessionCardName(sp, "DDB-BDF-CORE-001"), "Hard-Hat Complaint Box");
-  assert.equal(sessionCardName(fp, "DDB-BDF-CORE-001"), clashCardByCatalogId("DDB-BDF-CORE-001").name);
+  assert.notEqual(clashCardByCatalogId("DDB-BDF-CORE-001").name, "Hard-Hat Complaint Box", "the ID really is shared");
   assert.equal(sessionCard(sp, 7), null);
   assert.equal(sessionCardName(sp, "NOT-A-CARD"), "a card");
 });
@@ -68,8 +68,3 @@ test("a Second Printing Boss fight's exchange receipt and fight log show the car
   }
 });
 
-test("a First Printing Boss fight's mat looks every card up in the First Printing catalog, as before", () => {
-  const game = playedOut("first-printing");
-  const last = attacks(game).at(-1);
-  assert.equal(latestExchange(game).attackCard, clashCardByCatalogId(last.card));
-});

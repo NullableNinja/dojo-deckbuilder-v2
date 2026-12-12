@@ -90,7 +90,10 @@ test("over whole bouts in the pop-up, the live region speaks at most rounds + pr
     assert.equal(bout.snapshot().status, "finished");
     const promotions = session.game.events.filter((event) => event.type === "promotion").length;
     assert.ok(heard.size <= session.game.round + promotions + 4, `${heard.size} announcements in ${session.game.round} rounds`);
-    for (const caption of captions) assert.doesNotMatch(caption, /\bYou\b|\byour\b/, caption);
+    // A card's own name may say "You" (the Second Printing's "You Missed, Congratulations."): only the words around it count.
+    const cardNames = [...session.game.data.byId.values()].map((card) => card.name).filter(Boolean).sort((a, b) => b.length - a.length);
+    const unnamed = (caption) => cardNames.reduce((text, name) => text.split(name).join("a card"), caption);
+    for (const caption of captions) assert.doesNotMatch(unnamed(caption), /\bYou\b|\byour\b/, caption);
   }
 });
 

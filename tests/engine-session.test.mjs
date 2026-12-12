@@ -70,6 +70,8 @@ test("a balanced table set up before table revision 3 keeps its fixed Market pri
     assert.equal(currentSetup(balanced(1, edition)).table.balancedMarketCaps, "fixed", `an unrevised ${edition} save keeps fixed caps`);
     const unbalanced = { ...balanced(1, edition, 2), table: { ...balanced(1, edition).table, balancedMarket: false } };
     assert.equal("balancedMarketCaps" in currentSetup(unbalanced).table, false, "an unbalanced table has nothing to keep");
+    // A First Printing save is retired (cut-over M12): it is upgraded on paper but never rebuilt.
+    if (edition === "first-printing") { assert.equal(EngineSession.restore({ format: 1, setup: balanced(1, edition, 2), decisions: [] }), null); continue; }
     let differs = 0;
     for (let seed = 1; seed <= 12; seed += 1) {
       const fresh = new EngineSession(balanced(seed, edition));

@@ -1,8 +1,7 @@
 {
-  "$comment": "Which printing each activity deals (owner decisions, Dec 6; app/edition-policy.ts reads this). The switch secondPrintingPlayable is on (cut-over M11, Dec 12): every match deals the Second Printing (mainEdition) and the First Printing is retired; there is no printing pick. Rules: \"player\" and \"main\" both deal the main printing now (\"player\" once meant the player's pick); \"first-printing\" still deals the First Printing, for activities whose content names First Printing cards until they move (waitsFor names their item in docs/second-printing-backlog.md). secondPrintingModes lists the session modes new matches may deal in the Second Printing; a listed mode also needs its engine (engine/second-printing-modes.mjs) and nothing still waiting (content/editions/second-printing/modes.json, generated). Saves, replays and postcards never read this: a session replays in the printing stamped on its setup.",
+  "$comment": "Which printing new matches deal (app/edition-policy.ts reads this). One printing (cut-over M12): the switch secondPrintingPlayable is on and every activity deals mainEdition; there is no printing pick and no Clearance Level unlock, and the Card Library has one set of cards. Rules: \"player\" and \"main\" both deal the main printing (\"player\" once meant the player's pick). secondPrintingModes lists the session modes new matches may deal; a listed mode also needs its engine (engine/second-printing-modes.mjs) and nothing still waiting (content/editions/second-printing/modes.json, generated). Saves, replays and postcards never read this: a session replays in the printing stamped on its setup.",
   "secondPrintingPlayable": true,
   "mainEdition": "second-printing",
-  "libraryEdition": "second-printing",
   "secondPrintingModes": ["quick-duel", "dojo-drama", "tag-team", "standard-clash"],
   "activities": {
     "play": { "label": "Quick Duel and the other Play formats", "rule": "player" },

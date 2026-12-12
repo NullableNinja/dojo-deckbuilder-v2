@@ -1,5 +1,5 @@
-// The Collection: the Pack Counter (the one place packs are opened), the Supply Cabinet, today's filing, your card
-// series as binder pages, your Clearance Level and its track, the fighters and Bosses still locked, and how Merit is
+// The Collection: the Pack Counter (the one place packs are opened), the Supply Cabinet, your card series as binder
+// pages, your Clearance Level and its track, the fighters and Bosses still locked, and how Merit is
 // earned (docs/collection-packs-plan.md). Presentation only: every number comes from the career store and the data.
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import cardsJson from "./data/cards.json";
@@ -9,11 +9,7 @@ import { plural, rewardLabel, SURPRISE_LABEL, titleCase } from "./career-labels"
 import { careerStore, economy, type Reward } from "./career";
 import { useCareer } from "./use-career";
 import { navigate, replaceRoute } from "./routing";
-import { EDITION_POLICY } from "./edition-policy";
-import type { Edition } from "./editions";
-import { collectionSeriesName, RecentCards, seriesForPrinting, useCollectionFaces } from "./collection-shelf";
-import type { CardArt } from "./card-library";
-import { StarterKitBanner, TodaysFiling } from "./collection-desk";
+import { collectedSeries, collectionSeriesName, RecentCards, useCollectionFaces } from "./collection-shelf";
 import { PackCounter } from "./pack-counter";
 import { SeriesBinder } from "./series-binder";
 import { SupplyCabinet } from "./supply-cabinet";
@@ -58,7 +54,7 @@ function previewLevels(level: number) {
  *  modes fold into one unnamed "Something new opens": a new mode is a surprise (app/mode-reveal.tsx), never a teaser. */
 function rewardChips(all: Reward[], ahead: boolean) {
   const rewards = ahead ? foldModes(all) : all;
-  const order = (reward: Reward) => ["unlock-mode", "unlock-character", "unlock-edition", "forge-slot", "gold-star", "booster-ticket", "foil-sheet", "unlock-boss", "unlock-booster", "starter-kit-choice", "title", "cosmetic"].indexOf(reward.kind);
+  const order = (reward: Reward) => ["unlock-mode", "unlock-character", "unlock-edition", "forge-slot", "gold-star", "booster-ticket", "foil-sheet", "unlock-boss", "unlock-booster", "title", "cosmetic"].indexOf(reward.kind);
   return [...rewards].sort((a, b) => order(a) - order(b)).map((reward, index) => ({ reward, key: `${reward.kind}-${index}`, label: reward.kind === "unlock-mode" && !reward.mode ? SURPRISE_LABEL : rewardLabel(reward) }));
 }
 
@@ -68,7 +64,7 @@ function foldModes(rewards: Reward[]): Reward[] {
   return rest.length === rewards.length ? rest : [{ kind: "unlock-mode" }, ...rest];
 }
 
-const KIND_ICON: Record<string, string> = { "unlock-mode": "⚑", "foil-sheet": "✧", "unlock-edition": "❡", "booster-ticket": "▤", "unlock-character": "☗", "unlock-boss": "♛", "unlock-booster": "✦", "starter-kit-choice": "▣", "forge-slot": "⚒", "gold-star": "✪", title: "★", cosmetic: "◇" };
+const KIND_ICON: Record<string, string> = { "unlock-mode": "⚑", "foil-sheet": "✧", "unlock-edition": "❡", "booster-ticket": "▤", "unlock-character": "☗", "unlock-boss": "♛", "unlock-booster": "✦", "forge-slot": "⚒", "gold-star": "✪", title: "★", cosmetic: "◇" };
 
 function useUnlocks(roster: { characters: Set<string>; bosses: Set<string> } | null): Unlock[] {
   return useMemo(() => {
@@ -83,17 +79,13 @@ function useUnlocks(roster: { characters: Set<string>; bosses: Set<string> } | n
   }, [roster]);
 }
 
-export default function CollectionPage({ art, routeTab }: { art: CardArt; routeTab?: string }) {
+export default function CollectionPage({ routeTab }: { routeTab?: string }) {
   const career = useCareer();
   const summary = useCareerSummary();
   const state = career.state;
   const roster = useMemo(() => (state ? economy.unlockedRoster(state) : null), [state]);
   const unlocks = useUnlocks(roster);
   const series = useMemo(() => (state ? economy.seriesStatus(state) : []), [state]);
-  // One collection, no printing pick (cut-over M11): the Library's series, or the original series while none of those
-  // is open yet on this career, so a new recruit always has packs to open.
-  const preferred = EDITION_POLICY.libraryEdition;
-  const edition: Edition = seriesForPrinting(series, preferred).some((entry) => entry.unlocked) ? preferred : "first-printing";
   const currentRef = useRef<HTMLLIElement>(null);
   const [tab, setTab] = usePageTab(BLANK_TABS, "dojo-deckbuilder-v2:paper-fu-collection-tab", BLANK_TABS.find((entry) => entry.id === routeTab)?.id);
   const tabRoute = (next: CollectionTab) => ({ page: "collection" as const, tab: next });
@@ -105,7 +97,7 @@ export default function CollectionPage({ art, routeTab }: { art: CardArt; routeT
   const [showAllUnlocks, setShowAllUnlocks] = useState(false);
   const [showAllLevels, setShowAllLevels] = useState(false);
   const [binderId, setBinderId] = useState<string | null>(null);
-  const faces = useCollectionFaces(edition);
+  const faces = useCollectionFaces();
   const score = useMemo(() => (state ? economy.collectionScore(state).total : 0), [state]);
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.motion === "reduced";
@@ -135,10 +127,10 @@ export default function CollectionPage({ art, routeTab }: { art: CardArt; routeT
   const loss = economy.packs.earnRules.matchResults.loss as Record<string, number>;
   const multipliers = economy.packs.earnRules.difficultyMeritMultipliers as Record<string, number>;
   const bonus = (id: string) => (economy.packs.earnRules.bonuses.find((entry) => entry.id === id)?.grants ?? {}) as Record<string, number>;
-  const editionSeries = seriesForPrinting(series, edition);
-  const binderSeries = editionSeries.find((entry) => entry.id === binderId) ?? editionSeries.find((entry) => entry.unlocked && !entry.complete) ?? editionSeries[0];
-  const filed = editionSeries.reduce((total, entry) => total + entry.owned, 0);
-  const inSeries = editionSeries.reduce((total, entry) => total + entry.total, 0);
+  const shownSeries = collectedSeries(series);
+  const binderSeries = shownSeries.find((entry) => entry.id === binderId) ?? shownSeries.find((entry) => entry.unlocked && !entry.complete) ?? shownSeries[0];
+  const filed = shownSeries.reduce((total, entry) => total + entry.owned, 0);
+  const inSeries = shownSeries.reduce((total, entry) => total + entry.total, 0);
   const hints: Record<CollectionTab, string> = {
     packs: summary.tickets ? `${summary.tickets} ${summary.tickets === 1 ? "ticket" : "tickets"}` : "No tickets",
     supply: summary.readOnly ? "Foil desk" : cashLabel(shop.balance(state).left),
@@ -161,11 +153,9 @@ export default function CollectionPage({ art, routeTab }: { art: CardArt; routeT
     <PageTabs id="collection" label="Collection" tabs={tabs} value={tab} onChange={setTab} route={tabRoute} sticky className="collection-folder">
       {tab === "packs" && <>
         {state.openDojo && <aside className="collection-note" role="note"><p><b>Open Dojo is on.</b> The full catalog is on loan and matches pay nothing. Your record is safe.</p><button type="button" className="button ghost" onClick={() => careerStore.setOpenDojo(false)}>Back to My Collection</button></aside>}
-        <PackCounter edition={edition} series={editionSeries} state={state} readOnly={summary.readOnly} />
-        <StarterKitBanner state={state} art={art} />
-        <RecentCards edition={edition} opened={state.opened} faces={faces} />
+        <PackCounter series={shownSeries} state={state} readOnly={summary.readOnly} />
+        <RecentCards opened={state.opened} faces={faces} />
         <button type="button" className="button ghost collection-browse" onClick={() => navigate({ page: "cards" })}>Browse all cards <span aria-hidden="true">→</span></button>
-        <TodaysFiling art={art} />
       </>}
       {tab === "supply" && <>
         {!summary.readOnly && <SupplyCabinet state={state} />}
@@ -248,7 +238,7 @@ export default function CollectionPage({ art, routeTab }: { art: CardArt; routeT
         <section className="collection-block" aria-labelledby="series-title">
           <header><span className="eyebrow">{filed} of {inSeries} series cards filed</span><h2 id="series-title">Card series</h2><p>Booster packs hold up to five cards you have not filed yet. Finishing a series pays every time: its rewards, and confetti. Choose a series to open its binder page.</p></header>
           <div className="series-grid" data-pager-ignore="">
-            {editionSeries.map((entry) => <button type="button" key={entry.id} aria-pressed={entry.id === binderSeries?.id} onClick={() => setBinderId(entry.id)} className={`series-card${entry.unlocked ? "" : " is-locked"}${entry.complete ? " is-complete" : ""}${entry.look ? " has-look" : ""}`} style={entry.look ? ({ "--series-tape": entry.look.tape } as CSSProperties) : undefined}>
+            {shownSeries.map((entry) => <button type="button" key={entry.id} aria-pressed={entry.id === binderSeries?.id} onClick={() => setBinderId(entry.id)} className={`series-card${entry.unlocked ? "" : " is-locked"}${entry.complete ? " is-complete" : ""}${entry.look ? " has-look" : ""}`} style={entry.look ? ({ "--series-tape": entry.look.tape } as CSSProperties) : undefined}>
               <h3>{collectionSeriesName(entry.name)}</h3>
               <div className="series-bar" role="img" aria-label={`${entry.owned} of ${entry.total} cards`}><i style={{ width: `${entry.total ? Math.round((entry.owned / entry.total) * 100) : 0}%` }} /></div>
               <p><b>{entry.owned}/{entry.total}</b> {entry.complete ? "· complete" : entry.unlocked ? "· open" : `· opens at Clearance Level ${entry.unlockLevel}`}</p>
@@ -256,7 +246,7 @@ export default function CollectionPage({ art, routeTab }: { art: CardArt; routeT
             </button>)}
           </div>
         </section>
-        {binderSeries && <SeriesBinder key={binderSeries.id} series={binderSeries} edition={edition} state={state} preview />}
+        {binderSeries && <SeriesBinder key={binderSeries.id} series={binderSeries} state={state} preview />}
       </>}
       {tab === "wardrobe" && <>
         <Wardrobe level={summary.position} />

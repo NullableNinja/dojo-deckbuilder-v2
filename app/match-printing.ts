@@ -1,23 +1,17 @@
-// The player's printing for new matches: their pick (app/editions.ts) and their Clearance Level (app/career.ts) fed to
-// app/edition-policy.ts. Split from app/match-edition.ts (which re-exports it) so pages that only show or choose the
-// printing, such as Settings, do not load the match-table builder and the Workshop behind it (docs/performance-audit.md).
-import { careerStore, editionCleared, type CareerSnapshot } from "./career";
+// The printing new matches deal, from app/edition-policy.ts. Split from app/match-edition.ts (which re-exports it) so
+// pages that only show the printing do not load the match-table builder and the Workshop behind it
+// (docs/performance-audit.md). There is no printing pick (cut-over M12): every player gets the same answer.
 import { EDITION_POLICY, editionFor, type Activity, type PlayerPrinting } from "./edition-policy.ts";
-import { readEditionPick, useEditionPick, type Edition } from "./editions.ts";
-import { useCareer } from "./use-career";
+import type { Edition } from "./editions.ts";
 
-const playerPrinting = (pick: Edition | null, snapshot: CareerSnapshot): PlayerPrinting => ({ pick, firstPrintingCleared: editionCleared("first-printing", snapshot) });
-
-/** The player's printing as the edition policy reads it (their pick and their First Printing clearance). */
-export const currentPrinting = (): PlayerPrinting => playerPrinting(readEditionPick(), careerStore.get());
+/** The player as the edition policy once read them; nothing about the player changes the printing now. */
+export const currentPrinting = (): PlayerPrinting => ({});
 
 /** The printing a new match of this activity deals, in a session mode (Quick Duel unless said). */
-export const matchEdition = (activity: Activity, mode = "quick-duel"): Edition => editionFor(activity, playerPrinting(readEditionPick(), careerStore.get()), EDITION_POLICY, mode);
+export const matchEdition = (activity: Activity, mode = "quick-duel"): Edition => editionFor(activity, undefined, EDITION_POLICY, mode);
 
-/** The printing a new Quick Duel of this activity deals, kept current as the pick or the career changes. For another
- * mode, pass the result through editionForMode (app/edition-policy.ts). */
+/** The printing a new Quick Duel of this activity deals. For another mode, pass the result through editionForMode
+ * (app/edition-policy.ts). A hook by name only: the answer never changes while the page is open. */
 export function useMatchEdition(activity: Activity): Edition {
-  const pick = useEditionPick();
-  const career = useCareer();
-  return editionFor(activity, playerPrinting(pick, career));
+  return matchEdition(activity);
 }

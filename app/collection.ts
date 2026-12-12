@@ -2,7 +2,7 @@
 //
 // The single place the website asks "where does this card come from?" and "does this player own it?".
 // Cards are unlocked by playing, never bought. There are two kinds of unlock source:
-//   - packs from content/packs.json: starter kits and themed booster series whose
+//   - packs from content/packs.json: the every-profile starter pack and themed booster series whose
 //     5-card packs only ever hold cards you do not own yet;
 //   - rosters: every Character and every Boss Profile, which unlock with Clearance Levels and series.
 // Ownership comes from the career store (app/career.ts) through one of two views:
@@ -84,7 +84,8 @@ const ROSTERS: UnlockSource[] = [
 ];
 
 export const UNLOCK_SOURCES: UnlockSource[] = [
-  ...raw.packs.map((pack) => ({
+  // A retired Starter Kit (cut-over M12) is no source: nothing offers it any more.
+  ...raw.packs.filter((pack) => pack.grant !== "retired").map((pack) => ({
     id: pack.id,
     kind: pack.kind,
     name: pack.name,
@@ -194,7 +195,6 @@ export function unlockHint(catalogId: string, snapshot: CollectionSnapshot): str
   }
   if (source.kind === "level") return `Unlocks at Clearance Level ${source.level}`;
   if (source.kind === "series") return `Complete ${source.seriesName} to unlock`;
-  if (source.kind === "starter-kit") return `${source.packName} · choose it as a Starter Kit`;
   if (source.kind === "every-profile") return `${source.packName} · issued on day one`;
   return "Standard issue";
 }

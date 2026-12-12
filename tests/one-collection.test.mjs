@@ -139,11 +139,12 @@ test("search finds the Paperwork series by name, and a Paperwork card names its 
 
 const prefix = collectible.keyPrefix;
 const boosterIds = (id) => packs.packs.find((pack) => pack.id === id).cards.map((card) => card.catalogId);
-/** An old career: a chosen kit, one First Printing series finished and claimed, foils, stamps in both printings. */
+/** An old career: a chosen kit (as saved before kits were retired), one First Printing series finished and claimed,
+ *  foils, stamps in both printings. */
 function oldCareer() {
   let state = economy.newCareer({ profileId: "old", createdAt: "2026-11-01T00:00:00Z", rngSeed: 7 });
   state = economy.settle({ ...state, merit: economy.levels.find((entry) => entry.level === 12).meritTotal }).state;
-  state = economy.chooseStarterKit(state, "kit-striker");
+  state = { ...state, starterKits: ["kit-striker"] };
   state = economy.settle({ ...state, opened: [...state.opened, ...boosterIds("iron-wall")] }).state;
   const [first] = boosterIds("iron-wall");
   return { ...state, foils: [first, "DDB-CHR-CORE-001"], usage: { [first]: { plays: 5, wins: 3 }, [`${prefix}${first}`]: { plays: 2, wins: 1 }, "DDB-CHR-CORE-001": { plays: 9, wins: 4 } } };
@@ -217,14 +218,22 @@ test("the switch (M11) runs the migration once as the career store loads an olde
   assert.equal(fresh.collectionMigration?.version, COLLECTION_MIGRATION, "a new career starts on one collection");
 });
 
-test("a starter kit chosen after the migration files its Second Printing twins too", () => {
-  const fresh = economy.migrateToOneCollection(economy.newCareer({ profileId: "kit", createdAt: "2026-12-12T00:00:00Z", rngSeed: 4 })).state;
-  const [kit] = economy.kits;
-  const chosen = economy.chooseStarterKit(fresh, kit.id);
-  const owned = economy.ownedCards(chosen);
-  const twins = kit.cards.map((entry) => `${prefix}${entry.catalogId}`).filter((key) => collectible.cards.some((card) => card.catalogId === key));
-  assert.ok(twins.length > 0);
-  for (const key of twins) assert.ok(owned.has(key), key);
+test("Starter Kits are retired (M12): a kit chosen before the migration still files its twins, and no current card is lost", () => {
+  const kits = packs.packs.filter((pack) => pack.grant === "retired");
+  assert.equal(kits.length, 3, "the three kits stay as data, for the migration only");
+  for (const kit of kits) {
+    const chose = { ...economy.newCareer({ profileId: `kit-${kit.id}`, createdAt: "2026-11-01T00:00:00Z", rngSeed: 4 }), starterKits: [kit.id] };
+    const { state } = economy.migrateToOneCollection(chose);
+    const owned = economy.ownedCards(state);
+    const twins = kit.cards.map((entry) => `${prefix}${entry.catalogId}`).filter((key) => collectible.cards.some((card) => card.catalogId === key));
+    assert.equal(twins.length, kit.cards.length, `${kit.id}: every kit card has a current twin`);
+    for (const key of twins) assert.ok(owned.has(key), `${kit.id}: ${key} is owned after the migration`);
+    // The kit's own (retired) keys are not owned any more: only the current cards count.
+    for (const entry of kit.cards) assert.ok(!owned.has(entry.catalogId), `${kit.id}: ${entry.catalogId} is not owned under its retired key`);
+    // A career migrated while kits were still owned keeps every current card: the twins live in `opened`.
+    const current = (set) => [...set].filter((key) => key.startsWith(prefix)).sort();
+    assert.deepEqual(current(owned), current(new Set([...economy.ownedCards(chose), ...twins, ...economy.everyProfile.flatMap((pack) => pack.cards.map((card) => `${prefix}${card.catalogId}`)).filter((key) => collectible.cards.some((card) => card.catalogId === key))])));
+  }
 });
 
 test("each Second Printing series that replaces a booster pays that booster's completion rewards (its fighter and title)", () => {

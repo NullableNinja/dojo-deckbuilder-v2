@@ -261,7 +261,7 @@ test("a run copies the Forge Five when it starts: editing the binder afterwards 
 
 // Cut-over M5 (docs/second-printing-cutover-plan.md): a run records its printing when it starts and deals every find,
 // Locker Key, elite reward, shredder and incident from it; its bouts play in it; an older run finishes in the First.
-test("a whole seeded run plays in the printing it started in, on each printing, with real bouts", async () => {
+test("a whole seeded run draws its finds from the printing it started in, on each printing, with real (Second Printing) bouts", async () => {
   const { marketFor, equipmentFor } = await import("../app/run-kit.ts");
   const { runEdition, runCardName } = await import("../app/field-test.ts");
   for (const edition of ["first-printing", "second-printing"]) {
@@ -278,7 +278,9 @@ test("a whole seeded run plays in the printing it started in, on each printing, 
       const session = new EngineSession({ mode: "quick-duel", seed: setup.seed, fighters: [setup.fighterId, setup.opponentId], humanSeats: [], rulesVersion: "test", difficulty: setup.difficulty, position: setup.position, event: setup.event, table });
       for (let step = 0; step < 3000 && session.game.winner === null; step += 1) session.stepBots(200);
       assert.notEqual(session.game.winner, null, `${edition}: the bout at stop ${run.stop} finished`);
-      assert.equal(session.setup.table.printing ? "second-printing" : "first-printing", edition, "the bout is dealt in the run's printing");
+      // The First Printing is retired (cut-over M12): a run that started in it still draws its finds from it, but its
+      // bouts are new matches, and a new match always deals the Second Printing.
+      assert.equal(session.setup.edition, "second-printing", "every bout is dealt in the Second Printing");
       bouts += 1;
       // Filed as a win, so the whole Ladder is walked whatever the bots did.
       run = recordBout(run, { stop: run.stop, won: true, hpAfter: Math.max(1, Math.min(run.hp, session.game.players[0].hp || run.hp)), opponentId: opponentFor(run), auto: true });

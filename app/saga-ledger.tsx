@@ -10,6 +10,8 @@ import { useState } from "react";
 import { useArchivedMatches } from "./replay-archive.ts";
 import { BINDER_LIMIT, keepBlocker, keepHighlight, readBinder, removeHighlight, storyBouts, type Highlight } from "./saga-binder.ts";
 import { serializeRoute } from "./routing";
+import { RetiredMatchNotice } from "./retired-match-notice";
+import { useRetiredCodes } from "./use-retired-codes.ts";
 
 type Saga = Parameters<typeof arcLedger>[1];
 type Stars = { paid: number; possible: number };
@@ -76,10 +78,17 @@ const boutLine = (entry: { fighters: string[]; human: number; winner: number | n
  */
 function HighlightBinder() {
   const [binder, setBinder] = useState<Highlight[]>(readBinder);
-  const recent = storyBouts(useArchivedMatches()).filter((match) => !binder.some((entry) => entry.id === match.id)).slice(0, 5);
+  const archive = useArchivedMatches();
+  // A retired First Printing bout (app/retired-match.ts) no longer replays: its entry says so and can be taken out,
+  // and one still in the archive is not offered for keeping.
+  const retired = useRetiredCodes([...binder.map((entry) => entry.code), ...storyBouts(archive).map((match) => match.code)]);
+  const recent = storyBouts(archive).filter((match) => !binder.some((entry) => entry.id === match.id) && !retired.has(match.code)).slice(0, 5);
   return <section className="saga-ledger-act saga-binder" aria-labelledby="saga-binder-title">
     <h2 id="saga-binder-title"><span>Highlight Binder</span> {binder.length} of {BINDER_LIMIT} kept</h2>
-    {binder.length ? <ul className="saga-binder-list">{binder.map((entry) => <li key={entry.id}>
+    {binder.length ? <ul className="saga-binder-list">{binder.map((entry) => retired.has(entry.code) ? <li key={entry.id} className="is-retired">
+      <span><b>{entry.label || boutLine(entry)}</b>{entry.label && <small>{boutLine(entry)}</small>}</span>
+      <RetiredMatchNotice action={{ label: "Take out", onClick: () => setBinder(removeHighlight(entry.id)), ariaLabel: `Take out: ${boutLine(entry)}` }} />
+    </li> : <li key={entry.id}>
       <span><b>{entry.label || boutLine(entry)}</b>{entry.label && <small>{boutLine(entry)}</small>}</span>
       <a className="saga-ghost" href={serializeRoute({ page: "replay", code: entry.code })}>Replay</a>
       <button type="button" className="saga-ghost" onClick={() => setBinder(removeHighlight(entry.id))} aria-label={`Take out: ${boutLine(entry)}`}>Take out</button>

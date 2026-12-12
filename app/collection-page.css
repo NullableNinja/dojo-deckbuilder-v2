@@ -161,8 +161,6 @@
     .level-track.is-preview { grid-auto-flow: column; grid-auto-columns: minmax(230px, 80vw); overflow-x: auto; }
     .collection-block > header p { font-size: 14px; line-height: 1.45; }
     .unlock-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 132px; overflow-x: auto; overscroll-behavior-x: contain; padding-bottom: 8px; }
-    .kit-requisition-options { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(240px, 80vw); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; padding-bottom: 8px; }
-    .kit-requisition-options > li { scroll-snap-align: start; }
     /* The series picker and the binder page's first eight cards are sideways strips; the whole page opens in a sheet. */
     .series-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(200px, 66vw); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; padding-bottom: 6px; }
     .series-grid > * { scroll-snap-align: start; }

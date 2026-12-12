@@ -9,7 +9,6 @@ import { plural } from "./career-labels";
 import { readCollection } from "./collection";
 import { passesFilter, useOwnershipFilter } from "./collection-filter";
 import { cardName, collectionSeriesName, CollectionCardArt, libraryRoute, seriesKeys, useCollectionFaces } from "./collection-shelf";
-import type { Edition } from "./editions";
 import { OwnershipFilterChips } from "./ownership-filter-chips";
 import { OwnershipMark, ownershipClass, ownershipLabel } from "./ownership-mark";
 import { navigate, serializeRoute } from "./routing";
@@ -26,11 +25,11 @@ export const BINDER_PREVIEW = 8;
  * One series' binder page. `preview` (the Collection's Series tab) shows the first eight cards that pass the filter
  * and a door to the whole page in a sheet; without it (inside that sheet) every card is shown.
  */
-export function SeriesBinder({ series, edition, state, preview = false }: { series: SeriesStatus; edition: Edition; state: CareerState; preview?: boolean }) {
+export function SeriesBinder({ series, state, preview = false }: { series: SeriesStatus; state: CareerState; preview?: boolean }) {
   const [sheetOpen, setSheetOpen] = useState(false);
   const titleId = useId();
   const career = useCareer();
-  const faces = useCollectionFaces(edition);
+  const faces = useCollectionFaces();
   const [filter, setFilter] = useOwnershipFilter();
   const collection = readCollection(state.openDojo ? "open-dojo" : "career", career);
   const name = collectionSeriesName(series.name);
@@ -58,7 +57,7 @@ export function SeriesBinder({ series, edition, state, preview = false }: { seri
     </ul> : <p className="series-binder-empty">No cards in this series match that filter.</p>}
     {preview && shown.length > BINDER_PREVIEW && <OpenTheFile note={`${shown.length - BINDER_PREVIEW} more on this page`} onOpen={() => setSheetOpen(true)}>All {shown.length} cards in {name}</OpenTheFile>}
     {preview && <FileSheet open={sheetOpen} onClose={() => setSheetOpen(false)} eyebrow="Binder page" title={name} className="series-binder-sheet">
-      <SeriesBinder series={series} edition={edition} state={state} />
+      <SeriesBinder series={series} state={state} />
     </FileSheet>}
     <footer className="series-binder-foot">
       {series.rewards.length > 0 && <div><h3>{series.complete ? "Paid on completion" : "Completing it pays"}</h3><ul>{series.rewards.map((reward, index) => <li key={`${reward.kind}-${index}`}>{certificateLabel(reward)}</li>)}</ul></div>}

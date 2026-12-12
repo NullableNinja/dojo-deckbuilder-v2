@@ -10,7 +10,7 @@ import { EngineSession } from "../app/engine-session.ts";
 import { economy } from "../app/career.ts";
 import { matchReceipt } from "../app/career-match.ts";
 
-const TABLE = withEdition({ tempo: true, locations: false, balancedMarket: true, houseRules: [] }, "first-printing");
+const TABLE = withEdition({ tempo: true, locations: false, balancedMarket: true, houseRules: [] }, "second-printing");
 const BOUT = { protagonistId: "DDB-CHR-CORE-001", opponentId: "DDB-CHR-CORE-006", difficulty: "student", seed: 9, seats: [{ hp: 25, maxHp: 25 }, { hp: 14, maxHp: 14 }], kind: "fight", chapterId: "parry-1" };
 const EVENT = { kind: "saga", id: "parry-1:9:3", chapter: "parry-1" };
 

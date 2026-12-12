@@ -4,7 +4,7 @@
 // their copy (an open game); the engine replays every move, so a bad postcard simply refuses to open.
 import { TABLE_REVISION, type EngineGame, type EnginePending, type SessionSetup } from "./engine-session.ts";
 import { LEGACY_EDITION, withEdition, type Edition } from "./editions.ts";
-import { decodeBlob, decodeMatch, encodeBlob, encodeMatch } from "./replay-code.ts";
+import { decodeBlob, decodeMatchOutcome, encodeBlob, encodeMatch } from "./replay-code.ts";
 import type { SavedSession } from "./engine-session.ts";
 import { stripInvisible } from "./screen-name.ts";
 
@@ -56,9 +56,22 @@ export async function decodeInvite(code: string): Promise<Invite | null> {
   const invite = await decodeBlob<Invite>(INVITE_PREFIX, code);
   return invite && { ...invite, hostName: cleanName(invite.hostName, "A field agent") };
 }
+/**
+ * Whether an invite would deal a retired First Printing match (app/retired-match.ts): its printing travels with it, and
+ * an invite without one was written before editions, so it is First Printing.
+ */
+export const inviteRetired = (invite: Pick<Invite, "edition">) => (invite.edition ?? LEGACY_EDITION) !== "second-printing";
+
 export const encodePostcard = (card: Postcard) => encodeMatch(POSTCARD_PREFIX, card.saved, { m: card.meta, t: card.to });
+/** A postcard, or null when it cannot be opened (a retired First Printing postcard included: see decodePostcardOutcome). */
 export async function decodePostcard(code: string): Promise<Postcard | null> {
-  const decoded = await decodeMatch<{ m: FriendMeta; t: number }>(POSTCARD_PREFIX, code);
+  const outcome = await decodePostcardOutcome(code);
+  return outcome === "retired" ? null : outcome;
+}
+/** A postcard, "retired" for a First Printing match (app/retired-match.ts), or null when it cannot be opened. */
+export async function decodePostcardOutcome(code: string): Promise<Postcard | "retired" | null> {
+  const decoded = await decodeMatchOutcome<{ m: FriendMeta; t: number }>(POSTCARD_PREFIX, code);
+  if (decoded === "retired") return decoded;
   if (!decoded?.extra?.m) return null;
   const names = Array.isArray(decoded.extra.m.names) ? decoded.extra.m.names : [];
   const meta: FriendMeta = { ...decoded.extra.m, names: [cleanName(names[0], "Player 1"), cleanName(names[1], "Player 2")] };

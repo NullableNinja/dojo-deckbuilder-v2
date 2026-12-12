@@ -24,7 +24,7 @@ test("standing orders answer only the absent seat's defense windows, and only wh
 
 test("two devices can play a whole postcard duel by trading links", async () => {
   const meta = { kind: "postcard", id: "duel1", names: ["Host", "Guest"], orders: ["auto", "auto"] };
-  let saved = { format: 1, setup: friendSetup({ seed: 7, fighters: ["DDB-CHR-CORE-001", "DDB-CHR-CORE-005"], rulesVersion: "v", id: "duel1", kind: "postcard" }), decisions: [] };
+  let saved = { format: 1, setup: friendSetup({ seed: 7, fighters: ["DDB-CHR-CORE-001", "DDB-CHR-CORE-005"], rulesVersion: "v", id: "duel1", kind: "postcard", edition: "second-printing" }), decisions: [] };
   let postcards = 0;
   for (let leg = 0; leg < 400; leg += 1) {
     const session = EngineSession.restore(saved);

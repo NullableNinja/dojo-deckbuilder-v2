@@ -33,7 +33,9 @@ const STARTER_IDS = new Set((gameDefinition as unknown as { starterDeck: { catal
 // rewritten starters it deals as the starter deck (cut-over M1), which a run never offers.
 const SECOND_MARKET = SECOND_CARDS.filter((card) => (card.cardType === "Technique" || card.cardType === "Item") && !STARTER_IDS.has(card.catalogId));
 const EQUIPMENT_SUBTYPES = ["Weapon", "Gear", "Defense Equipment"];
-const NAMES = new Map([...SECOND_CARDS, ...FIRST_CARDS].map((card) => [card.catalogId, card.name]));
+/** Names by catalog ID when a caller does not say which printing: the cards matches deal first, then the older
+ * catalog (its fighters, and the cards of a Ladder run started before runs recorded a printing). */
+const NAMES = new Map([...FIRST_CARDS, ...SECOND_CARDS].map((card) => [card.catalogId, card.name]));
 
 /** The cards a run may add (finds, the Supply Closet, vending, loaners) in a printing. */
 export const marketFor = (edition: Edition = "first-printing"): Card[] => edition === "second-printing" ? SECOND_MARKET : FIRST_MARKET;

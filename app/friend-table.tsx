@@ -4,6 +4,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { QuickDuelTable } from "./quick-duel-table";
 import { EngineSession, type EngineGame, type EnginePending, type SavedSession } from "./engine-session.ts";
+import { isRetiredSave } from "./retired-match.ts";
+import { RetiredMatchNotice } from "./retired-match-notice";
 import { difficultyPolicy } from "../engine/difficulty.mjs";
 import { encodePostcard, seatToMove, standingAnswer, type FriendMeta } from "./friend-duel.ts";
 import { fileDuel } from "./friend-store.ts";
@@ -64,7 +66,7 @@ export default function FriendMat({ saved, meta, viewSeat: firstSeat, startKey, 
   // Opening a postcard on which it is already the friend's move (your own sent card) shows the send screen at once.
   useEffect(() => { if (session) afterMove(session); }, [session]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (!session) return <main className="page-shell shell friends-page"><p className="replay-error">This postcard no longer matches the current rules, so it cannot be opened.</p><button type="button" className="button primary" onClick={() => navigate({ page: "duel" })}>Back to the Friends desk</button></main>;
+  if (!session) return <main className="page-shell shell friends-page">{isRetiredSave(saved) ? <RetiredMatchNotice /> : <p className="replay-error">This postcard no longer matches the current rules, so it cannot be opened.</p>}<button type="button" className="button primary" onClick={() => navigate({ page: "duel" })}>Back to the Friends desk</button></main>;
   const names = meta.names;
   return <>
     <QuickDuelTable key={startKey} session={session} sessionKey={startKey} agentName={names[viewSeat]} opponentTitle={names[other]} viewSeat={viewSeat} friendly guided={guided} motion={motion} sprites={sprites as never}
