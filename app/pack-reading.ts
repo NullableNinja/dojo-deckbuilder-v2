@@ -25,6 +25,23 @@ export function closeReading(view: RevealView): { view: RevealView; focus: numbe
   return { view: { ...view, reading: null }, focus: view.reading };
 }
 
+/**
+ * Who answers a key in the pack opening. The Dossier does once it is on screen. Until then (its card data is still
+ * loading) the ceremony keeps its focus trap, and Escape cancels the read instead of closing the pack opening.
+ */
+export function ceremonyKey(key: string, reading: number | null, dossierShown: boolean): "dossier" | "cancel-read" | "close" | "trap" | "none" {
+  if (reading !== null && dossierShown) return "dossier";
+  if (key === "Escape") return reading === null ? "close" : "cancel-read";
+  return key === "Tab" ? "trap" : "none";
+}
+
+/** The Dossier's card data: still loading, ready, or unavailable (the load failed, or the card has no proof record). */
+export function proofStatus({ wanted, loaded, failed, found }: { wanted: boolean; loaded: boolean; failed: boolean; found: boolean }): "loading" | "ready" | "unavailable" {
+  if (!wanted || failed) return "unavailable";
+  if (!loaded) return "loading";
+  return found ? "ready" : "unavailable";
+}
+
 /** Page the Dossier to the face-up card before or after the one being read (in reveal order), if there is one. */
 export function readingNeighbours(view: RevealView, count: number): { previous: number | null; next: number | null } {
   if (view.reading === null) return { previous: null, next: null };

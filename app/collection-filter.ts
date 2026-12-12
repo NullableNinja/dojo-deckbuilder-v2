@@ -1,6 +1,6 @@
 // The Filed / Unfiled / Foil filter shared by the Card Library and the Collection's series pages, kept for the visit
 // (`paper-fu-collection-filter`, a visit record in app/save-manifest.ts).
-import { useState } from "react";
+import { useSyncExternalStore } from "react";
 import type { OwnershipLook } from "./collection";
 import { visitStorage } from "./save-store.ts";
 
@@ -19,14 +19,30 @@ function readFilter(): OwnershipFilter {
   }
 }
 
+// One value for the whole page: the Series tab's binder and the sheet opened from it show the same filter.
+let current: OwnershipFilter | null = null;
+const listeners = new Set<() => void>();
+
+/** The filter for this visit. */
+export const currentOwnershipFilter = () => (current ??= readFilter());
+
+/** Follow changes to the filter; returns the unsubscribe. */
+export function subscribeOwnershipFilter(listener: () => void) {
+  listeners.add(listener);
+  return () => { listeners.delete(listener); };
+}
+
+/** Choose a filter: kept for the visit, and every view of it follows. */
+export function chooseOwnershipFilter(next: OwnershipFilter) {
+  current = next;
+  try { visitStorage.setItem(KEY, next); } catch { /* the filter still applies for this page */ }
+  listeners.forEach((listener) => listener());
+}
+
 /** The filter for this visit, and a setter that keeps it. */
 export function useOwnershipFilter() {
-  const [filter, setFilter] = useState<OwnershipFilter>(readFilter);
-  const choose = (next: OwnershipFilter) => {
-    setFilter(next);
-    try { visitStorage.setItem(KEY, next); } catch { /* the filter still applies for this page */ }
-  };
-  return [filter, choose] as const;
+  const filter = useSyncExternalStore(subscribeOwnershipFilter, currentOwnershipFilter, () => "all" as OwnershipFilter);
+  return [filter, chooseOwnershipFilter] as const;
 }
 
 /** Whether a card passes the filter. Issued and loaned cards count as filed: the player has them. */

@@ -182,3 +182,14 @@ test("progress keeps dispatches and drops malformed ones", () => {
   const progress = parseJobProgress({ version: 2, completions: [], dispatches: [{ id: "d/1", crew: ["X"], readyAt: "2026-12-05T10:30:00Z" }, { id: 3 }] });
   assert.equal(progress.dispatches.length, 1);
 });
+
+import { dispatchFor } from "../app/job-dispatch.ts";
+import { earlierDispatches } from "../app/job-dispatch-earlier.ts";
+test("dispatch: a crew sent on an earlier day can still be found and collected on a later day", () => {
+  const sent = { id: "2026-12-11/job-34", day: "2026-12-11", contractId: "job-34", crew: ["X"], readyAt: "2026-12-12T00:20:00Z", collected: false };
+  const filed = { id: "2026-12-10/job-03", day: "2026-12-10", contractId: "job-03", crew: ["Y"], readyAt: "2026-12-10T09:00:00Z", collected: true };
+  const today = { id: "2026-12-12/job-01", day: "2026-12-12", contractId: "job-01", crew: ["Z"], readyAt: "2026-12-12T09:00:00Z", collected: false };
+  const progress = { version: 2, completions: [], dispatches: [sent, filed, today] };
+  assert.deepEqual(earlierDispatches("2026-12-12", progress).map((entry) => entry.id), [sent.id], "only uncollected crews from earlier days");
+  assert.equal(dispatchFor(sent.day, sent.contractId, progress), sent, "found by its own day, so the report can be read");
+});

@@ -2,7 +2,7 @@
 // chosen series (its name, "18 / 43 filed" on a segmented bar, the next unlock, the paper-bag booster and one button),
 // and a row of small bags to choose another series (a radio group: arrow keys on a keyboard, a swipe on a phone). The
 // pack is filed before the opening plays (app/career.ts), so the ceremony can never lose it.
-import { useState, type KeyboardEvent } from "react";
+import { useRef, useState, type KeyboardEvent } from "react";
 import { careerStore, economy, TICKET, type CareerState, type SeriesStatus } from "./career";
 import { plural } from "./career-labels";
 import { collectionSeriesName, entryFor, imageFor, useCollectionFaces, CollectionCardArt } from "./collection-shelf";
@@ -78,6 +78,8 @@ export function PackCounter({ series, state, readOnly }: { series: SeriesStatus[
   const [opened, setOpened] = useState<Opened | null>(null);
   const faces = useCollectionFaces();
   const toast = usePaperToast();
+  // The pack that finishes a series disables the Open button, so closing hands focus to the chosen series instead.
+  const counterRef = useRef<HTMLElement>(null);
   const fallback = series.find((entry) => entry.unlocked && !entry.complete) ?? series.find((entry) => !entry.complete) ?? series[0];
   const chosen = series.find((entry) => entry.id === chosenId) ?? fallback;
   if (!chosen) return null;
@@ -87,13 +89,14 @@ export function PackCounter({ series, state, readOnly }: { series: SeriesStatus[
   const unlock = nextUnlock(chosen);
 
   function open(seriesId: string) {
+    const claimedBefore = careerStore.get().state?.claimedSeries ?? [];
     const result = careerStore.openBooster(seriesId);
     const after = careerStore.get().state;
     if (result.error || !after) {
       toast({ kind: "warning", eyebrow: "Pack Counter", title: "The pack stays sealed", message: result.error === "no-ticket" ? "You need a Booster Ticket." : "Try again in a moment.", duration: 3600 });
       return;
     }
-    setOpened({ ...packReveal(after, seriesId, result.cards, result.foils), seriesId, keys: result.cards, foils: result.foils, serial: after.packSerial });
+    setOpened({ ...packReveal(after, seriesId, result.cards, result.foils, claimedBefore), seriesId, keys: result.cards, foils: result.foils, serial: after.packSerial });
   }
 
   function buyAndOpen(seriesId: string) {
@@ -111,7 +114,7 @@ export function PackCounter({ series, state, readOnly }: { series: SeriesStatus[
   const live = opened ? economy.seriesStatus(careerStore.get().state ?? state).find((entry) => entry.id === opened.seriesId) : null;
   const source = opened ? economy.boosters.find((pack) => pack.id === opened.seriesId) : null;
 
-  return <section className="pack-counter" aria-labelledby="pack-counter-title">
+  return <section className="pack-counter" aria-labelledby="pack-counter-title" ref={counterRef}>
     <div className="pack-counter-hero">
       <div className="pack-counter-copy">
         <span className="eyebrow">Pack Counter</span>
@@ -134,6 +137,7 @@ export function PackCounter({ series, state, readOnly }: { series: SeriesStatus[
       tickets={careerStore.get().state?.wallet[TICKET] ?? 0} foils={opened.foils} plan={opened.plan} completion={opened.completion}
       imageUrlFor={(card) => imageFor(card.catalogId)}
       faceFor={(card) => faces ? <CollectionCardArt cardKey={card.catalogId} faces={faces} size="md" /> : null}
-      onKeepGoing={() => open(opened.seriesId)} onDone={() => setOpened(null)} />}
+      onKeepGoing={() => open(opened.seriesId)} onDone={() => setOpened(null)}
+      returnFocus={() => counterRef.current?.querySelector<HTMLElement>(".pack-counter-open:not(:disabled), .pack-counter-picker [aria-checked=\"true\"]") ?? null} />}
   </section>;
 }
