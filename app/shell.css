@@ -333,6 +333,8 @@
     :root { --pf-shell-top: 48px; --pf-shell-bar: 52px; }
     .shell-tab { display: flex; gap: 8px; }
     .shell-tab--play { transform: translateY(-4px); }
+    /* The phone badge, not the tablet one: its name line made the slim top bar 59px (mobile audit shell-6). */
+    .agent-badge-name { display: none; }
   }
 
   /* ---------- Desktop (1100+): the same five tabs become a left rail ---------- */

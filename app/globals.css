@@ -235,7 +235,7 @@
   .view-stage { animation: pf-route-in .32s cubic-bezier(.2, .82, .25, 1) backwards; }
   h1, h2, h3, h4, p { text-wrap: balance; }
   p { text-wrap: pretty; }
-  .eyebrow{ display: block; margin: 0 0 9px; color: var(--pf-action-text); font-size: 10px; font-weight: 900; letter-spacing: .16em; line-height: 1.35; text-transform: uppercase; }
+  .eyebrow{ display: block; margin: 0 0 9px; color: var(--pf-action-text); font-size: 12px; font-weight: 900; letter-spacing: .12em; line-height: 1.35; text-transform: uppercase; }
   .eyebrow::before { content: "// "; color: var(--pf-brass); }
   .button { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 12px; border: 1px solid var(--pf-ink); border-radius: var(--pf-radius-small); padding: 0 18px; color: var(--pf-ink); background: transparent; font-size: 12px; font-weight: 850; letter-spacing: .02em; cursor: pointer; transition: transform .16s ease, box-shadow .16s ease, background .16s ease, color .16s ease; }
   .button:hover { transform: translate(-2px, -2px); box-shadow: 4px 5px 0 rgba(23, 38, 58, .2); }
@@ -532,9 +532,9 @@
   .paper-toast--stamp .paper-toast-mark { border-color: var(--pf-brass); color: var(--pf-brass); }
   .paper-toast--critical .paper-toast-mark { border-color: var(--pf-action-deep); color: var(--pf-action-deep); }
   .paper-toast-copy { display: grid; gap: 3px; }
-  .paper-toast-copy > span { color: var(--pf-muted); font-family: var(--pf-mono); font-size: 8px; letter-spacing: .1em; text-transform: uppercase; }
+  .paper-toast-copy > span { color: var(--pf-muted); font-family: var(--pf-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
   .paper-toast-copy strong { color: var(--pf-ink); font-family: var(--pf-display); font-size: 16px; text-transform: uppercase; }
-  .paper-toast-copy p { margin: 0; color: var(--pf-muted); font-size: 10px; line-height: 1.35; }
+  .paper-toast-copy p { margin: 0; color: var(--pf-ink-soft); font-size: 14px; line-height: 1.4; }
   .paper-toast-action { justify-self: start; min-height: 44px; margin-top: 4px; padding: 0 14px; border: 1.5px solid var(--pf-line-strong); color: var(--pf-ink); background: var(--pf-surface); font: 800 13px/1 var(--pf-sans); letter-spacing: .04em; text-transform: uppercase; cursor: pointer; }
   .paper-toast-action:hover { border-color: var(--pf-action); }
   .paper-toast-action:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
@@ -574,7 +574,7 @@
   .settings-hero-copy h1 { margin: 0; color: var(--pf-ink); font-family: var(--pf-display); font-size: clamp(54px, 8vw, 96px); line-height: .78; letter-spacing: 0; text-transform: uppercase; }
   .settings-hero-copy h1 em { color: var(--pf-action); font-style: normal; }
   .settings-hero-copy p { max-width: 650px; margin: 22px 0 0; color: var(--pf-muted); font-size: 14px; line-height: 1.65; }
-  .settings-saved { display: inline-flex; align-items: center; gap: 8px; margin-top: 21px; color: var(--pf-muted); font-family: var(--pf-mono); font-size: 9px; text-transform: uppercase; }
+  .settings-saved { display: inline-flex; align-items: center; gap: 8px; margin-top: 21px; color: var(--pf-muted); font-family: var(--pf-mono); font-size: 12px; text-transform: uppercase; }
   .settings-saved i { width: 8px; height: 8px; border-radius: 50%; background: var(--pf-action); box-shadow: 0 0 0 4px color-mix(in srgb, var(--pf-action) 18%, transparent); }
   .settings-hero-art { position: relative; min-height: 220px; display: grid; place-items: center; border: 1px solid var(--pf-line-strong); color: #fffaf0; background: var(--pf-blue-deep); box-shadow: 10px 12px 0 var(--pf-canvas-deep); transform: rotate(2deg); }
   .settings-hero-art::before, .settings-hero-art::after { content: ""; position: absolute; border: 1px solid rgba(247,240,223,.23); }
@@ -595,7 +595,7 @@
   .settings-profile-badge { display: flex; align-items: center; gap: 11px; flex: 0 0 auto; border: 1px solid var(--pf-line); padding: 8px 11px; background: var(--pf-surface); }
   .settings-profile-badge img { width: 52px; height: 52px; border: 1px solid var(--pf-line-strong); object-fit: contain; object-position: center bottom; background: var(--pf-surface-raised); }
   .settings-profile-badge span { display: grid; gap: 5px; max-width: 180px; }
-  .settings-profile-badge small { color: var(--pf-action-text); font-family: var(--pf-mono); font-size: 8px; letter-spacing: .12em; text-transform: uppercase; }
+  .settings-profile-badge small { color: var(--pf-action-text); font-family: var(--pf-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
   .settings-profile-badge strong { overflow: hidden; color: var(--pf-ink); font-family: var(--pf-display); font-size: 19px; line-height: .9; text-overflow: ellipsis; text-transform: uppercase; }
   .settings-avatar-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 9px; margin-top: 20px; max-height: 405px; overflow: auto; padding: 3px 4px 8px 2px; }
   .settings-avatar-choice { position: relative; min-height: 141px; display: grid; align-content: end; overflow: hidden; border: 1px solid var(--pf-line); padding: 0; color: var(--pf-ink); background: var(--pf-surface); text-align: left; cursor: pointer; transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease; }
@@ -1925,7 +1925,7 @@
   .bulletin-notice:nth-child(3) { transform: rotate(-.6deg); }
   .bulletin-notice:nth-child(4) { transform: rotate(1.6deg); background: #f3e3d3; }
   .bulletin-pin { position: absolute; top: -6px; left: 50%; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ff8a6e, #b8321c); box-shadow: 1px 2px 0 rgba(0, 0, 0, .35); }
-  .bulletin-kicker { color: #a0391f; font: 700 11px/1.2 var(--pf-mono); letter-spacing: .08em; text-transform: uppercase; }
+  .bulletin-kicker { color: #a0391f; font: 700 12px/1.2 var(--pf-mono); letter-spacing: .08em; text-transform: uppercase; }
   .bulletin-kicker-printing { display: block; } /* the printing on a line of its own, never a dangling "·" */
   .bulletin-notice h3 { margin: 0; font: 400 22px/1.02 var(--pf-display); text-transform: uppercase; }
   .bulletin-notice p { margin: 0; font-size: 14px; line-height: 1.45; color: #2d3a4a; }

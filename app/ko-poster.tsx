@@ -1,4 +1,4 @@
-// The K.O. poster on screen (decision 302; docs/design/ko-comic-v2/audit.md, "Fight Card"): the winner standing
+// The K.O. poster on screen (decision 305; docs/design/ko-comic-v2/audit.md, "Fight Card"): the winner standing
 // over the loser on the fight's own Location, the finishing card on tape, the final HP of both, a headline the match
 // earned, the winner's line, three stat callouts and the winner's Character card taped in the corner. It prints the
 // PosterModel (app/ko-poster-model.ts), the same data the shared picture is drawn from. Presentation only.
