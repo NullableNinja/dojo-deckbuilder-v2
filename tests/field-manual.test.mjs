@@ -50,9 +50,9 @@ test("every glossary term is filed under one of the Terms tab's five topics", ()
   assert.deepEqual(tabTopics("terms").map((group) => group.topic), topics);
 });
 
-test("the 26 new entries are one list of drafts, each stamped until the owner approves it", () => {
-  assert.equal(manual.entries.length, 26);
-  assert.equal(draftEntries().length, 26);
+test("the 28 new entries are one list of drafts, each stamped until the owner approves it", () => {
+  assert.equal(manual.entries.length, 28);
+  assert.equal(draftEntries().length, 28);
   for (const entry of manual.entries) {
     assert.notEqual(entry.draft, false, `${entry.id} waits for approval`);
     for (const id of entry.related ?? []) assert.ok(manualEntry(id), `${entry.id} relates to ${id}, an entry`);
@@ -88,15 +88,22 @@ test("search: Merit, tickets, XP and Tempo find the right entries", () => {
   assert.deepEqual(searchManual("").length, 0);
 });
 
-test("the three Tempos are filed apart: the rule, the Field setting's word, and the Auto style (not renamed)", () => {
+test("one word, one meaning: Tempo is the go-first bonus (and its Field setting); the Auto style is Initiative", () => {
   const tempo = searchManual("Tempo").map((entry) => entry.id);
-  for (const id of ["tempo", "tempo-advantage", "auto-style-tempo"]) assert.ok(tempo.includes(id), id);
+  for (const id of ["tempo", "tempo-advantage"]) assert.ok(tempo.includes(id), id);
   assert.equal(manualEntry("tempo-advantage").tab, "terms");
-  assert.equal(manualEntry("auto-style-tempo").tab, "mat");
+  assert.equal(manualEntry("auto-style-tempo").tab, "mat", "the renamed style keeps its id, so saves and links keep working");
   assert.equal(manualEntry("auto-style-tempo").topic, "Auto styles");
-  assert.equal(manualEntry("auto-style-tempo").term, styles.styles.find((style) => style.id === "tempo").name, "the Auto style keeps its name");
+  assert.equal(manualEntry("auto-style-tempo").term, "Initiative");
+  assert.equal(manualEntry("auto-style-tempo").term, styles.styles.find((style) => style.id === "tempo").name);
+  assert.ok(searchManual("Initiative").some((entry) => entry.id === "auto-style-tempo"), "the style is found by its name");
   assert.match(manualEntry("tempo").meaning, /Field setting/);
-  assert.deepEqual(manualEntry("tempo").related.sort(), ["auto-style-tempo", "current-speed", "tempo-advantage"]);
+  assert.match(manualEntry("tempo").meaning, /goes first/);
+  assert.doesNotMatch(manualEntry("tempo").meaning + manualEntry("tempo-advantage").meaning, /\binitiative\b/i, "the go-first rule never borrows the Auto style's name");
+  const authored = manual.entries.find((entry) => entry.id === "tempo");
+  assert.doesNotMatch(authored.meaning + authored.gist, /\d/, "Tempo's numbers are facts from the rules data, never typed");
+  assert.ok(manualEntry("tempo").meaning.includes(`${FACTS.tempoMax} when ${FACTS.tempoMaxLead} or more Speed ahead`));
+  assert.deepEqual(manualEntry("tempo").related.sort(), ["current-speed", "tempo-advantage"]);
 });
 
 test("the Manual has an address per tab and entry", () => {
@@ -168,5 +175,5 @@ test("term slips sit where the plan puts them, never on the mat", () => {
     assert.ok(manualEntry(id), `${id} is an entry`);
   }
   for (const file of ["app/phone-mat.tsx", "app/quick-duel-table.tsx", "app/mat-parts.tsx"]) assert.doesNotMatch(read(file), /<Term /, `${file}: no slips on the mat`);
-  assert.match(read("app/bulletin-board.tsx"), /a Field setting, not the <Term id="auto-style-tempo">Tempo<\/Term> Auto style/);
+  assert.match(read("app/bulletin-board.tsx"), /No <Term id="tempo-advantage">Tempo<\/Term> \(going first still happens/);
 });

@@ -215,6 +215,7 @@ test("wave 4: Clock In, Block Out needs Tempo to spend on the Defense: +2 Guard,
   const [knee2] = handOf(game2, me2, [MID_KNEE]);
   them2.hand = [instance(game2, MID_DEFENSE)];
   them2.tempo = true; me2.tempo = false; them2.speed = me2.speed + 5;
+  game2.turnOrder = [them2.id, me2.id]; game2.turnOrderSpeeds = { [them2.id]: 1, [me2.id]: 0 }; // the defender goes first: it holds Tempo
   assert.ok(game2.hasTempoAdvantage(them2, me2), "the defender can legally spend Tempo");
   playAttack(game2, me2, knee2);
   if (game2.pendingChoice?.kind === "reaction") settle(game2, { pick: "pass" });

@@ -112,3 +112,24 @@ export function turningPoint(timeline: RoundHp[], human: number, winner: number 
   const deepest = Math.min(...timeline.slice(1).map(lead));
   return { round: next.round, kind: winner === human && deepest <= -8 ? "comeback" : "lead-change" };
 }
+
+/**
+ * What decided the match, in one or two plain sentences for the result's Incident Report folder: when the winner took
+ * the lead for good, and the biggest hit. Names come from the match (seat labels and the report's own card names),
+ * never a catalog ID. Null when the report has nothing to tell (no winner, not two seats).
+ */
+export function decidedItWords(report: Pick<IncidentReport, "winner" | "turningPoint" | "biggestHit" | "cardNames" | "seats">, human: number, opponent: string): string | null {
+  if (report.winner === null || report.seats.length !== 2) return null;
+  const youWon = report.winner === human;
+  const who = youWon ? "You" : opponent;
+  const point = report.turningPoint;
+  const lead = !point ? null
+    : point.kind === "wire-to-wire" ? `${who} led from start to finish; round ${point.round} was the biggest swing.`
+    : point.kind === "comeback" ? `${who} came back from behind and led for good from round ${point.round}.`
+    : `${who} took the lead for good in round ${point.round}.`;
+  const hit = report.biggestHit;
+  const cardName = hit ? report.cardNames[hit.card] : undefined;
+  const big = hit && cardName ? `Biggest hit: ${cardName} for ${hit.damage}${hit.seat === human ? "" : `, by ${opponent}`}.` : null;
+  const words = [lead, big].filter(Boolean).join(" ");
+  return words || null;
+}

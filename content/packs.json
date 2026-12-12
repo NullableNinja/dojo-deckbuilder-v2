@@ -399,6 +399,11 @@
         "label": "A crate of five booster packs (placeholder prize, owner decision 162)"
       }
     },
+    "orientation": {
+      "summary": "Orientation Day pays a one-time welcome bonus when it is finished, won or lost, once per career, filed as the Certificate of Orientation. The guided match itself is too short for a payroll.",
+      "receiptId": "orientation-welcome",
+      "welcomeMerit": 100
+    },
     "weeklyBoss": {
       "summary": "The Quarterly Review: each week's damage milestones pay once, the first time your damage that week reaches them. The bout itself is paid as a match on top.",
       "milestones": [

@@ -1,4 +1,5 @@
 import { readFile } from "node:fs/promises";
+import { tempoRuleProblems } from "./tempo.mjs";
 
 const root = new URL("../", import.meta.url);
 const readJson = async (path) => JSON.parse(await readFile(new URL(path, root), "utf8"));
@@ -13,6 +14,8 @@ export async function loadGameData() {
   if (!rules.version.startsWith(definition.rulesVersion) || !catalog.version.startsWith(definition.rulesVersion)) throw new Error("Rules, card catalog, and engine definition versions must match");
   if (cardEffects.rulesVersion !== definition.rulesVersion || cardEffects.rulesRevision !== definition.rulesRevision) throw new Error("Card-effect registry and engine definition versions must match");
   if (catalog.total !== catalog.cards.length) throw new Error("Card catalog count is corrupt");
+  const tempoProblems = tempoRuleProblems(definition);
+  if (tempoProblems.length) throw new Error(`Tempo rule: ${tempoProblems.join("; ")}`);
   const byId = new Map(catalog.cards.map((card) => [card.catalogId, card]));
   for (const entry of definition.starterDeck) if (!byId.has(entry.catalogId)) throw new Error(`Missing starter card ${entry.catalogId}`);
   const cardEffectById = new Map(Object.entries(cardEffects.cards ?? {}));
