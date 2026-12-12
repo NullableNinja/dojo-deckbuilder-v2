@@ -3383,8 +3383,8 @@
         "name": "Durability",
         "category": "Equipment",
         "summary": "Weapons and Armor wear out with use and can break; they cost their smaller Wear price.",
-        "rule": "Second Printing only. Each Weapon and Armor has a hidden condition of 100. Each time one is used (its Attack Bonus or Armor DEF counts, or a printed use), it loses condition by its Quality (Flimsy 20, Office Grade 10, Reinforced 5, Industrial 2), then a d100 is rolled: above the remaining condition, the item breaks and goes to Scrap. Every Weapon and Armor costs its Wear price, the smaller price printed beside its normal one. Gear never wears.",
-        "notes": "Without this rule Weapons and Armor last the whole match and cost their normal printed price. The First Printing never has item wear.",
+        "rule": "Each Weapon and Armor has a hidden condition of 100. Each time one is used (its Attack Bonus or Armor DEF counts, or a printed use), it loses condition by its Quality (Flimsy 20, Office Grade 10, Reinforced 5, Industrial 2), then a d100 is rolled: above the remaining condition, the item breaks and goes to Scrap. Every Weapon and Armor costs its Wear price, the smaller price printed beside its normal one. Gear never wears.",
+        "notes": "Without this rule Weapons and Armor last the whole match and cost their normal printed price.",
         "id": "durability",
         "editions": [
           "second-printing"
@@ -3399,7 +3399,7 @@
         "category": "Assist",
         "summary": "Stuck on a tough bout? Open five Common cards, one of each type, and shuffle them into your deck for this bout only.",
         "rule": "Before the bout, the player alone opens a Care Package: five Common Market cards from the table's printing, exactly one Attack, one Defense, one Armor, one Weapon and one Consumable, chosen with the match's seeded random draw. They are shuffled into the player's deck for this bout only and never join the collection or a Story Mode run deck. If a type has no Common in that printing, the lowest rarity that has one is used.",
-        "notes": "An assist, off by default. The match pays normally, but a Care Package win never counts as clean or flawless, and the match summary, the replay and the Incident Report say \"Care Package used\". Shared matches (the Daily Bout, the Weekly Incident, the Quarterly Review, Kata Problems, Case Files and matches against a friend) always play without it. The First Printing prints no rarity, so every First Printing Market card counts as Common.",
+        "notes": "An assist, off by default. The match pays normally, but a Care Package win never counts as clean or flawless, and the match summary, the replay and the Incident Report say \"Care Package used\". Shared matches (the Daily Bout, the Weekly Incident, the Quarterly Review, Kata Problems, Case Files and matches against a friend) always play without it.",
         "id": "care-package",
         "assist": true,
         "quickDuel": {

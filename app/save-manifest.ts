@@ -79,6 +79,8 @@ export const SAVE_RECORDS: readonly SaveRecordSpec[] = [
   ...local("device", ["ddb-engine-duel", "ddb-field-match", "paper-fu-forge-draft-v2"], { heavy: true }),
   // A bout Auto finished while its player was away (its card waits), and the ledger that files each result once.
   ...local("device", ["auto-finished-v1", "filed-matches-v1"], { heavy: true }),
+  // The career as it was before the one-collection migration (cut-over M11): kept once, in the save file, to restore by hand.
+  ...local("device", ["paper-fu-career-v1-before-one-collection"], { heavy: true }),
   ...local("internal", ["paper-fu-career-v1-backup", "paper-fu-career-v1-probe", "paper-fu-design-lab-v2", "save-format", "save-stamps", "save-prints", "paper-fu-cotd-v1"]),
   ...local("private", ["cloud-session-v1", "cloud-pkce-v1"]),
   ...visit([

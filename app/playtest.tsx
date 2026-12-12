@@ -3124,7 +3124,6 @@ function SetupView({ selectedId, setSelectedId, settings, setSettings, begin, mo
             <h3 className="play-panel-title">Your experience</h3>
             <div className="play-switch-list"><Switch label="Decision Coach" description="Explains each phase and suggests a sensible move while you learn." checked={settings.guided} onChange={(value) => setSettings({ ...settings, guided: value })} /></div>
             <Segmented label="Combat motion" value={settings.motion} onChange={(value) => setSettings({ ...settings, motion: value as MotionMode })} options={[{ id: "full", label: "Full impact", hint: "Screen shake, impact words and card motion." }, { id: "reduced", label: "Reduced", hint: "Short cues without shake or travel." }, { id: "off", label: "Off", hint: "No combat animation at all." }]} />
-            {!clashMode && <Segmented label="Rules engine" value={settings.rulesEngine ?? "shared"} onChange={(value) => setSettings({ ...settings, rulesEngine: value as "classic" | "shared" })} options={[{ id: "shared", label: "Shared engine", hint: "The current engine: every mode, every feature and saves." }, { id: "classic", label: "Classic mat", hint: "The retiring first mat. Quick Duel only; the newer features are missing." }]} />}
           </> },
           { id: "house", label: "House rules", badge: activeHouseRuleIds.length, content: <>
             <h3 className="play-panel-title">Optional house rules</h3>
@@ -3223,7 +3222,7 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards" 
       const saved = JSON.parse(saveStorage.getItem("dojo-deckbuilder-v2:ddb-field-settings") ?? "null") as Partial<HouseSettings> | null;
       const storedMotion = saveStorage.getItem("dojo-deckbuilder-v2:ddb-vfx-mode");
       const motion = saved?.motion ?? (storedMotion === "reduced" || storedMotion === "off" ? storedMotion : "full");
-      return { tempo: saved?.tempo ?? true, locations: saved?.locations ?? true, openMarket: saved?.openMarket ?? true, guided: saved?.guided ?? true, autoAi: saved?.autoAi ?? true, balancedMarket: saved?.balancedMarket ?? true, difficulty: saved?.difficulty && DIFFICULTIES[saved.difficulty] ? saved.difficulty : "certified", motion, houseRuleIds: sanitizeQuickDuelHouseRuleIds(saved?.houseRuleIds), rulesEngine: saved?.rulesEngine === "classic" ? "classic" : "shared" };
+      return { tempo: saved?.tempo ?? true, locations: saved?.locations ?? true, openMarket: saved?.openMarket ?? true, guided: saved?.guided ?? true, autoAi: saved?.autoAi ?? true, balancedMarket: saved?.balancedMarket ?? true, difficulty: saved?.difficulty && DIFFICULTIES[saved.difficulty] ? saved.difficulty : "certified", motion, houseRuleIds: sanitizeQuickDuelHouseRuleIds(saved?.houseRuleIds), rulesEngine: "shared" }; // The classic mat deals the retired First Printing (cut-over M11): never restored.
     } catch { return { tempo: true, locations: true, openMarket: true, guided: true, autoAi: true, balancedMarket: true, difficulty: "certified", motion: "full", houseRuleIds: [], rulesEngine: "shared" }; }
   });
   // The personal Reduce motion setting (Settings) caps the mat's own Combat motion: "full" plays as "reduced" (no idle

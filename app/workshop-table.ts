@@ -41,6 +41,13 @@ export function refinementRoom(table: UpgradeTable) {
  * has room for. Refinements are First Printing cards, so a Second Printing table carries the commendations only.
  * Null when there is nothing to carry.
  */
+/**
+ * Whether a refined card reaches any new match: refinements are applied on First Printing tables only (the Second
+ * Printing engine does not take them yet), and since the switch (cut-over M11) no new match deals the First Printing.
+ * The Workshop pauses new refinements while this is false.
+ */
+export const REFINEMENTS_REACH_MATCHES = false;
+
 export function playerSeatUpgrades(profile: UpgradeProfile, table: UpgradeTable, mode = "quick-duel") {
   const workshop = { v: 1 as const, grants: [], spends: [], ...profile };
   const commendations = fighterCards().flatMap((fighter) => {

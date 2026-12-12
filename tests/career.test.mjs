@@ -539,7 +539,9 @@ test("each booster series has a Second Printing mirror: the same cards redesigne
   const fresh = both.newCareer({ profileId: "sp", createdAt: "2026-12-04T00:00:00Z", rngSeed: 9 });
   const status = (state) => both.seriesStatus(state).find((series) => series.id === mirror.id);
   assert.equal(status(fresh).unlockLevel, both.seriesStatus(fresh).find((series) => series.id === "iron-wall").unlockLevel + packs.secondPrinting.unlockLevelOffset);
-  if (status(fresh).unlockLevel > 1) assert.equal(both.openBooster(withTickets(fresh, 1), mirror.id).error, "locked", "closed until its level");
+  const laterMirror = both.seriesStatus(fresh).find((series) => series.id.endsWith("-second-printing") && series.unlockLevel > 1);
+  assert.ok(laterMirror, "some mirror opens above Level 1");
+  assert.equal(both.openBooster(withTickets(fresh, 1), laterMirror.id).error, "locked", "closed until its level");
   const later = { ...withTickets(fresh, 1), merit: level(status(fresh).unlockLevel).meritTotal };
   const opened = both.openBooster(later, mirror.id);
   assert.equal(opened.error, null);

@@ -34,11 +34,10 @@ const FIGHTERS = (cardsJson as unknown as { cards: Fighter[] }).cards.filter((ca
 const byId = new Map(FIGHTERS.map((card) => [card.catalogId, card]));
 type PlayedCard = { catalogId: string; name: string; edition?: string };
 const SECOND_PRINTING = new Map((secondPrintingPack as unknown as { cards: PlayedCard[] }).cards.map((card) => [card.catalogId, { ...card, edition: "second-printing" }]));
-/** A card the lore names opens in the printing it describes: the Second Printing card when it prints the same name,
- * otherwise the First Printing card the lore was written about (a renamed card). */
-function openLoreCard(catalogId: string, name: string) {
-  if (SECOND_PRINTING.get(catalogId)?.name === name) navigate({ page: "cards", edition: "second-printing", cardId: catalogId });
-  else navigate({ page: "cards", cardId: catalogId });
+/** A card the lore names opens in the Card Library: the card of that catalog ID (a renamed card opens under its
+ * current name; the Library is one printing since cut-over M11). */
+function openLoreCard(catalogId: string, _name: string) {
+  navigate({ page: "cards", cardId: catalogId });
 }
 /** A favourite as the printing it was played in ("SP:<id>" is a Second Printing card), and where its Library page is. */
 function playedCard(key: string): { card: PlayedCard; open: () => void } | null {
@@ -248,7 +247,6 @@ function FileDetail({ fighter, record, save, facts, onClose, onOpen, onOpenCase,
         <div className="pf-open-actions">
           <button type="button" className="button primary" onClick={() => fightAs(fighter)}>Fight as {fighter.name.split(",")[0]} <span aria-hidden="true">→</span></button>
           {dossier?.campaign && <button type="button" className="button ghost" onClick={() => setTab("story")}>{storyButtonLabel(fighter.catalogId, campaignDone(save, fighter.catalogId))}</button>}
-          <button type="button" className="button ghost" onClick={() => navigate({ page: "cards", cardId: fighter.catalogId })}>See the card</button>
         </div>
       </aside>
       <div className="pf-open-right">

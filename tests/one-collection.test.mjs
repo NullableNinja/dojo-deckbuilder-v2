@@ -194,7 +194,7 @@ test("the migration stamp survives the career store's reload and a Dojo Record c
 });
 
 test("the switch (M11) runs the migration once as the career store loads an older career, and keeps the old save as the backup", async () => {
-  const { createCareerStore, CAREER_KEY, CAREER_BACKUP_KEY, crc32 } = await import("../app/career.ts");
+  const { createCareerStore, CAREER_KEY, CAREER_BACKUP_KEY, CAREER_BEFORE_ONE_COLLECTION_KEY, crc32 } = await import("../app/career.ts");
   const map = new Map();
   const storage = { getItem: (key) => (map.has(key) ? map.get(key) : null), setItem: (key, value) => map.set(key, String(value)), removeItem: (key) => map.delete(key) };
   const old = oldCareer();
@@ -207,11 +207,38 @@ test("the switch (M11) runs the migration once as the career store loads an olde
   assert.deepEqual(loaded.usage[`${prefix}${first}`], { plays: 7, wins: 4 });
   assert.equal(JSON.parse(storage.getItem(CAREER_KEY)).data.collectionMigration?.version, COLLECTION_MIGRATION, "written back at once");
   assert.equal(JSON.parse(storage.getItem(CAREER_BACKUP_KEY)).data.collectionMigration, undefined, "the save before the migration is the backup");
+  const kept = JSON.parse(storage.getItem(CAREER_BEFORE_ONE_COLLECTION_KEY));
+  assert.equal(kept.data.collectionMigration, undefined, "the save before the migration is kept on its own record, past the next save");
+  assert.deepEqual(kept.data.opened, old.opened);
   const again = storeOn().get().state;
   assert.deepEqual(again.usage[`${prefix}${first}`], { plays: 7, wins: 4 }, "a reload does not add stamps again");
   assert.equal(again.opened.length, loaded.opened.length);
   const fresh = createCareerStore({ storage: () => ({ getItem: () => null, setItem: () => {}, removeItem: () => {} }), now: () => new Date("2026-12-12T12:00:00Z"), random: () => 0.42 }).get().state;
   assert.equal(fresh.collectionMigration?.version, COLLECTION_MIGRATION, "a new career starts on one collection");
+});
+
+test("a starter kit chosen after the migration files its Second Printing twins too", () => {
+  const fresh = economy.migrateToOneCollection(economy.newCareer({ profileId: "kit", createdAt: "2026-12-12T00:00:00Z", rngSeed: 4 })).state;
+  const [kit] = economy.kits;
+  const chosen = economy.chooseStarterKit(fresh, kit.id);
+  const owned = economy.ownedCards(chosen);
+  const twins = kit.cards.map((entry) => `${prefix}${entry.catalogId}`).filter((key) => collectible.cards.some((card) => card.catalogId === key));
+  assert.ok(twins.length > 0);
+  for (const key of twins) assert.ok(owned.has(key), key);
+});
+
+test("each Second Printing series that replaces a booster pays that booster's completion rewards (its fighter and title)", () => {
+  for (const entry of series.series.filter((item) => item.from)) {
+    const original = packs.packs.find((pack) => pack.id === entry.from);
+    assert.deepEqual(entry.completionRewards, original.completionRewards, entry.id);
+  }
+});
+
+test("after the migration a Foil Sheet never draws a card that has a Second Printing twin", () => {
+  const migrated = economy.migrateToOneCollection(economy.newCareer({ profileId: "foil", createdAt: "2026-12-12T00:00:00Z", rngSeed: 6 })).state;
+  const pool = economy.foilPool(migrated);
+  assert.ok(pool.length > 0);
+  for (const key of pool) assert.ok(key.startsWith(prefix) || !collectible.cards.some((card) => card.catalogId === `${prefix}${key}`), key);
 });
 
 test("the series check catches a misnamed card, a card in two series, two series replacing one booster and a short list", () => {

@@ -15,12 +15,21 @@
       ],
       "completionRewards": [
         {
+          "kind": "unlock-character",
+          "catalogId": "DDB-CHR-CORE-026",
+          "name": "Mr. Clip"
+        },
+        {
           "kind": "gold-star",
           "count": 1
         },
         {
           "kind": "foil-sheet",
           "count": 2
+        },
+        {
+          "kind": "title",
+          "id": "title:iron-wall-archivist"
         }
       ],
       "look": {
@@ -212,12 +221,21 @@
       ],
       "completionRewards": [
         {
+          "kind": "unlock-character",
+          "catalogId": "DDB-CHR-CORE-035",
+          "name": "The Nerfhammer"
+        },
+        {
           "kind": "gold-star",
           "count": 1
         },
         {
           "kind": "foil-sheet",
           "count": 2
+        },
+        {
+          "kind": "title",
+          "id": "title:pressure-point-archivist"
         }
       ],
       "look": {
@@ -413,12 +431,21 @@
       ],
       "completionRewards": [
         {
+          "kind": "unlock-character",
+          "catalogId": "DDB-CHR-CORE-041",
+          "name": "Whirlwind Wynn"
+        },
+        {
           "kind": "gold-star",
           "count": 1
         },
         {
           "kind": "foil-sheet",
           "count": 2
+        },
+        {
+          "kind": "title",
+          "id": "title:flow-state-archivist"
         }
       ],
       "look": {
@@ -610,12 +637,21 @@
       ],
       "completionRewards": [
         {
+          "kind": "unlock-character",
+          "catalogId": "DDB-CHR-CORE-036",
+          "name": "The Rebooter"
+        },
+        {
           "kind": "gold-star",
           "count": 1
         },
         {
           "kind": "foil-sheet",
           "count": 2
+        },
+        {
+          "kind": "title",
+          "id": "title:back-room-armory-archivist"
         }
       ],
       "look": {
@@ -807,12 +843,21 @@
       ],
       "completionRewards": [
         {
+          "kind": "unlock-character",
+          "catalogId": "DDB-CHR-CORE-040",
+          "name": "Wavey Davey"
+        },
+        {
           "kind": "gold-star",
           "count": 1
         },
         {
           "kind": "foil-sheet",
           "count": 2
+        },
+        {
+          "kind": "title",
+          "id": "title:counter-culture-archivist"
         }
       ],
       "look": {
@@ -1009,12 +1054,21 @@
       ],
       "completionRewards": [
         {
+          "kind": "unlock-character",
+          "catalogId": "DDB-CHR-CORE-023",
+          "name": "Master Bento Blitz"
+        },
+        {
           "kind": "gold-star",
           "count": 1
         },
         {
           "kind": "foil-sheet",
           "count": 2
+        },
+        {
+          "kind": "title",
+          "id": "title:stockroom-hustle-archivist"
         }
       ],
       "look": {
@@ -1209,12 +1263,21 @@
       ],
       "completionRewards": [
         {
+          "kind": "unlock-character",
+          "catalogId": "DDB-CHR-CORE-038",
+          "name": "Tia Three Gates"
+        },
+        {
           "kind": "gold-star",
           "count": 1
         },
         {
           "kind": "foil-sheet",
           "count": 2
+        },
+        {
+          "kind": "title",
+          "id": "title:combo-theory-archivist"
         }
       ],
       "look": {
@@ -1406,12 +1469,21 @@
       ],
       "completionRewards": [
         {
+          "kind": "unlock-character",
+          "catalogId": "DDB-CHR-CORE-034",
+          "name": "The Belt Collector"
+        },
+        {
           "kind": "gold-star",
           "count": 1
         },
         {
           "kind": "foil-sheet",
           "count": 2
+        },
+        {
+          "kind": "title",
+          "id": "title:red-tape-riot-archivist"
         }
       ],
       "look": {
