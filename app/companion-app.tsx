@@ -21,6 +21,7 @@ import { editionFor, libraryEditionFor } from "./edition-policy";
 import { HomeCardOfTheDay } from "./home-card-of-the-day";
 import { HomeForgeFive } from "./forge-showcase";
 import { MobileDojoHome } from "./mobile-dojo-home";
+import { HomeLowerFolder, HomeRecordStamp } from "./home-folder";
 import { LockSeal, ModeGate, packsLockedAt, useModeAccess } from "./mode-gate";
 import { facingProps } from "./card-art";
 import { RulesReader } from "./rules-reader";
@@ -32,7 +33,6 @@ import { TodayChecklist } from "./today-checklist";
 import "./shell.css";
 import SearchPage from "./search-page";
 import SettingsPage from "./settings-page";
-import { SiteFooter } from "./site-footer";
 import { AgentNameForm } from "./agent-name-form";
 import { generatedIdentity, renamedIdentity, type AgentIdentity } from "./agent-identity.ts";
 import { newAgentSeed } from "./agent-name.ts";
@@ -49,7 +49,7 @@ import { SeriesCelebrationHost } from "./series-celebration-host";
 import { ModeCard } from "./mode-card";
 import { classicPage, isClassicStory, navigate, readRoute, replaceRoute, subscribeToRoute, topLevelRoute, type SitePage, type SiteRoute, type StoryActId } from "./routing";
 import { type CardEntry } from "./search";
-import { PLACES, pageLabel, type Place } from "./site-navigation";
+import { COLOPHON, PLACES, SHELL_RAIL_QUERY, pageLabel, type Place } from "./site-navigation";
 import { Desk, type DeskLive } from "./desk";
 import { applyThemeToDocument, readThemeChoice, readUserPreferences, resolveTheme, saveThemeChoice, updateUserPreferences, type AccentKey, type AvatarKey, type PresentationPreferences, type ThemeChoice } from "./user-preferences";
 import { useMediaQuery } from "./use-media-query";
@@ -491,22 +491,28 @@ function HomeView({ goTo, displayName, avatar }: { goTo: (view: ViewId) => void;
       <div className="orientation-band-actions"><button type="button" className="button primary" onClick={launchOrientation}>Start Orientation Day</button><button type="button" className="button ghost" onClick={() => { setOriented(true); skipOrientation(); }}>I know the drill</button></div>
     </section>}
 
-    {!compact && <TodayChecklist />}
+    {/* Phones: the Dojo Record said once as one line, then one small folder (docs/design/pages/pages-plan.md, M9). */}
+    {compact ? <>
+      <HomeRecordStamp />
+      <HomeLowerFolder oriented={oriented} onBrowse={() => goTo("cards")} />
+    </> : <>
+      <TodayChecklist />
 
-    <BulletinBoard />
+      <BulletinBoard />
 
-    {careerSummary && <CareerBand summary={careerSummary} onGo={(page) => goTo(page)} />}
+      {careerSummary && <CareerBand summary={careerSummary} onGo={(page) => goTo(page)} />}
 
-    {/* Card of the day, from the Second Printing (the Card Library's main catalog). */}
-    <HomeCardOfTheDay onBrowse={() => goTo("cards")} />
+      {/* Card of the day, from the Second Printing (the Card Library's main catalog). */}
+      <HomeCardOfTheDay onBrowse={() => goTo("cards")} />
 
-    {/* Your Forge Five, beside the card of the day: once you have been through Orientation Day or a match. */}
-    <HomeForgeFive oriented={oriented} />
+      {/* Your Forge Five, beside the card of the day: once you have been through Orientation Day or a match. */}
+      <HomeForgeFive oriented={oriented} />
+    </>}
 
-    {/* Send them to the mat. */}
-    <section className="home-final" aria-labelledby="final-title">
+    {/* Send them to the mat (wide screens: on a phone the hero, Today and the Thumb Tabs already do). */}
+    {!compact && <section className="home-final" aria-labelledby="final-title">
       <div className="shell home-final-inner"><h2 id="final-title">The mat is waiting.<em>The clipboard is not.</em></h2><div><button type="button" className="bout-fight" onClick={() => goTo("playtest")}>Play Quick Duel <span aria-hidden="true">→</span></button><button type="button" className="button ghost" onClick={() => navigate({ page: "duel" })}>Fight a friend<LockSeal access={access.forPage("duel")} /></button><button type="button" className="button ghost" onClick={() => goTo("quickstart")}>Learn in 10 minutes</button><button type="button" className="button ghost" onClick={() => goTo("story")}>Read the backstory</button></div></div>
-    </section>
+    </section>}
   </main>;
 }
 
@@ -819,6 +825,9 @@ export default function CompanionApp() {
   const reminderProgress = careerSummary && careerNow.state ? { level: careerSummary.level, cards: careerSummary.owned, finishedMatches: careerNow.state.stats.wins + careerNow.state.stats.losses } : null;
   const sealOf = useCallback((place: Place) => { const lock = place.mode ? modeAccessNow.forMode(place.mode) : null; return lock && !lock.open ? { level: lock.level } : null; }, [modeAccessNow]);
   const deskLive = desk ? deskLiveStrip() : null;
+  // The footer is drawn only beside the desktop rail. On phones and portrait tablets the Thumb Tabs bar is the page's
+  // foot, and the Desk closes with the footer's lines (decision 271).
+  const footer = useMediaQuery(SHELL_RAIL_QUERY);
 
   return <ToastContext.Provider value={pushToast}><div className={`site-frame${shellMatch ? " site-frame--match" : ""}`}>
     <ShellTop route={route} match={shellMatch} deskOpen={deskOpen} brand={<BrandMark />} onNavigate={goRoute} onDesk={toggleDesk} onSearch={openDeskSearch}
@@ -843,7 +852,7 @@ export default function CompanionApp() {
     {desk && <Desk route={route} focusSearch={desk.search} live={deskLive} summary={careerSummary} sealOf={sealOf} onNavigate={goRoute} onClose={closeDesk} onSignIn={cloudEnabled && !framedPage() && !cloudSignedIn ? () => openCard("back") : undefined} />}
     <div key={routeKey} className="view-stage"><ModeGate route={route}>{route.page === "home" && <HomeView goTo={goTo} displayName={agent.displayName} avatar={avatar} />}{route.page === "playtest" && <Suspense fallback={<MatLoading />}><PlaytestView goTo={goTo} /></Suspense>}{route.page === "quickstart" && <QuickStartView goTo={goTo} />}{route.page === "story" && <StoryPage art={headerBackstoryUrl} goldenRule={GOLDEN_RULE} onPlay={() => goTo("quickstart")} />}{route.page === "rules" && <RulesReader initialChapterId={route.chapterId ?? ""} initialSectionId={route.sectionId ?? ""} headerArt={headerRulesUrl} />}{route.page === "cards" && <CardLibrary cardId={route.cardId} edition={libraryEditionFor(route)} headerArt={headerCardsUrl} imageUrlFor={cardImageUrl} hasArt={hasCardArt} />}{route.page === "collection" && <CollectionPage art={COLLECTION_ART} />}{route.page === "daily" && <Suspense fallback={<MatLoading />}><DailyBoutPage /></Suspense>}{route.page === "replay" && <Suspense fallback={<MatLoading />}><ReplayPage code={route.code} /></Suspense>}{route.page === "duel" && <Suspense fallback={<MatLoading />}><FriendsPage code={route.code} /></Suspense>}{route.page === "kata" && <Suspense fallback={<MatLoading />}><KataPage edition={route.edition} /></Suspense>}{route.page === "fieldtest" && <Suspense fallback={<MatLoading />}><FieldTestPage /></Suspense>}{route.page === "forge" && <Suspense fallback={<ForgeLoading />}><CardForgePage route={route} /></Suspense>}{route.page === "personnel" && <Suspense fallback={<MatLoading />}><PersonnelPage fighterId={route.fighterId} /></Suspense>}{route.page === "campaigns" && <Suspense fallback={<MatLoading />}>{isClassicStory(route.story) ? <StoryModePage act={route.story.act} view={classicPage(route.story.view)} fighter={route.story.fighter} /> : <SagaHome board={route.story.view === "board"} />}</Suspense>}{route.page === "cases" && <Suspense fallback={<MatLoading />}><CasesPage /></Suspense>}{route.page === "jobs" && <Suspense fallback={<MatLoading />}><JobBoardPage /></Suspense>}{route.page === "fundamentals" && <Suspense fallback={<MatLoading />}><FundamentalsPage /></Suspense>}{route.page === "review" && <Suspense fallback={<MatLoading />}><ReviewPage /></Suspense>}{route.page === "manual" && <FieldManualPage tab={route.tab} entry={route.entry} />}{route.page === "lab" && DesignLab && <Suspense fallback={null}><DesignLab theme={theme} onToggleTheme={toggleTheme} onToast={pushToast} /></Suspense>}{(route.page === "settings" || route.page === "save") && <SettingsPage saveCode={route.page === "save" ? route.code : undefined} openSaves={route.page === "save"} routeTab={route.page === "settings" ? route.tab : undefined} theme={theme} themeChoice={themeChoice} onThemeChoice={chooseTheme} accent={accent} agent={agent} onRename={renameAgent} onRollName={rollAgentName} avatar={avatar} presentationPreferences={presentationPreferences} onPresentationPreferencesChange={changePresentationPreferences} onAccentChange={(next) => { setAccent(next); pushToast({ kind: "stamp", eyebrow: "Personal settings", title: `${next.toLocaleUpperCase()} accent filed`, message: "The whole website has received the memo.", duration: 2800 }); }} onAvatarChange={(next) => { setAvatar(next); pushToast({ kind: "stamp", eyebrow: "Personal settings", title: "Avatar filed", message: "The new field agent has been cleared for the dojo.", duration: 2800 }); }} onToast={pushToast} />}{route.page === "search" && <SearchPage query={route.query ?? ""} />}</ModeGate></div>
     {!shellMatch && <ShellBar route={route} deskOpen={deskOpen} brand={<BrandMark />} summary={careerSummary} onNavigate={goRoute} onDesk={toggleDesk} onSearch={openDeskSearch} sealedAt={(page) => { const lock = modeAccessNow.forPage(page); return lock && !lock.open ? lock.level : null; }} />}
-    <SiteFooter brand={<BrandMark />} onNavigate={goRoute} />
+    {footer && <footer className="site-footer"><div className="shell footer-inner"><div className="brand footer-brand"><BrandMark /><span><b>DOJO</b><em>PAPER-FU // DECKBUILDER</em></span></div><p>{COLOPHON.motto}</p><span>{COLOPHON.filing}</span></div></footer>}
     {scrollProgress > .2 && !(route.page === "campaigns" && !isClassicStory(route.story)) && <button className="back-to-top" onClick={() => window.scrollTo({ top: 0, behavior: paperScrollBehavior() })} aria-label="Back to top"><span aria-hidden="true">↑</span><b>Top</b></button>}
     <PaperToastStack toasts={toasts} onDismiss={dismissToast} />
     <SeriesCelebrationHost />
