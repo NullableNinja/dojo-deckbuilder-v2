@@ -4,9 +4,9 @@ import type { ReactNode } from "react";
 import { version } from "../package.json";
 import type { SiteRoute } from "./routing";
 
-/** The reference every page's foot points to. The Field Manual replaces the Glossary (pages plan, M4). */
+/** The reference every page's foot points to. The Field Manual (app/field-manual-page.tsx). */
 export const FOOTER_LINKS: readonly { label: string; route: SiteRoute }[] = [
-  { label: "Field Manual", route: { page: "glossary" } },
+  { label: "Field Manual", route: { page: "manual" } },
   { label: "Full Rules", route: { page: "rules" } },
 ];
 

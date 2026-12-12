@@ -11,6 +11,7 @@ import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type Poin
 import { replaceRoute, type SiteRoute } from "./routing";
 import { keyedTab, NO_WHEEL_GESTURE, showsSteps, startsGesture, swipeDirection, turnPage, wheelPixels, wheelTurn } from "./pager-swipe";
 import { prefersReducedMotion } from "./paper-toast-context";
+import { useMediaQuery } from "./use-media-query";
 import { SAVE_PREFIX, visitStorage } from "./save-store.ts";
 
 export type PageTab<T extends string> = { id: T; label: string; hint?: string };
@@ -214,7 +215,9 @@ export function PageTabs<T extends string>({ id, label, tabs, value, onChange, c
     document.getElementById(`${id}-tab-${tabs[next].id}`)?.focus();
   };
 
-  const steps = pager && showsSteps(tabs.length, overflowing, sticky);
+  // The folder strip counts its tabs from five on phones only; wide screens show every tab in full.
+  const phoneStrip = useMediaQuery("(max-width: 860px)");
+  const steps = pager && showsSteps(tabs.length, overflowing, sticky && phoneStrip);
   return <div className={`page-tabs-shell${pager ? " is-pager" : ""}${sticky ? " is-sticky" : ""}${className ? ` ${className}` : ""}`}>
     <div className="page-tabs-bar">
       <div ref={rowRef} className="page-tabs" role="tablist" aria-label={label} style={{ ["--tab-count" as string]: tabs.length }}>{tabs.map((entry, index) => <button key={entry.id} type="button" role="tab" id={`${id}-tab-${entry.id}`} aria-selected={value === entry.id} aria-controls={`${id}-panel`} tabIndex={value === entry.id ? 0 : -1} className={value === entry.id ? "is-on" : ""} onClick={() => turnTo(index, false)} onKeyDown={move}>

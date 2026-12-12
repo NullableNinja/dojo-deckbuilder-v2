@@ -9,6 +9,7 @@ import { PERSONAL_STORAGE_KEYS, readStoredList, writeStoredList } from "./person
 import { navigate, serializeRoute, type SiteRoute } from "./routing";
 import { ALL_GLOSSARY_ENTRIES, normalizeSearchQuery } from "./search";
 import { SectionHeader } from "./section-header";
+import { slugOf } from "./slug.ts";
 import "./rules-reader.css";
 
 const INTRO_KEY = "intro";
@@ -80,7 +81,7 @@ function GlossaryTerm({ term, entryKey, children }: { term: string; entryKey: st
       <span className="gloss-card-label">Defined term</span>
       <b>{term}</b>
       <span className="gloss-card-meaning">{GLOSSARY_MEANINGS.get(term)}</span>
-      <button type="button" className="gloss-card-link" onClick={() => navigate({ page: "glossary", term })}>Open in Glossary <span aria-hidden="true">→</span></button>
+      <button type="button" className="gloss-card-link" onClick={() => navigate({ page: "manual", tab: "terms", entry: slugOf(term) })}>Open in the Field Manual <span aria-hidden="true">→</span></button>
     </span>}
   </span>;
 }

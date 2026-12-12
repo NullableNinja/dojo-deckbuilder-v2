@@ -85,7 +85,7 @@ test("page tabs are quiet: plain labels with an ink-blue underline, no folder ta
   assert.doesNotMatch(rule(globals, "  .page-tabs button.is-on"), /--pf-action/, "no ember edge on the open tab");
   const tabs = read("app/page-tabs.tsx");
   // The ‹ › steps: when the row overflows, and from five tabs only on the phone folder strip (tests/pager-swipe.test.mjs).
-  assert.match(tabs, /const steps = pager && showsSteps\(tabs\.length, overflowing, sticky\)/, "the ‹ › steps when the row overflows (or a sticky strip has five tabs)");
+  assert.match(tabs, /const steps = pager && showsSteps\(tabs\.length, overflowing, sticky && phoneStrip\)/, "the ‹ › steps when the row overflows (or a sticky strip has five tabs)");
   assert.match(read("app/shell.css"), /\.page-tabs--desk \.page-tabs \[role="tab"\]/, "only the Desk keeps the paper-tab look");
 });
 
