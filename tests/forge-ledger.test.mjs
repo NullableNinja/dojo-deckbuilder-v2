@@ -165,7 +165,7 @@ test("the ledger reads and writes through storage, and a broken record reads as 
   const ledger = recordForgeLines(emptyLedger(), { [entry.uid]: lineFor(entry) }, "m1", AT).ledger;
   assert.equal(writeLedgerTo(storage, ledger).ok, true);
   assert.deepEqual(readLedgerFrom(storage), ledger);
-  store.set("dojo-deckbuilder-v2:paper-fu-forge-field-v1", "{broken");
+  store.set("paper-fu:paper-fu-forge-field-v1", "{broken");
   assert.deepEqual(readLedgerFrom(storage), emptyLedger());
   assert.equal(writeLedgerTo({ getItem: () => null, setItem: () => { throw new Error("full"); } }, ledger).ok, false);
 });

@@ -9,7 +9,7 @@ import { parseRoute, serializeRoute } from "../app/routing.ts";
 
 const words = JSON.parse(readFileSync(new URL("../content/forge-code-words.json", import.meta.url), "utf8"));
 /** A Pages-sized prefix: the link a player copies is this plus the code. */
-const PREFIX = "https://paper-fu-agent.github.io/dojo-deckbuilder-v2/#forge/";
+const PREFIX = "https://paper-fu-agent.github.io/dojo-deckbuilder/#forge/";
 const CAST = ["alice", "bob", "dummy", "form"];
 const PROPS = readdirSync(new URL("../app/assets/forge/props-runtime/", import.meta.url)).filter((file) => file.endsWith(".webp")).map((file) => file.replace(/\.webp$/, ""));
 

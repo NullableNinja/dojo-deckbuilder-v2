@@ -4,7 +4,8 @@ import { emptyRecord, parseRecord, withResult, type DailyRecord, type DailyResul
 import { saveStorage } from "./save-store.ts";
 import { watchRecord } from "./watched-record.ts";
 
-const KEY = "dojo-deckbuilder-v2:paper-fu-daily-v1";
+import { saveKey } from "./save-manifest.ts";
+const KEY = saveKey("paper-fu-daily-v1");
 const listeners = new Set<() => void>();
 let cached: DailyRecord | null = null;
 // A cloud merge, a loaded save or another tab may replace the record: read it again, never file over a stale copy.

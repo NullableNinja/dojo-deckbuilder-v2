@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Drives #play on a phone (app/play-phone.tsx) and screenshots each state, light and dark: the ticket, each sheet, a
 // Tag Team, the Recent row; and checks the sheets' keyboard contract and 44px targets. Report only.
-//   node scripts/play-phone-check.mjs --base http://localhost:4173/dojo-deckbuilder-v2/ --out DIR
+//   node scripts/play-phone-check.mjs --base http://localhost:4173/dojo-deckbuilder/ --out DIR
 import { mkdirSync } from "node:fs";
 import { createRequire } from "node:module";
 import { veteranRecords } from "./phone-budget-veteran.mjs";
@@ -10,7 +10,7 @@ const { chromium } = require("playwright");
 const args = process.argv.slice(2);
 const flag = (name, fallback) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : fallback; };
 const base = flag("--base"); const out = flag("--out"); mkdirSync(out, { recursive: true });
-const records = { ...veteranRecords(), "dojo-deckbuilder-v2:paper-fu-replays-v1": JSON.stringify(["core-character-coach-karen", "core-character-crash-test-dummy", "core-character-baron-von-backflip"].map((id, n) => ({ id: `m${n}`, at: "2026-12-11T10:00:00Z", mode: "quick-duel", fighters: [id, "core-character-boo-fu"], human: 0, winner: 0, rounds: 3, code: "x" }))) };
+const records = { ...veteranRecords(), "paper-fu:paper-fu-replays-v1": JSON.stringify(["core-character-coach-karen", "core-character-crash-test-dummy", "core-character-baron-von-backflip"].map((id, n) => ({ id: `m${n}`, at: "2026-12-11T10:00:00Z", mode: "quick-duel", fighters: [id, "core-character-boo-fu"], human: 0, winner: 0, rounds: 3, code: "x" }))) };
 const problems = [];
 const browser = await chromium.launch();
 for (const theme of ["light", "dark"]) {

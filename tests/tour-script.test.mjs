@@ -140,7 +140,7 @@ test("a tour's entry is written through the storage adapter, once per change, an
   assert.equal(writes, 1);
   fileTour("forge-first-card", { status: "completed", version: 1 }, store);
   assert.deepEqual(Object.keys(readTours(store)), ["first-match", "forge-first-card"]);
-  assert.ok([...data.keys()].every((key) => key === "dojo-deckbuilder-v2:paper-fu-tours-v1"));
+  assert.ok([...data.keys()].every((key) => key === "paper-fu:paper-fu-tours-v1"));
   assert.equal(recordSpec("paper-fu-tours-v1")?.policy, "progress");
   const blocked = { getItem: () => null, setItem: () => { throw new Error("blocked"); } };
   assert.equal(fileTour("first-match", { status: "skipped", version: 1 }, blocked), false, "blocked storage never breaks the tour");

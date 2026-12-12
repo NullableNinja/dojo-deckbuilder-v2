@@ -8,12 +8,13 @@ import { nextStamp, stampOf, stampsOf } from "../engine/card-stamps.mjs";
 import { saveStorage } from "./save-store.ts";
 import { CARD_PRINTS, faceUnlocked, migrateFaceRecord, parseFaceRecord, printOf, wornFace, type CardFaceStyle, type CardPrint, type FaceAccess, type FaceRecord } from "./card-style-rules.ts";
 
+import { saveKey } from "./save-manifest.ts";
 export { CARD_FACES, CARD_PRINTS, faceIdOf, faceRequirement, faceUnlocked, printOf, type CardFaceStyle, type CardPrint } from "./card-style-rules.ts";
 
-const FACE_KEY = "dojo-deckbuilder-v2:paper-fu-card-face-v1";
+const FACE_KEY = saveKey("paper-fu-card-face-v1");
 /** Kept from the one-tier setting: it now holds the default print ("proof" stays the plain print, for older builds). */
-const PRINT_KEY = "dojo-deckbuilder-v2:paper-fu-card-layout-v1";
-const PICK_KEY = "dojo-deckbuilder-v2:paper-fu-card-picks-v1";
+const PRINT_KEY = saveKey("paper-fu-card-layout-v1");
+const PICK_KEY = saveKey("paper-fu-card-picks-v1");
 /** What each print is written as, so an older build that reads the same save still understands it. */
 const STORED: Record<CardPrint, string> = { plain: "proof", index: "index", comic: "comic", poster: "poster" };
 

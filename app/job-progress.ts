@@ -5,6 +5,7 @@
 
 /** One completed contract. `dispatched`: done on a dispatch rather than fought yourself. */
 import { saveStorage } from "./save-store.ts";
+import { saveKey } from "./save-manifest.ts";
 export type Completion = { day: string; contractId: string; client: string; fighters: string[]; dispatched?: boolean; at: string };
 export type JobProgress = { version: 2; completions: Completion[] };
 export type JobTally = { won: number; punches: number; cardsFilled: number; ledger: number };
@@ -13,7 +14,7 @@ export type JobTally = { won: number; punches: number; cardsFilled: number; ledg
 export const PUNCHES_PER_CARD = 10;
 export const TRUST_JOBS = 3;
 
-const KEY = "dojo-deckbuilder-v2:paper-fu-job-board-v1";
+const KEY = saveKey("paper-fu-job-board-v1");
 export const emptyJobProgress = (): JobProgress => ({ version: 2, completions: [] });
 
 /** Reads the progress, tolerating old or damaged data. Version 1 kept only contract IDs by day. */
