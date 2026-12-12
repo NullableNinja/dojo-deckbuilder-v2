@@ -3,7 +3,7 @@
 import { useId } from "react";
 import { EDITION_POLICY, editionForMode, secondPrintingRuns, secondPrintingWaitsFor, type ActivityPolicy } from "./edition-policy.ts";
 import { EDITIONS, editionName, saveEdition, type Edition } from "./editions.ts";
-import { usePrintingOptions, useMatchEdition, type PrintingOption } from "./match-edition";
+import { usePrintingOptions, useMatchEdition, type PrintingOption } from "./match-printing";
 import { Segmented } from "./play-setup-parts";
 import "./printing-banner.css";
 

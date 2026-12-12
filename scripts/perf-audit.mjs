@@ -7,6 +7,7 @@
 //   npm run perf:audit                                   build to a temp folder, 3 runs per route, print the table
 //   npm run perf:audit -- --dist dist --no-build --runs 1 --out /tmp/perf.json
 //   npm run perf:audit -- --routes home,cards            only some routes
+//   npm run perf:audit -- --http1                        HTTP/1.1 (default: HTTP/2 over TLS, as GitHub Pages serves it)
 //   npm run perf:audit -- --new-player                   an empty browser (default: a veteran's career, every mode open)
 //
 // Numbers per route (median of the runs):
@@ -17,6 +18,7 @@
 // Service workers are blocked so a first visit is one load (the worker would otherwise take over mid-measure).
 import { execFileSync } from "node:child_process";
 import { createServer } from "node:http";
+import { createSecureServer } from "node:http2";
 import { createRequire } from "node:module";
 import { existsSync, mkdtempSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -46,7 +48,7 @@ const QUIET_MS = 1000;
 const READY_TIMEOUT = 60_000;
 
 function parseArgs(argv) {
-  const opts = { runs: 3, build: true, dist: null, out: null, routes: null, quiet: false, profile: "veteran" };
+  const opts = { runs: 3, build: true, dist: null, out: null, routes: null, quiet: false, profile: "veteran", http2: true };
   for (let index = 0; index < argv.length; index += 1) {
     const arg = argv[index];
     const value = () => argv[++index];
@@ -57,6 +59,7 @@ function parseArgs(argv) {
     else if (arg === "--routes") opts.routes = value().split(",");
     else if (arg === "--quiet") opts.quiet = true;
     else if (arg === "--new-player") opts.profile = "new";
+    else if (arg === "--http1") opts.http2 = false;
     else throw new Error(`Unknown option ${arg}`);
   }
   return opts;
@@ -78,9 +81,22 @@ export function fileSizes(path) {
   return { raw: body.length, gzip: COMPRESSIBLE.has(extname(path)) ? gzipSync(body, { level: 9 }).length : body.length };
 }
 
-export function serveDist(dist) {
+/** A throwaway self-signed certificate for 127.0.0.1 (browsers speak HTTP/2 only over TLS). */
+function localCertificate() {
+  const folder = mkdtempSync(join(tmpdir(), "perf-audit-tls-"));
+  const key = join(folder, "key.pem"), cert = join(folder, "cert.pem");
+  execFileSync("openssl", ["req", "-x509", "-newkey", "rsa:2048", "-nodes", "-keyout", key, "-out", cert, "-days", "1", "-subj", "/CN=127.0.0.1"], { stdio: "ignore" });
+  return { key: readFileSync(key), cert: readFileSync(cert) };
+}
+
+/**
+ * Serve a build under the Pages path. `http2: true` serves HTTP/2 over TLS, as GitHub Pages does: every file of a page
+ * shares one connection, so a page of many small chunks is not held to HTTP/1.1's six connections. The server's
+ * `origin` property is its address.
+ */
+export function serveDist(dist, { http2 = false } = {}) {
   const cache = new Map();
-  const server = createServer((request, response) => {
+  const handler = (request, response) => {
     const url = new URL(request.url, "http://localhost");
     if (!url.pathname.startsWith(BASE)) { response.writeHead(404).end(); return; }
     let path = normalize(join(dist, decodeURIComponent(url.pathname.slice(BASE.length))));
@@ -94,8 +110,9 @@ export function serveDist(dist) {
     const headers = { "content-type": TYPES[ext] ?? "application/octet-stream", "cache-control": "no-cache" };
     if (gzip) headers["content-encoding"] = "gzip";
     response.writeHead(200, headers).end(cache.get(key));
-  });
-  return new Promise((resolve) => server.listen(0, "127.0.0.1", () => resolve(server)));
+  };
+  const server = http2 ? createSecureServer({ ...localCertificate(), allowHTTP1: true }, handler) : createServer(handler);
+  return new Promise((resolve) => server.listen(0, "127.0.0.1", () => { server.origin = `${http2 ? "https" : "http"}://127.0.0.1:${server.address().port}`; resolve(server); }));
 }
 
 // ---------- In-page instrumentation ----------
@@ -128,7 +145,7 @@ export function veteranSave() {
 }
 
 async function measureRoute(browser, origin, route, dist, save) {
-  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, serviceWorkers: "block", colorScheme: "light", userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1" });
+  const context = await browser.newContext({ ignoreHTTPSErrors: true, viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, serviceWorkers: "block", colorScheme: "light", userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1" });
   await context.addInitScript(INSTRUMENT);
   if (save) await context.addInitScript(({ key, value }) => { try { if (!localStorage.getItem(key)) localStorage.setItem(key, value); } catch { /* blocked */ } }, save);
   const page = await context.newPage();
@@ -196,8 +213,8 @@ async function main() {
   if (opts.build || !existsSync(join(dist, "index.html"))) {
     execFileSync("npx", ["vite", "build", "--outDir", dist, "--emptyOutDir"], { cwd: ROOT, stdio: opts.quiet ? "ignore" : ["ignore", "ignore", "inherit"] });
   }
-  const server = await serveDist(dist);
-  const origin = `http://127.0.0.1:${server.address().port}`;
+  const server = await serveDist(dist, { http2: opts.http2 });
+  const origin = server.origin;
   const { chromium } = loadPlaywright();
   const browser = await chromium.launch();
   const save = opts.profile === "veteran" ? veteranSave() : null;
@@ -221,7 +238,7 @@ async function main() {
   }
   console.log(markdownTable(results));
   const out = opts.out ?? join(tmpdir(), `perf-audit-${new Date().toISOString().slice(0, 10)}.json`);
-  writeFileSync(out, JSON.stringify({ when: new Date().toISOString(), profile: { viewport: "390x844 DPR 3", cpu: `${CPU_SLOWDOWN}x`, network: "Fast 3G" }, results }, null, 2));
+  writeFileSync(out, JSON.stringify({ when: new Date().toISOString(), profile: { viewport: "390x844 DPR 3", cpu: `${CPU_SLOWDOWN}x`, network: "Fast 3G", protocol: opts.http2 ? "h2" : "http/1.1" }, results }, null, 2));
   console.error(`Raw numbers: ${out}`);
 }
 

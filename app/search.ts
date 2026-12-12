@@ -1,6 +1,7 @@
 import cardsJson from "./data/cards.json";
 import secondPrintingCollectible from "../content/editions/second-printing/collectible.json";
-import { CANONICAL_RULES } from "./canonical-presentation";
+// The rulebook itself, not app/canonical-presentation.ts (which also reads the card database for its starter examples).
+import CANONICAL_RULES from "./data/rules.json";
 import { topLevelRoute, type SitePage, type SiteRoute } from "./routing";
 import { SITE_NAVIGATION } from "./site-navigation";
 import { normalizeSearchQuery, SEARCH_GROUP_ORDER, type SearchResult } from "./search-text";
