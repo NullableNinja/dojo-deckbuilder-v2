@@ -203,7 +203,7 @@ Some guy named Steve (DDB-CHR-CORE-033), Venue Val (DDB-CHR-CORE-039) and Coach 
    Today 59 Market cards mention drawing but only 20 carry a `Draw` tag, and 6 carry `Deck-Thin`.
 2. **Tag the 49 new cards** with their status (`Scorch`, `Ink Blot`, …) and a build path (`Pressure`, `Control`, `Counter`,
    `Sustain`, `Flow`, `Deck-Thin`, `Combo`).
-3. **Combo requirements**: each new Combo also needs a structured entry in `content/combo-requirements.json` so the engine can check it.
+3. **Combo requirements**: each new Combo also needs a structured entry in `app/data/combo-requirements.json` so the engine can check it.
 
 ## Part D: rules tasks
 1. **Market access guardrail: not adopted** (owner decision 92). The owner played with Market Scramble on and off and found

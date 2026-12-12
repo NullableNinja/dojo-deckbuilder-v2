@@ -62,7 +62,7 @@ export function characterRow(fighter, catalogId, { rulesVersion, catalogOrder, a
   const slug = fighterSlug(card.name);
   const stats = card.stats ?? {};
   return {
-    id: `core-character-${slug}`, image: `/cards/characters/${slug}.webp`, lineage: "Dojo Original", chiCost: null,
+    id: `core-character-${slug}`, lineage: "Dojo Original", chiCost: null,
     details: { "Card Name": card.name, "Rules Text": card.rulesText, "Flavor Text": card.flavorText ?? "", "Rules Version": rulesVersion },
     buildPaths: [], rulesVersion, name: card.name, cardType: "Character", subtype: "Fighter", category: "Fighter",
     fpCost: "—", focusValue: "—", zone: "—", timing: "Character Setup", rulesText: card.rulesText, flavorText: card.flavorText ?? "",
