@@ -510,7 +510,7 @@ export function FieldTestPage() {
               <span className="field-incident-stamp" aria-hidden="true">Incident report{then}</span>
               <h2>{incident.title}</h2>
               <p className="field-flavor">{incident.text}</p>
-              <IncidentChoices choices={incident.choices} onChoose={choose} />
+              <IncidentChoices choices={incident.choices} onChoose={choose} disabledText="Not enough Petty Cash" />
             </div>;
           })()}
           {(stop.kind === "boon" || stop.kind === "supply" || stop.kind === "vending") && <FieldOffers key={`${run.id}:${run.stop}`} run={run} kind={stop.kind} compact={compact} onSave={save} />}

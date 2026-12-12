@@ -12,7 +12,7 @@ export function dayBefore(from: Date, back = 0) {
 }
 
 const ARCHIVE_DAYS = 7;
-type Saga = { run?: { night?: string } | null; nights?: unknown };
+type Saga = { run?: { night?: string } | null; parkedRun?: { night?: string } | null; nights?: unknown };
 type Night = { day: string; chapterId: string; won: boolean; rolls: number; level: number };
 
 export function NightShift({ env, saga, now = new Date(), onWork }: { env: RunEnv; saga: Saga; now?: Date; onWork: (day: string) => void }) {
@@ -25,7 +25,7 @@ export function NightShift({ env, saga, now = new Date(), onWork }: { env: RunEn
     const arc = env.pkg.arcs.get(night.arcId);
     return `Ch ${(arc?.chapters ?? []).indexOf(night.chapterId) + 1} · ${env.pkg.chapters.get(night.chapterId)?.title ?? night.chapterId}, as ${sagaNames.fighter(arc?.protagonistId)}`;
   };
-  const button = (day: string, label: string) => <button type="button" className={day === days[0] ? "saga-primary" : "saga-ghost"} onClick={() => onWork(day)}>{saga.run?.night === day ? "Continue this night" : label}</button>;
+  const button = (day: string, label: string) => <button type="button" className={day === days[0] ? "saga-primary" : "saga-ghost"} onClick={() => onWork(day)}>{saga.run?.night === day || saga.parkedRun?.night === day ? "Continue this night" : label}</button>;
   const result = (entry: { won: boolean; rolls: number; level: number }) => `${entry.won ? "Won" : "Lost"} in ${entry.rolls} rolls, level ${entry.level}`;
   return <section className="saga-night" aria-labelledby="saga-night-title">
     <header>

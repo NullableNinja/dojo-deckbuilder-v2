@@ -2483,7 +2483,11 @@ export class SecondPrintingGame extends Game {
     return player.equipment.filter((card) => !this.equipmentIsExhausted(player, card) && this.program(card)?.some((op) => op.trigger === "activate" && (op.options?.window === "ownYell" || (op.options?.kind === "optionalGearUse" && op.options.event === "ownYell"))) && this.activationUsable(player, card))
       .map((card) => ({ type: "activate-equipment", playerId: player.id, cardId: card.instanceId }));
   }
+  /** Moves are taken only while the match is undecided, and only from a seat at the table. */
+  acceptsMovesFrom(player) { return Boolean(player) && this.winner === null && this.status === "active"; }
+
   baseLegalActions(playerId) {
+    if (!this.acceptsMovesFrom(this.players[playerId])) return [];
     // An Initiate activation is offered only when it would do something now.
     const legal = super.getLegalActions(playerId).filter((action) => action.type !== "activate-equipment" || this.activationUsable(this.players[playerId], this.players[playerId].equipment.find((card) => card.instanceId === action.cardId)));
     const extra = [...this.yellActivations(this.players[playerId]), ...this.locationActions(this.players[playerId]), ...this.comboActions(this.players[playerId]), ...this.comboOfferActions(this.players[playerId])];
@@ -2679,8 +2683,9 @@ export class SecondPrintingGame extends Game {
   }
 
   applyAction(action) {
-    this.sp().action += 1;
     const player = this.players[action?.playerId ?? this.activePlayer];
+    if (!this.acceptsMovesFrom(player)) return false;
+    this.sp().action += 1;
     const yell = action?.type === "activate-equipment" && this.yellActivations(player).some((legal) => legal.cardId === action.cardId);
     const result = yell ? this.activateEquipment(player, player.equipment.find((card) => card.instanceId === action.cardId)) : super.applyAction(action);
     this.settleWear();

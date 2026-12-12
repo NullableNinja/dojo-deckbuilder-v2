@@ -58,7 +58,7 @@ test("the worker keeps every file the game page can load, and only those", () =>
     "assets/main.js": chunk("assets/main.js", { isEntry: true, name: "main", imports: ["assets/react.js"], dynamicImports: ["assets/playtest.js"], viteMetadata: { importedCss: new Set(["assets/main.css"]) } }),
     "assets/react.js": chunk("assets/react.js"),
     "assets/playtest.js": chunk("assets/playtest.js", { viteMetadata: { importedCss: new Set(["assets/playtest.css"]) } }),
-    "assets/playground.js": chunk("assets/playground.js", { isEntry: true, name: "playground" }),
+    "assets/other-page.js": chunk("assets/other-page.js", { isEntry: true, name: "other-page" }),
     "assets/card.webp": { type: "asset", fileName: "assets/card.webp" },
   };
   const assets = shellAssets(bundle);

@@ -1,9 +1,0 @@
-{
-  "catalogId": "DDB-ATK-CORE-025",
-  "file": "ddb-atk-core-025__art-v2.png",
-  "prompt": "Edit this approved original Paper-Fu illustration, preserving it faithfully. Keep the exact existing adult proportions, face identity, white-and-iris human eyes, expressions, hairstyle, outfit, pose, composition, palette, angular cut-cardstock folds, tactile paper/felt materials, lighting and heavy soft shadows. Keep the same transparent background and 4:3 aspect ratio. Make ONLY these localized changes required by the current card effect: Keep Alice's exact drafting-jab pose, adult face, pencil, existing rough sketch and dummy. Add ONE small charcoal ink droplet at the contact of the loose paper sheet with the dummy's left cheek. At ground level near the existing dummy base, add two very small neat slate paper trays: one holds a fresh blank ivory sheet and the lower tray holds a single rejected gray sheet. Do not change Alice's hands or the existing sketch; no new written marks, symbols or text. Match the original paper lighting and scale. Do not reinterpret or simplify the figures; do not add oversized heads, dot eyes for humans, generic open smiles, rounded toys, decorative felt display mats, scenery, writing, numbers, card frames or UI. Leave unrelated pixels and all existing objects as close to the source as possible.",
-  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-aa4abce0-c592-4485-becc-3c9d872b5a7e.png",
-  "reference": "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/redesign/attacks/art/025-art-v1.png",
-  "generator": "included image_gen edit",
-  "inspection": "Compared with approved original: Alice face, stance, pencil and rough draft sketch preserved. Added one small ink droplet and two compact document trays; consistent established proportions and material lighting."
-}
