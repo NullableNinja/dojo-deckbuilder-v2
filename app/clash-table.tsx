@@ -23,6 +23,8 @@ type Engine = {
   definition: { progression: { belts: { name: string; color: string; xp: number }[] } };
   advanceAutomaticEvents(): void; getLegalActions(id: number): Action[]; applyAction(action: Action): boolean; resolveChoice(choice: { optionId: string }): boolean;
   defaultAction(legal: Action[]): Action; defaultChoice(): { optionId: string }; legalTargets(player: Seat): Seat[]; purchaseCost(player: Seat, card: EngineCard): number;
+  /** Whether a fighter holds Tempo this round (engine/tempo.mjs: whoever acts before an opponent in the locked order). */
+  holdsTempoThisRound?(player: Seat): boolean;
 };
 
 type Props = {

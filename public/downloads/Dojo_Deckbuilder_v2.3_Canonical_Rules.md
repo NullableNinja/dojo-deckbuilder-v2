@@ -1069,7 +1069,7 @@ One-use Equipment returned to the box or supply after resolving.
 
 ### Current Speed
 
-Printed Speed plus active modifiers. Used for card effects and Boss comparisons, and read at Honor to decide who goes first and the size of Tempo, unless text says printed Speed.
+Printed Speed plus active modifiers. Honor reads it to decide who goes first and the size of Tempo; Boss comparisons and card effects use it unless the text says printed Speed.
 
 ### Damage
 

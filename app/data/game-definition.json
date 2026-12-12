@@ -911,7 +911,7 @@
       "type": "boolean",
       "label": "Tempo",
       "default": true,
-      "description": "Every fighter refreshes Tempo at Honor. Once per round, a fighter faster than the opposing fighter spends it for +1 Attack Power on an Attack or +1 Guard on a Defense card. Off: no fighter ever has Tempo."
+      "description": "Whoever goes first this round holds Tempo (turn.tempo): once that round, +1 Attack Power on an Attack or +1 Guard on a Defense card, or +2 when 2 or more Speed ahead at Honor. A Speed tie alternates the first seat. Off: nobody has Tempo; Speed still decides who goes first."
     },
     {
       "id": "locations",
