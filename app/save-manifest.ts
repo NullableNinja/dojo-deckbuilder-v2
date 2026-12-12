@@ -109,7 +109,11 @@ export const SAVE_RECORDS: readonly SaveRecordSpec[] = [
   ...local("setting", ["auto-style"], { family: true }),
   // Standing Orders for auto-continue on the Corporate Ladder, and the Watch or Brief view (app/ladder-orders.ts).
   ...local("setting", ["paper-fu-ladder-orders-v1"]),
-  ...local("device", ["paper-fu-mat-layout", "paper-fu-recent-searches-v1", "cloud-sync-v1"]),
+  ...local("device", ["paper-fu-mat-layout", "paper-fu-recent-searches-v1"]),
+  // The last sync on this device (when, the cloud row's revision) and whose account it was: this device's bookkeeping,
+  // never exported or synced. A save file or transfer code never carries the account id, and a save loaded on another
+  // browser never makes it look signed in before (app/account-slots.ts offers that progress to its first account).
+  ...local("internal", ["cloud-sync-v1"]),
   ...local("device", ["paper-fu-celebrated-series-v1"], { player: true }),
   // Matches in progress and the Forge's unfinished draft: this player's play, so they move with the account slot.
   ...local("device", ["ddb-engine-duel", "ddb-field-match", "paper-fu-forge-draft-v2"], { heavy: true, player: true }),
