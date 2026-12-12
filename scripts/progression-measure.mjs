@@ -94,7 +94,8 @@ export function simulate(economy, { hours = 120, seed = 7, session = { ...SESSIO
   const note = () => trace.push({ minutes, merit: state.merit, paid: economy.lifetimeMerit(state), level: economy.levelFor(state.merit) });
   const turns = session.turnsPerMatch;
   const autoTurns = auto === "all" ? turns : auto === "none" ? 0 : Math.round(turns * session.autoTurnShare);
-  const control = autoTurns ? { turns, autoTurns } : undefined;
+  // Auto turns watched on the mat at the session's speed (the receipt records turns watched faster than 1x).
+  const control = autoTurns ? { turns, autoTurns, ...(session.autoSpeed > 1 ? { watchedSpeeds: { [session.autoSpeed]: autoTurns } } : {}) } : undefined;
   // Turns on Auto play at its speed; a match handed off at once finishes in the background (half a minute of taps), and
   // the turns Auto finished there are unwatched: their Merit is charged to the Timesheet, as the game does.
   const autoMinutes = (base) => (auto === "handoff" ? 0.5 : base * (1 - (autoTurns / turns) * (1 - 1 / session.autoSpeed)));
@@ -258,6 +259,7 @@ async function main() {
   const rows = [
     ["Quick Duel, played yourself", modeRates(economy, "quick-duel", { auto: "none" })],
     ["Quick Duel, a quarter of turns on Auto", modeRates(economy, "quick-duel")],
+    ["Quick Duel, every turn on Auto, watched at 1x", modeRates(economy, "quick-duel", { auto: "all", session: { ...SESSION, autoSpeed: 1 } })],
     ["Quick Duel, every turn on Auto, watched at 2x", modeRates(economy, "quick-duel", { auto: "all" })],
     ["Quick Duel, every turn on Auto, watched at 4x", modeRates(economy, "quick-duel", { auto: "all", session: { ...SESSION, autoSpeed: 4 } })],
     ["Quick Duel, handed to Auto at once (finishes in the background)", modeRates(economy, "quick-duel", { auto: "handoff" })],
