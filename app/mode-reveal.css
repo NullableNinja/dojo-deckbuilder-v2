@@ -21,6 +21,16 @@
   .mode-reveal-actions { display: grid; grid-template-columns: repeat(2, auto); justify-content: center; gap: 8px; }
   .mode-reveal-actions .button { min-height: 44px; }
   .mode-reveal-skip { grid-column: 1 / -1; justify-self: center; min-height: 44px; min-width: 44px; }
+  /* Phone landscape (mobile audit shell-7): the tile beside its name, pitch and buttons, so Go, Later and Skip are on
+     the first screen of a 390px-tall phone instead of 100px below it. */
+  @media (max-height: 500px) and (orientation: landscape) {
+    .mode-reveal { padding: 8px max(16px, env(safe-area-inset-right)) 8px max(16px, env(safe-area-inset-left)); }
+    .mode-reveal-paper { width: min(640px, 100%); grid-template-columns: auto minmax(0, 1fr); column-gap: 18px; row-gap: 8px; align-content: center; padding: 14px 16px; text-align: left; justify-items: start; }
+    .mode-reveal-paper > * { grid-column: 2; }
+    .mode-reveal-paper > .mode-reveal-tile { grid-column: 1; grid-row: 1 / span 4; align-self: center; width: auto; height: min(240px, calc(100dvh - 60px)); }
+    .mode-reveal-paper h2 { font-size: 30px; }
+    .mode-reveal-actions { justify-content: start; }
+  }
 
   /* The tile: the same paper as a Desk tile, its fighter in the window, the mode's name on the label. */
   .mode-reveal-tile { position: relative; width: min(220px, 62vw); aspect-ratio: 4 / 5; display: grid; grid-template-rows: 1fr auto; border: 1.5px solid var(--pf-ink); border-radius: 6px; overflow: hidden; background: var(--pf-surface); box-shadow: 5px 5px 0 var(--pf-line-strong); transform-origin: 50% 60%; }

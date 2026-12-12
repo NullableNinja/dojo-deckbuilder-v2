@@ -1,4 +1,4 @@
-// The player's newest choice wins (decision 303): the owner filed "NullableNinja", a new avatar and an accent, and the
+// The player's newest choice wins (decision 307): the owner filed "NullableNinja", a new avatar and an accent, and the
 // next page change wrote the profile read at page load back over them, with a fresh change time that also won the
 // cloud merge on his other device. These tests hold the rules that stop that, at every layer:
 //   - the shell keeps no copy of the profile or the theme and files a choice only from its handler, never an effect,

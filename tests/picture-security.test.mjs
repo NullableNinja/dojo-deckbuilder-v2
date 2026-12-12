@@ -41,7 +41,7 @@ test("2. Gravatar: the small print says the hash is kept and could be matched; s
   pictureStore.set({ source: "gravatar", gravatar: HASH });
   assert.deepEqual(JSON.parse(store.getItem(saveKey(PICTURE_RECORD))), { source: "gravatar", gravatar: HASH });
   pictureStore.set({ source: "built-in" });
-  // Back to the avatar keeps nothing but that choice (stored, not removed, so it syncs: decision 303).
+  // Back to the avatar keeps nothing but that choice (stored, not removed, so it syncs: decision 307).
   assert.deepEqual(JSON.parse(store.getItem(saveKey(PICTURE_RECORD))), { source: "built-in" }, "back to the avatar: the hash is gone");
   pictureStore.set({ source: "gravatar", gravatar: HASH });
   pictureStore.set({ source: "upload", upload: UPLOAD, gravatar: HASH });

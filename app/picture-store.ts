@@ -29,7 +29,7 @@ export const pictureStore = {
   set(next: AvatarPicture) {
     current = cleanPicture(parsePicture(next));
     // Back to the built-in avatar is stored like any other choice, never by removing the record: a sync never removes
-    // a record, so a removal lost to the cloud's older picture on the next sync (decision 303).
+    // a record, so a removal lost to the cloud's older picture on the next sync (decision 307).
     try { saveStorage.setItem(KEY, JSON.stringify(current)); } catch { /* storage blocked: kept for this visit */ }
     announce();
   },

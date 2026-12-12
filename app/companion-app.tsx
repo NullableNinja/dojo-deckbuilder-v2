@@ -155,7 +155,7 @@ const publicRoute = (route: SiteRoute): SiteRoute => (route.page === "lab" && !i
 /**
  * The profile as stored now, re-read whenever it changes (this tab's choices, a cloud merge, another tab). The shell
  * keeps no copy of its own: a copy read at page load and written back later undid every choice filed since
- * (decision 303). Choices are filed with `updateUserPreferences`, one field at a time, and show from here.
+ * (decision 307). Choices are filed with `updateUserPreferences`, one field at a time, and show from here.
  */
 function useStoredProfile() {
   const text = useSyncExternalStore(watchUserProfile, readUserProfileText, readUserProfileText);
@@ -510,7 +510,7 @@ export default function CompanionApp() {
 
   useEffect(() => { applyThemeToDocument(theme); }, [theme]);
 
-  // Effects only paint the stored choices; a choice is filed by its handler, never from an effect (decision 303).
+  // Effects only paint the stored choices; a choice is filed by its handler, never from an effect (decision 307).
   useEffect(() => { document.documentElement.dataset.accent = accent; }, [accent]);
 
   useEffect(() => {

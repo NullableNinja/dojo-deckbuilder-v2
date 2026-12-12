@@ -79,7 +79,9 @@
     .section-header h1 { font-size: clamp(28px, 8vw, 40px); line-height: .98; overflow-wrap: anywhere; }
     .section-header-copy > p { margin-top: 8px; font-size: 13.5px; line-height: 1.45; }
     .section-header-foot { display: none; }
-    .section-header .section-header-art { position: relative; inset: auto; display: block; width: 100%; height: auto; margin: 0; border: 1px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); box-shadow: 2px 3px 0 var(--pf-stage-edge); }
+    /* min-height 0 and centred: the desktop frame (min-height 210px, stretched) left the picture a strip over blank
+       paper (mobile audit story-9). */
+    .section-header .section-header-art { position: relative; inset: auto; display: block; width: 100%; height: auto; min-height: 0; align-self: center; margin: 0; border: 1px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); box-shadow: 2px 3px 0 var(--pf-stage-edge); }
     .section-header-art img { width: 100%; height: auto; min-height: 0; aspect-ratio: 4 / 5; object-fit: cover; }
     .section-header-art :is(.section-header-art-label, .section-header-art-stamp), .section-header-art::before, .section-header-art::after { display: none; }
     /* The picture fills the tile above its label (the label band is 52px: globals.css pads the picture to clear it).

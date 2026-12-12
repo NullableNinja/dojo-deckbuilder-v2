@@ -7,7 +7,7 @@ import { readFileSync } from "node:fs";
 import { resultView, withClaimedPrimary, caseNumber } from "../app/result-view-model.ts";
 import { initialFlow, resultFlow, skipsBeat, KO_BEAT_MS } from "../app/result-flow.ts";
 import { ceremonyOf, mergeCeremonies, oweCeremony, owedCeremony, settleCeremony, resetCeremonyMemory } from "../app/deferred-ceremony.ts";
-import { decidedItWords, turningPoint } from "../app/incident-report.ts";
+import { decidedItWords, tapeRows, turningPoint, turningPointRows } from "../app/incident-report.ts";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 const base = { won: true, round: 7, opponent: "Blurred Monk", caseNo: "0413", comic: true, sensei: true, replay: true };
@@ -29,6 +29,9 @@ test("Story Mode leads back to the board and the Ladder back to the run, never t
   const ladder = resultView({ ...base, kind: "field-test" });
   assert.equal(ladder.primary.label, "Back to the run");
   assert.equal(ladder.secondary, null);
+  const grudge = resultView({ ...base, kind: "ladder-grudge" });
+  assert.equal(grudge.primary.label, "Back to the run", "a grudge match taken over leads back into the Ladder run");
+  assert.equal(grudge.rematch, false);
   assert.equal(withClaimedPrimary(ladder, { label: "See the run report" }).secondary, null, "a claimed way back adds no Rematch inside a run");
 });
 
@@ -169,4 +172,51 @@ test("Orientation Day's welcome bonus is data, paid once per career, and filed w
   const { FILED_WITHOUT_ID, KIND_FILERS } = await import("../app/match-kind-filers.ts");
   assert.ok(FILED_WITHOUT_ID.has("orientation"));
   assert.equal(typeof KIND_FILERS.orientation, "function");
+});
+
+test("the tale of the tape scales each row to its own larger number and always prints both", () => {
+  const totals = [{ dealt: 0, hits: 4, blocks: 0, purchases: 3, promotions: 1, combos: 0 }, { dealt: 28, hits: 4, blocks: 0, purchases: 6, promotions: 0, combos: 0 }];
+  const rows = tapeRows(totals, 0, [["Damage dealt", "dealt"], ["Hits landed", "hits"], ["Blocks", "blocks"], ["Cards bought", "purchases"]]);
+  assert.deepEqual(rows[0], { label: "Damage dealt", you: 0, them: 28, youPct: 0, themPct: 100 }, "0 against 28: no bar against a full bar");
+  assert.deepEqual([rows[1].youPct, rows[1].themPct], [100, 100]);
+  assert.deepEqual([rows[2].youPct, rows[2].themPct], [0, 0], "0 against 0 never divides by zero");
+  assert.equal(rows[3].youPct, 50);
+});
+
+test("turning points: the loser's hardest round, the turning point (marked) and the knockout, in order", () => {
+  const timeline = hp([[30, 30], [26, 28], [24, 20], [20, 12], [18, 0]]);
+  const damageByRound = [{ round: 1, dealt: [2, 4] }, { round: 2, dealt: [8, 2] }, { round: 3, dealt: [8, 4] }, { round: 4, dealt: [12, 2] }];
+  const rows = turningPointRows({ winner: 0, seats: [{ id: 0 }, { id: 1 }], timeline, turningPoint: turningPoint(timeline, 0, 0), damageByRound, rounds: 4 }, 0, "Blurred Monk");
+  assert.deepEqual(rows.map((row) => row.round), [1, 2, 4]);
+  assert.equal(rows.find((row) => row.key).round, 2);
+  assert.equal(rows.at(-1).delta, "K.O.");
+  assert.match(rows[0].text, /You dealt 2, Blurred Monk dealt 4\./);
+  assert.deepEqual(turningPointRows({ winner: null, seats: [{ id: 0 }, { id: 1 }], timeline: [], turningPoint: null, damageByRound: [], rounds: 0 }, 0, "X"), [], "an empty log has no rows");
+  for (const row of rows) assert.doesNotMatch(row.text, /DDB-|\bundefined\b/);
+});
+
+test("one receipt: a verdict's own pay folds into the result's total, Merit stated once", async () => {
+  const { combinePayrolls } = await import("../app/payroll-combine.ts");
+  const slip = (merit, extra = {}) => ({ eligible: true, reason: null, lines: [{ id: `line-${merit}`, merit }], merit, tickets: 0, stubs: 0, levelBefore: 2, levelAfter: 2, levels: [], stubsExchanged: 0, ticketsConverted: 0, meritFromTickets: 0, unlocked: { characters: [], bosses: [] }, ...extra });
+  const total = combinePayrolls([slip(120, { stubs: 1 }), slip(60, { tickets: 1, levelAfter: 3, levels: [{ level: 3, rewards: [] }] }), null]);
+  assert.equal(total.merit, 180);
+  assert.equal(total.tickets, 1);
+  assert.equal(total.stubs, 1);
+  assert.equal(total.levelBefore, 2);
+  assert.equal(total.levelAfter, 3, "a level reached by the fee is still a Promoted line");
+  assert.equal(total.lines.length, 2);
+  assert.equal(combinePayrolls([slip(50)]).merit, 50);
+  const refused = { ...slip(0), eligible: false, reason: "too-short" };
+  assert.equal(combinePayrolls([refused]).reason, "too-short", "nothing paid: the refusal is kept");
+  assert.equal(combinePayrolls([refused, slip(40)]).merit, 40);
+  for (const file of ["app/job-verdict.tsx", "app/quarterly-review-panel.tsx"]) assert.match(read(file), /<FoldPay /, `${file} folds its pay into the result`);
+});
+
+test("the Instant Replay opened from a result leads back to it", () => {
+  const result = read("app/match-result.tsx");
+  assert.match(result, /keepResultFor\(code, saved\)/);
+  const replay = read("app/replay-page.tsx");
+  assert.match(replay, /Back to the result/);
+  assert.match(replay, /openFinishedResult\(backTo\)/, "the way back reopens the finished save, as the Auto card does: no beat, nothing paid twice");
+  assert.match(read("app/match-result.tsx"), /<CardPicture card=\{bestCard/, "the best card wears the face the mat gives it");
 });

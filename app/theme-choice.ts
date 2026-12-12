@@ -1,7 +1,7 @@
 // The lighting the player chose (outside UX review, point 7): one record, `dojo-deckbuilder-v2:paper-fu-theme`, holding
 // "light", "dark" or "system" ("follow the device"); no record also follows the device (the default). Choosing the device
 // is stored like any other choice, so it carries a change time and travels to the player's other devices (a sync never
-// removes a record, so a removed record lost to the cloud's old choice: decision 303). A choice still under the
+// removes a record, so a removed record lost to the cloud's old choice: decision 307). A choice still under the
 // pre-Dec-3 bare name is moved over once and the bare record removed, so two records can never disagree.
 // Framework-free, for Node tests.
 import { saveStorage } from "./save-store.ts";
