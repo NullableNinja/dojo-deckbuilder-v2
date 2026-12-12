@@ -205,6 +205,27 @@ sweep on the final tree (100 runs per player, seed 1, seeds 0-99) holds every ta
 Balanced lands at 60.0% on both seeds, inside the band (it was outside it on main). Paid bouts per passed run stay
 27.3-27.6 (plan 2: 27), and grudge matches are won 91-92%.
 
+### 4.7 The agent at the player's default Auto style instead of Master
+
+The lead's cleanup plan will make "your agent" play the player's own Auto style everywhere (no more Master peeking at
+the opponent's hand). The default style is balanced, so `hand` (Master) against `auto-balanced` on the same seeds
+and fighters is the size of that change:
+
+| Same seeds | Master (`hand`) | Default style (`auto-balanced`) | Change |
+|---|---|---|---|
+| After, seed 1, 200 runs: pass | 68.0% | 60.5% | -7.5 points |
+| After, seed 1: dead runs (Floors 1-2) | 7% | 12% | +5 points |
+| After, seed 1: lost F1/F2/F3/F4/F5/F6/F7 | 3/11/12/10/8/10/10 | 6/17/13/13/10/10/10 | most of the gap is Floors 1-2 |
+| After, seed 2, 100 runs: pass | 65.0% | 61.0% | -4 points |
+| Before (main), seed 1, 200 runs: pass | 45.5% | 40.5% | -5 points |
+
+So the switch costs about 4-8 points of pass rate, mostly on Floors 1-2, and the tuned numbers stay inside every target
+with the agent on the default style (Auto balanced 60.5% / 61.0%, dead runs 12%, at the edge of the 12% limit). If that
+change lands, the first lever is Floor 2 (its elite and bouts), not the top floors.
+
+Room for Pay Grades (later wave): the base difficulty sits mid-band (first-time clear 60% of a 50-70% band, Auto
+55-62%), so harder per-fighter layers can be stacked on top without retuning the base floors.
+
 ## 5. What changed (`content/field-test.json`)
 
 | Knob | Before | After |
