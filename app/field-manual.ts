@@ -13,6 +13,7 @@ import manualJson from "../content/field-manual.json" with { type: "json" };
 import packsJson from "../content/packs.json" with { type: "json" };
 import autoStylesJson from "../content/auto-styles.json" with { type: "json" };
 import modesJson from "../content/modes.json" with { type: "json" };
+import definitionJson from "./data/game-definition.json" with { type: "json" };
 import { slugOf } from "./slug.ts";
 
 export type ManualTab = "terms" | "house" | "rulings" | "rewards" | "mat" | "modes";
@@ -76,6 +77,11 @@ const firstWin = earn.bonuses.find((bonus) => bonus.id === "first-win-of-day")?.
 const withoutYou = Math.max(...Object.entries(earn.clearance.weights).filter(([source]) => source !== "hand" && source !== "watched").map(([, weight]) => weight));
 
 /** Every {{fact}} a Manual entry may name, as the words it prints. */
+// Tempo's size (content/dojo-game.json turn.tempo, engine/tempo.mjs): the base bonus, its cap, and the Speed lead that reaches the cap.
+const turn = definitionJson.turn as unknown as { tempoAttackPower: number; tempo?: { perSpeedLead?: number; max?: number } };
+const tempoMax = turn.tempo?.max ?? turn.tempoAttackPower;
+const tempoMaxLead = turn.tempo?.perSpeedLead ? Math.ceil(tempoMax / turn.tempo.perSpeedLead) : 0;
+
 export const FACTS: Readonly<Record<string, string>> = {
   winMerit: String(earn.matchResults.win.merit ?? 0),
   winTickets: String(earn.matchResults.win["booster-ticket"] ?? 0),
@@ -98,6 +104,9 @@ export const FACTS: Readonly<Record<string, string>> = {
   blitzEffort: times(earn.modes.find((mode) => mode.mode === "dojo-drama")?.effortMeritMultiplier ?? 1),
   tagTeamEffort: times(earn.modes.find((mode) => mode.mode === "tag-team")?.effortMeritMultiplier ?? 1),
   jobFeeRange: `${Math.min(...fees)}–${Math.max(...fees)}`,
+  tempoBase: `+${turn.tempoAttackPower}`,
+  tempoMax: `+${tempoMax}`,
+  tempoMaxLead: String(tempoMaxLead),
 };
 
 /** Fills the {{fact}} tokens; an unknown fact is left visible, so a test (and a reader) catches it. */
@@ -148,7 +157,8 @@ function buildEntries(): ManualEntry[] {
   const house: ManualEntry[] = rules.houseRules.map((entry) => ({ ...base, id: slugOf(entry.id ?? entry.name), term: entry.name, tab: "house", topic: entry.category ?? "House rule", gist: entry.summary ?? firstSentence(entry.rule), meaning: entry.rule, note: entry.notes, source: "house" }));
   const rulings: ManualEntry[] = rules.officialRulings.map((entry) => ({ ...base, id: slugOf(entry.id), term: entry.title, tab: "rulings", topic: entry.tag, gist: firstSentence(entry.ruling), meaning: entry.ruling, note: `${entry.id} · ${entry.filed}`, alias: [entry.id], source: "ruling" }));
   const drafts: ManualEntry[] = (manualJson.entries as DraftJson[]).map((entry) => ({ ...base, ...entry, gist: fillFacts(entry.gist), meaning: fillFacts(entry.meaning), alias: entry.alias ?? [], related: entry.related ?? [], seen: entry.seen ?? [], draft: entry.draft !== false, source: "draft" }));
-  const styles: ManualEntry[] = autoStylesJson.styles.map((style) => ({ ...base, id: `auto-style-${style.id}`, term: style.name, tab: "mat", topic: "Auto styles", gist: style.line, meaning: style.line, alias: [`${style.name} style`, `${style.name} auto style`], related: ["auto-battle"], source: "style" }));
+  // A renamed style keeps its id (so its entry's address) and is still found by its earlier names (`formerly`).
+  const styles: ManualEntry[] = (autoStylesJson.styles as { id: string; name: string; line: string; formerly?: string[] }[]).map((style) => ({ ...base, id: `auto-style-${style.id}`, term: style.name, tab: "mat", topic: "Auto styles", gist: style.line, meaning: style.formerly?.length ? `${style.line} Formerly the ${style.formerly.join(" and ")} style.` : style.line, alias: [`${style.name} style`, `${style.name} auto style`, ...(style.formerly ?? []).map((name) => `${name} auto style`)], related: ["auto-battle"], source: "style" }));
   const modes: ManualEntry[] = manualJson.modes.groups.flatMap((group) => group.modes.map((id) => {
     const mode = modeById.get(id);
     if (!mode) throw new Error(`content/field-manual.json names a mode content/modes.json does not have: ${id}`);

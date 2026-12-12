@@ -102,11 +102,10 @@ export function BulletinBoard({ inFolder = false }: { inFolder?: boolean }) {
 
 /**
  * The Field settings an incident changes, said plainly under its notice. "Tempo has been suspended" means the Tempo
- * Advantage rule is off at that table: a Field setting, not the Auto style that shares the word (the Field Manual
- * files the three apart).
+ * rule (whoever goes first holds a once-a-round bonus) is off at that table. Speed still decides who goes first.
  */
 function FieldSettings({ table }: { table: { tempo: boolean; locations: boolean } }) {
-  const off = [!table.tempo && <span key="tempo"><Term id="tempo-advantage">Tempo Advantage</Term> off (a Field setting, not the <Term id="auto-style-tempo">Tempo</Term> Auto style)</span>, !table.locations && <span key="locations">No <Term id="location">Locations</Term></span>].filter(Boolean);
+  const off = [!table.tempo && <span key="tempo">No <Term id="tempo-advantage">Tempo</Term> (going first still happens; the bonus for it is off)</span>, !table.locations && <span key="locations">No <Term id="location">Locations</Term></span>].filter(Boolean);
   if (!off.length) return null;
   return <p className="bulletin-field"><b>Field settings:</b> {off.flatMap((item, index) => (index ? [<span key={`sep-${index}`}> · </span>, item] : [item]))}</p>;
 }

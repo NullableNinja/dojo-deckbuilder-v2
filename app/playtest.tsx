@@ -4624,7 +4624,7 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards" 
       const nextPlayer = playAreaCleanup(kataHidePlayer);
       const hidden = write(hostedHide, "Hide: unspent Focus clears and your next hand is drawn.", { player: nextPlayer, winner: nextPlayer.hp ? hostedHide.winner : "ai" });
       if (!hidden.player.hp || hidden.winner) return hidden;
-      if (current.turnIndex === 0) return write(hidden, "The computer is second in this round's initiative order.", { phase: "ai-ready", turnIndex: 1 });
+      if (current.turnIndex === 0) return write(hidden, "The computer is second in this round's turn order.", { phase: "ai-ready", turnIndex: 1 });
       return advanceRound(hidden, settings.locations, "Both fighters have completed the round.", settings.houseRuleIds);
     });
   };
@@ -5225,7 +5225,7 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards" 
           ? (defenseOptions.length ? `A ${match.pendingStrike?.zone} Attack is incoming. Play a glowing matching Defense or pass.` : "No matching Defense is in hand. Base DEF still applies; pass the Reaction Window to resolve the hit.")
           : match.phase === "reversal-window"
             ? "You Blocked with a Defense card. Choose one Attack from your hand for a free counterattack, or decline the Reversal. It earns XP but no printed Focus."
-          : "The computer has initiative. Run its turn when you are ready to discover what it thinks strategy means.";
+          : "The computer goes first this round. Run its turn when you are ready to discover what it thinks strategy means.";
 
   const winnerFighter = match.winner === "ai" ? aiFighter : playerFighter;
   const winnerArt = artistUrl(winnerFighter);
@@ -5718,7 +5718,7 @@ function finishAiTurn(initial: Match, line: string, sceneChanges: boolean, house
     const hostedFinished = withPlayerCharacterChoice(publishQuickDuelPlaytestLifecycleEvent(finished, "player", "onInitiate", quickDuelHostOperations, cardFor));
     const player = applyInitiateCarryover(hostedFinished.player);
     const carryover = player.focus - finished.player.focus;
-    return { ...hostedFinished, player, phase: "player-initiate" as const, turnIndex: 1 as const, log: [`You are second in this round's initiative order. Initiate begins now.${carryover ? ` Delayed effects generate ${carryover} Focus.` : ""}`, ...hostedFinished.log].slice(0, 32) };
+    return { ...hostedFinished, player, phase: "player-initiate" as const, turnIndex: 1 as const, log: [`You are second in this round's turn order. Initiate begins now.${carryover ? ` Delayed effects generate ${carryover} Focus.` : ""}`, ...hostedFinished.log].slice(0, 32) };
   }
   return advanceRound(finished, sceneChanges, "Both fighters have completed the round.", houseRuleIds);
 }

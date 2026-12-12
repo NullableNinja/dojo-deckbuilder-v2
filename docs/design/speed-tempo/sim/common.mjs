@@ -1,7 +1,8 @@
 // Shared setup for the Speed / Tempo study. Study-only: reads the exported origin/main engine, changes nothing there.
 // Fighters are taken from the printed roster by seeded index; nothing names a card or a fighter.
 import { readFileSync } from "node:fs";
-const SRC = new URL("../src/", import.meta.url);
+// The engine measured: the study exported origin/main to ../src/; SPEED_SRC=<repo root> measures a working tree instead.
+const SRC = process.env.SPEED_SRC ? new URL(`file://${process.env.SPEED_SRC.replace(/\/?$/, "/")}`) : new URL("../src/", import.meta.url);
 const { loadGameData } = await import(new URL("engine/rules-loader.mjs", SRC));
 const { createModeGame } = await import(new URL("engine/game-factory.mjs", SRC));
 const { createSecondPrintingData, SecondPrintingGame } = await import(new URL("engine/second-printing-game.mjs", SRC));

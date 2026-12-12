@@ -131,7 +131,7 @@ export default function ClashTable({ fighterId, opponents, onExit, onRematch, ar
         <span><b>{human.focus}</b> Focus</span>
         <span><b>{human.xp}</b> XP · {belts[human.beltIndex]?.name} Belt</span>
         <span>ATK <b>{human.atk}</b> · DEF <b>{human.def}</b> · SPD <b>{human.speed + human.tempSpeed}</b></span>
-        <span>{human.tempo ? "Tempo ready" : "Tempo used"}</span>
+        <span>{human.tempo ? "Tempo ready" : (game.holdsTempoThisRound?.(human) ?? true) ? "Tempo used" : "No Tempo: goes later this round"}</span>
         <span>Deck {human.deck.length} · Discard {human.discard.length}</span>
         {game.activePlayer === HUMAN && !over && game.phase === "Yell" && target && <span className="clash-target-note">Attacks go to <b>{target.character.name}</b>. Tap a fighter to switch.</span>}
         {pass && <button type="button" className="button primary clash-pass" onClick={() => act(pass)}>{PASS_LABEL[game.phase] ?? "Pass"} <span aria-hidden="true">→</span></button>}

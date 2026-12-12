@@ -184,8 +184,9 @@ const pickAtRandom = (game, items, salt) => items[Math.floor(chance(game, salt) 
 
 // ---- Combat estimates --------------------------------------------------------------------
 
-function attackEstimate(game, attacker, card, modifier = 0) {
-  const tempo = attacker.tempo ? num(game.definition.turn.tempoAttackPower) : 0;
+function attackEstimate(game, attacker, card, modifier = 0, defender = game.opponentOf?.(attacker)) {
+  // The same Tempo the strike would get (engine/tempo.mjs): held this round, sized by the Speed lead read at Honor.
+  const tempo = defender && game.hasTempoAdvantage(attacker, defender) ? game.tempoAmount(attacker, defender, "attack") : 0;
   const equipped = sum((attacker.equipment ?? []).map((item) => lastingAttack(game, item)));
   return attackPower(card) + attacker.atk + tempo + attacker.nextAttackPower + game.statusValue(attacker, "modifyAttackPower") + printedAttackBonus(game, card) + equipped + modifier;
 }
@@ -232,7 +233,7 @@ const legalTargets = (game, player) => (typeof game.legalTargets === "function" 
 
 /** Finish a fighter this attack can knock out, otherwise press the weakest, otherwise the leader. */
 function chooseTarget(game, attacker, card, targets) {
-  const reach = (target) => attackEstimate(game, attacker, card) - target.def - zoneCover(game, target, openZone(game, attacker, target, zonesFor(card)));
+  const reach = (target) => attackEstimate(game, attacker, card, 0, target) - target.def - zoneCover(game, target, openZone(game, attacker, target, zonesFor(card)));
   const knockout = minBy(targets.filter((target) => target.hp <= reach(target)), (target) => target.hp);
   if (knockout) return knockout;
   return minBy(targets, (target) => target.hp - Math.max(0, reach(target)) * 1.5 - target.beltIndex * 0.5);
@@ -601,14 +602,14 @@ function defenseChoice(game, pending, profile) {
 /** The damage an Attack would deal if the defender played no card (before a Second Printing Armor's DEF): the bot's own
  * estimate, from the table only. */
 function expectedDamage(game, pending, defender, attacker, attackCard) {
-  const attack = attackEstimate(game, attacker, attackCard, pending.reactionAttackModifier ?? 0);
+  const attack = attackEstimate(game, attacker, attackCard, pending.reactionAttackModifier ?? 0, defender);
   const prevention = game.statusValue(defender, "preventDamage") + (pending.reactionPrevention ?? 0);
   return attack - blockEstimate(game, defender, null, attacker, attackCard, pending.zone, pending.reactionDefense ?? 0, { armor: false }) - prevention;
 }
 
 /** The mat's rule: the smallest Defense that fully blocks, otherwise the biggest one. */
 function efficientDefense(game, pending, defender, attacker, attackCard, defenses) {
-  const attack = attackEstimate(game, attacker, attackCard, pending.reactionAttackModifier ?? 0);
+  const attack = attackEstimate(game, attacker, attackCard, pending.reactionAttackModifier ?? 0, defender);
   const prevention = game.statusValue(defender, "preventDamage") + (pending.reactionPrevention ?? 0);
   const ranked = defenses.map((card) => ({ card, block: blockEstimate(game, defender, card, attacker, attackCard, pending.zone, pending.reactionDefense ?? 0) + prevention }))
     .sort((left, right) => left.block - right.block || cardWorth(game, left.card) - cardWorth(game, right.card));
@@ -632,7 +633,7 @@ function reactionValue(game, defender, card) {
 /** What an Attack would still deal after the defender's best Block, before any Reaction. */
 function reactionThreat(game, pending, defender, attacker, attackCard) {
   const bestBlock = Math.max(blockEstimate(game, defender, null, attacker, attackCard, pending.zone), ...cardsAmong(defender.hand, { options: pending.defenseOptions ?? [] }).map((card) => blockEstimate(game, defender, card, attacker, attackCard, pending.zone)));
-  return attackEstimate(game, attacker, attackCard, pending.reactionAttackModifier ?? 0) - bestBlock - game.statusValue(defender, "preventDamage") - (pending.reactionPrevention ?? 0) - (pending.reactionDefense ?? 0);
+  return attackEstimate(game, attacker, attackCard, pending.reactionAttackModifier ?? 0, defender) - bestBlock - game.statusValue(defender, "preventDamage") - (pending.reactionPrevention ?? 0) - (pending.reactionDefense ?? 0);
 }
 
 /** A style's Reaction rule: keep it under the threshold, otherwise use the best one (by look-ahead when planning). */

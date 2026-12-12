@@ -12,7 +12,8 @@ import { faceModel } from "./card-face-model.ts";
 import "./mat-momentum.css";
 import type { EngineCard } from "./clash-engine.ts";
 import type { EngineAction, EngineGame, EnginePending, EngineSeat } from "./engine-session.ts";
-import { momentumMeter, offersCombosAtAscend, standingOfferSheet, statusLabels, windowAnswers, type MatPhase, type PreviewLine, type PreviewTone } from "./mat-view.ts";
+import { goesFirst, isTempoChip, momentumMeter, offersCombosAtAscend, standingOfferSheet, statusLabels, windowAnswers, type MatPhase, type PreviewLine, type PreviewTone } from "./mat-view.ts";
+import "./goes-first.css";
 
 export type MatCard = EngineCard & { timing?: string | null; flavorText?: string | null; details?: Record<string, string | number> };
 /**
@@ -99,7 +100,7 @@ export function handHeading(game: EngineGame, phase: MatPhase, handChoice: Engin
   if (phase === "player-initiate") return human.hand.some((card) => ["Weapon", "Gear", "Defense Equipment"].includes(card.subtype ?? "")) ? "Equip before the yelling starts" : "No Equipment in hand. Proceed to Yell.";
   if (phase === "player-yell") return "Choose your next card";
   if (phase === "player-ascend") return "Spend Focus at the Ascend desk";
-  return "The opponent has initiative";
+  return "The opponent's turn";
 }
 
 export function coachLine(game: EngineGame, phase: MatPhase, legal: EngineAction[], selected: EngineCard | null, handChoice: EnginePending | null) {
@@ -123,7 +124,7 @@ export function OpponentRing({ game, me, target, attacker, onTarget }: { game: E
     <ul>{seats.map(({ seat, index }) => {
       const out = seat.eliminated || seat.hp <= 0;
       const portrait = fighterIllustrationUrl(seat.character) ?? artistUrl(seat.character);
-      const labels = statusLabels(seat).filter((label) => label !== "Tempo ready").slice(0, 2);
+      const labels = statusLabels(seat, game).filter((label) => !isTempoChip(label)).slice(0, 2);
       return <li key={index}><button type="button" className={`ffa-seat${index === target ? " is-target" : ""}${out ? " is-out" : ""}${index === attacker ? " is-attacking" : ""}`} aria-pressed={index === target} disabled={out} onClick={() => onTarget(index)}
         aria-label={`${seat.character.name}, ${out ? "knocked out" : `${seat.hp} of ${seat.maxHp} HP`}${index === target ? ", your target" : ""}${index === attacker ? ", attacking you" : ""}`}>
         {portrait && <img src={portrait} alt="" />}
@@ -323,3 +324,18 @@ export function CardPicture({ card, lazy = true, price = false, state }: { card:
   const art = artistUrl(card as MatCard);
   return art ? <img src={art} alt="" loading={lazy ? "lazy" : undefined} decoding="async" draggable={false} /> : <NativeCardArt card={card as MatCard} />;
 }
+
+/**
+ * Who goes first this round, and why ("Kixalot goes first · Speed 4 vs 3", "Speed tied: first seat alternates"). It
+ * follows the order Honor locked, so it changes only at the next Honor. Plain text in a note, read once as a sentence
+ * by screen readers; not interactive, so it needs no touch target. Both mats (phone rail, desk scene heading) use it.
+ */
+export function GoesFirstNote({ game, me, them, variant }: { game: EngineGame; me: number; them: number; variant: "phone" | "desk" }) {
+  const first = goesFirst(game, me, them);
+  if (!first || game.winner !== null) return null;
+  return <p className={`goes-first goes-first--${variant}${first.firstId === me ? " is-you" : ""}`} role="note" aria-label={first.spoken}>
+    <span aria-hidden="true">{first.name} {first.firstId === me ? "go first" : "goes first"}</span>
+    <b aria-hidden="true">{first.reason}</b>
+  </p>;
+}
+

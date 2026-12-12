@@ -30,6 +30,7 @@ import { activationUsable, actualCardType, comboActivationReady, costedUseOpen, 
 import { createDurabilityState, settleDurabilityUse } from "./paper-fu-durability.mjs";
 import { comboContext, evaluateRequirements } from "./combo-runtime.mjs";
 import { addMomentum, breakthroughPatterns, comboLearningRules, comboMomentumCost, draftOffers, seededRoll, strikeMomentum } from "./learned-combos.mjs";
+import { tempoRuleProblems } from "./tempo.mjs";
 
 const PERMANENT = new Set(["Weapon", "Gear", "Defense Equipment"]);
 const MARKET_SUBTYPES = new Set(["Attack", "Defense", "Kata", "Consumable", "Weapon", "Gear", "Defense Equipment", "Reaction Item"]);
@@ -183,6 +184,10 @@ export function createSecondPrintingData(base, pack, { starters: starterRule = "
   const effects = new Map(retained.map((card) => [card.catalogId, rewritten.has(card.catalogId) ? { name: card.name, effects: [] } : clone(base.cardEffectById.get(card.catalogId) ?? { name: card.name, effects: [] })]));
   for (const card of playable) effects.set(card.catalogId, { name: card.name, effects: [] });
   const definition = withHandSlotEquipment(clone(base.definition));
+  // The printing's own Tempo rule (runtime.json `tempo`, from tempo.json), laid over the First Printing's; a pack without one plays the First Printing's.
+  if (pack.tempo) definition.turn = { ...definition.turn, tempo: clone(pack.tempo) };
+  const tempoProblems = tempoRuleProblems(definition);
+  if (tempoProblems.length) throw new Error(`Second Printing Tempo rule: ${tempoProblems.join("; ")}`);
   return {
     ...base, edition: "second-printing", definition, cards, byId: new Map(cards.map((card) => [card.catalogId, card])),
     cardEffects: { ...base.cardEffects, cards: Object.fromEntries(effects) }, cardEffectById: effects,
@@ -3160,13 +3165,13 @@ export class SecondPrintingGame extends Game {
       addNextDefenseGuard: (run, guard) => { (game.sp().defenseRiders ??= []).push({ player: run.actorId, sourceId: run.sourceId, guard }); },
       /** Did this Attack card (by instance), played by this player this Yell, cost that fighter HP? */
       hitTargetThisYell: (id, cardId, targetId) => (game.sp().yellStrikes?.[id] ?? []).some((strike) => strike.cardId === cardId && strike.targetId === targetId && !strike.blocked),
-      /** Spend Tempo for Guard "instead of its normal benefit": when the normal benefit applies anyway (faster, Tempo
+      /** Spend Tempo for Guard "instead of its normal benefit": when the normal benefit applies anyway (Tempo held and
        * unspent), only the difference is added; otherwise the Tempo is spent here. Returns the Guard to add. */
       spendTempoForGuard: (run, guard) => {
         const player = seat(run.actorId);
         if (!player?.tempo) return 0;
         const attacker = game.opponentOf(player);
-        const normal = game.hasTempoAdvantage(player, attacker) ? Number(game.definition.turn.tempoDefenseGuard) || 0 : 0;
+        const normal = game.hasTempoAdvantage(player, attacker) ? game.tempoAmount(player, attacker, "guard") : 0;
         if (!normal) player.tempo = false;
         return guard - normal;
       },

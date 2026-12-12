@@ -507,6 +507,14 @@
     "tempoAttackPower": 1,
     "tempoDefenseGuard": 1,
     "tempoUsesPerRound": 1,
+    "tempo": {
+      "$comment": "Tempo (owner decision, Speed & Tempo study Option C; engine/tempo.mjs). Whoever goes first this round holds Tempo: holder acts-first means the fighter who acts before the opposing fighter in the turn order Honor locks (in a duel, the fighter who goes first). A Speed tie alternates the first seat round by round (the referee marker). Tempo gives the base above (tempoAttackPower on an Attack, tempoDefenseGuard on a Defense), or perSpeedLead per point of Speed lead read at Honor, up to max: +1, or +2 when 2 or more Speed ahead. A card or Location that adds to Tempo adds on top. A Boss never holds Tempo.",
+      "holder": "acts-first",
+      "tieBreak": "alternate",
+      "perSpeedLead": 1,
+      "max": 2,
+      "bosses": false
+    },
     "focusExpiresAt": "next-own-Hide"
   },
   "starterDeck": [
