@@ -99,6 +99,9 @@ VARIANT: parry-3.printer-plain
 - Every board names its shape in `topology`: `hand` (positions placed by hand over the board art), `ring-wings`,
   `figure-8`, `two-loops`, `switchback` or `hub-spokes`. A package's playable chapters use at least four shapes. The
   shape is how the board is drawn; the rules read only the spaces and their edges.
+- To place spaces on delivered board art, run `npm run dev` and open `/dojo-deckbuilder-v2/spot-picker.html`: pick the
+  chapter, load the art, drag each space onto it (or select it and tap where it goes; arrow keys nudge), watch the
+  "too close to tap" warning, and download `board.json` into the chapter's folder. The page is never in a build.
 - Every board has at least one shortcut tube (`"kind": "shortcut"`, `exit`, `cost` in Receipts), and about one space in
   six acts when the peg passes it (a hazard, a witness, the Front Desk, or a noticeboard with `passing`).
 - A board goal (`objective`) needs as many ways to progress as its `count`: spaces with `"objective": true`, or exact
