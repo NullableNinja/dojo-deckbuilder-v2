@@ -277,6 +277,17 @@
   :root:has(.desk) .shell-tab[aria-current="page"]::before { display: none; }
   .shell-tab--desk[aria-expanded="true"] { color: var(--pf-on-blue); background: var(--pf-blue); border-color: var(--pf-blue); }
 
+  /* ---------- The toast lane: under the top bar, at every width ----------
+     The bottom lane belongs to the bar and the auto-battle pop-up, so notes drop in at the top, centred over the page
+     (beside the rail on desktop). While an overlay is open they wait (app/companion-app.tsx). In a live match the top
+     is the HUD's, so notes keep to the bottom there, where each mat places them. */
+  .paper-toast-stack {
+    z-index: var(--pf-z-toasts); top: calc(var(--pf-mobile-header-space) + 8px); right: 8px; bottom: auto; left: calc(var(--pf-shell-rail) + 8px);
+    width: auto; justify-items: center;
+  }
+  .paper-toast-stack > .paper-toast { width: min(420px, 100%); }
+  .site-frame--match .paper-toast-stack { top: auto; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }
+
   /* ---------- The sign-in memo: from the Badge Office, under the badge, at the top ---------- */
   .signin-memo {
     position: fixed; z-index: var(--pf-z-reminder);
@@ -397,7 +408,5 @@
     .desk-col .desk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .desk-col .desk-tile-copy b { font-size: 15px; letter-spacing: -.01em; }
     .site-frame--match .desk { top: 48px; }
-    /* Notes land beside the rail, never over it (the toast lane moves under the top bar in M8). */
-    .paper-toast-stack { left: calc(var(--pf-shell-rail) + 22px); }
   }
 }

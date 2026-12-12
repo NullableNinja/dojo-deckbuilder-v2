@@ -1,7 +1,8 @@
 // Page tabs: index-divider tabs over one panel, for pages that would otherwise stack many sections in one long scroll
 // (Settings, Collection, the Card Library, the Personnel File, the match result, Case Files, the card inspector). It is
 // also a pager, the app's left/right movement between sections: swipe the panel sideways on a touch screen, swipe two
-// fingers sideways on a trackpad (app/pager-swipe.ts decides both), or use the ‹ › buttons beside the "2 of 5" counter.
+// fingers sideways on a trackpad (app/pager-swipe.ts decides both), or use the ‹ › buttons beside the "2 of 5" counter
+// (shown only when the tab row is too wide to fit).
 // Arrow keys, Home and End move between tabs. A turn by swipe or button moves focus to the new panel and is announced
 // politely; reduced motion turns pages without the slide. Inactive pages are never rendered, so the screen reader and
 // the Tab key only meet the current one. The chosen tab can be remembered. A page can also turn itself (`advance`: The
@@ -177,6 +178,19 @@ export function PageTabs<T extends string>({ id, label, tabs, value, onChange, c
     if (tabBounds.left < rowBounds.left) row.scrollLeft += tabBounds.left - rowBounds.left - 8;
     else if (tabBounds.right > rowBounds.right) row.scrollLeft += tabBounds.right - rowBounds.right + 8;
   }, [activeTabId]);
+  // The ‹ › steps show only when the tab row does not fit on one line (docs/design/nav-shell/plan.md, M8).
+  const rowRef = useRef<HTMLDivElement>(null);
+  const [overflowing, setOverflowing] = useState(false);
+  useEffect(() => {
+    const row = rowRef.current;
+    if (!row) return;
+    const measure = () => setOverflowing(row.scrollWidth > row.clientWidth + 1);
+    measure();
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(row);
+    return () => observer.disconnect();
+  }, [tabs.length]);
   // Turns once per request (a new `advance` object), whatever else re-renders.
   useEffect(() => { if (advance) turnTo(tabs.findIndex((entry) => entry.id === advance.to), true, advance.announce); }, [advance]);
   const move = (event: KeyboardEvent<HTMLButtonElement>) => {
@@ -189,10 +203,10 @@ export function PageTabs<T extends string>({ id, label, tabs, value, onChange, c
 
   return <div className={`page-tabs-shell${pager ? " is-pager" : ""}${className ? ` ${className}` : ""}`}>
     <div className="page-tabs-bar">
-      <div className="page-tabs" role="tablist" aria-label={label} style={{ ["--tab-count" as string]: tabs.length }}>{tabs.map((entry, index) => <button key={entry.id} type="button" role="tab" id={`${id}-tab-${entry.id}`} aria-selected={value === entry.id} aria-controls={`${id}-panel`} tabIndex={value === entry.id ? 0 : -1} className={value === entry.id ? "is-on" : ""} onClick={() => turnTo(index, false)} onKeyDown={move}>
+      <div ref={rowRef} className="page-tabs" role="tablist" aria-label={label} style={{ ["--tab-count" as string]: tabs.length }}>{tabs.map((entry, index) => <button key={entry.id} type="button" role="tab" id={`${id}-tab-${entry.id}`} aria-selected={value === entry.id} aria-controls={`${id}-panel`} tabIndex={value === entry.id ? 0 : -1} className={value === entry.id ? "is-on" : ""} onClick={() => turnTo(index, false)} onKeyDown={move}>
         <b>{entry.label}</b>{entry.hint && <small>{entry.hint}</small>}
       </button>)}</div>
-      {pager && <PagerSteps labels={labels} at={at} onStep={(index) => turnTo(index, true)} />}
+      {pager && overflowing && <PagerSteps labels={labels} at={at} onStep={(index) => turnTo(index, true)} minPages={2} />}
     </div>
     <div {...panelProps} key={value} className={`page-tabpanel${slideClass}`} role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${value}`} tabIndex={-1}>{children}</div>
     {pager && announcement}

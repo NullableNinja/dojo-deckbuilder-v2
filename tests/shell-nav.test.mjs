@@ -63,3 +63,32 @@ test("the shell styles use tokens and one cascade layer", () => {
 test("Settings stays behind the Field Agent badge: no standalone Settings control in the shell", () => {
   for (const file of ["app/shell-bar.tsx", "app/shell-top.tsx"]) assert.doesNotMatch(read(file), /settings/i, file);
 });
+
+// M8: quiet page tabs and the two lanes (docs/design/nav-shell/plan.md, M8).
+const rule = (css, selector) => { const start = css.indexOf(`${selector} {`); return start < 0 ? "" : css.slice(start, css.indexOf("}", start)); };
+
+test("page tabs are quiet: plain labels with an ink-blue underline, no folder tabs or ember edges", () => {
+  const globals = read("app/globals.css");
+  const tab = rule(globals, "  .page-tabs button");
+  assert.match(tab, /background: transparent/);
+  assert.match(tab, /border-bottom: 3px solid transparent/);
+  assert.doesNotMatch(tab, /border-radius: 8px 8px 0 0|--pf-action/);
+  assert.match(rule(globals, "  .page-tabs button.is-on"), /border-bottom-color: var\(--pf-blue\)/);
+  assert.doesNotMatch(rule(globals, "  .page-tabs button.is-on"), /--pf-action/, "no ember edge on the open tab");
+  const tabs = read("app/page-tabs.tsx");
+  assert.match(tabs, /pager && overflowing && <PagerSteps/, "the ‹ › steps only when the row overflows");
+  assert.match(read("app/shell.css"), /\.page-tabs--desk \.page-tabs \[role="tab"\]/, "only the Desk keeps the paper-tab look");
+});
+
+test("one toast lane at the top under the top bar; the bottom belongs to the bar and the pop-up", () => {
+  const shell = read("app/shell.css");
+  assert.match(shell, /\.paper-toast-stack \{\s*z-index: var\(--pf-z-toasts\); top: calc\(var\(--pf-mobile-header-space\) \+ 8px\)/);
+  assert.match(shell, /\.site-frame--match \.paper-toast-stack \{ top: auto;/, "in a live match notes keep to the bottom, clear of the HUD");
+  // Outside a live mat no stylesheet sends the toasts back to the bottom lane.
+  for (const file of CSS_FILES.filter((path) => path !== "app/shell.css" && path !== "app/globals.css")) {
+    for (const line of read(file).split("\n").filter((text) => text.includes(".paper-toast-stack {"))) assert.match(line, /playtest-shell|site-frame--match/, `${file}: ${line.trim()}`);
+  }
+  assert.match(shell, /\.site-frame \{ padding-bottom: calc\(var\(--pf-thumb-bar-space\) \+ var\(--pf-dock-space, 0px\)\); \}/, "the page foot clears the bar and the pop-up");
+  assert.match(read("app/live-bout.css"), /@media \(max-width: 1099px\) \{\s*\/\*[^*]*\*\/\s*\.live-dock \{[^}]*var\(--pf-thumb-bar-space/, "the pop-up stands above the bar wherever the bar shows");
+  assert.match(read("app/live-bout-dock.tsx"), /querySelector<HTMLElement>\("\.shell-bar"\)/, "the pop-up measures the shell's bar");
+});

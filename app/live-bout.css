@@ -102,7 +102,6 @@
   /* On a short phone the result face keeps its actions in view: the card says who won, so the stage steps back. */
   .live-bout.is-over .reel-standee img { height: clamp(64px, 11dvh, 104px); }
   /* A page that keeps its notes above its own pinned bar (the Forge) keeps them above the dock too. */
-  body:has(.forge-page):has(.live-dock) .paper-toast-stack { bottom: calc(var(--pf-thumb-bar-space) + max(112px, var(--pf-dock-space))); }
   /* The open pop-up already fills the foot of a phone: the Top button steps aside rather than float over the page. */
   body:has(.live-dock.is-open) .back-to-top { display: none; }
 }

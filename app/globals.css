@@ -536,7 +536,7 @@
   .modal-rule p, .modal-design-note p { margin: 7px 0 0; }
   .modal-list { color: var(--pf-ink-soft); font-size: 12px; line-height: 1.65; }
   .revision-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-  /* Bottom-left on wide screens, clear of the rail and the bottom-right back-to-top control (app/shell.css places it). */
+  /* The toast lane: app/shell.css places it under the top bar (the bottom belongs to the bar and the auto-battle pop-up). */
   .paper-toast-stack { position: fixed; bottom: 22px; left: 22px; z-index: 1100; width: min(355px, calc(100vw - 44px)); display: grid; gap: 10px; pointer-events: none; }
   .paper-toast { position: relative; display: grid; grid-template-columns: 34px 1fr auto; gap: 10px; align-items: start; overflow: hidden; border: 1px solid var(--pf-line-strong); border-left: 5px solid var(--pf-action); padding: 13px 11px 16px; color: var(--pf-ink); background: var(--pf-surface-raised); box-shadow: var(--pf-shadow-lifted); pointer-events: auto; animation: pf-toast-in .28s ease both; }
   .paper-toast--note { border-left-color: var(--pf-blue); }
@@ -652,14 +652,21 @@
   .settings-accent-preview p { margin: 4px 0 0; color: var(--pf-muted); font-size: 11px; }
   .settings-preview-actions { display: flex; align-items: center; gap: 18px; flex: 0 0 auto; }
   .settings-preview-stamp { border: 2px solid var(--pf-action); padding: 8px; color: var(--pf-action); font-family: var(--pf-mono); font-size: 8px; text-transform: uppercase; transform: rotate(-5deg); }
-  /* Page tabs (app/page-tabs.tsx): index-divider tabs over one panel (Settings, Collection). */
-  .page-tabs { display: grid; grid-template-columns: repeat(var(--tab-count, 4), minmax(0, 1fr)); gap: 6px; margin-bottom: -2px; }
-  .page-tabs button { display: grid; gap: 2px; min-height: 56px; padding: 10px 14px; color: var(--pf-ink-soft); background: var(--pf-surface); border: 2px solid var(--pf-line-strong); border-bottom: 0; border-radius: 8px 8px 0 0; text-align: left; cursor: pointer; }
-  .page-tabs button b { font: 400 20px/1 var(--pf-display); text-transform: uppercase; }
-  .page-tabs button small { font: 700 10px/1.3 var(--pf-mono); letter-spacing: .06em; text-transform: uppercase; }
-  .page-tabs button.is-on { position: relative; z-index: 1; color: var(--pf-ink); background: var(--pf-surface-raised); border-top: 5px solid var(--pf-action); }
+  /* Page tabs (app/page-tabs.tsx), the quiet kind (docs/design/nav-shell/plan.md, M8): plain labels on one ruled line
+     with an ink-blue underline under the open page. No folder tabs, no ember edge; the row scrolls sideways when it
+     does not fit, and the ‹ › steps appear only then. Variants (the Desk's drawers, the Forge, the exam file) keep
+     their own look. */
+  .page-tabs { display: flex; gap: 2px; min-width: 0; margin: 0 0 12px; overflow-x: auto; scrollbar-width: none; border-bottom: 1.5px solid var(--pf-line-strong); }
+  .page-tabs::-webkit-scrollbar { display: none; }
+  .page-tabs button { flex: 0 0 auto; min-width: 44px; min-height: 48px; display: grid; align-content: center; gap: 1px; padding: 6px 12px 7px; color: var(--pf-ink-soft); background: transparent; border: 0; border-bottom: 3px solid transparent; border-radius: 0; text-align: left; cursor: pointer; }
+  .page-tabs button:hover { color: var(--pf-ink); }
+  .page-tabs button b { font: 700 15px/1.05 var(--pf-label); letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; }
+  .page-tabs button small { color: var(--pf-muted); font: 600 12px/1.2 var(--pf-sans); letter-spacing: 0; text-transform: none; white-space: nowrap; }
+  .page-tabs button.is-on { color: var(--pf-ink); border-bottom-color: var(--pf-blue); }
   .page-tabs button:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: -3px; }
-  .page-tabpanel { display: grid; gap: 22px; min-width: 0; padding: 22px; background: var(--pf-surface-raised); border: 2px solid var(--pf-line-strong); border-radius: 0 0 8px 8px; }
+  .page-tabpanel { display: grid; gap: 22px; min-width: 0; padding: 22px; background: var(--pf-surface-raised); border: 2px solid var(--pf-line-strong); border-radius: 8px; }
+  /* The quiet tabs no longer tuck under a page's hero like folder tabs did: they start below its stacked sheets. */
+  .settings-hero + .settings-sections { margin-top: 20px; }
   .page-tabpanel > * { min-width: 0; }
   /* The pager (left/right between sections): swipe the panel (touch or trackpad), or the ‹ › counter, at every width.
      Wide screens: the counter sits at the end of the tab row, compact. Narrow screens: a row of its own, ‹ and › at
@@ -805,16 +812,10 @@
     .house-grid, .search-result-list { grid-template-columns: repeat(2, 1fr); }
     .search-page-hero { grid-template-columns: 1fr; }
     .settings-hero { grid-template-columns: 1fr; }
-    .page-tabs { grid-template-columns: repeat(var(--tab-count, 4), minmax(0, 1fr)); margin-bottom: 0; }
-    .page-tabs button { border-bottom: 2px solid var(--pf-line-strong); border-radius: 8px; }
     .page-tabpanel { padding: 12px; border-radius: 8px; }
-    /* Phones: the tabs stay one row; their hints step aside. */
-    /* Labels never break mid-word: when the tabs do not fit, the row scrolls sideways (the pager keeps the chosen
-       tab in view) instead. */
-    .page-tabs { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(max-content, 1fr); overflow-x: auto; scrollbar-width: none; }
-    .page-tabs::-webkit-scrollbar { display: none; }
-    .page-tabs button { min-height: 48px; padding: 8px 12px; text-align: center; }
-    .page-tabs button b { font-size: clamp(14px, 4.2vw, 18px); white-space: nowrap; }
+    /* Phones: the quiet tabs stay one row and their hints step aside; when they do not fit, the row scrolls sideways
+       (the pager keeps the chosen tab in view), so a label never breaks mid-word. */
+    .page-tabs button { padding: 8px 10px; }
     .page-tabs button small { display: none; }
     .settings-hero-art { display: none; }
     .settings-hero-copy h1 { font-size: clamp(40px, 12vw, 56px); }
@@ -884,7 +885,6 @@
     .settings-current-swatch, .settings-profile-badge { width: fit-content; }
     .accent-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .settings-control-grid { grid-template-columns: 1fr; }
-    .paper-toast-stack { bottom: 78px; left: 14px; width: calc(100vw - 28px); }
     .footer-inner { min-height: 190px; align-items: flex-start; flex-direction: column; justify-content: center; gap: 12px; padding-block: 26px; }
     .footer-inner p { margin: 0; }
     .footer-inner > span { font-size: 8px; }

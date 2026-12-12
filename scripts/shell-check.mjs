@@ -5,6 +5,7 @@
 //     (Play on #play lights Play, never the Ladder);
 //   - every shell control is at least 44 x 44 px;
 //   - no page scrolls sideways;
+//   - a note (toast) drops in under the top bar, never in the bottom lane over the bar;
 //   - the Desk opens from its tab with focus on the open drawer's tab (phones) or its title (desktop), shows one
 //     sealed tile per drawer for a new player, keeps its controls at 44px, and Escape closes it back to the Desk tab.
 //
@@ -70,6 +71,10 @@ try {
     }
     await page.goto(server.base + "#home");
     await page.waitForSelector(".shell-tab--desk");
+    await page.evaluate(() => window.dispatchEvent(new CustomEvent("paper-fu-toast", { detail: { title: "Shell check note" } })));
+    await page.waitForSelector(".paper-toast");
+    const lane = await page.evaluate(() => ({ toast: document.querySelector(".paper-toast")?.getBoundingClientRect().top ?? 0, top: document.querySelector(".shell-top")?.getBoundingClientRect().bottom ?? 0 }));
+    if (lane.toast < lane.top || lane.toast > height / 2) failures.push(`${width} ${theme}: the note is not in the top lane (${JSON.stringify(lane)})`);
     await page.locator(".shell-tab--desk").click();
     await page.waitForSelector(".desk");
     await page.waitForTimeout(200);
