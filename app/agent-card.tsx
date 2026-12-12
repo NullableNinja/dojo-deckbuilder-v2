@@ -8,6 +8,7 @@
 // its back is the Badge Office (sign-in and the account, app/badge-office-view.tsx), under a mini photo whose stamp
 // changes as the player goes. Only the face in view is drawn, so the hidden one is never in the tab order; under
 // reduced motion the faces swap without the turn.
+import { AgentAvatar } from "./agent-avatar";
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import { formatDiscriminator, discriminatorFor } from "./agent-name";
 import type { AgentIdentity } from "./agent-identity";
@@ -28,6 +29,8 @@ export type AgentCardProps = {
   variant: CardVariant;
   agent: AgentIdentity;
   avatarSrc: string;
+  /** The player's own picture (app/avatar-picture.ts), or null for the built-in avatar. */
+  pictureSrc?: string | null;
   quip?: string;
   summary: CareerSummary | null;
   /** The career itself, for the shared Clearance meter (app/level-meter.tsx): Merit toward the level, the rest Merit only. */
@@ -78,7 +81,7 @@ export function AgentCard(props: AgentCardProps) {
           <div className="agent-card-band" aria-hidden="true"><span>Back of badge · Badge Office</span></div>
           <div className="agent-card-backhead">
             <button type="button" className="office-quiet" onClick={props.onFront}><span aria-hidden="true">↺</span> Front of card</button>
-            <span className="agent-card-mini" aria-hidden="true"><img src={props.avatarSrc} alt="" /><span className="agent-card-stamp">{props.backStamp}</span></span>
+            <span className="agent-card-mini" aria-hidden="true"><AgentAvatar fallback={props.avatarSrc} picture={props.pictureSrc} /><span className="agent-card-stamp">{props.backStamp}</span></span>
           </div>
           <div className="badge-office">{props.back}</div>
         </section>}
@@ -96,7 +99,7 @@ function FrontC(props: FrontProps) {
     <i className="agent-card-tape" aria-hidden="true" />
     <div className="agent-card-band" aria-hidden="true"><span>Dept. of Competitive Safety · Field Agent</span></div>
     <div className="agent-card-id">
-      <div className="agent-card-photo"><img src={props.avatarSrc} alt="" /><span className={`agent-card-stamp agent-card-stamp--${stamp.kind}`}>{stamp.word}</span></div>
+      <div className="agent-card-photo"><AgentAvatar fallback={props.avatarSrc} picture={props.pictureSrc} /><span className={`agent-card-stamp agent-card-stamp--${stamp.kind}`}>{stamp.word}</span></div>
       <div className="agent-card-copy">
         <h2 id="agent-card-title" ref={props.titleRef} tabIndex={-1}>{agent.displayName}</h2>
         <span className="agent-card-no">Agent #{formatDiscriminator(discriminatorFor(agent.agentSeed))}</span>

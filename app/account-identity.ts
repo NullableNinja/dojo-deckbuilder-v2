@@ -14,8 +14,9 @@ export const KNOWN_ENTITLEMENTS = ["founder"] as const;
 export type Entitlement = (typeof KNOWN_ENTITLEMENTS)[number];
 export const ENTITLEMENT_KEY = "paper_fu_entitlements";
 
-/** Image hosts a sign-in photo may come from (Google, Discord). */
-const PHOTO_HOSTS = [/^lh\d*\.googleusercontent\.com$/, /^[a-z0-9-]+\.googleusercontent\.com$/, /^cdn\.discordapp\.com$/, /^media\.discordapp\.net$/];
+/** Image hosts a sign-in photo may come from (Google's profile photos, Discord's avatars). The page's
+ *  Content-Security-Policy allows exactly these for images (scripts/app-shell.mjs PICTURE_HOSTS). */
+export const PHOTO_HOSTS = ["lh3.googleusercontent.com", "lh4.googleusercontent.com", "lh5.googleusercontent.com", "lh6.googleusercontent.com", "cdn.discordapp.com"] as const;
 const PHOTO_MAX_LENGTH = 512;
 
 /** A sign-in photo URL this site will draw, or null: https, a known image host, no credentials, a sane length. */
@@ -24,7 +25,7 @@ export function safePhotoUrl(value: unknown): string | null {
   let url: URL;
   try { url = new URL(value); } catch { return null; }
   if (url.protocol !== "https:" || url.username || url.password || url.port) return null;
-  return PHOTO_HOSTS.some((host) => host.test(url.hostname)) ? url.href : null;
+  return (PHOTO_HOSTS as readonly string[]).includes(url.hostname) ? url.href : null;
 }
 
 /** The sign-in photo from a user object's metadata (Google: picture or avatar_url; Discord: avatar_url). */
