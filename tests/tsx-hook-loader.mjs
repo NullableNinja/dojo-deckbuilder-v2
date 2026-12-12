@@ -19,6 +19,7 @@ const HOOKS = ["useCallback", "useContext", "useEffect", "useId", "useLayoutEffe
 export async function resolve(specifier, context, next) {
   if (specifier === "react" && context.parentURL !== RECORDED_REACT) return { url: RECORDED_REACT, shortCircuit: true };
   if (ASSET.test(specifier)) return { url: `data:text/javascript,export default ""`, shortCircuit: true };
+  if (specifier === "virtual:saga-cards") return { url: new URL("./virtual-saga-cards.mjs", import.meta.url).href, shortCircuit: true };
   try {
     return await next(specifier, context);
   } catch (error) {

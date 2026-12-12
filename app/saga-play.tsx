@@ -41,7 +41,8 @@ export type SagaPlayProps = {
   /** After every action: the log and the state, for the save (app/saga-store.ts). */
   onChange?: (actions: RunAction[], state: RunState) => void;
   /** A bout to fight or watch as the protagonist; call `file` with the result when it is over. */
-  onBout: (bout: any, how: "hand" | "watched", file: (result: BoutResult) => void) => void; // eslint-disable-line @typescript-eslint/no-explicit-any
+  /** `handback`: the bout taken over and left on the mat goes back to Ringside to finish (SM2-134). */
+  onBout: (bout: any, how: "hand" | "watched" | "handback", file: (result: BoutResult) => void) => void; // eslint-disable-line @typescript-eslint/no-explicit-any
   onExit: () => void;
   /** Where the receipt's main button goes (the next chapter, or the chapter list). */
   onNext?: () => void;
@@ -195,7 +196,8 @@ export function SagaChapterPlay({ env, arcId, chapterId, seed, actions: savedAct
       pay={boutPay(decision.bout, goldStarsOf(chapter))} prizes={namedPrizes(env, decision.bout?.named, sagaNames)} quickBusy={quickBusy} onQuick={quickFile}
       onResume={boutOnMat ? onResumeBout : undefined}
       onFight={() => onBout(decision.bout, "hand", (result) => act({ type: "boutResult", how: "hand", ...result }))}
-      onWatch={() => onBout(decision.bout, "watched", (result) => fileAuto(result, "watched"))} />}
+      onWatch={() => onBout(decision.bout, "watched", (result) => fileAuto(result, "watched"))}
+      onHandBack={boutOnMat ? () => onBout(decision.bout, "handback", (result) => fileAuto(result, "watched")) : undefined} />}
     {sheetsOpen && decision.kind === "scene" && <SagaStage key={run.actions.length} env={env} state={run.state} sceneId={decision.scene} still={still} title={sceneTitle}
       onDone={(picks: ScenePick[]) => act({ type: "sceneDone", picks })} />}
     {wheel && !busy && <GambleWheel draw={wheel} still={still} fast={prefs.fast} onDone={() => setWheel(null)} />}

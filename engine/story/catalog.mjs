@@ -26,3 +26,15 @@ export function catalogDeals(env, cardId) {
   if (env.catalog.starterDeck.includes(cardId)) return true;
   return [...Object.values(env.catalog.pools), ...Object.values(env.pkg.cardPools ?? {})].some((pool) => pool.includes(cardId));
 }
+
+/** The fields Story's screens show for a card (app/saga-assets.ts sagaCard): its face, never its program. */
+export const STORY_CARD_FIELDS = ["catalogId", "name", "edition", "image", "cardType", "subtype", "fpCost", "focusValue", "zone", "timing", "rulesText", "flavorText", "stats"];
+
+/**
+ * What Story's board reads from the game data, built once at build time (vite.config.ts `virtual:saga-cards`) so the
+ * board never downloads the rules runtime: the run catalog and each dealt card's face. Same data, smaller file.
+ */
+export function storyCardIndex(data) {
+  const face = (card) => Object.fromEntries(STORY_CARD_FIELDS.filter((field) => card[field] !== undefined).map((field) => [field, card[field]]));
+  return { catalog: storyCatalog(data), cards: data.cards.map(face) };
+}

@@ -238,8 +238,10 @@ test("Story Mode v2 deals the Second Printing: its catalog and its bout table", 
   assert.ok(catalog.pools.market.every((id) => ["Technique Deck", "Item Deck"].includes(data.byId.get(id).deck) && !catalog.starterDeck.includes(id)), "the Market's decks, never a starter");
   assert.ok(catalog.pools.equipment.length && catalog.pools.equipment.every((id) => ["Weapon", "Gear", "Defense Equipment"].includes(data.byId.get(id).subtype)));
   // The app reads that data and that table; no saga screen reads the First Printing catalog.
-  assert.match(readFileSync("app/saga-package.ts", "utf8"), /storyCatalog\(EngineSession\.secondPrintingData\(\)\)/);
-  assert.match(readFileSync("app/saga-assets.ts", "utf8"), /EngineSession\.secondPrintingData\(\)/);
+  // The board reads both from the build-time index (vite.config.ts virtual:saga-cards), built from that same game data.
+  assert.match(readFileSync("app/saga-package.ts", "utf8"), /sagaCatalog = \(\)[^\n]*sagaCardIndex\.catalog/);
+  assert.match(readFileSync("app/saga-assets.ts", "utf8"), /sagaCardIndex\.cards/);
+  assert.match(readFileSync("vite.config.ts", "utf8"), /storyCardIndex\(loadSecondPrintingData\(root\)\)/);
   for (const file of readdirSync("app").filter((name) => name.startsWith("saga-"))) {
     const source = readFileSync(`app/${file}`, "utf8");
     assert.doesNotMatch(source, /from "\.\/data\/cards\.json"/, `${file} never reads the First Printing catalog`);
