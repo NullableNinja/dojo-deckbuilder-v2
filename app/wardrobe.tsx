@@ -1,7 +1,8 @@
 // The Wardrobe and the Diploma wall on the Collection page: equip the card backs, mat frames, board tokens and titles
 // your Clearance Level has paid for, and see the nine Diplomas framed as you reach them. Settings → You shows the
 // board token row beside the avatar picker.
-import { useRef, type KeyboardEvent } from "react";
+import { useRef, useState, type KeyboardEvent } from "react";
+import { FileSheet, OpenTheFile } from "./file-sheet";
 import { COSMETICS, DIPLOMAS, SLOT_TITLE, equip, isUnlocked, requirementLabel, useEquipped, worn, type Cosmetic, type Slot } from "./cosmetics";
 import { BoardTokenArt } from "./board-token";
 import { readUserPreferences } from "./user-preferences";
@@ -38,7 +39,7 @@ export function WardrobeRow({ slot, level }: { slot: Slot; level: number }) {
   };
   return <div className="wardrobe-row" data-slot={slot}>
     <h3>{SLOT_TITLE[slot]}</h3>
-    <ul role="radiogroup" aria-label={SLOT_TITLE[slot]} onKeyDown={move}>{COSMETICS[slot].map((item) => {
+    <ul role="radiogroup" aria-label={SLOT_TITLE[slot]} onKeyDown={move} data-pager-ignore="">{COSMETICS[slot].map((item) => {
       const locked = !isUnlocked(item, level);
       const on = now[slot] === item.id;
       return <li key={item.id} role="none"><button type="button" role="radio" aria-checked={on} tabIndex={on ? 0 : -1} disabled={locked}
@@ -59,11 +60,29 @@ export function Wardrobe({ level }: { level: number }) {
   </section>;
 }
 
-export function DiplomaWall({ level }: { level: number }) {
-  const name = readUserPreferences().displayName;
+/**
+ * The Diploma wall. `inSheet` (the Collection's Wardrobe tab) puts the wall behind one "Open the file" row that says how
+ * many are framed, so the tab stays short; the wall itself opens in a sheet.
+ */
+export function DiplomaWall({ level, inSheet = false }: { level: number; inSheet?: boolean }) {
+  const [open, setOpen] = useState(false);
+  if (inSheet) {
+    const framed = DIPLOMAS.filter((diploma) => level >= diploma.level).length;
+    const next = DIPLOMAS.find((diploma) => level < diploma.level);
+    return <>
+      <OpenTheFile note={next ? `Next: ${next.belt} at Clearance Level ${next.level}` : "Every Diploma is framed"} onOpen={() => setOpen(true)}>The Diploma wall · {framed} of {DIPLOMAS.length} framed</OpenTheFile>
+      <FileSheet open={open} onClose={() => setOpen(false)} eyebrow="Hung in your office" title="The Diploma wall" className="diplomas-sheet"><DiplomaList level={level} /></FileSheet>
+    </>;
+  }
   return <section className="collection-block diplomas" aria-labelledby="diplomas-title">
     <header><span className="eyebrow">Hung in your office</span><h2 id="diplomas-title">The Diploma wall</h2><p>A framed Diploma for each colour you reach on the level track. They are career honours, not match Belts.</p></header>
-    <ul className="diploma-wall">{DIPLOMAS.map((diploma) => {
+    <DiplomaList level={level} />
+  </section>;
+}
+
+function DiplomaList({ level }: { level: number }) {
+  const name = readUserPreferences().displayName;
+  return <ul className="diploma-wall">{DIPLOMAS.map((diploma) => {
       const earned = level >= diploma.level;
       return <li key={diploma.belt} className={earned ? "is-earned" : "is-locked"} style={{ "--diploma": diploma.color } as React.CSSProperties}>
         <span className="diploma-frame"><span className="diploma-paper">
@@ -73,6 +92,5 @@ export function DiplomaWall({ level }: { level: number }) {
           <em>{earned ? `awarded to ${name}` : `Clearance Level ${diploma.level}`}</em>
         </span></span>
       </li>;
-    })}</ul>
-  </section>;
+    })}</ul>;
 }
