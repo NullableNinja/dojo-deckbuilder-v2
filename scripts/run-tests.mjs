@@ -5,6 +5,7 @@
 //   npm test                 the fast tier (every push)
 //   npm run test:slow        the slow tier (long simulations; before a merge to main)
 //   node scripts/run-tests.mjs all
+//   node scripts/run-tests.mjs measure   time every file on its own and list the ones at or over the slow threshold
 //   node scripts/run-tests.mjs fast -- --test-name-pattern=Ladder   (anything after -- goes to node --test)
 import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
@@ -13,7 +14,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SLOW_LIST = join(ROOT, "tests", "slow-tests.json");
-const TIERS = new Set(["fast", "slow", "all"]);
+const TIERS = new Set(["fast", "slow", "all", "measure"]);
 
 /** Every test file, repo-relative: tests/*.test.mjs, then tests/<folder>/*.test.mjs (fixtures excluded). */
 export function allTestFiles(root = ROOT) {
@@ -44,6 +45,19 @@ export function filesForTier(tier, root = ROOT) {
   return all.filter((file) => (tier === "slow") === slow.has(file));
 }
 
+/** Time each test file on its own (one at a time, so the numbers compare) and print them slowest first. */
+function measure(threshold) {
+  const timed = allTestFiles().map((file) => {
+    const started = process.hrtime.bigint();
+    const run = spawnSync(process.execPath, ["--experimental-strip-types", "--test", file], { cwd: ROOT, stdio: "ignore" });
+    const seconds = Number(process.hrtime.bigint() - started) / 1e9;
+    process.stderr.write(`${seconds.toFixed(1).padStart(7)}s ${run.status === 0 ? "  " : "! "}${file}\n`);
+    return { file, seconds: Math.round(seconds), passed: run.status === 0 };
+  }).sort((a, b) => b.seconds - a.seconds || a.file.localeCompare(b.file));
+  console.log(JSON.stringify(timed.filter(({ seconds }) => seconds >= threshold).map(({ file, seconds }) => ({ file, seconds })), null, 2));
+  return timed.every(({ passed }) => passed) ? 0 : 1;
+}
+
 function main(argv) {
   const separator = argv.indexOf("--");
   const own = separator < 0 ? argv : argv.slice(0, separator);
@@ -51,6 +65,7 @@ function main(argv) {
   const tier = own[0] ?? "fast";
   if (!TIERS.has(tier)) { console.error(`unknown tier "${tier}": use fast, slow or all`); return 2; }
   if (!existsSync(SLOW_LIST)) { console.error("tests/slow-tests.json is missing"); return 2; }
+  if (tier === "measure") return measure(JSON.parse(readFileSync(SLOW_LIST, "utf8")).thresholdSeconds);
   const files = filesForTier(tier);
   const run = spawnSync(process.execPath, ["--experimental-strip-types", "--test", ...passThrough, ...files], { cwd: ROOT, stdio: "inherit" });
   return run.status ?? 1;
