@@ -4,6 +4,24 @@ import { join } from "node:path";
 import { defineConfig, loadEnv, type Plugin } from "vite";
 import { fillServiceWorker, shellAssets, supabaseHost, withContentSecurityPolicy } from "./scripts/app-shell.mjs";
 import { routePreloads, withRoutePreload } from "./scripts/route-preload.mjs";
+import { loadSecondPrintingData } from "./scripts/story-package-fs.mjs";
+import { storyCardIndex } from "./engine/story/catalog.mjs";
+
+/**
+ * `virtual:saga-cards`: the card faces and run catalog Story's board reads (engine/story/catalog.mjs storyCardIndex),
+ * computed here from the same Second Printing game data the bouts play, so the board's chunk carries a small JSON instead
+ * of the rules runtime (scripts/check-bundle-budget.mjs STORY_ROUTES).
+ */
+function sagaCards(): Plugin {
+  const id = "virtual:saga-cards";
+  let root = ".";
+  return {
+    name: "paper-fu-saga-cards",
+    configResolved(config) { root = config.root; },
+    resolveId: (source) => (source === id ? `\0${id}` : null),
+    load: (resolved) => (resolved === `\0${id}` ? `export default ${JSON.stringify(storyCardIndex(loadSecondPrintingData(root)))};` : null),
+  };
+}
 
 /**
  * The installable app's build steps (scripts/app-shell.mjs): a Content-Security-Policy in every page, and the service
@@ -50,7 +68,7 @@ export default defineConfig(({ mode }) => {
 
   return {
     base: mode === "offline" ? "./" : pagesBase,
-    plugins: [react(), ...(mode === "offline" ? [] : [routePreload(), appShell(supabaseHost(env.VITE_SUPABASE_URL))])],
+    plugins: [react(), sagaCards(), ...(mode === "offline" ? [] : [routePreload(), appShell(supabaseHost(env.VITE_SUPABASE_URL))])],
     build: {
       outDir: "dist",
       emptyOutDir: true,

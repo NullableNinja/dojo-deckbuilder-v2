@@ -276,7 +276,9 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
     const all = (deck) => cards.filter((card) => card.deck === deck).map((card) => card.catalogId);
     if (unlockEverything) return { characters: new Set(all(characters.deck)), bosses: new Set(all(bosses.deck)) };
     const level = levelOf(state);
-    const completed = new Set(seriesStatus(state, owned).filter((series) => series.complete).map((series) => series.id));
+    // A claimed series was completed once: when its list later grows (the retired kits' cards joined three series in
+    // M12), the fighter it unlocked stays unlocked while the career collects the new cards.
+    const completed = new Set([...seriesStatus(state, owned).filter((series) => series.complete).map((series) => series.id), ...(state.claimedSeries ?? [])]);
     // Fighters and Bosses a career held under an earlier track stay unlocked (a retuned table never takes one away).
     const kept = new Set(state.keptRoster ?? []);
     const unlocked = (catalogId) => {

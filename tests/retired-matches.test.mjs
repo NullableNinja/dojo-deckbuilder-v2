@@ -188,3 +188,11 @@ test("the mat's Dossier shows each Market card's own Second Printing program, ne
   assert.match(mat, /\{ effectEntry: inspectedEntry, effectRevision: PROGRAM_REVISION, effectSource: PROGRAM_SOURCE \}/);
   assert.match(mat, /\{\.\.\.inspectedProgram\} saved=\{false\} positionLabel="Quick Duel card"/);
 });
+
+test("the retired-code check loads the code readers only when a list has codes, so the Story Arc Ledger never downloads the rules runtime to render", () => {
+  const source = readFileSync(new URL("../app/use-retired-codes.ts", import.meta.url), "utf8");
+  const staticImports = [...source.matchAll(/^import\s[^;]*?from\s+"([^"]+)"/gm)].map((match) => match[1]);
+  assert.deepEqual(staticImports, ["react"], "replay-code and friend-duel (which bring the engine session) are imported on demand");
+  assert.match(source, /import\("\.\/replay-code\.ts"\)/);
+  assert.match(source, /import\("\.\/friend-duel\.ts"\)/);
+});

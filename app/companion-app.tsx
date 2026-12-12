@@ -66,8 +66,6 @@ import { prefetchMatchTables } from "./match-tables";
 const PlaytestView = lazyWithRetry(() => import("./playtest"));
 // "While you were out" and "Before you go" (docs/offline-play.md): a background helper, loaded after the page paints.
 // A failed load shows nothing rather than the new-version notice: the reports simply wait for the next visit.
-// The reprinted-cards note and its renamed-card list load only on a device that may owe it (app/reprinted-cards-gate.ts).
-const ReprintedCardsMount = lazy(() => import("./reprinted-cards").then((module) => ({ default: module.ReprintedCardsMount })).catch(() => ({ default: (_props: { route: SiteRoute }) => null })));
 const AwayLane = lazy(() => import("./away-lane").catch(() => ({ default: (_props: { quiet?: boolean }) => null })));
 const DailyBoutPage = lazyWithRetry(() => import("./daily-bout-ui"));
 const ReplayPage = lazyWithRetry(() => import("./replay-page"));
@@ -132,6 +130,9 @@ const SeriesCelebrationHost = () => <Suspense fallback={null}><LazySeriesCelebra
 // notices: its own chunk, below the fold, like the card panels beside it.
 const LazyBulletinBoard = lazyWithRetry(() => import("./bulletin-board").then((module) => ({ default: module.BulletinBoard })));
 const BulletinBoard = () => <Suspense fallback={null}><LazyBulletinBoard /></Suspense>;
+// "Your cards were reprinted" waits for a quiet Home and is owed only once: its own chunk, mounted right after first paint.
+const LazyReprintedCardsMount = lazyWithRetry(() => import("./reprinted-cards").then((module) => ({ default: module.ReprintedCardsMount })));
+const ReprintedCardsMount = (props: ComponentProps<typeof LazyReprintedCardsMount>) => <Suspense fallback={null}><LazyReprintedCardsMount {...props} /></Suspense>;
 const MatLoading = () => <div className="mat-loading" role="status"><b>Unfolding the mat…</b><span>Filing your fighter paperwork.</span></div>;
 /** The Card Forge's own words while its page loads (the mat's would promise a match). */
 /** A reference page's words while its file loads. */
@@ -662,7 +663,7 @@ export default function CompanionApp() {
     <DeferredCeremonyMount />
     <ModeRevealMount route={route} onNavigate={goRoute} onToast={pushToast} />
     {/* "Your cards were reprinted", once, on a quiet Home after the unlock reveal has nothing left to show. */}
-    {reprintNoteMayBeOwed() && <Suspense fallback={null}><ReprintedCardsMount route={route} /></Suspense>}
+    {reprintNoteMayBeOwed() && <ReprintedCardsMount route={route} />}
     <SignInReminder progress={reminderProgress} badgeRef={userMenuButtonRef} onSignIn={openSignIn} onToast={pushToast} />
     {/* A bout handed to Auto plays on here, above whatever page you are on, and its result waits here
         (docs/auto-battle-reel-plan.md §3.1). Right after the top bar, so it comes early in the tab order. */}

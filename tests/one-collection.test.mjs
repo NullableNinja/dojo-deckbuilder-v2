@@ -257,6 +257,33 @@ test("after the migration a Foil Sheet never draws a card that has a Second Prin
   for (const key of pool) assert.ok(key.startsWith(prefix) || !collectible.cards.some((card) => card.catalogId === `${prefix}${key}`), key);
 });
 
+test("a Second Printing series finished before the kit cards joined it keeps its fighter and never pays twice", () => {
+  // A career that collected the shorter list (before M12 added the retired kits' cards) and claimed it.
+  const kitCards = new Set(packs.packs.filter((pack) => pack.grant === "retired").flatMap((pack) => pack.cards.map((card) => `${prefix}${card.catalogId}`)));
+  const shorter = { ...series, series: series.series.map((entry) => ({ ...entry, cards: entry.cards.filter((card) => !kitCards.has(card.catalogId)) })) };
+  const before = createEconomy(packs, [...firstCards, ...collectible.cards], stamps, { secondPrintingSeries: shorter });
+  const grown = ["iron-wall-second-printing", "pressure-point-second-printing", "flow-state-second-printing"];
+  let state = before.newCareer({ profileId: "sp-only", createdAt: "2026-12-01T00:00:00Z", rngSeed: 3 });
+  state = before.settle({ ...state, merit: before.levels.find((entry) => entry.level === 14).meritTotal }).state;
+  for (const id of grown) {
+    const list = shorter.series.find((entry) => entry.id === id).cards.map((card) => card.catalogId);
+    state = before.settle({ ...state, opened: [...new Set([...state.opened, ...list])] }).state;
+  }
+  for (const id of grown) assert.ok(state.claimedSeries.includes(id), id);
+  const fighters = [...before.unlockedRoster(state).characters];
+  const sheets = state.wallet[economy.FOIL_SHEET] ?? 0;
+  // Under the longer lists the three series are a few cards short, and every fighter they unlocked stays unlocked.
+  for (const id of grown) assert.equal(economy.seriesStatus(state).find((entry) => entry.id === id).complete, false, id);
+  const now = economy.unlockedRoster(economy.settle(state).state).characters;
+  for (const fighter of fighters) assert.ok(now.has(fighter), fighter);
+  // Collecting the kit cards completes them again without paying their Foil Sheets a second time.
+  const kitTwins = grown.flatMap((id) => series.series.find((entry) => entry.id === id).cards.map((card) => card.catalogId).filter((key) => kitCards.has(key)));
+  const settled = economy.settle({ ...state, opened: [...new Set([...state.opened, ...kitTwins])] });
+  for (const id of grown) assert.ok(economy.seriesStatus(settled.state).find((entry) => entry.id === id).complete, id);
+  assert.equal(settled.state.wallet[economy.FOIL_SHEET] ?? 0, sheets, "no Foil Sheets minted");
+  assert.deepEqual(settled.report.series, []);
+});
+
 test("every Second Printing twin of a retired starter kit's cards is in a series, so a new career can collect it", () => {
   const inSeries = new Set(series.series.flatMap((entry) => entry.cards.map((card) => card.catalogId)));
   const kits = packs.packs.filter((pack) => pack.grant === "retired");

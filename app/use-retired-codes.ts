@@ -2,11 +2,14 @@
 // retired First Printing match (app/retired-match.ts). Reading a code is async (it may be compressed), so the answer
 // arrives a moment after the list renders; until then every entry shows as it was filed.
 import { useEffect, useState } from "react";
-import { matchCodeRetired } from "./replay-code.ts";
-import { decodeInvite, INVITE_PREFIX, inviteRetired } from "./friend-duel.ts";
 
-/** Whether one stored code is retired: a match code by its setup, a Fight a Friend invite by its printing. */
+/**
+ * Whether one stored code is retired: a match code by its setup, a Fight a Friend invite by its printing. The code
+ * readers load here, on the first code, because a match code's reader brings the rules runtime with it: a list page
+ * (the Story Arc Ledger) must not download it just to render.
+ */
 async function codeRetired(code: string) {
+  const [{ matchCodeRetired }, { decodeInvite, INVITE_PREFIX, inviteRetired }] = await Promise.all([import("./replay-code.ts"), import("./friend-duel.ts")]);
   if (code.startsWith(`${INVITE_PREFIX}.`)) { const invite = await decodeInvite(code); return Boolean(invite && inviteRetired(invite)); }
   return matchCodeRetired(code);
 }

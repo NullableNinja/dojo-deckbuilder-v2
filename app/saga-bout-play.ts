@@ -28,8 +28,11 @@ function seatPolicy(mine: BotPolicy, theirs: BotPolicy): BotPolicy {
 }
 
 /** A bout ready to play: the session with the computer on both seats, and its game. */
+/** The policy a watched Story bout is played by: the protagonist at its best, the opponent at the bout's difficulty. */
+const watchPolicy = (difficulty: string) => seatPolicy(difficultyPolicy("master") as BotPolicy, difficultyPolicy(difficulty) as BotPolicy);
+
 export function sagaBoutSession(bout: BoutToPlay, table: TableOptions, event?: { kind: string; id: string; chapter?: string; finishes?: boolean; finishedBefore?: number }) {
-  const policy = seatPolicy(difficultyPolicy("master") as BotPolicy, difficultyPolicy(bout.difficulty) as BotPolicy);
+  const policy = watchPolicy(bout.difficulty);
   const session = new EngineSession({
     mode: "quick-duel", seed: bout.seed, fighters: [bout.protagonistId, bout.opponentId], humanSeats: [], rulesVersion: "saga-bout",
     table, difficulty: bout.difficulty, position: { seats: bout.seats as never }, ...(event ? { event } : {}),
@@ -135,4 +138,33 @@ export function takeOverSave(session: EngineSession, eventIndex: number, { speed
   const save: SavedSession = { format: 1, setup, decisions, control, ...(watched ? { watched } : {}) };
   const check = EngineSession.restore(save);
   return check && check.game.winner === null ? save : null;
+}
+
+/**
+ * Hand back (SM2-134): the bout the player took over, as it stands on the mat (its save), handed back to Ringside. It
+ * is rebuilt with the computer on both seats under the watched bout's own policy, so a bout taken over and handed
+ * straight back ends exactly as watching it would have; whatever the player played by hand stays played. Returns the
+ * session, the events and round at the hand-back (the reel resumes there), and the turns the player played by hand,
+ * which the receipt keeps as theirs.
+ */
+export function handBackSession(saved: SavedSession) {
+  const onMat = EngineSession.restore(saved);
+  if (!onMat || onMat.game.winner !== null) return null;
+  const split = onMat.turnSplit(0);
+  const handTurns = Math.max(0, split.turns - split.autoTurns);
+  const session = EngineSession.restore({ format: 1, setup: { ...saved.setup, humanSeats: [] }, decisions: saved.decisions }, watchPolicy(saved.setup.difficulty ?? "certified"));
+  if (!session) return null;
+  const game = session.game as EngineGame & { reason: string; events: ReelEvent[] };
+  return { session, game, fromEvent: game.events.length, round: game.round, handTurns };
+}
+
+/** The receipt of a handed-back bout: the turns played by hand are the player's, the rest Auto's, watched at `watch`. */
+export function handBackReceipt(session: EngineSession, game: EngineGame, handTurns: number, watch: WatchRecord = {}): AutoReceipt | null {
+  const receipt = autoReceipt(session, game, "watched", watch);
+  if (!receipt?.control || !handTurns) return receipt;
+  const turns = Math.max(receipt.control.turns, handTurns + 1);
+  const autoTurns = turns - handTurns;
+  const { watchedSpeeds, unwatchedTurns } = receipt.control as { watchedSpeeds?: Record<string, number>; unwatchedTurns?: number };
+  const capped = (count: number) => Math.min(count, autoTurns);
+  return { ...receipt, control: { turns, autoTurns, ...(unwatchedTurns ? { unwatchedTurns: capped(unwatchedTurns) } : {}), ...(watchedSpeeds ? { watchedSpeeds: Object.fromEntries(Object.entries(watchedSpeeds).map(([speed, count]) => [speed, capped(count)])) } : {}) } };
 }

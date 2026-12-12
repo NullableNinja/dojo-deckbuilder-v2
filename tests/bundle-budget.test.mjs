@@ -34,3 +34,30 @@ test("a shell over the JavaScript budget fails; one within it passes", () => {
   assert.match(checkShell({ js: ["big.js"], css: [] }, () => big).problems.join("\n"), /first-paint JS/);
   assert.deepEqual(checkShell({ js: ["small.js"], css: [] }, () => "export const ok = true;").problems, []);
 });
+
+test("a Story route counts only what it adds on top of the shell and the routes before it", async () => {
+  const { checkStoryRoutes, routeFiles, chunkName } = await import("../scripts/check-bundle-budget.mjs");
+  assert.equal(chunkName("saga-home-Bd43_KA4.js"), "saga-home");
+  const files = {
+    "main-1.js": `import"./shared-4.js";const p=()=>import("./board-A1b2C3d4.js");`, "shared-4.js": "",
+    "board-A1b2C3d4.js": `import"./shared-4.js";import"./decks-Z9y8X7w6.js";const w=()=>import("./watch-Q1w2E3r4.js");`,
+    "board-A1b2C3d4.css": ".board{}", "decks-Z9y8X7w6.js": "export const d=1;",
+    "watch-Q1w2E3r4.js": `import"./decks-Z9y8X7w6.js";import"./engine-P0o9I8u7.js";`,
+    "engine-P0o9I8u7.js": `const r=${JSON.stringify(Array.from({ length: 60 }, () => ({ resolver: "x" })))};`.repeat(4),
+  };
+  const read = (file) => files[file];
+  const assets = Object.keys(files);
+  const shell = { js: ["main-1.js", "shared-4.js"], css: [] };
+  assert.deepEqual(routeFiles("board", assets, read, shell.js), { js: ["board-A1b2C3d4.js", "decks-Z9y8X7w6.js"], css: ["board-A1b2C3d4.css"] });
+  const routes = [
+    { name: "Board", entry: "board", after: [], jsGzip: 10_000, cssGzip: 1_000, forbid: ["resolver"] },
+    { name: "Watch", entry: "watch", after: ["board"], jsGzip: 10_000, cssGzip: 1_000, forbid: [] },
+  ];
+  const [board, watch] = checkStoryRoutes(shell, assets, read, routes);
+  assert.deepEqual(board.problems, []);
+  assert.deepEqual(watch.files.js, ["engine-P0o9I8u7.js", "watch-Q1w2E3r4.js"], "the decks chunk came with the board");
+  const strict = checkStoryRoutes(shell, assets, read, [{ ...routes[1], jsGzip: 10, forbid: ["resolver"] }])[0].problems.join("\n");
+  assert.match(strict, /over its 0\.0 KB budget/);
+  assert.match(strict, /structured card effects/);
+  assert.match(checkStoryRoutes(shell, assets, read, [{ ...routes[0], entry: "gone" }])[0].problems[0], /no chunk named gone/);
+});

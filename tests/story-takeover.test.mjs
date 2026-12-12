@@ -14,11 +14,12 @@ const TABLE = withEdition({ tempo: true, locations: false, balancedMarket: true,
 const BOUT = { protagonistId: "DDB-CHR-CORE-001", opponentId: "DDB-CHR-CORE-006", difficulty: "student", seed: 9, seats: [{ hp: 25, maxHp: 25 }, { hp: 14, maxHp: 14 }], kind: "fight", chapterId: "parry-1" };
 const EVENT = { kind: "saga", id: "parry-1:9:3", chapter: "parry-1" };
 
-function watched() {
+/** The watched bout, stopped at a strike `share` of the way through (the middle one by default). */
+function watched(share = 0.5) {
   const { session, game } = sagaBoutSession(BOUT, TABLE, EVENT);
   playToEnd(session, game);
   const strikes = game.events.map((event, index) => ({ event, index })).filter(({ event }) => event.type === "attack");
-  return { session, game, mid: strikes[Math.floor(strikes.length / 2)].index };
+  return { session, game, mid: strikes[Math.floor(strikes.length * share)].index };
 }
 
 test("the save resumes at exactly the beat on screen: the fewest decisions after which that beat has happened", () => {
@@ -56,4 +57,46 @@ test("handing back plays it to the end on Auto, and the payroll pays in proporti
   const auto = economy.applyMatchResult(fresh(), { ...receipt, ...day }).payroll;
   const byHand = economy.applyMatchResult(fresh(), { ...receipt, matchId: `${receipt.matchId}:hand`, control: { turns: receipt.control.turns, autoTurns: Math.floor(receipt.control.turns / 2) }, ...day }).payroll;
   assert.ok(byHand.merit > auto.merit, `playing half by hand pays more: ${byHand.merit} > ${auto.merit}`);
+});
+
+test("handed straight back, a taken-over bout ends exactly as watching it would have", async () => {
+  const { handBackSession } = await import("../app/saga-bout-play.ts");
+  for (const seed of [9, 10, 11]) {
+    const { session, game } = sagaBoutSession({ ...BOUT, seed }, TABLE, EVENT);
+    playToEnd(session, game);
+    const mid = game.events.findIndex((event, index) => event.type === "attack" && index > game.events.length / 2);
+    const back = handBackSession(takeOverSave(session, mid));
+    assert.equal(back.handTurns, 0);
+    assert.ok(back.fromEvent > mid);
+    playToEnd(back.session, back.game);
+    assert.equal(back.game.winner, game.winner, `seed ${seed}`);
+    assert.deepEqual(back.game.players.map((player) => player.hp), game.players.map((player) => player.hp));
+    assert.equal(back.game.events.length, game.events.length);
+  }
+});
+
+test("a hand-back keeps the turns played by hand as the player's on the receipt", async () => {
+  const { handBackReceipt, handBackSession } = await import("../app/saga-bout-play.ts");
+  // Taken over a quarter of the way in: on the Second Printing table the middle strike leaves too few turns for two
+  // played by hand before the knockout.
+  const { session, mid } = watched(0.25);
+  const save = takeOverSave(session, mid);
+  // The player plays on by hand on the mat until a few turns are theirs, then hands back.
+  const onMat = EngineSession.restore(save);
+  for (let guard = 0; guard < 400 && onMat.game.winner === null && onMat.turnSplit(0).turns - onMat.turnSplit(0).autoTurns < 2; guard += 1) {
+    if (onMat.humanToAct()) {
+      const pending = onMat.game.pendingChoice;
+      if (pending && pending.playerId === 0) onMat.choose(onMat.game.defaultChoice().optionId);
+      else onMat.act(onMat.game.defaultAction(onMat.legalFor(0)));
+    } else onMat.stepBots(1);
+  }
+  const hand = onMat.turnSplit(0);
+  const back = handBackSession(onMat.save());
+  assert.ok(back, "the bout is still on");
+  assert.ok(hand.turns - hand.autoTurns >= 2, "two turns played by hand");
+  assert.equal(back.handTurns, hand.turns - hand.autoTurns);
+  playToEnd(back.session, back.game);
+  const receipt = handBackReceipt(back.session, back.game, back.handTurns);
+  assert.equal(receipt.control.turns - receipt.control.autoTurns, back.handTurns);
+  assert.equal(handBackSession({ ...save, decisions: [...save.decisions, { kind: "action", action: { type: "nonsense" } }] }), null, "a save that no longer replays hands nothing back");
 });
