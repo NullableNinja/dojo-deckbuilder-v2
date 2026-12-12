@@ -166,14 +166,15 @@ the same kinds as before: the three simulation workers and the internal playgrou
 - The same 19 routes in the old and the new build with the same save and a seeded `Math.random` show the same text,
   except Settings' randomly rolled default agent name.
 
-## On main (merged 2026-12-12, decision 296)
+## On main (merged 2026-12-12, decision 297)
 
 perf-split was merged after the new app shell (decision 271), the Field Agent ID card (272), the phone pages (273, 274),
 the one-collection cut-over (275 to 280), the Field Manual (281), the deck shuffle (282), the Second Printing cut-over
 with the character cards (283, 284) the Fine Print series, mode reveal, avatars and Forge on the Second Printing (285 to
-291) the phone hand, Wardrobe and storage clean-up (292 to 294) and the hand layout setting (295), which brought their
-own code into Home's first paint (309 KB gzip with the shell pieces static, 272 KB with the Field Manual's term slip,
-342 KB with the Forge's effect programs). These now load on demand, so the budget holds with room to spare:
+291) the phone hand, Wardrobe and storage clean-up (292 to 294) the hand layout setting (295) and Field Data on the
+Second Printing (296), which brought their own code into Home's first paint (309 KB gzip with the shell pieces static,
+272 KB with the Field Manual's term slip, 342 KB with the Forge's effect programs). These now load on demand, so the
+budget holds with room to spare:
 
 - **The Desk** (the one menu): its own chunk, fetched once the page is idle; its search index loads on the first
   keystroke (the old search palette did the same).
@@ -189,7 +190,7 @@ own code into Home's first paint (309 KB gzip with the shell pieces static, 272 
   the binder through a dynamic import. The mode reveal takes fighter portraits from app/fighter-art.ts, not the map of
   every card picture.
 
-Home's first-paint JS on main: **232.2 KB gzip**, 17 files (perf-split alone: 238.9 KB); CSS 86.8 KB gzip. The service
+Home's first-paint JS on main: **232.3 KB gzip**, 17 files (perf-split alone: 238.9 KB); CSS 86.8 KB gzip. The service
 worker still precaches every lazy chunk, and now matches kept files with `ignoreVary` (vite preview answers
 `Vary: Origin`, which made every kept module script miss offline). Not precached, as before: the three engine workers
 (Story odds, offline sparring, Forge sparring, about 590 KB gzip each) and card and fighter art, which is kept as it is
