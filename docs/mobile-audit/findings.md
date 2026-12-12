@@ -502,7 +502,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Arc Ledger (#campaigns/story/ledger)
 
-- **[polish] Ledger says chapters are Open that the picker shows Locked; brass labels low contrast** `story-11` **Fixed in mobile-fix-13 (partly: brass contrast; the ledger's Open/Locked mismatch is open).**  
+- **[polish] Ledger says chapters are Open that the picker shows Locked; brass labels low contrast** `story-11` **Fixed in mobile-fix-14 (ledger stamps match the picker; brass contrast in mobile-fix-13).**  
   On a fresh save the Arc Ledger stamps chapters 2-4 'Open' while the chapter picker shows them 'Locked'. Separately, brass text on paper in light mode is a little faint: the ledger's 'Act I…Finale' tabs (3.8:1 at 10px), the star totals, the level-up 'boss odds' line and the bout sheet's odds figure (4.0:1).  
   _Fix:_ app/saga-ledger.tsx: derive the chapter stamp from the same sagaSpine open flags the picker uses (app/saga-arc.tsx stateOf). For contrast use --pf-brass-text (darker) instead of rgb(138,98,20) on paper for small text in light mode.  
   _Where:_ all widths, light (contrast); both themes (state mismatch)  
@@ -534,7 +534,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Card Library, Collection, Card Forge
 
-- **[polish] Hover-only bits: tooltip-only info and sticky hover lift on tiles** `collection-14` **Fixed in mobile-fix-13 (partly: no sticky hover lift; tooltip-only notes remain).**  
+- **[polish] Hover-only bits: tooltip-only info and sticky hover lift on tiles** `collection-14` **Fixed in mobile-fix-14 (props named; hover lift in mobile-fix-13; the Collection score's tooltip remains).**  
   The Collection score explains itself only in a hover tooltip ('Your collection score: every card, foil, finished series...'), and the Forge's prop buttons are pictures whose names appear only as a tooltip; neither can be read on a phone. Library tiles lift on :hover without a hover media guard, so after tapping a tile and closing the inspector it stays lifted.  
   _Fix:_ app/collection-page.tsx:155: make the score a Term (tap for a note) like Clearance Level. app/forge-art-desk.tsx:85: show the prop name as a caption under each picture. app/second-printing-page.css:23: wrap .sp-tile:hover in @media (hover: hover).  
   _Where:_ all touch sizes, light+dark, veteran  
@@ -542,7 +542,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Case Files, Kata, glossary slips (landscape phone)
 
-- **[polish] Landscape: pinned 'Open the case' and the glossary slip crowd the strip** `reference-8`  
+- **[polish] Landscape: pinned 'Open the case' and the glossary slip crowd the strip** `reference-8` **Resolved: no change needed (re-checked on main: the glossary slip clears both bars; pinned actions stay pinned by decision).**  
   In phone landscape (844x390), Case Files keeps 'Open the case' pinned just above the bottom bar, so with both bars only about 220px of the case shows at a time. On first load the button sits right over the case title. A glossary slip (e.g. tapping 'Merit' on a locked page) opens downward and covers the bottom navigation bar, even though there was room above the word. Kata's pinned tab strip also tucks about 11px under the taller landscape top bar.  
   _Fix:_ app/globals.css:290 .pf-pinned-cta: in `(orientation: landscape) and (max-height: 500px)`, make it static. In app/term.tsx `measure()`, pass the real bottom-bar height (read .shell-bar's rect or set --pf-thumb-bar-space in landscape) so placeSlip flips the slip above the word. Set --pf-mobile-header-space to the landscape top-bar height (59px) so sticky strips start below it.  
   _Where:_ land 844x390, light and dark, fresh (slip) / veteran (cases, kata)  
@@ -558,7 +558,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Collection > Series (binder sheet)
 
-- **[polish] Binder sheet repeats its own heading; in landscape almost no cards show** `collection-15`  
+- **[polish] Binder sheet repeats its own heading; in landscape almost no cards show** `collection-15` **Fixed in mobile-fix-14 (partly: the sheet's heading said once; landscape still shows few cards).**  
   'All 42 cards in Iron Wall' opens a sheet whose header says 'Binder page / Iron Wall', then the body repeats 'Binder page / Iron Wall / 10 / 42 filed' with the filter chips, about 170px of repeated heading. In phone landscape that leaves ~30px of cards visible at first. Tapping a card leaves the Collection for the Library; Back returns to the Series tab with the sheet closed, so the player loses their place in a 42-card list.  
   _Fix:_ In app/series-binder.tsx, when rendered inside the FileSheet (not preview) hide the inner .series-binder-head title and put the filter chips in the sheet header. Open binder cards in the card inspector over the sheet instead of navigating, or reopen the sheet on Back.  
   _Where:_ se, w390, land; light+dark; veteran  
@@ -606,7 +606,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## End of match: K.O. comic
 
-- **[polish] K.O. comic speech balloons are cut off with '…'** `mat-16` _(for K.O. comic)_  
+- **[polish] K.O. comic speech balloons are cut off with '…'** `mat-16` _(for K.O. comic)_ **Resolved: the K.O. team's rebuild (on main: the comic became a K.O. poster with no speech balloons).**  
   On phones the first panel's speech balloon is cut to three lines and ends in '…' ('I'VE ALREADY FILED A COMPLAINT ABOUT YOUR…'), so the line can't be read. Otherwise the comic fits every size and shows still frames under reduced motion.  
   _Fix:_ Being rebuilt by the K.O. comic team. For the rebuild: size the balloon to its line (drop the line clamp on .ko-balloon in app/ko-comic.css), or pick a shorter line for narrow panels.  
   _Where:_ 375x667 dark (reduced motion); same panel size at 360-430.  
@@ -670,7 +670,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Match over (Tag / Boss / FFA)
 
-- **[polish] Match over: 2-3 seconds of dead mat before the K.O. comic** `modes-12` _(for K.O. comic)_  
+- **[polish] Match over: 2-3 seconds of dead mat before the K.O. comic** `modes-12` _(for K.O. comic)_ **Resolved: the K.O. team's rebuild (on main: a short K.O. beat with Skip plays before the result).**  
   When the last hit lands, the mat says MATCH OVER and the dock empties, with no button or hint, for about 1.8-2.8 seconds before the K.O. comic appears. On a phone it reads as frozen.  
   _Fix:_ ko-comic.tsx / quick-duel-table.tsx comicOpen: open the comic sooner, or show a 'Filing the knockout…' line plus a 'See the result' button in the dock during the wait.  
   _Where:_ all widths, both themes; Tag, Boss, FFA, Case Files  
@@ -694,7 +694,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Phone mat: hand layouts
 
-- **[polish] Rail hand widened the whole mat in the tested build** `mat-15`  
+- **[polish] Rail hand widened the whole mat in the tested build** `mat-15` **Resolved: no change needed (re-checked on main: the Rail hand no longer widens the mat).**  
   In the frozen build the Rail hand layout (address-only there, '?hand=rail') makes the whole mat wider than the phone. HP numbers, Focus, Auto, Fight log, the menu, the opponent's fighter and the dock button's label all go off the right edge. Current main makes Rail a player choice in Settings and adds `.pm-hand { min-width: 0 }` (commit b1928ecf), which looks like the fix but isn't in the tested build. The spotlight (default), wide fan and classic fan stay inside the screen at 360-430 and landscape.  
   _Fix:_ Rebuild and re-check Rail at 360/375/390 portrait. If anything still widens, also give the base .phone-mat grid `grid-template-columns: minmax(0, 1fr)` (app/phone-mat.css:16-23).  
   _Where:_ 360, 375, 390 portrait, light and dark, '?hand=rail' (frozen build). Landscape is fine.  
@@ -742,7 +742,7 @@ Measured on the frozen `main` build. 2 blockers, 60 bad, 35 polish. The review H
 
 ## Tablet mat (820x1180, desk table layout)
 
-- **[polish] Tablet mat: squeezed centre panel, clipped ability text, 26px Inspect tabs** `mat-12` **Fixed in mobile-fix-13 (partly: 44px Inspect hit area).**  
+- **[polish] Tablet mat: squeezed centre panel, clipped ability text, 26px Inspect tabs** `mat-12` **Fixed in mobile-fix-13 (44px Inspect hit area; the ability text is clamped on main).**  
   On a tablet the match uses the desktop table. The centre 'Opponent field' panel squeezes its cards to 'Foot… Drill ST…'. The opponent's registered-ability text is cut off at the panel's bottom with no ellipsis. The status chips clip ('MODIFY SPE'). The small Inspect tabs over each hand card are 65x26, though the whole card is also tappable.  
   _Fix:_ In the tablet layout (quick-duel-hand.css / playtest.css .battle-versus-hud area), give the opponent-field strip its own full-width row under the clash area. Add line-clamp with an ellipsis to the registered-ability text. Make the qd-hand-card-inspect tab at least 44px tall, or drop it, since the face opens the card.  
   _Where:_ 820x1180 light and dark, veteran.  
