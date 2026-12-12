@@ -1,13 +1,13 @@
 // The Care Package house rule in the engine (owner decision 222; engine/opening-pack.mjs): an opt-in assist, off by
 // default. With it on, seat 0 (the player at a table against the computer) opens one Common Market card of each of
 // Attack, Defense, Armor, Weapon and Consumable from the table's printing, chosen from a seeded stream of the match's
-// seed and shuffled into that seat's deck for this game only. Both printings deal it.
+// seed and shuffled into that seat's deck for this game only. On the Second Printing engine (the First Printing cases
+// went with the printing, cut-over M12).
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { loadGameData } from "../engine/rules-loader.mjs";
-import { Game } from "../engine/core.mjs";
-import { createModeGame } from "../engine/game-factory.mjs";
+import { createSecondPrintingModeGame } from "../engine/game-factory.mjs";
 import { createSecondPrintingData, SecondPrintingGame } from "../engine/second-printing-game.mjs";
 import { difficultyPolicy } from "../engine/difficulty.mjs";
 import { applyPosition } from "../engine/positions.mjs";
@@ -15,17 +15,16 @@ import { choosePack, openingPacks, packRng, rarityOf, slotRarity } from "../engi
 import { assistHouseRules, resolveTableOptions } from "../engine/table-options.mjs";
 
 const read = (file) => JSON.parse(readFileSync(new URL(`../content/editions/second-printing/${file}`, import.meta.url), "utf8"));
-const firstPrinting = await loadGameData();
-const secondPrinting = createSecondPrintingData(firstPrinting, { cards: read("cards.json").cards, programs: read("effects.json").programs, statuses: read("statuses.json") });
-const fighters = firstPrinting.cards.filter((card) => card.cardType === "Character");
+const base = await loadGameData();
+const secondPrinting = createSecondPrintingData(base, { cards: read("cards.json").cards, programs: read("effects.json").programs, statuses: read("statuses.json") });
+const fighters = secondPrinting.cards.filter((card) => card.cardType === "Character");
 const CARE = { houseRules: ["care-package"] };
-const RULE = firstPrinting.definition.openingPack;
+const RULE = secondPrinting.definition.openingPack;
 const SLOTS = { Attack: "Attack", Defense: "Defense", Armor: "Defense Equipment", Weapon: "Weapon", Consumable: "Consumable" };
 
 const characters = (seed) => [fighters[seed % fighters.length], fighters[(seed * 7 + 3) % fighters.length]];
-const firstGame = (seed, table = {}) => new Game(firstPrinting, { seed, characters: characters(seed), table });
 const secondGame = (seed, table = {}) => new SecondPrintingGame(secondPrinting, { seed, characters: characters(seed), table });
-const PRINTINGS = [["First Printing", firstPrinting, firstGame], ["Second Printing", secondPrinting, secondGame]];
+const PRINTINGS = [["Second Printing", secondPrinting, secondGame]];
 
 const zonesOf = (player) => [...player.deck, ...player.hand];
 const loaned = (player) => zonesOf(player).filter((card) => card.openingPack);
@@ -60,8 +59,8 @@ test("the Care Package is a canonical house rule with an engine variant, off by 
   assert.deepEqual(RULE.seats, [0], "the player alone");
   assert.deepEqual(RULE.slots.map((slot) => [slot.label, slot.subtype]), Object.entries(SLOTS));
   assert.equal(RULE.rarity, "Common");
-  assert.deepEqual(assistHouseRules(firstPrinting.definition), ["care-package"]);
-  assert.deepEqual(resolveTableOptions(firstPrinting.definition, {}).houseRules, []);
+  assert.deepEqual(assistHouseRules(secondPrinting.definition), ["care-package"]);
+  assert.deepEqual(resolveTableOptions(secondPrinting.definition, {}, secondPrinting.edition).houseRules, []);
 });
 
 test("off: no pack, no marked card, and the setup records nothing new", () => {
@@ -72,7 +71,6 @@ test("off: no pack, no marked card, and the setup records nothing new", () => {
     assert.equal(game.players.flatMap(loaned).length, 0, name);
     assert.equal(game.definition.openingPack.enabled, false, name);
   }
-  assert.equal(firstGame(3).data, firstPrinting, "no house rule: the canonical data is played as is");
 });
 
 // ---- The pack ------------------------------------------------------------------------------------
@@ -119,9 +117,7 @@ for (const [name, data, newGame] of PRINTINGS) {
   });
 }
 
-test("the First Printing prints no rarity, so its Market cards count as Common; the Second Printing prints its own", () => {
-  assert.ok(marketCards(firstPrinting).every((card) => card.rarity === undefined));
-  assert.ok(marketCards(firstPrinting).every((card) => rarityOf(card, RULE) === "Common"));
+test("the Second Printing prints its own rarities", () => {
   const rarities = new Set(marketCards(secondPrinting).map((card) => card.rarity));
   assert.ok(rarities.has("Common") && rarities.has("Rare"));
   const rare = marketCards(secondPrinting).find((card) => card.rarity === "Rare");
@@ -146,7 +142,7 @@ test("a type with no Common in the printing takes the lowest rarity that has one
 });
 
 test("a Care Package match is deterministic: the same seed deals the same decks and Market", () => {
-  const a = firstGame(8, CARE), b = firstGame(8, CARE);
+  const a = secondGame(8, CARE), b = secondGame(8, CARE);
   assert.deepEqual(a.players.map((player) => zonesOf(player).map((card) => card.instanceId)), b.players.map((player) => zonesOf(player).map((card) => card.instanceId)));
   assert.deepEqual(a.market.map((card) => card.catalogId), b.market.map((card) => card.catalogId));
   assert.deepEqual(a.setup, b.setup);
@@ -159,15 +155,15 @@ test("with Durability on, a Second Printing pack's Weapon and Armor cost their W
 });
 
 test("a run's shredded cards never take a Care Package copy; a run's added cards join the pack in the deck", () => {
-  const plain = firstGame(17, CARE);
+  const plain = secondGame(17, CARE);
   const packed = plain.setup.openingPacks[0].cards[0].catalogId;
-  const game = applyPosition(firstGame(17, CARE), { seats: [{ remove: [packed], deck: [packed], redeal: true }] });
+  const game = applyPosition(secondGame(17, CARE), { seats: [{ remove: [packed], deck: [packed], redeal: true }] });
   assert.equal(loaned(game.players[0]).length, 5, "the pack card stays: remove takes only the run's own copies");
   assert.equal(zonesOf(game.players[0]).filter((card) => card.catalogId === packed).length, 2);
 });
 
 test("Boss Blitz: the player's seat opens the pack; the Boss opens none", () => {
-  const game = createModeGame(firstPrinting, { seed: 4, mode: "dojo-drama", players: 2, rosters: [[fighters[0].catalogId, fighters[1].catalogId, fighters[2].catalogId]], strategies: ["balanced", "balanced"], table: CARE });
+  const game = createSecondPrintingModeGame(secondPrinting, { seed: 4, mode: "dojo-drama", players: 2, rosters: [[fighters[0].catalogId, fighters[1].catalogId, fighters[2].catalogId]], strategies: ["balanced", "balanced"], table: CARE });
   assert.equal(loaned(game.players[0]).length, 5);
   assert.equal(game.players.slice(1).flatMap(loaned).length, 0);
 });

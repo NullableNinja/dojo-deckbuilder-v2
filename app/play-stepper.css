@@ -62,13 +62,21 @@
   /* The ready bar rides along the bottom of the viewport. */
   .play-ready { position: fixed; left: 50%; bottom: 14px; z-index: 40; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 14px; width: min(1100px, calc(100vw - 32px)); padding: 10px 12px 10px 18px; border: 2px solid var(--pf-ink); border-radius: 8px; color: var(--pf-ink); background: var(--pf-surface-raised); box-shadow: 5px 6px 0 var(--pf-shadow-ink-color), 0 14px 34px rgba(0, 0, 0, .18); transform: translateX(-50%); }
   .play-ready__summary { display: grid; gap: 2px; min-width: 0; margin: 0; }
-  .play-ready__summary span { color: var(--pf-ink-soft); font: 700 10px/1 var(--pf-mono); letter-spacing: .1em; text-transform: uppercase; }
+  .play-ready__summary span { color: var(--pf-ink-soft); font: 700 12px/1 var(--pf-mono); letter-spacing: .06em; text-transform: uppercase; }
   .play-ready__summary b { overflow: hidden; font: 600 15px/1.25 var(--pf-sans); text-overflow: ellipsis; white-space: nowrap; }
   .play-ready__replays { min-height: 44px; }
   .play-ready__go { min-height: 48px; white-space: nowrap; }
   /* The ready bar owns the bottom edge at every width: the Top button steps aside so it never covers Fight. */
   body:has(.play-ready) .back-to-top { display: none; }
 
+  /* Phone landscape (mobile audit mat-6): the ready bar is one slim row (its summary on one line, Fight beside it), so
+     with the top bar and the Thumb Tabs it no longer leaves a 200px window for the ticket. */
+  @media (max-width: 1099px) and (max-height: 500px) and (orientation: landscape) {
+    body .play-ready { padding-block: 4px; gap: 10px; }
+    .play-ready .play-ready__summary { grid-template-columns: auto minmax(0, 1fr); align-items: baseline; column-gap: 8px; }
+    .play-ready .play-ready__summary b { display: block; white-space: nowrap; -webkit-line-clamp: unset; font-size: 14px; }
+    .play-ready .play-ready__go { min-height: 44px; }
+  }
   @media (max-width: 1080px) { .play-modes__formats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 860px) {
     .play-step__head button { grid-template-columns: auto minmax(0, 1fr) auto; }

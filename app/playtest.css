@@ -14,30 +14,6 @@
    ========================================================================== */
 
 /* Learned Combo rack — persistent face-up Combo visibility during Quick Duel. */
-.active-combo-rack {
-  margin: 0 0 14px;
-  border: 1px solid rgba(245,179,34,.34);
-  background: linear-gradient(135deg, rgba(245,179,34,.12), rgba(255,255,255,.035));
-  padding: 12px;
-}
-.active-combo-rack > header { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 9px; }
-.active-combo-rack > header span { color: var(--gold); font-size: 9px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
-.active-combo-rack > header small { color: #aebbb4; font-size: 10px; }
-.active-combo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.active-combo-card { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; width: 100%; border: 1px solid rgba(255,255,255,.13); padding: 10px 11px; text-align: left; color: #eef5f1; background: rgba(8,22,16,.42); cursor: pointer; }
-.active-combo-card > i { grid-row: 1 / span 3; display: grid; width: 32px; height: 32px; place-items: center; border: 1px solid rgba(245,179,34,.5); border-radius: 50%; color: var(--gold); font-style: normal; font-size: 18px; }
-.active-combo-card b { font-size: 12px; }
-.active-combo-card span { color: #b9c8c0; font-size: 10px; line-height: 1.35; }
-.active-combo-card small { color: #d6dfda; font-size: 9px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
-.active-combo-card.is-ready { border-color: rgba(245,179,34,.8); box-shadow: inset 3px 0 0 var(--gold); }
-.active-combo-card.is-ready small { color: #ffd566; }
-.active-combo-card.is-triggered { border-color: rgba(101,195,143,.55); opacity: .82; }
-.active-combo-card.is-triggered small { color: #7ed7a6; }
-.active-combo-card.is-manual small { color: #eaa47e; }
-.combo-digital-note { margin: 11px 0; border-left: 3px solid var(--gold); padding: 9px 12px; color: #45534c; background: rgba(245,179,34,.1); font-size: 11px; line-height: 1.5; }
-:root[data-theme="dark"] .combo-digital-note { color: #d4dfd8; background: rgba(245,179,34,.08); }
-.learned-combos button small.combo-requirement-mini { display: block; margin-top: 3px; white-space: normal; line-height: 1.25; text-align: left; }
-@media (max-width: 900px) { .active-combo-grid { grid-template-columns: 1fr; } }
 
 /* ==========================================================================
    PRODUCTION MAT / BASE COMPONENTS
@@ -508,73 +484,6 @@
 .fighter-ability .fighter-commendation b { color: var(--pf-brass-text); }
 
 /* Equipment is physically clipped to the fighter dossier. */
-.fighter-equipment-tabs {
-  position: absolute;
-  z-index: 5;
-  top: 176px;
-  right: -4px;
-  width: 92px;
-  display: grid;
-  gap: 4px;
-  pointer-events: none;
-}
-
-.fighter-equipment-tabs.is-enemy { right: auto; left: -4px; }
-.fighter-equipment-tabs button { pointer-events: auto; }
-.fighter-loadout-launch,
-.fighter-equipment-tab,
-.fighter-equipment-overflow {
-  min-width: 0;
-  border: 1px solid #877858;
-  border-right: 0;
-  border-radius: 8px 0 0 4px;
-  padding: 5px 6px;
-  color: #233a2f;
-  background: #f7e8c9;
-  box-shadow: -2px 3px 0 rgba(80, 57, 28, .15);
-  text-align: left;
-  cursor: pointer;
-}
-
-.fighter-equipment-tabs.is-enemy .fighter-loadout-launch,
-.fighter-equipment-tabs.is-enemy .fighter-equipment-tab,
-.fighter-equipment-tabs.is-enemy .fighter-equipment-overflow {
-  border-right: 1px solid #877858;
-  border-left: 0;
-  border-radius: 0 8px 4px 0;
-  box-shadow: 2px 3px 0 rgba(80, 57, 28, .15);
-  text-align: right;
-}
-
-.fighter-loadout-launch { display: grid; grid-template-columns: 1fr auto; gap: 1px 4px; color: #fff; background: var(--mat-green); }
-.is-enemy .fighter-loadout-launch { background: var(--mat-red); }
-.fighter-loadout-launch span { font-size: 6px; font-weight: 950; letter-spacing: .09em; text-transform: uppercase; }
-.fighter-loadout-launch b { grid-row: span 2; font-family: var(--display); font-size: 17px; }
-.fighter-loadout-launch small { color: #f7d781; font-size: 5px; }
-.fighter-equipment-tabs > div { display: grid; gap: 3px; }
-.fighter-equipment-tab { display: grid; grid-template-columns: 17px minmax(0, 1fr); gap: 0 4px; }
-.fighter-equipment-tab > span { grid-row: 1 / 3; width: 17px; height: 17px; display: grid; place-items: center; border-radius: 50%; color: #fff; background: var(--mat-green); font-size: 7px; font-weight: 900; }
-.fighter-equipment-tab b { overflow: hidden; font-size: 6px; line-height: 1.1; text-overflow: ellipsis; white-space: nowrap; }
-.fighter-equipment-tab small { color: #567063; font-size: 5px; font-weight: 950; letter-spacing: .05em; }
-.fighter-equipment-tab.is-exhausted { filter: saturate(.45); opacity: .72; transform: rotate(2deg); }
-.fighter-equipment-tab.is-exhausted > span { background: #776c5e; }
-.fighter-equipment-overflow { font-size: 8px; font-weight: 900; }
-
-.fighter-combo-rack {
-  margin: 8px 0 0;
-  border: 1px solid rgba(110, 74, 127, .46);
-  border-left: 6px solid #6c477e;
-  border-radius: 7px 2px 8px 3px;
-  padding: 9px;
-  color: #2f2733;
-  background: #eadcf0;
-}
-
-.fighter-combo-rack > header small { color: #756a79; }
-.fighter-combo-rack .active-combo-grid { grid-template-columns: 1fr; max-height: none; overflow: visible; }
-.fighter-combo-rack .active-combo-card { color: #3e3046; border-color: rgba(75, 52, 86, .25); background: rgba(255, 255, 255, .42); }
-.fighter-combo-rack .active-combo-card span,
-.fighter-combo-rack .active-combo-card small { color: #6d5b74; }
 
 /* Central clash field ------------------------------------------------------ */
 .combat-stage-column {
@@ -909,53 +818,11 @@
 .contextual-coach-slip > span { color: var(--mat-green); font-size: 6px; font-weight: 950; letter-spacing: .1em; text-transform: uppercase; }
 .contextual-coach-slip > b { display: -webkit-box; overflow: hidden; font-size: 8px; line-height: 1.35; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .contextual-coach-slip > small { color: var(--mat-red); font-size: 6px; font-weight: 900; white-space: nowrap; }
-.run-opponent-turn,
 .combat-stage-column > .ai-thinking { position: absolute; z-index: 4; right: 18px; bottom: 14px; }
 
 /* Hand: hybrid digital/physical card objects. */
-.playtest-shell--live .playtest-workspace--hand {
-  min-width: 0;
-  display: block;
-  overflow: visible;
-  margin-top: 8px;
-}
-
-.playtest-shell--live .hand-panel {
-  min-width: 0;
-  display: block;
-  overflow: hidden;
-  border: 1px solid rgba(40, 58, 48, .32);
-  border-top: 7px solid var(--mat-green);
-  border-radius: 9px 3px 10px 4px;
-  padding: 10px 12px 9px;
-  background: linear-gradient(110deg, #fff6df, #e9ddc1);
-  box-shadow: var(--mat-shadow);
-}
-
-.playtest-shell--live .hand-panel > header {
-  min-height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin: 0 0 7px;
-}
-.playtest-shell--live .hand-panel h2 { margin: 2px 0 0; font-size: clamp(18px, 1.7vw, 25px); line-height: 1; }
 .playtest-shell--live .hand-counters { max-width: 54%; display: flex; justify-content: flex-end; gap: 4px; }
 .playtest-shell--live .hand-counters span { padding: 4px 5px; font-size: 6px; }
-
-.playtest-shell--live .play-card-row {
-  min-height: 246px;
-  display: flex;
-  align-items: stretch;
-  justify-content: center;
-  gap: 9px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  padding: 5px 5px 12px;
-  overscroll-behavior-inline: contain;
-  scroll-snap-type: x proximity;
-}
 
 .play-card {
   position: relative;
@@ -1092,133 +959,6 @@
   cursor: pointer;
 }
 
-.discard-choice-notice { margin-bottom: 7px; }
-.equipment-reaction-strip {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  overflow-x: auto;
-  margin-bottom: 7px;
-  border: 1px dashed #9b8353;
-  border-left: 5px solid var(--mat-gold);
-  padding: 6px 8px;
-  background: #f5e8c9;
-}
-.equipment-reaction-strip > span { flex: 0 0 auto; color: #7d6228; font-size: 7px; font-weight: 950; letter-spacing: .09em; text-transform: uppercase; }
-.equipment-reaction-strip button { flex: 0 0 auto; display: grid; gap: 1px; border: 1px solid #aa9873; padding: 5px 7px; color: #30443a; background: #fff8e8; text-align: left; cursor: pointer; }
-.equipment-reaction-strip button b { font-size: 8px; }
-.equipment-reaction-strip button small { color: #657168; font-size: 6px; }
-.equipment-reaction-strip button:disabled { opacity: .4; }
-
-.hand-context-strip {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  margin-top: 6px;
-  border: 1px dashed #a48b55;
-  padding: 6px;
-  background: #f3e4c3;
-}
-.hand-context-strip > span { color: #775d28; font-size: 7px; font-weight: 950; letter-spacing: .08em; text-transform: uppercase; }
-
-.playtest-action-dock {
-  position: sticky;
-  z-index: 80;
-  right: auto;
-  bottom: 48px;
-  left: auto;
-  width: min(720px, calc(100% - 28px));
-  min-height: 62px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  margin: 12px auto 0;
-  border: 1px solid rgba(255, 255, 255, .2);
-  border-radius: 15px 5px 16px 7px;
-  padding: 9px 10px 9px 16px;
-  color: #fff;
-  background: rgba(22, 57, 44, .96);
-  box-shadow: 5px 6px 0 var(--mat-gold), 0 16px 34px rgba(28, 17, 9, .3);
-  backdrop-filter: blur(10px);
-  transform: none;
-}
-.playtest-action-dock.dock-defense-window,
-.playtest-action-dock.dock-reversal-window { background: rgba(119, 43, 31, .97); }
-.playtest-action-dock > div:first-child { min-width: 0; display: grid; gap: 2px; }
-.playtest-action-dock > div:first-child > span { color: #f8d472; font-size: 6px; font-weight: 950; letter-spacing: .13em; }
-.playtest-action-dock > div:first-child > b { overflow: hidden; font-family: var(--display); font-size: 17px; text-overflow: ellipsis; white-space: nowrap; }
-.playtest-action-dock > button,
-.playtest-action-dock .dock-action-group > button {
-  min-height: 42px;
-  border: 0;
-  border-radius: 9px 3px 10px 4px;
-  padding: 0 14px;
-  color: #fff;
-  background: var(--mat-red);
-  box-shadow: 2px 3px 0 var(--mat-gold);
-  font-size: 9px;
-  font-weight: 950;
-  cursor: pointer;
-}
-.playtest-action-dock .dock-action-group { display: flex; align-items: stretch; gap: 6px; }
-.playtest-action-dock .dock-action-group > .dock-secondary { border: 1px solid rgba(255, 255, 255, .28); color: #fff; background: transparent; box-shadow: none; }
-
-.playtest-utility-dock {
-  position: sticky;
-  z-index: 75;
-  right: auto;
-  bottom: 0;
-  left: auto;
-  width: 100%;
-  min-height: 41px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-top: 12px;
-  border: 1px solid rgba(255, 255, 255, .13);
-  border-radius: 9px 3px 0 0;
-  padding: 5px 8px;
-  color: #e9f2ec;
-  background: rgba(25, 34, 29, .97);
-  box-shadow: 0 -7px 22px rgba(29, 18, 10, .2);
-  backdrop-filter: blur(12px);
-}
-.playtest-utility-group { min-width: 0; display: flex; align-items: center; gap: 5px; }
-.playtest-utility-group--nav { justify-content: flex-end; }
-.playtest-utility-dock button {
-  min-height: 28px;
-  border: 1px solid rgba(255, 255, 255, .16);
-  border-radius: 6px 2px 7px 3px;
-  padding: 0 8px;
-  color: inherit;
-  background: rgba(255, 255, 255, .04);
-  font-size: 7px;
-  font-weight: 900;
-  cursor: pointer;
-}
-.playtest-utility-dock button:hover { border-color: var(--mat-gold); background: rgba(214, 165, 40, .12); }
-.playtest-utility-dock .utility-coach { border-color: rgba(214, 165, 40, .58); color: #ffe18a; }
-.playtest-utility-dock button b { margin-left: 3px; color: #f4ca60; }
-.playtest-utility-dock .rules-sync { margin-right: 4px; white-space: nowrap; font-size: 6px; }
-.utility-motion {
-  min-height: 28px;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  border: 1px solid rgba(255, 255, 255, .16);
-  border-radius: 6px 2px 7px 3px;
-  padding: 0 4px 0 7px;
-  color: #c9d5cd;
-  font-size: 6px;
-  font-weight: 900;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-}
-.utility-motion select { border: 0; padding: 3px; color: #fff; background: #30443a; font-size: 7px; }
-
 /* Ascend, inspector, coach, and explicit-choice paperwork. */
 .ascend-guide {
   display: grid;
@@ -1229,9 +969,6 @@
   color: #edf4ef;
   background: var(--mat-green-deep);
 }
-.ascend-guide-kicker { display: flex; flex-direction: column; justify-content: center; border-left: 4px solid var(--mat-gold); padding: 7px 10px; background: rgba(214, 165, 40, .08); }
-.ascend-guide-kicker span { font-size: 7px; font-weight: 950; letter-spacing: .11em; text-transform: uppercase; opacity: .75; }
-.ascend-guide-kicker b { margin-top: 3px; font-size: 10px; }
 .ascend-guide ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin: 0; padding: 0; list-style: none; }
 .ascend-guide li { position: relative; min-width: 0; display: grid; grid-template-columns: 26px minmax(0, 1fr); align-items: center; gap: 6px; border: 1px solid rgba(255, 255, 255, .12); padding: 6px; opacity: .53; }
 .ascend-guide li::after { content: "→"; position: absolute; z-index: 2; right: -7px; opacity: .45; }
@@ -1245,15 +982,10 @@
 .ascend-guide li.is-current > b { border-color: var(--mat-gold); color: #f9d970; }
 .ascend-guide li.is-complete { opacity: .83; }
 .ascend-guide li.is-complete > b { border-color: #75c38d; }
-
-.ascend-step-coach { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 9px; margin-bottom: 10px; border: 1px dashed #b99e63; padding: 8px 10px; background: rgba(214, 165, 40, .08); }
-.ascend-step-coach b { padding: 4px 6px; color: #1c231e; background: var(--mat-gold); font-size: 8px; letter-spacing: .1em; }
-.ascend-step-coach span { font-size: 10px; line-height: 1.4; }
 .ascend-guide-actions { flex: 1; display: flex; align-items: end; justify-content: flex-end; gap: 8px; }
 .ascend-guide-actions > div { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
 .ascend-guide-actions small { font-size: 8px; opacity: .7; }
 
-.coach-dialog,
 .effect-choice-dialog {
   position: relative;
   width: min(660px, calc(100vw - 34px));
@@ -1267,13 +999,7 @@
   background: #fff6df;
   box-shadow: 0 30px 80px rgba(0, 0, 0, .43);
 }
-.coach-dialog h2,
 .effect-choice-dialog h2 { margin: 4px 0 16px; font-family: var(--display); font-size: clamp(31px, 4vw, 47px); line-height: 1; }
-.coach-dialog .turn-coach { border: 1px solid rgba(36, 88, 74, .25); border-left: 7px solid var(--mat-green); padding: 17px; background: rgba(36, 88, 74, .08); }
-.coach-dialog .turn-coach > span { color: var(--mat-green); font-size: 7px; font-weight: 950; letter-spacing: .11em; text-transform: uppercase; }
-.coach-dialog .turn-coach p { margin: 7px 0 0; font-size: 14px; line-height: 1.6; }
-.coach-dialog-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 17px; }
-.coach-dialog > small { display: block; margin-top: 13px; opacity: .66; }
 
 .effect-choice-backdrop { z-index: 132; }
 .effect-choice-dialog > p { margin: 0 0 15px; line-height: 1.55; }
@@ -1286,10 +1012,6 @@
 .effect-choice-dialog footer { display: flex; justify-content: flex-end; margin-top: 14px; }
 
 .fight-log-dialog { overflow: auto; }
-.fight-log-groups { max-height: min(55dvh, 520px); display: grid; gap: 12px; overflow: auto; padding-right: 4px; }
-.fight-log-groups > section { border-left: 5px solid var(--mat-green); padding-left: 9px; }
-.fight-log-groups h3 { margin: 0 0 6px; color: var(--mat-green); font-family: var(--display); font-size: 15px; }
-.fight-log-dialog .fight-log-groups ol { max-height: none; overflow: visible; }
 
 /* End-of-duel certificate of the legacy live mat (app/playtest.tsx). The engine mat's result is app/match-result.tsx.
    Mat tokens only, so the light and dark mats both follow, and the scrim is the dimmed canvas, never a green tint. */
@@ -1305,35 +1027,10 @@
   background: color-mix(in srgb, var(--pf-canvas) 70%, transparent);
   backdrop-filter: blur(7px);
 }
-.victory-certificate {
-  position: relative;
-  width: min(1120px, 100%);
-  border: 1px solid var(--mat-line-strong);
-  border-top: 10px solid var(--mat-gold);
-  padding: clamp(24px, 4vw, 48px);
-  color: var(--mat-ink);
-  background: repeating-linear-gradient(0deg, transparent 0 31px, color-mix(in srgb, var(--mat-ink) 6%, transparent) 31px 32px), var(--mat-raised);
-  box-shadow: var(--pf-shadow-lifted);
-}
-.victory-stamp { position: absolute; top: 28px; right: 28px; width: 105px; height: 105px; display: grid; place-items: center; border: 5px double var(--mat-red); border-radius: 50%; color: var(--mat-red); text-align: center; transform: rotate(8deg); }
-.victory-stamp span { font-size: 12px; font-weight: 950; letter-spacing: .15em; }
-.victory-stamp b { font-family: var(--display); font-size: 16px; }
-.victory-fighter { display: grid; grid-template-columns: minmax(190px, 270px) minmax(0, 1fr); gap: clamp(20px, 4vw, 52px); align-items: center; padding-right: 105px; }
 /* The winner's character card (app/character-card.tsx) sizes the frame; its stamp says Official winner or problem. */
-.victory-art-frame { position: relative; padding: 12px; border: 1px solid var(--mat-line-strong); background: radial-gradient(circle at 50% 48%, color-mix(in srgb, var(--mat-raised) 90%, transparent) 0 35%, transparent 36%), var(--mat-dim); }
-.victory-art-frame > .pf-face { width: min(100%, 260px); margin: 0 auto; }
-.victory-copy h2 { margin: 5px 0 11px; color: var(--mat-ink); font-family: var(--display); font-size: clamp(37px, 4.5vw, 65px); line-height: .96; }
-.victory-copy p { margin: 0 0 17px; color: var(--mat-ink-soft); font-size: 13px; line-height: 1.6; }
-.victory-copy > strong { display: inline-block; border-bottom: 3px solid var(--mat-red); padding-bottom: 4px; color: var(--mat-red); font-size: 12px; letter-spacing: .13em; }
-.victory-certificate-footer { display: flex; align-items: end; justify-content: space-between; gap: 20px; border-top: 1px dashed var(--mat-line); padding-top: 15px; }
-.victory-signature { display: grid; gap: 2px; transform: rotate(-1deg); }
-.victory-signature span { color: var(--mat-ink-soft); font-size: 12px; font-weight: 900; letter-spacing: .13em; text-transform: uppercase; }
-.victory-signature b { color: var(--mat-ink); font-family: cursive; font-size: 18px; }
-.victory-signature small { color: var(--mat-ink-soft); font-size: 12px; }
 /* Phones: the certificate uses the width, and its actions stay under the thumb (mobile audit mat-9). */
 @media (max-width: 430px) {
   .playtest-shell--live .match-result { padding: 8px; place-items: start center; }
-  .playtest-shell--live .victory-certificate-footer { position: sticky; bottom: 0; z-index: 2; margin: 0 -17px -22px; padding: 12px 17px; background: var(--mat-raised); }
 }
 /* Dark mode preserves the paper hierarchy without turning the mat neon. */
 :root[data-theme="dark"] .site-frame:has(.playtest-shell--live) {
@@ -1345,8 +1042,7 @@
 
 :root[data-theme="dark"] .living-fighter-card,
 :root[data-theme="dark"] .living-fighter-card.is-enemy,
-:root[data-theme="dark"] .playtest-shell--live .combat-stage,
-:root[data-theme="dark"] .playtest-shell--live .hand-panel {
+:root[data-theme="dark"] .playtest-shell--live .combat-stage {
   color: #ecf2ee;
   border-color: #50665a;
   background-color: #203128;
@@ -1354,8 +1050,7 @@
 }
 
 :root[data-theme="dark"] .fighter-dossier-name,
-:root[data-theme="dark"] .fighter-stats--combat,
-:root[data-theme="dark"] .hand-panel h2 { color: #edf4ef; }
+:root[data-theme="dark"] .fighter-stats--combat { color: #edf4ef; }
 :root[data-theme="dark"] .fighter-card-illustration { border-color: #53695d; background: radial-gradient(circle at 50% 58%, rgba(255, 255, 255, .07) 0 34%, transparent 35%), linear-gradient(155deg, rgba(57, 122, 88, .18), rgba(214, 165, 40, .12)); }
 :root[data-theme="dark"] .fighter-stats--combat > b,
 :root[data-theme="dark"] .fighter-xp-meter,
@@ -1364,9 +1059,7 @@
 :root[data-theme="dark"] .clash-card-slot > button,
 :root[data-theme="dark"] .clash-card-empty,
 :root[data-theme="dark"] .playtest-shell--live .impact-readout,
-:root[data-theme="dark"] .contextual-coach-slip,
-:root[data-theme="dark"] .equipment-reaction-strip,
-:root[data-theme="dark"] .hand-context-strip {
+:root[data-theme="dark"] .contextual-coach-slip {
   color: #e4ede7;
   border-color: #53695c;
   background: #293d31;
@@ -1382,11 +1075,6 @@
 :root[data-theme="dark"] .impact-readout > small { color: #b9cac0; }
 
 :root[data-theme="dark"] .fighter-ability { background: rgba(255, 255, 255, .035); }
-:root[data-theme="dark"] .fighter-equipment-tab { color: #e5ede8; border-color: #647365; background: #31463a; }
-:root[data-theme="dark"] .fighter-combo-rack { color: #eadff0; border-color: #806291; background: #342d3a; }
-:root[data-theme="dark"] .fighter-combo-rack .active-combo-card { color: #eadff0; border-color: #685974; background: rgba(7, 13, 9, .28); }
-:root[data-theme="dark"] .fighter-combo-rack .active-combo-card span,
-:root[data-theme="dark"] .fighter-combo-rack .active-combo-card small { color: #cbbcd1; }
 :root[data-theme="dark"] .clash-field { border-color: #52685b; background: linear-gradient(90deg, rgba(50, 110, 78, .12), transparent 33% 67%, rgba(191, 63, 46, .12)), rgba(8, 19, 13, .24); }
 :root[data-theme="dark"] .combat-zone-board span { color: #c7d4cc; border-color: #53695c; background: #293d31; }
 :root[data-theme="dark"] .combat-zone-board .is-hot { color: #ffad9c; border-color: #d16d59; background: #53372f; }
@@ -1399,9 +1087,7 @@
 :root[data-theme="dark"] .play-card-meta em,
 :root[data-theme="dark"] .play-card-meta small { color: #b8c9be; }
 :root[data-theme="dark"] .play-card-meta { color: #e5eee8; border-color: #52665a; background: #304438; }
-:root[data-theme="dark"] .coach-dialog,
 :root[data-theme="dark"] .effect-choice-dialog { color: #e8f0ea; border-color: #52685b; background: #203128; }
-:root[data-theme="dark"] .coach-dialog .turn-coach,
 :root[data-theme="dark"] .effect-choice-options > button { color: #e8f0ea; border-color: #53695c; background: #293d31; }
 
 /* The center stays fixed-size while complete fighter rails own their scroll (narrow desktops; tablets: app/tablet-mat.css). */
@@ -1411,21 +1097,16 @@
   .living-fighter-card { padding: 9px; }
   .living-fighter-card:not(.is-enemy) { grid-template-rows: auto auto 205px auto auto auto minmax(54px, auto); }
   .fighter-dossier-name { font-size: 20px; }
-  .fighter-equipment-tabs { width: 80px; }
   .clash-field { grid-template-columns: minmax(0, 1fr) 68px minmax(0, 1fr); gap: 5px; padding: 7px; }
   .clash-seal { width: 64px; height: 64px; }
   .clash-card-slot > button,
   .clash-card-empty { grid-template-columns: 55px minmax(0, 1fr); gap: 5px; padding: 4px; }
   .clash-card-slot--ai > button { grid-template-columns: minmax(0, 1fr) 55px; }
   .clash-card-art { width: 55px; height: 82px; }
-  .acquisition-rail { grid-template-columns: 112px minmax(0, 1fr) 185px; gap: 6px; }
 }
 
 @media (min-width: 761px) and (max-width: 999px) {
   .playtest-shell--live .hand-counters { display: none; }
-  .playtest-utility-dock { align-items: stretch; flex-direction: column; }
-  .playtest-utility-group,
-  .playtest-utility-group--nav { justify-content: center; flex-wrap: wrap; }
 }
 
 @media (max-width: 900px) {
@@ -1738,317 +1419,29 @@
    space. */
 
 @media (min-width: 761px) {
-  .playtest-shell--live .play-card-row {
-    --ddb-hand-card-width: 174px;
-    --ddb-hand-card-height: 338px;
-    --ddb-hand-art-height: 198px;
-    --ddb-hand-info-height: 90px;
-
-    width: 100%;
-    min-height: var(--ddb-hand-card-height) !important;
-    height: auto !important;
-    display: flex !important;
-    align-items: flex-start !important;
-    justify-content: center;
-    gap: 9px;
-    overflow-x: auto;
-    overflow-y: visible;
-    padding: 5px 5px 10px;
-    overscroll-behavior-inline: contain;
-    scroll-snap-type: x proximity;
-  }
 
   /* One physical silhouette for every card. */
-  .playtest-shell.playtest-shell--live .play-card-row .play-card {
-    flex: 0 0 var(--ddb-hand-card-width) !important;
-    width: var(--ddb-hand-card-width) !important;
-    min-width: var(--ddb-hand-card-width) !important;
-    max-width: var(--ddb-hand-card-width) !important;
-    height: var(--ddb-hand-card-height) !important;
-    min-height: var(--ddb-hand-card-height) !important;
-    max-height: var(--ddb-hand-card-height) !important;
-    overflow: visible;
-    margin: 0;
-    scroll-snap-align: center;
-  }
-
-  .playtest-shell.playtest-shell--live .play-card-row .play-card-main {
-    width: 100%;
-    height: 100% !important;
-    min-height: 100% !important;
-    max-height: 100% !important;
-    display: grid !important;
-    grid-template-rows: var(--ddb-hand-art-height) 18px var(--ddb-hand-info-height) 32px !important;
-    align-content: stretch !important;
-    overflow: hidden;
-  }
 
   /* ----------------------------------------------------------------------
      ART REGION
      A completed asset is a complete card image, not banner artwork. Keep the
      entire image visible inside the standardized art region. */
-  .playtest-shell.playtest-shell--live .play-card-row .play-card-art-window {
-    width: 100%;
-    height: var(--ddb-hand-art-height) !important;
-    min-height: var(--ddb-hand-art-height) !important;
-    max-height: var(--ddb-hand-art-height) !important;
-    display: grid !important;
-    place-items: center;
-    overflow: hidden;
-    padding: 4px;
-    background: linear-gradient(155deg, #e6d3ae, #f6ead1);
-  }
-
-  .playtest-shell.playtest-shell--live .play-card-row .play-card-art-window > img {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: contain !important;
-    object-position: center !important;
-  }
 
   /* Unfinished art still consumes the same art rectangle. Rather than leaving
      it blank, let the native Paper-Fu card face use the whole region. */
-  .playtest-shell.playtest-shell--live .play-card-row .play-card-art-window > .native-card-art {
-    position: relative !important;
-    inset: auto !important;
-    width: 100% !important;
-    height: 100% !important;
-    min-height: 100% !important;
-    max-height: 100% !important;
-    display: grid !important;
-    grid-template-rows: auto minmax(50px, 1fr) auto auto !important;
-    align-content: stretch;
-    gap: 5px;
-    overflow: hidden;
-    padding: 8px;
-  }
-
-  .playtest-shell.playtest-shell--live .play-card-row .play-card-art-window > .native-card-art > b {
-    display: grid !important;
-    place-items: center;
-    font-size: 50px;
-    line-height: 1;
-  }
-
-  .playtest-shell.playtest-shell--live .play-card-row .play-card-art-window > .native-card-art > strong {
-    display: block !important;
-    overflow: hidden;
-    font-size: 12px;
-    line-height: 1;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .playtest-shell.playtest-shell--live .play-card-row .play-card-art-window > .native-card-art > small {
-    display: -webkit-box !important;
-    overflow: hidden;
-    font-size: 7px;
-    line-height: 1.2;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-  }
-
-  .playtest-shell.playtest-shell--live .play-card-row .play-card-art-window > .native-card-art > em {
-    display: none !important;
-  }
-
-  .playtest-shell.playtest-shell--live .play-card-row .play-card-kind {
-    position: relative;
-    z-index: 2;
-    align-self: start;
-    margin: -8px 7px 0;
-    padding: 3px 7px;
-    font-size: 7px;
-    line-height: 1;
-  }
 
   /* ----------------------------------------------------------------------
      CANONICAL INFORMATION REGION
      This region is also fixed. Long copy clamps instead of changing the card
      size, while Inspect remains the route to the complete text. */
-  .playtest-shell.playtest-shell--live .play-card-row .play-card-fallback {
-    position: relative !important;
-    inset: auto !important;
-    min-width: 0;
-    width: 100%;
-    height: var(--ddb-hand-info-height) !important;
-    min-height: var(--ddb-hand-info-height) !important;
-    max-height: var(--ddb-hand-info-height) !important;
-    display: grid !important;
-    grid-template-rows: auto minmax(0, 1fr) auto !important;
-    align-content: stretch !important;
-    gap: 4px;
-    overflow: hidden !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    padding: 7px 8px 6px;
-    background: transparent !important;
-  }
-
-  .playtest-shell.playtest-shell--live .play-card-row .play-card-fallback b {
-    display: block !important;
-    overflow: hidden;
-    visibility: visible !important;
-    opacity: 1 !important;
-    font-size: 14px;
-    line-height: 1.05;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .playtest-shell.playtest-shell--live .play-card-row .play-card-fallback small {
-    display: -webkit-box !important;
-    overflow: hidden;
-    visibility: visible !important;
-    opacity: 1 !important;
-    min-height: 0 !important;
-    font-size: 8px;
-    line-height: 1.28;
-    letter-spacing: 0;
-    text-transform: none;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 4;
-  }
-
-  .playtest-shell.playtest-shell--live .play-card-row .play-card-fallback em {
-    display: block !important;
-    overflow: hidden;
-    visibility: visible !important;
-    opacity: 1 !important;
-    font-size: 5.5px;
-    font-style: normal;
-    font-weight: 900;
-    letter-spacing: .07em;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .playtest-shell.playtest-shell--live .play-card-row .play-card-meta {
-    width: 100%;
-    height: 32px !important;
-    min-height: 32px !important;
-    max-height: 32px !important;
-    display: grid !important;
-    grid-template-columns: auto auto minmax(0, 1fr);
-    align-items: center;
-    gap: 5px;
-    padding: 5px 7px;
-  }
-
-  .playtest-shell.playtest-shell--live .play-card-row .play-card-meta b,
-  .playtest-shell.playtest-shell--live .play-card-row .play-card-meta strong {
-    font-size: 9px;
-  }
-
-  .playtest-shell.playtest-shell--live .play-card-row .play-card-meta small {
-    font-size: 5px;
-  }
-
-  .playtest-shell.playtest-shell--live .play-card-row .play-card-meta em {
-    font-size: 6px;
-  }
-
-  .playtest-shell.playtest-shell--live .play-card-row .play-card-inspect {
-    width: auto;
-    height: auto;
-    padding: 4px 6px;
-    font-size: 5px;
-  }
 
   /* The dimensions remain fixed within each responsive tier. */
-  @media (max-width: 1320px) {
-    .playtest-shell--live .play-card-row {
-      --ddb-hand-card-width: 164px;
-      --ddb-hand-card-height: 326px;
-      --ddb-hand-art-height: 188px;
-      --ddb-hand-info-height: 88px;
-    }
-  }
-
-  @media (max-width: 1050px) {
-    .playtest-shell--live .play-card-row {
-      --ddb-hand-card-width: 156px;
-      --ddb-hand-card-height: 314px;
-      --ddb-hand-art-height: 178px;
-      --ddb-hand-info-height: 86px;
-    }
-  }
 }
 
 /* Dark mode keeps the information readable without introducing a fake empty
    panel beneath it. */
-:root[data-theme="dark"] .playtest-shell--live .play-card-row .play-card-fallback {
-  background: transparent !important;
-}
-
-:root[data-theme="dark"] .playtest-shell--live .play-card-row .play-card-fallback b {
-  color: #eef5f0;
-}
-
-:root[data-theme="dark"] .playtest-shell--live .play-card-row .play-card-fallback small {
-  color: #c4d2c9;
-}
-
-:root[data-theme="dark"] .playtest-shell--live .play-card-row .play-card-fallback em {
-  color: #9fb1a6;
-}
 
 /* Mobile keeps a single fixed card size and scrolls the rack horizontally. */
-@media (max-width: 760px) {
-  .playtest-shell--live .play-card-row {
-    align-items: flex-start !important;
-  }
-
-  .playtest-shell--live .play-card-row .play-card {
-    flex: 0 0 150px !important;
-    width: 150px !important;
-    min-width: 150px !important;
-    max-width: 150px !important;
-    height: 296px !important;
-    min-height: 296px !important;
-    max-height: 296px !important;
-  }
-
-  .playtest-shell--live .play-card-row .play-card-main {
-    width: 100%;
-    height: 100% !important;
-    min-height: 100% !important;
-    max-height: 100% !important;
-    display: grid !important;
-    grid-template-rows: 164px 18px 82px 32px !important;
-    align-content: stretch !important;
-  }
-
-  .playtest-shell--live .play-card-row .play-card-art-window {
-    height: 164px !important;
-    min-height: 164px !important;
-    max-height: 164px !important;
-  }
-
-  .playtest-shell--live .play-card-row .play-card-art-window > img {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: contain !important;
-    object-position: center !important;
-  }
-
-  .playtest-shell--live .play-card-row .play-card-fallback {
-    height: 82px !important;
-    min-height: 82px !important;
-    max-height: 82px !important;
-    display: grid !important;
-    grid-template-rows: auto minmax(0, 1fr) auto !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    background: transparent !important;
-  }
-
-  .playtest-shell--live .play-card-row .play-card-meta {
-    height: 32px !important;
-    min-height: 32px !important;
-    max-height: 32px !important;
-  }
-}
 
 /* ==========================================================================
    MARKET CARD PRESENTATION
@@ -2379,25 +1772,6 @@
 .playtest-shell--live .fighter-column,
 .playtest-shell--live .combat-stage-column { min-width: 0; min-height: 0; height: 100%; overflow: hidden; margin: 0; padding: 0; }
 
-.playtest-shell--live .playtest-active-variants {
-  position: absolute;
-  z-index: var(--layer-floating);
-  top: 8px;
-  left: 50%;
-  width: max-content;
-  max-width: min(560px, 72%);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 5px;
-  margin: 0;
-  pointer-events: none;
-  transform: translateX(-50%);
-}
-.playtest-shell--live .playtest-active-variants > * { max-width: 100%; }
-
-.playtest-shell--live .fighter-combo-rack { display: none; }
-
 .playtest-shell--live .fighter-panel.living-fighter-card,
 .playtest-shell--live .fighter-panel.living-fighter-card.is-enemy,
 .playtest-shell--live .fighter-column:has(.fighter-combo-rack) .fighter-panel.living-fighter-card {
@@ -2441,8 +1815,6 @@
 .playtest-shell--live .fighter-combo-launch { grid-area: xp; z-index: var(--layer-card); width: 35%; min-width: 0; height: 42px; min-height: 42px; align-self: stretch; justify-self: end; overflow: hidden; }
 .playtest-shell--live .fighter-ability,
 .playtest-shell--live .fighter-panel.is-enemy .fighter-ability { grid-area: ability; min-width: 0; min-height: 0; max-height: 100%; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
-.playtest-shell--live .fighter-equipment-tabs,
-.playtest-shell--live .fighter-equipment-tabs.is-enemy { top: clamp(94px, 17%, 132px); }
 
 .playtest-shell--live .playtest-combat-desk.combat-stage { width: 100%; min-width: 0; height: 100%; min-height: 0; display: grid; grid-template-rows: auto minmax(138px, 1fr) 34px 76px minmax(68px, auto) auto; row-gap: 7px; overflow: hidden; }
 .playtest-shell--live .combat-stage-heading { min-width: 0; }
@@ -2465,21 +1837,7 @@
 .playtest-shell--live .live-mat-play--stage .mat-lane-cards { display: flex; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; overscroll-behavior-inline: contain; }
 .playtest-shell--live .impact-readout { min-width: 0; min-height: 68px; overflow: auto; overscroll-behavior: contain; }
 .playtest-shell--live .contextual-coach-slip { display: none; }
-
-.playtest-shell--live > .playtest-workspace--hand { grid-area: hand; position: relative; z-index: var(--layer-card); min-width: 0; width: 100%; margin: 0; }
-.playtest-shell--live .hand-panel { min-width: 0; width: 100%; display: grid; grid-template-rows: auto minmax(0, auto) auto; gap: 7px; overflow: visible; }
-.playtest-shell--live .hand-panel > header { min-width: 0; display: grid; grid-template-columns: minmax(150px, auto) minmax(0, 1fr); align-items: center; gap: 10px; }
 .playtest-shell--live .hand-counters { display: none; }
-.playtest-shell--live .hand-panel > header > .playtest-action-dock { position: relative; inset: auto; z-index: auto; grid-column: 2; min-width: 0; width: auto; max-width: none; justify-self: stretch; margin: 0; transform: none; }
-.playtest-shell--live .play-card-row { min-width: 0; width: 100%; display: flex; flex-wrap: nowrap; align-items: flex-start; justify-content: flex-start; gap: 9px; overflow-x: auto; overflow-y: visible; overscroll-behavior-inline: contain; scroll-snap-type: x proximity; scrollbar-width: thin; padding: 7px 5px 12px; }
-.playtest-shell--live .play-card-row .play-card { position: relative; flex-shrink: 0; margin: 0; scroll-snap-align: center; }
-.playtest-shell--live .play-card-row .play-card-main { transform-origin: center bottom; transition: transform 130ms ease, filter 130ms ease; }
-@media (hover: hover) and (pointer: fine) {
-  .playtest-shell--live .play-card-row .play-card:hover .play-card-main,
-  .playtest-shell--live .play-card-row .play-card:focus-within .play-card-main { position: relative; z-index: var(--layer-floating); transform: translateY(-4px) scale(1.015); }
-}
-
-.playtest-shell--live > .playtest-utility-dock { grid-area: utility; position: sticky; z-index: var(--layer-chrome); bottom: 0; min-width: 0; width: 100%; min-height: 44px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; margin: 0; overflow: visible; backdrop-filter: blur(10px); }
 
 body:has(.playtest-shell--live .ascend-desk-backdrop),
 body:has(.playtest-shell--live .playtest-inspector-backdrop),
@@ -2501,34 +1859,16 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 .playtest-shell--live > .match-result,
 .playtest-shell--live .match-result { z-index: var(--layer-critical); overflow: auto; overscroll-behavior: contain; }
 
-@media (min-width: 1200px) {
-  .playtest-shell--live .ascend-featured-combo { grid-area: combo; position: sticky; top: 0; min-width: 0; align-self: start; }
-}
-
 @media (min-width: 1440px) {
   .playtest-shell.playtest-shell--live { --playtest-side-min: 260px; --playtest-center-min: 520px; --playtest-arena-height: clamp(540px, 60dvh, 660px); }
 }
 @media (min-width: 1024px) and (max-width: 1439px) {
   .playtest-shell.playtest-shell--live { --playtest-side-min: 220px; --playtest-center-min: 420px; --playtest-arena-height: clamp(500px, 57dvh, 600px); }
 }
-@media (min-width: 761px) and (max-width: 1023px) {
-  .playtest-shell--live .playtest-active-variants { width: min(520px, calc(100vw - 48px)); }
-  .playtest-shell--live .hand-panel > header { grid-template-columns: minmax(0, 1fr); }
-  .playtest-shell--live .hand-panel > header > .playtest-action-dock { grid-column: 1; }
-}
 @media (max-width: 760px) {
   .playtest-shell.playtest-shell--live { display: block; width: calc(100% - 16px); min-height: 0; overflow: visible; }
-  .playtest-shell--live .playtest-active-variants { top: 6px; left: 50%; width: calc(100% - 24px); max-width: calc(100% - 24px); }
-  .playtest-shell--live > .playtest-utility-dock { position: relative; bottom: auto; }
 }
-:root[data-theme="dark"] .playtest-shell--live > .playtest-utility-dock { background: rgba(17, 42, 32, .96); }
-:root[data-theme="light"] .playtest-shell--live > .playtest-utility-dock { background: rgba(247, 237, 211, .96); }
 .playtest-shell--live :where(button, [role="button"], a):focus-visible { outline: 3px solid var(--mat-gold, #d6a528); outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) {
-  .playtest-shell--live .play-card-row .play-card-main { transition: none; }
-  .playtest-shell--live .play-card-row .play-card:hover .play-card-main,
-  .playtest-shell--live .play-card-row .play-card:focus-within .play-card-main { transform: none; }
-}
 
 /* Live HUD and fighter presentation ---------------------------------------- */
 .playtest-shell.playtest-shell--live > .playtest-topbar.battle-versus-hud {
@@ -2595,13 +1935,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 .playtest-shell--live .fighter-status-tray,
 .playtest-shell--live .fighter-panel.is-enemy .fighter-status-tray { position: static; grid-area: status; width: 100%; max-width: 100%; height: 28px; min-height: 28px; align-self: stretch; justify-self: stretch; justify-content: flex-start; align-items: center; flex-wrap: nowrap; gap: 4px; overflow-x: auto; overflow-y: hidden; }
 .playtest-shell--live .fighter-status-tray span { flex: 0 0 auto; padding: 4px 7px; font-size: 7px; line-height: 1; }
-.playtest-shell--live .fighter-equipment-tabs,
-.playtest-shell--live .fighter-equipment-tabs.is-enemy { position: relative; z-index: var(--layer-card); inset: auto; grid-area: tools; width: 100%; min-width: 0; height: 40px; min-height: 40px; align-self: end; justify-self: stretch; overflow: hidden; margin: 0; pointer-events: auto; }
-.playtest-shell--live .fighter-equipment-tabs > div,
-.playtest-shell--live .fighter-equipment-tabs:hover > div,
-.playtest-shell--live .fighter-equipment-tabs:focus-within > div { display: none; }
-.playtest-shell--live .fighter-loadout-launch,
-.playtest-shell--live .fighter-equipment-tabs.is-enemy .fighter-loadout-launch { width: 100%; max-width: 100%; height: 40px; min-height: 40px; box-sizing: border-box; border: 1px solid #877858; border-radius: 6px 2px 7px 3px; padding: 4px 7px; box-shadow: none; }
 .playtest-shell--live .fighter-card-illustration > span:last-child,
 .playtest-shell--live .play-card-inspect { border: 1px solid #8e7b57; border-radius: 5px 2px 6px 3px; padding: 4px 7px; color: #26352d; background: #f2dfb8; box-shadow: 2px 2px 0 rgba(71, 50, 25, .24); font-size: 7px; font-weight: 950; letter-spacing: .06em; line-height: 1; text-transform: uppercase; }
 .playtest-shell--live .fighter-card-illustration > span:last-child { right: 7px; bottom: 7px; }
@@ -2615,14 +1948,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 }
 
 /* Hand final presentation -------------------------------------------------- */
-.playtest-shell--live .hand-panel > header { min-height: 64px; grid-template-columns: minmax(220px, 1fr) minmax(320px, .9fr); align-items: center; gap: 10px 14px; }
-.playtest-shell--live .hand-panel > header > .playtest-action-dock { grid-column: 2; position: relative; inset: auto; width: min(560px, 100%); min-width: 0; max-width: 560px; min-height: 50px; height: auto; justify-self: end; display: flex; align-items: center; justify-content: space-between; gap: 7px 10px; overflow: visible; margin: 0; border: 1px solid rgba(239, 220, 166, .34); border-left: 6px solid #dba92e; border-radius: 11px 4px 12px 5px; padding: 5px 7px 5px 10px; color: #f6f3e6; background: #102f25; box-shadow: 3px 4px 0 rgba(214, 165, 40, .48); transform: none; }
-.playtest-shell--live .hand-panel > header > .playtest-action-dock > div:first-child { min-width: 0; flex: 1 1 auto; }
-.playtest-shell--live .hand-panel > header > .playtest-action-dock > div:first-child > span { display: block; color: #e5bc4c; font-size: 7px; letter-spacing: .12em; }
-.playtest-shell--live .hand-panel > header > .playtest-action-dock > div:first-child > b { display: block; overflow: hidden; color: #fff8e2; font-size: clamp(12px, 1vw, 15px); line-height: 1.1; text-overflow: ellipsis; white-space: nowrap; }
-.playtest-shell--live .hand-panel > header > .playtest-action-dock button,
-.playtest-shell--live .hand-panel > header > .playtest-action-dock .dock-action-group > button { min-height: 38px; padding: 6px 10px; white-space: normal; }
-.playtest-shell--live .play-card-row { justify-content: center; align-items: flex-start; gap: 9px; padding: 5px 5px 12px; }
 
 /* Ascend workspace --------------------------------------------------------- */
 .playtest-shell--live .ascend-desk-backdrop { background: rgba(5, 13, 9, .76); backdrop-filter: blur(12px); }
@@ -2637,7 +1962,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 .playtest-shell--live .ascend-desk-balance small { color: #dfd4ae; font-size: 8px; }
 .playtest-shell--live .ascend-desk .modal-close { width: 38px; height: 38px; color: #fff; border-color: rgba(255,255,255,.26); background: rgba(9,27,20,.82); }
 .playtest-shell--live .ascend-guide { min-width: 0; min-height: 50px; display: block; overflow: hidden; border-bottom: 1px solid rgba(255,255,255,.08); padding: 5px 12px; background: rgba(11,35,26,.92); }
-.playtest-shell--live .ascend-guide-kicker { display: none; }
 .playtest-shell--live .ascend-guide ol { height: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; }
 .playtest-shell--live .ascend-guide li { min-width: 0; display: grid; grid-template-columns: 28px minmax(0, 1fr); align-items: center; gap: 7px; border: 1px solid rgba(255,255,255,.12); border-radius: 8px 3px 9px 4px; padding: 4px 8px; color: #9fb6a7; background: rgba(31,66,51,.44); }
 .playtest-shell--live .ascend-guide li.is-current { color: #fff; border-color: #e0b43c; background: rgba(85,66,25,.56); box-shadow: inset 0 -3px 0 #e0b43c; }
@@ -2646,7 +1970,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 .playtest-shell--live .ascend-guide li span { font-size: 10px; }
 .playtest-shell--live .ascend-guide li small { font-size: 8px; }
 .playtest-shell--live .ascend-desk-body { width: 100%; min-width: 0; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 14px 16px 18px; scrollbar-width: thin; background: linear-gradient(rgba(255,255,255,.018), rgba(255,255,255,.018)), repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 6px); }
-.playtest-shell--live .ascend-step-coach { display: none; }
 .playtest-shell--live .ascend-market,
 .playtest-shell--live .ascend-combo,
 .playtest-shell--live .ascend-belt { width: 100%; min-width: 0; min-height: 100%; }
@@ -2657,7 +1980,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 .playtest-shell--live .ascend-combo > header h3,
 .playtest-shell--live .ascend-belt > h3 { margin: 2px 0 0; color: #fff; font-size: 24px; }
 .playtest-shell--live .ascend-market > header p,
-.playtest-shell--live .combo-digital-note,
 .playtest-shell--live .ascend-belt > p { color: #c8d7cc; font-size: 11.5px; line-height: 1.35; }
 .playtest-shell--live .ascend-market-grid { width: 100%; min-width: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 195px; grid-template-columns: repeat(7, 195px); gap: 10px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-inline: contain; padding: 4px 3px 14px; scroll-snap-type: x proximity; scrollbar-width: thin; }
 .playtest-shell--live .ascend-market-grid .play-card { width: 195px; min-width: 195px; max-width: 195px; height: 350px; min-height: 350px; flex: 0 0 195px; scroll-snap-align: start; }
@@ -2666,11 +1988,9 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 .playtest-shell--live .ascend-market-grid .play-card-fallback small { font-size: 11px; line-height: 1.3; -webkit-line-clamp: 5; }
 .playtest-shell--live .ascend-market-grid .play-card-meta b,
 .playtest-shell--live .ascend-market-grid .play-card-meta strong { font-size: 12px; }
-.playtest-shell--live .ascend-combo .combo-digital-note { margin: 0 0 10px; border-left: 5px solid #8055a2; padding: 9px 11px; background: rgba(93,62,109,.23); }
 .playtest-shell--live .ascend-combo .combo-offer { min-height: 360px; display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 18px; align-items: stretch; }
 .playtest-shell--live .ascend-combo .combo-offer > div h3 { font-size: 27px; }
 .playtest-shell--live .ascend-combo .combo-offer > div p { font-size: 13px; line-height: 1.45; -webkit-line-clamp: 8; }
-.playtest-shell--live .ascend-combo .combo-actions { margin-top: 12px; gap: 10px; }
 .playtest-shell--live .ascend-combo .learned-combos { margin-top: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .playtest-shell--live .ascend-belt .belt-track { margin: 14px 0; }
 .playtest-shell--live .ascend-belt .belt-track span { width: 30px; height: 30px; font-size: 10px; }
@@ -2719,35 +2039,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
   .playtest-shell--live .ascend-desk--functional .ascend-market:has(.ascend-featured-combo[data-combo-popout="ready"]) { display: grid; grid-template-columns: minmax(0, 1fr) clamp(116px, 11vw, 132px); grid-template-rows: auto clamp(332px, 40dvh, 366px); grid-template-areas: "heading heading" "market combo"; align-content: start; align-items: start; gap: 8px 10px; min-height: 0; }
   .playtest-shell--live .ascend-desk--functional .ascend-market:has(.ascend-featured-combo[data-combo-popout="ready"]) > header { grid-area: heading; }
   .playtest-shell--live .ascend-desk--functional .ascend-market:has(.ascend-featured-combo[data-combo-popout="ready"]) > .ascend-market-grid { grid-area: market; width: 100%; min-width: 0; height: clamp(332px, 40dvh, 366px); min-height: 332px; max-height: 366px; align-self: start; align-content: start; align-items: start; padding-top: 2px; padding-bottom: 10px; }
-  .playtest-shell--live .ascend-featured-combo[data-combo-popout="ready"]:not(.is-open) { grid-area: combo; position: relative; inset: auto; z-index: 3; width: clamp(110px, 10vw, 126px); min-width: clamp(110px, 10vw, 126px); max-width: clamp(110px, 10vw, 126px); height: 132px; min-height: 132px; max-height: 132px; align-self: center; justify-self: center; display: block; margin: 0; padding: 0; overflow: hidden; border: 1px solid rgba(236, 205, 112, .78); border-radius: 12px 5px 13px 6px; background: var(--mat-raised); box-shadow: 0 8px 0 rgba(214, 165, 40, .22), inset 0 0 0 1px rgba(255, 244, 192, .09); cursor: pointer; }
-  .playtest-shell--live .ascend-featured-combo[data-combo-popout="ready"]:not(.is-open) > header { box-sizing: border-box; width: 100%; height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; place-content: stretch; place-items: center; gap: 8px; margin: 0; padding: 14px 10px 11px; text-align: center; cursor: pointer; outline: none; }
-  .playtest-shell--live .ascend-featured-combo[data-combo-popout="ready"]:not(.is-open) > header::before { content: "FEATURED COMBO"; width: 100%; color: #f1c84f; font-size: 8px; font-weight: 1000; line-height: 1; letter-spacing: .11em; }
-  .playtest-shell--live .ascend-featured-combo[data-combo-popout="ready"]:not(.is-open) > header::after { content: "OPEN COMBO ↗"; width: 100%; padding-top: 8px; border-top: 1px solid rgba(236, 205, 112, .28); color: #f7e5a9; font-size: 8px; font-weight: 950; line-height: 1; letter-spacing: .08em; }
-  .playtest-shell--live .ascend-featured-combo[data-combo-popout="ready"]:not(.is-open) > header:focus-visible { outline: 3px solid #f1c84f; outline-offset: -5px; }
-  .playtest-shell--live .ascend-featured-combo[data-combo-popout="ready"]:not(.is-open) > header > div { min-width: 0; width: 100%; }
-  .playtest-shell--live .ascend-featured-combo[data-combo-popout="ready"]:not(.is-open) > header .eyebrow,
-  .playtest-shell--live .ascend-featured-combo[data-combo-popout="ready"]:not(.is-open) .ascend-featured-combo-state,
-  .playtest-shell--live .ascend-featured-combo[data-combo-popout="ready"]:not(.is-open) > .ascend-featured-combo-card,
-  .playtest-shell--live .ascend-featured-combo[data-combo-popout="ready"]:not(.is-open) > .ascend-featured-combo-meta,
-  .playtest-shell--live .ascend-featured-combo[data-combo-popout="ready"]:not(.is-open) > .ascend-featured-combo-copy,
-  .playtest-shell--live .ascend-featured-combo[data-combo-popout="ready"]:not(.is-open) > .ascend-featured-combo-actions { display: none; }
-  .playtest-shell--live .ascend-featured-combo[data-combo-popout="ready"]:not(.is-open) > header h3 { display: -webkit-box; width: 100%; overflow: hidden; margin: 0; color: #fff8df; font-size: clamp(11px, 1.1vw, 14px); font-weight: 900; line-height: 1.14; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
-  .playtest-shell--live .ascend-featured-combo[data-combo-popout="ready"].is-open { grid-area: unset; position: absolute; inset: auto; top: 54px; left: 0; right: 0; bottom: auto; z-index: 24; box-sizing: border-box; width: 100%; min-width: 100%; max-width: 100%; height: clamp(332px, 40dvh, 366px); min-height: 332px; max-height: 366px; display: grid; grid-template-columns: clamp(195px, 20vw, 230px) minmax(0, 1fr); grid-template-rows: 46px minmax(0, 1fr) 54px; grid-template-areas: "combo-head combo-head" "combo-card combo-copy" "combo-meta combo-actions"; column-gap: clamp(16px, 2.4vw, 28px); row-gap: 8px; overflow: hidden; margin: 0; padding: 12px 20px 14px; justify-self: stretch; transform: none; cursor: default; border: 2px solid rgba(236, 205, 112, .78); border-left-width: 7px; border-radius: 11px 4px 12px 5px; background: var(--mat-raised); box-shadow: 0 8px 24px rgba(0, 0, 0, .34); }
-  .playtest-shell--live .ascend-featured-combo[data-combo-popout="ready"].is-open > header { grid-area: combo-head; display: flex; align-items: center; justify-content: space-between; gap: 18px; min-width: 0; margin: 0; padding: 0 4px 4px; cursor: pointer; border-bottom: 1px dashed rgba(236, 205, 112, .32); }
-  .playtest-shell--live .ascend-featured-combo[data-combo-popout="ready"].is-open > header::before { content: none; }
-  .playtest-shell--live .ascend-featured-combo[data-combo-popout="ready"].is-open > header::after { content: "CLOSE ×"; flex: 0 0 auto; color: #f4d267; font-size: 10px; font-weight: 1000; letter-spacing: .1em; }
-  .playtest-shell--live .ascend-featured-combo[data-combo-popout="ready"].is-open > header .eyebrow { display: block; font-size: 8px; line-height: 1.15; }
-  .playtest-shell--live .ascend-featured-combo[data-combo-popout="ready"].is-open > header h3 { display: block; overflow: visible; margin: 2px 0 0; color: #f7f3e5; font-size: 20px; line-height: 1.05; -webkit-line-clamp: initial; }
-  .playtest-shell--live .ascend-featured-combo[data-combo-popout="ready"].is-open .ascend-featured-combo-state { display: inline-flex; flex: 0 0 auto; font-size: 11px; }
-  .playtest-shell--live .ascend-featured-combo[data-combo-popout="ready"].is-open > .ascend-featured-combo-card { grid-area: combo-card; display: block; width: clamp(142px, 15vw, 160px); min-width: 142px; max-width: 160px; height: 190px; max-height: 190px; align-self: center; justify-self: center; margin: 0; overflow: hidden; }
-  .playtest-shell--live .ascend-featured-combo[data-combo-popout="ready"].is-open > .ascend-featured-combo-card img { display: block; width: 100%; height: 100%; object-fit: contain; }
-  .playtest-shell--live .ascend-featured-combo[data-combo-popout="ready"].is-open > .ascend-featured-combo-meta { grid-area: combo-meta; display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 0; overflow: hidden; font-size: 10px; line-height: 1.2; text-align: center; }
-  .playtest-shell--live .ascend-featured-combo[data-combo-popout="ready"].is-open > .ascend-featured-combo-copy { grid-area: combo-copy; display: grid; align-content: center; gap: 12px; min-width: 0; overflow: hidden; font-size: clamp(12px, .82vw, 14px); line-height: 1.38; }
-  .playtest-shell--live .ascend-featured-combo[data-combo-popout="ready"].is-open > .ascend-featured-combo-copy p { margin: 0; padding: 10px 12px; border: 1px solid rgba(236, 205, 112, .22); border-radius: 7px 2px 8px 3px; background: rgba(255, 255, 255, .045); }
-  .playtest-shell--live .ascend-featured-combo[data-combo-popout="ready"].is-open > .ascend-featured-combo-copy p b { display: block; margin-bottom: 4px; color: #f1c84f; font-size: 9px; letter-spacing: .08em; }
-  .playtest-shell--live .ascend-featured-combo[data-combo-popout="ready"].is-open > .ascend-featured-combo-copy em { margin: 0; font-size: 10px; line-height: 1.25; opacity: .78; }
-  .playtest-shell--live .ascend-featured-combo[data-combo-popout="ready"].is-open > .ascend-featured-combo-actions { grid-area: combo-actions; display: flex; align-items: center; justify-content: flex-end; flex-wrap: nowrap; gap: 8px; min-width: 0; margin: 0; }
-  .playtest-shell--live .ascend-featured-combo[data-combo-popout="ready"].is-open > .ascend-featured-combo-actions .button { min-height: 38px; padding: 8px 14px; font-size: 10px; white-space: nowrap; }
 
   .playtest-shell--live .ascend-desk-backdrop > .ascend-desk.ascend-desk--functional:has(.ascend-market) { height: auto; min-height: 0; max-height: calc(100dvh - 40px); grid-template-rows: 82px 54px auto 52px; align-self: center; }
   .playtest-shell--live .ascend-desk-backdrop > .ascend-desk.ascend-desk--functional:has(.ascend-market) > .ascend-desk-body { height: auto; min-height: 0; max-height: calc(100dvh - 238px); padding-bottom: 6px; overflow-x: hidden; overflow-y: auto; }
@@ -2768,10 +2059,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 }
 
 /* Final hand/Combo/footer invariants --------------------------------------- */
-.playtest-shell.playtest-shell--live > .playtest-workspace.playtest-workspace--hand { grid-area: hand / 1 / hand / -1; grid-column: 1 / -1; width: 100%; min-width: 0; max-width: none; display: block; grid-template-columns: minmax(0, 1fr); gap: 0; overflow: visible; margin: 0; justify-self: stretch; }
-.playtest-shell.playtest-shell--live > .playtest-workspace--hand > .hand-panel.paper-stack { width: 100%; min-width: 0; max-width: none; margin: 0; box-sizing: border-box; }
-.playtest-shell--live .playtest-workspace--hand .play-card-row { width: 100%; min-width: 0; max-width: none; flex-wrap: nowrap; justify-content: safe center; overflow-x: auto; overflow-y: hidden; overscroll-behavior-inline: contain; scrollbar-gutter: stable both-edges; scroll-padding-inline: 10px; }
-.playtest-shell--live .playtest-workspace--hand .play-card-row .play-card { flex-shrink: 0; }
 .playtest-shell--live .fighter-combo-launch { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 1fr; align-items: center; gap: 7px; padding: 0 8px; overflow: hidden; border: 1px solid rgba(230, 205, 143, .54); border-radius: 6px 2px 7px 3px; color: #f7efd7; background: linear-gradient(160deg, rgba(38, 82, 63, .98), rgba(18, 49, 37, .98)); box-shadow: inset 0 0 0 1px rgba(7, 24, 17, .35); line-height: 1; }
 .playtest-shell--live .fighter-combo-launch > span { min-width: 0; overflow: hidden; color: #f0d36d; font-size: 8px; font-weight: 950; letter-spacing: .045em; text-overflow: ellipsis; white-space: nowrap; }
 .playtest-shell--live .fighter-combo-launch > b { margin: 0; color: #fff8df; font-size: 14px; line-height: 1; white-space: nowrap; }
@@ -2783,17 +2070,11 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 .playtest-shell--live .ascend-desk-footer .ascend-guide-actions > div > .button { height: 42px; min-height: 42px; margin: 0; align-self: center; white-space: nowrap; }
 
 @media (min-width: 761px) and (max-width: 1199px) {
-  .playtest-shell--live .hand-panel > header { min-height: 0; grid-template-columns: minmax(0, 1fr); }
-  .playtest-shell--live .hand-panel > header > .playtest-action-dock { grid-column: 1; width: 100%; max-width: none; justify-self: stretch; }
   .playtest-shell--live .ascend-desk { width: calc(100vw - 24px); max-width: calc(100vw - 24px); height: calc(100dvh - 24px); max-height: calc(100dvh - 24px); }
   .playtest-shell--live .ascend-market-grid { grid-template-columns: repeat(7, 180px); grid-auto-columns: 180px; }
   .playtest-shell--live .ascend-market-grid .play-card { width: 180px; min-width: 180px; max-width: 180px; flex-basis: 180px; }
-  .playtest-shell.playtest-shell--live > .playtest-workspace.playtest-workspace--hand,
-  .playtest-shell.playtest-shell--live > .playtest-workspace--hand > .hand-panel.paper-stack { width: 100%; max-width: none; }
-  .playtest-shell--live .playtest-workspace--hand .play-card-row { justify-content: safe flex-start; }
   .playtest-shell--live .ascend-desk-backdrop > .ascend-desk.ascend-desk--functional { grid-template-rows: auto auto minmax(0, 1fr) auto; }
   .playtest-shell--live .ascend-desk--functional .ascend-market:has(.ascend-featured-combo) { display: block; }
-  .playtest-shell--live .ascend-featured-combo { position: relative; top: auto; margin: 0 0 12px; }
 }
 
 @media (max-width: 760px) {
@@ -2812,7 +2093,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 :root[data-theme="dark"] .ascend-market-grid .play-card--defense { --market-type-accent: var(--pf-guard); }
 :root[data-theme="dark"] .ascend-market-grid .play-card--kata,
 :root[data-theme="dark"] .ascend-market-grid .play-card--combo { --market-type-accent: var(--pf-violet); }
-:root[data-theme="dark"] .playtest-shell--live .ascend-combo .combo-digital-note { border-left-color: var(--pf-violet); background: color-mix(in srgb, var(--pf-violet) 14%, transparent); }
 
 /* Printed-effect decisions should present as a compact, stable dialog. Keep
    long option lists scrollable inside the list instead of making the entire
@@ -2923,12 +2203,8 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
   background: #faece9;
 }
 .playtest-shell--live .fighter-panel.is-enemy .fighter-ability b { color: var(--mat-red); }
-.playtest-shell--live .fighter-loadout-launch { background: var(--mat-green); }
-.playtest-shell--live .fighter-panel.is-enemy .fighter-loadout-launch { background: var(--mat-red); }
-.playtest-shell--live .fighter-equipment-tab > span { background: var(--mat-green); }
 
-.playtest-shell--live .combat-stage,
-.playtest-shell--live .hand-panel {
+.playtest-shell--live .combat-stage {
   border-color: rgba(64,91,176,.34);
   border-top-color: var(--location-line);
   background:
@@ -2965,10 +2241,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 }
 .playtest-shell--live .contextual-coach-slip > span { color: var(--mat-green); }
 .playtest-shell--live .live-mat-play--stage .mat-lane { border-color: rgba(64,91,176,.36); background: rgba(255,253,247,.55); }
-.playtest-shell--live .playtest-action-dock,
-.playtest-shell--live .hand-panel > header > .playtest-action-dock {
-  background: #202b4d;
-}
 .playtest-shell--live .fighter-combo-launch {
   border-color: rgba(156,174,255,.55);
   background: linear-gradient(160deg, #405bb0, #2f4385);
@@ -2991,8 +2263,7 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 }
 :root[data-theme="dark"] .playtest-shell--live .living-fighter-card,
 :root[data-theme="dark"] .playtest-shell--live .living-fighter-card.is-enemy,
-:root[data-theme="dark"] .playtest-shell--live .combat-stage,
-:root[data-theme="dark"] .playtest-shell--live .hand-panel {
+:root[data-theme="dark"] .playtest-shell--live .combat-stage {
   color: #f5f1e8;
   border-color: #53627f;
   background-color: #242934;
@@ -3016,15 +2287,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
   color: #f7e7e2;
   background: rgba(198,77,62,.2);
 }
-:root[data-theme="dark"] .playtest-shell--live .fighter-equipment-tab,
-:root[data-theme="dark"] .playtest-shell--live .fighter-equipment-overflow {
-  border-color: #64739a;
-  background: #303747;
-  color: #f1f0e9;
-}
-:root[data-theme="dark"] .playtest-shell--live .fighter-loadout-launch { background: #405bb0; }
-:root[data-theme="dark"] .playtest-shell--live .fighter-panel.is-enemy .fighter-loadout-launch { background: #b94735; }
-:root[data-theme="dark"] .playtest-shell--live .fighter-equipment-tab > span { background: #405bb0; }
 :root[data-theme="dark"] .playtest-shell--live .combat-stage-heading > button,
 :root[data-theme="dark"] .playtest-shell--live .clash-card-slot > button,
 :root[data-theme="dark"] .playtest-shell--live .clash-card-empty,
@@ -3043,8 +2305,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 :root[data-theme="dark"] .playtest-shell--live .play-card { border-color: #596783; background: #1b2130; }
 :root[data-theme="dark"] .playtest-shell--live .play-card-main { color: #edf0f8; background: #252b3b; }
 :root[data-theme="dark"] .playtest-shell--live .play-card-meta { color: #edf0f8; border-color: #596783; background: #303747; }
-:root[data-theme="dark"] .playtest-shell--live .playtest-action-dock,
-:root[data-theme="dark"] .playtest-shell--live .hand-panel > header > .playtest-action-dock { background: #161d31; }
 :root[data-theme="dark"] .playtest-shell--live .fighter-combo-launch { background: linear-gradient(160deg, #405bb0, #2f4385); }
 
 /* HUD and inspector remnants caught by the final cascade audit. */
@@ -3084,7 +2344,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 .playtest-shell--live .playtest-topbar.battle-versus-hud,
 .playtest-shell--live .battle-hud-fighter,
 .playtest-shell--live .combat-stage,
-.playtest-shell--live .hand-panel,
 .playtest-shell--live .living-fighter-card,
 .playtest-shell--live .living-fighter-card.is-enemy {
   color: var(--pf-ink);
@@ -3127,14 +2386,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 .playtest-shell--live .fighter-panel.is-enemy .fighter-ability { border-right-color: var(--pf-brass); border-left-color: transparent; }
 .playtest-shell--live .fighter-ability b { color: var(--pf-brass); }
 .playtest-shell--live .fighter-panel.is-enemy .fighter-ability b { color: var(--pf-brass); }
-.playtest-shell--live .fighter-loadout-launch { color: var(--pf-surface-raised); border-color: var(--pf-line-strong); background: var(--mat-plate); }
-.playtest-shell--live .fighter-panel.is-enemy .fighter-loadout-launch { background: var(--mat-plate); }
-.playtest-shell--live .fighter-loadout-launch small { color: var(--pf-brass); }
-.playtest-shell--live .fighter-equipment-tab,
-.playtest-shell--live .fighter-equipment-overflow { color: var(--pf-ink); border-color: var(--pf-line); background: var(--pf-surface-raised); box-shadow: var(--pf-shadow-paper); }
-.playtest-shell--live .fighter-equipment-tab > span { color: var(--pf-surface-raised); background: var(--pf-brass); }
-.playtest-shell--live .fighter-equipment-tab small { color: var(--pf-ink-soft); }
-.playtest-shell--live .fighter-equipment-tab.is-exhausted > span { background: var(--pf-faint); }
 
 .playtest-shell--live .combat-stage-heading > button,
 .playtest-shell--live .clash-card-slot > button,
@@ -3167,15 +2418,10 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 .playtest-shell--live .play-card--attack .play-card-kind { background: var(--pf-action); }
 .playtest-shell--live .play-card--defense .play-card-kind { background: var(--pf-guard); }
 .playtest-shell--live .play-card--combo .play-card-kind { background: var(--pf-violet); }
-.playtest-shell--live .playtest-action-dock,
-.playtest-shell--live .hand-panel > header > .playtest-action-dock { color: var(--pf-ink); border-color: var(--pf-line-strong); background: var(--pf-surface-raised); }
 .playtest-shell--live .fighter-combo-launch { color: var(--pf-surface-raised); border-color: var(--pf-brass); background: var(--mat-plate); }
 
 /* Equipment dockets are closed until invited open. The tab and its paper slips
    travel as one object so the loadout feels like a physical pull-out file. */
-.playtest-shell--live .fighter-equipment-tabs > div { max-height: 0; overflow: hidden; opacity: 0; transform: translateY(-8px); pointer-events: none; transition: max-height .32s ease, opacity .2s ease, transform .32s cubic-bezier(.2,.8,.2,1); }
-.playtest-shell--live .fighter-equipment-tabs.is-open > div { max-height: 300px; opacity: 1; transform: translateY(0); pointer-events: auto; animation: ddb-loadout-unfold .42s cubic-bezier(.2,.8,.2,1) both; }
-.playtest-shell--live .fighter-equipment-tabs.is-open .fighter-loadout-launch { box-shadow: 0 0 0 2px color-mix(in srgb, var(--pf-brass) 35%, transparent), var(--pf-shadow-paper); }
 
 /* The same action gets a family of physical reactions instead of one repeated
    shake. Variant 0 uses the original motion; variants 1–4 change the rhythm. */
@@ -3209,8 +2455,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 .playtest-shell--live .playtest-vfx-cue--certified { --vfx-ink: var(--pf-brass); }
 .playtest-shell--live .playtest-vfx-cue--summary { --vfx-ink: var(--pf-blue); }
 .playtest-shell--live .playtest-vfx-announcer { position: fixed; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.playtest-shell--live .playtest-xp-pop { position: fixed; z-index: 81; left: 50%; top: 39%; padding: 6px 9px; border: 2px solid var(--pf-brass); color: var(--pf-ink); background: var(--pf-surface-raised); box-shadow: 4px 5px 0 var(--pf-brass); font-family: var(--pf-mono); font-size: 12px; font-weight: 950; letter-spacing: .08em; transform: translateX(-50%) rotate(-3deg); animation: ddb-xp-pop .78s cubic-bezier(.18,.84,.28,1) both; }
-.playtest-shell--live .playtest-xp-pop--ai { border-color: var(--pf-action); box-shadow: 4px 5px 0 var(--pf-action); }
 .playtest-shell--live.ddb-vfx-scene::after { content: ""; position: fixed; z-index: 75; inset: 10px; border: 4px solid var(--pf-brass); box-shadow: inset 0 0 0 2px var(--pf-surface-raised), 0 0 0 7px color-mix(in srgb, var(--pf-brass) 26%, transparent); pointer-events: none; animation: ddb-scene-ring .78s ease-out both; }
 
 @keyframes ddb-loadout-unfold { 0% { clip-path: inset(0 0 100%); } 100% { clip-path: inset(0); } }
@@ -3236,15 +2480,12 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 @keyframes ddb-vfx-block-glint { 0%,100% { filter: brightness(1); transform: rotate(0); } 30% { filter: brightness(1.35); transform: rotate(-.6deg); } 52% { filter: brightness(1.08); transform: rotate(.4deg); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .playtest-shell--live .playtest-xp-pop,
   .playtest-shell--live.ddb-vfx-scene::after,
   .playtest-shell--live .mat-lane-cards > button,
-  .playtest-shell--live .clash-card-slot.is-occupied > button,
-  .playtest-shell--live .fighter-equipment-tabs.is-open > div { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+  .playtest-shell--live .clash-card-slot.is-occupied > button { animation-duration: 1ms !important; transition-duration: 1ms !important; }
 }
 
 @media (max-width: 760px) {
-  .playtest-shell--live .playtest-xp-pop { top: 43%; }
   .playtest-shell--live.ddb-vfx-scene::after { inset: 5px; border-width: 3px; }
 }
 
@@ -3254,8 +2495,7 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 :root[data-theme="dark"] .playtest-shell--live .battle-hud-fighter--ai,
 :root[data-theme="dark"] .playtest-shell--live .living-fighter-card,
 :root[data-theme="dark"] .playtest-shell--live .living-fighter-card.is-enemy,
-:root[data-theme="dark"] .playtest-shell--live .combat-stage,
-:root[data-theme="dark"] .playtest-shell--live .hand-panel {
+:root[data-theme="dark"] .playtest-shell--live .combat-stage {
   color: var(--pf-ink);
   border-color: var(--pf-line-strong);
   background: var(--pf-surface);
@@ -3272,11 +2512,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 :root[data-theme="dark"] .playtest-shell--live .fighter-panel.is-enemy .fighter-ability { border-right-color: var(--pf-brass); border-left-color: transparent; }
 :root[data-theme="dark"] .playtest-shell--live .fighter-ability b,
 :root[data-theme="dark"] .playtest-shell--live .fighter-panel.is-enemy .fighter-ability b { color: var(--pf-brass); }
-:root[data-theme="dark"] .playtest-shell--live .fighter-equipment-tab,
-:root[data-theme="dark"] .playtest-shell--live .fighter-equipment-overflow { color: var(--pf-ink); border-color: var(--pf-line); background: var(--pf-surface-raised); }
-:root[data-theme="dark"] .playtest-shell--live .fighter-loadout-launch,
-:root[data-theme="dark"] .playtest-shell--live .fighter-panel.is-enemy .fighter-loadout-launch { color: var(--pf-surface-raised); border-color: var(--pf-line-strong); background: var(--mat-plate); }
-:root[data-theme="dark"] .playtest-shell--live .fighter-equipment-tab > span { background: var(--pf-brass); }
 :root[data-theme="dark"] .playtest-shell--live .combat-stage-heading > button,
 :root[data-theme="dark"] .playtest-shell--live .clash-card-slot > button,
 :root[data-theme="dark"] .playtest-shell--live .clash-card-empty,
@@ -3289,8 +2524,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 :root[data-theme="dark"] .playtest-shell--live .play-card { color: var(--pf-ink); border-color: var(--pf-line-strong); background: var(--pf-surface-raised); }
 :root[data-theme="dark"] .playtest-shell--live .play-card-main { color: var(--pf-ink); background: var(--pf-surface-raised); }
 :root[data-theme="dark"] .playtest-shell--live .play-card-meta { color: var(--pf-ink); border-color: var(--pf-line); background: var(--pf-surface-dim); }
-:root[data-theme="dark"] .playtest-shell--live .playtest-action-dock,
-:root[data-theme="dark"] .playtest-shell--live .hand-panel > header > .playtest-action-dock { color: var(--pf-ink); border-color: var(--pf-line-strong); background: var(--pf-surface-raised); }
 :root[data-theme="dark"] .playtest-shell--live .fighter-combo-launch { color: var(--pf-surface-raised); background: var(--mat-plate); }
 
 /* ========================================================================
@@ -3321,15 +2554,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 
 /* A docket is a real pull-out surface. The old prototype hid its contents
    with display:none and then kept the parent at a 40px fixed height. */
-.playtest-shell--live .fighter-equipment-tabs { height: auto; min-height: 40px; overflow: visible; z-index: var(--layer-floating); }
-.playtest-shell--live .fighter-equipment-tabs > div { display: none; }
-.playtest-shell--live .fighter-equipment-tabs.is-open { min-height: 40px; overflow: visible; }
-.playtest-shell--live .fighter-equipment-tabs.is-open > div { position: absolute; z-index: var(--layer-floating); right: 0; bottom: calc(100% + 6px); left: 0; display: grid; max-height: 240px; overflow-y: auto; padding: 5px; border: 1px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); background: var(--pf-surface-raised); box-shadow: var(--pf-shadow-lifted); }
-.playtest-shell--live .fighter-equipment-tabs.is-open .fighter-equipment-tab,
-.playtest-shell--live .fighter-equipment-tabs.is-open .fighter-equipment-overflow { color: var(--pf-ink); border-color: var(--pf-line); background: var(--pf-surface); box-shadow: var(--pf-shadow-paper); }
-.playtest-shell--live .fighter-equipment-tabs.is-open .fighter-equipment-tab > span { color: var(--pf-surface-raised); background: var(--pf-brass); }
-.playtest-shell--live .fighter-equipment-tabs.is-open .fighter-equipment-tab small { color: var(--pf-ink-soft); }
-.playtest-shell--live .fighter-equipment-tabs.is-open .fighter-loadout-launch { box-shadow: 0 0 0 2px color-mix(in srgb, var(--pf-brass) 35%, transparent), var(--pf-shadow-paper); }
 .playtest-shell--live .fighter-panel:has(.fighter-equipment-tabs.is-open) { height: 100%; min-height: 0; grid-template-rows: 50px minmax(150px, 1fr) 46px 42px 28px minmax(96px, 110px) 40px; overflow: visible; }
 .playtest-shell--live .fighter-column:has(.fighter-equipment-tabs.is-open) { overflow-y: auto; overflow-x: visible; }
 
@@ -3359,7 +2583,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 .playtest-shell--live .ascend-belt > h3 { color: var(--pf-ink); }
 .playtest-shell--live .ascend-desk-header p,
 .playtest-shell--live .ascend-market > header p,
-.playtest-shell--live .combo-digital-note,
 .playtest-shell--live .ascend-belt > p { color: var(--pf-ink-soft); }
 .playtest-shell--live .ascend-desk-balance { border-color: var(--pf-brass); background: color-mix(in srgb, var(--pf-brass) 12%, var(--pf-surface-raised)); }
 .playtest-shell--live .ascend-desk-balance b { color: var(--pf-brass); }
@@ -3369,7 +2592,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 .playtest-shell--live .ascend-guide li.is-complete { color: var(--pf-ink-soft); border-color: var(--pf-guard); }
 .playtest-shell--live .ascend-guide li > b { color: var(--pf-surface-raised); background: var(--pf-brass); }
 .playtest-shell--live .ascend-desk-body { background: var(--pf-surface); }
-.playtest-shell--live .ascend-combo .combo-digital-note { border-left-color: var(--pf-violet); background: color-mix(in srgb, var(--pf-violet) 10%, var(--pf-surface-raised)); }
 .playtest-shell--live .ascend-desk-footer { border-top-color: var(--pf-line); }
 .playtest-shell--live .ascend-guide-actions small { color: var(--pf-ink-soft); }
 
@@ -3427,9 +2649,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 
 :root[data-theme="dark"] .playtest-shell--live .fighter-focus-seal,
 :root[data-theme="dark"] .playtest-shell--live .fighter-combo-launch,
-:root[data-theme="dark"] .playtest-shell--live .fighter-equipment-tabs.is-open > div,
-:root[data-theme="dark"] .playtest-shell--live .fighter-equipment-tabs.is-open .fighter-equipment-tab,
-:root[data-theme="dark"] .playtest-shell--live .fighter-equipment-tabs.is-open .fighter-equipment-overflow,
 :root[data-theme="dark"] .playtest-shell--live .ascend-desk,
 :root[data-theme="dark"] .playtest-shell--live .ascend-desk-header,
 :root[data-theme="dark"] .playtest-shell--live .ascend-guide,
@@ -3464,52 +2683,10 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 .playtest-shell--live .impact-readout.is-block > span { color: var(--pf-guard) !important; }
 
 /* Utility controls are a paper slip in both modes, never the old green dock. */
-.playtest-shell--live > .playtest-utility-dock {
-  color: var(--pf-ink) !important;
-  border: 1px solid var(--pf-line-strong) !important;
-  background: var(--pf-surface-raised) !important;
-  box-shadow: var(--pf-shadow-paper) !important;
-  backdrop-filter: none;
-}
-.playtest-shell--live .playtest-utility-dock button,
-.playtest-shell--live .playtest-utility-dock select {
-  min-height: 32px;
-  color: var(--pf-ink) !important;
-  border-color: var(--pf-line) !important;
-  background: var(--pf-surface) !important;
-}
-.playtest-shell--live .playtest-utility-dock button:hover,
-.playtest-shell--live .playtest-utility-dock button:focus-visible {
-  border-color: var(--pf-action) !important;
-  background: color-mix(in srgb, var(--pf-action) 9%, var(--pf-surface-raised)) !important;
-}
-.playtest-shell--live .playtest-utility-dock .utility-coach { border-left: 4px solid var(--pf-brass) !important; }
-.playtest-shell--live .playtest-utility-dock .rules-sync { color: var(--pf-ink-soft) !important; }
-.playtest-shell--live .playtest-utility-dock .rules-sync--update-available { color: var(--pf-action) !important; }
 
 /* The featured combo still carried the prototype's deep-green treatment in
    its compact and expanded states. Its accent is violet; the paper remains
    neutral so the offer feels related to the rest of the desk. */
-.playtest-shell--live .ascend-featured-combo[data-combo-popout="ready"]:not(.is-open),
-.playtest-shell--live .ascend-featured-combo[data-combo-popout="ready"].is-open {
-  color: var(--pf-ink) !important;
-  border-color: var(--pf-violet) !important;
-  background: var(--pf-surface-raised) !important;
-  background-image: none !important;
-  box-shadow: var(--pf-shadow-lifted) !important;
-}
-.playtest-shell--live .ascend-featured-combo[data-combo-popout="ready"]:not(.is-open) > header::before,
-.playtest-shell--live .ascend-featured-combo[data-combo-popout="ready"]:not(.is-open) > header::after,
-.playtest-shell--live .ascend-featured-combo[data-combo-popout="ready"].is-open > header::after,
-.playtest-shell--live .ascend-featured-combo[data-combo-popout="ready"] .ascend-featured-combo-copy p b { color: var(--pf-violet) !important; }
-.playtest-shell--live .ascend-featured-combo[data-combo-popout="ready"]:not(.is-open) > header h3,
-.playtest-shell--live .ascend-featured-combo[data-combo-popout="ready"].is-open > header h3,
-.playtest-shell--live .ascend-featured-combo[data-combo-popout="ready"] .ascend-featured-combo-state,
-.playtest-shell--live .ascend-featured-combo[data-combo-popout="ready"] .ascend-featured-combo-copy,
-.playtest-shell--live .ascend-featured-combo[data-combo-popout="ready"] .ascend-featured-combo-meta { color: var(--pf-ink) !important; }
-.playtest-shell--live .ascend-featured-combo[data-combo-popout="ready"] .ascend-featured-combo-copy p { border-color: var(--pf-line) !important; background: var(--pf-surface-dim) !important; }
-.playtest-shell--live .ascend-featured-combo[data-combo-popout="ready"]:not(.is-open) > header::after,
-.playtest-shell--live .ascend-featured-combo[data-combo-popout="ready"].is-open > header { border-color: var(--pf-line) !important; }
 
 /* Inspector headings were authored as grid columns but never opted into the
    grid layout, which made the card dossier collapse at narrower widths. */
@@ -3567,10 +2744,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
   }
   .playtest-shell--live .fighter-panel-art.fighter-card-illustration img,
   .playtest-shell--live .fighter-panel.is-enemy .fighter-panel-art.fighter-card-illustration img { max-height: 100%; }
-  .playtest-shell--live > .playtest-workspace--hand { margin-bottom: 10px; }
-  .playtest-shell--live .hand-panel > header { grid-template-columns: minmax(0, 1fr); }
-  .playtest-shell--live .hand-panel > header > .playtest-action-dock { grid-column: 1; }
-  .playtest-shell--live > .playtest-utility-dock { position: relative; bottom: auto; margin-bottom: env(safe-area-inset-bottom); }
 }
 
 /* Legacy aliases remain for the prototype's semantic selectors, but their
@@ -3629,7 +2802,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 .playtest-shell--live .playtest-topbar.battle-versus-hud,
 .playtest-shell--live .battle-hud-fighter,
 .playtest-shell--live .combat-stage,
-.playtest-shell--live .hand-panel,
 .playtest-shell--live .living-fighter-card,
 .playtest-shell--live .living-fighter-card.is-enemy {
   color: var(--mat-ink) !important;
@@ -3720,14 +2892,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 }
 .playtest-shell--live .fighter-panel.is-enemy .fighter-ability { border-right-color: var(--pf-brass) !important; border-left-color: transparent !important; }
 .playtest-shell--live .fighter-ability b { color: var(--pf-brass) !important; }
-.playtest-shell--live .fighter-loadout-launch,
-.playtest-shell--live .fighter-panel.is-enemy .fighter-loadout-launch {
-  color: var(--mat-raised) !important;
-  border-color: var(--mat-line-strong) !important;
-  background: var(--mat-charcoal) !important;
-  box-shadow: 3px 4px 0 rgba(10, 13, 15, .24) !important;
-}
-.playtest-shell--live .fighter-loadout-launch small { color: var(--pf-brass) !important; }
 .playtest-shell--live .fighter-combo-launch {
   color: var(--mat-ink) !important;
   border-color: var(--pf-violet) !important;
@@ -3762,52 +2926,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 
 /* The hand is a physical filing fan. The selected card stands upright while
    the rest orbit it, and the same rule survives touch layouts. */
-.playtest-shell--live .hand-panel { border-top: 4px solid var(--pf-brass) !important; }
-.playtest-shell--live .playtest-workspace--hand .play-card-row {
-  min-height: 276px;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 0;
-  overflow-x: auto;
-  overflow-y: visible;
-  padding: 34px 30px 16px;
-  border-top: 1px solid var(--mat-line);
-  background: var(--mat-dim);
-}
-.playtest-shell--live .playtest-workspace--hand .play-card-row .play-card {
-  position: relative;
-  z-index: calc(var(--hand-index, 0) + 1);
-  flex: 0 0 188px;
-  margin: 0 -9px;
-  transform: rotate(var(--hand-angle, 0deg));
-  transform-origin: center bottom;
-  transition: transform .18s ease, filter .18s ease, z-index .18s ease;
-}
-.playtest-shell--live .playtest-workspace--hand .play-card-row .play-card:hover,
-.playtest-shell--live .playtest-workspace--hand .play-card-row .play-card:focus-within,
-.playtest-shell--live .playtest-workspace--hand .play-card-row .play-card.is-selected {
-  z-index: var(--layer-floating);
-  transform: translateY(-20px) rotate(0deg) scale(1.035);
-  filter: drop-shadow(0 12px 12px rgba(17, 21, 24, .24));
-}
-.playtest-shell--live .playtest-workspace--hand .play-card-row .play-card.is-selected { transform: translateY(-28px) rotate(0deg) scale(1.06); }
-.playtest-shell--live .playtest-workspace--hand .play-card-main { border-color: var(--mat-line-strong) !important; background: var(--mat-raised) !important; }
-.playtest-shell--live .playtest-workspace--hand .play-card-art-window { background: var(--mat-dim) !important; }
-.playtest-shell--live .playtest-workspace--hand .play-card-fallback { color: var(--mat-ink) !important; background: var(--mat-raised) !important; }
-.playtest-shell--live .playtest-workspace--hand .play-card-fallback small,
-.playtest-shell--live .playtest-workspace--hand .play-card-fallback em { color: var(--mat-ink-soft) !important; }
-.playtest-shell--live .playtest-workspace--hand .play-card-meta { color: var(--mat-ink) !important; border-color: var(--mat-line) !important; background: var(--mat-dim) !important; }
-.playtest-shell--live .playtest-workspace--hand .play-card-meta b,
-.playtest-shell--live .playtest-workspace--hand .play-card-meta strong { color: var(--mat-ink) !important; }
-.playtest-shell--live .playtest-workspace--hand .play-card-meta strong { color: var(--pf-accent-progress) !important; }
-.playtest-shell--live .playtest-workspace--hand .play-card-meta small,
-.playtest-shell--live .playtest-workspace--hand .play-card-meta em { color: var(--mat-ink-soft) !important; }
-.playtest-shell--live .playtest-workspace--hand .play-card--attack .play-card-kind { background: var(--pf-accent-attack) !important; }
-.playtest-shell--live .playtest-workspace--hand .play-card--defense .play-card-kind { background: var(--pf-accent-block) !important; }
-.playtest-shell--live .playtest-workspace--hand .play-card--kata .play-card-kind,
-.playtest-shell--live .playtest-workspace--hand .play-card--combo .play-card-kind { background: var(--pf-accent-combo) !important; }
-.playtest-shell--live .playtest-workspace--hand .play-card--item .play-card-kind,
-.playtest-shell--live .playtest-workspace--hand .play-card--gear .play-card-kind { background: var(--pf-accent-progress) !important; }
 
 /* A market card is a neutral folio with one typed edge, never a colored slab. */
 .playtest-shell--live .ascend-market-grid .play-card { border-top: 4px solid var(--market-type-accent, var(--pf-accent-progress)) !important; }
@@ -3836,7 +2954,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 .playtest-shell--live .ascend-belt > h3,
 .playtest-shell--live .ascend-desk-header h2 { color: var(--mat-ink) !important; }
 .playtest-shell--live .ascend-market > header p,
-.playtest-shell--live .combo-digital-note,
 .playtest-shell--live .ascend-belt > p,
 .playtest-shell--live .ascend-desk-header p { color: var(--mat-ink-soft) !important; }
 .playtest-shell--live .ascend-desk-balance { border-color: var(--pf-brass) !important; background: color-mix(in srgb, var(--pf-brass) 12%, var(--mat-raised)) !important; }
@@ -3860,85 +2977,10 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 .playtest-shell--live .ascend-market-grid .play-card-fallback em { color: var(--mat-ink-soft) !important; }
 .playtest-shell--live .ascend-market-grid .play-card-meta { color: var(--mat-ink) !important; border-color: var(--mat-line) !important; background: var(--mat-dim) !important; }
 .playtest-shell--live .ascend-market-grid .play-card-inspect { color: #fffaf0 !important; border-color: var(--mat-line-strong) !important; background: var(--mat-charcoal) !important; }
-.playtest-shell--live .ascend-featured-combo[data-combo-popout="ready"]:not(.is-open),
-.playtest-shell--live .ascend-featured-combo[data-combo-popout="ready"].is-open { color: var(--mat-ink) !important; border-color: var(--pf-violet) !important; background: var(--mat-raised) !important; box-shadow: var(--mat-shadow) !important; }
-.playtest-shell--live .ascend-featured-combo[data-combo-popout="ready"] .ascend-featured-combo-copy p { border-color: var(--mat-line) !important; background: var(--mat-dim) !important; }
-
-.playtest-shell--live > .playtest-utility-dock {
-  color: var(--mat-ink) !important;
-  border-color: var(--mat-line-strong) !important;
-  background: var(--mat-raised) !important;
-  box-shadow: var(--mat-shadow) !important;
-}
-.playtest-shell--live .playtest-utility-dock button,
-.playtest-shell--live .playtest-utility-dock select { color: var(--mat-ink) !important; border-color: var(--mat-line) !important; background: var(--mat-surface) !important; }
 
 /* Training Stripes are rendered by React alongside the Belt ledger. Keeping
    this rack in the component tree prevents the old document-wide decorator
    from racing React during Ascend transitions. */
-.playtest-shell--live .training-stripe-rack {
-  min-width: 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(180px, .55fr);
-  align-items: center;
-  gap: 12px;
-  margin: 8px 0 0;
-  border: 1px solid var(--mat-line);
-  border-left: 4px solid var(--pf-accent-progress);
-  padding: 10px 12px;
-  color: var(--mat-ink);
-  background: var(--mat-dim);
-}
-.playtest-shell--live .training-stripe-copy { min-width: 0; display: grid; gap: 4px; }
-.playtest-shell--live .training-stripe-copy > span { color: var(--pf-accent-progress); font: 900 8px/1 var(--pf-mono); letter-spacing: .12em; text-transform: uppercase; }
-.playtest-shell--live .training-stripe-copy > b { color: var(--mat-ink); font: 900 19px/.9 var(--pf-display); }
-.playtest-shell--live .training-stripe-copy > b span { color: var(--mat-ink-soft); font-size: 11px; }
-.playtest-shell--live .training-stripe-copy > small { color: var(--mat-ink-soft); font-size: 9px; line-height: 1.35; }
-.playtest-shell--live .training-stripe-heal {
-  min-width: 0;
-  display: grid;
-  gap: 3px;
-  margin-top: 4px;
-  border: 1px solid var(--mat-line);
-  border-left: 3px solid var(--pf-accent-block);
-  padding: 7px 8px;
-  color: var(--mat-ink-soft);
-  background: var(--mat-raised);
-  text-align: left;
-  cursor: pointer;
-}
-.playtest-shell--live .training-stripe-heal.is-ready { border-color: var(--pf-accent-progress); color: var(--mat-ink); box-shadow: 3px 3px 0 color-mix(in srgb, var(--pf-accent-progress) 36%, transparent); }
-.playtest-shell--live .training-stripe-heal:disabled { cursor: not-allowed; opacity: .68; }
-.playtest-shell--live .training-stripe-heal > span { overflow: hidden; font-size: 9px; font-weight: 900; text-overflow: ellipsis; white-space: nowrap; }
-.playtest-shell--live .training-stripe-heal > small { color: var(--mat-ink-soft); font-size: 8px; line-height: 1.25; }
-.playtest-shell--live .training-belt-strip { min-width: 0; min-height: 54px; position: relative; display: flex; align-items: center; gap: 5px; border: 1px solid var(--mat-line); padding: 8px 10px; background: var(--mat-charcoal); overflow: hidden; }
-.playtest-shell--live .training-belt-knot { width: 15px; height: 15px; flex: 0 0 auto; border: 2px solid var(--pf-accent-progress); border-radius: 50%; box-shadow: 2px 2px 0 rgba(0,0,0,.22); }
-.playtest-shell--live .training-stripe-slots { min-width: 0; display: flex; flex: 1 1 auto; align-items: center; gap: 5px; }
-.playtest-shell--live .training-stripe-slots > i { width: 9px; height: 25px; flex: 0 0 auto; border: 1px solid color-mix(in srgb, var(--pf-accent-progress) 60%, var(--mat-raised)); background: var(--mat-dim); transform: skew(-9deg); }
-.playtest-shell--live .training-stripe-slots > i.is-earned { background: var(--pf-accent-progress); box-shadow: 2px 2px 0 rgba(0,0,0,.26); }
-.playtest-shell--live .training-belt-tail { width: 23px; height: 8px; flex: 0 0 auto; border: 1px solid var(--pf-accent-progress); background: var(--pf-accent-progress); transform: skew(-16deg); }
-.playtest-shell--live .training-belt-tail-b { width: 14px; opacity: .58; }
-
-@media (max-width: 760px) {
-  .playtest-shell--live .training-stripe-rack { grid-template-columns: 1fr; }
-  .playtest-shell--live .training-belt-strip { min-height: 48px; }
-}
-
-@media (max-width: 760px) {
-  .playtest-shell--live .playtest-workspace--hand .play-card-row { min-height: 252px; justify-content: flex-start; padding-inline: 30px; }
-  .playtest-shell--live .playtest-workspace--hand .play-card-row .play-card { flex-basis: 174px; margin-inline: -8px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .playtest-shell--live .playtest-workspace--hand .play-card-row .play-card,
-  .playtest-shell--live .playtest-workspace--hand .play-card-row .play-card:hover,
-  .playtest-shell--live .playtest-workspace--hand .play-card-row .play-card:focus-within,
-  .playtest-shell--live .playtest-workspace--hand .play-card-row .play-card.is-selected {
-    transition: none !important;
-    transform: none !important;
-    filter: none !important;
-  }
-}
 
 /* ========================================================================
    DDB REPAIR AUTHORITY
@@ -3966,22 +3008,8 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 .playtest-shell--live .fighter-belt-badge[data-belt="brown"] { --belt-color: #8b5d3c; --belt-ink: #fffaf0; }
 .playtest-shell--live .fighter-belt-badge[data-belt="black"] { --belt-color: #171b18; --belt-ink: #f4eee1; }
 
-.playtest-shell--live .fighter-combo-rack {
-  color: var(--mat-ink) !important;
-  border-color: color-mix(in srgb, var(--pf-violet) 48%, var(--mat-line)) !important;
-  border-left-color: var(--pf-violet) !important;
-  background: color-mix(in srgb, var(--pf-violet) 11%, var(--mat-raised)) !important;
-}
-.playtest-shell--live .fighter-combo-rack > header span,
-.playtest-shell--live .fighter-combo-rack .active-combo-card b { color: var(--mat-ink) !important; }
-.playtest-shell--live .fighter-combo-rack > header small,
-.playtest-shell--live .fighter-combo-rack .active-combo-card span,
-.playtest-shell--live .fighter-combo-rack .active-combo-card small { color: var(--mat-ink-soft) !important; }
-.playtest-shell--live .fighter-combo-rack .active-combo-card { color: var(--mat-ink) !important; border-color: var(--mat-line) !important; background: var(--mat-raised) !important; }
-
 /* The loadout launcher lives on a charcoal docket in both themes; its label
    must stay paper-bright instead of inheriting dark light-mode token values. */
-.playtest-shell--live .fighter-loadout-launch { color: #fffaf0 !important; }
 
 /* Compact status rail ------------------------------------------------------
    The global site header owns the first sticky layer. The live match rail
@@ -4128,42 +3156,9 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
    reference the viewport instead of an unscrolled overflow wrapper. */
 .site-frame:has(.playtest-shell--live) { overflow: visible !important; }
 
-.playtest-shell--live .fighter-equipment-tabs.is-pulsing .fighter-loadout-launch,
 .playtest-shell--live .fighter-combo-launch.is-pulsing {
   animation: ddb-local-filing-pulse 620ms cubic-bezier(.18,.84,.28,1) both;
 }
-.playtest-shell--live .fighter-equipment-tabs.is-pulsing::after {
-  content: attr(data-feedback);
-  position: absolute;
-  z-index: var(--layer-critical);
-  top: calc(100% + 4px);
-  right: 0;
-  max-width: 170px;
-  border: 1px solid var(--pf-brass);
-  padding: 5px 7px;
-  color: var(--mat-ink);
-  background: var(--mat-raised);
-  box-shadow: 3px 4px 0 color-mix(in srgb, var(--pf-brass) 45%, transparent);
-  font: 900 7px/1.2 var(--pf-mono);
-  letter-spacing: .07em;
-  text-transform: uppercase;
-  pointer-events: none;
-  animation: ddb-local-feedback 620ms ease both;
-}
-
-.playtest-shell--live .playtest-action-dock {
-  gap: 16px !important;
-  color: var(--mat-ink) !important;
-  border-color: var(--mat-line-strong) !important;
-  background: var(--mat-raised) !important;
-  box-shadow: 5px 6px 0 color-mix(in srgb, var(--pf-brass) 70%, transparent), var(--mat-shadow) !important;
-}
-.playtest-shell--live .playtest-action-dock > div:first-child > span { color: var(--pf-brass) !important; }
-.playtest-shell--live .playtest-action-dock > div:first-child > b { color: var(--mat-ink) !important; }
-.playtest-shell--live .playtest-action-dock > button,
-.playtest-shell--live .playtest-action-dock .dock-action-group > button { border: 1px solid var(--pf-action) !important; color: var(--pf-on-action) !important; background: var(--pf-action) !important; }
-.playtest-shell--live .playtest-action-dock .dock-action-group { gap: 9px !important; }
-.playtest-shell--live .playtest-action-dock .dock-action-group > .dock-secondary { border-color: var(--mat-line-strong) !important; color: var(--mat-ink) !important; background: var(--mat-surface) !important; }
 
 .playtest-shell--live .mat-lane-cards > p { color: var(--mat-ink-soft) !important; }
 
@@ -4172,39 +3167,13 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 .playtest-shell--live .fighter-column,
 .playtest-shell--live .living-fighter-card,
 .playtest-shell--live .living-fighter-card .fighter-card-illustration,
-.playtest-shell--live .living-fighter-card .fighter-ability,
-.playtest-shell--live .living-fighter-card .fighter-equipment-tabs {
+.playtest-shell--live .living-fighter-card .fighter-ability {
   border-color: var(--mat-line) !important;
   background: var(--mat-surface) !important;
 }
 .playtest-shell--live .living-fighter-card .fighter-card-illustration {
   background: var(--mat-dim) !important;
 }
-
-.playtest-shell--live .match-report {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 9px;
-  margin: 22px 0 20px;
-  padding: 0;
-}
-.playtest-shell--live .match-report > div {
-  min-width: 0;
-  display: grid;
-  gap: 5px;
-  border-top: 4px solid var(--metric-accent, var(--pf-brass));
-  border-bottom: 1px solid var(--mat-line);
-  padding: 10px 11px 9px;
-  color: var(--mat-ink);
-  background: color-mix(in srgb, var(--mat-surface) 86%, var(--pf-brass) 14%);
-}
-.playtest-shell--live .match-report > div:nth-child(2) { --metric-accent: var(--pf-action); }
-.playtest-shell--live .match-report > div:nth-child(3) { --metric-accent: var(--pf-blue); }
-.playtest-shell--live .match-report > div:nth-child(4) { --metric-accent: var(--pf-violet); }
-.playtest-shell--live .match-report dt { margin: 0; color: var(--mat-ink); font: 900 clamp(22px, 3vw, 32px)/.85 var(--pf-display); }
-.playtest-shell--live .match-report dd { margin: 0; color: var(--mat-ink-soft); font: 900 12px/1.2 var(--pf-mono); letter-spacing: .07em; text-transform: uppercase; }
-.playtest-shell--live .match-result-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; }
-.playtest-shell--live .match-result-actions .button { min-width: 175px; }
 
 .playtest-shell--live .playtest-vfx-cue--promotion { --vfx-ink: var(--pf-brass); }
 .playtest-shell--live .playtest-belt-promotion {
@@ -4254,13 +3223,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
   .playtest-shell--live .battle-hud-fighter strong { font-size: 14px; }
   .playtest-shell--live .versus-center { width: 44px !important; height: 40px !important; }
   .playtest-shell--live .versus-center > b { width: 34px !important; height: 24px !important; font-size: 18px; }
-  .playtest-shell--live .match-report { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
-  .playtest-shell--live .victory-certificate { padding: 22px 17px; }
-  .playtest-shell--live .victory-stamp { position: relative; top: auto; right: auto; width: 82px; height: 82px; margin: -5px 0 12px auto; }
-  .playtest-shell--live .victory-fighter { grid-template-columns: 1fr; gap: 15px; padding-right: 0; }
-  .playtest-shell--live .victory-certificate-footer { align-items: stretch; flex-direction: column; }
-  .playtest-shell--live .match-result-actions { justify-content: stretch; }
-  .playtest-shell--live .match-result-actions .button { flex: 1 1 180px; min-width: 0; }
 }
 
 /* The fighter panels are the health meter now: a tinted remainder field,
@@ -4532,16 +3494,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
     text-transform: uppercase;
     white-space: nowrap;
   }
-  .playtest-shell--live .live-mat-play--stage .mat-card-action {
-    display: block;
-    color: var(--pf-action) !important;
-    font-size: 5px;
-    font-style: normal;
-    font-weight: 950;
-    letter-spacing: .06em;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
   .playtest-shell--live .live-mat-play--stage .mat-lane-cards > p {
     grid-column: 1 / -1;
     align-self: center;
@@ -4686,9 +3638,7 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .playtest-shell--live .fighter-equipment-tabs.is-pulsing .fighter-loadout-launch,
   .playtest-shell--live .fighter-combo-launch.is-pulsing,
-  .playtest-shell--live .fighter-equipment-tabs.is-pulsing::after,
   .playtest-shell--live .playtest-belt-promotion { animation: none !important; }
 }
 
@@ -4703,23 +3653,11 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
    screens so the board fits a 768-900px laptop.
    ======================================================================== */
 @media (min-width: 1101px), (min-width: 1024px) and (orientation: landscape) {
-  .playtest-shell--live > .playtest-workspace--hand {
-    position: sticky;
-    bottom: 58px;
-    z-index: var(--layer-floating);
-    margin-top: 10px;
-  }
-  .playtest-shell--live > .playtest-workspace--hand > .hand-panel {
-    box-shadow: 0 -10px 0 color-mix(in srgb, var(--mat-canvas) 70%, transparent), 0 -18px 34px rgba(2, 8, 16, .22) !important;
-  }
-  .playtest-shell--live > .playtest-utility-dock { position: sticky; bottom: 0; z-index: calc(var(--layer-floating) + 1); }
 
   /* Empty filing trays shrink to a one-line slip instead of a 187px blank. */
   .playtest-shell--live .live-mat-play--stage .mat-lane:not(:has(.mat-lane-cards > button)) .mat-lane-cards { min-height: 0; height: auto; padding-block: 8px; }
 
   /* Hand cards scale with the available height. zoom (not transform) so the row's layout box shrinks too. */
-  .playtest-shell--live .playtest-workspace--hand .play-card-row { min-height: 0; padding-top: 22px; padding-bottom: 10px; }
-  .playtest-shell--live .hand-panel { padding-top: 10px !important; padding-bottom: 10px !important; row-gap: 8px !important; }
 
   /* The board takes the height the docked hand leaves. --mat-hand-h is set per height tier below. */
   .playtest-shell.playtest-shell--live { --mat-hand-h: 483px; --playtest-arena-height: clamp(390px, calc(100dvh - var(--mat-hand-h) - 140px), 660px); }
@@ -4731,28 +3669,16 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 }
 @media (min-width: 1101px) and (max-height: 960px), (min-width: 1024px) and (orientation: landscape) and (max-height: 960px) {
   .playtest-shell.playtest-shell--live { --mat-hand-h: 365px; }
-  .playtest-shell--live .playtest-workspace--hand .play-card-row { zoom: .7; }
-  .playtest-shell--live .hand-panel > header { min-height: 0; padding-block: 8px; }
-  .playtest-shell--live .hand-panel > header h2 { font-size: 22px; }
 }
 @media (min-width: 1101px) and (max-height: 820px), (min-width: 1024px) and (orientation: landscape) and (max-height: 820px) {
   .playtest-shell.playtest-shell--live { --mat-hand-h: 318px; }
-  .playtest-shell--live .playtest-workspace--hand .play-card-row { zoom: .58; }
-  .playtest-shell--live .hand-panel > header .eyebrow { display: none; }
 }
 @media (min-width: 1101px) and (max-height: 700px), (min-width: 1024px) and (orientation: landscape) and (max-height: 700px) {
   .playtest-shell.playtest-shell--live { --mat-hand-h: 285px; }
-  .playtest-shell--live .playtest-workspace--hand .play-card-row { zoom: .5; }
 }
 
 /* Phones: pin the next legal action to the bottom edge. */
 @media (max-width: 760px) {
-  .playtest-shell--live .hand-panel > header > .playtest-action-dock {
-    position: fixed;
-    inset: auto 8px calc(8px + env(safe-area-inset-bottom, 0px));
-    z-index: var(--layer-drawer);
-    box-shadow: 0 6px 0 var(--mat-line-strong), 0 14px 30px rgba(2, 8, 16, .3) !important;
-  }
   .site-frame:has(.playtest-shell--live) { padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
   .site-frame:has(.playtest-shell--live) .paper-toast-stack { bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
   .playtest-shell--live .live-mat-play--stage .mat-lane-cards > p { font-size: 12px; line-height: 1.35; }
@@ -4770,42 +3696,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 .playtest-vfx-cue--combat.playtest-vfx-cue--damage { border-width: 3px; box-shadow: 5px 6px 0 rgba(23, 33, 29, .78), 0 0 0 4px rgba(255, 246, 215, .5); }
 
 /* K.O.: a cut-paper slam that lands first, then the certificate slides in under it. */
-.match-result .ko-slam {
-  position: fixed;
-  inset: 0;
-  z-index: 2;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 14px;
-  pointer-events: none;
-  animation: pf-ko-slam 1.5s cubic-bezier(.2, 1.4, .35, 1) both;
-}
-.match-result .ko-slam b {
-  color: var(--pf-action);
-  font-family: var(--pf-impact);
-  font-size: clamp(5rem, 17vw, 13rem);
-  font-weight: 400;
-  line-height: .9;
-  letter-spacing: .02em;
-  transform: rotate(-7deg) skewX(-6deg);
-  text-shadow: 6px 6px 0 #fffaf0, 13px 13px 0 var(--pf-stage), 20px 22px 34px rgba(0, 0, 0, .35);
-}
-.match-result .ko-slam span {
-  border: 3px solid var(--pf-stage);
-  padding: 8px 16px 6px;
-  color: var(--pf-stage);
-  background: #f0dca9;
-  font-family: var(--pf-label);
-  font-size: clamp(14px, 2vw, 20px);
-  font-weight: 700;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  transform: rotate(3deg);
-  box-shadow: 5px 6px 0 rgba(0, 0, 0, .3);
-}
-.match-result.is-defeat .ko-slam b { color: #fffaf0; text-shadow: 6px 6px 0 var(--pf-action-deep), 13px 13px 0 var(--pf-stage), 20px 22px 34px rgba(0, 0, 0, .35); }
-.match-result .victory-certificate { animation: pf-ko-certificate .55s cubic-bezier(.2, .9, .3, 1) 1.15s both; }
 @keyframes pf-ko-slam {
   0% { opacity: 0; transform: scale(2.6) rotate(-14deg); }
   18% { opacity: 1; transform: scale(.94) rotate(1deg); }
@@ -4816,22 +3706,10 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 @keyframes pf-ko-certificate { from { opacity: 0; transform: translateY(40px) rotate(1.5deg); } to { opacity: 1; transform: none; } }
 
 /* The closing stamp: larger circle so 'FIELD TEST' fits inside the ring. */
-.victory-stamp { width: 124px; height: 124px; text-align: center; line-height: 1; }
-.victory-stamp b { font-size: 14px; letter-spacing: .02em; }
 
 /* Reduced motion: no slam. The K.O. stays as a still header above the certificate. */
-@media (prefers-reduced-motion: reduce) {
-  .match-result .ko-slam { position: static; animation: none !important; padding-top: 24px; }
-  .match-result .ko-slam b { font-size: clamp(3.4rem, 10vw, 6rem); }
-  .match-result .victory-certificate { animation: none !important; }
-}
-.playtest-shell--live:is(.motion-reduced, .motion-off) .match-result .ko-slam { position: static; animation: none !important; padding-top: 24px; }
-.playtest-shell--live:is(.motion-reduced, .motion-off) .match-result .ko-slam b { font-size: clamp(3.4rem, 10vw, 6rem); }
-.playtest-shell--live:is(.motion-reduced, .motion-off) .match-result .victory-certificate { animation: none !important; }
 
 /* Initiate with nothing to equip: the hand rests instead of looking broken. */
-.playtest-shell--live .hand-panel--idle .play-card.is-disabled { filter: saturate(.75) brightness(.97); }
-:root[data-theme="dark"] .playtest-shell--live .hand-panel--idle .play-card.is-disabled { filter: saturate(.75) brightness(.85); }
 
 /* Belt requirements read as a form checklist, not a disabled action button. */
 .playtest-shell--live .ascend-belt.belt-panel > .belt-requirements { grid-area: belt-promote; justify-self: start; width: min(100%, 420px); }
@@ -4869,14 +3747,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 .playtest-shell--live .fight-log-dialog h2 { margin: 2px 0 4px; color: #1c1c1a !important; font-family: var(--pf-impact) !important; font-size: 30px !important; text-align: center; text-transform: uppercase; }
 .playtest-shell--live .fight-log-dialog > p { margin: 0 0 14px; padding-bottom: 12px; border-bottom: 2px dashed #a9a69c; color: #55554f !important; font-size: 11px; text-align: center; }
 .playtest-shell--live .fight-log-dialog .modal-close { color: #2a2a28 !important; border-color: #a9a69c !important; background: transparent !important; }
-.playtest-shell--live .fight-log-groups > section { border-left: 0 !important; padding-left: 0; }
-.playtest-shell--live .fight-log-groups > section + section { border-top: 2px dashed #a9a69c; padding-top: 10px; }
-.playtest-shell--live .fight-log-groups h3 { display: flex; justify-content: space-between; gap: 10px; color: #1c1c1a !important; font-family: var(--pf-mono) !important; font-size: 11px !important; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
-.playtest-shell--live .fight-log-groups h3::after { content: "* * *"; color: #a9a69c; }
-.playtest-shell--live .fight-log-groups ol { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.playtest-shell--live .fight-log-groups li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 8px; color: #2a2a28 !important; font-size: 11px; line-height: 1.45; border: 0 !important; background: none !important; }
-.playtest-shell--live .fight-log-groups li b { color: #8a867b !important; font-weight: 500; font-variant-numeric: tabular-nums; }
-.playtest-shell--live .fight-log-groups li b::before { content: "#"; }
 
 /* Market price tags: the Focus cost hangs off the card edge like a shop tag. */
 .playtest-shell--live .ascend-market-grid .play-card-meta { overflow: visible !important; }
@@ -5115,8 +3985,7 @@ body:has(> .scene-reveal) .playtest-shell--live > .playtest-vfx-layer { display:
 .mat-stage-curtain--right { right: 0; transform: scaleX(-1); }
 .mat-stage-floor { position: absolute; left: -4%; right: -4%; bottom: 0; height: 24%; border-top: 3px solid var(--stage-ink-deep, var(--pf-stage-edge)); background: linear-gradient(var(--pf-floor-top), var(--pf-floor-bottom)); clip-path: polygon(4% 0, 96% 0, 100% 100%, 0 100%); }
 .mat-stage-floor::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), var(--pf-floor-seam) calc(10% - 1px) 10%); }
-.playtest-shell.mat-v3 > .playtest-arena > .playtest-table,
-.playtest-shell.mat-v3 > .playtest-arena > .playtest-active-variants { position: relative; z-index: 1; }
+.playtest-shell.mat-v3 > .playtest-arena > .playtest-table { position: relative; z-index: 1; }
 .playtest-shell.mat-v3 .playtest-table { padding: 12px 30px 14px !important; background: transparent !important; }
 
 /* ---------- FIGHTERS as standees ---------- */
@@ -5230,86 +4099,17 @@ body:has(> .scene-reveal) .playtest-shell--live > .playtest-vfx-layer { display:
   /* Hand: the printed cards themselves, fanned on an arc. Overlap is computed from the hand size so any
      hand fits the width; hover/focus lifts a card upright and the selected card stands in front. */
   .playtest-shell.playtest-shell--live.mat-v3 { --hand-card-w: clamp(112px, 9.6vw, 150px); }
-  .playtest-shell.mat-v3 > .playtest-workspace--hand > .hand-panel {
-    padding: 8px 18px 6px !important; border: 3px solid var(--stage-ink-deep) !important; border-radius: 12px !important;
-    background: linear-gradient(180deg, var(--mat-raised), var(--mat-surface)) !important; overflow: visible !important;
-  }
-  .playtest-shell.mat-v3 > .playtest-workspace--hand > .hand-panel::before,
-  .playtest-shell.mat-v3 > .playtest-workspace--hand > .hand-panel::after { display: none !important; }
-  .playtest-shell.mat-v3 .hand-panel > header { min-height: 0 !important; padding: 2px 0 0 !important; align-items: center !important; }
-  .playtest-shell.mat-v3 .hand-panel > header .eyebrow { margin-bottom: 0 !important; }
-  .playtest-shell.mat-v3 .hand-panel > header h2 { font-family: var(--pf-display) !important; font-size: 22px !important; font-weight: 400 !important; text-transform: uppercase; }
-  .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-row {
-    zoom: 1 !important; height: calc(var(--hand-card-w) * 15 / 11 + 52px) !important; min-height: 0 !important; overflow: visible !important;
-    display: flex !important; align-items: flex-start !important; justify-content: center !important;
-    padding: 14px 24px 0 !important; border: 0 !important; background: transparent !important;
-  }
-  .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-row .play-card {
-    flex: 0 0 var(--hand-card-w) !important; width: var(--hand-card-w) !important; min-width: 0 !important;
-    margin: 0 min(-4px, calc((100vw - 200px - var(--hand-total, 7) * var(--hand-card-w)) / (2 * var(--hand-total, 7)))) !important;
-    border: 0 !important; background: transparent !important; box-shadow: none !important;
-    transform-origin: 50% 380% !important; transform: rotate(calc(var(--hand-angle, 0deg) * .6)) !important;
-    transition: transform .2s cubic-bezier(.2, 1.2, .4, 1), filter .18s ease !important;
-  }
-  .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-main {
-    display: grid !important; grid-template-rows: auto auto !important; gap: 0 !important; height: auto !important; min-height: 0 !important; overflow: visible !important;
-    padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important;
-  }
-  .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-art-window {
-    display: block !important; width: 100% !important; height: auto !important; aspect-ratio: 11 / 15 !important; margin: 0 !important; overflow: hidden !important;
-    border-radius: 8px !important; background: var(--mat-dim) !important; box-shadow: 0 0 0 2px var(--stage-ink-deep), 3px 4px 0 var(--stage-ink-deep) !important;
-  }
-  .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-art-window > img { width: 100% !important; height: 100% !important; object-fit: contain !important; object-position: center !important; }
-  .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-art-window:has(img) ~ .play-card-fallback,
-  .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-kind { display: none !important; }
-  .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-meta {
-    display: flex !important; align-items: center !important; justify-content: center !important; gap: 8px !important; height: 24px !important; margin: 6px 4px 0 !important; padding: 0 6px !important;
-    border: 2px solid var(--stage-ink-deep) !important; border-radius: 999px !important; background: var(--mat-raised) !important; font-size: 11px !important;
-  }
-  .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-meta em { display: none !important; }
-  .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-inspect { top: 6px !important; right: 6px !important; }
-  .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-row .play-card:hover,
-  .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-row .play-card:focus-within {
-    z-index: var(--layer-floating) !important; transform: translateY(-28px) rotate(0deg) scale(1.14) !important;
-    filter: drop-shadow(0 18px 18px rgba(5, 13, 23, .35)) !important;
-  }
   /* The selected card stands upright in front of the fan (the Design Lab hand treatment). */
-  .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-row .play-card.is-selected {
-    z-index: calc(var(--layer-floating) + 1) !important; transform: translateY(-34px) rotate(0deg) scale(1.16) !important; outline: 0 !important;
-    filter: drop-shadow(0 0 0 var(--pf-action)) drop-shadow(0 0 12px color-mix(in srgb, var(--pf-action) 75%, transparent)) drop-shadow(0 20px 20px rgba(5, 13, 23, .4)) !important;
-  }
-  .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-row .play-card.is-selected::after {
-    content: "SELECTED"; position: absolute; top: -12px; left: 50%; z-index: 5; translate: -50% 0; border: 2px solid var(--stage-ink-deep); border-radius: 4px; padding: 1px 7px;
-    color: var(--pf-on-action); background: var(--pf-action); font-family: var(--pf-impact); font-size: 9px; letter-spacing: .06em; transform: rotate(-4deg);
-  }
-  .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-row .play-card.is-disabled { filter: saturate(.3) brightness(.82) !important; }
-  :root[data-theme="dark"] .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-row .play-card.is-disabled { filter: saturate(.3) brightness(.6) !important; }
 
   /* Next legal action: a big ember button, not a form row. */
-  .playtest-shell.mat-v3 .hand-panel > header > .playtest-action-dock {
-    border: 3px solid var(--stage-ink-deep) !important; border-radius: 10px !important; box-shadow: 4px 5px 0 var(--stage-ink-deep) !important;
-  }
-  .playtest-shell.mat-v3 .playtest-action-dock button:not(.dock-secondary) {
-    min-height: 52px !important; border: 3px solid var(--stage-ink-deep) !important; border-radius: 8px 4px 8px 5px !important; padding: 0 22px !important;
-    color: var(--pf-on-action) !important; background: var(--pf-action) !important; box-shadow: 4px 5px 0 var(--stage-ink-deep) !important;
-    font-family: var(--pf-display) !important; font-size: 20px !important; text-transform: uppercase !important; transform: rotate(-1.5deg); transition: transform .15s ease;
-  }
-  .playtest-shell.mat-v3 .playtest-action-dock button:not(.dock-secondary):hover { transform: translate(-1px, -2px) rotate(-2.5deg); }
 }
 @media (min-width: 1101px) and (max-height: 820px), (min-width: 1024px) and (orientation: landscape) and (max-height: 820px) {
   .playtest-shell.playtest-shell--live.mat-v3 { --hand-card-w: clamp(100px, 8vw, 122px); }
 }
-@media (prefers-reduced-motion: reduce) { .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-row .play-card { transition: none !important; } }
 /* The selected highlight lives on the card art, not on the old outline box. */
-.playtest-shell.mat-v3 .playtest-workspace--hand .play-card.is-selected .play-card-main,
-.playtest-shell.mat-v3 .playtest-workspace--hand .play-card.is-selected { outline: 0 !important; border-color: transparent !important; box-shadow: none !important; }
-.playtest-shell.mat-v3 .playtest-workspace--hand .play-card.is-selected .play-card-art-window { box-shadow: 0 0 0 3px var(--pf-action), 0 0 0 6px var(--stage-ink-deep), 4px 6px 0 6px var(--stage-ink-deep) !important; }
 
 .playtest-shell.mat-v3 .battle-hud-fighter > div > i { opacity: 1 !important; }
 /* Lifted cards pivot at their own base, so scaling doesn't fling them up the arc. */
-.playtest-shell.mat-v3 .playtest-workspace--hand .play-card-row .play-card:hover,
-.playtest-shell.mat-v3 .playtest-workspace--hand .play-card-row .play-card:focus-within,
-.playtest-shell.mat-v3 .playtest-workspace--hand .play-card-row .play-card.is-selected { transform-origin: 50% 100% !important; }
 .playtest-shell.mat-v3 .battle-hud-fighter--player > div > i { grid-column: 1 !important; grid-row: 1 !important; }
 .playtest-shell.mat-v3 .battle-hud-fighter--player > div > strong { grid-column: 2 !important; grid-row: 1 !important; }
 .playtest-shell.mat-v3 .battle-hud-fighter--ai > div > strong { grid-column: 1 !important; grid-row: 1 !important; }
@@ -5322,34 +4122,16 @@ body:has(> .scene-reveal) .playtest-shell--live > .playtest-vfx-layer { display:
 .playtest-shell.mat-v3 .versus-center > .phase-ribbon { grid-column: 2; grid-row: 1 / 3; margin-top: 0; }
 @media (min-width: 1101px), (min-width: 1024px) and (orientation: landscape) {
   .playtest-shell.playtest-shell--live.mat-v3 { --playtest-arena-height: clamp(310px, calc(100dvh - 64px - (var(--hand-card-w) * 15 / 11 + 52px) - 140px), 720px) !important; }
-  .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-row { padding-bottom: 14px !important; height: calc(var(--hand-card-w) * 15 / 11 + 66px) !important; }
 }
 @media (min-width: 1101px) and (max-height: 820px), (min-width: 1024px) and (orientation: landscape) and (max-height: 820px) {
-  .playtest-shell.mat-v3 .hand-panel > header .eyebrow { display: none !important; }
-  .playtest-shell.mat-v3 .hand-panel > header h2 { font-size: 18px !important; }
-  .playtest-shell.mat-v3 .playtest-action-dock button:not(.dock-secondary) { min-height: 44px !important; font-size: 17px !important; }
   .playtest-shell.mat-v3 .fighter-panel.living-fighter-card,
   .playtest-shell.mat-v3 .fighter-panel.living-fighter-card.is-enemy,
   .playtest-shell.mat-v3 .fighter-column:has(.fighter-combo-rack) .fighter-panel.living-fighter-card { grid-template-rows: 36px minmax(80px, 1fr) 38px 32px 0 0 32px !important; }
   .playtest-shell.mat-v3 .fighter-status-tray, .playtest-shell.mat-v3 .fighter-ability { display: none !important; }
 }
 /* Hover must never move a card out from under the pointer (that flickers). Grow from the base instead of sliding. */
-@media (min-width: 1101px), (min-width: 1024px) and (orientation: landscape) {
-  .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-row .play-card:hover,
-  .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-row .play-card:focus-within { transform: rotate(0deg) scale(1.2) !important; }
-  .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-row .play-card.is-selected { transform: rotate(0deg) scale(1.24) !important; }
-}
 /* Arc = a per-card drop (--hand-arc is distance-from-center squared) + a tilt about the card's own base.
    Hover keeps the drop and only straightens/grows, so the card never leaves the pointer. */
-@media (min-width: 1101px), (min-width: 1024px) and (orientation: landscape) {
-  .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-row .play-card {
-    transform-origin: 50% 100% !important;
-    transform: translateY(calc(var(--hand-arc, 0) * 3.5px)) rotate(calc(var(--hand-angle, 0deg) * .8)) !important;
-  }
-  .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-row .play-card:hover,
-  .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-row .play-card:focus-within { transform: translateY(calc(var(--hand-arc, 0) * 3.5px)) rotate(0deg) scale(1.2) !important; }
-  .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-row .play-card.is-selected { transform: translateY(calc(var(--hand-arc, 0) * 3.5px - 10px)) rotate(0deg) scale(1.24) !important; }
-}
 
 /* ---------- Mat v3 on phones: face-off row, clash below, swipeable hand ---------- */
 @media (max-width: 760px) {
@@ -5389,30 +4171,11 @@ body:has(> .scene-reveal) .playtest-shell--live > .playtest-vfx-layer { display:
   .playtest-shell.mat-v3 .fighter-stats.fighter-stats--combat > b small { display: none !important; }
   .playtest-shell.mat-v3 .fighter-resource-strip { grid-template-columns: minmax(0, 1fr) auto !important; gap: 4px !important; }
   .playtest-shell.mat-v3 .fighter-xp-meter small { display: none !important; }
-  .playtest-shell.mat-v3 .fighter-combo-rack, .playtest-shell.mat-v3 .fighter-combo-launch { display: none !important; }
+  .playtest-shell.mat-v3 .fighter-combo-launch { display: none !important; }
   .mat-stage-floor { top: 205px; bottom: auto; height: 72px; }
   .mat-stage-curtain { bottom: auto; height: 250px; width: 12px; }
 
   /* Hand: printed cards in a swipeable row. */
-  .playtest-shell.mat-v3 > .playtest-workspace--hand > .hand-panel { border: 3px solid var(--stage-ink-deep) !important; border-radius: 10px !important; padding: 8px 0 10px !important; overflow: hidden !important; }
-  .playtest-shell.mat-v3 > .playtest-workspace--hand > .hand-panel::before,
-  .playtest-shell.mat-v3 > .playtest-workspace--hand > .hand-panel::after { display: none !important; }
-  .playtest-shell.mat-v3 .hand-panel > header { padding: 0 12px !important; }
-  .playtest-shell.mat-v3 .hand-panel > header h2 { font-family: var(--pf-display) !important; font-size: 19px !important; font-weight: 400 !important; text-transform: uppercase; }
-  .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-row {
-    zoom: 1 !important; display: flex !important; gap: 10px !important; height: auto !important; min-height: 0 !important; overflow-x: auto !important; overflow-y: visible !important;
-    justify-content: flex-start !important; padding: 16px 14px 6px !important; scroll-snap-type: x proximity; border: 0 !important; background: transparent !important;
-  }
-  .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-row .play-card { flex: 0 0 126px !important; width: 126px !important; margin: 0 !important; transform: none !important; scroll-snap-align: center; border: 0 !important; background: transparent !important; box-shadow: none !important; }
-  .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-row .play-card.is-selected { transform: translateY(-10px) !important; }
-  .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-main { display: grid !important; height: auto !important; min-height: 0 !important; padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
-  .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-art-window { display: block !important; width: 100% !important; height: auto !important; aspect-ratio: 11 / 15 !important; margin: 0 !important; border-radius: 8px !important; box-shadow: 0 0 0 2px var(--stage-ink-deep), 3px 4px 0 var(--stage-ink-deep) !important; }
-  .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-art-window > img { width: 100% !important; height: 100% !important; object-fit: contain !important; }
-  .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-art-window:has(img) ~ .play-card-fallback,
-  .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-kind,
-  .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-meta em { display: none !important; }
-  .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-meta { display: flex !important; justify-content: center !important; gap: 6px !important; height: 22px !important; margin: 6px 0 0 !important; border: 2px solid var(--stage-ink-deep) !important; border-radius: 999px !important; background: var(--mat-raised) !important; font-size: 10px !important; }
-  .playtest-shell.mat-v3 .playtest-workspace--hand .play-card.is-selected .play-card-art-window { box-shadow: 0 0 0 3px var(--pf-action), 0 0 0 5px var(--stage-ink-deep) !important; }
 }
 @media (max-width: 760px) {
   .playtest-shell.mat-v3 .fighter-stats.fighter-stats--combat > b { display: flex !important; align-items: center !important; justify-content: center !important; gap: 3px !important; }
@@ -5557,31 +4320,12 @@ body:has(> .scene-reveal) .playtest-shell--live > .playtest-vfx-layer { display:
   }
   .playtest-shell.mat-v3 > .playtest-arena { height: var(--playtest-arena-height) !important; min-height: 0 !important; max-height: none !important; }
   .playtest-shell.mat-v3 > .playtest-arena > .playtest-table { height: 100% !important; min-height: 0 !important; }
-  .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-row { height: calc(var(--hand-card-w) * 15 / 11 + 50px) !important; padding: 12px 24px 0 !important; }
-  .playtest-shell.mat-v3 .hand-panel > header { height: var(--hand-header-h) !important; min-height: 0 !important; padding: 0 !important; }
-  .playtest-shell.mat-v3 .hand-panel > header > .playtest-action-dock { min-height: 0 !important; padding-block: 4px !important; }
-  .playtest-shell.mat-v3 .playtest-action-dock button:not(.dock-secondary) { min-height: 46px !important; font-size: 18px !important; }
 
   /* Frosted, translucent hand. */
-  .playtest-shell.mat-v3 > .playtest-workspace--hand > .hand-panel {
-    background: color-mix(in srgb, var(--mat-surface) 62%, transparent) !important;
-    backdrop-filter: blur(10px) saturate(1.1); -webkit-backdrop-filter: blur(10px) saturate(1.1);
-    box-shadow: 0 -8px 24px rgba(2, 8, 16, .25) !important;
-  }
   /* Empty hand space is click-through; cards, the header text and the action dock stay interactive. */
-  .playtest-shell.mat-v3 > .playtest-workspace--hand,
-  .playtest-shell.mat-v3 > .playtest-workspace--hand > .hand-panel,
-  .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-row,
-  .playtest-shell.mat-v3 .hand-panel > header { pointer-events: none !important; }
-  .playtest-shell.mat-v3 .playtest-workspace--hand .play-card,
-  .playtest-shell.mat-v3 .hand-panel > header > *,
-  .playtest-shell.mat-v3 .hand-panel > :not(header):not(.play-card-row) { pointer-events: auto !important; }
 }
 @media (min-width: 1101px) and (max-height: 820px), (min-width: 1024px) and (orientation: landscape) and (max-height: 820px) {
   .playtest-shell.playtest-shell--live.mat-v3 { --hand-card-w: clamp(92px, 7.2vw, 110px); --hand-header-h: 54px; }
-}
-@media (prefers-reduced-transparency: reduce) {
-  .playtest-shell.mat-v3 > .playtest-workspace--hand > .hand-panel { background: var(--mat-surface) !important; backdrop-filter: none; }
 }
 @media (min-width: 1101px) and (max-height: 820px), (min-width: 1024px) and (orientation: landscape) and (max-height: 820px) {
   .playtest-shell.playtest-shell--live.mat-v3 { --clash-card-h: 84px; }
@@ -5593,12 +4337,6 @@ body:has(> .scene-reveal) .playtest-shell--live > .playtest-vfx-layer { display:
   .playtest-shell.mat-v3 .combat-stage-heading > button { padding: 3px 10px !important; }
   .playtest-shell.mat-v3 .combat-stage-heading > button > b { font-size: 16px !important; }
   .playtest-shell.mat-v3 .combat-zone-board > span { min-height: 28px !important; }
-}
-@media (min-width: 1101px), (min-width: 1024px) and (orientation: landscape) {
-  .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-row .play-card { transform: translateY(calc(var(--hand-arc, 0) * 2px)) rotate(calc(var(--hand-angle, 0deg) * .7)) !important; }
-  .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-row .play-card:hover,
-  .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-row .play-card:focus-within { transform: translateY(calc(var(--hand-arc, 0) * 2px)) rotate(0deg) scale(1.2) !important; }
-  .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-row .play-card.is-selected { transform: translateY(calc(var(--hand-arc, 0) * 2px - 10px)) rotate(0deg) scale(1.24) !important; }
 }
 
 /* ---------- v3.1: standee stands, phase ribbon on the stage ---------- */
@@ -5770,8 +4508,7 @@ body:has(> .scene-reveal) .playtest-shell--live > .playtest-vfx-layer { display:
   text-shadow: 2px 2px 0 var(--pf-stage-edge);
 }
 .playtest-shell.mat-v3 .ascend-market > header p,
-.playtest-shell.mat-v3 .ascend-belt > p,
-.playtest-shell.mat-v3 .combo-digital-note { color: var(--shop-muted) !important; font-size: 12.5px !important; }
+.playtest-shell.mat-v3 .ascend-belt > p { color: var(--shop-muted) !important; font-size: 12.5px !important; }
 .playtest-shell.mat-v3 .ascend-belt > p b { color: var(--shop-cream); }
 .playtest-shell.mat-v3 .ascend-belt > p em { color: #f0dca9; }
 
@@ -5797,16 +4534,6 @@ body:has(> .scene-reveal) .playtest-shell--live > .playtest-vfx-layer { display:
 .playtest-shell.mat-v3 .ascend-market-grid .play-card.is-selected:is(:hover, :focus-within) { transform: translateY(-12px) scale(1.02); }
 
 /* Featured Combo launcher: a taped-up promo poster */
-.playtest-shell.mat-v3 .ascend-featured-combo[data-combo-popout="ready"]:not(.is-open) {
-  border: 2px solid var(--pf-stage-edge) !important;
-  border-radius: 10px 3px 10px 3px !important;
-  background: var(--shop-cream) !important;
-  box-shadow: 5px 6px 0 var(--pf-violet) !important;
-  rotate: 1.5deg;
-}
-.playtest-shell.mat-v3 .ascend-featured-combo[data-combo-popout="ready"]:not(.is-open),
-.playtest-shell.mat-v3 .ascend-featured-combo[data-combo-popout="ready"]:not(.is-open) * { color: var(--shop-ink) !important; }
-.playtest-shell.mat-v3 .ascend-featured-combo[data-combo-popout="ready"]:not(.is-open) > header h3 { font-family: var(--pf-display) !important; font-weight: 400 !important; font-size: 22px !important; }
 
 /* Belt Check: certification slips pinned to the wall */
 .playtest-shell.mat-v3 .ascend-belt.belt-panel {
@@ -5869,22 +4596,12 @@ body:has(> .scene-reveal) .playtest-shell--live > .playtest-vfx-layer { display:
   box-shadow: none !important;
 }
 .playtest-shell.mat-v3 .ascend-desk :focus-visible { outline: 3px solid #f0dca9 !important; outline-offset: 3px !important; }
-
-.playtest-shell.mat-v3 .ascend-belt .training-stripe-rack {
-  border: 2px solid var(--pf-stage-edge) !important;
-  border-left: 6px solid var(--pf-brass) !important;
-  border-radius: 8px 3px 8px 3px !important;
-  color: var(--pf-ink) !important;
-  background: var(--pf-surface-raised) !important;
-  box-shadow: 3px 4px 0 var(--pf-stage-edge) !important;
-}
 @media (max-width: 760px) {
   .playtest-shell.mat-v3 .ascend-desk--functional > .ascend-desk-header::before { display: none; }
   .playtest-shell.mat-v3 .ascend-market > header { display: grid !important; gap: 4px !important; align-items: start !important; }
   .playtest-shell.mat-v3 .ascend-market > header h3 { font-size: 22px !important; }
   .playtest-shell.mat-v3 .ascend-belt .belt-track { display: flex !important; flex-wrap: nowrap !important; justify-content: space-between !important; gap: 2px !important; padding: 8px !important; }
   .playtest-shell.mat-v3 .ascend-belt .belt-track span { width: 28px !important; min-width: 0 !important; height: 28px !important; flex: 0 0 28px !important; margin: 0 !important; }
-  .playtest-shell.mat-v3 .ascend-featured-combo[data-combo-popout="ready"]:not(.is-open) { rotate: 0deg; box-shadow: 4px 4px 0 var(--pf-violet) !important; }
   .playtest-shell.mat-v3 .ascend-desk-backdrop > .ascend-desk { box-shadow: 5px 6px 0 var(--pf-stage-edge) !important; }
   .playtest-shell.mat-v3 .ascend-desk-header h2 { font-size: 26px !important; }
   .playtest-shell.mat-v3 .ascend-desk-balance { rotate: 0deg; }
@@ -5972,8 +4689,6 @@ body:has(> .scene-reveal) .playtest-shell--live > .playtest-vfx-layer { display:
   text-transform: uppercase;
   animation: pf-tag-ready 1.6s ease-in-out infinite;
 }
-.playtest-shell.mat-v3 .roster-action--next { color: #f0dca9; background: linear-gradient(to top, rgba(0, 0, 0, .45) 0 16px, transparent 16px); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
-.playtest-shell.mat-v3 .roster-action--next[aria-pressed="true"] { color: #18202b; background: linear-gradient(to top, #f0dca9 0 16px, transparent 16px); }
 .playtest-shell.mat-v3 .roster-action:hover { filter: brightness(1.08); }
 .playtest-shell.mat-v3 .roster-action:focus-visible { outline: 3px solid #f0dca9; outline-offset: 2px; }
 @keyframes pf-tag-ready { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--pf-action) 0%, transparent); } 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--pf-action) 40%, transparent); } }
@@ -5985,41 +4700,9 @@ body:has(> .scene-reveal) .playtest-shell--live > .playtest-vfx-layer { display:
    BOSS BLITZ: the Boss dossier (stage ladder, Boss Rule, Guard, Enraged) and a
    Boss column without player-only bookkeeping (Belt, XP, Focus, Combos).
    ========================================================================== */
-.playtest-shell.mat-v3 .boss-dossier {
-  display: grid;
-  gap: 5px;
-  margin: 0 0 6px;
-  border: 2px solid var(--pf-stage-edge);
-  border-top: 4px solid var(--pf-violet);
-  border-radius: 10px 3px 10px 3px;
-  padding: 6px 8px 7px;
-  color: #fffaf0;
-  background: color-mix(in srgb, var(--pf-stage) 92%, transparent);
-  box-shadow: 3px 4px 0 var(--pf-stage-edge);
-}
-.playtest-shell.mat-v3 .boss-dossier.is-enraged { border-top-color: var(--pf-danger); box-shadow: 3px 4px 0 var(--pf-stage-edge), 0 0 0 2px color-mix(in srgb, var(--pf-danger) 55%, transparent); }
-.playtest-shell.mat-v3 .boss-ladder { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin: 0; padding: 0; list-style: none; }
-.playtest-shell.mat-v3 .boss-ladder li { display: flex; align-items: center; gap: 5px; min-width: 0; border: 2px solid rgba(255, 250, 240, .16); border-radius: 7px 3px 7px 3px; padding: 3px 5px; font: 700 11px/1 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; opacity: .7; }
-.playtest-shell.mat-v3 .boss-ladder li b { width: 18px; height: 18px; flex: 0 0 18px; display: grid; place-items: center; border-radius: 50%; color: #18202b; background: rgba(255, 250, 240, .7); font: 400 10px/1 var(--pf-impact); }
-.playtest-shell.mat-v3 .boss-ladder li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.playtest-shell.mat-v3 .boss-ladder li.is-current { border-color: var(--pf-stage-edge); color: #18202b; background: #fffaf0; box-shadow: 0 0 0 2px var(--pf-violet); opacity: 1; }
-.playtest-shell.mat-v3 .boss-ladder li.is-current b { color: #fff; background: var(--pf-violet); }
-.playtest-shell.mat-v3 .boss-ladder li.is-cleared { opacity: .55; text-decoration: line-through; }
-.playtest-shell.mat-v3 .boss-ladder li.is-cleared b { background: #f0dca9; }
-.playtest-shell.mat-v3 .boss-rule { margin: 0; overflow: hidden; color: color-mix(in srgb, #fffaf0 82%, transparent); font-size: 11px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
-.playtest-shell.mat-v3 .boss-rule b { margin-right: 6px; color: color-mix(in srgb, var(--pf-violet) 70%, #fffaf0); font: 700 10px/1 var(--pf-label); letter-spacing: .12em; text-transform: uppercase; }
-.playtest-shell.mat-v3 .boss-rule small { opacity: .7; }
-.playtest-shell.mat-v3 .boss-status { display: flex; flex-wrap: wrap; gap: 4px; }
-.playtest-shell.mat-v3 .boss-status span { border: 1px solid rgba(255, 250, 240, .25); border-radius: 999px; padding: 2px 8px; font: 700 10px/1.3 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; }
-.playtest-shell.mat-v3 .boss-status .boss-guard { border-color: #f0dca9; color: #18202b; background: #f0dca9; }
-.playtest-shell.mat-v3 .boss-status .boss-guard.is-empty { border-color: rgba(255, 250, 240, .25); color: inherit; background: transparent; opacity: .7; }
-.playtest-shell.mat-v3 .boss-status .boss-enraged { border-color: var(--pf-danger); color: #fff; background: var(--pf-danger); animation: pf-tag-ready 1.6s ease-in-out infinite; }
-.playtest-shell.mat-v3 .boss-status .boss-waiting { border-color: var(--pf-violet); }
-@media (prefers-reduced-motion: reduce) { .playtest-shell.mat-v3 .boss-status .boss-enraged { animation: none; } }
 .playtest-shell.mat-v3 .fighter-column--boss .fighter-belt-badge,
 .playtest-shell.mat-v3 .fighter-column--boss .fighter-xp-meter,
-.playtest-shell.mat-v3 .fighter-column--boss .fighter-focus-seal,
-.playtest-shell.mat-v3 .fighter-column--boss .fighter-combo-rack { visibility: hidden; }
+.playtest-shell.mat-v3 .fighter-column--boss .fighter-focus-seal { visibility: hidden; }
 /* Roster chips with an action keep the HP bar but drop the small status line under the label. */
 .playtest-shell.mat-v3 .roster-slot:has(.roster-action) .roster-copy small { visibility: hidden; }
 
@@ -6027,81 +4710,14 @@ body:has(> .scene-reveal) .playtest-shell--live > .playtest-vfx-layer { display:
    STANDARD CLASH TABLE: seats across the top, your desk below, fight log at
    the side. Paper chips on the stage tokens, so light and Graphite dark both work.
    ========================================================================== */
-.clash-table { display: grid; grid-template-columns: minmax(0, 1fr) 300px; grid-template-areas: "head head" "seats log" "desk log"; gap: 16px; align-items: start; padding-block: 24px 60px; }
-.clash-head { grid-area: head; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; border: 3px solid var(--pf-stage-edge); border-top: 6px solid var(--pf-action); border-radius: 14px 5px 14px 5px; padding: 14px 18px; color: #fffaf0; background: linear-gradient(160deg, var(--pf-stage-glow), var(--pf-stage) 50%, var(--pf-stage-deep)); box-shadow: 7px 8px 0 var(--pf-stage-edge); }
-.clash-head > div:first-child { flex: 1 1 280px; }
-.clash-head .eyebrow { color: color-mix(in srgb, var(--pf-action) 62%, #fffaf0); }
-.clash-head h1 { margin: 4px 0 0; color: #fffaf0; font: 400 clamp(24px, 2.6vw, 34px)/1.05 var(--pf-display); text-shadow: 3px 3px 0 var(--pf-stage-edge); }
-.clash-head .button.ghost { color: #fffaf0; border-color: rgba(255, 250, 240, .5); background: transparent; min-height: 44px; }
-.clash-location { flex: 0 1 340px; display: grid; gap: 2px; border: 2px solid var(--pf-stage-edge); border-radius: 10px 3px 10px 3px; padding: 8px 12px; color: #18202b; background: #fffaf0; box-shadow: 4px 4px 0 var(--pf-stage-edge); }
-.clash-location span { color: var(--pf-action); font: 700 10px/1 var(--pf-label); letter-spacing: .12em; text-transform: uppercase; }
-.clash-location b { font: 400 18px/1.1 var(--pf-display); }
-.clash-location small { color: #4a4f57; font-size: 12px; line-height: 1.35; }
-
-.clash-seats { grid-area: seats; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
-.clash-seat { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 10px; align-items: center; min-height: 92px; border: 2px solid var(--pf-line-strong); border-radius: 12px 4px 12px 4px; padding: 10px 12px; color: var(--pf-ink); background: var(--pf-surface-raised); box-shadow: 4px 5px 0 var(--pf-line-strong); text-align: left; font: inherit; }
-button.clash-seat { cursor: pointer; transition: transform 140ms ease, box-shadow 140ms ease; }
-button.clash-seat:hover { transform: translateY(-2px); }
-.clash-seat:focus-visible { outline: 3px solid var(--pf-action); outline-offset: 3px; }
-.clash-seat.is-you { border-color: var(--pf-ink); }
-.clash-seat.is-active { box-shadow: 0 0 0 3px var(--pf-brass), 4px 5px 0 var(--pf-line-strong); }
-.clash-seat.is-target { border-color: var(--pf-action); box-shadow: 0 0 0 3px var(--pf-action), 5px 6px 0 var(--pf-stage-edge); }
-.clash-seat.is-out { opacity: .5; filter: grayscale(1); }
-.clash-seat-art { position: relative; width: 56px; height: 56px; overflow: hidden; border: 2px solid var(--pf-line-strong); border-radius: 50%; background: #fffaf0; }
-.clash-seat-art img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; }
-.clash-seat-art b { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; background: rgba(160, 30, 20, .75); font: 400 13px/1 var(--pf-impact); }
-.clash-seat-copy { min-width: 0; display: grid; gap: 3px; }
-.clash-seat-copy > small { color: var(--pf-action); font: 700 10px/1 var(--pf-label); letter-spacing: .1em; text-transform: uppercase; }
-.clash-seat-copy > b { overflow: hidden; font: 400 16px/1.1 var(--pf-display); text-overflow: ellipsis; white-space: nowrap; }
-.clash-hp { height: 7px; overflow: hidden; border-radius: 4px; background: color-mix(in srgb, var(--pf-ink) 15%, transparent); }
-.clash-hp i { display: block; height: 100%; background: var(--pf-action); }
-.clash-seat-facts { display: flex; flex-wrap: wrap; gap: 4px 8px; color: var(--pf-muted); font-size: 11.5px; }
-.clash-seat-facts em { font-style: normal; }
-.clash-belt { padding-left: 10px; background: linear-gradient(90deg, var(--belt, var(--pf-brass)) 0 6px, transparent 6px); }
-.clash-gear { overflow: hidden; color: var(--pf-ink-soft); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
-.clash-target-stamp { position: absolute; top: -10px; right: 10px; border: 2px solid var(--pf-stage-edge); border-radius: 4px; padding: 2px 8px; color: var(--pf-on-action); background: var(--pf-action); font: 400 11px/1.2 var(--pf-impact); letter-spacing: .04em; rotate: 4deg; }
-
-.clash-desk { grid-area: desk; display: grid; gap: 14px; }
-.clash-status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; border: 2px solid var(--pf-line-strong); border-radius: 12px 4px 12px 4px; padding: 10px 14px; color: var(--pf-ink-soft); background: var(--pf-surface); box-shadow: 4px 5px 0 var(--pf-line-strong); font-size: 13px; }
-.clash-status b { color: var(--pf-ink); font: 400 17px/1 var(--pf-display); }
-.clash-target-note { flex-basis: 100%; color: var(--pf-ink); }
-.clash-pass { margin-left: auto; min-height: 46px; }
-.clash-waiting { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; color: var(--pf-muted); font-style: italic; }
-.clash-waiting i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: pf-clash-dot 1s ease-in-out infinite; }
-.clash-waiting i:nth-child(2) { animation-delay: .15s; } .clash-waiting i:nth-child(3) { animation-delay: .3s; }
 @keyframes pf-clash-dot { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
-
-.clash-hand, .clash-market-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
-.clash-market { display: grid; gap: 10px; border: 2px dashed var(--pf-line-strong); border-radius: 12px 4px 12px 4px; padding: 12px; background: color-mix(in srgb, var(--pf-surface) 70%, transparent); }
-.clash-market > .button { justify-self: start; min-height: 44px; }
-.clash-combo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; color: var(--pf-ink); }
-.clash-combo small { flex-basis: 100%; color: var(--pf-muted); }
-.clash-hand-card, .clash-market-row li { display: grid; gap: 6px; align-content: start; }
 .clash-card { display: grid; overflow: hidden; border: 2px solid var(--pf-line-strong); border-radius: 10px 3px 10px 3px; color: var(--pf-ink); background: var(--pf-surface-raised); box-shadow: 3px 4px 0 var(--pf-line-strong); }
 .clash-card img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; object-position: top; background: #fffaf0; }
 .clash-card-copy { display: grid; gap: 2px; padding: 7px 9px 9px; }
 .clash-card-copy small { color: var(--pf-action); font: 700 10px/1.1 var(--pf-label); letter-spacing: .08em; text-transform: uppercase; }
 .clash-card-copy b { font: 400 15px/1.1 var(--pf-display); }
 .clash-card-copy em { color: var(--pf-muted); font-size: 11.5px; font-style: normal; line-height: 1.3; }
-.clash-card-actions { display: flex; flex-wrap: wrap; gap: 6px; }
-.clash-card-actions .button, .clash-market-row .button { flex: 1 1 auto; min-height: 44px; padding-inline: 10px; font-size: 12px; }
-.clash-price { color: var(--pf-muted); font: 700 12px/44px var(--pf-label); text-align: center; letter-spacing: .06em; text-transform: uppercase; }
-
-.clash-log { grid-area: log; position: sticky; top: 96px; border: 2px solid var(--pf-line-strong); border-radius: 12px 4px 12px 4px; padding: 12px 14px; background: var(--pf-surface); box-shadow: 4px 5px 0 var(--pf-line-strong); }
-.clash-log ol { display: grid; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; max-height: 60vh; overflow: auto; }
-.clash-log li { border-bottom: 1px dashed var(--pf-line); padding-bottom: 6px; color: var(--pf-ink-soft); font-size: 12.5px; line-height: 1.4; }
-.clash-log li:first-child { color: var(--pf-ink); font-weight: 600; }
-
-.clash-choice-backdrop { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 16px; background: var(--pf-scrim); }
-.clash-choice { width: min(560px, 100%); display: grid; gap: 10px; border: 3px solid var(--pf-stage-edge); border-top: 6px solid var(--pf-action); border-radius: 14px 5px 14px 5px; padding: 20px; color: var(--pf-ink); background: var(--pf-surface-raised); box-shadow: 8px 10px 0 var(--pf-stage-edge); }
-.clash-choice h2 { margin: 0; font: 400 24px/1.15 var(--pf-display); }
-.clash-choice p { margin: 0; color: var(--pf-muted); }
-.clash-choice-options { display: flex; flex-wrap: wrap; gap: 8px; }
-.clash-choice-options .button { min-height: 46px; }
 .clash-result.is-victory { border-top-color: var(--pf-brass); }
-@media (max-width: 1100px) { .clash-table { grid-template-columns: 1fr; grid-template-areas: "head" "seats" "desk" "log"; } .clash-log { position: static; } }
-@media (max-width: 600px) { .clash-hand, .clash-market-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } .clash-seats { grid-template-columns: 1fr; } }
-@media (prefers-reduced-motion: reduce) { .clash-waiting i { animation: none; } button.clash-seat { transition: none; } }
 
 /* Engine mat: station switcher inside the Ascend desk. */
 .playtest-shell--engine .ascend-desk-stations { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 20px; border-bottom: 1px dashed var(--pf-line, rgba(230,212,164,.28)); }
@@ -6112,9 +4728,6 @@ button.clash-seat:hover { transform: translateY(-2px); }
 .clash-preview b { font-size: 13px; letter-spacing: .03em; text-transform: uppercase; }
 .clash-preview small { color: var(--pf-ink-soft); font-size: 11px; line-height: 1.25; }
 .clash-preview i { font-style: normal; }
-.clash-preview--hit { border-color: var(--pf-action); }
-.clash-preview--lethal { border-color: var(--pf-action-deep); background: color-mix(in srgb, var(--pf-action) 18%, var(--pf-surface-raised)); }
-.clash-preview--stopped, .clash-preview--avoided { border-style: dashed; }
 .clash-preview.is-inline { margin-top: 6px; text-align: left; font-weight: 400; text-transform: none; }
 
 /* The illustrated Location provides the walls and floor. Shade the perimeter so the venue can stay clear in the middle. */

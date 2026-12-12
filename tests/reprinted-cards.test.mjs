@@ -131,3 +131,15 @@ test("the sheet is a labelled modal dialog with one primary Got it, and each row
   assert.doesNotMatch(css, /#[0-9a-f]{3,8}\b|rgb/i, "tokens only");
   assert.match(read("app/collection-page.tsx"), /<ReprintedCardsLink /);
 });
+
+test("Home's shell loads the note only on a device that may owe it (the gate reads two records, no card data)", async () => {
+  const { reprintNoteMayBeOwed } = await import("../app/reprinted-cards-gate.ts");
+  const { CAREER_BEFORE_ONE_COLLECTION_KEY } = await import("../app/career.ts");
+  const store = (entries) => ({ getItem: (key) => entries[key] ?? null });
+  assert.equal(reprintNoteMayBeOwed(store({})), false, "a career this device never migrated");
+  assert.equal(reprintNoteMayBeOwed(store({ [CAREER_BEFORE_ONE_COLLECTION_KEY]: "{}" })), true);
+  assert.equal(reprintNoteMayBeOwed(store({ [CAREER_BEFORE_ONE_COLLECTION_KEY]: "{}", "dojo-deckbuilder-v2:paper-fu-reprints-seen-v1": '{"seen":true}' })), false, "already read");
+  const source = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
+  assert.doesNotMatch(source("app/companion-app.tsx"), /from "\.\/reprinted-cards"/, "the note's module is lazy");
+  assert.doesNotMatch(source("app/reprinted-cards-gate.ts"), /reprints\.json|from "\.\/career/, "the gate loads no card data");
+});

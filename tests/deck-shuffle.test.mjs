@@ -1,11 +1,12 @@
 // Deck shuffles on the event stream (docs/deck-shuffle.md): every time a seat's deck is shuffled the engine says so
 // as { type: "shuffle", player, reason, cards }, counts it in game.shuffleStats, and draws exactly the dice it drew
-// before shuffles were reported. Plus the generic shuffle effect (core.shuffle / program action "shuffleDeck").
+// before shuffles were reported. Plus the generic shuffle effect (core.shuffle / program action "shuffleDeck"). On the
+// Second Printing engine (the First Printing cases went with the printing, cut-over M12).
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { loadGameData } from "../engine/rules-loader.mjs";
-import { createModeGame } from "../engine/game-factory.mjs";
+import { createSecondPrintingModeGame } from "../engine/game-factory.mjs";
 import { createSecondPrintingData, SecondPrintingGame } from "../engine/second-printing-game.mjs";
 import { inspectProgram, runTrigger } from "../engine/effect-program.mjs";
 import { cloneGame } from "../engine/game-clone.mjs";
@@ -22,7 +23,6 @@ const second = createSecondPrintingData(data, { cards: read("../content/editions
 const fighters = data.cards.filter((card) => card.cardType === "Character");
 const shuffles = (game, from = 0) => game.events.slice(from).filter((event) => event.type === "shuffle");
 const printings = {
-  first: (seed = 3) => createModeGame(data, { seed, characters: [fighters[0], fighters[1]] }),
   second: (seed = 3) => new SecondPrintingGame(second, { seed, characters: [fighters[0], fighters[1]] }),
 };
 
@@ -167,18 +167,18 @@ test("multi-seat tables report each seat's own shuffles (Free-for-All, Tag Team)
     game.draw(seat, 1);
     assert.deepEqual(shuffles(game, before).map(({ player, reason }) => ({ player, reason })), [{ player: 3, reason: "refill" }]);
   }
-  const boss = createModeGame(data, { seed: 4, mode: "dojo-drama" });
+  const boss = createSecondPrintingModeGame(second, { seed: 4, mode: "dojo-drama" });
   boss.run({ policy: baselinePolicy, maxSteps: 80000 });
   const bossShuffles = shuffles(boss).filter((event) => event.player === boss.boss.id);
   assert.ok(bossShuffles.some((event) => event.reason === "setup"), "the Boss's Arsenal is shuffled for its stage");
 });
 
 test("previews and positions: a cloned game reports into its own stream, and a redeal is a setup shuffle", () => {
-  const game = printings.first(8);
+  const game = printings.second(8);
   const copy = cloneGame(game);
   copy.draw(copy.players[0], 40);
   assert.equal(shuffles(game).filter((event) => event.reason === "refill").length, 0, "the real table hears nothing");
-  const dealt = printings.first(9);
+  const dealt = printings.second(9);
   const before = dealt.events.length;
   applyPosition(dealt, { seats: [{ redeal: true }] });
   assert.deepEqual(shuffles(dealt, before).map(({ player, reason }) => ({ player, reason })), [{ player: 0, reason: "setup" }]);

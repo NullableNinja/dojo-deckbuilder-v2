@@ -246,7 +246,8 @@ test("Auto watched faster than 1x is recorded by speed (decision 268): the sessi
 });
 
 test("a reload keeps how Auto's turns were seen: watched at 4x, switched to 1x and reloaded, the 4x turns stay 4x (decision 268)", () => {
-  const session = handedToAuto(83);
+  // Seed 96 (re-recorded from 83 when new sessions moved to the Second Printing): a match that outlasts the 4x stretch.
+  const session = handedToAuto(96);
   session.watchSpeed = () => 4;
   const startTurns = session.turnSplit().turns;
   for (let guard = 0; guard < 3000 && !session.over && session.turnSplit().turns < startTurns + 4; guard += 1) session.stepBots({ maxSteps: 1 });

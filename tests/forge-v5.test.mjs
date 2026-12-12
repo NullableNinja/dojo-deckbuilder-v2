@@ -195,7 +195,7 @@ test("2,000 seeded random designs and random JSON never reach the engine broken:
   }
   assert.equal(ready.length, 5);
   // Five of them as a Forge Five Market: the match deals, plays to the end and replays the same.
-  const table = { ...withForgeFive("play", withEdition({ tempo: true, locations: true, balancedMarket: true, houseRules: [] }, "first-printing"), { specs: ready.map((entry) => specOf(entry.design, entry.uid)), on: true }), cardPool: null };
+  const table = { ...withForgeFive("play", withEdition({ tempo: true, locations: true, balancedMarket: true, houseRules: [] }, "second-printing"), { specs: ready.map((entry) => specOf(entry.design, entry.uid)), on: true }), cardPool: null };
   const setup = { mode: "quick-duel", fighters: ["DDB-CHR-CORE-001", "DDB-CHR-CORE-002"], seed: 5, humanSeats: [], rulesVersion: "test", difficulty: "certified", table };
   const play = () => { const session = new EngineSession(setup); for (let guard = 0; guard < 4000 && session.game.winner === null; guard += 1) session.stepBots(200); return session; };
   const first = play();
@@ -255,7 +255,7 @@ test("the change list names every change with its price, and its prices are the 
   assert.deepEqual(looks, ["Name: Renamed", "Flavor text changed", "Foil printing on"], "unpriced changes carry no price");
 });
 
-test("the Market line says what saving means: can join, the slot it holds, or what to fix (in either printing)", () => {
+test("the Market line says what saving means: can join, the slot it holds, or what to fix", () => {
   const slots = { ...forgeSlots(null), open: 1 };
   let binder = binderWith([design("Starred")]);
   const starred = binder.designs[0];

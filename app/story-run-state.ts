@@ -1,7 +1,7 @@
 // The small pieces of a Story Mode run's bookkeeping that its spaces, incidents and bouts all use: what a space was
 // dealt, finishing a space, pinning to the Corkboard, Night Book flags and Desk Items. Pure; split out of
 // app/story-mode.ts so the bouts (app/story-bouts.ts) share them without a cycle.
-import { equipmentFor, grantReroll, keyedRng } from "./run-kit.ts";
+import { RUN_EQUIPMENT, grantReroll, keyedRng } from "./run-kit.ts";
 import { addUnique, spaceAt, stepFrom } from "./story-board-gen.ts";
 import { STORY, corkItem, deskItem, storyCard } from "./story-mode-data.ts";
 import type { Facts, StoryProgress, StoryRun } from "./story-mode-types.ts";
@@ -68,7 +68,7 @@ export function grantDeskItem(run: StoryRun, story: StoryProgress, id: string): 
   const item = deskItem(id);
   if (!item || run.deskItems.includes(id)) return { run, story };
   const effect = item.effect;
-  const equipment = effect.equipment === "random" ? keyedRng(run.seed, `${run.page}:desk:${id}`).pick(equipmentFor(run.edition))?.catalogId : effect.equipment;
+  const equipment = effect.equipment === "random" ? keyedRng(run.seed, `${run.page}:desk:${id}`).pick(RUN_EQUIPMENT)?.catalogId : effect.equipment;
   let next: StoryRun = {
     ...run, deskItems: [...run.deskItems, id],
     maxHp: run.maxHp + (effect.maxHp ?? 0), hp: run.hp + (effect.maxHp ?? 0),

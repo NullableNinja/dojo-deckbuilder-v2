@@ -34,10 +34,11 @@ function autoRun(run, orders = defaultOrders()) {
   return { run, visited };
 }
 
-test("a seeded run on each printing climbs every floor and every half floor on Standing Orders, and replays exactly", () => {
+// Every run deals the Second Printing (cut-over M12 step 4a); a run recorded on the First Printing walks the same.
+test("a seeded run climbs every floor and every half floor on Standing Orders, and replays exactly, whatever printing it recorded", () => {
   for (const edition of ["first-printing", "second-printing"]) {
     for (const seed of [3, 17, 2026]) {
-      const start = newRun(FIGHTER, seed, AT, 0, null, [], edition);
+      const start = { ...newRun(FIGHTER, seed, AT), edition };
       const { run, visited } = autoRun(start);
       assert.equal(run.status, "won", `${edition} seed ${seed}`);
       const stops = stopsFor(run);
@@ -46,9 +47,10 @@ test("a seeded run on each printing climbs every floor and every half floor on S
       assert.equal(Object.keys(run.lanes).length, 6, "a route chosen at every fork");
       for (const index of visited) { const stop = stops[index]; if (stop.lane) assert.equal(run.lanes[stop.half], stop.lane, "the route not taken is skipped"); }
       assert.ok(run.eventsSeen.length > 20 && new Set(run.eventsSeen).size === run.eventsSeen.length, "no event repeats inside a run");
-      const again = autoRun(newRun(FIGHTER, seed, AT, 0, null, [], edition));
+      const again = autoRun({ ...newRun(FIGHTER, seed, AT), edition });
       assert.deepEqual(again.visited, visited, "the same seed and choices walk the same stops");
       assert.deepEqual(again.run, run, "and end in the same run");
+      if (edition === "first-printing") assert.deepEqual({ ...run, edition: "second-printing" }, autoRun(newRun(FIGHTER, seed, AT)).run, "the recorded printing changes nothing");
     }
   }
 });
@@ -277,7 +279,7 @@ test("saves: a plan-2 run in progress is set aside, old records still read, and 
     assert.deepEqual(best.eventsSeen, { a: 1, b: 1 });
     const facts = careerFacts({ eventsSeen: { [EVENTS[0].id]: 1 }, runsFinished: 4 });
     assert.ok(!facts.fresh.includes(EVENTS[0].id) && facts.fresh.length > 50);
-    const fresh = newRun(FIGHTER, 4, AT, 0, null, [], "first-printing", facts);
+    const fresh = newRun(FIGHTER, 4, AT, 0, null, [], facts);
     assert.deepEqual([fresh.fresh.length, fresh.runsFinished], [facts.fresh.length, 4]);
   } finally { resetSaveBackends(); }
 });

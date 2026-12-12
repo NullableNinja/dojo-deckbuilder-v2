@@ -3,7 +3,7 @@
 // fighter carries and a link to the Forge's Upgrade a fighter screen. The switch lives in the Workshop record, never in Settings.
 import { Switch } from "./play-setup-parts";
 import { navigate } from "./routing";
-import { fighterCommendation, paidUpgrades, setUpgradesOn } from "./workshop";
+import { fighterCommendation, paidUpgrades, setUpgradesOn, UPGRADE_RULES } from "./workshop";
 import { useCareer } from "./use-career";
 import { commitWorkshop, useWorkshop } from "./workshop-store";
 import { upgradesSitOut } from "./workshop-table";
@@ -16,7 +16,7 @@ export function UpgradesRow({ fighterId, edition }: { fighterId: string; edition
   const commendation = fighterCommendation(paid, fighterId);
   const refined = paid.refinements.length;
   const reason = upgradesSitOut("play", { ...paid, upgradesOn: true });
-  const carried = [commendation ? `Field Commendation: ${commendation.label}` : "No Field Commendation for this fighter", refined ? `${refined} refined ${refined === 1 ? "card" : "cards"}${edition === "second-printing" ? " (not used in these matches)" : ""}` : null].filter(Boolean).join(" · ");
+  const carried = [commendation ? `Field Commendation: ${commendation.label}` : "No Field Commendation for this fighter", refined ? `${refined} improved ${refined === 1 ? "card" : "cards"}${edition !== UPGRADE_RULES.cardRefinement.printing ? " (not used in these matches)" : ` (${UPGRADE_RULES.cardRefinement.maxPerMatch} placed in your opening Market)`}` : null].filter(Boolean).join(" · ");
   const description = reason === "none" ? "Spend Gold Stars in the Card Forge: improve a card or upgrade a fighter." : `${carried}. Off: a printed-stat match.`;
   return <div className="play-forge-five">
     <Switch label="My upgrades" description={description} checked={workshop.upgradesOn && !reason} disabled={Boolean(reason)} onChange={(on) => commitWorkshop(setUpgradesOn(workshop, on))} />

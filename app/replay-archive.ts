@@ -23,6 +23,14 @@ export function archiveMatch(entry: ArchivedMatch) {
   for (const listener of listeners) listener();
 }
 
+/** Take one match out of the archive (a retired First Printing match, app/retired-match.ts). */
+export function removeArchivedMatch(id: string) {
+  const next = archivedMatches().filter((match) => match.id !== id);
+  cached = next;
+  try { saveStorage.setItem(KEY, JSON.stringify(next)); } catch { /* storage full or blocked: removed for this visit */ }
+  for (const listener of listeners) listener();
+}
+
 const EMPTY: ArchivedMatch[] = [];
 export function useArchivedMatches() {
   return useSyncExternalStore((listener) => { listeners.add(listener); return () => { listeners.delete(listener); }; }, archivedMatches, () => EMPTY);

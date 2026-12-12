@@ -184,8 +184,10 @@ const USER = "1b4e28ba-2fa1-11d2-883f-0016d3cca427";
 function client(routes = {}) {
   const storage = new Map();
   const calls = [];
+  const warnings = [];
   let now = 1_000_000;
   const deps = {
+    warn: (message) => warnings.push(message),
     storage: { getItem: (key) => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value), removeItem: (key) => storage.delete(key) },
     crypto: globalThis.crypto,
     navigate: (url) => calls.push({ navigate: url }),
@@ -197,7 +199,7 @@ function client(routes = {}) {
       return new Response(JSON.stringify(answer.body), { status: answer.status });
     },
   };
-  return { cloud: createSupabaseCloud(CONFIG, deps), storage, calls, advance: (ms) => { now += ms; } };
+  return { cloud: createSupabaseCloud(CONFIG, deps), storage, calls, warnings, advance: (ms) => { now += ms; } };
 }
 const tokenAnswer = { status: 200, body: { access_token: "access", refresh_token: "refresh", expires_in: 3600, user: { id: USER, email: "player@example.test", app_metadata: { provider: "google" } } } };
 
@@ -311,11 +313,23 @@ test("once a visit the account is read fresh: an entitlement set in SQL shows wi
   assert.match(runtime, /const session = identityRead \? await api\.session\(\) : await api\.identity\(\);/);
 });
 
-test("a failed or mismatched account read keeps the session as it was", async () => {
-  for (const answer of [{ status: 500, body: {} }, { status: 200, body: { id: "00000000-0000-0000-0000-00000000beef", app_metadata: { paper_fu_entitlements: ["founder"] } } }]) {
-    const { cloud, storage } = client({ "/auth/v1/user": () => answer });
+test("a failed or mismatched account read keeps the session as it was, and says why in a quiet console note", async () => {
+  const cases = [
+    [{ status: 403, body: { msg: "forbidden" } }, /answer 403/],
+    [{ status: 500, body: {} }, /answer 500/],
+    [{ status: 200, body: { id: "00000000-0000-0000-0000-00000000beef", app_metadata: { paper_fu_entitlements: ["founder"] } } }, /another account/],
+  ];
+  for (const [answer, why] of cases) {
+    const { cloud, storage, warnings } = client({ "/auth/v1/user": () => answer });
     storage.set(saveKey("cloud-session-v1"), JSON.stringify({ accessToken: "access", refreshToken: "refresh", expiresAt: 1_000_000 + 3_600_000, userId: USER, email: null, provider: "google", entitlements: [] }));
     const session = await cloud.identity();
     assert.deepEqual(session.entitlements, [], `answer ${answer.status}`);
+    assert.equal(warnings.length, 1, `answer ${answer.status}: one note, not silence`);
+    assert.match(warnings[0], why);
+    assert.doesNotMatch(warnings[0], /beef|access|refresh|@/, "no id, token or e-mail in the note");
   }
+  const { cloud, storage, warnings } = client({ "/auth/v1/user": () => ({ status: 200, body: { id: USER, app_metadata: { paper_fu_entitlements: ["founder"] } } }) });
+  storage.set(saveKey("cloud-session-v1"), JSON.stringify({ accessToken: "access", refreshToken: "refresh", expiresAt: 1_000_000 + 3_600_000, userId: USER, email: null, provider: "google" }));
+  await cloud.identity();
+  assert.deepEqual(warnings, [], "a good read says nothing");
 });

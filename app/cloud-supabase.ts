@@ -28,6 +28,8 @@ type Deps = {
   crypto: Crypto;
   navigate: (url: string) => void;
   now: () => number;
+  /** Where a quiet note goes when something falls back (the browser's console; tests listen). */
+  warn?: (message: string) => void;
 };
 
 const SESSION = saveKey("cloud-session-v1");
@@ -171,16 +173,22 @@ export function createSupabaseCloud(config: CloudConfig, deps: Deps = browserDep
   /**
    * The session with the account's photo and entitlements read fresh from the service (GET /auth/v1/user), once a
    * visit: an entitlement set in SQL (docs/supabase-setup.md, Founder) shows on the next load, without waiting for
-   * the token to refresh. On any failure the kept session is used as it is.
+   * the token to refresh. On any failure the kept session is used as it is, with a quiet note in the console saying
+   * why (a 401 or 403 there is a sign-in to renew, never a reason to alarm the player).
    */
   async function identity(): Promise<CloudSession | null> {
     const current = await session();
     if (!current) return null;
+    const kept = (why: string) => {
+      (deps.warn ?? console.warn)(`Paper-Fu: kept the saved sign-in details; the account could not be read fresh (${why}). Entitlements and the sign-in photo update on a later load.`);
+      return current;
+    };
     let response: Response;
-    try { response = await call("/auth/v1/user", { token: current.accessToken }); } catch { return current; }
-    if (!response.ok) return current;
+    try { response = await call("/auth/v1/user", { token: current.accessToken }); } catch { return kept("no connection"); }
+    if (!response.ok) return kept(`answer ${response.status}`);
     const user = await response.json().catch(() => null) as { id?: unknown; app_metadata?: Record<string, unknown>; user_metadata?: Record<string, unknown> } | null;
-    if (!user || user.id !== current.userId) return current;
+    if (!user) return kept("an answer this site does not understand");
+    if (user.id !== current.userId) return kept("the answer was for another account");
     const next: CloudSession = { ...current, photo: photoFromUser(user), entitlements: entitlementsFromUser(user) };
     writeSession(next);
     return next;

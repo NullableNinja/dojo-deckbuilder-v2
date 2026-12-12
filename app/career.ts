@@ -1,5 +1,5 @@
-// Career store: the player's Merit, Clearance Level, Booster Tickets, Ticket Stubs, Starter Kits and
-// opened cards, kept in this browser (docs/packs-and-progression-plan.md, "Storage").
+// Career store: the player's Merit, Clearance Level, Booster Tickets, Ticket Stubs and opened
+// cards, kept in this browser (docs/packs-and-progression-plan.md, "Storage").
 //
 // Framework-free. The rules of the economy live in engine/collection.mjs and read content/packs.json;
 // this module only stores, backs up, exports and imports the state, and answers the questions the
@@ -42,6 +42,7 @@ export type CareerState = {
   packsRevision: string;
   rngSeed: number;
   packSerial: number;
+  /** The Starter Kits an older career chose (retired at cut-over M12): kept for its record and the one-collection migration; owns nothing now. */
   starterKits: string[];
   opened: string[];
   /** Cards also held in foil (packs.json boosterRules.foil, and a card's Gold Seal). Gold Seal foils of Second Printing cards are "SP:" keys. */
@@ -151,7 +152,7 @@ export type UnlockSourceInfo =
   | { kind: "level"; level: number }
   | { kind: "series"; series: string; seriesName: string }
   | { kind: "booster"; series: string; seriesName: string; level: number | null }
-  | { kind: "every-profile" | "starter-kit"; pack: string; packName: string };
+  | { kind: "every-profile"; pack: string; packName: string };
 export type LevelProgress = { level: number; maxed: boolean; floor: number; next: number | null; into: number; span: number };
 export type CareerProgress = LevelProgress & { quarters: QuarterMark[] };
 type Manifest = { cards: string[]; bosses: string[] };
@@ -165,7 +166,6 @@ export type Economy = {
   unlockEverything: boolean;
   cardsPerPack: number;
   boosters: PackDefinition[];
-  kits: PackDefinition[];
   everyProfile: PackDefinition[];
   levels: { level: number; meritTotal: number; rewards: Reward[]; quarters?: Partial<Record<"25" | "50" | "75", Reward[]>> }[];
   levelFor(merit: number): number;
@@ -181,7 +181,6 @@ export type Economy = {
   modeUnlockLevel(mode: string): number | null;
   curveRevision: number;
   diplomaFor(level: number): Diploma;
-  pendingKitChoices(state: CareerState): number;
   ownedCards(state: CareerState): Set<string>;
   /** The one-collection migration (cut-over M10): written and tested, run by the switch (M11). Idempotent. */
   migrateToOneCollection(state: CareerState): { state: CareerState; summary: { already: boolean; added: string[]; foils: string[]; stamps: string[]; series: string[]; renamed: { catalogId: string; from: string; to: string }[] } };
@@ -199,7 +198,6 @@ export type Economy = {
   collectionScore(state: CareerState): CollectionScore;
   settle(state: CareerState): { state: CareerState; report: { series: { series: string; rewards: Reward[] }[] } };
   newCareer(seed: { profileId: string; createdAt: string; rngSeed: number }): CareerState;
-  chooseStarterKit(state: CareerState, kitId: string): CareerState;
   boosterBlocker(state: CareerState, seriesId: string): "unknown-series" | "locked" | "complete" | "no-ticket" | null;
   openBooster(state: CareerState, seriesId: string, at?: string | null): { state: CareerState; cards: string[]; foils: string[]; error: string | null };
   foilRules: { chance: number; draw?: { currency: string; cost: number; weights: { base: number; owned: number; played: number } } } | null;
@@ -589,7 +587,6 @@ export function createCareerStore({ storage, now = () => new Date(), random = Ma
     /** Drop the cached snapshot (another tab wrote the record) and tell subscribers. */
     reload() { snapshot = null; notify(); },
     setOpenDojo(on: boolean) { return update((state) => (state.openDojo === on ? state : { ...state, openDojo: on })); },
-    chooseStarterKit(kitId: string) { return update((state) => economy.chooseStarterKit(state, kitId)); },
     openBooster(seriesId: string) {
       let result: { cards: string[]; foils: string[]; error: string | null } = { cards: [], foils: [], error: get().status === "career" ? null : "no-career" };
       update((state) => {
@@ -816,11 +813,6 @@ export function playableCharacters(snapshot: CareerSnapshot = careerStore.get())
 /** Boss Profiles a Boss Blitz ladder may draw from, or null when every Boss is available. */
 export function playableBosses(snapshot: CareerSnapshot = careerStore.get()): Set<string> | null {
   return collectionActive(snapshot) ? economy.unlockedRoster(snapshot.state!).bosses : null;
-}
-
-/** Whether the player has cleared a printing for play: always, when there is no collection in use (Open Dojo, no record). */
-export function editionCleared(edition: string, snapshot: CareerSnapshot = careerStore.get()) {
-  return !collectionActive(snapshot) || economy.editionUnlocked(snapshot.state!, edition);
 }
 
 /** A stored career's Clearance Level as it stands on today's track (an older save moves to it first, never demoted). */

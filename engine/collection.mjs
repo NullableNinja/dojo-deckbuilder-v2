@@ -92,12 +92,15 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
     completionRewards: mirrorRules.mirrorCompletionRewards ?? [],
     cards: pack.cards.map((entry) => ({ catalogId: `${mirrorRules.keyPrefix}${entry.catalogId}`, name: entry.name })).filter((entry) => cardsById.has(entry.catalogId)),
   })).filter((pack) => pack.cards.length)];
-  const allPacks = [...packs.packs, ...mirrors];
+  // Starter Kits are retired (cut-over M12): none is offered any more, and a kit an older career chose (its
+  // `starterKits`) owns nothing by itself. Their card lists stay for one reader: the one-collection migration, which
+  // files each kit card's Second Printing twin for a career saved before it ran.
+  const retiredKits = new Map(packs.packs.filter((pack) => pack.grant === "retired").map((pack) => [pack.id, pack]));
+  const allPacks = [...packs.packs.filter((pack) => !retiredKits.has(pack.id)), ...mirrors];
   const packById = new Map(allPacks.map((pack) => [pack.id, pack]));
   const packIds = (pack) => pack.cards.map((entry) => entry.catalogId);
   const boosters = allPacks.filter((pack) => pack.kind === "booster");
   const everyProfile = packs.packs.filter((pack) => pack.grant === "every-profile");
-  const kits = packs.packs.filter((pack) => pack.grant === "choose-one");
   // A fighter reserved on the track before its card is written carries `comingSoon`; once the card exists it is an
   // ordinary unlock, so the flag is dropped here and every screen shows the real fighter.
   const arrived = (reward) => (reward.comingSoon && cardsById.has(reward.catalogId) ? (({ comingSoon, ...rest }) => rest)(reward) : reward);
@@ -251,18 +254,14 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
   }
 
   // ---- Ownership ----------------------------------------------------------------------------
-  const kitChoicesEarned = (state) => levels.filter((entry) => state.claimedLevels.includes(entry.level)).flatMap((entry) => entry.rewards).filter((reward) => reward.kind === "starter-kit-choice").length;
-
-  /** Starter Kit choices earned and not yet made. */
-  function pendingKitChoices(state) {
-    return Math.max(0, kitChoicesEarned(state) - state.starterKits.length);
-  }
-
-  /** Every collectible card the profile owns: every-profile packs, chosen kits and opened booster cards. */
+  /** Every collectible card the profile owns: every-profile packs and opened cards (booster pulls, migrated twins). */
   function ownedCards(state) {
     if (unlockEverything) return new Set(collectibleIds);
-    return new Set([...everyProfile.flatMap(packIds), ...state.starterKits.flatMap((id) => (packById.has(id) ? packIds(packById.get(id)) : [])), ...state.opened.filter((id) => cardsById.has(id))]);
+    return new Set([...everyProfile.flatMap(packIds), ...state.opened.filter((id) => cardsById.has(id))]);
   }
+
+  /** What a career saved before the migration owned: ownedCards plus the cards of the retired Starter Kits it chose. */
+  const ownedBeforeMigration = (state) => new Set([...ownedCards(state), ...(state.starterKits ?? []).flatMap((id) => (retiredKits.has(id) ? packIds(retiredKits.get(id)) : []))]);
 
   function seriesStatus(state, owned = ownedCards(state)) {
     const level = levelOf(state);
@@ -279,7 +278,9 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
     const all = (deck) => cards.filter((card) => card.deck === deck).map((card) => card.catalogId);
     if (unlockEverything) return { characters: new Set(all(characters.deck)), bosses: new Set(all(bosses.deck)) };
     const level = levelOf(state);
-    const completed = new Set(seriesStatus(state, owned).filter((series) => series.complete).map((series) => series.id));
+    // A claimed series was completed once: when its list later grows (the retired kits' cards joined three series in
+    // M12), the fighter it unlocked stays unlocked while the career collects the new cards.
+    const completed = new Set([...seriesStatus(state, owned).filter((series) => series.complete).map((series) => series.id), ...(state.claimedSeries ?? [])]);
     // Fighters and Bosses a career held under an earlier track stay unlocked (a retuned table never takes one away).
     const kept = new Set(state.keptRoster ?? []);
     const unlocked = (catalogId) => {
@@ -548,16 +549,6 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
     // The level-1 rewards are the starter grant, booked to the source every career shares.
     const { ledgerSource: _starter, ...career } = settle(blank).state;
     return career;
-  }
-
-  /** Choose a Starter Kit for a pending choice. Returns the same state when the choice is not allowed. */
-  function chooseStarterKit(state, kitId) {
-    if (!pendingKitChoices(state) || state.starterKits.includes(kitId) || !kits.some((kit) => kit.id === kitId)) return state;
-    // On one collection (cut-over M11) a kit chosen after the migration also files each card's Second Printing twin,
-    // as the migration would have.
-    const prefix = mirrorRules?.keyPrefix ?? "SP:";
-    const twins = state.collectionMigration ? packIds(packById.get(kitId)).map((id) => `${prefix}${id}`).filter((key) => cardsById.has(key) && !state.opened.includes(key)) : [];
-    return settle({ ...state, starterKits: [...state.starterKits, kitId], opened: [...state.opened, ...twins] }).state;
   }
 
   // ---- Boosters -----------------------------------------------------------------------------
@@ -1318,7 +1309,7 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
     const prefix = mirrorRules?.keyPrefix ?? "SP:";
     if (state.collectionMigration?.version >= COLLECTION_MIGRATION) return { state, summary: { already: true, added: [], foils: [], stamps: [], series: [], renamed: [] } };
     const twin = (id) => (id.startsWith(prefix) ? null : cardsById.has(`${prefix}${id}`) ? `${prefix}${id}` : null);
-    const owned = ownedCards(state);
+    const owned = ownedBeforeMigration(state);
     const added = [...owned].map(twin).filter((key) => key && !owned.has(key));
     const foilsHeld = new Set(state.foils ?? []);
     const foils = [...foilsHeld].map(twin).filter((key) => key && !foilsHeld.has(key));
@@ -1349,10 +1340,10 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
   }
 
   return {
-    packs, unlockEverything, cardsPerPack, boosters, kits, everyProfile, levels, migrateToOneCollection,
-    stampLadder: ladder, levelFor, levelOf, levelProgress, progressOf, quarterThreshold, trackPosition, earnedTrackRewards, upcomingMilestones, modeUnlockLevel, curveRevision, diplomaFor, pendingKitChoices, ownedCards, seriesStatus, unlockedRoster, editionUnlockLevel, editionUnlocked, forgeSlotLevels, forgeSlotsOpen, unlockSource,
+    packs, unlockEverything, cardsPerPack, boosters, everyProfile, levels, migrateToOneCollection,
+    stampLadder: ladder, levelFor, levelOf, levelProgress, progressOf, quarterThreshold, trackPosition, earnedTrackRewards, upcomingMilestones, modeUnlockLevel, curveRevision, diplomaFor, ownedCards, seriesStatus, unlockedRoster, editionUnlockLevel, editionUnlocked, forgeSlotLevels, forgeSlotsOpen, unlockSource,
     seriesRewards, revealPlan, collectionScore, FOIL_SHEET, bookWallet,
-    collectionComplete, foilRules, foilCurrency, ownedFoils, foilsComplete, nothingLeftToCollect, foilPool, foilDrawBlocker, drawFoil, ticketUse, foilTally, settle, migrateCurve, newCareer, chooseStarterKit, boosterBlocker, openBooster, claimCard, isCollectible: (catalogId) => collectibleSet.has(catalogId), applyMatchResult, applyFieldTestRun, applyWeeklyBoss, applyJobBoard, applyPunchCard, grantRewards, timesheet, timesheetRules, paidTimeOff, clearanceRules, clearanceWeight, lifetimeMerit, applyPaidTimeOffHours, applySparringSheet,
+    collectionComplete, foilRules, foilCurrency, ownedFoils, foilsComplete, nothingLeftToCollect, foilPool, foilDrawBlocker, drawFoil, ticketUse, foilTally, settle, migrateCurve, newCareer, boosterBlocker, openBooster, claimCard, isCollectible: (catalogId) => collectibleSet.has(catalogId), applyMatchResult, applyFieldTestRun, applyWeeklyBoss, applyJobBoard, applyPunchCard, grantRewards, timesheet, timesheetRules, paidTimeOff, clearanceRules, clearanceWeight, lifetimeMerit, applyPaidTimeOffHours, applySparringSheet,
     manifest, poolIsPlayable, resolveMatchPool, mergeCareers, chapterReplayShare,
   };
 }

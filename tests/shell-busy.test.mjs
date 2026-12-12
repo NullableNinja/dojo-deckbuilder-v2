@@ -106,7 +106,10 @@ test("modal surfaces and live mats adopt the registry", () => {
   for (const [path, reason] of Object.entries(holders)) assert.match(read(path), new RegExp(`useShellHold\\("${reason}"`), path);
   assert.match(read("app/tour/spotlight-overlay.tsx"), /useShellHold\("tour", view\.status !== "ended"\)/, "a finished tour lets go");
   assert.match(read("app/forge-how-to.tsx"), /<SpotlightTour /, "the Forge how-to tour is a spotlight tour, so it holds too");
-  for (const path of ["app/quick-duel-table.tsx", "app/clash-table.tsx", "app/playtest.tsx"]) assert.match(read(path), /<ShellHold reason="match" \/>/, path);
+  // Every match on Play is the shared-engine mat (Quick Duel, Tag Team, Free-for-All, Boss, a friend's duel), so it holds;
+  // Play's own setup is a page, not a match, and holds nothing.
+  assert.match(read("app/quick-duel-table.tsx"), /<ShellHold reason="match" \/>/);
+  assert.doesNotMatch(read("app/playtest.tsx"), /ShellHold/, "the setup is not a match");
 });
 
 test("every spotlight tour holds the shell while it is under way, and the Forge page alone does not", () => {

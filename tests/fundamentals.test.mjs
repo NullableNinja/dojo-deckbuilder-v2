@@ -11,17 +11,20 @@ import { KATA_SETS } from "../app/kata-catalog.ts";
 import { editionFor, withSwitch } from "../app/edition-policy.ts";
 import { serializeRoute } from "../app/routing.ts";
 
-test("four examiners, in order, each linking existing Kata Problems and techniques in each printing", () => {
+test("four examiners, in order, each linking existing Kata Problems in each set, and techniques to study", () => {
   assert.deepEqual(EXAMINERS.map((examiner) => examiner.name), ["The Dummy", "Alice", "Bob", "Formless"]);
   for (const set of KATA_SETS) {
     const linked = EXAMINERS.flatMap((examiner) => practiceFor(examiner, set.edition).map((problem) => problem.id));
     assert.deepEqual([...linked].sort(), set.problems.map((problem) => problem.id).sort(), `every ${set.edition} problem is linked once`);
     for (const examiner of EXAMINERS) {
       assert.ok(practiceFor(examiner, set.edition).every((problem) => problem.edition === set.edition), `${examiner.name} links ${set.edition} practice`);
-      const techniques = techniquesFor(examiner, set.edition);
-      assert.ok(techniques.length > 0, `${examiner.name} names ${set.edition} techniques to study`);
-      assert.ok(techniques.every((card) => card.edition === set.edition && !card.catalogId.startsWith("DDB-STA-")));
     }
+  }
+  // Exams are dealt in the cards the Card Library shows, so only that set names techniques to study.
+  for (const examiner of EXAMINERS) {
+    const techniques = techniquesFor(examiner, "second-printing");
+    assert.ok(techniques.length > 0, `${examiner.name} names techniques to study`);
+    assert.ok(techniques.every((card) => !card.catalogId.startsWith("DDB-STA-")));
   }
 });
 
@@ -31,7 +34,7 @@ test("a Second Printing exam recommends Second Printing practice and links the S
   assert.equal(editionFor("exam", undefined, withSwitch(false)), "first-printing", "until then, the First Printing and today's links");
   const formless = EXAMINERS.find((examiner) => examiner.name === "Formless");
   const [technique] = techniquesFor(formless, examEdition);
-  assert.equal(serializeRoute({ page: "cards", cardId: technique.catalogId, edition: technique.edition }), `#cards/second-printing/${technique.catalogId}`);
+  assert.equal(serializeRoute({ page: "cards", cardId: technique.catalogId }), `#cards/${technique.catalogId}`, "a technique opens the Card Library's card of that ID");
   assert.ok(practiceFor(formless, examEdition).every((problem) => problem.id.startsWith("sp-kata-")));
 });
 
