@@ -14,7 +14,8 @@ import { forgeTourFacts } from "../app/tour/forge-tour-facts.ts";
 import { TourRunner } from "../app/tour/tour-runner.ts";
 import { readTours, startTour, tourEntry } from "../app/tour/tour-progress.ts";
 import { factAt, guideFor, litTargets, placeholders, tourHooks } from "../app/tour/tour-script.ts";
-import { tourById, TOURS } from "../app/tour/tours.ts";
+import { tourById, TOURS, toursUnder } from "../app/tour/tours.ts";
+import { withSwitch } from "../app/edition-policy.ts";
 
 const TOUR = tourById("forge-first-card");
 const fundamentals = JSON.parse(readFileSync(new URL("../content/fundamentals.json", import.meta.url), "utf8"));
@@ -341,4 +342,15 @@ test("a reload mid-tour resumes at the saved step, with the same guide", () => {
   const reloaded = new TourRunner(TOUR, store);
   assert.equal(reloaded.guide.name, "Bob");
   assert.equal(reloaded.view(model.facts(), false).step.id, "zone");
+});
+
+test("Settings → Guided tours lists one first match and the Forge's how-to in either printing", () => {
+  const starters = source("app/tour/tour-starters.ts");
+  for (const policy of [withSwitch(false), withSwitch(true)]) {
+    const ids = toursUnder(policy).map((tour) => tour.id);
+    assert.deepEqual([...ids].sort(), ["first-match", "forge-first-card"], "one row per tour id, whatever the printing");
+    for (const id of ids) assert.match(starters, new RegExp(`"${id}":`), `${id} keeps its "Show me again" starter`);
+  }
+  assert.ok(toursUnder(withSwitch(true)).some((tour) => tour.extra.match?.edition === "second-printing"), "the switch deals the Second Printing Orientation tour");
+  assert.equal(toursUnder(withSwitch(true)).find((tour) => tour.id === "forge-first-card"), TOUR, "the Forge's how-to has no printing of its own");
 });

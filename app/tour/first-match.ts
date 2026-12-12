@@ -6,6 +6,7 @@ import type { SessionSetup, TableOptions } from "../engine-session.ts";
 import type { Edition } from "../editions.ts";
 import { plainFighterCard } from "../plain-fighter.ts";
 import { FIRST_MATCH_TOUR } from "./tours.ts";
+import type { Tour } from "./tour-script.ts";
 
 export type FirstMatch = {
   edition: Edition;
@@ -19,13 +20,17 @@ export type FirstMatch = {
   expect: { firstHit: number; wildSwing: number; firstAscendFocus: number; takeTheHit: number; blocked: number };
 };
 
-export const FIRST_MATCH = FIRST_MATCH_TOUR.extra.match as FirstMatch;
+/** A first-match tour's table (each printing's tour file carries its own). */
+export const matchOf = (tour: Tour): FirstMatch => tour.extra.match as FirstMatch;
+
+/** The first match in force: the printing the edition policy deals Orientation Day (app/tour/tours.ts). */
+export const FIRST_MATCH = matchOf(FIRST_MATCH_TOUR);
 
 /** The Orientation Dummy: plain stats, no powers, never in the catalog. */
-export const orientationDummy = (): EngineCard => plainFighterCard({ ...FIRST_MATCH.opponent, lineage: "Orientation Day" });
+export const orientationDummy = (match: FirstMatch = FIRST_MATCH): EngineCard => plainFighterCard({ ...match.opponent, lineage: "Orientation Day" });
 
 /** The opponent's HP is the Dummy's own, set on the position so the HUD shows it from the first bell. */
-export function firstMatchPosition(): NonNullable<SessionSetup["position"]> {
-  const [mine = {}, theirs = {}] = FIRST_MATCH.position.seats ?? [];
-  return { ...FIRST_MATCH.position, seats: [mine, { ...theirs, maxHp: FIRST_MATCH.opponent.hp, hp: FIRST_MATCH.opponent.hp }] };
+export function firstMatchPosition(match: FirstMatch = FIRST_MATCH): NonNullable<SessionSetup["position"]> {
+  const [mine = {}, theirs = {}] = match.position.seats ?? [];
+  return { ...match.position, seats: [mine, { ...theirs, maxHp: match.opponent.hp, hp: match.opponent.hp }] };
 }

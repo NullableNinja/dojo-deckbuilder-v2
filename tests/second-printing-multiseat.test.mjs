@@ -146,6 +146,8 @@ test("set-target: the active player names their target; untargeted effects and t
   const attack = game.getLegalActions(player.id).find((action) => action.type === "play-attack");
   assert.ok(attack, "the opening hand holds an Attack");
   assert.ok(game.applyAction({ type: attack.type, playerId: attack.playerId, cardId: attack.cardId }), "an Attack without a named target");
+  // A starter Attack with a choice as it is played (Wild Swing: Focus or Power) asks it before the strike is aimed.
+  for (let guard = 0; game.pendingChoice?.kind === "sp-precommit" && guard < 5; guard += 1) game.resolveChoice(game.defaultChoice());
   const defender = game.pendingChoice?.kind === "attack-zone" ? game.pendingChoice.targetId : game.combat?.defenderId ?? [...game.events].reverse().find((event) => event.type === "attack")?.defender;
   assert.equal(defender, pick, "the Attack goes to the chosen target");
   for (let guard = 0; game.pendingChoice && guard < 20; guard += 1) game.resolveChoice(game.defaultChoice());

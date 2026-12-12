@@ -3,25 +3,40 @@
 // Hide and lets the computer move), and the tour runner follows the match's facts. The golden line, the off-script
 // lines and a skip at every step must all reach the end of the match; the numbers the copy promises must be the
 // match's own; every control the tour lights must exist on the mat; and the tutorial never offers Auto.
-import test from "node:test";
+import baseTest from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { EngineSession, autoAllowedFor } from "../app/engine-session.ts";
 import { matPhase } from "../app/mat-view.ts";
 import { matSetup } from "../app/mat-session.ts";
 import { NEEDS_THE_PLAYER } from "../app/launch-queue.ts";
-import { ORIENTATION, orientationSetup } from "../app/orientation.ts";
-import { FIRST_MATCH } from "../app/tour/first-match.ts";
+import { orientationSetup as setupFor } from "../app/orientation.ts";
+import { matchOf } from "../app/tour/first-match.ts";
 import { matTourFacts } from "../app/tour/mat-tour-facts.ts";
 import { TourRunner } from "../app/tour/tour-runner.ts";
 import { fileTour, readTours } from "../app/tour/tour-progress.ts";
-import { FIRST_MATCH_TOUR } from "../app/tour/tours.ts";
+import { ALL_TOURS, FIRST_MATCH_TOUR as TOUR_IN_FORCE } from "../app/tour/tours.ts";
 import { litTargets, placeholders, tourCards, tourHooks } from "../app/tour/tour-script.ts";
-import { editionFor } from "../app/edition-policy.ts";
+import { editionFor, withSwitch } from "../app/edition-policy.ts";
+import { withEdition } from "../app/editions.ts";
 import cardsJson from "../app/data/cards.json" with { type: "json" };
+import secondPrintingCards from "../content/editions/second-printing/cards.json" with { type: "json" };
 
 EngineSession.cardPoolSource = () => null;
 EngineSession.careerSource = () => false;
+
+// Every first-match tour file runs the same checks: one per printing (app/tour/tours.ts deals the one the edition policy
+// names for Orientation Day; both share the id, so progress carries across the switch).
+for (const FIRST_MATCH_TOUR of ALL_TOURS.filter((tour) => tour.id === "first-match")) {
+const FIRST_MATCH = matchOf(FIRST_MATCH_TOUR);
+const ORIENTATION = { fighterId: FIRST_MATCH.fighterId, opponentId: FIRST_MATCH.opponent.catalogId, seed: FIRST_MATCH.seed, difficulty: FIRST_MATCH.difficulty, table: withEdition(FIRST_MATCH.table, FIRST_MATCH.edition) };
+const orientationSetup = () => setupFor(FIRST_MATCH);
+const test = (name, body) => baseTest(`${FIRST_MATCH.edition}: ${name}`, body);
+/** The card the tour asks the player to buy, and the cards stacked for the next hand (not in the opening hand). */
+const BUY = FIRST_MATCH_TOUR.steps.find((step) => step.id === "buy").targets.find((target) => target.card).card;
+const NEXT_HAND = FIRST_MATCH.position.seats[0].deckTop ?? [];
+/** A choice made in a modal as a card is thrown (Wild Swing on the Second Printing): the branch the copy asks for. */
+const PRECOMMIT_PICK = /Focus/;
 
 function memoryStore() {
   const data = new Map();
@@ -79,6 +94,7 @@ function tutorialTable({ zone = "High" } = {}) {
     if (answering()) add("dock-decline", () => session.choose("pass"));
     // A zone (or any other dialog choice) is asked in a modal: nothing else on the mat can be pressed until it is made.
     if (pending()?.kind === "attack-zone") { add("choice-attack-zone", () => session.choose(zone)); return list; }
+    if (pending()?.kind === "sp-precommit") { add("choice-sp-precommit", () => session.choose((pending().options.find((option) => PRECOMMIT_PICK.test(option.label)) ?? pending().options[0]).id)); return list; }
     for (const card of me.hand) {
       add("hand-card", () => pressCard(card), card);
       if (card.instanceId === view.standingCardId) { add("standing-card", () => pressCard(card), card); add("dock-use", () => pressCard(card), card); }
@@ -124,7 +140,7 @@ function playTour(table, { prefer = {}, skipAt = null, store = memoryStore() } =
     if (step.waiting) {
       table.settle();
       const after = runner.view(table.facts(), table.session.over);
-      assert.ok(table.session.over || after.status !== "running" || after.step.id !== step.id || !after.step.waiting, `step ${step.id} waits on a state that cannot come`);
+      assert.ok(table.session.over || after.status !== "running" || after.step.id !== step.id || !after.step.waiting, `step ${step.id} waits on a state that cannot come (${JSON.stringify({ phase: table.facts().phase, pending: table.game.pendingChoice?.kind, who: table.game.pendingChoice?.playerId, active: table.game.activePlayer, legal: table.session.legalFor(0).map((a) => a.type) })})`);
       continue;
     }
     if (seen.at(-1)?.id !== step.id) seen.push({ id: step.id, text: step.text, number: step.number, total: step.total, facts: table.facts() });
@@ -151,8 +167,8 @@ test("the tutorial table is the tour file's: Sensei Ducktape first, against an 8
   const dummyCards = [...game.players[1].hand, ...game.players[1].deck];
   assert.equal(dummyCards.filter((card) => num(card.stats?.Guard) > 0).length, 0, "no Defense cards in the Dummy's deck");
   const ids = game.players[0].hand.map((card) => card.catalogId);
-  for (const card of tourCards(FIRST_MATCH_TOUR).filter((id) => id !== "DDB-STA-CORE-009" && id !== "DDB-ATK-CORE-010")) assert.ok(ids.includes(card), `${card} in the opening hand`);
-  assert.ok(game.market.some((card) => card.catalogId === "DDB-ATK-CORE-010"), "the Market offers the card the tour asks for");
+  for (const card of tourCards(FIRST_MATCH_TOUR).filter((id) => id !== BUY && !NEXT_HAND.slice(0, 1).includes(id))) assert.ok(ids.includes(card), `${card} in the opening hand`);
+  assert.ok(game.market.some((card) => card.catalogId === BUY), "the Market offers the card the tour asks for");
 });
 
 test("golden line: every step appears in order and the copy's numbers are the match's own", () => {
@@ -248,7 +264,11 @@ test("pause, play on alone, resume: the tour catches up with the match instead o
   for (const id of ["DDB-STA-CORE-004", "DDB-STA-CORE-011"]) {
     const card = game.players[0].hand.find((entry) => entry.catalogId === id);
     session.act(session.legalFor(0).find((action) => action.type === "play-attack" && action.cardId === card.instanceId));
-    if (game.pendingChoice?.kind === "attack-zone") session.choose("Mid");
+    for (let ask = 0; ask < 3 && game.pendingChoice?.playerId === 0; ask += 1) {
+      if (game.pendingChoice.kind === "attack-zone") session.choose("Mid");
+      else if (game.pendingChoice.kind === "sp-precommit") session.choose(game.pendingChoice.options.find((option) => PRECOMMIT_PICK.test(option.label)).id);
+      else break;
+    }
     table.settle();
   }
   runner.settle(table.facts(), false);
@@ -295,8 +315,9 @@ test("no Auto in the tutorial (decision 249), even on a resumed save", () => {
 });
 
 test("the cards the tour names exist in the printing Orientation Day deals", () => {
-  assert.equal(editionFor("orientation"), FIRST_MATCH.edition, "a Second Printing first match is a second tour file, not a code change");
-  const catalog = new Set(cardsJson.cards.map((card) => card.catalogId));
+  assert.equal(editionFor("orientation", undefined, withSwitch(FIRST_MATCH.edition === "second-printing")), FIRST_MATCH.edition, "a Second Printing first match is a second tour file, not a code change");
+  assert.equal(TOUR_IN_FORCE === FIRST_MATCH_TOUR, editionFor("orientation") === FIRST_MATCH.edition, "the tour in force is the printing Orientation Day deals today");
+  const catalog = new Set((FIRST_MATCH.edition === "second-printing" ? secondPrintingCards : cardsJson).cards.map((card) => card.catalogId));
   const named = [...tourCards(FIRST_MATCH_TOUR), FIRST_MATCH.fighterId, ...FIRST_MATCH.position.seats.flatMap((seat) => [...(seat.hand ?? []), ...(seat.deckTop ?? []), ...(seat.remove ?? [])])];
   for (const id of named) assert.ok(catalog.has(id), `${id} is a ${FIRST_MATCH.edition} card`);
 });
@@ -315,7 +336,7 @@ test("every control the tour lights has its data-tour hook on the mat (phone and
   assert.match(sources, /data-tour=\{`dock-\$\{button\.id\}`\}/);
   assert.match(sources, /data-tour=\{`desk-tab-\$\{(?:tab\.view|station)\}`\}/);
   assert.match(sources, /data-tour=\{`choice-\$\{pending\.kind\}`\}/);
-  const families = [...dockIds, "desk-tab-market", "desk-tab-combo", "desk-tab-belt", "choice-attack-zone"];
+  const families = [...dockIds, "desk-tab-market", "desk-tab-combo", "desk-tab-belt", "choice-attack-zone", "choice-sp-precommit"];
   const known = new Set([...literal, ...families]);
   for (const hook of tourHooks(FIRST_MATCH_TOUR)) assert.ok(known.has(hook), `the mat renders data-tour="${hook}"`);
 });
@@ -325,3 +346,5 @@ test("every step that lights a standing card has a brief, so a note folded besid
   assert.ok(lightsStanding.length >= 5);
   for (const step of lightsStanding) assert.ok(step.brief && step.brief.length <= 60, `${step.id}: a brief of one short line`);
 });
+
+}

@@ -6,7 +6,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { loadGameData } from "../engine/rules-loader.mjs";
-import { createSecondPrintingData, SecondPrintingGame } from "../engine/second-printing-game.mjs";
+import { createSecondPrintingData as createRewrittenData, SecondPrintingGame, CANONICAL_STARTERS } from "../engine/second-printing-game.mjs";
+// These cards' tests are built on the canonical starter deck (a Power 2 Jab with no effect, plain starter Defenses) as
+// scaffolding: they keep it, so only the card under test acts. The rewritten starters have their own tests.
+const createSecondPrintingData = (base, pack) => createRewrittenData(base, pack, { starters: CANONICAL_STARTERS });
 
 const read = (file) => JSON.parse(readFileSync(new URL(`../content/editions/second-printing/${file}`, import.meta.url), "utf8"));
 const currentPack = { cards: read("cards.json").cards, programs: read("effects.json").programs, statuses: read("statuses.json") };
@@ -56,16 +59,29 @@ const lastAttack = (game) => [...game.events].reverse().find((event) => event.ty
 /** A starter Attack aimed at a zone this Defense covers (Jab High, Body Kick Mid, Shin Kick Low; "Any" takes the Jab). */
 const starterAttackInto = (defense) => { const zones = String(defense.zone ?? "Any"); return /any|high/i.test(zones) ? "DDB-STA-CORE-003" : /mid/i.test(zones) ? "DDB-STA-CORE-002" : "DDB-STA-CORE-004"; };
 
-test("only cards whose whole program runs are dealt; fighters and the starter deck stay canonical", () => {
-  const currentData = createSecondPrintingData(base, currentPack);
+test("only cards whose whole program runs are dealt; fighters stay canonical and the starter deck deals the rewritten starters", () => {
+  const currentData = createRewrittenData(base, currentPack);
   const coverage = read("coverage.json");
-  // The canonical starter deck stays: a redesigned starter can run without being dealt. Boss pieces that run are dealt
-  // to the Boss pools (engine/second-printing-boss.mjs), never to the Market.
-  const starters = new Set(base.definition.starterDeck.map((entry) => entry.catalogId));
-  const runs = coverage.cards.filter((card) => card.status === "runs" && !starters.has(card.catalogId) && ["Attack", "Defense", "Kata", "Consumable", "Weapon", "Armor", "Gear", "Reaction Item", "Location", "Learned Combo", "Boss Attack", "Boss Defense", "Boss Technique", "Boss Profile", "Boss Stage"].includes(card.type)).map((card) => card.catalogId).sort();
+  // Boss pieces that run are dealt to the Boss pools (engine/second-printing-boss.mjs), never to the Market. The rewritten
+  // starters run in the fixed starter deck (Bad Habit's text is a core rule, so it has no program).
+  const runs = coverage.cards.filter((card) => card.status === "runs" && ["Attack", "Defense", "Kata", "Consumable", "Weapon", "Armor", "Gear", "Reaction Item", "Location", "Learned Combo", "Boss Attack", "Boss Defense", "Boss Technique", "Boss Profile", "Boss Stage"].includes(card.type)).map((card) => card.catalogId).sort();
   assert.deepEqual([...currentData.secondPrinting.programs.keys()].sort(), runs);
   assert.ok(currentData.cards.some((card) => card.cardType === "Character"));
   assert.ok(base.definition.starterDeck.every((entry) => currentData.byId.has(entry.catalogId)));
+  for (const { catalogId } of base.definition.starterDeck) {
+    const starter = currentData.byId.get(catalogId);
+    assert.equal(starter.edition, "second-printing", `${catalogId} is the Second Printing starter`);
+    assert.equal(starter.cardType, "Starter", "it keeps its Starter identity");
+    assert.equal(starter.deck, base.byId.get(catalogId).deck, "and its place in the fixed deck, never the Market");
+    assert.ok(!currentData.definition.economy.market.decks.includes(starter.deck));
+  }
+  // An older table keeps the canonical starters and their canonical effects.
+  const older = createRewrittenData(base, currentPack, { starters: CANONICAL_STARTERS });
+  for (const { catalogId } of base.definition.starterDeck) {
+    assert.equal(older.byId.get(catalogId).edition, undefined, catalogId);
+    assert.equal(older.secondPrinting.programs.has(catalogId), false, catalogId);
+    assert.deepEqual(older.cardEffectById.get(catalogId), base.cardEffectById.get(catalogId) ?? { name: base.byId.get(catalogId).name, effects: [] });
+  }
   assert.ok(currentData.cards.filter((card) => card.edition === "second-printing").every((card) => !card.stats["Attack Bonus"]), "equipment bonuses come from programs");
 });
 

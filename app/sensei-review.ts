@@ -3,6 +3,7 @@
 // moment worth framing. Uses the engine's own previews on private copies; nothing here decides a rule.
 import { EngineSession, type EngineAction, type EngineGame, type SavedSession } from "./engine-session.ts";
 import { incomingAttack, livePreviews } from "./mat-view.ts";
+import { sessionCardName } from "./session-card-name.ts";
 
 export type ReviewNote = {
   kind: "block" | "unthrown" | "promotion" | "focus" | "praise-hit" | "praise-block";
@@ -24,6 +25,8 @@ export function senseiReview(saved: SavedSession, seat = saved.setup.humanSeats[
   const session = EngineSession.restore({ ...saved, decisions: [] });
   if (!session) return { notes: [], praise: null };
   const { game } = session;
+  // Cards are named as the match's own printing dealt them, unless the caller names them itself.
+  const cardName = names?.card ?? ((catalogId: string) => sessionCardName(game, catalogId));
   const belts = game.definition.progression.belts;
   const notes: ReviewNote[] = [];
   const praises: ReviewNote[] = [];
@@ -80,7 +83,7 @@ export function senseiReview(saved: SavedSession, seat = saved.setup.humanSeats[
     if (!ok) return;
     for (const event of game.events.slice(before)) {
       if (event.type === "attack" && event.attacker === seat && Number(event.damage) >= 5) {
-        praises.push({ kind: "praise-hit", round: Number(event.round) || game.round, at, weight: Number(event.damage), title: `Round ${Number(event.round) || game.round} · the hit of the match`, text: `${names?.card(String(event.card)) ?? "Your Attack"} landed for ${event.damage}${event.zone ? ` ${String(event.zone).toLowerCase()}` : ""}.` });
+        praises.push({ kind: "praise-hit", round: Number(event.round) || game.round, at, weight: Number(event.damage), title: `Round ${Number(event.round) || game.round} · the hit of the match`, text: `${cardName(String(event.card))} landed for ${event.damage}${event.zone ? ` ${String(event.zone).toLowerCase()}` : ""}.` });
       }
     }
   });

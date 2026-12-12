@@ -6,7 +6,10 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
 import { loadGameData } from "../engine/rules-loader.mjs";
-import { createSecondPrintingData } from "../engine/second-printing-game.mjs";
+import { createSecondPrintingData as createRewrittenData, CANONICAL_STARTERS } from "../engine/second-printing-game.mjs";
+// These cards' tests are built on the canonical starter deck (a Power 2 Jab with no effect, plain starter Defenses) as
+// scaffolding: they keep it, so only the card under test acts. The rewritten starters have their own tests.
+const createSecondPrintingData = (base, pack) => createRewrittenData(base, pack, { starters: CANONICAL_STARTERS });
 import { bossReadiness, SecondPrintingBossGame } from "../engine/second-printing-boss.mjs";
 import { stageFits } from "../engine/boss-seat.mjs";
 import { inspectCardProgram } from "../engine/effect-program.mjs";
