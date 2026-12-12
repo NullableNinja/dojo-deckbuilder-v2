@@ -24,6 +24,7 @@ import { editionFor, libraryEditionFor } from "./edition-policy";
 import { HomeCardOfTheDay } from "./home-card-of-the-day";
 import { HomeForgeFive } from "./forge-showcase";
 import { MobileDojoHome } from "./mobile-dojo-home";
+import { HomeLowerFolder, HomeRecordStamp } from "./home-folder";
 import { ModeGate, packsLockedAt, useModeAccess } from "./mode-gate";
 import { awaitingReveal } from "./mode-reveal";
 import { ModeRevealMount, useRevealRecord } from "./mode-reveal-stage";
@@ -498,22 +499,28 @@ function HomeView({ goTo, displayName, avatar }: { goTo: (view: ViewId) => void;
       <div className="orientation-band-actions"><button type="button" className="button primary" onClick={launchOrientation}>Start Orientation Day</button><button type="button" className="button ghost" onClick={() => { setOriented(true); skipOrientation(); }}>I know the drill</button></div>
     </section>}
 
-    {!compact && <TodayChecklist />}
+    {/* Phones: the Dojo Record said once as one line, then one small folder (docs/design/pages/pages-plan.md, M9). */}
+    {compact ? <>
+      <HomeRecordStamp />
+      <HomeLowerFolder oriented={oriented} onBrowse={() => goTo("cards")} />
+    </> : <>
+      <TodayChecklist />
 
-    <BulletinBoard />
+      <BulletinBoard />
 
-    {careerSummary && <CareerBand summary={careerSummary} onGo={(page) => goTo(page)} />}
+      {careerSummary && <CareerBand summary={careerSummary} onGo={(page) => goTo(page)} />}
 
-    {/* Card of the day, from the Second Printing (the Card Library's main catalog). */}
-    <HomeCardOfTheDay onBrowse={() => goTo("cards")} />
+      {/* Card of the day, from the Second Printing (the Card Library's main catalog). */}
+      <HomeCardOfTheDay onBrowse={() => goTo("cards")} />
 
-    {/* Your Forge Five, beside the card of the day: once you have been through Orientation Day or a match. */}
-    <HomeForgeFive oriented={oriented} />
+      {/* Your Forge Five, beside the card of the day: once you have been through Orientation Day or a match. */}
+      <HomeForgeFive oriented={oriented} />
+    </>}
 
-    {/* Send them to the mat. */}
-    <section className="home-final" aria-labelledby="final-title">
+    {/* Send them to the mat (wide screens: on a phone the hero, Today and the Thumb Tabs already do). */}
+    {!compact && <section className="home-final" aria-labelledby="final-title">
       <div className="shell home-final-inner"><h2 id="final-title">The mat is waiting.<em>The clipboard is not.</em></h2><div><button type="button" className="bout-fight" onClick={() => goTo("playtest")}>Play Quick Duel <span aria-hidden="true">→</span></button>{access.forPage("duel")?.open !== false && <button type="button" className="button ghost" onClick={() => navigate({ page: "duel" })}>Fight a friend</button>}<button type="button" className="button ghost" onClick={() => goTo("quickstart")}>Learn in 10 minutes</button><button type="button" className="button ghost" onClick={() => goTo("story")}>Read the backstory</button></div></div>
-    </section>
+    </section>}
   </main>;
 }
 

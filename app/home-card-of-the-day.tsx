@@ -65,7 +65,11 @@ function useNearScreen<T extends Element>() {
   return [ref, near] as const;
 }
 
-export function HomeCardOfTheDay({ onBrowse }: { onBrowse: () => void }) {
+/**
+ * `inFolder`: inside Home's lower folder on a phone (app/home-folder.tsx). The folder tab names it, so the heading is
+ * the card's name, and the card prints small beside its words instead of a whole screen tall.
+ */
+export function HomeCardOfTheDay({ onBrowse, inFolder = false }: { onBrowse: () => void; inFolder?: boolean }) {
   const [ref, near] = useNearScreen<HTMLElement>();
   const libraryOpen = useModeAccess().forMode("card-library")?.open !== false;
   const { cards, failed, retry } = useSecondPrintingCards(near);
@@ -78,7 +82,7 @@ export function HomeCardOfTheDay({ onBrowse }: { onBrowse: () => void }) {
   // The claim works on collection keys: Second Printing cards are filed as "SP:" + catalog ID.
   const entry = card ? { id: claimKey(card), catalogId: claimKey(card), name: card.name, cardType: card.designType } as unknown as CardEntry : null;
   const waiting = !card && !failed;
-  return <section ref={ref} className="shell home-block cotd" aria-labelledby="cotd-title" aria-busy={waiting}>
+  return <section ref={ref} className={inFolder ? "cotd is-in-folder" : "shell home-block cotd"} aria-labelledby="cotd-title" aria-busy={waiting}>
     <div className="cotd-card">
       {card && !libraryOpen
         ? <div className="cotd-print cotd-print--face" key={card.catalogId} data-card-motion="fold-in"><CardFace card={card} stampKey={claimKey(card)} /></div>
@@ -88,12 +92,15 @@ export function HomeCardOfTheDay({ onBrowse }: { onBrowse: () => void }) {
       <span className="cotd-pin" aria-hidden="true" />
     </div>
     <div className="cotd-copy">
-      <span className="home-block-tab" aria-hidden="true" />
-      <h2 id="cotd-title">Card of the day{card ? <>: <em>{card.name}</em></> : failed ? <>: <em>file not found</em></> : <span className="sr-only">: loading today's card</span>}</h2>
+      {!inFolder && <span className="home-block-tab" aria-hidden="true" />}
+      {inFolder
+        ? <h3 id="cotd-title"><span className="sr-only">Card of the day: </span>{card ? card.name : failed ? "File not found" : <span className="sr-only">loading today's card</span>}</h3>
+        : <h2 id="cotd-title">Card of the day{card ? <>: <em>{card.name}</em></> : failed ? <>: <em>file not found</em></> : <span className="sr-only">: loading today's card</span>}</h2>}
       {card ? <p>{card.flavorText || card.rulesText || "Filed, stamped and ready for the mat."}</p>
         : failed ? <p>The records room did not answer. Check your connection and try again.</p>
         : <p className="cotd-skeleton" aria-hidden="true"><i /><i /></p>}
-      {card && <dl><div><dt>Type</dt><dd>{card.designType}</dd></div><div><dt>Printing</dt><dd>Second Printing</dd></div><div><dt>Filing</dt><dd>{card.catalogId}</dd></div></dl>}
+      {card && inFolder && <span className="cotd-type">{card.designType} · Second Printing</span>}
+      {card && !inFolder && <dl><div><dt>Type</dt><dd>{card.designType}</dd></div><div><dt>Printing</dt><dd>Second Printing</dd></div><div><dt>Filing</dt><dd>{card.catalogId}</dd></div></dl>}
       {card && entry && seed === today && <DailyClaim card={entry} imageUrlFor={() => ""} faceFor={() => <CardFace card={card} />} openRoute={{ page: "cards", edition: "second-printing", cardId: card.catalogId }} />}
       <div className="cotd-actions">
         {failed ? <button type="button" className="button primary" onClick={retry}>Try again <span aria-hidden="true">↻</span></button>

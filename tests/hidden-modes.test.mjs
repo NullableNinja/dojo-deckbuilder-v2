@@ -56,7 +56,7 @@ test("Home, Play, the checklist and the tours leave closed modes out instead of 
   assert.ok(!read("app/mode-gate.tsx").includes("export function LockSeal"), "the seal itself is gone");
   assert.match(read("app/mobile-dojo-home.tsx"), /\.mobile-dojo-today-card|shown\("daily"\) &&/);
   assert.match(read("app/mobile-dojo-home.css"), /\.mobile-dojo-today-card:last-child:nth-child\(odd\) \{ grid-column: 1 \/ -1; \}/, "a lone card spans the row");
-  assert.match(read("app/forge-showcase.tsx"), /if \(forgeClosed\) return null;/, "Home's Forge Five waits for the Forge");
+  assert.match(read("app/forge-showcase.tsx"), /return !forgeClosed && \(oriented || played || binder\.designs\.length > 0\);/, "Home's Forge Five (and its phone folder tab) waits for the Forge");
 });
 
 test("reward lines to come fold modes into one unnamed 'Something new opens'", () => {

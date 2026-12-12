@@ -21,10 +21,24 @@ const byId = new Map(FIGHTERS.map((card) => [card.catalogId, card]));
 // The featured Kata Problem comes from every printing's set (the catalog, not the solver: Home does not load the
 // engine). Each problem carries its printing, so it is dealt on its own cards.
 
-export function BulletinBoard() {
-  const day = utcDay();
+/** This week's board (the same for every agent). */
+function thisWeek() {
   const rivalries = allRivalries();
-  const board = bulletinFor(day, { fighters: FIGHTERS.length, problems: KATA_POOL.length, rivalries: rivalries.length });
+  return { rivalries, board: bulletinFor(utcDay(), { fighters: FIGHTERS.length, problems: KATA_POOL.length, rivalries: rivalries.length }) };
+}
+
+/** The Bulletin's folder-tab note on a phone's Home: a pinned World Change first, else the week it covers. */
+export function bulletinHint() {
+  const pinned = pinnedBulletins().length;
+  return pinned ? `${pinned} pinned ${pinned === 1 ? "notice" : "notices"}` : `Week of ${dayLabel(thisWeek().board.startDay)}`;
+}
+
+/**
+ * `inFolder`: inside Home's lower folder on a phone (app/home-folder.tsx), where the folder tab names it, so the board
+ * drops its own heading and its sideways cork strip keeps swipes from turning the folder.
+ */
+export function BulletinBoard({ inFolder = false }: { inFolder?: boolean }) {
+  const { rivalries, board } = thisWeek();
   const you = FIGHTERS[board.fighterIndex];
   const them = FIGHTERS[board.opponentIndex];
   const featured = FIGHTERS[(board.fighterIndex + board.problemIndex + 7) % FIGHTERS.length];
@@ -40,9 +54,10 @@ export function BulletinBoard() {
     queueLaunch({ mode: "quick-duel", fighterId: you.catalogId, opponentId: them.catalogId, seed: board.seed, table: matchTable("incident", board.incident.table), difficulty: "certified", event: { kind: "incident", id: `${board.incident.id}-${board.week}` }, auto: OFFERS_AUTO });
     navigate({ page: "playtest" });
   };
-  return <section className="shell bulletin" aria-labelledby="bulletin-title">
-    <header className="bulletin-head"><span className="home-block-tab" aria-hidden="true" /><div><h2 id="bulletin-title">Department Bulletin</h2><p>Week of {dayLabel(board.startDay)}. New notices every Monday, the same for every agent.</p></div></header>
-    <div className="bulletin-cork">
+  const head = <header className="bulletin-head"><span className="home-block-tab" aria-hidden="true" /><div><h2 id="bulletin-title">Department Bulletin</h2><p>Week of {dayLabel(board.startDay)}. New notices every Monday, the same for every agent.</p></div></header>;
+  return <section className={inFolder ? "bulletin is-in-folder" : "shell bulletin"} aria-labelledby={inFolder ? undefined : "bulletin-title"} aria-label={inFolder ? `Department Bulletin, week of ${dayLabel(board.startDay)}` : undefined}>
+    {!inFolder && head}
+    <div className="bulletin-cork" data-pager-ignore={inFolder ? "" : undefined}>
       {pinned.map((notice) => <article key={notice.id} className="bulletin-notice bulletin-notice--world">
         <i className="bulletin-pin" aria-hidden="true" />
         <span className="bulletin-kicker">Story Mode · the world changed</span>

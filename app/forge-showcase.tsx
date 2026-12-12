@@ -38,23 +38,35 @@ function ForgeGallery({ entries }: { entries: BinderEntry[] }) {
   </ul>;
 }
 
-/** Home: "Your Forge Five". Shown once the player has done Orientation Day, finished a match or made a card. */
-export function HomeForgeFive({ oriented }: { oriented: boolean }) {
-  const { binder, slots, five, shown } = useShowcase();
-  const ledger = useForgeLedger();
+/** True once Home shows the Forge Five: after Orientation Day, a finished match or a first card. */
+export function useForgeFiveShown(oriented: boolean) {
+  const { binder } = useShowcase();
   const career = useCareer().state;
   const forgeClosed = useModeAccess().forMode("forge")?.open === false;
   const played = (career?.stats.wins ?? 0) + (career?.stats.losses ?? 0) > 0;
   // The Forge is a mode of its own: while it is closed Home says nothing of it (it arrives with the unlock reveal).
-  if (forgeClosed) return null;
-  if (!oriented && !played && !binder.designs.length) return null;
+  return !forgeClosed && (oriented || played || binder.designs.length > 0);
+}
+
+/** The Forge Five's folder-tab note on a phone's Home: slots filled of slots open. */
+export function useForgeFiveHint() {
+  const { binder, slots, five } = useShowcase();
+  return binder.designs.length ? `${five.length} of ${slots.open} filled` : "Make your first";
+}
+
+/** Home: "Your Forge Five". Shown once the player has done Orientation Day, finished a match or made a card. */
+export function HomeForgeFive({ oriented, inFolder = false }: { oriented: boolean; inFolder?: boolean }) {
+  const { binder, slots, five, shown } = useShowcase();
+  const ledger = useForgeLedger();
+  if (!useForgeFiveShown(oriented)) return null;
   const empty = binder.designs.length === 0;
   const next = nextSlotLine(slots);
-  return <section className="shell home-block home-forge" aria-labelledby="home-forge-title">
+  const Heading = inFolder ? "h3" : "h2";
+  return <section className={inFolder ? "home-forge is-in-folder" : "shell home-block home-forge"} aria-labelledby="home-forge-title">
     <ForgeGallery entries={shown} />
     <div className="home-forge-copy">
-      <span className="home-block-tab" aria-hidden="true" />
-      <h2 id="home-forge-title">Your Forge Five{empty ? <em>Make your own card</em> : null}</h2>
+      {!inFolder && <span className="home-block-tab" aria-hidden="true" />}
+      <Heading id="home-forge-title">Your Forge Five{empty ? <em>Make your own card</em> : null}</Heading>
       {empty
         ? <p>Forge your own card. It takes about 30 seconds and it can join your matches.</p>
         : <p>{slotsLine(five.length, slots)}{next ? ` · ${next}` : ""}. Starred cards join the Market in your own matches, for either side to buy.</p>}

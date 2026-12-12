@@ -51,7 +51,7 @@ function StarterKitRequisition({ career, art, onChoose, onBrowse, onLater }: { c
       </div>
       <button type="button" className="button ghost kit-requisition-later" onClick={onLater}>Decide later</button>
     </header>
-    <ul className="kit-requisition-options">
+    <ul className="kit-requisition-options" data-pager-ignore="">
       {kits.map((kit) => {
         const samples = kit.cards.map((entry) => CARDS_BY_ID.get(entry.catalogId)).filter((card): card is CardEntry => Boolean(card && art.hasArt(card))).slice(0, 3);
         return <li key={kit.id} className="kit-option">
