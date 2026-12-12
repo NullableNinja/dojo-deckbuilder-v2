@@ -186,7 +186,6 @@ function Dossier({ card, cards, runs, series, starter, owned, foil, binder, onOp
     effectEntry={{ name: card.name, effects: (program ?? []) as never }}
     effectRevision={programs ? "Second Printing" : "loading…"}
     effectSource="editions/second-printing/effects.json"
-    fieldData={false}
     edition="second-printing"
     saved={Boolean(binder?.savedIds.has(key))}
     onToggleSaved={() => binder?.toggle(key)}

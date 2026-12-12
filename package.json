@@ -45,7 +45,8 @@
     "audit:story": "node scripts/audit-story.mjs",
     "story:script": "node scripts/story-script.mjs",
     "budget": "node --experimental-strip-types scripts/phone-budget.mjs",
-    "cards:character-check": "node scripts/character-card-check.mjs"
+    "cards:character-check": "node scripts/character-card-check.mjs",
+    "field-data:second-printing": "node --experimental-strip-types scripts/field-data.mjs 3000 --printing second-printing"
   },
   "dependencies": {
     "qrcode-generator": "2.0.4",
