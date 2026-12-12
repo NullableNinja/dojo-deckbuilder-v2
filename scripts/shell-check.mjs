@@ -58,7 +58,7 @@ try {
         const shown = (element) => { const box = element.getBoundingClientRect(); return box.width > 0 && box.height > 0 && getComputedStyle(element).visibility !== "hidden"; };
         const controls = [...document.querySelectorAll(".shell-top :is(a, button), .shell-bar :is(a, button)")].filter(shown);
         return {
-          small: controls.filter((element) => { const box = element.getBoundingClientRect(); return box.width < 44 || box.height < 44; }).map((element) => `${element.className} ${Math.round(element.getBoundingClientRect().width)}x${Math.round(element.getBoundingClientRect().height)}`),
+          small: controls.filter((element) => { const box = element.getBoundingClientRect(); return Math.round(box.width) < 44 || Math.round(box.height) < 44; }).map((element) => `${element.className} ${Math.round(element.getBoundingClientRect().width)}x${Math.round(element.getBoundingClientRect().height)}`),
           current: [...document.querySelectorAll(".shell-bar .shell-tab[aria-current]")].map((element) => [element.querySelector("b")?.textContent.trim(), element.getAttribute("aria-current")]),
           sideways: document.documentElement.scrollWidth > window.innerWidth + 1,
         };
@@ -77,11 +77,13 @@ try {
     if (lane.toast < lane.top || lane.toast > height / 2) failures.push(`${width} ${theme}: the note is not in the top lane (${JSON.stringify(lane)})`);
     await page.locator(".shell-tab--desk").click();
     await page.waitForSelector(".desk");
-    await page.waitForTimeout(200);
+    // Measure once the Desk's entrance has settled (a sub-pixel slide can read 43.99px).
+    await page.evaluate(() => Promise.all((document.querySelector(".desk")?.getAnimations() ?? []).map((animation) => animation.finished.catch(() => undefined))));
+    await page.waitForTimeout(100);
     const desk = await page.evaluate(() => ({
       focus: document.activeElement?.id ?? "",
       sealedTiles: document.querySelectorAll(".desk-tile--sealed").length,
-      small: [...document.querySelectorAll(".desk :is(a, button, input)")].filter((element) => { const box = element.getBoundingClientRect(); return box.width > 0 && (box.width < 44 || box.height < 44); }).map((element) => element.className),
+      small: [...document.querySelectorAll(".desk :is(a, button, input)")].filter((element) => { const box = element.getBoundingClientRect(); return box.width > 0 && (Math.round(box.width) < 44 || Math.round(box.height) < 44); }).map((element) => element.className),
       sideways: document.documentElement.scrollWidth > window.innerWidth + 1,
       inert: document.querySelector(".view-stage")?.inert === true,
     }));
