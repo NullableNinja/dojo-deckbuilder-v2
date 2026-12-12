@@ -150,9 +150,28 @@ export function createSupabaseCloud(config: CloudConfig, deps: Deps = browserDep
     },
   };
 
+  /**
+   * The session with the account's photo and entitlements read fresh from the service (GET /auth/v1/user), once a
+   * visit: an entitlement set in SQL (docs/supabase-setup.md, Founder) shows on the next load, without waiting for
+   * the token to refresh. On any failure the kept session is used as it is.
+   */
+  async function identity(): Promise<CloudSession | null> {
+    const current = await session();
+    if (!current) return null;
+    let response: Response;
+    try { response = await call("/auth/v1/user", { token: current.accessToken }); } catch { return current; }
+    if (!response.ok) return current;
+    const user = await response.json().catch(() => null) as { id?: unknown; app_metadata?: Record<string, unknown>; user_metadata?: Record<string, unknown> } | null;
+    if (!user || user.id !== current.userId) return current;
+    const next: CloudSession = { ...current, photo: photoFromUser(user), entitlements: entitlementsFromUser(user) };
+    writeSession(next);
+    return next;
+  }
+
   return {
     backend,
     session,
+    identity,
     /** Leave for Google's or Discord's sign-in page; it returns here with a code. */
     async signInWith(provider: Provider, returnHash = window.location.hash) {
       const challenge = await pkceChallenge(returnHash);
