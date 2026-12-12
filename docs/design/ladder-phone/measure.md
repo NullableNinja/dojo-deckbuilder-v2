@@ -24,6 +24,7 @@ before, except the fighter pick, which now uses `RosterStrip` (a grid of the sam
   "How it works" and the Timesheet.
 - **Result:** the report is the page; Try again / Run it back / Personnel Files stay pinned in reach.
 - **Phone landscape (740x360):** the status strip is one row and the path steps aside; offers sit three across.
+- **One way to say a stop:** the stage, the orders log, the auto-continue ticker and the screen-reader line all read "Floor 3 · Stop 3 of 7" (app/field-test.ts `placeWords`); log lines saved before keep their old "Stop 23".
 - **Auto-continue:** Stop and "Fight the next bout myself" now sit above the log (the log grows a line a step and used
   to push them down the screen and under the bottom bar), the floor path steps aside while the ticker runs, scroll
   anchoring is off while it runs, and the Watch reel holds its caption's room so the reel's controls stop jumping.

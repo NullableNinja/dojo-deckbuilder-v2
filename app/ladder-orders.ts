@@ -34,9 +34,14 @@ export type OrderStep = { kind: "fight" } | { kind: "take"; index: number } | { 
  * One line of the orders log: the stop it happened at (`stop`, the walk index; `place`, its number among the stops the
  * run visits, as the stage counts them), what was done (with the choice's index) and a bout's Merit.
  */
-export type OrderLogEntry = { stop: number; place?: number; kind: OrderStep["kind"]; text: string; index?: number; lane?: "a" | "b"; won?: boolean; merit?: number | null; unpaid?: boolean };
+export type OrderLogEntry = { stop: number; place?: number; where?: string; kind: OrderStep["kind"]; text: string; index?: number; lane?: "a" | "b"; won?: boolean; merit?: number | null; unpaid?: boolean };
 /** The stop number a log line shows: the stage's "Stop N" (a line logged before `place` keeps its walk number). */
 export const logStopNumber = (entry: OrderLogEntry) => entry.place ?? entry.stop + 1;
+/**
+ * Where a log line happened, as the stage says it: "Floor 3 · Stop 3 of 7" (`where`, app/field-test.ts placeWords). A
+ * line logged before `where` keeps its old text ("Stop 23").
+ */
+export const logStopLabel = (entry: OrderLogEntry) => entry.where ?? `Stop ${logStopNumber(entry)}`;
 /**
  * What a decision needs besides the run: the floors this fighter reached by hand, whether the Timesheet is full and the
  * player chose to keep going unpaid, and `ack`: the stop the player told auto-continue to carry on through (pressing

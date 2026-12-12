@@ -236,6 +236,22 @@ export function walkPlace(run: Pick<FieldRun, "layouts" | "seed" | "stop" | "lan
   const visited = (stop: Stop) => !stop.lane || (run.lanes?.[stop.half!] ?? "a") === stop.lane;
   return { at: stops.slice(0, run.stop + 1).filter(visited).length, of: stops.filter(visited).length };
 }
+/**
+ * Where the run stands on the floor (or half floor) it is on, counting only the lane taken: its floor's number ("3",
+ * or "2½" on a half floor) and its stop among that stretch's stops. The stage, the orders log and the ticker all say it
+ * the same way (placeWords).
+ */
+export function floorPlace(run: Pick<FieldRun, "layouts" | "seed" | "stop" | "lanes">) {
+  const stops = stopsFor(run);
+  const here = stops[Math.min(run.stop, stops.length - 1)];
+  const visited = (stop: Stop) => !stop.lane || (run.lanes?.[stop.half!] ?? "a") === stop.lane;
+  const sameStretch = (stop: Stop) => Boolean(here) && stop.segment === here.segment && (here.segment === "half" ? stop.half === here.half : stop.floor === here.floor);
+  const stretch = stops.map((stop, index) => ({ stop, index })).filter(({ stop }) => visited(stop) && sameStretch(stop));
+  const half = here?.segment === "half";
+  return { floor: half ? HALF_FLOORS[here.half ?? 0]?.number ?? "" : String((here?.floor ?? 0) + 1), at: stretch.filter(({ index }) => index <= run.stop).length, of: stretch.length, half };
+}
+/** "Floor 3 · Stop 3 of 7" (or "Floor 2½ · Stop 2 of 7" on a half floor). */
+export const placeWords = (run: Pick<FieldRun, "layouts" | "seed" | "stop" | "lanes">) => { const place = floorPlace(run); return `Floor ${place.floor} · Stop ${place.at} of ${place.of}`; };
 /** The closing line of a finished run, stable for that run. */
 export const endingFor = (run: FieldRun) => stepRng(run.seed, FLOOR_STOP_COUNT, 98).pick(config.endings[run.status === "won" ? "won" : "lost"]) ?? "";
 const FLOOR_FLAVOR = ((config as { floorFlavor?: { floors?: Record<string, Record<string, string[]>> } }).floorFlavor?.floors) ?? {};

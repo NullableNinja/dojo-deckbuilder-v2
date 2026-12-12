@@ -8,7 +8,7 @@ import { useEffect, useId, useRef, useState, type ReactNode, type RefObject } fr
 import { autoStyles } from "./auto-styles";
 import { careerStore } from "./career";
 import { useModalDialog } from "./modal-dialog";
-import { AUTO_CONTINUE, logStopNumber, STOP_WORDS, type OrderLogEntry, type OrdersView, type StandingOrders, type StopReason } from "./ladder-orders";
+import { AUTO_CONTINUE, logStopLabel, STOP_WORDS, type OrderLogEntry, type OrdersView, type StandingOrders, type StopReason } from "./ladder-orders";
 import { chainTally } from "./auto-continue";
 import { FLOORS, type FieldRun } from "./field-test";
 import { TimesheetGauge } from "./timesheet-meter";
@@ -85,7 +85,7 @@ export function OrdersSheet({ open, orders, view, fighterName, handFloor, onStar
 function LogLine({ entry }: { entry: OrderLogEntry }) {
   const pay = entry.kind !== "fight" ? null : entry.unpaid ? "unpaid" : entry.merit === null || entry.merit === undefined ? null : `+${entry.merit} Merit`;
   return <li className={`orders-log__line is-${entry.kind}${entry.kind === "fight" ? (entry.won ? " is-won" : " is-lost") : ""}`}>
-    <span className="orders-log__stop">Stop {logStopNumber(entry)}</span><span>{entry.text}</span>{pay && <small className="orders-log__pay">{pay}</small>}
+    <span className="orders-log__stop">{logStopLabel(entry)}</span><span>{entry.text}</span>{pay && <small className="orders-log__pay">{pay}</small>}
   </li>;
 }
 
@@ -96,7 +96,7 @@ export function OrdersLog({ entries, limit = 8, label = "Auto-continue log" }: {
 }
 
 /** What is said to a screen reader as each step lands (polite: it never interrupts). */
-export const liveLine = (entry: OrderLogEntry | undefined) => entry ? `Stop ${logStopNumber(entry)}: ${entry.text}${entry.kind === "fight" && entry.unpaid ? " Unpaid." : entry.kind === "fight" && typeof entry.merit === "number" ? ` ${entry.merit} Merit.` : ""}` : "";
+export const liveLine = (entry: OrderLogEntry | undefined) => entry ? `${logStopLabel(entry)}: ${entry.text}${entry.kind === "fight" && entry.unpaid ? " Unpaid." : entry.kind === "fight" && typeof entry.merit === "number" ? ` ${entry.merit} Merit.` : ""}` : "";
 
 /**
  * The ticker: the chain's latest lines and its two controls. The page shows it while the chain runs; the bout reel
