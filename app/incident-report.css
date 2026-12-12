@@ -99,7 +99,7 @@
   }
 
   /* Instant Replay page */
-  .replay-page { display: grid; gap: 22px; padding-block: 28px 56px; color: var(--pf-ink); }
+  .replay-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; padding-block: 28px 56px; color: var(--pf-ink); }
   .replay-error, .replay-quiet, .replay-empty { margin: 0; color: var(--pf-ink-soft); }
   .replay-error { border-left: 4px solid var(--pf-danger); padding: 8px 12px; background: var(--pf-surface-raised); color: var(--pf-ink); }
 

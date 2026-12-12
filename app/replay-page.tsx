@@ -113,7 +113,7 @@ function Viewer({ saved, code }: { saved: SavedSession; code: string | null }) {
       <span>{labelsFor[0]} vs {labelsFor[1]} · {frames.at(-1)!.round} rounds · {frames.at(-1)!.winner !== null ? `${labelsFor[frames.at(-1)!.winner!]} won` : "no winner"}{carePackageUsed(saved.setup) && ` · ${CARE_PACKAGE_USED}`}</span>
     </div>}
     {reel && watching && <BoutReelDialog beats={reel.beats} start={reel.start} fighters={reel.fighters} place="Instant Replay" eyebrow={`Instant Replay · ${saved.setup.mode.replace("-", " ")}${carePackageUsed(saved.setup) ? ` · ${CARE_PACKAGE_USED}` : ""}`}
-      cardName={reel.cardName} opening={reel.opening} closing={reel.closing} calls={reel.calls} onClose={() => setWatching(false)} />}
+      cardName={reel.cardName} opening={reel.opening} closing={reel.closing} calls={reel.calls} onClose={() => setWatching(false)} onDismiss={() => setWatching(false)} />}
     <details className="replay-steps" open={stepping} onToggle={(event) => setStepping((event.currentTarget as HTMLDetailsElement).open)}>
     <summary>Step through it move by move <small>scrubber, every call, the table after each decision</small></summary>
     <div className="replay-stage">

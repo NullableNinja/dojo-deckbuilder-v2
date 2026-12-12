@@ -145,3 +145,20 @@ test("Collection's Series and Wardrobe show eight or fewer inline and open the r
   assert.match(page, /state=\{state\} preview \/>/);
   assert.match(page, /<DiplomaWall level=\{summary\.level\} inSheet \/>/);
 });
+
+test("mobile audit batch 5: Duel and Replay fit a phone, a watched replay can be left, two tags readable", () => {
+  // mat-1: single-column grids that cannot grow to their widest child (the paste row widened #duel and #replay to 406px).
+  assert.match(read("app/friends.css"), /\.friends-page \{ display: grid; grid-template-columns: minmax\(0, 1fr\);/);
+  assert.match(read("app/incident-report.css"), /\.replay-page \{ display: grid; grid-template-columns: minmax\(0, 1fr\);/);
+  assert.match(read("app/paste-field.css"), /\.replay-paste \{ display: grid; grid-template-columns: minmax\(0, 1fr\);/);
+  // mat-2: a watch-it-back reel has a 44px close button and closes on a backdrop tap; filed reels do not.
+  const reel = read("app/bout-reel-dialog.tsx");
+  assert.match(reel, /\{onDismiss && <button type="button" className="bout-reel__close" aria-label="Close the replay"/);
+  assert.match(reel, /onClick=\{onDismiss \? \(event\) => \{ if \(event\.target === event\.currentTarget\) onDismiss\(\); \} : undefined\}/);
+  assert.match(read("app/bout-reel-dialog.css"), /\.bout-reel__close \{[^}]*width: 44px; height: 44px;/);
+  assert.match(read("app/replay-page.tsx"), /onDismiss=\{\(\) => setWatching\(false\)\}/);
+  assert.doesNotMatch(read("app/saga-watch.tsx"), /onDismiss/, "a Story watch files its result: no early close");
+  // modes-4 and ladder-1: two classes beat the inheriting rule, so the text keeps its on-action colour.
+  assert.match(read("app/auto-battle.css"), /\.phone-mat \.auto-takeover \{ color: var\(--pf-on-action\); \}/);
+  assert.match(read("app/run-kit.css"), /\.field-offer \.field-offer-cost \{[^}]*color: var\(--pf-on-action\)/);
+});
