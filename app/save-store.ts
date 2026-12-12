@@ -100,7 +100,9 @@ function remember(backend: StorageBackend, at: Record<string, string | null>) {
     for (const [name, time] of Object.entries(at)) {
       if (time) stamps[name] = time;
       const value = backend.getItem(saveKey(name));
-      if (value === null) delete prints[name];
+      // A record removed without a change time of its own (a slot switch, the picture leaving) takes its old change
+      // time with it: a record written later under that name starts with none, never with the previous owner's.
+      if (value === null) { delete prints[name]; if (!time) delete stamps[name]; }
       else prints[name] = fingerprint(value);
     }
     backend.setItem(STAMPS, JSON.stringify(stamps));

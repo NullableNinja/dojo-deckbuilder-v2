@@ -10,19 +10,23 @@ import type { CloudState } from "./cloud-runtime.ts";
 
 export type OfficeStep =
   | "local" | "framed"
-  | "pitch" | "sent" | "senderror" | "linking" | "merged" | "welcome" | "failed"
+  | "pitch" | "sent" | "senderror" | "linking" | "offer" | "merged" | "welcome" | "failed"
   | "account" | "delete" | "shredded";
 
 /** What the player last did on the card's back (null: nothing yet, show the step the cloud state calls for). */
-export type OfficeAction = null | "sent" | "senderror" | "linking" | "merged" | "welcome" | "failed" | "delete" | "shredded";
+export type OfficeAction = null | "sent" | "senderror" | "linking" | "offer" | "merged" | "welcome" | "failed" | "delete" | "shredded";
 
-export type OfficeFacts = { configured: boolean; framed: boolean; state: CloudState; signedIn: boolean; action: OfficeAction };
+/** `offerWaiting`: the first account signed in on a device with a guest's progress, and the player has not answered
+    "Bring this device's progress into this account?" yet (app/account-slots.ts). */
+export type OfficeFacts = { configured: boolean; framed: boolean; state: CloudState; signedIn: boolean; action: OfficeAction; offerWaiting?: boolean };
 
 /** The step the back of the card shows. The safety rules come first; then what the player just did; then the state. */
-export function officeStep({ configured, framed, state, signedIn, action }: OfficeFacts): OfficeStep {
+export function officeStep({ configured, framed, state, signedIn, action, offerWaiting = false }: OfficeFacts): OfficeStep {
   if (!configured || state === "off") return "local";
   if (framed) return "framed";
   if (action === "shredded") return "shredded";
+  // Nothing syncs until the guest offer is answered, so it comes before any account step.
+  if (offerWaiting && signedIn && state !== "signed-out") return "offer";
   if (action === "merged" || action === "welcome") return action;
   if (signedIn && state !== "signed-out") return action === "delete" ? "delete" : "account";
   if (action === "sent" || action === "senderror" || action === "linking" || action === "failed") return action;
@@ -43,7 +47,7 @@ export const STEP_FOR_STATE: Record<CloudState, OfficeStep> = {
 
 /** The stamp on the back's mini photo as the player goes (AWAITING SIGNATURE, LINK SENT, FILING, ON FILE). */
 export const OFFICE_STAMP: Record<OfficeStep, string> = {
-  local: "Saved here", framed: "Own tab only", pitch: "Awaiting signature", sent: "Link sent", senderror: "Not sent", linking: "Filing…",
+  local: "Saved here", framed: "Own tab only", pitch: "Awaiting signature", sent: "Link sent", senderror: "Not sent", linking: "Filing…", offer: "Your call",
   merged: "On file", welcome: "On file", failed: "Link refused", account: "On file", delete: "Shred?", shredded: "Shredded",
 };
 

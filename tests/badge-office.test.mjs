@@ -23,6 +23,11 @@ test("every cloud state maps to a step, and the steps follow what the player did
   assert.equal(officeStep(facts({ state: "synced", signedIn: true, action: "delete" })), "delete");
   assert.equal(officeStep(facts({ state: "synced", signedIn: true, action: "sent" })), "account", "a stale step never shows once signed in");
   assert.equal(officeStep(facts({ action: "shredded" })), "shredded");
+  assert.equal(officeStep(facts({ state: "attention", signedIn: true, offerWaiting: true })), "offer", "the guest offer comes before the account");
+  assert.equal(officeStep(facts({ state: "attention", signedIn: true, offerWaiting: true, action: "delete" })), "offer");
+  assert.equal(officeStep(facts({ framed: true, state: "attention", signedIn: true, offerWaiting: true })), "framed");
+  assert.equal(officeStep(facts({ state: "signed-out", offerWaiting: true })), "pitch", "a signed-out card never asks");
+  assert.ok(OFFICE_STAMP.offer);
   for (const step of Object.values(STEP_FOR_STATE)) assert.ok(OFFICE_STAMP[step], step);
 });
 
@@ -74,8 +79,10 @@ test("Your saves keeps the save file and transfer code behind one small link whe
 
 test("a merged sign-in opens the card on Welcome back after the reload, once", () => {
   const runtime = source("app/cloud-runtime.ts");
-  assert.match(runtime, /visitStorage\.setItem\(ARRIVAL_KEY, "merged"\);\s*\} catch[^\n]*\n\s*window\.location\.reload\(\);/);
-  assert.match(runtime, /if \(saved === "merged"\) \{ carried = "merged"; visitStorage\.removeItem\(ARRIVAL_KEY\); \}/, "a one-shot flag");
+  assert.match(runtime, /reloadAfter\(arrival === "merged" \? "merged" : null\);/);
+  assert.match(runtime, /function reloadAfter\(arrival: CloudArrival \| null\) \{\n\s+if \(arrival\) try \{ visitStorage\.setItem\(ARRIVAL_KEY, arrival\); \} catch[^\n]*\n\s*window\.location\.reload\(\);/);
+  assert.match(runtime, /if \(saved && CARRIED_ARRIVALS\.includes\(saved\)\) \{ carried = saved; visitStorage\.removeItem\(ARRIVAL_KEY\); \}/, "a one-shot flag");
+  assert.match(runtime, /const CARRIED_ARRIVALS: readonly CloudArrival\[\] = \["merged", "welcome", "shredded"\];/, "only arrivals that follow a reload are carried");
   assert.match(source("app/companion-app.tsx"), /onCloudArrival\(\(arrival\) => openCard\("back", arrival\)\)/);
   assert.match(source("app/save-manifest.ts"), /"cloud-arrival"/);
 });
