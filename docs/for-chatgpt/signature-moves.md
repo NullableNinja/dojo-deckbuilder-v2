@@ -247,8 +247,10 @@ the fighter is about +28. A move over the limit is trimmed, and we tell you what
   their Super ("bonk", "boop" and "stomp" are fine).
 - **Short.** Flavour text is one line. Callouts are 2 to 5 words. Voice lines are one breath.
 - **Colour:** never suggest green for a Super (green on the mat means guard and safety). Green is fine for a Guard.
-- Stay consistent with each fighter's Personnel File voice (`speechPattern`, sayings), which you have from the
-  earlier Personnel work.
+- Stay consistent with each fighter's Personnel File voice (`speechPattern`, sayings). Read one fighter's file at a
+  time: `app/data/living-dojo/fighters/DDB-CHR-CORE-<###>.json` (biography, profile, sayings) and
+  `app/data/living-dojo/voices/DDB-CHR-CORE-<###>.json` (voice lines), where `<###>` is the fighter's number in the §6
+  table. Do not open `content/living-dojo/source/personnel-v7/roster.json`: at 5.4 MB it is too large to read.
 
 ### 3.6 Words already taken (don't use them as move names or new rules terms)
 
@@ -303,7 +305,8 @@ add a limit, then shrink the effect. If you'd rather trim something else first, 
 
 ## 6. The roster (stats and printed abilities: do not change them)
 
-All 41 fighters have 25 HP, and their ATK + DEF + Speed totals 9. The school is our suggestion from the stat shape.
+All 41 fighters have 25 HP, and their ATK + DEF + Speed totals 9. The `#` column is the catalog number: fighter 9
+is `DDB-CHR-CORE-009`. The school is our suggestion from the stat shape.
 You may argue for a different school in `why` (for example, "Auntie Parry is Iron Shell, not All-Round"). The school
 decides which school move a fighter uses until their own move is written.
 

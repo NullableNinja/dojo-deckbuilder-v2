@@ -88,9 +88,11 @@ For each fighter:
 
 ### Templates (the format to send back)
 
-For a real, complete example of the format, read the 41 fighters' Personnel Files in
-`content/living-dojo/source/personnel-v7/` (`roster.json`, `case-files.json`, `supporting-cast.json`, and its
-`README.md`).
+For a real, complete example of the format, read one fighter's Personnel File:
+`app/data/living-dojo/fighters/DDB-CHR-CORE-001.json` (Auntie Parry: biography, profile, relationships, sayings) and
+her voice lines in `app/data/living-dojo/voices/DDB-CHR-CORE-001.json`. The supporting cast is in
+`content/living-dojo/source/personnel-v7/supporting-cast.json`. Do not open `personnel-v7/roster.json`: it holds all
+41 files in one 5.4 MB file, too large to read.
 
 ```json
 {

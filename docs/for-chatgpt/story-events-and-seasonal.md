@@ -33,8 +33,12 @@ final.
    - `summer-picnic`: the company picnic and the softball league (July to August)
 
    For each: 12-20 events (a mix of board, bout and multi-step events, at least half non-numeric), 3-6 seasonal perks,
-   1 Torn Page, and a one-line tease. Reuse existing effects only (the guide lists them); if an idea needs a new
-   effect, describe it in a `notesForClaude` line instead of inventing a field.
+   and a one-line tease. Reuse existing effects only (the guide lists them).
+
+   Also write **1 Torn Page idea** per set (`title` and `text`, 140 characters or fewer). A set file has no Torn Page
+   field yet, so send it in a short "Notes for Claude" list **below** the JSON file, not inside it. Put any idea that
+   needs a new effect in the same list instead of inventing a field. The set file itself holds only the fields in the
+   format below.
 
 ## Format
 
@@ -45,7 +49,6 @@ and `perks`, each event and perk in the usual shape. Event ids start with the se
 `winter-party-e01-tinsel-extinguisher`). Every event keeps a free "Walk away" option; costs are negative and listed
 first; event paragraphs are 140 characters or fewer; random events never set `world.` flags.
 
-Use Story words only (Desk Items, Receipts, perks, dice, Gold Stars, Lost Property). Never use the Ladder's words
-(Petty Cash, Standing Orders, Timesheet, grudge match, Pay Grade, Infirmary) or game-wide feature names (Office Pool,
-Lost & Found, Contract of the Day, Memo of the Day). A summer softball "pool" or a holiday "office pool" must use
-another word.
+Words: follow the one canonical list in [PROMPT-round-2.md](PROMPT-round-2.md), §3 rule 7. Use Story words (Desk
+Items, Receipts, perks, dice, Gold Stars, Lost Property); never the Ladder's words or a game-wide feature name as a
+label. A summer softball "pool" or a holiday "office pool" must use another word.

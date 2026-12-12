@@ -16,11 +16,29 @@ For each card, send the final wording in the fields below. Keep everything else 
 
 Follow `docs/card-writing-guidelines.md`. Price the effect honestly against similar cards, and keep it to one clear idea in plain words.
 
+Each card's current fields are in [card-data-round-2.md](card-data-round-2.md) (section "Request #1"); you do not need `cards.json`. Send one block per card, in this shape:
+
+```json
+{
+  "catalogId": "DDB-LOC-CORE-041",
+  "name": "Mail-Canal Sorting Dock",
+  "rulesText": "the full new rules text, including any On Reveal part that stays",
+  "reminder": null,
+  "decision": "",
+  "weakness": "",
+  "ruling": "",
+  "flavorText": "only if it changes; otherwise leave this field out",
+  "why": "One or two sentences on the choice and the price check."
+}
+```
+
+The `decision`, `weakness`, `ruling` and `example` fields on main still describe the old rule (some mention the Combo Deck); rewrite each one so it matches your new text. Add `"example"` too if the old one no longer fits.
+
 ## Background
 
 **Round 2 facts (Dec 12).** Only the Second Printing exists; the First Printing is retired. Canonical card data is `content/editions/second-printing/cards.json` (sources in `content/editions/second-printing/source/`). Learned Combos are learned at **Belt drafts** (choose 1 of 3, at most 2 known) or by a quiet **Breakthrough** offer, and are used by paying **100 Momentum**. There is **no Combo Deck** and **no Combo step at Ascend**: the Ascend Combo station is being removed, so Ascend is Buy, then Belt.
 
-These three cards are the only Second Printing cards that cannot be played (602 of 646 run; `COVERAGE.md` in the edition folder). Each one refers to a rule or a keyword that no longer exists or never existed. They are wording problems, not engine problems. Once the new text is in, the engine team programs and tests them.
+These three cards are the only Second Printing cards that cannot be played (602 of 646 run; `COVERAGE.md` in the edition folder). (`COVERAGE.md` counts the 41 fighters as "locked", not "blocked", so Librarian Lin in section 4 is not one of the three, although her ability also does nothing today.) Each one refers to a rule or a keyword that no longer exists or never existed. They are wording problems, not engine problems. Once the new text is in, the engine team programs and tests them.
 
 We suggest filing them as **Printing 2.5 errata**: rules and wording fixes that leave the card faces and art alone. The owner is already brainstorming a Printing 2.5 for game rules.
 
@@ -84,7 +102,7 @@ The rest stays the same.
 
 **Alternative:** add **Push** as a real Printing 2.5 keyword (for example, "Push: on Hit, the defender's next Defense this round has −1 Guard"). Then put it on a handful of shove-themed Attacks. This only makes sense if the 2.5 rules pass wants a movement or space theme.
 
-## 4. Librarian Lin (Fighter, DDB-CHR-CORE-021). Owner to confirm before you write it
+## 4. Librarian Lin (Fighter, DDB-CHR-CORE-021). Only if the prompt's owner settings say "Lin: yes"
 
 **Current ability:** "Once per round when you reveal a Combo during Ascend, reveal one additional Combo. Choose one to attempt to learn; return the other face down to the bottom of the Combo Deck."
 

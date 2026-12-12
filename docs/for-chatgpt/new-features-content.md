@@ -5,7 +5,10 @@
 
 The Dec 12 cleanup gave each mode one job and approved ten new ideas. The engine team builds the features; you write
 their words. Most of these features are **being built**, not on main yet: their prototypes are on the public branch
-`ideas-10` in `app/ideas-lab/` (for example `app/ideas-lab/pay-grades.tsx`).
+`ideas-10`, at `https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/ideas-10/app/ideas-lab/<file>` (for example
+`https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/ideas-10/app/ideas-lab/pay-grades.tsx`). A `blob/main`
+link to these files returns 404. They are internal prototypes, not shipped screens: their wording and placeholders
+("claim slip", "Perks", "Your memo") are not final, so improve on them freely.
 
 ## 1. What we need back, and in what format
 
@@ -28,7 +31,7 @@ Every message ends with a short changelog and a list of open questions.
 | 7 | **Lost & Found** (a daily blind pick at the Pack Counter): about 20 "Left on the copier by {coworker}..." lines, a 10-name coworker roster (supporting cast plus departments), look / shuffled / claimed copy, claim-cost copy (Ticket Stubs, or free after a filed match), and the Today row. | Brief `lost-and-found` | P1 | S |
 | 8 | **Today page and Contract of the Day** (the Contract of the Day replaces the Daily Bout; Today is about 10 minutes of daily work): page title and subtitle, the Contract of the Day header and streak lines, 7 weekday intros plus the weekend Night Shift intro, the Quarterly weekly line, the in-tray "Posted Tue" label, reroll copy, the full-board bonus line, the Foil Sheet punch-card prize line, empty states. | Brief `today` | P2 | S |
 | 9 | **Job Board contracts:** 8 more Hazardous and 2 more Standard (today 21 Routine, 19 Standard, 11 Hazardous; the board posts one per tier each day, so Hazardous repeats twice as fast). Ignore the Dispatch fields; Dispatch is being removed. | Exists: `content/job-board.json` `contracts[]`, shape below | P2 | M |
-| 10 | **Story epilogue contracts:** one Job Board contract per Story chapter that has a World Change, **one per message**, plus 1-2 optional banter lines each. A contract follows from an arc; it never advances one. | Exists: contract in `content/job-board.json` with `requires.worldFlag`; banter in `content/world-banter.json` `{id, speakerId, text ≤140, audience, requires}` | P2 | XS each |
+| 10 | **Story epilogue contracts:** one new Job Board contract for **parry-3**, gated by `requires.worldFlag: "world.falling-class-audit"` (its World Change is `wc-falling-class-audit`), plus 1-2 optional banter lines. parry-2's World Change (`world.wx19-everywhere`) already has its contract, `job-world-wx19-refund`, which is rewritten in [story-round-2.md](story-round-2.md) Batch 2, so do not write a second one. Later arcs with World Changes will be added here one per message. A contract follows from an arc; it never advances one. | Exists: contract in `content/job-board.json` with `requires.worldFlag`; banter in `content/world-banter.json` `{id, speakerId, text ≤140, audience, requires}`. Write the speaker's **name** in `speakerId` (Claude maps it to the catalog ID) and leave `id` as `"new"` | P2 | XS |
 | 11 | **Former Employees** (ghosts on Ladder floors): a staff roster of about 20 (handle, department, one-line bio, fighter, play-style hint, floor range, 3 banter lines, a "file closed" line), plus 5 templates for the player's own lost runs ("Your old Floor {floor} self is back"). **You never write decks**; seeded bot runs make them. Handles must pass the name lists in `content/agent-names.json`. | Brief `former-employees` | P2 | M |
 | 12 | **Hit Your Numbers** (a Quota option for matches): about 12 scoring rules, each with a name, a memo line and the rule in plain words; quarter labels; success and fail stamps; the Quota house-rule prose. Each rule must fit `{on: attack|block|knockout, where: {zone?, blocked?, minDamage?, lastOfRound?}, add: {perEvent?, ofDamage?, floor?}}`; otherwise write `needsRule`. The prototype's five (Low Expectations, Paper Trail, Close of Business, Bulk Rate, Overhead) may be reworked. **Naming:** the prototype calls these "Perks", which clashes with Story's perks. Propose another word (for example "Incentives"). | Brief `quota-perks`; the prose fits `content/rules.json` `houseRules[]` `{id, name, category, summary, rule, notes, quickDuel}` | P2 | M |
 | 13 | **Escalate to HR** (a house rule: raise the stakes mid-match): escalate / accept / settle prompts, stake labels, bot accept and decline lines by confidence (low, middle, high), receipt lines, and the house-rule prose. The prototype says "Your memo / Their memo", which clashes with Memo of the Day: use another word (for example "HR ticket"). | Brief `escalate`; prose as in 12 | P2 | S |
@@ -89,12 +92,12 @@ map names to ids. `twist` fields: `opponentHp`, `yourHp`, `yourFocus`, `opponent
 
 - **One job per mode (decided, being built).** Story = "Live their story". The Corporate Ladder = "Climb with your
   own fighter". Today = about 10 minutes of daily work (the Contract of the Day, the Memo of the Day, Lost & Found).
-- **Words belong to one mode.**
-  - Story-only: Desk Items, levels and perks, dice, World Changes, Gold Stars, Receipts, Lost Property, Night Book.
-  - Ladder-only: Petty Cash, Standing Orders, Timesheet, forks, grudge matches, Pay Grades, Infirmary, Supply Closet,
-    Temp contract, Former Employees, Coffee Break, Office Incident.
-  - Game-wide: Contract of the Day, Memo of the Day, Lost & Found, Office Pool, Department Rivalry, Escalate to HR,
-    Merit, Take over, Hand back, Spare Uniform.
+- **Words belong to one mode.** Use the one canonical list in [PROMPT-round-2.md](PROMPT-round-2.md), §3 rule 7
+  (Story-only, Ladder-only, shared words fine everywhere, game-wide feature names, retired names). For these features
+  it means: Pay Grades, the Hiring Round, Temp contracts, Former Employees, Coffee Break and Office Incident are Ladder
+  words; Quota, Hit Your Numbers, Redo the Meeting, Escalate to HR, the Office Pool, the Department Rivalry, Lost &
+  Found, Today and the Contract and Memo of the Day are game-wide feature names; Merit, Take over, Hand back and Spare
+  Uniform are shared words.
 - **Three "lost" things must not read alike.** Story's **Lost Property** is a board stop where you take one item.
   The Pack Counter's **Lost & Found** is a daily blind pick, "left on the copier by" a coworker. Classic Story's old
   `lost-found` loaner is being deleted. The backdrop `app/assets/locations/backdrops/basement-lost-property-office.webp`
@@ -131,7 +134,8 @@ items:
     # extras per brief:
     # pay-grades:   grade: 1, stamp: "PROBATION"          (burdens are NOT editable)
     # hiring-round / redo / today / lost-property / escalate:
-    #               key: ui.button.x, text: "...", variants: ["...", "..."]
+    #               key: "suggested-slug", text: "...", variants: ["...", "..."]
+    #               (keys are suggested slugs such as redo-button or today-title; Claude renames them to real keys)
     # lost-and-found: coworker: "The Night Receptionist", line: "Left on the copier by {coworker}..."
     # former-employees: handle, department, bio, fighter: "<fighter name>", style: aggressive|guard|tempo|market,
     #               floors: [3, 5], banter: { before: "", onWin: "", onLoss: "" }, fileClosed: ""
@@ -139,7 +143,8 @@ items:
     # rivalry:      motto, emblem: "description, ink plus one accent, no green", feed: ["{npc} filed a K.O. for {dept}"]
 ```
 
-Placeholders: `{fighter}`, `{floor}`, `{coworker}`, `{dept}`, `{npc}`. Use fighter names, never ids. UI strings stay
+Placeholders: `{fighter}`, `{floor}`, `{coworker}`, `{dept}`, `{npc}`. Use fighter names, never ids (also in fields
+that hold an id on main, such as `speakerId`, `client` and `opponent`: Claude maps names to ids). UI strings stay
 short: buttons 24 characters or fewer, lines 90 or fewer, banter 140 or fewer.
 
 **Art (item 16):** masters go to `art-sources/new-features/`, named `<brief>-<slug>.png` (for example

@@ -30,7 +30,8 @@ the arc's 4-6 chapters and shows as "coming soon".
 
 ### Round 2 notes (Dec 12)
 
-- **Story v2 is the only Story.** The 41 fighters' Classic chapters are being turned into v2 arcs by a generator
+- **Story v2 is the only Story.** The 41 fighters' Classic campaigns are being turned into v2 arcs (39 new arcs;
+  Parry and Bento already have theirs) by a generator
   (`scripts/story-classic-plan.mjs`, being built, not on main yet). The Renewal Hearing becomes the final arc. Night
   Book replays fold into the Highlight Binder; the NIGHT BOOK caption voice stays.
 - **Generated files.** In `act-one-invoices`, `package.json`, `arcs/*.json`, `chapter.json`, `script.json`,
@@ -42,9 +43,9 @@ the arc's 4-6 chapters and shows as "coming soon".
   replaces it and removes the prefix. Nothing that starts with `Draft:` ships.
 - **Story words only.** Story packages use Story words: Desk Items, Receipts, levels and perks, dice, World Changes,
   Gold Stars, Lost Property (the `treasure` space, formerly the Supply Closet). Never use the Corporate Ladder's words
-  (Petty Cash, Standing Orders, Timesheet, forks, grudge matches, Pay Grades, Infirmary, Supply Closet) or game-wide
-  feature names (Contract of the Day, Memo of the Day, Office Pool, Lost & Found) as Story labels. Ladder content that a
-  World Change adds uses Ladder words (Petty Cash, not Receipts).
+  or game-wide feature names as Story labels. The one canonical list of which words belong to which mode is
+  `docs/for-chatgpt/PROMPT-round-2.md` §3 rule 7. Ladder content that a World Change adds uses Ladder words (Petty
+  Cash, not Receipts).
 
 The JSON Schema for every file is `content/story/schema/story-package.schema.json`.
 

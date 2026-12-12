@@ -11,8 +11,8 @@ Every image must read on both the light paper and the dark paper theme: no baked
 sprites or frames, and no thin dark-on-transparent lines that vanish on the dark theme (use an ink line with a 2 px
 paper-coloured halo). No other game's names, characters, art or look.
 
-**Round 2 notes (Dec 12).** Story Mode v2 is now the only Story. The 41 fighters' Classic chapters are being turned
-into v2 arcs, and the Renewal Hearing becomes the final arc (§9). Story's `treasure` space is renamed **Lost
+**Round 2 notes (Dec 12).** Story Mode v2 is now the only Story. The 41 fighters' Classic campaigns are being turned
+into v2 arcs (39 new arcs; Parry and Bento already have theirs), and the Renewal Hearing becomes the final arc (§9). Story's `treasure` space is renamed **Lost
 Property** (it was the Supply Closet; the Corporate Ladder keeps that name). Story-only art (Desk Items, Receipts,
 dice) is never reused for the Ladder. Before sending this list, re-run `node scripts/story-asset-inventory.mjs
 --write` so the sprite table in §1 is current.
@@ -64,7 +64,7 @@ Kwon, Auntie Parry, Sensei Ducktape) need **no new art**: we convert them.
 
 | Order | Package | Why first |
 |---|---|---|
-| 1 | **Sprites for Some Guy Named Steve** (all 32 poses + the dialogue poses of §8) | he is the boss of Arc 1 chapter 3 (on the VS screen and in the scenes), Arc 1's recurring student and a future lead; today he has a portrait only |
+| 1 | **Sprites for Some guy named Steve** (all 32 poses + the dialogue poses of §8) | he is the boss of Arc 1 chapter 3 (on the VS screen and in the scenes), Arc 1's recurring student and a future lead; today he has a portrait only |
 | 1 | Peg reference art (§5) and space-type **reference** sketches (§3) | every board uses them; we draw the shipped SVG icons |
 | 2 | One board sheet for Arc 1 chapter 1 (§4) | proves the board art contract and the spot picker |
 | 3 | Dialogue poses and expressions for the demo cast: Auntie Parry, Gramma Uppercut, Master Bento Blitz, Coupon Carl, Coach Karen (§8) | the demo's three leads and their bosses |
@@ -168,6 +168,21 @@ speaker's `art` field in `speakers.json`.
 
 See the generated table in §1 (the "none" row). Steve is delivery order 1; the rest are order 8.
 
+**The 32 combat poses** (the numbered sprite pack, the same set the drawn fighters have, for example
+`app/assets/fighters/sensei-ducktape/sprites/`): `01-ready-stance`, `02-strike-high`, `03-strike-mid`, `04-strike-low`, `05-guard-high`, `06-guard-mid`, `07-guard-low`, `08-block-impact`, `09-hit-reel`, `10-dodge`, `11-attack-windup`, `12-attack-recovery`, `13-advance-lunge`, `14-retreat`, `15-counterattack`, `16-knockdown`, `17-get-up`, `18-critical-strike`, `19-critical-impact`, `20-focus`, `21-kata`, `22-use-item`, `23-signature-attack`, `24-power-up`, `25-recover-heal`, `26-thinking`, `27-status-affliction`, `28-weakened`, `29-entrance`, `30-taunt`, `31-victory`, `32-defeat`.
+
+- **Canvas:** 1147 x 1372 px (or 2x), transparent PNG, facing right, feet on `groundAnchorY` 1360, the same scale
+  and baseline in every pose.
+- **Steve's reference:** his card art,
+  `https://github.com/NullableNinja/dojo-deckbuilder-v2/blob/main/app/assets/cards/characters/some-guy-named-steve.webp`,
+  and his portrait, `app/assets/fighters/some-guy-named-steve/portrait.webp`. His card name is "Some guy named Steve"
+  (`DDB-CHR-CORE-033`).
+- **Master names:** `art-sources/sprites/<fighter slug>/NN-<pose>.png`, for example
+  `art-sources/sprites/some-guy-named-steve/01-ready-stance.png`. Claude converts them to
+  `app/assets/fighters/<fighter slug>/sprites/NN-<pose>.webp`.
+- `app/assets/fighters/README.md` mentions "25 implemented poses": that is the older named pose list in
+  `app/fighter-sprites.ts`. Numbered packs use these 32 poses, which the game reads by name.
+
 ## 9. Arc covers and chapter title cards
 
 - **Arc cover:** 720 x 1080 portrait (send 2x): the protagonist in a signature pose on a manila case-file cover, the
@@ -176,7 +191,7 @@ See the generated table in §1 (the "none" row). Steve is delivery order 1; the 
 - **Chapter title cards:** the existing chapter illustrations are used for chapters 1-3. Each arc's **4th chapter**
   (cut from the campaign's ending and post-credits, framework §0) needs one new illustration: 1920 x 1080 (send 2x) in
   the same style. Today that is `parry-4` ("One More Chair": Thursday dinner, one empty chair) and `bento-4` ("Three
-  Staff": the kitchen with three cooks and the FREE receipt framed over the hatch). When the 41 Classic arcs land, the
+  Staff": the kitchen with three cooks and the FREE receipt framed over the hatch). When the 39 new Classic arcs land, the
   classic plan lists each arc's new final chapter that needs one; we will send that list. We convert to
   `app/assets/story/campaigns/<NNN>/<NNN>-chapter-4.webp`.
 - **The Renewal Hearing (final arc):** one arc cover and a title card for each of its chapters, once its chapter list

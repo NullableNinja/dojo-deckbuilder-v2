@@ -16,6 +16,8 @@ The owner picked the **shape language** direction of the card readability study 
 - **SVG format.** Use the exact `viewBox` given below, with no `width`/`height` attributes. Leave out `<style>`, `<text>`, embedded images, transforms on the root, and comments with metadata. Prefer one `<path>` per shape where possible, combining holes with `fill-rule="evenodd"`.
 - **Legibility.** Every icon must still read at **16 px**. That is its smallest size in the game (inside a 30 px badge on a 92 px card).
 - **Delivery.** Put every file in one folder, `card-frame/`, using the exact file names below, and zip it. The game will import them from `app/assets/card-frame/`.
+- **SVG markup is art here, not code.** Hand-written SVG paths are welcome for this request.
+- **No paper halo on these files.** The brief's 2 px paper-halo rule is for raster sprites, icons and stickers. It does not apply to the single-colour `currentColor` SVGs, the tinted greyscale textures or the opaque card backs: the game recolours or frames those itself.
 
 ## 1. Type icons (12 files, SVG)
 
@@ -60,6 +62,8 @@ The Boss badge stays a plain CSS shape; no file is needed.
 ## 3. Spine edges (6 files, SVG, tileable)
 
 These are the cut edges between the coloured spine and the card body. Each one repeats vertically, so the top and bottom of the tile must line up seamlessly.
+
+The code names these patterns differently (`SpinePattern` in `app/card-frame.ts`); Claude maps them on import: `edge-teeth` = `slashes`, `edge-double-rule` = `double-rule`, `edge-scallop` = `dots`, `edge-perforation` = `stitches`, `edge-rope` = `belt-stripes`, `edge-tatami` = `tatami`. Keep the file names below.
 
 | File | viewBox | Tile | Shape |
 |---|---|---|---|
