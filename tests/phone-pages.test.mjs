@@ -226,3 +226,17 @@ test("mobile audit batch 10: pinned tools are one slim strip and the Library rea
   assert.ok(exhibit.indexOf('className="exhibit-facts"') < exhibit.indexOf('className="exhibit-action pf-pinned-cta"'), "the facts sit above the pinned box (reference-3)");
   assert.match(read("app/second-printing-page.tsx"), /<details className="sp-two-prices"><summary>Why Weapons and Armor show two prices<\/summary>/, "the two-prices note folds (collection-3)");
 });
+
+test("mobile audit batch 11: the tour holds the page between steps, the FFA ring fits, new players start at Orientation", () => {
+  const overlay = read("app/tour/spotlight-overlay.tsx");
+  assert.match(overlay, /if \(host && view\.status === "running" && hold && props\.shield\) return createPortal\(<TourShield \/>, host\);/, "a hit between steps cannot be skipped past (mat-8)");
+  assert.match(overlay, /useEffect\(\(\) => \(ref\.current \? inertAround\(\[ref\.current\]\) : undefined\), \[\]\);/, "taps and keys both wait");
+  assert.match(read("app/quick-duel-table.tsx"), /shield=\{Boolean\(vfx\) && !facingOff && !packOpen && !sceneReveal && !over\}/, "only a hit playing out is shielded, never a moment the player answers");
+  const mat = read("app/phone-mat.css");
+  assert.match(mat, /\.phone-mat \.pm-ring \{ overflow-x: auto; overflow-y: hidden;/, "the ring never clips a seat (modes-1)");
+  assert.match(mat, /"top top" "briefing ring" "them hand"/, "sideways the ring keeps a row (modes-2)");
+  assert.doesNotMatch(mat, /\.phone-mat \.pm-ring \{ display: none; \}/);
+  const home = read("app/companion-app.tsx");
+  assert.match(home, /return <main className="home-v3">\n    \{orientationBand\}/, "Orientation Day first for a new player (shell-5)");
+  assert.match(read("app/saga.css"), /> \.saga-board \{ position: relative; inset: auto; height: max\(100%, 560px\); \}/, "the board keeps its size and scrolls (story-2)");
+});
