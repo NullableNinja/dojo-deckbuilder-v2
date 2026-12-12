@@ -437,7 +437,7 @@ type FolderTab = "files" | "seals" | "archive";
 
 /** `fighterId` (from #personnel/<catalogId>) is the file open over the cabinet: opening one pushes its address, paging
  *  between files replaces it and closing returns to #personnel, so a file can be linked and Back reopens it. */
-export default function PersonnelPage({ fighterId }: { fighterId?: string }) {
+export default function PersonnelPage({ fighterId, routeTab }: { fighterId?: string; routeTab?: string }) {
   const personnel = usePersonnel();
   const save = useLivingSave();
   const facts = useMemo(() => factsFor(save, personnel), [save, personnel]);
@@ -466,9 +466,9 @@ export default function PersonnelPage({ fighterId }: { fighterId?: string }) {
     { id: "seals", label: "Seals", hint: `${sealsEarned} earned` },
     { id: "archive", label: "Archive", hint: counts ? `${counts.open + counts.teaser} open · ${counts.sealed} sealed` : "Cases" },
   ];
-  const [tab, setTab] = usePageTab(tabs, "paper-fu-personnel-tab");
+  const [tab, setTab] = usePageTab(tabs, "paper-fu-personnel-tab", tabs.find((entry) => entry.id === routeTab)?.id);
   // A case opened from a file lands on the Archive tab.
-  useEffect(() => { if (caseFocus) setTab("archive"); }, [caseFocus]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (caseFocus) { setTab("archive"); replaceRoute({ page: "personnel", tab: "archive" }); } }, [caseFocus]); // eslint-disable-line react-hooks/exhaustive-deps
   const neighbours = (id: string) => { const at = FIGHTERS.findIndex((fighter) => fighter.catalogId === id); return { prev: FIGHTERS[at - 1] ?? null, next: FIGHTERS[at + 1] ?? null, position: at + 1, total: FIGHTERS.length }; };
   const openFile = (id: string, from?: HTMLElement) => {
     if (from) { const rect = from.getBoundingClientRect(); setOrigin({ left: rect.left, top: rect.top, width: rect.width, height: rect.height }); returnTo.current = from; }
@@ -476,10 +476,10 @@ export default function PersonnelPage({ fighterId }: { fighterId?: string }) {
   };
   return <main className="page-shell shell personnel-page" aria-labelledby="personnel-title">
     <header className="page-hero"><div><span className="eyebrow">Human resources · strictly confidential</span><h1 id="personnel-title">Personnel Files</h1><HeroIntro>Every fighter has a file: who they are, who they argue with, and three chapters of their own in Story Mode. Play them to build their record and earn Bronze, Silver and Gold seals; win all of their chapters to open the classified pages.</HeroIntro></div><div className="page-hero-tally"><b>{campaigns}</b><span>of {FIGHTERS.length} stories filed · {played.length} on file · {sealsEarned} seals</span></div></header>
-    {chosen && <FileModal key={origin ? `${origin.left}:${origin.top}` : "file"} fighter={chosen} origin={origin} onClose={() => { replaceRoute({ page: "personnel" }); setOrigin(null); window.requestAnimationFrame(() => returnTo.current?.focus({ preventScroll: true })); }}>{(close) =>
+    {chosen && <FileModal key={origin ? `${origin.left}:${origin.top}` : "file"} fighter={chosen} origin={origin} onClose={() => { replaceRoute({ page: "personnel", tab }); setOrigin(null); window.requestAnimationFrame(() => returnTo.current?.focus({ preventScroll: true })); }}>{(close) =>
       <FileDetail key={chosen.catalogId} {...neighbours(chosen.catalogId)} fighter={chosen} record={personnel.fighters[chosen.catalogId]} save={save} facts={facts} onClose={close} onOpen={(id) => openFile(id)} onOpenCase={(id) => { close(); setCaseFocus(null); window.setTimeout(() => setCaseFocus(id), CLOSE_MS + 40); }} />}
     </FileModal>}
-    <PageTabs id="personnel" label="Personnel Files" tabs={tabs} value={tab} onChange={setTab} className="personnel-folder-tabs">
+    <PageTabs id="personnel" label="Personnel Files" tabs={tabs} value={tab} onChange={setTab} route={(next) => ({ page: "personnel", tab: next })} sticky className="personnel-folder-tabs">
       {tab === "files" && <>
         <div className="reference-tools personnel-finder">
           <label className="search-box large"><span aria-hidden="true">⌕</span><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Find a fighter" aria-label="Find a fighter by name or file number" />{query && <button type="button" onClick={() => setQuery("")} aria-label="Clear fighter search">×</button>}</label>
