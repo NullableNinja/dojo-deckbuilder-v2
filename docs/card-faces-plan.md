@@ -127,7 +127,7 @@ New semantic tokens, `--pf-type-<family>` and `--pf-type-<family>-on`, go in the
   - The number or icon sits on top in the "-on" colour.
   - This matches ChatGPT's brief: single-colour, `fill="currentColor"`, no strokes. Their files work as masks unchanged.
 - **When the art arrives:**
-  - The files land in `app/assets/card-frame/` with the names from `chatgpt-art-requests.md`: `badge-burst.svg`, `icon-kata.svg`, `edge-teeth.svg`, `texture-ledger.png` and so on.
+  - The files land in `app/assets/card-frame/` with the names from `docs/for-chatgpt/card-frame-and-backs.md`: `badge-burst.svg`, `icon-kata.svg`, `edge-teeth.svg`, `texture-ledger.png` and so on.
   - `card-frame.ts` switches each entry from the inline placeholder to `import url from "./assets/card-frame/<file>?url"`.
   - The art is one data change per file. Layout code does not change.
 - **The shapes are decorative.** Badges, spine and silhouettes are `aria-hidden`; the accessible name carries the type in words (2.9).
