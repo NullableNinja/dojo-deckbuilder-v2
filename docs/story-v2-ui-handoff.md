@@ -83,3 +83,50 @@ Done, item by item against the list above:
    bout by hand on the real mat, the rest watched, a reload mid-board and on the mat), 390 x 844 dark with motion,
    360 x 780 light and 430 x 932 dark. `npm run measure:story` now walks the Saga (see
    `docs/story-mode-v2-performance.md`).
+
+## M2a (Dec 11): Arc 1 complete and the hand-off to Bento
+
+What the M2a step added on top of M1.5, file by file. The ledger's M2a rows now carry a status
+(`docs/story-mode-v2-changes.md`: 49 delivered, 12 partial, 4 open, each with what is left).
+
+| File | What it does |
+|---|---|
+| `engine/story/saga.mjs` | `sagaSpine` (arcs open and complete, chapters open once the one before is won), `arcHandoff` and `takeHandoff` (the next lead, the perspective-switch scene, the stamp filed once on the Saga's new `stamps` list), `keepsakeOffer` / `chooseKeepsake`, `applyRenames`, `reassignRun`. |
+| `engine/story/bouts.mjs`, `odds.mjs` | `boutPrizes` (the pay printed on each way in), the elite's reward, Quick-file checked against `rules.quickFile`, `bossPreview` (the boss as the run stands), the fixed-seed odds tally; a setup's `quickFile` carries the package's threshold so the app never reads the rules. |
+| `engine/story/events.mjs` | `gambleShares`: the wheel's segments are the gamble's weights; the `gamble` log entry names the segment drawn. |
+| `app/saga-bout-play.ts`, `app/saga-odds.worker.ts`, `app/saga-odds.ts` | One bout played by the computer on both seats in the run's printing (Watch, the odds and Quick-file share it); a worker plays the odds' 8 seeds and Quick-file's one; the client queues requests and caches odds per setup. |
+| `app/saga-sheet.tsx` | The bout card prints who fights (lead, HP, deck, printing), the odds in brass, and Fight it myself / Watch / Quick-file with the pay on each (Quick-file says why it is off). The crossroads shows the next three spaces down each branch. |
+| `app/saga-play.tsx`, `app/saga-wheel.tsx` | The level-up shows each pick's boss-odds change ("boss 48% → 55%"); a gamble spins the wheel to the engine's draw (instant under reduced motion); a hand-off's intro scene is titled with its stamp. |
+| `app/saga-arc.tsx` | The Saga spine (covers with chapters won, a locked arc as a silhouette with its tease and what opens it) and the arc screen (chapters won, now, open, locked or planned; the Keepsake carried in; the stamp a chapter was opened with; the arc's Gold Stars). |
+| `app/saga-arc-complete.tsx`, `app/saga-keepsake.tsx` | S14: the arc's Gold Stars, the Keepsake retired, the next lead and **Meet** (starts their chapter with the switch). The Keepsake pick on a won chapter's receipt, saved at once. |
+| `app/saga-store.ts`, `app/saga-home.tsx` | `startHandoff`, `pickKeepsake`, `reconcileSaga` (renames, Case reassigned), `absorbV1` (v1 finds union-merged into the archive on every load; a never-written Saga takes v1's chapters won by Living Dojo node). A won chapter files its Living Dojo chapter, however the boss was beaten. |
+
+Browser pass: `scratchpad/sm2-shots/m2a/` at 390 x 844 light and dark, reduced motion, 360 x 780 and 430 x 932 (spine,
+locked arc, bout card odds and three ways in, level-up odds, crossroads, boss card, receipt with the Keepsake pick,
+receipt to arc complete, Meet Bento, the Crossed Paths scene, Bento's board, the spine after).
+
+Left for M2b and later: per-space info sheets, card faces in offers and the opponent's deck on the bout card, the
+Ringside status strip, the first-completion foil for a Story Mode v2 boss, pose-name checks, automatic continuation
+beats, `npm run story:art` derivatives (no board art exists yet), `npm run audit:story`, and the Second Printing switch
+for chapters (an owner decision in `content/edition-policy.json`).
+
+## M2a review (Dec 11): a phone player's fixes after Parry's whole arc
+
+Played on an iPhone 13 profile (390 x 844) in light and dark, with and without reduced motion, plus 360 x 780 and
+430 x 932: Parry's four chapters from a fresh save, chapter 4 from a seeded save (won, lost three times, won), the arc
+complete screen left by Meet, by Back to the Saga and by a reload, Bento's Crossed Paths chapter, and a v1 save opening
+in v2. Screenshots under `scratchpad/sm2-shots/m2a-review/`.
+
+| Found | Fix |
+|---|---|
+| Leaving or reloading the arc complete screen, then starting Bento's chapter from the spine, skipped the perspective switch and never filed the Crossed Paths stamp. | `engine/story/saga.mjs` `pendingHandoff` finds an untaken hand-off into a chapter; `app/saga-store.ts` `startChapter` takes it, so the switch plays once whichever door the player uses. |
+| After the first receipt, every next chapter (and Bento's board) opened scrolled down past the run strip, with the site footer on screen. | The board, the receipt and the arc complete screen open at the top of the page. |
+| A stale tab could write its action log over a run another tab had moved on, or onto a different chapter. | `withActions` refuses a log that does not continue the stored run of the same chapter and seed; the board reloads the stored run with an "Updated from another tab" toast (SM2-254). |
+| The receipt counted Quick-filed bouts as watched, and printed "Events 9 · 24 choices". | Bouts read "by hand, watched, quick-filed"; Events and Choices are separate rows. |
+| A lost run's receipt promised a Gold Star shard even when the chapter's shards were used up. | The receipt says so only when the Saga filed one. |
+| Arc complete said the Keepsake went "to the Corkboard" (no v2 screen shows it there); Bento's arc offered 6 Gold Stars for finishing an arc whose last three chapters are not written. | "Keepsake retired with the arc"; the arc screen says how many chapters are still being written. |
+| The site's Top button sat over the receipt's last button. | The receipt ends with room for it. |
+| A won run never filed the scenes it showed on the Saga. | `finishRun` passes the run's seen scenes. |
+| 43 delivered M2a ledger rows named test files or `npm run audit:story`, none of which exist; SM2-070, SM2-112, SM2-124 and SM2-155 did not meet their metric. | Each row now names the test that checks it or the M2a browser audit; those four are partial with what is left; `scripts/story-mode-v2-ledger.mjs` fails a delivered row whose check does not exist. |
+
+Ledger now: M2a 49 delivered, 12 partial, 4 open. Not changed here: M1 and M1.5 rows still carry no status at all.

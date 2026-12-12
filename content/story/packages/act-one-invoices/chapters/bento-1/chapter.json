@@ -6,7 +6,7 @@
   "location": "canteen-tray-return-conveyor",
   "titleCard": "campaigns/023/023-chapter-1",
   "board": {
-    "topology": "hand",
+    "topology": "hub-spokes",
     "file": "board.json"
   },
   "objective": {

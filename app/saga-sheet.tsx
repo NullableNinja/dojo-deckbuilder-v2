@@ -5,7 +5,9 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { useModalDialog } from "./modal-dialog";
 import { sagaNames, sagaPortrait, sagaSprite } from "./saga-assets";
-import { optionView, spaceName, type Decision, type Option } from "./saga-view.ts";
+import { optionView, spaceName, type BoutPay, type Decision, type Option } from "./saga-view.ts";
+import { useOddsList, type Odds } from "./saga-odds";
+import { sagaTable } from "./saga-launch";
 import { SpaceGlyph } from "./saga-board";
 
 const DELIVERY: Record<string, string> = { night_book: "Night Book", memo: "Memo", sticky_note: "Sticky note", overheard: "Overheard", cast: "", minutes: "Minutes", bulletin: "Bulletin", narrator_caption: "Narrator", receipt: "Receipt" };
@@ -13,7 +15,7 @@ const SOURCE: Record<string, string> = { event: "Event", space: "Space", offer: 
 
 /** The sheet itself: a native modal dialog at the bottom of the screen, its first control focused. Escape dismisses only
  * a sheet that is not a decision (`onDismiss`). */
-function Sheet({ label, tone = "paper", onDismiss, children }: { label: string; tone?: "paper" | "certify" | "bout"; onDismiss?: () => void; children: ReactNode }) {
+export function Sheet({ label, tone = "paper", onDismiss, children }: { label: string; tone?: "paper" | "certify" | "bout"; onDismiss?: () => void; children: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   useModalDialog(ref, true);
@@ -107,40 +109,64 @@ function TagMeter({ meter }: { meter: unknown }) {
   return entries.length ? <p className="saga-tag-meter">Picked so far: {entries.map(([tag, count]) => `${tag.charAt(0).toUpperCase()}${tag.slice(1)} ×${count}`).join(" · ")}</p> : null;
 }
 
-/** A crossroads in the middle of a move: which way the peg goes on. */
+/** A crossroads in the middle of a move: which way the peg goes on, with the next spaces down each branch (SM2-057). */
 export function BranchSheet({ decision, space, onPick }: { decision: Extract<Decision, { kind: "branch" }>; space: (id: string) => { kind: string; label?: string | null; wing?: string | null } | undefined; onPick: (to: string) => void }) {
   return <Sheet label="Which way?">
     <header className="saga-sheet-head"><span className="saga-eyebrow">Crossroads</span><h2>Which way?</h2></header>
     <div className="saga-options">{decision.options.map((to, index) => {
       const next = space(to);
-      return <button key={to} type="button" className="saga-option is-way" data-autofocus={index === 0 ? "" : undefined} onClick={() => onPick(to)}>
-        {next && <SpaceGlyph kind={next.kind} />}<b>{next?.label ?? spaceName(next?.kind ?? "")}</b>{next?.wing && <span className="saga-option-text">Into the {next.wing} wing</span>}
+      const ahead = decision.ahead[to] ?? [{ id: to, kind: next?.kind ?? "" }];
+      return <button key={to} type="button" className="saga-option is-way" data-autofocus={index === 0 ? "" : undefined} onClick={() => onPick(to)}
+        aria-label={`${next?.label ?? spaceName(next?.kind ?? "")}${next?.wing ? `, into the ${next.wing} wing` : ""}. Then: ${ahead.slice(1).map((entry) => spaceName(entry.kind)).join(", ") || "nothing yet"}`}>
+        <b>{next?.label ?? spaceName(next?.kind ?? "")}</b>
+        {next?.wing && <span className="saga-option-text">Into the {next.wing} wing</span>}
+        <span className="saga-way-ahead" aria-hidden="true">{ahead.map((entry, at) => <span key={`${entry.id}-${at}`} className="saga-way-step"><SpaceGlyph kind={entry.kind} /><small>{spaceName(entry.kind)}</small></span>)}</span>
       </button>;
     })}</div>
   </Sheet>;
 }
 
 const BOUT_WORDS: Record<string, string> = { fight: "Fight", elite: "Elite fight", boss: "Boss fight", carbon: "Fight" };
+const pct = (share: number) => `${Math.round(share * 100)}%`;
+
+/** Why Quick-file is off for this bout, or null when it is open (framework S9: routine fights at the threshold only). */
+function quickFileBlock(bout: { kind: string; quickFile?: { minOdds: number } | null }, odds: Odds | null, failed: boolean): string | null {
+  if (!bout.quickFile) return bout.kind === "boss" ? "Never for the boss" : "Never for an elite";
+  if (failed) return "Odds unavailable";
+  if (!odds) return "Measuring the odds…";
+  return odds.win >= bout.quickFile.minOdds ? null : `Needs ${pct(bout.quickFile.minOdds)} odds`;
+}
 
 /**
- * The bout card (framework S9): both fighters, their HP, what kind of bout it is. "Fight it myself" and "Watch" hand
- * the engine's boutSetup to the host, which launches it as the protagonist (app/saga-launch.ts, the m1.5 step).
+ * The bout card (framework S9): both fighters and their HP, who fights and with what kit, the odds in brass (the engine's
+ * tally from a fixed seed set, measured in a worker), and three ways in with the pay printed on each: Fight it myself
+ * (the real mat), Watch (Ringside's bout reel) and Quick-file (routine fights at the threshold or better, half XP).
  */
-export function BoutSheet({ decision, scene, onFight, onWatch, onResume }: {
+export function BoutSheet({ decision, scene, pay, printing, onFight, onWatch, onQuick, onResume, quickBusy = false }: {
   decision: Extract<Decision, { kind: "bout" }>;
   /** The scene card: the place the bout opens in (its backdrop, or the paper placeholder with its name). */
   scene?: { art: string | undefined; place: string };
+  pay: BoutPay;
+  /** The printing the run's bouts are dealt in (all of a chapter's bouts use it). */
+  printing: string;
   onFight: () => void;
   onWatch?: () => void;
+  /** Quick-file with the odds that allowed it. */
+  onQuick?: (odds: Odds) => void;
   /** The bout is already on the mat, mid-fight: go back to it. */
   onResume?: () => void;
+  quickBusy?: boolean;
 }) {
   const bout = decision.bout;
   const you = sagaSprite(bout.protagonistId, "ready-stance");
   const them = sagaSprite(bout.opponentId, bout.kind === "boss" ? "taunt" : "ready-stance");
   const yourSeat = bout.seats?.[0] ?? {};
+  const { odds: [odds], failed } = useOddsList([bout], sagaTable());
+  const blocked = quickFileBlock(bout, odds, failed);
+  const changed = (yourSeat.deck?.length ?? 0) + (yourSeat.remove?.length ?? 0) > 0;
+  const deck = changed ? `run deck ${signedCount(yourSeat.deck?.length ?? 0)} / −${yourSeat.remove?.length ?? 0}` : "starter deck";
   return <Sheet label={`${BOUT_WORDS[bout.kind] ?? "Fight"}: ${you.name} against ${them.name}`} tone="bout">
-    <header className="saga-sheet-head"><span className="saga-eyebrow">{BOUT_WORDS[bout.kind] ?? "Fight"}{bout.attempt ? ` · try ${bout.attempt + 1}` : ""}</span><h2>{you.name} <small>vs</small> {them.name}</h2></header>
+    <header className="saga-sheet-head"><span className="saga-eyebrow">{BOUT_WORDS[bout.kind] ?? "Fight"}{bout.pinned ? " · pinned" : ""}{bout.attempt ? ` · try ${bout.attempt + 1}` : ""} · lap {bout.lap} · level {bout.level}</span><h2>{you.name} <small>vs</small> {them.name}</h2></header>
     <div className="saga-vs">
       <Fighter sprite={you.url} portrait={sagaPortrait(bout.protagonistId)} name={you.name} hp={`${yourSeat.hp ?? "?"}/${yourSeat.maxHp ?? "?"}`} side="you" />
       <b className="saga-vs-mark" aria-hidden="true">VS</b>
@@ -150,15 +176,21 @@ export function BoutSheet({ decision, scene, onFight, onWatch, onResume }: {
       {scene.art ? <img src={scene.art} alt="" decoding="async" loading="lazy" /> : <span className="saga-vs-scene-placeholder" aria-hidden="true" />}
       <figcaption>{scene.place}</figcaption>
     </figure>}
-    {bout.storyLoan && <p className="saga-note"><span className="saga-loan">Story loan</span> You fight as {you.name}, with the run's deck.</p>}
-    <div className="saga-sheet-actions">
+    <p className="saga-who"><span className="saga-loan">Story loan</span> You fight as <b>{you.name}</b> · ♥ {yourSeat.hp ?? "?"}/{yourSeat.maxHp ?? "?"} · {deck}{yourSeat.focus ? ` · Focus ${signedCount(yourSeat.focus)}` : ""} · {printing}</p>
+    <p className="saga-odds-line" role="status">{odds ? <>Odds if your agent fights: <b>{pct(odds.win)}</b>{odds.win > 0 ? ` · about −${odds.hpLost} HP on a win` : ""}</> : failed ? "Odds unavailable in this browser." : "Measuring the odds…"}</p>
+    <div className="saga-sheet-actions is-ways">
       {onResume ? <button type="button" className="saga-primary" data-autofocus="" onClick={onResume}>Back to the bout</button>
-        : <button type="button" className="saga-primary" data-autofocus="" onClick={onFight}>Fight it myself</button>}
+        : <button type="button" className="saga-primary saga-way" data-autofocus="" onClick={onFight}><b>Fight it myself</b><small>{pay.fight}</small></button>}
       {onResume && <button type="button" className="saga-ghost" onClick={onFight}>Start the bout again</button>}
-      {onWatch && !onResume && <button type="button" className="saga-ghost" onClick={onWatch}>Watch</button>}
+      {onWatch && !onResume && <button type="button" className="saga-ghost saga-way" onClick={onWatch}><b>Watch</b><small>{pay.watch}</small></button>}
+      {!onResume && onQuick && <button type="button" className="saga-ghost saga-way" disabled={Boolean(blocked) || quickBusy} onClick={() => odds && onQuick(odds)}>
+        <b>{quickBusy ? "Filing…" : "Quick-file"}</b><small>{blocked ?? pay.quick ?? ""}</small>
+      </button>}
     </div>
   </Sheet>;
 }
+
+const signedCount = (amount: number) => `${amount >= 0 ? "+" : "−"}${Math.abs(amount)}`;
 
 function Fighter({ sprite, portrait, name, hp, side }: { sprite: string | undefined; portrait: string | undefined; name: string; hp: string; side: "you" | "them" }) {
   const art = sprite ?? portrait;

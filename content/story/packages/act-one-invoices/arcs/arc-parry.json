@@ -23,7 +23,10 @@
       "when": {
         "arcComplete": "arc-parry"
       },
-      "tease": "Bento has asked for a receipt for a dumpling."
+      "chapterId": "bento-1",
+      "scene": "bento-1.crossed",
+      "stamp": "Crossed Paths",
+      "tease": "Same lunch rush. His side of it."
     }
   ],
   "keepsake": {

@@ -1,6 +1,6 @@
 {
   "id": "parry-4-board",
-  "topology": "hand",
+  "topology": "switchback",
   "art": "boards/parry-4",
   "start": "t00",
   "bossGate": "t01",
@@ -9,45 +9,44 @@
       "id": "t00",
       "kind": "start",
       "x": 50,
-      "y": 91
+      "y": 92
     },
     {
       "id": "t01",
       "kind": "boss-gate",
-      "x": 36.8,
-      "y": 91
+      "x": 70.3,
+      "y": 92
     },
     {
       "id": "t02",
-      "kind": "event",
-      "x": 23.7,
-      "y": 91
+      "kind": "story",
+      "x": 90,
+      "y": 91.6,
+      "scene": "parry-4.open"
     },
     {
       "id": "t03",
-      "kind": "witness",
-      "x": 12,
-      "y": 89.5,
-      "objective": true
+      "kind": "event",
+      "x": 90,
+      "y": 78.2
     },
     {
       "id": "t04",
       "kind": "bout",
-      "x": 12,
-      "y": 76.3
+      "x": 90,
+      "y": 64.7
     },
     {
       "id": "t05",
-      "kind": "story",
-      "x": 12,
-      "y": 63.2,
-      "scene": "parry-4.open"
+      "kind": "crossroads",
+      "x": 70.8,
+      "y": 64
     },
     {
       "id": "t06",
       "kind": "event",
-      "x": 12,
-      "y": 50,
+      "x": 50.5,
+      "y": 64,
       "label": "Front desk corkboard",
       "passing": [
         {
@@ -57,88 +56,128 @@
     },
     {
       "id": "t07",
-      "kind": "crossroads",
-      "x": 12,
-      "y": 36.8
+      "kind": "rest",
+      "x": 30.1,
+      "y": 64
     },
     {
       "id": "t08",
-      "kind": "event",
-      "x": 12,
-      "y": 23.7
+      "kind": "witness",
+      "x": 30,
+      "y": 50.7,
+      "objective": true
     },
     {
       "id": "t09",
-      "kind": "rest",
-      "x": 12,
-      "y": 10.5
+      "kind": "event",
+      "x": 30,
+      "y": 37.3
     },
     {
       "id": "t10",
-      "kind": "treasure",
-      "x": 23.7,
-      "y": 9
+      "kind": "crossroads",
+      "x": 49.9,
+      "y": 37
     },
     {
       "id": "t11",
       "kind": "bout",
-      "x": 36.8,
-      "y": 9
+      "x": 70.3,
+      "y": 37
     },
     {
       "id": "t12",
-      "kind": "event",
-      "x": 50,
-      "y": 9
+      "kind": "treasure",
+      "x": 90,
+      "y": 36.6
     },
     {
       "id": "t13",
-      "kind": "story",
-      "x": 63.2,
-      "y": 9,
-      "scene": "parry-4.mid"
+      "kind": "event",
+      "x": 90,
+      "y": 23.2
     },
     {
       "id": "t14",
-      "kind": "shop",
-      "x": 76.3,
-      "y": 9
+      "kind": "hazard",
+      "x": 89.7,
+      "y": 10,
+      "label": "Wet floor"
     },
     {
       "id": "t15",
-      "kind": "crossroads",
-      "x": 88,
-      "y": 10.5
+      "kind": "witness",
+      "x": 69.3,
+      "y": 10
     },
     {
       "id": "t16",
-      "kind": "event",
-      "x": 88,
-      "y": 23.7
+      "kind": "shop",
+      "x": 49,
+      "y": 10
     },
     {
       "id": "t17",
-      "kind": "witness",
-      "x": 88,
-      "y": 36.8
+      "kind": "event",
+      "x": 28.7,
+      "y": 10
     },
     {
       "id": "t18",
-      "kind": "rest",
-      "x": 88,
-      "y": 50
+      "kind": "shortcut",
+      "x": 10,
+      "y": 11.1,
+      "exit": "t22",
+      "cost": 3,
+      "label": "Pneumatic tube"
     },
     {
       "id": "t19",
-      "kind": "bout",
-      "x": 88,
-      "y": 63.2
+      "kind": "rest",
+      "x": 10,
+      "y": 24.5
     },
     {
       "id": "t20",
       "kind": "event",
-      "x": 88,
-      "y": 76.3,
+      "x": 10,
+      "y": 37.9
+    },
+    {
+      "id": "t21",
+      "kind": "treasure",
+      "x": 10,
+      "y": 51.3
+    },
+    {
+      "id": "t22",
+      "kind": "story",
+      "x": 10,
+      "y": 64.7,
+      "scene": "parry-4.mid"
+    },
+    {
+      "id": "t23",
+      "kind": "bout",
+      "x": 10,
+      "y": 78.2,
+      "bout": {
+        "opponentId": "DDB-CHR-CORE-005"
+      },
+      "label": "Grudge match at the hatch"
+    },
+    {
+      "id": "t24",
+      "kind": "story",
+      "x": 10,
+      "y": 91.6,
+      "scene": "parry-4.pre-boss"
+    },
+    {
+      "id": "t25",
+      "kind": "event",
+      "x": 29.7,
+      "y": 92,
       "label": "Front desk corkboard",
       "passing": [
         {
@@ -147,91 +186,44 @@
       ]
     },
     {
-      "id": "t21",
-      "kind": "story",
-      "x": 88,
-      "y": 89.5,
-      "scene": "parry-4.pre-boss"
-    },
-    {
-      "id": "t22",
-      "kind": "rest",
-      "x": 76.3,
-      "y": 91
-    },
-    {
-      "id": "t23",
-      "kind": "event",
-      "x": 63.2,
-      "y": 91
-    },
-    {
       "id": "a1",
-      "kind": "rest",
-      "x": 28.4,
-      "y": 45.5,
-      "wing": "kitchen"
-    },
-    {
-      "id": "a2",
       "kind": "witness",
-      "x": 46.6,
-      "y": 48,
+      "x": 70.7,
+      "y": 55,
       "wing": "kitchen",
       "objective": true
     },
     {
-      "id": "a3",
-      "kind": "event",
-      "x": 48,
-      "y": 34.6,
-      "wing": "kitchen"
-    },
-    {
-      "id": "a4",
+      "id": "a2",
       "kind": "treasure",
-      "x": 43.1,
-      "y": 21.6,
+      "x": 70.5,
+      "y": 46,
       "wing": "kitchen"
     },
     {
       "id": "b1",
-      "kind": "event",
-      "x": 76,
-      "y": 21.5,
+      "kind": "elite",
+      "x": 49.6,
+      "y": 28,
       "wing": "front-desk"
     },
     {
       "id": "b2",
-      "kind": "elite",
-      "x": 66.1,
-      "y": 33.4,
-      "wing": "front-desk"
-    },
-    {
-      "id": "b3",
       "kind": "witness",
-      "x": 61.4,
-      "y": 46.1,
+      "x": 49.3,
+      "y": 19,
       "wing": "front-desk",
       "objective": true
-    },
-    {
-      "id": "b4",
-      "kind": "shop",
-      "x": 69.7,
-      "y": 57.9,
-      "wing": "front-desk"
     }
   ],
   "wings": {
     "kitchen": {
       "theme": "kitchen",
-      "label": "Parry's kitchen"
+      "label": "Parry's kitchen stairs"
     },
     "front-desk": {
       "theme": "front-desk",
-      "label": "The front desk"
+      "label": "The front desk stairs"
     }
   },
   "edges": [
@@ -329,10 +321,18 @@
     ],
     [
       "t23",
+      "t24"
+    ],
+    [
+      "t24",
+      "t25"
+    ],
+    [
+      "t25",
       "t00"
     ],
     [
-      "t07",
+      "t05",
       "a1"
     ],
     [
@@ -341,18 +341,10 @@
     ],
     [
       "a2",
-      "a3"
-    ],
-    [
-      "a3",
-      "a4"
-    ],
-    [
-      "a4",
       "t11"
     ],
     [
-      "t15",
+      "t10",
       "b1"
     ],
     [
@@ -361,15 +353,7 @@
     ],
     [
       "b2",
-      "b3"
-    ],
-    [
-      "b3",
-      "b4"
-    ],
-    [
-      "b4",
-      "t19"
+      "t16"
     ]
   ]
 }
