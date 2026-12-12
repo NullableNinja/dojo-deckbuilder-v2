@@ -22,7 +22,12 @@ export type FaceCard = {
   series?: string;
   /** The card's own structured effect program, when the caller has it (a forged card); else it is looked up by catalogId. */
   program?: readonly ProgramStep[] | null;
+  /** A Gold Star refinement this copy carries (engine/seat-upgrades.mjs refineInstance marks a bought copy the same way). */
+  refined?: Refined | null;
 };
+
+/** A Gold Star refinement: the printed stat it raises and by how much. */
+export type Refined = { stat: string; amount: number };
 
 /** The badge number and the word that says what it is: "3" "POWER", "+1" "ATK BONUS". */
 export type KeyStat = { value: string; word: string };
@@ -58,6 +63,26 @@ export function zoneWordOf(card: Pick<FaceCard, "rail" | "zone">): string | null
 /** A limit worth printing: "NO LIMIT" (and "NO LIMIT · NO LIMIT") says nothing. */
 export const limitOf = (label: string | null | undefined) => label && !/^NO LIMIT( · NO LIMIT)*$/i.test(label) ? label : null;
 
+/**
+ * The face of a refined copy: its key number (the first rail cell with role "power", which prints the stat a refinement
+ * raises: content/fighter-upgrades.json `cardRefinement.face`) raised by the refinement. Any other card is returned as it is.
+ */
+export function refinedFace<T extends FaceCard>(card: T): T {
+  const refined = card.refined;
+  if (!refined) return card;
+  let raised = false;
+  const rail = (card.rail ?? []).map((cell) => {
+    const printed = Number(cell.value);
+    if (raised || cell.role !== "power" || !Number.isFinite(printed)) return cell;
+    raised = true;
+    return { ...cell, value: printed + refined.amount };
+  });
+  return raised ? { ...card, rail } : card;
+}
+
+/** ", improved with a Gold Star: +1 Attack Power" for a refined copy, else "". */
+export const refinedSpeech = (card: Pick<FaceCard, "refined">) => card.refined ? ` Improved with a Gold Star: +${card.refined.amount} ${card.refined.stat}.` : "";
+
 export function faceModel(card: FaceCard, program?: readonly ProgramStep[] | null): FaceModel {
   const frame = frameOf(card.designType);
   return {
@@ -79,13 +104,14 @@ const sentenceCase = (word: string) => `${word.slice(0, 1)}${word.slice(1).toLow
  * The accessible name of a card, built in one place so the hand, the Market and the inspector say the same thing:
  * "Lanyard Hook Kick. Attack, 3 Power, Low. Hit: give 1 Paper Cut. Focus +1. Playable now."
  */
-export function faceSpeech(card: Pick<FaceCard, "name" | "designType">, model: FaceModel, state?: PlayState): string {
+export function faceSpeech(card: Pick<FaceCard, "name" | "designType" | "refined">, model: FaceModel, state?: PlayState): string {
   const facts = [card.designType, model.key && `${model.key.value} ${sentenceCase(model.key.word)}`, model.zone && sentenceCase(model.zone)].filter(Boolean).join(", ");
   return [
     `${card.name}.`,
     `${facts}.`,
     model.summary ? `${model.summary}.` : "",
     model.focus !== null ? `Focus +${model.focus}.` : "",
+    refinedSpeech(card).trim(),
     stateSpeech(state),
   ].filter(Boolean).join(" ");
 }

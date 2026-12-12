@@ -19,6 +19,13 @@ export function fileDuel(entry: DuelEntry) {
   for (const listener of listeners) listener();
 }
 
+/** Take a duel off this device's list (a retired First Printing postcard or invite, app/retired-match.ts). */
+export function removeDuel(id: string) {
+  cached = duelEntries().filter((duel) => duel.id !== id);
+  try { saveStorage.setItem(KEY, JSON.stringify(cached)); } catch { /* storage blocked: removed for this visit */ }
+  for (const listener of listeners) listener();
+}
+
 const EMPTY: DuelEntry[] = [];
 export function useDuelEntries() {
   return useSyncExternalStore((listener) => { listeners.add(listener); return () => { listeners.delete(listener); }; }, duelEntries, () => EMPTY);

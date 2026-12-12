@@ -23,7 +23,8 @@
 .sp-count { margin: 8px 0 16px; color: var(--pf-muted); font-size: 13px; }
 .sp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 28px 24px; margin: 0; padding: 16px 0 0; list-style: none; }
 .sp-tile { display: block; width: 100%; padding: 0; color: inherit; background: none; border: 0; border-radius: 12px; cursor: pointer; text-align: left; transition: transform .18s ease; }
-.sp-tile:hover { transform: translateY(-4px) rotate(-.4deg); }
+/* The lift is for a pointer that hovers: on a touch screen it stuck after a tap (mobile audit collection-14). */
+@media (hover: hover) { .sp-tile:hover { transform: translateY(-4px) rotate(-.4deg); } }
 .sp-more { display: flex; justify-content: center; margin-top: 28px; }
 
 .sp-detail-note { color: var(--pf-muted); font-size: 13px; }
@@ -113,3 +114,11 @@
 .universal-card-inspector .sp-detail-face { width: 100%; max-width: 360px; margin: 0 auto; }
 .sp-pack-meter.is-foil em { background: linear-gradient(90deg, var(--pf-brass), var(--pf-brass-soft) 50%, var(--pf-brass)); }
 .sp-packs li .sp-pack-state.is-gilded { color: var(--pf-brass-text); border-style: double; border-width: 3px; border-color: var(--pf-brass); }
+
+/* Narrow phones: three compact tiles per row (owner call LP-2, mobile audit collection-10). Each face picks its
+   small "pip" version from its own width (app/card-face-standard.css), and a tap still opens the card inspector. */
+@media (max-width: 430px) {
+  .sp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 8px; padding-top: 12px; }
+  .sp-tile { border-radius: 8px; }
+  .sp-tile-pending { max-width: 100%; margin-top: 6px; padding: 2px 5px; font-size: 12px; letter-spacing: .02em; text-align: center; white-space: normal; }
+}

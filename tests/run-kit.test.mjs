@@ -1,11 +1,11 @@
-// The run kit (app/run-kit.ts), shared by the Corporate Ladder and Story Mode: the Ladder deals exactly what it dealt
-// before the kit was extracted (tests/fixtures/ladder-offers.json), seeds are stable, and a kit reaches the real
-// engine through an engine position.
+// The run kit (app/run-kit.ts), shared by the Corporate Ladder and Story Mode: the Ladder deals exactly what the
+// snapshot recorded (tests/fixtures/ladder-offers.json, re-recorded when every run began dealing the Second Printing,
+// cut-over M12 step 4a), seeds are stable, and a kit reaches the real engine through an engine position.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { boutSetup, eliteReward, endingFor, incidentFor, isFight, newRun, offersFor, opponentFor, rerollOffers, shreddable, stopsFor } from "../app/field-test.ts";
-import { afterBout, canAfford, dealCardOffers, dealShredOffers, equipmentFor, grantReroll, keyedRng, marketFor, offerRng, pickWeighted, seatPosition, seedFromText, spendReroll, stepRng, stepUp, takeOfferInto } from "../app/run-kit.ts";
+import { afterBout, canAfford, dealCardOffers, dealShredOffers, grantReroll, keyedRng, offerRng, RUN_EQUIPMENT, RUN_MARKET, pickWeighted, seatPosition, seedFromText, spendReroll, stepRng, stepUp, takeOfferInto } from "../app/run-kit.ts";
 import { reviewFor } from "../app/quarterly-review.ts";
 import { EngineSession } from "../app/engine-session.ts";
 
@@ -54,15 +54,16 @@ test("seeds: FNV-1a gives the Quarterly Review's week seeds, and keyed generator
   assert.equal(keyedRng(7, "x", 3).next(), stepRng(7, seedFromText("x"), 3).next());
 });
 
-test("weighted draws are distinct and never more than there are; markets follow the printing", () => {
+test("weighted draws are distinct and never more than there are; the run market is the Second Printing's", () => {
   const items = [{ id: "a", weight: 5 }, { id: "b", weight: 1 }, { id: "c", weight: 0.5 }];
   const drawn = pickWeighted(stepRng(1, 1), items, 5);
   assert.equal(drawn.length, 3);
   assert.equal(new Set(drawn).size, 3);
-  assert.ok(marketFor("first-printing").length > 100);
-  assert.ok(marketFor("second-printing").length > 100);
-  assert.ok(equipmentFor("second-printing").every((card) => ["Weapon", "Gear", "Defense Equipment"].includes(card.subtype)));
-  const offers = dealCardOffers(stepRng(3, 2), 3, { edition: "second-printing", vendingCost: 4 });
+  const secondPrinting = new Set(JSON.parse(readFileSync(new URL("../content/editions/second-printing/runtime.json", import.meta.url), "utf8")).cards.map((card) => card.catalogId));
+  assert.ok(RUN_MARKET.length > 100);
+  assert.ok(RUN_MARKET.every((card) => secondPrinting.has(card.catalogId) && ["Technique", "Item"].includes(card.cardType)));
+  assert.ok(RUN_EQUIPMENT.every((card) => ["Weapon", "Gear", "Defense Equipment"].includes(card.subtype)));
+  const offers = dealCardOffers(stepRng(3, 2), 3, { vendingCost: 4 });
   assert.equal(new Set(offers.map((offer) => offer.catalogId)).size, 3);
   assert.ok(offers.every((offer) => offer.cost === 4 && !offer.label.startsWith("Requisition")));
   assert.equal(stepUp("student"), "certified");

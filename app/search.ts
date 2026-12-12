@@ -1,4 +1,4 @@
-import cardsJson from "./data/cards.json";
+import { FIRST_PRINTING_CHARACTERS as FIGHTERS } from "./card-index.ts";
 import { SUPPORT_URL } from "./support";
 import { searchSecondPrinting, searchSecondPrintingSeries, secondPrintingSeriesOf, seriesShortName } from "./search-second-printing.ts";
 // The rulebook itself, not app/canonical-presentation.ts (which also reads the card database for its starter examples).
@@ -59,48 +59,13 @@ type SearchRulesData = {
   houseRules: HouseRule[];
 };
 
-const cardData = cardsJson as unknown as { cards: CardEntry[] };
 const rulesData = CANONICAL_RULES as unknown as SearchRulesData;
 const ruleChapters = rulesData.chapters.filter((chapter) => chapter.number >= 1 && chapter.number <= 16);
 
-export const ALL_CARDS = cardData.cards;
 export const ALL_GLOSSARY_ENTRIES = Array.from(
   new Map(rulesData.glossary.map((entry) => [normalizeSearchQuery(entry.term), entry])).values(),
 ).sort((a, b) => a.term.localeCompare(b.term));
 
-
-const valueLabel = (value: string | number | null | undefined) => value === null || value === undefined || value === "" ? "—" : String(value);
-
-export const publicCardDetails = (card: CardEntry): [string, string | number][] => [
-  ["Focus Cost", valueLabel(card.fpCost)],
-  ["Focus Value", valueLabel(card.focusValue)],
-  ["Stats", Object.entries(card.stats).map(([key, value]) => `${key}: ${value}`).join("; ") || "—"],
-  ["Tags", card.tags.join(", ") || "—"],
-  ["Build Paths", card.buildPaths.join(", ") || "—"],
-  ["Availability", card.availability ?? "—"],
-  ["Design Purpose", card.details["Design Purpose"] ?? "—"],
-  ["Playtest Focus", card.details["Playtest Focus"] ?? "—"],
-  ["Source Version", card.sourceRulesVersion ?? "—"],
-];
-
-export const cardSearchText = (card: CardEntry) => normalizeSearchQuery([
-  card.catalogId,
-  card.name,
-  card.cardType,
-  card.subtype,
-  card.category,
-  card.deck,
-  card.lineage,
-  card.zone,
-  card.timing,
-  card.rulesText,
-  card.flavorText,
-  ...card.tags,
-  ...card.buildPaths,
-  ...Object.keys(card.stats),
-  ...Object.values(card.stats),
-  ...publicCardDetails(card).flatMap(([key, value]) => [key, value]),
-].filter((value) => value !== null && value !== undefined && value !== "").join(" "));
 
 const ruleBlockText = (blocks: RuleBlock[]) => blocks.flatMap((block) => block.kind === "table" ? block.rows.flat().map(String) : [block.text]).join(" ");
 const displayRuleNumber = (chapter: RuleChapter) => String(ruleChapters.findIndex((entry) => entry.id === chapter.id) + 1).padStart(2, "0");
@@ -172,29 +137,27 @@ export function searchDojo(query: string): SearchResult[] {
   const term = normalizeSearchQuery(query);
   if (term.length < 2) return [];
 
-  // The Card Library shows one set of cards (cut-over M11). Older cards that share a catalog ID with a current card are
-  // left out, so a card is found once; an older fighter opens its Personnel file.
-  const secondPrinting: SearchResult[] = searchSecondPrinting(term)
+  // The Card Library shows one set of cards (cut-over M12); fighters open their Personnel file.
+  const libraryCards: SearchResult[] = searchSecondPrinting(term)
     .map((card) => ({
       type: "card",
       title: card.name,
       detail: `${card.sourceCatalogId} · ${card.designType}${secondPrintingSeriesOf(card.sourceCatalogId) ? ` · ${secondPrintingSeriesOf(card.sourceCatalogId)} series` : ""}`,
       body: card.rulesText || `${card.name} ${card.designType}`,
-      identifier: `second-printing/${card.sourceCatalogId}`,
-      route: { page: "cards", edition: "second-printing", cardId: card.sourceCatalogId },
+      identifier: card.sourceCatalogId,
+      route: { page: "cards", cardId: card.sourceCatalogId },
     }));
-  const current = new Set(secondPrinting.map((result) => (result.route as { cardId?: string }).cardId));
-  const firstPrinting: SearchResult[] = cardData.cards
-    .filter((card) => !current.has(card.catalogId) && cardSearchText(card).includes(term))
-    .map((card) => ({
+  const fighters: SearchResult[] = FIGHTERS
+    .filter((fighter) => normalizeSearchQuery(`${fighter.catalogId} ${fighter.name} ${fighter.flavorText ?? ""}`).includes(term))
+    .map((fighter) => ({
       type: "card",
-      title: card.name,
-      detail: `${card.catalogId} · ${card.cardType} · ${card.subtype}`,
-      body: cardSearchText(card),
-      identifier: card.catalogId,
-      route: card.cardType === "Character" ? { page: "personnel", fighterId: card.catalogId } : { page: "cards", cardId: card.catalogId },
+      title: fighter.name,
+      detail: `${fighter.catalogId} · Fighter · Personnel file`,
+      body: fighter.flavorText ?? fighter.name,
+      identifier: fighter.catalogId,
+      route: { page: "personnel", fighterId: fighter.catalogId },
     }));
-  const cards = [...secondPrinting, ...firstPrinting];
+  const cards = [...libraryCards, ...fighters];
 
   // The Field Manual (app/field-manual.ts): every glossary term, ruling and house rule, and the words of the economy
   // and the mat, each opening its entry in the Manual.

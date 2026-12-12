@@ -1,7 +1,7 @@
 // A browser session around the canonical engine: who sits where, which seats are human, and
 // the full list of decisions taken. Setup + decisions is the whole game, so the same record
 // drives save/resume, rematches and (later) peer-to-peer play. Framework-free on purpose.
-import { createModeGame, createSecondPrintingModeGame } from "../engine/game-factory.mjs";
+import { createSecondPrintingModeGame } from "../engine/game-factory.mjs";
 import { clashData, type EngineCard } from "./clash-engine.ts";
 import { difficultyPolicy } from "../engine/difficulty.mjs";
 import { CANONICAL_STARTERS, createSecondPrintingData } from "../engine/second-printing-game.mjs";
@@ -9,8 +9,8 @@ import secondPrintingPack from "../content/editions/second-printing/runtime.json
 import secondPrintingStatuses from "../content/editions/second-printing/statuses.json" with { type: "json" };
 import { applyPosition } from "../engine/positions.mjs";
 import { collectionActive, tableCardPool } from "./career.ts";
-import arenaEffects from "../content/experimental/status-effects.json" with { type: "json" };
-import { editionOf, playsSecondPrintingPack, type Edition } from "./editions.ts";
+import { editionOf, playsSecondPrintingPack, SECOND_PRINTING_PACK, type Edition } from "./editions.ts";
+import { isRetiredSave, isRetiredSetup } from "./retired-match.ts";
 import { DURABILITY } from "./durability.ts";
 import { openingPackSeats, withAllowedAssists } from "./care-package.ts";
 import { assistHouseRules } from "../engine/table-options.mjs";
@@ -76,7 +76,7 @@ export type SessionSetup = {
   table?: TableOptions;
   /** How well computer seats play: "student" | "certified" | "master" (engine/difficulty.mjs). */
   difficulty?: string;
-  /** "arena": the real rules plus the draft status effects (engine/arena-rules.mjs), for the Test Arena. */
+  /** "arena": the retired Test Arena (First Printing). Kept only so older saves are recognised and refused. */
   variant?: "arena";
   /** Fighter cards that are not in the catalog (the Test Arena's Dummy), by catalog ID. */
   characterCards?: EngineCard[];
@@ -108,7 +108,7 @@ export type SessionSetup = {
   auto?: { allowed: boolean };
 };
 /** `cardPool`: the Catalog IDs this table plays with (the seated players' collections); null is the full catalog. */
-/** `experiments`: optional v1.7 test packages (engine/experiments.mjs); left out when none are on. */
+/** `experiments`: the retired v1.7 test packages (First Printing). Kept only so older saves are recognised and refused. */
 /** `customCards` and `customCardPlacement`: forged cards (engine/custom-cards.mjs), dealt into a deck (the Forge's test
  * bench) or placed in the Market (the Forge Five, app/forge-five.ts). */
 /** `seatUpgrades`: what the player's Gold Stars bought for their seat (engine/seat-upgrades.mjs, app/workshop-table.ts). */
@@ -230,7 +230,7 @@ function secondPrintingData(starters: StarterRule = "second-printing") {
   return spData.get(starters);
 }
 
-/** Who sits at the table, as both engines read it: each seat's roster, or one fighter per seat. */
+/** Who sits at the table, as the engine reads it: each seat's roster, or one fighter per seat. */
 function seatsConfig(setup: SessionSetup) {
   const seats = setup.rosters?.length ?? setup.fighters.length;
   return {
@@ -250,22 +250,28 @@ const bossConfig = (setup: SessionSetup) => ({
   ...(setup.encounters ? { encounters: setup.encounters } : {}),
 });
 
-/** The First Printing game for a setup (any mode, the Test Arena's variant included). */
-function firstPrintingGame(setup: SessionSetup) {
-  return createModeGame(clashData(), {
-    ...seatsConfig(setup),
-    // The printing is the session's switch, not an engine table option.
-    ...(setup.table ? { table: (({ printing: _printing, ...table }) => table)(setup.table) } : {}),
-    ...(setup.variant === "arena" ? { variant: "arena", arenaEffects } : {}),
-    ...bossConfig(setup),
-  });
-}
-
 /** The Second Printing game for a setup, in any mode its engine plays (engine/second-printing-modes.mjs). */
 function secondPrintingGame(setup: SessionSetup) {
   const { experiments: _modules, printing: _printing, starters, ...table } = setup.table ?? {};
   return createSecondPrintingModeGame(EngineSession.secondPrintingData(starters ?? "second-printing"), { ...seatsConfig(setup), table, ...bossConfig(setup) });
 }
+
+/**
+ * A NEW table that names no printing deals the Second Printing (the First Printing is retired, cut-over M12). Only a
+ * setup that says nothing about its printing is filled in: no edition stamp, no card pack, no Test Arena variant, no
+ * v1.7 modules. A setup that does ask for the First Printing (its stamp, the Test Arena variant, v1.7 modules) is
+ * refused by the constructor: no First Printing game can be built. Saved setups never come through here unchecked:
+ * `EngineSession.restore` and the replay-code decoder refuse a retired (First Printing) setup first, because an
+ * unstamped OLD save means the First Printing.
+ */
+function withDefaultPrinting(setup: SessionSetup): SessionSetup {
+  const table = setup.table;
+  if (setup.edition || setup.variant || table?.printing || table?.experiments?.modules?.length) return setup;
+  return { ...setup, table: { ...table, printing: SECOND_PRINTING_PACK } };
+}
+
+/** What a new setup that asks for the retired First Printing is told (EngineSession's constructor). */
+export const FIRST_PRINTING_REFUSED = "The First Printing is retired: a new match deals the Second Printing (no First Printing edition, Test Arena variant or v1.7 experiment modules).";
 
 /**
  * Whether a match's player may hand their seat to Auto (docs/auto-battle-plan.md §3.9): exactly one seat belongs to a
@@ -302,7 +308,9 @@ export class EngineSession {
   /** The Second Printing game data (the runtime pack). Node tests may hand in other Second Printing data. */
   static secondPrintingData: (starters?: StarterRule) => unknown = secondPrintingData;
 
-  constructor(setup: SessionSetup, policy?: BotPolicy) {
+  constructor(requested: SessionSetup, policy?: BotPolicy) {
+    const setup = withDefaultPrinting(requested);
+    if (isRetiredSetup(setup)) throw new Error(FIRST_PRINTING_REFUSED);
     // A setup without a revision is a new table; one stamped with an older revision plays the game it was set up for.
     const { tableRevision, ...revised } = currentSetup({ ...setup, tableRevision: setup.tableRevision ?? TABLE_REVISION });
     // An assist (the Care Package) never joins a shared or friend match, whatever table asked for it, nor one where a
@@ -313,14 +321,17 @@ export class EngineSession {
     this.customPolicy = policy;
     const computer = policy ?? (setup.difficulty ? difficultyPolicy(setup.difficulty) as BotPolicy : defaultPolicy);
     this.policyFor = controllerPolicies({ computer, styles: AUTO_STYLES }) as (controller: Controller) => BotPolicy;
-    this.game = (playsSecondPrinting(this.setup) ? secondPrintingGame(this.setup) : firstPrintingGame(this.setup)) as unknown as EngineGame;
+    this.game = secondPrintingGame(this.setup) as unknown as EngineGame;
     if (setup.position) applyPosition(this.game, setup.position);
     this.game.advanceAutomaticEvents();
   }
 
-  /** Rebuild a saved game by replaying its decisions; null if the save no longer replays. */
+  /**
+   * Rebuild a saved game by replaying its decisions; null if the save no longer replays. A First Printing save is
+   * retired (app/retired-match.ts) and never rebuilds: callers tell it apart from a broken one with `isRetiredSave`.
+   */
   static restore(saved: SavedSession, policy?: BotPolicy): EngineSession | null {
-    if (saved?.format !== 1 || !saved.setup) return null;
+    if (saved?.format !== 1 || !saved.setup || isRetiredSave(saved)) return null;
     try {
       // A save records its pool; an older save without one was played with the full catalog.
       const setup = currentSetup(saved.setup);

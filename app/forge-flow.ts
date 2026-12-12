@@ -90,9 +90,9 @@ export function recipeDesign(recipe: ForgeRecipe, taken: Iterable<string>, rando
 
 // ---------- Effects ----------
 
-/** Who an effect lands on: "them" (the other fighter) or "you". Read from the effect's own record in the menu. */
+/** Who an effect lands on: "them" (the other fighter) or "you". Read from the effect's own program operation in the menu. */
 export function effectSide(effect: MenuEffect): "them" | "you" {
-  return (effect as MenuEffect & { record?: { target?: string } }).record?.target === "opponent" ? "them" : "you";
+  return effect.secondPrinting.op.target === "opponent" ? "them" : "you";
 }
 
 /** The Effect step's lists for a type: the first picks, then the rest grouped by who they land on. */

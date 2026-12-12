@@ -5,7 +5,6 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { loadGameData } from "../engine/rules-loader.mjs";
-import { Game } from "../engine/core.mjs";
 import { createSecondPrintingData, SecondPrintingGame } from "../engine/second-printing-game.mjs";
 import { playAwaitsMoreAttacks } from "../engine/effect-program.mjs";
 import { difficultyPolicy } from "../engine/difficulty.mjs";
@@ -125,18 +124,4 @@ test("an unconditional setup Kata is still played before the Attack it boosts", 
   const { game, me } = yellWith(printedData, [SETUP_KATA, JAB]);
   assert.equal(game.cardWantsAttacksFirst(me, me.hand[0]), false);
   assert.deepEqual(masterYell(game, me).played, [SETUP_KATA, JAB]);
-});
-
-test("First Printing answers from the effect registry: an onPlay effect that needs an Attack this turn waits for one", () => {
-  const kata = base.cards.find((card) => card.subtype === "Kata");
-  const gated = { trigger: "onPlay", action: "gainFocus", target: "self", amount: 1, conditions: [{ kind: "attackedThisTurn", value: true }] };
-  const effects = new Map(base.cardEffectById).set(kata.catalogId, { name: kata.name, effects: [gated] });
-  const game = new Game({ ...base, cardEffectById: effects }, { seed: 7 });
-  const player = game.players[0], card = game.cardInstance(kata);
-  assert.equal(game.cardWantsAttacksFirst(player, card), true);
-  player.turnStats.attacked = true;
-  assert.equal(game.cardWantsAttacksFirst(player, card), false, "the Attack has been made");
-  effects.set(kata.catalogId, { name: kata.name, effects: [{ ...gated, conditions: [{ kind: "playedAttackThisTurn", value: false }] }] });
-  player.turnStats.attacked = false;
-  assert.equal(game.cardWantsAttacksFirst(player, card), false, "a play that wants no Attack this turn does not wait");
 });

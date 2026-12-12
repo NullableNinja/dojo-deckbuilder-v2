@@ -12,7 +12,7 @@ import { allEditions, currentField, designRulesHash, emptyLedger, FORGE_STAMPS, 
 let seed = 11;
 const random = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
 const AT = "2026-12-07T00:00:00Z";
-const TABLE = { ...withEdition({ tempo: true, locations: true, balancedMarket: true, houseRules: [] }, "first-printing"), cardPool: null };
+const TABLE = { ...withEdition({ tempo: true, locations: true, balancedMarket: true, houseRules: [] }, "second-printing"), cardPool: null };
 const design = (name, patch = {}) => cleanDesign({ ...blankDesign(), name, ...patch });
 
 function binderOf(designs) {

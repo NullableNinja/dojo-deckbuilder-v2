@@ -137,7 +137,7 @@ function StudyNotes({ examiner, edition }: { examiner: Examiner; edition: Editio
     </div>
     {techniques.length > 0 && <div className="exhibit-techniques">
       <h3>Techniques to study <small>· cards</small></h3>
-      <ul>{techniques.map((card) => <li key={card.catalogId}><a href={serializeRoute({ page: "cards", cardId: card.catalogId, edition: card.edition })}>{card.name}</a></li>)}</ul>
+      <ul>{techniques.map((card) => <li key={card.catalogId}><a href={serializeRoute({ page: "cards", cardId: card.catalogId })}>{card.name}</a></li>)}</ul>
     </div>}
   </>;
 }

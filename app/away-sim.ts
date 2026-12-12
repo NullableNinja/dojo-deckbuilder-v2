@@ -6,7 +6,7 @@
 // here reads the clock, the career or browser storage. The worker (app/away.worker.ts) plays a sheet off the main
 // thread; "Watch it back" plays one report again to get its decisions for the bout reel; Node tests call it directly.
 import { EngineSession, type BotPolicy, type SavedSession, type SessionSetup } from "./engine-session.ts";
-import { withEdition, type Edition } from "./editions.ts";
+import { withEdition } from "./editions.ts";
 import { autoStyleById } from "./auto-styles.ts";
 import { coachedPolicy, difficultyPolicy } from "../engine/difficulty.mjs";
 
@@ -24,9 +24,12 @@ export type PlayedReport = { facts: ReportFacts; saved: SavedSession };
 
 type GameView = { winner: number | null; round: number; players: { hp: number; maxHp: number }[]; events: { type: string; attacker?: number; player?: number; damage?: number; card?: string; reversal?: unknown }[] };
 
-/** The bout a report plays: a career-free Quick Duel on the full catalog (no collection, Forge Five or upgrades). */
+/**
+ * The bout a report plays: a career-free Quick Duel on the full catalog (no collection, Forge Five or upgrades), in the
+ * Second Printing whatever printing an older sheet names (the First Printing is retired, cut-over M12).
+ */
 export function sparringSetup(spec: ReportSpec): SessionSetup {
-  const table = { ...withEdition({ tempo: true, locations: true, balancedMarket: true, houseRules: [] as string[] }, (spec.edition || "first-printing") as Edition), cardPool: null };
+  const table = { ...withEdition({ tempo: true, locations: true, balancedMarket: true, houseRules: [] as string[] }, "second-printing"), cardPool: null };
   return { mode: "quick-duel", seed: spec.seed, fighters: [spec.fighterId, spec.opponentId], humanSeats: [], rulesVersion: "sparring", difficulty: spec.difficulty, table, career: false };
 }
 

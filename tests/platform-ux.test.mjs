@@ -9,7 +9,8 @@ import { homeHero } from "../app/home-hero.ts";
 import { LEGACY_THEME_STORAGE_KEY, THEME_STORAGE_KEY, migrateThemeChoice, saveThemeChoice } from "../app/theme-choice.ts";
 
 const REVISION = "v-test";
-const saved = (setup = {}, decisions = [{ type: "pass" }, { type: "pass" }]) => JSON.stringify({ format: 1, setup: { mode: "quick-duel", seed: 1, fighters: ["F1", "F2"], humanSeats: [0], rulesVersion: REVISION, ...setup }, decisions });
+/** A kept match as the mat writes it now: a Second Printing table, stamped. */
+const saved = (setup = {}, decisions = [{ type: "pass" }, { type: "pass" }]) => JSON.stringify({ format: 1, setup: { mode: "quick-duel", seed: 1, fighters: ["F1", "F2"], humanSeats: [0], rulesVersion: REVISION, edition: "second-printing", table: { printing: "combat-v3" }, ...setup }, decisions });
 
 test("a kept match reads back with its fighters, its name and the moves filed", () => {
   assert.deepEqual(savedMatchFrom(saved(), REVISION), { fighterId: "F1", opponentId: "F2", label: "Quick Duel", moves: 2 });
@@ -26,6 +27,18 @@ test("Home never offers a match the mat would not resume", () => {
   assert.equal(savedMatchFrom(saved({ fighters: [] }), REVISION), null);
   const handedToAuto = JSON.stringify({ ...JSON.parse(saved()), unattended: true });
   assert.equal(savedMatchFrom(handedToAuto, REVISION), null, "a match handed to Auto is finished and filed by Auto, not resumed");
+});
+
+test("Home never offers to resume a retired (First Printing) match; Play still opens the mat, which shows the notice with Remove", () => {
+  const stamped = saved({ edition: "first-printing", table: {} });
+  const unstamped = saved({ edition: undefined, table: {} });
+  for (const [name, raw] of Object.entries({ stamped, unstamped })) {
+    assert.equal(savedMatchFrom(raw, REVISION), null, `${name}: no "Your match is waiting"`);
+    assert.equal(duelSaveToResume(raw), true, `${name}: Play opens the mat on it, so the player can take it out`);
+  }
+  assert.ok(savedMatchFrom(saved(), REVISION), "a Second Printing match is still offered");
+  const mat = readFileSync(new URL("../app/quick-duel-table.tsx", import.meta.url), "utf8");
+  assert.match(mat, /if \(isRetiredSave\(saved\)\) return \{ session: null, finishedAway: false, retired: \{ kept: true \} \}/, "the mat shows a kept retired match's notice");
 });
 
 test("Play never opens the mat on a record that is not a mat save (the M11 smoke's veteran fixture crashed #play)", () => {

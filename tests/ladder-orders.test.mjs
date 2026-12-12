@@ -16,7 +16,7 @@ import { resetSaveBackends, saveStorage, setSaveBackend } from "../app/save-stor
 
 const FIGHTER = "DDB-CHR-CORE-001";
 const ALL_FLOORS = FLOORS.length;
-const TABLE = withEdition({ tempo: true, locations: false, balancedMarket: true, houseRules: [] }, "first-printing");
+const TABLE = withEdition({ tempo: true, locations: false, balancedMarket: true, houseRules: [] }, "second-printing");
 const readJson = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
 const packs = readJson("../content/packs.json");
 const economy = createEconomy(packs, readJson("../app/data/cards.json").cards);

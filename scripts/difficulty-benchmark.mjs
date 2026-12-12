@@ -1,10 +1,11 @@
-// Difficulty benchmark: pits the engine difficulty policies against each other in Quick Duel
+// Difficulty benchmark: pits the engine difficulty policies against each other in a Second Printing Quick Duel
 // and prints win rates. Every seed is played twice with the seats swapped, and fighters are
 // drawn from the seeded engine RNG, so seat order and Character matchups cancel out.
 //   node scripts/difficulty-benchmark.mjs [games=300] [--seed=1]
 // Expected ordering: master > certified > student.
-import { loadGameData } from "../engine/rules-loader.mjs";
-import { Game, Rng } from "../engine/core.mjs";
+import { loadSecondPrintingGameData } from "../engine/rules-loader.mjs";
+import { Rng } from "../engine/core.mjs";
+import { SecondPrintingGame } from "../engine/second-printing-game.mjs";
 import { DIFFICULTIES, difficultyPolicy } from "../engine/difficulty.mjs";
 
 const positional = process.argv.slice(2).filter((arg) => !arg.startsWith("--"));
@@ -36,7 +37,7 @@ function playMatchup(data, [left, right], count) {
     const seats = index % 2 === 0 ? [left, right] : [right, left];
     const fighters = fightersFor(data, seed);
     try {
-      const game = new Game(data, { seed, characters: fighters });
+      const game = new SecondPrintingGame(data, { seed, characters: fighters });
       const result = game.run({ policy: seatedPolicy(seats.map((level) => policies[level])) });
       if (result.invariantFailures.length) tally.failures += 1;
       tally.games += 1; tally.rounds += result.rounds;
@@ -52,7 +53,7 @@ function playMatchup(data, [left, right], count) {
 
 const percent = (part, whole) => `${((100 * part) / Math.max(1, whole)).toFixed(1)}%`;
 
-const data = await loadGameData();
+const data = await loadSecondPrintingGameData();
 const matchups = [["certified", "student"], ["master", "certified"], ["master", "student"]];
 console.log(`Quick Duel difficulty benchmark: ${games} games per matchup (seeds ${seedStart}..${seedStart + Math.ceil(games / 2) - 1}, seats swapped).`);
 let ordered = true;

@@ -15,7 +15,7 @@ import ladderEvents from "../content/ladder-events.json" with { type: "json" };
 import { FIELD_TEST_KEY } from "./field-test-status.ts";
 import type { ForgeFiveHand, ForgeSpec } from "./forge-five.ts";
 import { opponentSeat } from "./spare-uniform.ts";
-import { FIGHTERS, afterBout, canAfford as kitCanAfford, cardNameIn, dealCardOffers, dealFinds, equipmentFor, grantReroll as kitGrantReroll, marketFor, offerRng, pickWeighted, rerollsAt, rerollsLeft as kitRerollsLeft, seatPosition, shreddable as kitShreddable, spendReroll, stepRng, stepUp, takeOfferInto, type Boon, type Offer } from "./run-kit.ts";
+import { FIGHTERS, RUN_EQUIPMENT, RUN_MARKET, afterBout, canAfford as kitCanAfford, cardName, dealCardOffers, dealFinds, grantReroll as kitGrantReroll, offerRng, pickWeighted, rerollsAt, rerollsLeft as kitRerollsLeft, seatPosition, secondPrintingKit, shreddable as kitShreddable, spendReroll, stepRng, stepUp, takeOfferInto, type Boon, type Offer } from "./run-kit.ts";
 import { saveStorage } from "./save-store.ts";
 import type { OrderLogEntry, StandingOrders } from "./ladder-orders.ts";
 import { applyRunEffects, cashCost, dealRunEffects, describeEffects as describeRunEffects, describeTwist, mergeTwists, settleGamble as settleRunGamble, takeEdge } from "../engine/run/effects.mjs";
@@ -90,7 +90,8 @@ export type FieldRun = {
   bouts: BoutRecord[]; picks: string[]; status: "active" | "won" | "lost";
   /** The Story Mode World Changes set when the run began (engine/world-flags.mjs): gated event stops may be dealt. */
   worldFlags?: string[];
-  /** The printing the run is dealt in, recorded when it starts (absent on older runs: the First Printing). */
+  /** The printing recorded when the run started (cut-over M5). Still read from older saves, never used: every run
+   * deals the Second Printing now (cut-over M12), a First Printing run included. */
   edition?: Edition;
   /** Spare Uniforms left: a knockout spends one and retries the bout at half HP, the opponent still hurt (content/field-test.json). */
   spares?: number;
@@ -146,11 +147,6 @@ export type FieldRun = {
   stall?: { stop: number; shop: number; offers: { label: string; price: number; effects: RunEffect[] }[]; sold: number[] };
 };
 
-// A run is dealt in the printing recorded when it started (content/edition-policy.json "field-test", rule "main"); a run
-// saved before runs recorded one is a First Printing run and finishes on the First Printing.
-export const runEdition = (run: Pick<FieldRun, "edition">): Edition => run.edition ?? "first-printing";
-/** Card names from the run's own printing (stories, reels, notices). */
-export const runCardName = (run: Pick<FieldRun, "edition">) => (catalogId: string) => cardNameIn(catalogId, runEdition(run));
 export const BOONS = config.boons as Boon[];
 export const FLOORS = config.floors as Floor[];
 export const INFIRMARY_HEAL = config.infirmaryHeal;
@@ -213,12 +209,12 @@ export function careerFacts(best: Pick<FieldBest, "eventsSeen" | "runsFinished">
  * that join this run's Markets (app/forge-five.ts), or null; the run keeps its own copy. `career`: careerFacts(best),
  * for unseen-first dealing (optional: without it every event deals at its plain weight).
  */
-export function newRun(fighterId: string, seed: number, now = new Date().toISOString(), bonusHp = 0, forge: ForgeFiveHand | null = null, worldFlags: string[] = [], edition: Edition = "first-printing", career: CareerFacts | null = null): FieldRun {
+export function newRun(fighterId: string, seed: number, now = new Date().toISOString(), bonusHp = 0, forge: ForgeFiveHand | null = null, worldFlags: string[] = [], career: CareerFacts | null = null): FieldRun {
   const hp = config.startingHp + Math.max(0, bonusHp);
   const specs = forge?.on ? structuredClone(forge.specs) : [];
   const notice = todaysNotice(new Date(now));
   return {
-    version: 1, id: `field-${seed}`, seed, fighterId, startedAt: now, stop: 0, hp, maxHp: hp, references: Math.max(0, bonusHp), rerolls: config.rerollsPerRun, rerolled: {}, plan: config.plan, eventsSeen: [], added: [], removed: [], focus: 0, equipment: [], bouts: [], picks: [], status: "active", spares: config.spareUniforms ?? 0, forge: specs.length ? { specs } : null, ...(worldFlags.length ? { worldFlags: [...worldFlags] } : {}), edition,
+    version: 1, id: `field-${seed}`, seed, fighterId, startedAt: now, stop: 0, hp, maxHp: hp, references: Math.max(0, bonusHp), rerolls: config.rerollsPerRun, rerolled: {}, plan: config.plan, eventsSeen: [], added: [], removed: [], focus: 0, equipment: [], bouts: [], picks: [], status: "active", spares: config.spareUniforms ?? 0, forge: specs.length ? { specs } : null, ...(worldFlags.length ? { worldFlags: [...worldFlags] } : {}), edition: "second-printing",
     cash: PETTY_CASH.start ?? 0, flags: [], edges: {}, lanes: {}, layouts: layoutsFor(seed), startMaxHp: hp,
     ...(notice.id ? { buildingNotice: notice } : {}),
     fresh: [...(career?.fresh ?? [])], runsFinished: career?.runsFinished ?? 0,
@@ -265,10 +261,10 @@ export function offersFor(run: FieldRun): Offer[] {
   if (!stop || !dealsOffers(stop.kind)) return [];
   const times = rerollsAt(run, run.stop);
   const rng = offerRng(run.seed, stop.step, times, 2);
-  if (stop.kind === "supply" || stop.kind === "vending") return dealCardOffers(rng, config.offers, { edition: runEdition(run), vendingCost: stop.kind === "vending" ? config.vendingHpCost : undefined });
+  if (stop.kind === "supply" || stop.kind === "vending") return dealCardOffers(rng, config.offers, { vendingCost: stop.kind === "vending" ? config.vendingHpCost : undefined });
   // After a reroll, the finds with fixed text that were just shown stay out; finds that deal a card deal a new one.
   const shown = times ? offersFor({ ...run, rerolled: { ...run.rerolled, [run.stop]: times - 1 } }).filter((offer) => !offer.catalogId).map((offer) => offer.boon) : [];
-  return dealFinds(run, rng, BOONS, config.offers, new Set(shown), runEdition(run));
+  return dealFinds(run, rng, BOONS, config.offers, new Set(shown));
 }
 
 /** Rerolls this run can still spend. */
@@ -327,15 +323,17 @@ export function passStop(run: FieldRun): FieldRun {
 
 // ---------- Effects on the run (engine/run/effects.mjs) ----------
 
-/** The pools a run's effects deal cards from: its printing's Market and Equipment, and its starter cards left. */
+const MARKET_IDS = RUN_MARKET.map((card) => card.catalogId);
+const EQUIPMENT_IDS = RUN_EQUIPMENT.map((card) => card.catalogId);
+/** The pools a run's effects deal cards from: the Market and Equipment, and its starter cards left. */
 const poolsFor = (run: FieldRun) => ({
-  market: marketFor(runEdition(run)).map((card) => card.catalogId),
-  equipment: equipmentFor(runEdition(run)).map((card) => card.catalogId),
+  market: MARKET_IDS,
+  equipment: EQUIPMENT_IDS,
   starter: kitShreddable(run),
 });
 const dealFor = (run: FieldRun, effects: RunEffect[] | undefined, rng: ReturnType<typeof stepRng>): RunEffect[] => dealRunEffects(run, effects ?? [], rng, poolsFor(run));
-/** Dealt effects in words, naming cards from the run's printing. */
-export const effectWords = (run: FieldRun, effects: RunEffect[] | undefined) => describeRunEffects(effects ?? [], runCardName(run)) as string;
+/** Dealt effects in words. */
+export const effectWords = (effects: RunEffect[] | undefined) => describeRunEffects(effects ?? [], cardName) as string;
 /** A plain (settled) effect list filed into the run. */
 const applyPlain = (run: FieldRun, effects: RunEffect[]): FieldRun => applyRunEffects(run, effects) as FieldRun;
 /** Every outcome of a dealt effect list, with its chance: one for plain effects, a win and a loss for a gamble. */
@@ -349,15 +347,15 @@ export function outcomesOf(run: FieldRun, effects: RunEffect[]): { chance: numbe
 function settleInto(run: FieldRun, effects: RunEffect[], salt: number): { run: FieldRun; outcome: string } {
   const gamble = effects.find((effect) => effect.kind === "gamble");
   const lucky = gamble ? rngFor(run, salt).next() < (gamble.chance ?? 0) : false;
-  const settled = settleRunGamble(effects, lucky, runCardName(run)) as { effects: RunEffect[]; outcome: string };
-  return { run: applyPlain(run, settled.effects), outcome: gamble ? settled.outcome : effectWords(run, effects) };
+  const settled = settleRunGamble(effects, lucky, cardName) as { effects: RunEffect[]; outcome: string };
+  return { run: applyPlain(run, settled.effects), outcome: gamble ? settled.outcome : effectWords(effects) };
 }
 const sentence = (text: string) => (text.endsWith(".") ? text : `${text}.`);
 
 // ---------- Bouts ----------
 
 /** What an elite drops when beaten: a Locker Key for a piece of Equipment, the same for the same run and stop. */
-export const eliteReward = (run: FieldRun) => rngFor(run, 6).pick(equipmentFor(runEdition(run)))!.catalogId;
+export const eliteReward = (run: FieldRun) => rngFor(run, 6).pick(RUN_EQUIPMENT)!.catalogId;
 
 /** The elite twist or boss Case at a stop (a grudge match on a twist route carries an elite twist too), or null. */
 function namedTwistAt(run: FieldRun, stop: Stop | null | undefined): (NamedTwist & { kind: "twist" | "case" }) | null {
@@ -382,10 +380,10 @@ export function twistFor(run: FieldRun, stopIndex: number): { name: string; text
 function eliteKeysAt(run: FieldRun, stop: Stop | null | undefined): string[] {
   const named = namedTwistAt(run, stop);
   if (stop?.kind !== "elite" || named?.noReward) return [];
-  return [eliteReward(run), ...Array.from({ length: named?.rewardOffers ?? 0 }, () => rngFor(run, 18).pick(equipmentFor(runEdition(run)))!.catalogId)];
+  return [eliteReward(run), ...Array.from({ length: named?.rewardOffers ?? 0 }, () => rngFor(run, 18).pick(RUN_EQUIPMENT)!.catalogId)];
 }
-/** What the elite at a stop drops, as card names in the run's printing (empty: no Locker Key). */
-export const eliteDrops = (run: FieldRun, stopIndex: number): string[] => eliteKeysAt(run, stopsFor(run)[stopIndex]).map((key) => cardNameIn(key, runEdition(run)));
+/** What the elite at a stop drops, as card names (empty: no Locker Key). */
+export const eliteDrops = (run: FieldRun, stopIndex: number): string[] => eliteKeysAt(run, stopsFor(run)[stopIndex]).map(cardName);
 
 // ---------- Grudge matches ----------
 
@@ -406,7 +404,7 @@ function rivalOpponent(run: FieldRun): string {
   return opponentAt(run, stop);
 }
 const stakesFor = (run: FieldRun, variant: RivalVariant) =>
-  `No Merit: off the clock. Win: ${effectWords(run, dealFor(run, variant.win, rngFor(run, 17)))}, plus ${PETTY_CASH.perWin.rival ?? 0} Petty Cash. Lose: you limp on at ${Math.round(RIVAL.lossHpShare * 100)}% of Max HP, not out of the run.`;
+  `No Merit: off the clock. Win: ${effectWords(dealFor(run, variant.win, rngFor(run, 17)))}, plus ${PETTY_CASH.perWin.rival ?? 0} Petty Cash. Lose: you limp on at ${Math.round(RIVAL.lossHpShare * 100)}% of Max HP, not out of the run.`;
 /** The grudge match at this stop: its variant's words, the rival and the stakes. Null elsewhere. */
 export function rivalFor(run: FieldRun): { title: string; text: string; opponentId: string; stakes: string } | null {
   const stop = currentStop(run);
@@ -446,8 +444,7 @@ export function boutSetup(run: FieldRun) {
   // An elite plays one difficulty above its floor unless its twist says otherwise; a grudge match by its variant.
   const step = elite ? named?.difficultyStep ?? 1 : rival ? variant?.difficultyStep ?? 1 : 0;
   const equipmentRng = rngFor(run, 20 + tries.length);
-  const lockers = equipmentFor(runEdition(run));
-  const [you, them] = applyTwist([seatPosition(run), { maxHp: baseHp, hp: baseHp }], boutTwist(run, stop), { dealEquipment: () => equipmentRng.pick(lockers)!.catalogId }) as [ReturnType<typeof seatPosition>, { maxHp: number; hp: number; focus?: number; equipment?: string[] }];
+  const [you, them] = applyTwist([seatPosition(secondPrintingKit(run)), { maxHp: baseHp, hp: baseHp }], boutTwist(run, stop), { dealEquipment: () => equipmentRng.pick(RUN_EQUIPMENT)!.catalogId }) as [ReturnType<typeof seatPosition>, { maxHp: number; hp: number; focus?: number; equipment?: string[] }];
   return {
     fighterId: run.fighterId,
     opponentId: opponentFor(run),
@@ -466,11 +463,11 @@ function spoils(run: FieldRun, stop: Stop): { run: FieldRun; words: string[] } {
   const variant = stop.kind === "rival" ? rivalVariant(run, stop) : null;
   const dealt = [...dealFor(run, variant?.win, rng), ...dealFor(run, named?.prize, rng), { kind: "cash", amount: PETTY_CASH.perWin[stop.kind] ?? 0 }];
   let next = applyPlain(run, settleRunGamble(dealt, false).effects);
-  const words = [effectWords(run, dealt)].filter((text) => text !== "Nothing happens");
+  const words = [effectWords(dealt)].filter((text) => text !== "Nothing happens");
   const keys = eliteKeysAt(run, stop);
   if (keys.length) {
     next = { ...next, equipment: [...next.equipment, ...keys] };
-    words.unshift(...keys.map((key) => `Locker Key: ${cardNameIn(key, runEdition(run))}. You start every bout with it equipped`));
+    words.unshift(...keys.map((key) => `Locker Key: ${cardName(key)}. You start every bout with it equipped`));
   }
   return { run: next, words };
 }
@@ -529,7 +526,7 @@ function choicesOf(run: FieldRun, options: EventOption[], salt: number): Inciden
   const rng = rngFor(run, salt);
   return options.map((option) => {
     const effects = dealFor(run, option.effects, rng);
-    const words = effectWords(run, effects);
+    const words = effectWords(effects);
     const summary = option.then ? (effects.length ? `${words} · There is more to it` : "There is more to it") : words;
     return { label: option.label, summary, effects, ...(option.then ? { then: true as const } : {}), ...(cashCost(effects) > pettyCash(run) ? { disabled: true as const } : {}) };
   });
@@ -635,7 +632,7 @@ export function shopFor(run: FieldRun): { name: string; keeper: string; text: st
   if (!stall) return null;
   const shop = SHOPS[stall.shop];
   const cash = pettyCash(run);
-  return { name: shop.name, keeper: shop.keeper, text: shop.text, cash, offers: stall.offers.map((offer, index) => { const sold = stall.sold.includes(index); return { label: offer.label, text: effectWords(run, offer.effects), price: offer.price, sold, affordable: !sold && offer.price <= cash }; }) };
+  return { name: shop.name, keeper: shop.keeper, text: shop.text, cash, offers: stall.offers.map((offer, index) => { const sold = stall.sold.includes(index); return { label: offer.label, text: effectWords(offer.effects), price: offer.price, sold, affordable: !sold && offer.price <= cash }; }) };
 }
 /** The run as if an offer at this merchant were bought (no checks): for valuing it. */
 export function afterBuying(run: FieldRun, index: number): FieldRun | null {
@@ -648,7 +645,7 @@ export function buyOffer(run: FieldRun, index: number): FieldRun {
   const offer = stall?.offers[index];
   if (!stall || !offer || stall.sold.includes(index) || offer.price > pettyCash(run)) return run;
   const bought = applyPlain({ ...run, cash: pettyCash(run) - offer.price }, settleRunGamble(offer.effects, false).effects);
-  return { ...bought, stall: { ...stall, sold: [...stall.sold, index] }, notice: { at: run.stop, title: `Bought: ${offer.label}`, text: sentence(effectWords(run, offer.effects)) } };
+  return { ...bought, stall: { ...stall, sold: [...stall.sold, index] }, notice: { at: run.stop, title: `Bought: ${offer.label}`, text: sentence(effectWords(offer.effects)) } };
 }
 /** Leave the merchant and move on. */
 export function leaveShop(run: FieldRun): FieldRun {
@@ -662,7 +659,7 @@ const infirmaryChoices = (run: FieldRun) => { const rng = rngFor(run, 16); retur
 export function infirmaryFor(run: FieldRun): { title: string; text: string; choices: { label: string; summary: string; effects: RunEffect[] }[] } | null {
   const stop = currentStop(run);
   if (run.status !== "active" || stop?.kind !== "infirmary") return null;
-  return { title: STOP_KINDS.infirmary?.label ?? "Infirmary", text: "The nurse allows one thing before you go back out.", choices: infirmaryChoices(run).map((choice) => ({ ...choice, summary: effectWords(run, choice.effects) })) };
+  return { title: STOP_KINDS.infirmary?.label ?? "Infirmary", text: "The nurse allows one thing before you go back out.", choices: infirmaryChoices(run).map((choice) => ({ ...choice, summary: effectWords(choice.effects) })) };
 }
 /** Make the Infirmary's choice and move on. */
 export function chooseInfirmary(run: FieldRun, index: number): FieldRun {
@@ -702,7 +699,9 @@ export function readFieldTest(): Saved {
   try {
     const saved = JSON.parse(saveStorage.getItem(KEY) ?? "null");
     // A run still in progress on an older floor plan cannot continue: its stops no longer line up.
-    const current = saved?.run?.version === 1 && (saved.run.status !== "active" || saved.run.plan === config.plan) ? saved.run : null;
+    const kept = saved?.run?.version === 1 && (saved.run.status !== "active" || saved.run.plan === config.plan) ? saved.run as FieldRun : null;
+    // A run started on the First Printing continues on the Second: its kit keeps the cards the Second Printing deals.
+    const current = kept && secondPrintingKit(kept);
     if (saved && typeof saved === "object") return { run: current, best: { ...emptyBest(), ...saved.best, byFighter: grandfathered({ ...(saved.best?.byFighter ?? {}) }) } };
   } catch { /* unreadable: start clean */ }
   return { run: null, best: emptyBest() };

@@ -74,7 +74,6 @@ test("the ceremony routes every card tap through the reveal model and opens the 
   const dossier = read("pack-card-dossier.tsx");
   assert.match(dossier, /import \{ CardInspector \} from "\.\/card-inspector";/, "the same inspector as the Card Library and the hand");
   assert.match(dossier, /finish=\{target\.foil \? "foil" : "plain"\}/, "a Second Printing card shows the finish it was pulled in");
-  assert.match(dossier, /stageOverlay=\{target\.foil \? <><span className="foil-sheen[^>]*\/><span className="foil-badge/, "a First Printing foil pull shows the sheen and a Foil badge");
   assert.match(read("care-package-parts.tsx"), /cardKeyOf=\{\(entry\) => \{[^}]*collectionKey\(/);
 });
 

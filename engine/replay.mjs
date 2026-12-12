@@ -1,4 +1,4 @@
-import { createModeGame } from "./game-factory.mjs";
+import { createSecondPrintingModeGame } from "./game-factory.mjs";
 
 /**
  * A replay policy feeds the exact action/choice decisions recorded by Game.run
@@ -33,12 +33,16 @@ const comparable = (result) => ({
   state: result.state,
 });
 
+/**
+ * Replay a Second Printing result (`data` from createSecondPrintingData) through the same engine: its seed, its seats'
+ * strategies and its setup, fed its own recorded decisions.
+ */
 export function replayGame(data, original, { maxSteps = 100000 } = {}) {
   const strategies = (original.players ?? []).map((player) => player.strategy ?? "balanced");
   // Results carry their setup (mode, seats, rosters, teams, table options) so the replay matches.
   // Quick Duel omits it when every table option is at its default.
   const setup = original.setup ?? {};
-  const game = createModeGame(data, { seed: original.seed, strategies, mode: setup.mode ?? null, players: setup.players ?? null, rosters: setup.rosters ?? [], teams: setup.teams ?? null, bossProfiles: setup.bossProfiles ?? null, ...(setup.stagePlan ? { stagePlan: setup.stagePlan } : {}), ...(setup.encounters ? { encounters: setup.encounters } : {}), table: setup.table ?? {} });
+  const game = createSecondPrintingModeGame(data, { seed: original.seed, strategies, mode: setup.mode ?? undefined, players: setup.players ?? null, rosters: setup.rosters ?? [], teams: setup.teams ?? null, bossProfiles: setup.bossProfiles ?? null, ...(setup.stagePlan ? { stagePlan: setup.stagePlan } : {}), ...(setup.encounters ? { encounters: setup.encounters } : {}), table: setup.table ?? {} });
   return game.run({ policy: replayPolicy(original.decisions ?? []), maxSteps });
 }
 
