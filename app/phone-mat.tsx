@@ -166,8 +166,9 @@ function PhoneHud({ game, seat, side, name, kicker, still, onLoadout, onCombos }
   const { trail, healed, hurt } = useHpTrail(percent);
   const portrait = fighterIllustrationUrl(fighter) ?? artistUrl(fighter) ?? cardPlaceholderUrl;
   const who = side === "player" ? "You" : seat.isBoss ? "Boss" : "Opponent";
-  const title = seat.isBoss ? bossTitle(game) : fighter.name;
-  const seatLabel = name === title ? kicker : name;
+  // A Boss's strip names the Boss; the stage ("Rival · stage 1 of 3") is its small line (mobile audit modes-13).
+  const title = fighter.name;
+  const seatLabel = seat.isBoss ? bossTitle(game) : name === title ? kicker : name;
   return <section data-tour={side === "player" ? "hud-self" : "hud-opponent"} className={`pm-hud pm-hud--${side} hp-tier-${healthTier(seat.hp, seat.maxHp)}${seat.isBoss ? " is-boss" : ""}`} aria-label={`${who}: ${fighter.name}, ${hpValueText(seat.hp, seat.maxHp)}, ${seat.focus} Focus, ${belt.name} Belt`}>
     <button type="button" className={`pm-hud-portrait${hurt ? " is-hurt" : ""}`} key={hurt} onClick={onLoadout} aria-haspopup="dialog" aria-label={`${fighter.name}: loadout${game.comboRules ? ", Combos known" : ""} and every stat source`}>
       <img src={portrait} alt="" decoding="async" {...facingProps(portrait)} />

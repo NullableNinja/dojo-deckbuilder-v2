@@ -7,7 +7,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from
 import { createPortal } from "react-dom";
 import type { StepView, TourView } from "./tour-runner.ts";
 import { focusableIn, inertAround, markLit, topModalDialog, withoutTourInert } from "./page-inert.ts";
-import { holePath, padBox, placeNote, RING_PAD, targetSelector, type Box, type NotePlace, type Size } from "./spotlight-geometry.ts";
+import { clampBox, holePath, padBox, placeNote, RING_PAD, targetSelector, type Box, type NotePlace, type Size } from "./spotlight-geometry.ts";
 import "./spotlight.css";
 import { useShellHold } from "../shell-busy-hooks";
 
@@ -201,7 +201,7 @@ function SpotlightStep({ step, outro, title, guide, still, onNext, onPause, onSk
       const current = latest.current.step;
       const found = current ? findTargets(current) : [];
       lit.current = found.map((entry) => entry.element);
-      const boxes = found.map(({ element }) => { const box = element.getBoundingClientRect(); return padBox({ left: box.left - origin.left, top: box.top - origin.top, width: box.width, height: box.height }, RING_PAD); });
+      const boxes = found.map(({ element }) => { const box = element.getBoundingClientRect(); return clampBox(padBox({ left: box.left - origin.left, top: box.top - origin.top, width: box.width, height: box.height }, RING_PAD), { width: origin.width, height: origin.height }); });
       const size = note.getBoundingClientRect();
       // The note's full size is read only while it is shown whole: not folded to a strip, not narrowed beside a target.
       const fullWidth = Math.min(440, origin.width - 32);

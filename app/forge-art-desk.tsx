@@ -82,7 +82,7 @@ export function ForgeArtDesk({ design, onScene, onField, onUpload, selected, onS
       {/* Tucked away by default: props are an extra, so the shelf of pictures does not take over the editor. */}
       <details className="forge-wide forge-prop-shelf">
         <summary className="forge-group-title">Add a prop <small>{PROPS.length} office props</small></summary>
-        <ul className="forge-props" aria-label="Add a prop">{PROPS.map((prop) => <li key={prop.id}><button type="button" onClick={() => addLayer("prop", prop.id)} disabled={full} aria-label={`Add ${prop.name}`} title={prop.name}><img src={prop.url} alt="" loading="lazy" /></button></li>)}</ul>
+        <ul className="forge-props" aria-label="Add a prop">{PROPS.map((prop) => <li key={prop.id}><button type="button" onClick={() => addLayer("prop", prop.id)} disabled={full} aria-label={`Add ${prop.name}`} ><img src={prop.url} alt="" loading="lazy" /><small aria-hidden="true">{prop.name}</small></button></li>)}</ul>
       </details>
     </fieldset>
     <fieldset>

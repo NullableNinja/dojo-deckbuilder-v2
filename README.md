@@ -64,7 +64,7 @@ Quick Duel presentation is intentionally consolidated into `app/globals.css`, `a
 
 ## Adding fighters and artwork
 
-See [Fighter assets](app/assets/fighters/README.md). Put portraits and sprite sets together in `app/assets/fighters/<fighter-slug>/`, edit canonical card JSON in `content/`, and regenerate application data. The engineering playground (`playground/`, built as its own page) is the place to exercise draft status effects and sprites; the standalone Test Arena has been retired. Profile avatar art and printed card images are separate assets with different uses.
+See [Fighter assets](app/assets/fighters/README.md). Put portraits and sprite sets together in `app/assets/fighters/<fighter-slug>/`, edit canonical card JSON in `content/`, and regenerate application data. The Training Mat (`playground/`) and the standalone Test Arena have been retired. Profile avatar art and printed card images are separate assets with different uses.
 
 ## Deployment
 

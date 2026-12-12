@@ -52,9 +52,6 @@ next-env.d.ts
 # agent worktrees
 /.claude/worktrees/
 
-# Verified local migration backup; keep its large history bundle out of Git.
-/review/migration-2026-12-02/*.bundle
-
 # Python bytecode from the card art scripts
 __pycache__/
 .story-audit/

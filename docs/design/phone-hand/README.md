@@ -13,9 +13,7 @@ Three hand layouts on the real phone mat with real Second Printing cards. **Buil
 
 ## Sheets
 
-- `compare-390-light.webp`, `compare-390-dark.webp`: today and the three layouts, 5 and 8 cards, at 390.
-- `sheet-wide.webp`, `sheet-spotlight.webp`, `sheet-rail.webp`: each layout at 360, 390 and 430, 5 and 8 cards, light and dark.
-- `picked-390.webp`: each layout with a card picked (the standing card), light and dark.
+- The comparison sheets (`compare-390-*.webp`, `sheet-*.webp`, `picked-390.webp`, `built-spotlight.webp`) were removed from main in the Dec 12 repo cleanup; they stay in git history and on the `phone-hand` branch history.
 - `shots/`: every screenshot on its own (`<layout>-<cards>-<width>-<theme>.webp`; `-sel` = a card picked). Kept on the `phone-hand` branch only, not on main (decision 292).
 
 ## Checked
@@ -32,4 +30,4 @@ Three hand layouts on the real phone mat with real Second Printing cards. **Buil
 - The card that stands up by default is the one picked, else the one Auto is about to play, else the first playable card, else the first that is not Junk.
 - Still open: a name strip on the cards behind, so an 8-card hand reads at a glance.
 
-The layout maths is in `app/hand-layouts.ts` (tested in `tests/hand-layouts.test.mjs`). The gallery shots were taken before the build: today's spotlight is in `built-spotlight.webp` (360, 390 and 430, 5 and 8 cards, light and dark).
+The layout maths is in `app/hand-layouts.ts` (tested in `tests/hand-layouts.test.mjs`).

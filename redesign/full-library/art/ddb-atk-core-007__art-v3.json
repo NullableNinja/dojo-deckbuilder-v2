@@ -1,9 +1,0 @@
-{
-  "catalogId": "DDB-ATK-CORE-007",
-  "prompt": "Edit this approved original illustration with ONE localized addition. Preserve the existing image faithfully: Bob's EXACT adult head/body proportions, facial identity, white-and-iris eyes, closed confident expression, wavy chestnut hair, brick-red gi, ivory belt, navy trousers, angular paper folds, hand/foot placement, dynamic kick pose, office chair, paper dummy, dummy base, camera/composition, palette, paper/felt materials, lighting and shadows. Preserve the transparent background and canvas aspect ratio. Add a small tipped completely blank ivory paper cup next to the dummy's base and a small flat pale-blue layered-paper puddle touching the underside of that base, to show Wet Floor. Keep the cup/puddle discreet and separate from the kick silhouette. Do not redraw, reinterpret, simplify or restyle the characters. Do not enlarge heads or eyes. Do not introduce chibi proportions, oval dot eyes for Bob, an open smiling mouth, rounded toy styling, a large felt display mat, environment, words, UI or card border. The original should remain visibly the same artwork with only this small cup-and-spill addition.",
-  "file": "ddb-atk-core-007__art-v3.png",
-  "generator": "included image_gen edit",
-  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-f471b417-17e8-4671-8c9b-fcf8e288618c.png",
-  "reference": "redesign/attacks/art/007-art-v1.png",
-  "inspection": "Compared directly to approved original: adult proportions, white-and-iris eyes, closed expression, angular folded gi and kick/chair/dummy composition preserved. Only small blank cup and pale-blue spill added; no decorative display mat. Replaces rejected chibi-style v2 proposal."
-}

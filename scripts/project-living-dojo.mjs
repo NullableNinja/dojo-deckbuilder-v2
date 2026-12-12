@@ -1,4 +1,4 @@
-// LD-01: projects the Living Dojo narrative package (redesign/reference-inputs/2026-12-05/personnel-v7/roster.json, the
+// LD-01: projects the Living Dojo narrative package (content/living-dojo/source/personnel-v7/roster.json, the
 // single narrative source) into the small files the site loads: an index for the Personnel cabinet, one dossier
 // per fighter (loaded only when its file is opened), and the investigation archive. It keeps IDs stable, drops
 // production-only fields (art prompts, coverage, evidence paths), filters junior pair material to junior-safe
@@ -9,7 +9,7 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { loadStoryCampaigns, loadStorySpeakers, storyCampaignProblems } from "./story-campaigns.mjs";
 
-const source = process.argv[2] ?? "redesign/reference-inputs/2026-12-05/personnel-v7";
+const source = process.argv[2] ?? "content/living-dojo/source/personnel-v7";
 const out = "app/data/living-dojo";
 const rosterText = readFileSync(join(source, "roster.json"), "utf8");
 const roster = JSON.parse(rosterText);

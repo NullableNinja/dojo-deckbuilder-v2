@@ -28,7 +28,7 @@
 
 /* Desktop score bar: the Free-for-All targets as chips under the Target's HP. */
 .hud-targets { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; margin-top: 6px; }
-.hud-target { position: relative; display: inline-flex; align-items: center; gap: 4px; min-width: 44px; min-height: 36px; padding: 2px 8px 5px 2px; overflow: hidden; color: #fffaf0; background: color-mix(in srgb, #000 22%, transparent); border: 2px solid color-mix(in srgb, #fffaf0 30%, transparent); border-radius: 999px; font: 800 12px/1 var(--pf-mono); cursor: pointer; }
+.hud-target { position: relative; display: inline-flex; align-items: center; gap: 4px; min-width: 44px; min-height: 44px; /* mobile audit modes-14 */ padding: 2px 8px 5px 2px; overflow: hidden; color: #fffaf0; background: color-mix(in srgb, #000 22%, transparent); border: 2px solid color-mix(in srgb, #fffaf0 30%, transparent); border-radius: 999px; font: 800 12px/1 var(--pf-mono); cursor: pointer; }
 .hud-target img { width: 28px; height: 28px; object-fit: cover; object-position: top; background: var(--pf-surface-dim); border-radius: 50%; }
 .hud-target i { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--pf-health-high); }
 .hud-target.is-target { border-color: var(--pf-action); box-shadow: 0 0 0 2px color-mix(in srgb, var(--pf-action) 40%, transparent); }

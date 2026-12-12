@@ -268,6 +268,7 @@ set only, Second Printing series open at their original's level and pay its figh
 cards were reprinted" note lists the renamed cards a player owns (`content/editions/second-printing/reprints.json`). The
 Job Board still deals the First Printing (it moves at M12). The balance pass is still to do.
 
+**Done (Dec 12): Gold Star refinements are ported, see `docs/gold-stars-sp.md`.** The notes below are the plan as it was.
 **Gold Star card refinements are paused (M11).** The Workshop sells no new refinement and an improved card sits out of
 matches, because `app/workshop-table.ts` carries refinements only to First Printing tables
 (`REFINEMENTS_REACH_MATCHES` is false). What porting them to the Second Printing needs:

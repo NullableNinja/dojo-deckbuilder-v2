@@ -312,7 +312,7 @@ test("seeded Monte Carlo runs the transition API and replays exactly", () => {
 });
 
 test("delivered analysis records actual exports and 100000 seeded item lifetimes per quality, with no match balance claim", async () => {
-  const analysis = JSON.parse(await readFile(new URL("../redesign/combat-v3/durability-analysis.json", import.meta.url), "utf8"));
+  const analysis = JSON.parse(await readFile(new URL("./fixtures/second-printing-durability-analysis.json", import.meta.url), "utf8"));
   assert.equal(analysis.scope.fullMatchSimulation, false);
   assert.equal(analysis.scope.balanceClaim, false);
   assert.deepEqual(analysis.rules, DURABILITY_RULES);

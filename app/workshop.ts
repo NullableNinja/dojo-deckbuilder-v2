@@ -11,9 +11,11 @@
 // What a Gold Star buys is data (content/fighter-upgrades.json): a Field Commendation for one fighter (one option, changed
 // for free between matches) or a refinement of one Market card the player owns (+1 Attack Power or +1 Guard on their
 // copies, for good). Who may take which option is read from the fighter's printed data (whether it has a Belt-gated
-// ability), never from its ID or name.
+// ability), never from its ID or name. Refinements are Second Printing cards (docs/gold-stars-sp.md): the cards a match
+// deals now, read from app/data/refinable-cards.json and owned under their collection key ("SP:" + catalog ID).
 import upgradesJson from "../content/fighter-upgrades.json" with { type: "json" };
 import cardsJson from "./data/cards.json" with { type: "json" };
+import refinableJson from "./data/refinable-cards.json" with { type: "json" };
 import cardEffectsJson from "./data/card-effects.json" with { type: "json" };
 import definitionJson from "./data/game-definition.json" with { type: "json" };
 import { economy, type CareerState } from "./career.ts";
@@ -29,7 +31,7 @@ export type UpgradeRules = {
   material: { id: string; name: string; plural: string; summary: string };
   sizeLimit: { winRatePoints: number; probe: string };
   fighterCommendation: { name: string; price: number; options: CommendationOption[] };
-  cardRefinement: { name: string; price: number; perCard: number; maxPerMatch: number; eligible: { decks: string; subtypes: string[] }; options: RefinementOption[]; openingRow: boolean };
+  cardRefinement: { name: string; price: number; perCard: number; maxPerMatch: number; printing: string; eligible: { decks: string; subtypes: string[] }; options: RefinementOption[]; openingRow: boolean };
   sources: { kind: string; note: string }[];
   measured: {
     method: string;
@@ -43,6 +45,8 @@ export const STAMP_REWARD = UPGRADE_RULES.material.id;
 
 type PrintedCard = { catalogId: string; name: string; cardType: string; subtype?: string; deck: string; fpCost?: number | string; zone?: string; stats?: Record<string, string>; rulesText?: string | null };
 const CARDS = (cardsJson as unknown as { cards: PrintedCard[] }).cards;
+/** The Second Printing's dealt Market cards of a refinable subtype (scripts/build-refinable-cards.mjs). */
+const REFINABLE = refinableJson as unknown as { edition: string; keyPrefix: string; cards: PrintedCard[] };
 const EFFECTS = (cardEffectsJson as unknown as { cards: Record<string, { effects?: { resolver?: string }[] }> }).cards;
 const DEFINITION = definitionJson as unknown as { economy: { market: { decks: string[] } }; progression: { greenAbility?: { resolverNamespace: string } } };
 
@@ -55,9 +59,17 @@ export type Refinement = { catalogId: string; option: string; at: string };
  * `commendations`: the option each opened fighter carries, by catalog ID. `upgradesOn`: the Play setup's "My
  * upgrades" switch (off: a printed-stat match).
  */
-export type Workshop = { v: 1; grants: StampGrant[]; spends: StampSpend[]; commendations: Record<string, string>; refinements: Refinement[]; upgradesOn: boolean };
+/**
+ * `v`: 1, refinements filed on First Printing cards; 2, refinements on Second Printing cards (reprintRefinements has run).
+ * `reprint`: what that one-time check kept and returned, for the receipts.
+ */
+export type Workshop = { v: WorkshopVersion; grants: StampGrant[]; spends: StampSpend[]; commendations: Record<string, string>; refinements: Refinement[]; upgradesOn: boolean; reprint?: Reprint };
+export type WorkshopVersion = 1 | 2;
+/** The Workshop version whose refinements name Second Printing cards. */
+export const REPRINTED: WorkshopVersion = 2;
+export type Reprint = { kept: string[]; returned: string[] };
 
-export const emptyWorkshop = (): Workshop => ({ v: 1, grants: [], spends: [], commendations: {}, refinements: [], upgradesOn: true });
+export const emptyWorkshop = (): Workshop => ({ v: REPRINTED, grants: [], spends: [], commendations: {}, refinements: [], upgradesOn: true });
 
 const isText = (value: unknown, max = 96): value is string => typeof value === "string" && value.length > 0 && value.length <= max;
 const MAX_ENTRIES = 512;
@@ -80,7 +92,27 @@ export function cleanWorkshop(raw: unknown): Workshop {
   const commendations = Object.fromEntries(Object.entries(source.commendations && typeof source.commendations === "object" ? source.commendations : {})
     .filter(([fighter, option]) => isText(fighter) && isText(option, 40) && paidFor("commendation", fighter)));
   const paidRefinements = refinements.filter((entry) => paidFor("refinement", entry.catalogId));
-  return { v: 1, grants: uniqueBy(grants, (grant) => grant.source), spends, commendations, refinements: uniqueBy(paidRefinements, (entry) => entry.catalogId), upgradesOn: source.upgradesOn !== false };
+  const ids = (value: unknown) => (Array.isArray(value) ? value : []).filter((id): id is string => isText(id)).slice(0, MAX_ENTRIES);
+  const reprint = source.reprint && typeof source.reprint === "object" ? { kept: ids(source.reprint.kept), returned: ids(source.reprint.returned) } : undefined;
+  const cleaned: Workshop = { v: source.v === REPRINTED ? REPRINTED : 1, grants: uniqueBy(grants, (grant) => grant.source), spends, commendations, refinements: uniqueBy(paidRefinements, (entry) => entry.catalogId), upgradesOn: source.upgradesOn !== false, ...(reprint ? { reprint } : {}) };
+  return reprintRefinements(cleaned);
+}
+
+/**
+ * The one-time move of a First Printing Workshop onto the Second Printing (content/fighter-upgrades.json
+ * `cardRefinement.reprint`): each refinement is checked against the Second Printing card with the same catalog ID. It is
+ * kept when that card is a dealt Market card of the same subtype printing the same stat (the same option); otherwise its
+ * spend is removed, so its Gold Star is back in the wallet, and it is listed under `returned`. Nothing else changes:
+ * Gold Stars earned, commendations and the switch are untouched. Idempotent: a version 2 record is returned as it is.
+ */
+export function reprintRefinements(workshop: Workshop): Workshop {
+  if (workshop.v === REPRINTED) return workshop;
+  const stands = (entry: Refinement) => refinableById().get(entry.catalogId)?.option.id === entry.option;
+  const kept = workshop.refinements.filter(stands);
+  const returned = workshop.refinements.filter((entry) => !stands(entry)).map((entry) => entry.catalogId);
+  const gone = new Set(returned);
+  const spends = workshop.spends.filter((spend) => !(spend.kind === "refinement" && gone.has(spend.target)));
+  return { ...workshop, v: REPRINTED, spends, refinements: kept, reprint: { kept: kept.map((entry) => entry.catalogId), returned } };
 }
 
 function uniqueBy<T>(entries: T[], key: (entry: T) => string) {
@@ -118,19 +150,25 @@ export type RefinableCard = { card: PrintedCard; option: RefinementOption; stat:
 const MARKET_DECKS = new Set(DEFINITION.economy.market.decks);
 const refinementFor = (card: PrintedCard) => UPGRADE_RULES.cardRefinement.options.find((option) => option.subtype === card.subtype && card.stats?.[option.stat] !== undefined) ?? null;
 
+/** A card's collection key in the printing refinements are made on ("SP:" + catalog ID): what ownership is checked by. */
+export const refinementKey = (catalogId: string) => `${REFINABLE.keyPrefix}${catalogId}`;
+
 /**
- * The printed Market cards a refinement may take (Attacks and Defenses that print the stat it raises). Starter cards,
- * Bad Habits, Locations, bosses and forged cards are never in the Market decks, so they are never offered. Read from
- * the base catalog (app/data/cards.json), which holds no Market card since the First Printing was retired, so nothing
- * is offered: a Second Printing refinement waits until the Workshop can tell which of its cards run.
+ * The printed Market cards a refinement may take: Second Printing Attacks and Defenses the engine deals (their whole
+ * program runs) that print the stat the option raises. Starter cards, Bad Habits, Locations, bosses and forged cards
+ * are never in the Market decks, so they are never offered.
  */
 export function refinableCards(): RefinableCard[] {
-  return CARDS.flatMap((card) => {
+  if (REFINABLE.edition !== UPGRADE_RULES.cardRefinement.printing) return [];
+  return REFINABLE.cards.flatMap((card) => {
     const option = MARKET_DECKS.has(card.deck) && UPGRADE_RULES.cardRefinement.eligible.subtypes.includes(String(card.subtype)) ? refinementFor(card) : null;
     return option ? [{ card, option, stat: Number(card.stats?.[option.stat]) || 0 }] : [];
   });
 }
-const refinableById = () => new Map(refinableCards().map((entry) => [entry.card.catalogId, entry]));
+let refinableIndex: Map<string, RefinableCard> | null = null;
+const refinableById = () => refinableIndex ??= new Map(refinableCards().map((entry) => [entry.card.catalogId, entry]));
+/** The refinable card with this catalog ID, or null. */
+export const refinableCard = (catalogId: string) => refinableById().get(catalogId) ?? null;
 
 /** The refinement a card carries, with its card and option, or null when the rules no longer offer it. */
 export function cardRefinement(workshop: Workshop, catalogId: string) {
@@ -198,7 +236,7 @@ export function paidUpgrades(workshop: Workshop, state: CareerState | null): Pic
 }
 
 const fighterName = (fighterId: string) => CARDS.find((card) => card.catalogId === fighterId)?.name ?? fighterId;
-const cardName = (catalogId: string) => CARDS.find((card) => card.catalogId === catalogId)?.name ?? catalogId;
+const cardName = (catalogId: string) => refinableById().get(catalogId)?.card.name ?? catalogId;
 const grantLabel = (source: string) => source.startsWith("story:") ? `Story Mode: ${source.slice("story:".length).replaceAll("-", " ")}` : source;
 
 /** The Gold Stars this career has: earned, spent, what was refunded, the balance, and one receipt per change (newest first). */
@@ -217,6 +255,7 @@ export function stampWallet(workshop: Workshop, state: CareerState | null): Stam
       label: `${spend.kind === "commendation" ? `Field Commendation: ${fighterName(spend.target)}` : `Refined: ${cardName(spend.target)}`}${spendStands(spend) ? "" : " (retired, refunded)"}`,
       change: spendStands(spend) ? -priceOf(spend) : 0, at: spend.at,
     })),
+    ...(workshop.reprint?.returned ?? []).map((catalogId) => ({ label: `Returned at the reprint: ${cardName(catalogId)} (its new card can't be improved)`, change: 0, at: null })),
   ];
   const when = (receipt: Receipt) => receipt.at ?? "";
   return { earned, spent, refunded, unpaid, balance: Math.max(0, earned - spent), receipts: receipts.sort((left, right) => when(right).localeCompare(when(left))) };
@@ -254,11 +293,11 @@ export function chooseCommendation(workshop: Workshop, fighterId: string, option
   return { workshop: { ...workshop, commendations: { ...workshop.commendations, [fighterId]: optionId } }, error: null };
 }
 
-/** Spend a Gold Star to refine a Market card the player owns: once per card, for good. */
-export function refineCard(workshop: Workshop, wallet: StampWallet, catalogId: string, owned: (catalogId: string) => boolean, at: string, visit: string): WorkshopResult {
+/** Spend a Gold Star to refine a Market card the player owns (`owned` takes its collection key): once per card, for good. */
+export function refineCard(workshop: Workshop, wallet: StampWallet, catalogId: string, owned: (key: string) => boolean, at: string, visit: string): WorkshopResult {
   const refinable = refinableById().get(catalogId);
   if (!refinable) return refuse(workshop, "Only Market Attacks and Defenses can be refined.");
-  if (!owned(catalogId)) return refuse(workshop, "Collect this card first: only cards you own can be refined.");
+  if (!owned(refinementKey(catalogId))) return refuse(workshop, "Collect this card first: only cards you own can be refined.");
   if (workshop.refinements.some((entry) => entry.catalogId === catalogId)) return refuse(workshop, "This card is already refined.");
   if (wallet.balance < UPGRADE_RULES.cardRefinement.price) return refuse(workshop, "You have no Gold Star to spend.");
   return {
