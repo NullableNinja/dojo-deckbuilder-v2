@@ -50,7 +50,7 @@ function statusOf(raw: unknown): ReelStatus {
 const reelFighter = (id: string, maxHp: number) => ({ card: sagaCard(id) as unknown as ArtCard, name: sagaNames.fighter(id), maxHp });
 
 /** The watched bout as the bout reel; closing it files the result. */
-export default function SagaWatch({ bout, boutKey, place, onDone }: { bout: SagaBout; boutKey: string; place: string; onDone: (result: { won: boolean; hpAfter: number }) => void }) {
+export default function SagaWatch({ bout, boutKey, place, onDone }: { bout: SagaBout; boutKey: string; place: string; onDone: (result: { won: boolean; hpAfter: number; opponentHpAfter?: number }) => void }) {
   const watched = useMemo(() => watchBout(bout, boutKey), [bout, boutKey]);
   return <BoutReelDialog beats={watched.beats} start={watched.start} place={place} cardName={sagaNames.card} eyebrow={`Story Mode · watching · ${place}`}
     fighters={[reelFighter(bout.protagonistId, watched.maxHp[0]), reelFighter(bout.opponentId, watched.maxHp[1])]}

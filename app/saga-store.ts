@@ -109,15 +109,19 @@ export const withBoutOut = (saga: Saga, how: BoutHow): Saga =>
   saga.run ? { ...saga, run: { ...saga.run, bout: { key: boutKey(saga.run), how } } } : saga;
 
 /** The action that files a bout's result into the run (engine `boutResult`). */
-export const boutResultAction = (result: { won: boolean; hpAfter: number }, how: BoutHow): RunAction =>
-  ({ type: "boutResult", won: result.won, hpAfter: result.hpAfter, how });
+export const boutResultAction = (result: { won: boolean; hpAfter: number; opponentHpAfter?: number }, how: BoutHow): RunAction =>
+  ({ type: "boutResult", won: result.won, hpAfter: result.hpAfter, how, ...wholeOpponentHp(result.opponentHpAfter) });
+
+/** The opponent's HP at the end as the engine files it (a whole number, 0 or more), or nothing when it is not known. */
+export const wholeOpponentHp = (hp: number | undefined): { opponentHpAfter?: number } =>
+  typeof hp === "number" && Number.isFinite(hp) ? { opponentHpAfter: Math.max(0, Math.round(hp)) } : {};
 
 /**
  * Files the bout that was out when its result is known (`finished` looks it up by key): the result joins the action
  * log, once. Returns the Saga unchanged when nothing is out, the result is not in yet, or the run moved on.
  */
 export function fileBoutResult(
-  env: RunEnv, saga: Saga, finished: (key: string) => { won: boolean; hpAfter: number } | null,
+  env: RunEnv, saga: Saga, finished: (key: string) => { won: boolean; hpAfter: number; opponentHpAfter?: number } | null,
 ): Saga {
   const run = saga.run;
   if (!run?.bout || run.bout.key !== boutKey(run)) return saga;
@@ -125,7 +129,7 @@ export function fileBoutResult(
   if (!result) return saga;
   const before = runState(env, run);
   const maxHp = before?.maxHp ?? result.hpAfter;
-  const actions = [...run.actions, boutResultAction({ won: result.won, hpAfter: Math.max(0, Math.min(maxHp, Math.round(result.hpAfter))) }, run.bout.how)];
+  const actions = [...run.actions, boutResultAction({ won: result.won, hpAfter: Math.max(0, Math.min(maxHp, Math.round(result.hpAfter))), opponentHpAfter: result.opponentHpAfter }, run.bout.how)];
   const after = runState(env, { ...run, actions });
   return after ? withActions(saga, actions, after) : saga;
 }

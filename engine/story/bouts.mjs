@@ -62,7 +62,9 @@ function setupFor(env, state, pending) {
   const chapter = chapterOf(env, state);
   const pinned = pending.tile && pending.boutKind === "fight" ? chapter.board.tiles.get(pending.tile)?.bout : null;
   const data = pinned ? { ...boutData(chapter, "fight"), ...pinned } : boutData(chapter, pending.boutKind);
-  const opponentHp = opponentHpFor(env, state, chapter, pending.boutKind);
+  // A Spare Uniform retry is the same fight going on: the opponent starts on the HP it had at the knockout.
+  const opponentMaxHp = opponentHpFor(env, state, chapter, pending.boutKind);
+  const opponentHp = Number.isInteger(pending.opponentHp) ? Math.max(1, Math.min(opponentMaxHp, pending.opponentHp)) : opponentMaxHp;
   const next = state.boutNext.you;
   let you = { hp: state.hp, maxHp: state.maxHp, focus: Math.max(0, next.focus + state.modifiers.boutFocus + curseTotal(env, state, "you", "focus")) };
   you = listed(you, "deck", state.deck.added);
@@ -72,11 +74,11 @@ function setupFor(env, state, pending) {
   you = listed(you, "equipment", next.equipment);
   return {
     kind: pending.boutKind, attempt: pending.attempt, tile: pending.tile, protagonistId: state.protagonistId, opponentId: pending.opponentId,
-    difficulty: difficultyFor(env, chapter, pending.boutKind), opponentHp, lap: state.lapsDone + 1, level: state.level,
+    difficulty: difficultyFor(env, chapter, pending.boutKind), opponentHp, opponentMaxHp, lap: state.lapsDone + 1, level: state.level,
     seed: (stream(state.seed, `bout:${pending.tile ?? "event"}:${hashText(pending.boutKind)}`, pending.attempt + state.bouts.length).next() * 2 ** 31) >>> 0 || 1,
     scene: data.scene ?? null, onWin: data.onWin ?? null, onLoss: data.onLoss ?? null, barks: data.barks ?? [], pinned: Boolean(pinned),
     quickFile: pending.boutKind === "fight" ? { minOdds: env.pkg.rules.quickFile.minOdds } : null, storyLoan: true, prizes: boutPrizes(env, pending.boutKind),
-    seats: [you, { hp: opponentHp, maxHp: opponentHp }],
+    seats: [you, { hp: opponentHp, maxHp: opponentMaxHp }],
     // Both decks as the bout deals them (the bout card lists them): the run's deck, and the opponent's starter deck.
     decks: [runDeck(env, state), [...env.catalog.starterDeck]],
   };
@@ -139,22 +141,30 @@ function eliteReward(env, state) {
   return { kind: "choice", source: "eliteReward", title: "Elite beaten: take one", text: "Two Desk Items, or a rare perk.", options };
 }
 
-/** Files a bout's result into the run: the pay and heal on a win; a Spare Uniform, a boss retry or the end on a loss. */
-export function fileBout(env, state, pending, { won, hpAfter, how = "hand", odds }, log, settle) {
+/**
+ * Files a bout's result into the run: the pay and heal on a win; a Spare Uniform, a boss retry or the end on a loss.
+ * `opponentHpAfter` (optional; logs from before it have none) is the opponent's HP when the bout ended: a boss retry on
+ * a Spare Uniform starts the boss there, so the boss keeps the damage dealt before the knockout.
+ */
+export function fileBout(env, state, pending, { won, hpAfter, how = "hand", odds, opponentHpAfter }, log, settle) {
   if (!BOUT_HOW.includes(how)) throw new Error(`Unknown bout result source ${how}`);
   if (how === "quick" && pending.boutKind !== "fight") throw new Error("Only routine fights may be quick-filed");
   if (how === "quick" && !(odds >= env.pkg.rules.quickFile.minOdds)) throw new Error(`A fight is quick-filed only at ${env.pkg.rules.quickFile.minOdds * 100}% odds or better`);
   if (!Number.isInteger(hpAfter) || hpAfter < 0 || hpAfter > state.maxHp) throw new Error(`hpAfter must be a whole number from 0 to ${state.maxHp}`);
+  if (opponentHpAfter !== undefined && (!Number.isInteger(opponentHpAfter) || opponentHpAfter < 0)) throw new Error("opponentHpAfter must be a whole number, 0 or more");
   const hpBefore = state.hp;
-  state.bouts.push({ kind: pending.boutKind, opponentId: pending.opponentId, tile: pending.tile, attempt: pending.attempt, won: Boolean(won), hpAfter, how });
+  const kept = opponentHpAfter === undefined ? {} : { opponentHpAfter };
+  state.bouts.push({ kind: pending.boutKind, opponentId: pending.opponentId, tile: pending.tile, attempt: pending.attempt, won: Boolean(won), hpAfter, how, ...kept });
   state.boutNext = emptyBoutNext();
   log.push({ kind: "boutResult", bout: pending.boutKind, won: Boolean(won), hpAfter });
   if (won && pending.boutKind === "boss") { state.hp = Math.max(1, hpAfter); endChapter(env, state, true, log, settle); return; }
   if (won) { payWin(env, state, pending.boutKind, how, hpBefore, hpAfter, log); return; }
   const half = Math.ceil(state.maxHp / 2);
   if (pending.boutKind === "boss" && state.tokens.spareUniform > 0) {
-    enqueue(state, { kind: "choice", source: "bossLoss", title: "Knocked down", text: "A Spare Uniform lets the protagonist go again at half HP.", options: [
-      { label: "Put on the Spare Uniform", internal: "retryBoss", attempt: pending.attempt + 1, opponentId: pending.opponentId, tile: pending.tile },
+    const carried = opponentHpAfter === undefined ? {} : { opponentHp: Math.max(1, opponentHpAfter) };
+    const still = opponentHpAfter === undefined ? "" : ", and the boss keeps the damage";
+    enqueue(state, { kind: "choice", source: "bossLoss", title: "Knocked down", text: `A Spare Uniform lets the protagonist go again at half HP${still}.`, options: [
+      { label: "Put on the Spare Uniform", internal: "retryBoss", attempt: pending.attempt + 1, opponentId: pending.opponentId, tile: pending.tile, ...carried },
       { label: "Close the case", internal: "closeCase" },
     ] });
     return;

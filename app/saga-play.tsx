@@ -20,7 +20,7 @@ import { oddsChange } from "../engine/story/odds.mjs";
 import { sagaPrinting, sagaTable } from "./saga-launch";
 import "./saga.css";
 
-export type BoutResult = { won: boolean; hpAfter: number; how?: "hand" | "watched" | "quick" | "sim" };
+export type BoutResult = { won: boolean; hpAfter: number; opponentHpAfter?: number; how?: "hand" | "watched" | "quick" | "sim" };
 export type SagaPlayProps = {
   env: RunEnv;
   arcId: string;

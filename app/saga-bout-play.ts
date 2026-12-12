@@ -9,7 +9,8 @@ import type { ReelEvent } from "./bout-reel";
 
 /** The engine's bout setup, as far as playing it reads it. */
 export type BoutToPlay = { protagonistId: string; opponentId: string; difficulty: string; seed: number; seats: Record<string, unknown>[] };
-export type BoutOutcome = { won: boolean; hpAfter: number };
+/** `opponentHpAfter`: the opponent's HP at the end (a boss retry on a Spare Uniform starts the boss there). */
+export type BoutOutcome = { won: boolean; hpAfter: number; opponentHpAfter: number };
 
 const STEP_GUARD = 3000;
 const BOT_STEPS = 200;
@@ -38,8 +39,8 @@ export function playToEnd(session: EngineSession, game: EngineGame, onStep?: () 
   for (let guard = 0; guard < STEP_GUARD && game.winner === null; guard += 1) { session.stepBots(BOT_STEPS); onStep?.(); }
 }
 
-/** The protagonist's result: won or not, and the HP they finished on. */
-export const outcomeOf = (game: EngineGame): BoutOutcome => ({ won: game.winner === 0, hpAfter: Math.max(0, game.players[0].hp) });
+/** The protagonist's result: won or not, the HP they finished on, and the opponent's. */
+export const outcomeOf = (game: EngineGame): BoutOutcome => ({ won: game.winner === 0, hpAfter: Math.max(0, game.players[0].hp), opponentHpAfter: Math.max(0, game.players[1]?.hp ?? 0) });
 
 /** Plays the whole bout from its own seed and returns the protagonist's result. */
 export function playSagaBout(bout: BoutToPlay, table: TableOptions): BoutOutcome {

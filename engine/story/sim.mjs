@@ -78,7 +78,9 @@ export function simBout(env, state) {
   const chance = Math.min(0.95, Math.max(0.05, BOUT_BASE[setup.kind] + 0.03 * state.level + 0.01 * (state.hp - setup.opponentHp)));
   const won = rng.next() < chance;
   const lost = Math.min(state.hp - 1, Math.max(1, Math.round(setup.opponentHp * (0.25 + rng.next() * 0.4))));
-  return { type: "boutResult", won, hpAfter: won ? Math.max(1, state.hp - lost) : 0, how: "sim" };
+  // A loss leaves the opponent hurt: what a Spare Uniform retry of the boss starts it on.
+  const opponentHpAfter = won ? 0 : Math.max(1, Math.round(setup.opponentHp * (0.2 + rng.next() * 0.6)));
+  return { type: "boutResult", won, hpAfter: won ? Math.max(1, state.hp - lost) : 0, how: "sim", ...(won ? {} : { opponentHpAfter }) };
 }
 
 /** What a level-up offer showed: its perk ids and how many of them help in the fight. */
