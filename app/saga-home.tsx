@@ -23,9 +23,10 @@ import { SagaChapterPlay, type BoutResult } from "./saga-play";
 import { boutContext, boutOnMat, launchSagaBout, resumeSagaBout, sagaBoutResult, type SagaBout } from "./saga-launch";
 import {
   absorbV1, boutKey, fileChapterWin, commitSaga, fileBoutResult, finishRun, forgeMaterialIn, holdsLog, pickKeepsake, readSaga, reconcileSaga, runState, sagaProgress,
-  startChapter, startHandoff, withActions, withBoutOut, type Saga, type SagaRun, type WorldBulletin as WorldBulletinRecord,
+  startChapter, startHandoff, startNight, withActions, withBoutOut, type Saga, type SagaRun, type WorldBulletin as WorldBulletinRecord,
 } from "./saga-store";
 import type { RunAction, RunEnv, RunState } from "./saga-view.ts";
+import { NightShift } from "./saga-night";
 import "./saga.css";
 
 const SagaWatch = lazyWithRetry(() => import("./saga-watch"));
@@ -53,7 +54,8 @@ function finishIfOver(env: RunEnv, saga: Saga, state: RunState | null = saga.run
   const next = commitSaga((stored) => { result = finishRun(env, stored, state); return result.saga; });
   if (!next) result = finishRun(env, saga, state);
   const won = state.status === "won";
-  const foil = won ? fileLivingDojo(env, run) : null;
+  // A Night Shift files only into its archive: no Living Dojo node, no foil.
+  const foil = won && !run.night ? fileLivingDojo(env, run) : null;
   const arcKey = arcGrantKey(env.pkg, run.arcId);
   const arcGrants = result.grants.filter((grant) => grant.key === arcKey);
   const arcComplete = result.arcCompleted ? arcCompleteView(env, next ?? result.saga, run.arcId, forgeMaterialIn(arcGrants)) : null;
@@ -103,6 +105,7 @@ function shelfOf(env: RunEnv, saga: Saga): SagaShelf {
  * chapters).
  */
 function afterReceipt(env: RunEnv, run: SagaRun, won: boolean): { label: string; arcId: string; chapterId: string } | null {
+  if (run.night) return null;
   if (!won) return { label: "Try again", arcId: run.arcId, chapterId: run.chapterId };
   const chapters: string[] = env.pkg.arcs.get(run.arcId)?.chapters ?? [];
   const nextId = chapters[chapters.indexOf(run.chapterId) + 1];
@@ -153,6 +156,13 @@ export default function SagaHome({ board, ledger = false }: { board: boolean; le
     setCelebrating(null);
     navigate({ page: "campaigns", story: { view: "board" } });
   }, [env, saga]);
+
+  /** A Night Shift (SM2-157): the day's board, with the arc run parked beside it. */
+  const workNight = (day: string) => {
+    const next = commitSaga((stored) => startNight(env, stored, day));
+    if (next) setState({ saga: next, finished: null });
+    navigate({ page: "campaigns", story: { view: "board" } });
+  };
 
   /** The hand-off (S14): the next lead's chapter, opened with the perspective switch. */
   const meetNext = (arcId: string) => {
@@ -225,8 +235,11 @@ export default function SagaHome({ board, ledger = false }: { board: boolean; le
   }
 
   return <div className="saga-page">
-    <SagaArcPicker env={env} progress={sagaProgress(saga)} shelf={shelfOf(env, saga)} initialArc={saga.run?.arcId} onPlay={play} />
-    <p className="saga-classic"><button type="button" className="saga-link" onClick={() => navigate({ page: "campaigns", story: { view: "ledger" } })}>Arc Ledger</button> Every arc's chapters, the Gold Stars they paid and your best runs.</p>
-    <p className="saga-classic"><button type="button" className="saga-link" onClick={() => navigate({ page: "campaigns", story: { view: "classic" } })}>Classic boards</button> The v1 Story Mode, its six acts and your runs there.</p>
+    <SagaArcPicker env={env} progress={sagaProgress(saga)} shelf={shelfOf(env, saga)} initialArc={(saga.run?.night ? saga.parkedRun : saga.run)?.arcId} onPlay={play} />
+    <div className="saga-classic">
+      <NightShift env={env} saga={saga} now={new Date()} onWork={workNight} />
+      <p><button type="button" className="saga-link" onClick={() => navigate({ page: "campaigns", story: { view: "ledger" } })}>Arc Ledger</button> Every arc's chapters, the Gold Stars they paid and your best runs.</p>
+      <p><button type="button" className="saga-link" onClick={() => navigate({ page: "campaigns", story: { view: "classic" } })}>Classic boards</button> The v1 Story Mode, its six acts and your runs there.</p>
+    </div>
   </div>;
 }

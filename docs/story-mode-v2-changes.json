@@ -4,7 +4,7 @@
   "plan": "docs/story-mode-v2-framework.md",
   "supersedes": "version 1 (Dec 7, docs/story-mode-v2-plan.md, milestones M1a-M4)",
   "status": [
-    "Dec 12, story-v2-m3 (M4 under way): Auto-roll and Auto-steer play the board until something matters (Stop is one tap), Fast animations halves every Story duration, paper Foley and a guarded landing haptic on the board, 'Next on the docket' on the receipt and on Home's Story card (a run in progress is one tap from the die), and Ringside speeds Step/1x/2x/4x/Skip remembered per bout kind. Next: Take over and Hand back, the Night Shift, the Highlight Binder.",
+    "Dec 12, story-v2-m3 (M4 under way): Auto-roll and Auto-steer play the board until something matters (Stop is one tap), Fast animations halves every Story duration, paper Foley and a guarded landing haptic on the board, 'Next on the docket' on the receipt and on Home's Story card (a run in progress is one tap from the die), and Ringside speeds Step/1x/2x/4x/Skip remembered per bout kind. The Night Shift: one board a day, the same for everyone, played beside the arc run (parked, never overwritten), with an archive and no streak. Next: Take over and Hand back, the Highlight Binder.",
     "Dec 12, story-v2-m3: the rest of M3's tools. World Changes add pre-bout banter (banter.add). Writers can deliver script.md (npm run story:script; story:check keeps it in step with script.json). Laps change the board: at least 3 spaces each new lap with 'New' tabs, including an optional Carbon challenge that never costs the run. Dice are build pieces: Third and Loaded dice join Slow, Sprint and the wheel, with a face picker and a dominance check in story:check. A dev-only spot picker places spaces on delivered board art. The Arc Ledger (#campaigns/story/ledger) shows every act, arc and chapter with Gold Stars paid and the best run.",
     "Dec 12, later: seasonal and special event sets (owner's ask) ship as data in events/sets/<id>.json, switched on in content or by a date window, layered on or replacing the general pool, with their own perks; fixed per run so replays match; validated and simulated by story:check; the writers' guide explains how to ship a season.",
     "Dec 12, story-v2-next: M3 under way. Bento's arc plays to the end (chapters 2-4 cut from his v1 campaign, generated boards, 18 draft events each marked 'Draft:'). World Changes fire once from data and reach the mat, the Job Board, the Corporate Ladder and Home through engine/world-flags.mjs; scenes show Crossed Paths notes and 'Lead in a later arc' tabs. Parry's chapter 1 is gentle (elite and boss at the lowest difficulty: a weak player wins it about four times in five, measured with real engine bouts). npm run audit:story checks six viewports in both themes and with all story art removed. M2a: all rows delivered except SM2-197 and SM2-210 (the owner's printing call). Open: banter gated on World Changes, the phone-landscape layout, and the app-wide bundle split the M2b budgets need (the front page loads 2.6 MB of card data for every page)."
@@ -2509,10 +2509,12 @@
       "baselineSource": "docs/story-mode-v2-scorecard.md, measure 1",
       "target": "1 a day; archive never expires; nights played counted, never reset",
       "milestone": "M4",
-      "verify": "tests/story-night-shift.test.mjs (identical for two clocks on one UTC day; old days playable)",
+      "verify": "tests/story-night-shift.test.mjs",
       "scorecard": [
         1
-      ]
+      ],
+      "status": "delivered",
+      "statusNote": "One chapter and seed a day from the playable rota, the same for everyone; nights worked never reset; the archive keeps every night, and the last week's can still be worked."
     },
     {
       "id": "SM2-158",
@@ -3209,10 +3211,12 @@
       "baselineSource": "code: app/story-mode-store.ts",
       "target": "2 (act run + side run), with a confirm before any replace",
       "milestone": "M4",
-      "verify": "tests/story-mode-migration.test.mjs (side slot leaves the act run)",
+      "verify": "tests/story-night-shift.test.mjs",
       "scorecard": [
         1
-      ]
+      ],
+      "status": "partial",
+      "statusNote": "A Night Shift parks the arc run beside it and gives it back as it was; it files only into its own archive. Left: 'Open a case' and a confirm before a night in progress is replaced."
     },
     {
       "id": "SM2-202",

@@ -12,9 +12,9 @@ export function docketFor(pkg: any, text: string | null): Docket { // eslint-dis
   const arc = pkg.arcs.get(next.arcId);
   const number = (arc?.chapters ?? []).indexOf(next.chapterId) + 1;
   const title = `Ch ${number} · ${pkg.chapters.get(next.chapterId)?.title ?? next.chapterId}`;
-  if (next.kind === "run") {
+  if (next.kind === "run" || next.kind === "night") {
     const snap = next.snapshot;
-    return { line: `Continue ${title}`, detail: snap ? `Lap ${snap.lap} · ${snap.hp}/${snap.maxHp} HP · level ${snap.level}` : null, route: { page: "campaigns", story: { view: "board" } }, fighterId: arc?.protagonistId ?? null, inProgress: true };
+    return { line: next.kind === "night" ? `Continue tonight's Night Shift: ${title}` : `Continue ${title}`, detail: snap ? `Lap ${snap.lap} · ${snap.hp}/${snap.maxHp} HP · level ${snap.level}` : null, route: { page: "campaigns", story: { view: "board" } }, fighterId: arc?.protagonistId ?? null, inProgress: true };
   }
   return { line: `Next on the docket: ${title}`, detail: arc?.title ?? null, route: { page: "campaigns", story: {} }, fighterId: arc?.protagonistId ?? null, inProgress: false };
 }
