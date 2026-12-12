@@ -1,5 +1,0 @@
-__pycache__/
-review-raw/
-*.log
-inspect_generation_events.py
-recover_generation.py

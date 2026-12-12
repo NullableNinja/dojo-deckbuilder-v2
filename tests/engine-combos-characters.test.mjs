@@ -1,5 +1,6 @@
-// Character abilities, status durations, Market prices and Belt rows of docs/engine-parity-audit.md (E-CH2, E-S1,
-// E-S3, E-S4, E-M1-E-M4, E-B2, E-B6), on the Second Printing engine (its fighters are the First Printing's own).
+// Character abilities, status durations, Market prices and Belt rows of the retired engine parity audit (git
+// history: docs/engine-parity-audit.md) (E-CH2, E-S1, E-S3, E-S4, E-M1-E-M4, E-B2, E-B6), on the Second Printing
+// engine (its fighters are the First Printing's own).
 // The First Printing Combo cases (E-CB2), Ink Fist's Green row (E-CH1: no Second Printing card prints a rules text
 // without a number), Librarian Lin's Combo reveal (the Second Printing deals no Combo Deck) and the Market Aisle Map
 // discount went with the printing (cut-over M12).

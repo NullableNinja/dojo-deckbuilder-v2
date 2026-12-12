@@ -58,7 +58,7 @@ off the table and is shown as waiting in `content/editions/second-printing/COVER
   so both follow the policy as soon as `dojo-drama` is listed. The Quarterly Review is a Quick Duel against a 250 HP
   fighter (`app/quarterly-review.ts`). It stays on the First Printing (`weekly`, rule `"first-printing"`, waits for
   `quarterly-review`) because its Equipment is drawn from the First Printing catalog.
-- **Second Printing boss text already settles four issues from `docs/boss-blitz-review.md`:** Stage cards use "the
+- **Second Printing boss text already settles four issues from the retired Boss Blitz review (git history: `docs/boss-blitz-review.md`):** Stage cards use "the
   paired Boss Profile's stats and Boss Rule, never Character abilities" (review issue 1). Boss Guard is "reduce damage by
   up to N" (issue 2, decision 52). The Final Boss pays the normal KO XP (issue 3, decision 53). Captain Cone, Chief
   Inspector Buffer, Chairman Foldwell, Madam Misdemeanor and Director Clipwell have new Boss Rules that no longer depend on
