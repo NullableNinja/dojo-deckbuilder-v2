@@ -100,12 +100,20 @@ export function Desk({ route, focusSearch, live, summary, sealOf, onNavigate, on
     if (words.length >= 2) go({ page: "search", query: words });
   };
 
-  const onKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
-    if (event.key !== "Escape" || event.defaultPrevented || sealedPlace) return;
+  // Escape clears the search, then closes the Desk, wherever focus is: inside it, on the bar or rail that stays live
+  // beside it, or not placed yet (just after "/"). A sheet or dialog open above it handles its own Escape first.
+  const escape = useRef<(event: KeyboardEvent) => void>(() => undefined);
+  escape.current = (event: KeyboardEvent) => {
+    if (event.key !== "Escape" || event.defaultPrevented || sealedPlace || document.querySelector("dialog[open]")) return;
     event.preventDefault();
     if (query) { setQuery(""); searchRef.current?.focus(); return; }
     onClose(true);
   };
+  useEffect(() => {
+    const listen = (event: KeyboardEvent) => escape.current(event);
+    window.addEventListener("keydown", listen);
+    return () => window.removeEventListener("keydown", listen);
+  }, []);
   const onSearchKey = (event: ReactKeyboardEvent<HTMLInputElement>) => {
     if ((event.key === "ArrowDown" || event.key === "ArrowUp") && ordered.length) {
       event.preventDefault();
@@ -153,7 +161,7 @@ export function Desk({ route, focusSearch, live, summary, sealOf, onNavigate, on
   const searching = query.trim().length > 0;
   const tabs = DESK_DRAWERS.map((entry) => ({ id: entry.id, label: entry.label, hint: drawerHint(entry.id, contents[entry.id]) }));
 
-  return <div ref={deskRef} id={DESK_ID} className="desk" role="dialog" aria-modal="false" aria-labelledby="desk-title" onKeyDown={onKeyDown}>
+  return <div ref={deskRef} id={DESK_ID} className="desk" role="dialog" aria-modal="false" aria-labelledby="desk-title">
     <div className="desk-in">
       <div className="desk-head">
         <div><span className="eyebrow">The Desk</span><h2 id="desk-title" ref={titleRef} tabIndex={-1}>Where to, Agent?</h2></div>

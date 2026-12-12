@@ -42,6 +42,11 @@ Each item lists where it lives, what it depends on, and what "done" looks like.
 <a id="corporate-ladder"></a>
 ## 4. The Corporate Ladder (Field Test)
 
+**Done (Dec 12, cut-over M5):** a run records its printing when it starts (`FieldRun.edition`, absent on older runs:
+the First Printing); finds, Locker, elite rewards, shredder and incidents deal from it; the bout table, stories and
+reels use it; policy `field-test` is rule `"main"`. Tested in `tests/field-test.test.mjs` (a whole seeded run on each
+printing with real bouts; an older run finishes in the First Printing).
+
 - **Where:** `app/field-test.ts` (`MARKET`, `EQUIPMENT`, finds, Locker, shredder, `eliteReward`, incidents that deal cards: all First Printing catalog IDs), `content/field-test.json`, `app/field-test-page.tsx` (bout table), `app/field-test-story.ts` and `app/bout-reel.ts` (card names from the First Printing catalog).
 - **Depends on:** the rewritten cards. The Second Printing reuses First Printing catalog IDs for different cards, so a find named by ID would deal a different card, or none.
 - **Done looks like:** the run's finds, Locker, elite rewards and shredder draw from the printing the run is dealt in, recorded on the run when it starts, so a run never mixes printings. Stories and reels name cards from that printing's catalog. Then policy activity `field-test` changes to rule `"main"`, and `tests/field-test.test.mjs` runs a whole seeded run on each printing.

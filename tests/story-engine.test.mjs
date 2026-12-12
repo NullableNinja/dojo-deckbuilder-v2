@@ -179,9 +179,12 @@ test("every space kind does what its rule says on landing", () => {
   const landings = {};
   const board = TEST.pkg.chapters.get("c1").board;
   for (const kind of SPACE_KINDS) {
-    const tile = [...board.tiles.values()].find((entry) => entry.kind === kind && entry.id !== "t00" && entry.id !== "t01") ?? board.tiles.get(kind === "start" ? "t00" : "t01");
+    // A kind no board draws (a Carbon challenge, made by a lap) is tested on a space the lap changed into it.
+    const drawn = [...board.tiles.values()].find((entry) => entry.kind === kind && entry.id !== "t00" && entry.id !== "t01");
+    const tile = drawn ?? board.tiles.get(kind === "start" ? "t00" : kind === "carbon" ? "t02" : "t01");
     const previous = board.edges.find(([, to]) => to === tile.id)[0];
     let state = at(fresh(), previous);
+    if (!drawn && kind === "carbon") state = { ...state, tiles: { [tile.id]: { kind } } };
     if (kind === "door") state = { ...state, flags: ["run.key"], peg: "t11" };
     const result = kind === "door" ? (() => { const asked = moveBy(TEST, state, 1).state; return step(TEST, asked, { type: "branch", to: "w1" }); })() : moveBy(TEST, state, 1);
     landings[kind] = result;
@@ -197,6 +200,7 @@ test("every space kind does what its rule says on landing", () => {
   assert.equal(pending("treasure").space, "treasure");
   assert.equal(pending("hazard").options.length, 2);
   assert.equal(pending("shortcut").space, "shortcut");
+  assert.equal(pending("carbon").space, "carbon");
   assert.equal(pending("story").kind, "scene");
   assert.equal(landings.crossroads.state.tokens.nudge, 1);
   assert.equal(landings.witness.state.objective.progress, 1);
@@ -280,6 +284,32 @@ test("the boss gate opens after the story stops and two laps, stops the peg, and
   assert.equal(won.status, "won");
   assert.deepEqual(legalActions(TEST, won), []);
   assert.equal(runReceipt(TEST, won).status, "won");
+});
+
+test("a Spare Uniform boss retry is the same fight going on: the boss keeps the damage dealt before the knockout", () => {
+  const ready = { ...at(fresh(), "t23"), lapsDone: 1, seenScenes: ["c1.open", "c1.pre"] };
+  const { state } = moveBy(TEST, ready, 6);
+  const answered = step(TEST, state, autoAction(TEST, state)).state;
+  const atBoss = step(TEST, answered, { type: "sceneDone" }).state;
+  const full = boutSetup(TEST, atBoss).opponentHp;
+  assert.ok(full > 9);
+  const lost = step(TEST, atBoss, { type: "boutResult", won: false, hpAfter: 0, opponentHpAfter: 9 }).state;
+  assert.match(lost.queue[0].text, /boss keeps the damage/);
+  const { state: retry, log } = step(TEST, lost, { type: "choose", option: 0 });
+  assert.equal(retry.hp, Math.ceil(retry.maxHp / 2), "back up at half HP, as before");
+  const setup = boutSetup(TEST, retry);
+  assert.equal(setup.opponentHp, 9, "the retry's opponent HP is their HP at the knockout");
+  assert.equal(setup.opponentMaxHp, full);
+  assert.deepEqual(setup.seats[1], { hp: 9, maxHp: full });
+  assert.deepEqual(log.find((entry) => entry.kind === "spareUniform"), { kind: "spareUniform", hp: retry.hp, opponentHp: 9 });
+  // The same log replays to the same retry; a log from before the rule (no opponentHpAfter) still retries at full HP.
+  assert.deepEqual(boutSetup(TEST, step(TEST, step(TEST, atBoss, { type: "boutResult", won: false, hpAfter: 0, opponentHpAfter: 9 }).state, { type: "choose", option: 0 }).state), setup);
+  const older = step(TEST, step(TEST, atBoss, { type: "boutResult", won: false, hpAfter: 0 }).state, { type: "choose", option: 0 }).state;
+  assert.deepEqual(boutSetup(TEST, older).seats[1], { hp: full, maxHp: full });
+  // A knockout that left the boss at 0 (a double knockout) brings it back at 1, never more than full.
+  const double = step(TEST, step(TEST, atBoss, { type: "boutResult", won: false, hpAfter: 0, opponentHpAfter: 0 }).state, { type: "choose", option: 0 }).state;
+  assert.equal(boutSetup(TEST, double).seats[1].hp, 1);
+  assert.throws(() => step(TEST, atBoss, { type: "boutResult", won: false, hpAfter: 0, opponentHpAfter: 2.5 }), /opponentHpAfter/);
 });
 
 test("a fight pays XP and Receipts and heals half the HP it cost; a loss spends a Spare Uniform, then ends the run", () => {

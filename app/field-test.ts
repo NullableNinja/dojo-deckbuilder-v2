@@ -2,7 +2,7 @@
 // Seven floors of stops. A bout (or an elite bout, or a floor boss) is a normal Quick Duel started from an engine
 // position (engine/positions.mjs) that carries the run: HP, Max HP, cards added and shredded, start-of-bout Focus and
 // Equipment. Between bouts: lucky finds (pick one of three), the Supply Closet, vending machines (cards that cost HP),
-// Office Incidents (a short story with a choice) and the Infirmary. A Spare Uniform sends you back in once at half HP;
+// Office Incidents (a short story with a choice) and the Infirmary. A Spare Uniform sends you back in once at half HP (the opponent keeps the damage);
 // a second knockout ends the run, and clearing the last floor's boss wins it.
 // Pure bookkeeping, seeded from the run's own seed (engine/rng.mjs), so a run replays the same offers. No new rules.
 // The run's kit (finds, rerolls, incident effects, the Spare Uniform, the engine position) is shared with Story Mode
@@ -10,10 +10,12 @@
 import config from "../content/field-test.json" with { type: "json" };
 import { FIELD_TEST_KEY } from "./field-test-status.ts";
 import type { ForgeFiveHand, ForgeSpec } from "./forge-five.ts";
-import { FIGHTERS, afterBout, applyEffects, canAfford as kitCanAfford, cardName, dealCardOffers, dealEffects, dealFinds, describeEffects, equipmentFor, grantReroll as kitGrantReroll, offerRng, rerollsAt, rerollsLeft as kitRerollsLeft, seatPosition, settleGamble, shreddable as kitShreddable, spendReroll, stepRng, stepUp, takeOfferInto, type Boon, type Dealt, type Effects, type Offer } from "./run-kit.ts";
+import { opponentSeat } from "./spare-uniform.ts";
+import { FIGHTERS, afterBout, applyEffects, canAfford as kitCanAfford, cardNameIn, dealCardOffers, dealEffects, dealFinds, describeEffects, equipmentFor, grantReroll as kitGrantReroll, offerRng, rerollsAt, rerollsLeft as kitRerollsLeft, seatPosition, settleGamble, shreddable as kitShreddable, spendReroll, stepRng, stepUp, takeOfferInto, type Boon, type Dealt, type Effects, type Offer } from "./run-kit.ts";
 import { saveStorage } from "./save-store.ts";
 import type { OrderLogEntry, StandingOrders } from "./ladder-orders.ts";
 import { worldAllows } from "../engine/world-flags.mjs";
+import type { Edition } from "./editions.ts";
 
 export type { Boon, Offer } from "./run-kit.ts";
 export { cardName } from "./run-kit.ts";
@@ -23,7 +25,8 @@ export type StopKind = "bout" | "elite" | "boss" | "boon" | "supply" | "vending"
 export const isFight = (kind: StopKind | undefined) => kind === "bout" || kind === "elite" || kind === "boss";
 /** Stops that deal three offers (and can be rerolled). */
 const dealsOffers = (kind: StopKind | undefined) => kind === "boon" || kind === "supply" || kind === "vending";
-export type BoutRecord = { stop: number; opponentId: string; won: boolean; hpAfter: number; auto: boolean; attempt?: number };
+/** `opponentHpAfter`: the opponent's HP when the bout ended; a Spare Uniform retry starts them there (absent on older runs). */
+export type BoutRecord = { stop: number; opponentId: string; won: boolean; hpAfter: number; auto: boolean; attempt?: number; opponentHpAfter?: number };
 export type FieldRun = {
   version: 1; id: string; seed: number; fighterId: string; startedAt: string;
   stop: number; hp: number; maxHp: number;
@@ -31,7 +34,9 @@ export type FieldRun = {
   bouts: BoutRecord[]; picks: string[]; status: "active" | "won" | "lost";
   /** The Story Mode World Changes set when the run began (engine/world-flags.mjs): gated event stops may be dealt. */
   worldFlags?: string[];
-  /** Spare Uniforms left: a knockout spends one and retries the bout at half HP (content/field-test.json). */
+  /** The printing the run is dealt in, recorded when it starts (absent on older runs: the First Printing). */
+  edition?: Edition;
+  /** Spare Uniforms left: a knockout spends one and retries the bout at half HP, the opponent still hurt (content/field-test.json). */
   spares?: number;
   /** Max HP added at the start by Department references (content/field-test.json references). */
   references?: number;
@@ -60,8 +65,11 @@ export type FieldRun = {
   autoContinue?: { on: boolean; unpaid?: boolean };
 };
 
-// The Ladder deals the First Printing (content/edition-policy.json "field-test").
-const EQUIPMENT = equipmentFor("first-printing");
+// A run is dealt in the printing recorded when it started (content/edition-policy.json "field-test", rule "main"); a run
+// saved before runs recorded one is a First Printing run and finishes on the First Printing.
+export const runEdition = (run: Pick<FieldRun, "edition">): Edition => run.edition ?? "first-printing";
+/** Card names from the run's own printing (stories, reels, notices). */
+export const runCardName = (run: Pick<FieldRun, "edition">) => (catalogId: string) => cardNameIn(catalogId, runEdition(run));
 export const BOONS = config.boons as Boon[];
 export const FLOORS = config.floors as { id: string; name: string; intro?: string; stops: StopKind[]; difficulty: string; opponentHp: number; bossHpBonus: number }[];
 export const STOPS = FLOORS.flatMap((floor, floorIndex) => floor.stops.map((kind, index) => ({ kind, floor: floorIndex, index })));
@@ -74,10 +82,10 @@ const rngFor = (run: Pick<FieldRun, "seed">, stop: number, salt = 0) => stepRng(
  * `bonusHp`: Max HP from Department references (referenceHp), granted at the start of the run. `forge`: the Forge Five
  * that join this run's Markets (app/forge-five.ts), or null; the run keeps its own copy.
  */
-export function newRun(fighterId: string, seed: number, now = new Date().toISOString(), bonusHp = 0, forge: ForgeFiveHand | null = null, worldFlags: string[] = []): FieldRun {
+export function newRun(fighterId: string, seed: number, now = new Date().toISOString(), bonusHp = 0, forge: ForgeFiveHand | null = null, worldFlags: string[] = [], edition: Edition = "first-printing"): FieldRun {
   const hp = config.startingHp + Math.max(0, bonusHp);
   const specs = forge?.on ? structuredClone(forge.specs) : [];
-  return { version: 1, id: `field-${seed}`, seed, fighterId, startedAt: now, stop: 0, hp, maxHp: hp, references: Math.max(0, bonusHp), rerolls: config.rerollsPerRun, rerolled: {}, plan: config.plan, eventsSeen: [], added: [], removed: [], focus: 0, equipment: [], bouts: [], picks: [], status: "active", spares: config.spareUniforms ?? 0, forge: specs.length ? { specs } : null, ...(worldFlags.length ? { worldFlags: [...worldFlags] } : {}) };
+  return { version: 1, id: `field-${seed}`, seed, fighterId, startedAt: now, stop: 0, hp, maxHp: hp, references: Math.max(0, bonusHp), rerolls: config.rerollsPerRun, rerolled: {}, plan: config.plan, eventsSeen: [], added: [], removed: [], focus: 0, equipment: [], bouts: [], picks: [], status: "active", spares: config.spareUniforms ?? 0, forge: specs.length ? { specs } : null, ...(worldFlags.length ? { worldFlags: [...worldFlags] } : {}), edition };
 }
 
 /** The Forge Five every bout of this run brings: the copy taken when it started. */
@@ -107,10 +115,10 @@ export function offersFor(run: FieldRun): Offer[] {
   if (!stop || !dealsOffers(stop.kind)) return [];
   const times = rerollsAt(run, run.stop);
   const rng = offerRng(run.seed, run.stop, times, 2);
-  if (stop.kind === "supply" || stop.kind === "vending") return dealCardOffers(rng, config.offers, { edition: "first-printing", vendingCost: stop.kind === "vending" ? config.vendingHpCost : undefined });
+  if (stop.kind === "supply" || stop.kind === "vending") return dealCardOffers(rng, config.offers, { edition: runEdition(run), vendingCost: stop.kind === "vending" ? config.vendingHpCost : undefined });
   // After a reroll, the finds with fixed text that were just shown stay out; finds that deal a card deal a new one.
   const shown = times ? offersFor({ ...run, rerolled: { ...run.rerolled, [run.stop]: times - 1 } }).filter((offer) => !offer.catalogId).map((offer) => offer.boon) : [];
-  return dealFinds(run, rng, BOONS, config.offers, new Set(shown), "first-printing");
+  return dealFinds(run, rng, BOONS, config.offers, new Set(shown), runEdition(run));
 }
 
 /** Rerolls this run can still spend. */
@@ -159,7 +167,7 @@ export function passStop(run: FieldRun): FieldRun {
 }
 
 /** What an elite drops when beaten: a Locker Key for a piece of Equipment, the same for the same run and stop. */
-export const eliteReward = (run: FieldRun) => rngFor(run, run.stop, 6).pick(EQUIPMENT)!.catalogId;
+export const eliteReward = (run: FieldRun) => rngFor(run, run.stop, 6).pick(equipmentFor(runEdition(run)))!.catalogId;
 
 /** The Quick Duel setup for this bout: the run's state as an engine position. */
 export function boutSetup(run: FieldRun) {
@@ -168,32 +176,35 @@ export function boutSetup(run: FieldRun) {
   const boss = stop.kind === "boss";
   const elite = stop.kind === "elite";
   const opponentHp = floor.opponentHp + (boss ? floor.bossHpBonus : 0) + (elite ? config.eliteHpBonus : 0);
+  const tries = run.bouts.filter((bout) => bout.stop === run.stop);
   return {
     fighterId: run.fighterId,
     opponentId: opponentFor(run),
-    seed: (rngFor(run, run.stop, 3 + run.bouts.filter((bout) => bout.stop === run.stop).length).next() * 2 ** 31) >>> 0 || 1,
+    seed: (rngFor(run, run.stop, 3 + tries.length).next() * 2 ** 31) >>> 0 || 1,
     // An elite plays one difficulty above its floor.
     difficulty: elite ? stepUp(floor.difficulty) : floor.difficulty,
-    position: { seats: [seatPosition(run), { maxHp: opponentHp, hp: opponentHp }] },
-    event: { kind: "field-test", id: `${run.id}:${run.stop}:${run.bouts.filter((bout) => bout.stop === run.stop).length}` },
+    // A Spare Uniform retry is the same fight going on: the opponent keeps the damage from the last try.
+    position: { seats: [seatPosition(run), opponentSeat(opponentHp, tries.at(-1)?.opponentHpAfter)] },
+    event: { kind: "field-test", id: `${run.id}:${run.stop}:${tries.length}` },
   };
 }
 
 /** File a bout's result once. A win heals a little and moves on; a loss spends a Spare Uniform, or ends the run. */
-export function recordBout(run: FieldRun, { stop, won, hpAfter, opponentId, auto, attempt: filedAttempt }: { stop: number; won: boolean; hpAfter: number; opponentId: string; auto: boolean; attempt?: number }): FieldRun {
+export function recordBout(run: FieldRun, { stop, won, hpAfter, opponentId, auto, attempt: filedAttempt, opponentHpAfter }: { stop: number; won: boolean; hpAfter: number; opponentId: string; auto: boolean; attempt?: number; opponentHpAfter?: number }): FieldRun {
   // A stop is filed once won; a lost attempt can be retried with a Spare Uniform.
   if (run.status !== "active" || stop !== run.stop || run.bouts.some((bout) => bout.stop === stop && bout.won)) return run;
   const attempt = run.bouts.filter((bout) => bout.stop === stop).length;
   // A result screen that renders twice must not file the same attempt twice.
   if (filedAttempt !== undefined && filedAttempt !== attempt) return run;
-  const bouts = [...run.bouts, { stop, opponentId, won, hpAfter, auto, attempt }];
+  const kept = typeof opponentHpAfter === "number" && Number.isFinite(opponentHpAfter) ? { opponentHpAfter: Math.max(0, Math.round(opponentHpAfter)) } : {};
+  const bouts = [...run.bouts, { stop, opponentId, won, hpAfter, auto, attempt, ...kept }];
   const { kit, outcome } = afterBout({ ...run, bouts }, { won, hpAfter }, config);
   if (outcome === "spare") return kit;
   if (outcome === "out") return { ...kit, status: "lost" };
   const healed = kit;
   if (currentStop(run)?.kind !== "elite") return advance(healed);
   const reward = eliteReward(run);
-  return advance({ ...healed, equipment: [...run.equipment, reward], notice: { at: run.stop + 1, title: "Elite reward", text: `Locker Key: ${cardName(reward)}. You start every bout with it equipped.` } });
+  return advance({ ...healed, equipment: [...run.equipment, reward], notice: { at: run.stop + 1, title: "Elite reward", text: `Locker Key: ${cardNameIn(reward, runEdition(run))}. You start every bout with it equipped.` } });
 }
 
 // ---------- Office Incidents ----------
@@ -213,7 +224,7 @@ export function incidentFor(run: FieldRun): Incident | null {
   const fresh = open.filter((incident) => !(run.eventsSeen ?? []).includes(incident.id));
   const rng = rngFor(run, run.stop, 4);
   const incident: IncidentConfig = rng.pick(fresh.length ? fresh : open)!;
-  return { id: incident.id, title: incident.title, text: incident.text, choices: incident.choices.map((choice: IncidentConfig["choices"][number]) => { const effects = dealEffects(run, choice.effects, rng, "first-printing"); return { label: choice.label, summary: describeEffects(effects), effects }; }) };
+  return { id: incident.id, title: incident.title, text: incident.text, choices: incident.choices.map((choice: IncidentConfig["choices"][number]) => { const effects = dealEffects(run, choice.effects, rng, runEdition(run)); return { label: choice.label, summary: describeEffects(effects, runEdition(run)), effects }; }) };
 }
 
 /** Make a choice at an incident: its effects apply (a gamble rolls from the run's seed) and the run moves on. */

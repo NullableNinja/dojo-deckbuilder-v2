@@ -8,7 +8,7 @@ import { CareerRing, holdingsText, useCareerSummary } from "./career-ui";
 import { plural, rewardLabel, titleCase } from "./career-labels";
 import { careerStore, economy, type Reward } from "./career";
 import { useCareer } from "./use-career";
-import { navigate } from "./routing";
+import { navigate, replaceRoute } from "./routing";
 import { EDITION_POLICY } from "./edition-policy";
 import type { Edition } from "./editions";
 import { COLLECTION_PRINTINGS, collectionPrintingLabel, collectionSeriesName, RecentCards, seriesForPrinting, useCollectionFaces } from "./collection-shelf";
@@ -24,18 +24,19 @@ import { CollectionForgeTile } from "./forge-showcase";
 import { PrintingBanner } from "./printing-choice";
 import { FoilDrawDesk } from "./foil-draw";
 import { LevelMeter } from "./level-meter";
+import { cashLabel, shop } from "./shop";
 
-type CollectionTab = "progress" | "cards" | "wardrobe";
+type CollectionTab = "packs" | "supply" | "record" | "unlocks" | "cards" | "wardrobe";
 /** Unlocks shown before "Show all": the next two rows. */
 const UNLOCK_PREVIEW = 12;
 /** Levels shown before "Show all" (outside UX review, point 12): yours and the next two. */
 const LEVEL_PREVIEW = 3;
-// One tab at a time: your progress (levels, unlocks, how Merit works), your card series, and the Wardrobe with Diplomas.
-const COLLECTION_TABS: PageTab<CollectionTab>[] = [
-  { id: "progress", label: "Progress", hint: "Levels and unlocks" },
-  { id: "cards", label: "Card series", hint: "What you have collected" },
-  { id: "wardrobe", label: "Wardrobe", hint: "Card backs, tokens, titles, Diplomas" },
-];
+// One folder, one tab at a time (docs/design/pages/pages-plan.md, M10): the Pack Counter first, then the Supply Cabinet
+// and its foil desk, your Dojo Record (with how Merit is earned one tap away), what unlocks next, your card series and
+// the Wardrobe with Diplomas. The tab notes say where you stand.
+const COLLECTION_TAB_IDS: CollectionTab[] = ["packs", "supply", "record", "unlocks", "cards", "wardrobe"];
+const COLLECTION_TAB_LABELS: Record<CollectionTab, string> = { packs: "Packs", supply: "Supply", record: "Record", unlocks: "Unlocks", cards: "Series", wardrobe: "Wardrobe" };
+const BLANK_TABS: PageTab<CollectionTab>[] = COLLECTION_TAB_IDS.map((id) => ({ id, label: COLLECTION_TAB_LABELS[id] }));
 const PRINTING_TABS: PageTab<Edition>[] = COLLECTION_PRINTINGS.map((id) => ({ id, label: collectionPrintingLabel(id) }));
 
 type CatalogCard = { catalogId: string; name: string; image?: string };
@@ -74,7 +75,7 @@ function useUnlocks(roster: { characters: Set<string>; bosses: Set<string> } | n
   }, [roster]);
 }
 
-export default function CollectionPage({ art }: { art: CardArt }) {
+export default function CollectionPage({ art, routeTab }: { art: CardArt; routeTab?: string }) {
   const career = useCareer();
   const summary = useCareerSummary();
   const state = career.state;
@@ -86,7 +87,13 @@ export default function CollectionPage({ art }: { art: CardArt }) {
   const printingOrder = initialEdition === PRINTING_TABS[0].id ? PRINTING_TABS : [...PRINTING_TABS].reverse();
   const [edition, chooseEdition] = usePageTab(printingOrder, "dojo-deckbuilder-v2:paper-fu-collection-printing");
   const currentRef = useRef<HTMLLIElement>(null);
-  const [tab, chooseTab] = usePageTab(COLLECTION_TABS, "dojo-deckbuilder-v2:paper-fu-collection-tab");
+  const [tab, setTab] = usePageTab(BLANK_TABS, "dojo-deckbuilder-v2:paper-fu-collection-tab", BLANK_TABS.find((entry) => entry.id === routeTab)?.id);
+  const tabRoute = (next: CollectionTab) => ({ page: "collection" as const, tab: next });
+  /** A turn from inside a tab (To the Pack Counter, How Merit is earned) also moves the address. */
+  const chooseTab = (next: CollectionTab) => { setTab(next); replaceRoute(tabRoute(next)); };
+  // "How Merit is earned" opens from the page head in one tap: it turns to the Dojo Record and unfolds the table there.
+  const [earnOpen, setEarnOpen] = useState(false);
+  const showEarning = () => { chooseTab("record"); setEarnOpen(true); window.requestAnimationFrame(() => { const table = document.getElementById("merit-earned"); table?.scrollIntoView({ block: "start", behavior: "auto" }); table?.querySelector("summary")?.focus({ preventScroll: true }); }); };
   const [showAllUnlocks, setShowAllUnlocks] = useState(false);
   const [showAllLevels, setShowAllLevels] = useState(false);
   const [binderId, setBinderId] = useState<string | null>(null);
@@ -124,28 +131,40 @@ export default function CollectionPage({ art }: { art: CardArt }) {
   const binderSeries = editionSeries.find((entry) => entry.id === binderId) ?? editionSeries.find((entry) => entry.unlocked && !entry.complete) ?? editionSeries[0];
   const filed = editionSeries.reduce((total, entry) => total + entry.owned, 0);
   const inSeries = editionSeries.reduce((total, entry) => total + entry.total, 0);
+  const hints: Record<CollectionTab, string> = {
+    packs: summary.tickets ? `${summary.tickets} ${summary.tickets === 1 ? "ticket" : "tickets"}` : "No tickets",
+    supply: summary.readOnly ? "Foil desk" : cashLabel(shop.balance(state).left),
+    record: `Level ${summary.level}`,
+    unlocks: nextUnlock ? `Next at Level ${nextUnlock.level}` : "All cleared",
+    cards: `${filed} of ${inSeries} filed`,
+    wardrobe: summary.diploma,
+  };
+  const tabs: PageTab<CollectionTab>[] = BLANK_TABS.map((entry) => ({ ...entry, hint: hints[entry.id] }));
 
   return <main className="page-shell shell collection-page" aria-labelledby="collection-title">
     <header className="collection-heading">
       <h1 id="collection-title">Collection</h1>
       <span>Clearance Level {summary.level} · <b className="collection-score" title="Your collection score: every card, foil, finished series and fighter adds to it">Collection {score.toLocaleString()}</b></span>
+      <button type="button" className="text-link collection-earn-link" onClick={showEarning}>How Merit is earned <span aria-hidden="true">›</span></button>
     </header>
     <div className="collection-printings" role="group" aria-label="Collection printing">
       {COLLECTION_PRINTINGS.map((printing) => <button key={printing} type="button" aria-pressed={printing === edition} onClick={() => chooseEdition(printing)}>{collectionPrintingLabel(printing)}</button>)}
     </div>
-    <PrintingBanner />
-
-    {state.openDojo && <aside className="collection-note" role="note"><p><b>Open Dojo is on.</b> The full catalog is on loan and matches pay nothing. Your record is safe.</p><button type="button" className="button ghost" onClick={() => careerStore.setOpenDojo(false)}>Back to My Collection</button></aside>}
-    <PackCounter edition={edition} series={editionSeries} state={state} readOnly={summary.readOnly} />
-    <StarterKitBanner state={state} art={art} />
-    <RecentCards edition={edition} opened={state.opened} faces={faces} />
-    <button type="button" className="button ghost collection-browse" onClick={() => navigate({ page: "cards", edition })}>Browse all cards <span aria-hidden="true">→</span></button>
-    {!summary.readOnly && <SupplyCabinet state={state} />}
-    <FoilDrawDesk />
-    <TodaysFiling art={art} />
-
-    <PageTabs id="collection" label="Collection details" tabs={COLLECTION_TABS} value={tab} onChange={chooseTab}>
-      {tab === "progress" && <>
+    <PrintingBanner compact />
+    <PageTabs id="collection" label="Collection" tabs={tabs} value={tab} onChange={setTab} route={tabRoute} sticky className="collection-folder">
+      {tab === "packs" && <>
+        {state.openDojo && <aside className="collection-note" role="note"><p><b>Open Dojo is on.</b> The full catalog is on loan and matches pay nothing. Your record is safe.</p><button type="button" className="button ghost" onClick={() => careerStore.setOpenDojo(false)}>Back to My Collection</button></aside>}
+        <PackCounter edition={edition} series={editionSeries} state={state} readOnly={summary.readOnly} />
+        <StarterKitBanner state={state} art={art} />
+        <RecentCards edition={edition} opened={state.opened} faces={faces} />
+        <button type="button" className="button ghost collection-browse" onClick={() => navigate({ page: "cards", edition })}>Browse all cards <span aria-hidden="true">→</span></button>
+        <TodaysFiling art={art} />
+      </>}
+      {tab === "supply" && <>
+        {!summary.readOnly && <SupplyCabinet state={state} />}
+        <FoilDrawDesk />
+      </>}
+      {tab === "record" && <>
         <header className="collection-hero">
           <CareerRing fraction={summary.fraction} size={132} stroke={9} className="collection-ring"><b>{summary.level}</b><small>Level</small></CareerRing>
           <div className="collection-hero-copy">
@@ -157,14 +176,29 @@ export default function CollectionPage({ art }: { art: CardArt }) {
             <div className="collection-ticket"><b>{summary.tickets}</b><span>Booster {summary.tickets === 1 ? "Ticket" : "Tickets"}</span></div>
             <span className="collection-stubs" role="img" aria-label={`${summary.stubs} of ${summary.stubRate} stubs`}>{Array.from({ length: summary.stubRate }, (_, index) => <i key={index} className={index < summary.stubs ? "is-held" : ""} />)}<small>{summary.stubs}/{summary.stubRate} stubs</small></span>
             {summary.tickets > 0
-              ? <button type="button" className="button primary" onClick={() => document.getElementById("pack-counter-title")?.scrollIntoView({ block: "center" })}>To the Pack Counter ↑</button>
+              ? <button type="button" className="button primary" onClick={() => chooseTab("packs")}>To the Pack Counter</button>
               : <button type="button" className="button ghost" onClick={() => navigate({ page: "playtest" })}>Play a match to earn one</button>}
           </div>
         </header>
-
+        <details className="collection-block collection-earn" id="merit-earned" open={earnOpen} onToggle={(event) => setEarnOpen(event.currentTarget.open)}>
+          <summary><span className="eyebrow">How Merit is earned</span><b id="earn-title">Every finished match pays</b></summary>
+          <dl>
+            <div><dt>Win</dt><dd>+{win.merit} Merit · {plural(win["booster-ticket"] ?? 0, "Booster Ticket")}</dd></div>
+            <div><dt>Close the match</dt><dd>+{loss.merit} Merit · {plural(loss["ticket-stub"] ?? 0, "Ticket Stub")}</dd></div>
+            <div><dt>Stubs</dt><dd>{plural(summary.stubRate, "stub")} make a Booster Ticket</dd></div>
+            <div><dt>Belt promotions</dt><dd>+{bonus("belt-promotion").merit} Merit each, in the match</dd></div>
+            <div><dt>First win of the day</dt><dd>+{bonus("first-win-of-day").merit} Merit · {plural(bonus("first-win-of-day")["ticket-stub"], "stub")}</dd></div>
+            <div><dt>Three wins in a row</dt><dd>+{plural(bonus("win-streak")["ticket-stub"], "stub")}</dd></div>
+            <div><dt>Beat a Master</dt><dd>+{plural(bonus("master-win")["ticket-stub"], "stub")}</dd></div>
+            <div><dt>Difficulty</dt><dd>{Object.entries(multipliers).map(([key, value]) => `${titleCase(key)} ×${value}`).join(" · ")}</dd></div>
+            <div><dt>Foil Sheets</dt><dd>A quarter of the way to each level, at every level-up and from events · one sheet draws one foil</dd></div>
+            <div><dt>Holdings now</dt><dd>{holdingsText(summary)} · {summary.sheets} {summary.sheets === 1 ? "Foil Sheet" : "Foil Sheets"}</dd></div>
+          </dl>
+          <p className="collection-fineprint">Matches shorter than {economy.packs.earnRules.eligibility.minimumCompletedRounds} rounds and Open Dojo matches pay nothing. Your record lives in this browser; export or import it from Settings.</p>
+        </details>
         <section className="collection-block" aria-labelledby="track-title">
           <header><span className="eyebrow">The level track</span><h2 id="track-title">{economy.levels.length} levels of paperwork</h2><p>Every level pays four times: a Foil Sheet a quarter of the way, something good halfway, a keepsake at three quarters, and then the level-up itself: new modes, fighters, Forge slots and Gold Stars. Merit comes from every match you finish.</p></header>
-          <ol className={`level-track${showAllLevels ? "" : " is-preview"}`} id="level-track">
+          <ol className={`level-track${showAllLevels ? "" : " is-preview"}`} id="level-track" data-pager-ignore="">
             {(showAllLevels ? economy.levels : previewLevels(summary.level)).map((entry) => {
               const careerState = careerStore.get().state ?? { claimedQuarters: [] };
               const state = entry.level < summary.level ? "cleared" : entry.level === summary.level ? "current" : "locked";
@@ -183,11 +217,13 @@ export default function CollectionPage({ art }: { art: CardArt }) {
           <button type="button" className="text-link collection-more" aria-expanded={showAllLevels} aria-controls="level-track" onClick={() => setShowAllLevels((value) => !value)}>{showAllLevels ? "Show your level and the next two" : `Show all ${economy.levels.length} levels`}</button>
           {summary.progress.maxed && <p className="level-track-end">Past level {economy.levels.length}, every {economy.packs.levelTrack.afterFinalLevel?.meritPerReward?.toLocaleString() ?? "2,000"} Merit pays another Booster Ticket.</p>}
         </section>
-        {/* Forged cards: the Forge Five slots open on the track above. */}
+      </>}
+      {tab === "unlocks" && <>
+        {/* Forged cards: the Forge Five slots open on the level track. */}
         <CollectionForgeTile />
         <section className="collection-block" aria-labelledby="roster-title">
           <header><span className="eyebrow">{fightersOwned} of {fightersTotal} fighters · {bossesOwned} of {bossesTotal} Bosses</span><h2 id="roster-title">Fighters and Bosses to unlock</h2><p>{nextUnlock ? <>Next up: <b>{nextUnlock.name}</b> at Level {nextUnlock.level}.</> : "Everyone has been cleared for duty."} Computer opponents may field anyone.</p></header>
-          <ul className="unlock-grid">
+          <ul className="unlock-grid" data-pager-ignore="">
             {(showAllUnlocks ? unlocks : unlocks.slice(0, UNLOCK_PREVIEW)).map((entry) => {
               const card = CARDS.get(entry.catalogId);
               const art = card ? (fighterIllustrationUrl(card) ?? artistUrl(card)) : undefined;
@@ -200,27 +236,11 @@ export default function CollectionPage({ art }: { art: CardArt }) {
           </ul>
           {unlocks.length > UNLOCK_PREVIEW && <button type="button" className="text-link collection-more" aria-expanded={showAllUnlocks} onClick={() => setShowAllUnlocks((value) => !value)}>{showAllUnlocks ? "Show fewer" : `Show all ${unlocks.length}`}</button>}
         </section>
-        <section className="collection-block collection-earn" aria-labelledby="earn-title">
-          <header><span className="eyebrow">How Merit works</span><h2 id="earn-title">Every finished match pays</h2></header>
-          <dl>
-            <div><dt>Win</dt><dd>+{win.merit} Merit · {plural(win["booster-ticket"] ?? 0, "Booster Ticket")}</dd></div>
-            <div><dt>Close the match</dt><dd>+{loss.merit} Merit · {plural(loss["ticket-stub"] ?? 0, "Ticket Stub")}</dd></div>
-            <div><dt>Stubs</dt><dd>{plural(summary.stubRate, "stub")} make a Booster Ticket</dd></div>
-            <div><dt>Belt promotions</dt><dd>+{bonus("belt-promotion").merit} Merit each, in the match</dd></div>
-            <div><dt>First win of the day</dt><dd>+{bonus("first-win-of-day").merit} Merit · {plural(bonus("first-win-of-day")["ticket-stub"], "stub")}</dd></div>
-            <div><dt>Three wins in a row</dt><dd>+{plural(bonus("win-streak")["ticket-stub"], "stub")}</dd></div>
-            <div><dt>Beat a Master</dt><dd>+{plural(bonus("master-win")["ticket-stub"], "stub")}</dd></div>
-            <div><dt>Difficulty</dt><dd>{Object.entries(multipliers).map(([key, value]) => `${titleCase(key)} ×${value}`).join(" · ")}</dd></div>
-            <div><dt>Foil Sheets</dt><dd>A quarter of the way to each level, at every level-up and from events · one sheet draws one foil</dd></div>
-            <div><dt>Holdings now</dt><dd>{holdingsText(summary)} · {summary.sheets} {summary.sheets === 1 ? "Foil Sheet" : "Foil Sheets"}</dd></div>
-          </dl>
-          <p className="collection-fineprint">Matches shorter than {economy.packs.earnRules.eligibility.minimumCompletedRounds} rounds and Open Dojo matches pay nothing. Your record lives in this browser; export or import it from Settings.</p>
-        </section>
       </>}
       {tab === "cards" && <>
         <section className="collection-block" aria-labelledby="series-title">
           <header><span className="eyebrow">{collectionPrintingLabel(edition)} · {filed} of {inSeries} series cards filed</span><h2 id="series-title">Card series</h2><p>Booster packs hold up to five cards you have not filed yet. Finishing a series pays every time: its rewards, and confetti. Choose a series to open its binder page.</p></header>
-          <div className="series-grid">
+          <div className="series-grid" data-pager-ignore="">
             {editionSeries.map((entry) => <button type="button" key={entry.id} aria-pressed={entry.id === binderSeries?.id} onClick={() => setBinderId(entry.id)} className={`series-card${entry.unlocked ? "" : " is-locked"}${entry.complete ? " is-complete" : ""}`}>
               <h3>{collectionSeriesName(entry.name)}</h3>
               <div className="series-bar" role="img" aria-label={`${entry.owned} of ${entry.total} cards`}><i style={{ width: `${entry.total ? Math.round((entry.owned / entry.total) * 100) : 0}%` }} /></div>
@@ -229,11 +249,11 @@ export default function CollectionPage({ art }: { art: CardArt }) {
             </button>)}
           </div>
         </section>
-        {binderSeries && <SeriesBinder key={binderSeries.id} series={binderSeries} edition={edition} state={state} />}
+        {binderSeries && <SeriesBinder key={binderSeries.id} series={binderSeries} edition={edition} state={state} preview />}
       </>}
       {tab === "wardrobe" && <>
         <Wardrobe level={summary.position} />
-        <DiplomaWall level={summary.level} />
+        <DiplomaWall level={summary.level} inSheet />
       </>}
     </PageTabs>
   </main>;

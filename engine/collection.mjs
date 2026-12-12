@@ -10,8 +10,10 @@
 import { Rng } from "./rng.mjs";
 
 export const CAREER_SCHEMA = 2;
+/** The version of the one-collection migration (cut-over M10), kept on the career as `collectionMigration.version`. */
+export const COLLECTION_MIGRATION = 1;
 import { mergeUsage, recordPlays, stampLadder, stampsOf } from "./card-stamps.mjs";
-import { chargeTimesheet, mergeTimesheets, readTimesheet, timesheetStatus, validateTimesheetRules } from "./timesheet.mjs";
+import { chargeTimesheet, mergeTimesheets, readTimesheet, timesheetExempt, timesheetStatus, validateTimesheetRules } from "./timesheet.mjs";
 import { creditPaidTimeOff, mergePaidTimeOff, readPaidTimeOff, spendPaidTimeOff, validatePaidTimeOffRules } from "./paid-time-off.mjs";
 const TICKET = "booster-ticket";
 const STUB = "ticket-stub";
@@ -64,19 +66,27 @@ export function validateClearanceRules(rules, timesheetRules = null) {
  * Bind the economy to one packs.json and one card catalog. Everything is precomputed once, so the
  * returned functions are cheap enough to call on every render.
  */
-export function createEconomy(packs, cards, stamps = null) {
+export function createEconomy(packs, cards, stamps = null, { secondPrintingSeries = null } = {}) {
   const ladder = stamps ? stampLadder(stamps) : null;
   const cardsById = new Map(cards.map((card) => [card.catalogId, card]));
   // The Second Printing is collected in packs too: each First Printing booster gets a mirror series of the same cards'
   // redesigned versions (collection keys "SP:" + catalog ID), opening a few Clearance Levels after the original. Only
   // cards the catalog holds are dealt, so the mirrors follow content/editions/second-printing/collectible.json.
   const mirrorRules = packs.secondPrinting ?? null;
-  const mirrors = !mirrorRules ? [] : packs.packs.filter((pack) => pack.kind === "booster").map((pack) => ({
+  // Cut-over M10: the Second Printing series are their own card lists (content/editions/second-printing/series.json),
+  // passed in as `secondPrintingSeries`; a booster with no list of its own still gets the computed mirror.
+  const explicit = !mirrorRules ? [] : (secondPrintingSeries?.series ?? []).map((entry) => ({
+    id: entry.id, kind: "booster", edition: "second-printing", mirrorOf: entry.from, name: entry.name, tagline: entry.tagline, description: entry.description,
+    themeBuildPaths: entry.themeBuildPaths ?? [], completionRewards: entry.completionRewards ?? mirrorRules.mirrorCompletionRewards ?? [],
+    cards: (entry.cards ?? []).filter((card) => cardsById.has(card.catalogId)),
+  })).filter((pack) => pack.cards.length);
+  const listed = new Set(explicit.map((pack) => pack.mirrorOf));
+  const mirrors = !mirrorRules ? [] : [...explicit, ...packs.packs.filter((pack) => pack.kind === "booster" && !listed.has(pack.id)).map((pack) => ({
     id: `${pack.id}${mirrorRules.idSuffix}`, kind: "booster", edition: "second-printing", mirrorOf: pack.id,
     name: `${pack.name}${mirrorRules.nameSuffix}`, tagline: pack.tagline, description: pack.description, themeBuildPaths: pack.themeBuildPaths,
     completionRewards: mirrorRules.mirrorCompletionRewards ?? [],
     cards: pack.cards.map((entry) => ({ catalogId: `${mirrorRules.keyPrefix}${entry.catalogId}`, name: entry.name })).filter((entry) => cardsById.has(entry.catalogId)),
-  })).filter((pack) => pack.cards.length);
+  })).filter((pack) => pack.cards.length)];
   const allPacks = [...packs.packs, ...mirrors];
   const packById = new Map(allPacks.map((pack) => [pack.id, pack]));
   const packIds = (pack) => pack.cards.map((entry) => entry.catalogId);
@@ -633,6 +643,11 @@ export function createEconomy(packs, cards, stamps = null) {
     const line = { id: "timesheet", merit: 0, tickets: 0, stubs: 0, source, charged: charge.paid, asked, short: charge.short, ...(unpaid ? { unpaid: true } : {}), used: status.used, allowance: status.allowance, carried: status.carried };
     return { line, fields: { timesheet: charge.sheet }, paid: charge.paid };
   }
+  /** The payroll's "timesheet-exempt" line for an exempt match with Merit earned without the player (null when none was). */
+  function exemptLine(parts, source) {
+    const asked = parts.reduce((sum, part) => sum + part, 0);
+    return { line: asked > 0 ? { id: "timesheet-exempt", merit: 0, tickets: 0, stubs: 0, source, asked } : null, fields: {}, paid: asked };
+  }
   const modeRule = (mode) => earn.modes.find((entry) => entry.mode === mode) ?? {};
 
   /** Bonuses a receipt qualifies for, by the earn rules' `when` vocabulary. */
@@ -826,7 +841,10 @@ export function createEconomy(packs, cards, stamps = null) {
     const parts = unwatchedParts(lines, shares);
     const before = lines.map((line) => line.merit);
     const source = unattended ?? "unwatched";
-    const charged = chargeLines(state, lines, parts, { day, source, unpaid: Boolean(unattended && receipt.timesheet?.unpaid) });
+    // An exempt event (earnRules.timesheet.exempt, Story Mode) pays every line in full and leaves the Timesheet alone;
+    // what was earned without the player still counts toward the level at its source's weight (countLines).
+    const exempt = timesheetExempt(timesheetRules, receipt.event);
+    const charged = exempt ? exemptLine(parts, source) : chargeLines(state, lines, parts, { day, source, unpaid: Boolean(unattended && receipt.timesheet?.unpaid) });
     countLines(lines, before, parts, shares, source);
     // Paid Time Off (engine/paid-time-off.mjs): a match played by hand draws its bonus from the bank, scaled by the
     // share of turns played by hand. A match played wholly without its player never touches it.
@@ -1137,8 +1155,42 @@ export function createEconomy(packs, cards, stamps = null) {
     return settle(merged).state;
   }
 
+  // ---- One collection (cut-over M10; run by the switch, M11) ---------------------------------
+  /**
+   * Moves a career to one collection: every First Printing card it owns also becomes its Second Printing card of the
+   * same catalog ID ("SP:" key), a First Printing foil becomes that card's Second Printing foil, and First Printing card
+   * stamps (plays and wins) are added into the Second Printing key so no card loses a rung. Nothing is removed: the
+   * career owns the union. Versioned and idempotent (`collectionMigration`), so a second run changes nothing. Returns
+   * the new state and a summary: the cards added, the foils carried, the stamps merged and the cards whose name changed.
+   */
+  function migrateToOneCollection(state) {
+    const prefix = mirrorRules?.keyPrefix ?? "SP:";
+    if (state.collectionMigration?.version >= COLLECTION_MIGRATION) return { state, summary: { already: true, added: [], foils: [], stamps: [], renamed: [] } };
+    const twin = (id) => (id.startsWith(prefix) ? null : cardsById.has(`${prefix}${id}`) ? `${prefix}${id}` : null);
+    const owned = ownedCards(state);
+    const added = [...owned].map(twin).filter((key) => key && !owned.has(key));
+    const foilsHeld = new Set(state.foils ?? []);
+    const foils = [...foilsHeld].map(twin).filter((key) => key && !foilsHeld.has(key));
+    const usage = { ...(state.usage ?? {}) };
+    const stamps = [];
+    for (const [key, entry] of Object.entries(state.usage ?? {})) {
+      const to = twin(key);
+      if (!to || !(entry.plays || entry.wins)) continue;
+      const into = usage[to] ?? { plays: 0, wins: 0 };
+      usage[to] = { ...into, plays: (into.plays ?? 0) + (entry.plays ?? 0), wins: (into.wins ?? 0) + (entry.wins ?? 0) };
+      stamps.push(to);
+    }
+    const renamed = added.map((key) => ({ catalogId: key.slice(prefix.length), from: cardsById.get(key.slice(prefix.length))?.name, to: cardsById.get(key)?.name }))
+      .filter((entry) => entry.from && entry.to && entry.from !== entry.to);
+    const next = {
+      ...state, opened: [...state.opened, ...added], ...(foils.length || state.foils ? { foils: [...(state.foils ?? []), ...foils] } : {}),
+      ...(stamps.length || state.usage ? { usage } : {}), collectionMigration: { version: COLLECTION_MIGRATION, added: added.length, foils: foils.length, renamed: renamed.length },
+    };
+    return { state: next, summary: { already: false, added, foils, stamps, renamed } };
+  }
+
   return {
-    packs, unlockEverything, cardsPerPack, boosters, kits, everyProfile, levels,
+    packs, unlockEverything, cardsPerPack, boosters, kits, everyProfile, levels, migrateToOneCollection,
     stampLadder: ladder, levelFor, levelOf, levelProgress, progressOf, quarterThreshold, trackPosition, earnedTrackRewards, upcomingMilestones, modeUnlockLevel, curveRevision, diplomaFor, pendingKitChoices, ownedCards, seriesStatus, unlockedRoster, editionUnlockLevel, editionUnlocked, forgeSlotLevels, forgeSlotsOpen, unlockSource,
     seriesRewards, revealPlan, collectionScore, FOIL_SHEET,
     collectionComplete, foilRules, foilCurrency, ownedFoils, foilsComplete, nothingLeftToCollect, foilPool, foilDrawBlocker, drawFoil, ticketUse, foilTally, settle, migrateCurve, newCareer, chooseStarterKit, boosterBlocker, openBooster, claimCard, isCollectible: (catalogId) => collectibleSet.has(catalogId), applyMatchResult, applyFieldTestRun, applyWeeklyBoss, applyJobBoard, applyPunchCard, grantRewards, timesheet, timesheetRules, paidTimeOff, clearanceRules, clearanceWeight, lifetimeMerit, applyPaidTimeOffHours, applySparringSheet,

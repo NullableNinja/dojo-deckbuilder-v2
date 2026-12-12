@@ -99,6 +99,9 @@ VARIANT: parry-3.printer-plain
 - Every board names its shape in `topology`: `hand` (positions placed by hand over the board art), `ring-wings`,
   `figure-8`, `two-loops`, `switchback` or `hub-spokes`. A package's playable chapters use at least four shapes. The
   shape is how the board is drawn; the rules read only the spaces and their edges.
+- To place spaces on delivered board art, run `npm run dev` and open `/dojo-deckbuilder-v2/spot-picker.html`: pick the
+  chapter, load the art, drag each space onto it (or select it and tap where it goes; arrow keys nudge), watch the
+  "too close to tap" warning, and download `board.json` into the chapter's folder. The page is never in a build.
 - Every board has at least one shortcut tube (`"kind": "shortcut"`, `exit`, `cost` in Receipts), and about one space in
   six acts when the peg passes it (a hazard, a witness, the Front Desk, or a noticeboard with `passing`).
 - A board goal (`objective`) needs as many ways to progress as its `count`: spaces with `"objective": true`, or exact
@@ -121,7 +124,22 @@ Missing art is a warning, never an error: every screen has a paper placeholder. 
 `npm run story:check -- --sim 200` also plays every chapter 200 times from seeds and checks the bands: 14-20 rolls,
 2 laps, 3-4 bouts, 5-7 level-ups, 8-12 events met, at least 85% of runs reaching the boss gate, no voice over 40% of the
 events met, no repeated events, no perk offered twice, every level-up with two fight perks, every lost run paying a
-consolation, no soft-locks.
+consolation, no soft-locks, and at least 3 board changes as each new lap begins (in 95% of laps).
+
+## Laps change the board
+
+As each lap after the first begins, the board changes and the changed spaces wear a "New" tab for that lap. A chapter's
+own changes go in `chapter.json` `laps.mutations` (`{ "onLap": 2, "label": "Someone has put the kettle on", "effects":
+[{ "kind": "board.plant", "tileKind": "rest", "ahead": [1, 4] }] }`). On top of those, the package's `rules.lapMutations`
+apply every lap from lap 2; the engine's defaults are: the shop restocks, a visited event becomes a **Carbon challenge**
+(an optional bout off the docket that pays a card pick; a loss halves HP and never ends the run), a new event is planted
+ahead, fights already won become training, and a closed door is propped open. A change is announced only when it changed
+a space. Set `laps.defaultMutations: false` on a chapter to use only its own.
+
+Board effects for mutations: `board.plant` (`tileKind`, `ahead: [min, max]`), `board.transform` (`from`, `tileKind`,
+`where`: `any`, `visited` or `won`; one space, or every one with `all: true`), `board.restock`, `board.door` (`state`
+`open` or `closed`, `all`), `board.swap` (`within`). The board's skeleton (start, gate, story stops, doors, keys,
+crossroads, shortcuts) never changes.
 
 ## World Changes: the story changes the game
 

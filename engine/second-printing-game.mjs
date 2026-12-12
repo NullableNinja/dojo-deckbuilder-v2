@@ -26,7 +26,7 @@ import { plainProgram } from "./effect-compositions.mjs";
 import { bossHostReasons } from "./boss-procedures.mjs";
 import { fillsSlot, performStrikeProcedure } from "./strike-procedures.mjs";
 import { attackFilterAccepts, boundedRepeat, cardSelectAccepts, comboWindow, grantsAnyZone, printedStrikeFacts, SELECT_ZONES, selectPiles } from "./combo-programs.mjs";
-import { activationUsable, actualCardType, comboActivationReady, costedUseOpen, eventActionUsable, offeredUseStillPayable, choiceOptions, conditionsPass, inspectCardProgram, PENDING, playAwaitsMoreAttacks, preflightPasses, resume, runOps, runTrigger, sceneAttackZones, scenePurchaseDiscounts } from "./effect-program.mjs";
+import { activationUsable, actualCardType, comboActivationReady, costedUseOpen, eventActionUsable, offeredUseStillPayable, choiceOptions, conditionsPass, inspectCardProgram, PENDING, playAwaitsMoreAttacks, preflightFailure, resume, runOps, runTrigger, sceneAttackZones, scenePurchaseDiscounts } from "./effect-program.mjs";
 import { createDurabilityState, settleDurabilityUse } from "./paper-fu-durability.mjs";
 import { comboContext, evaluateRequirements } from "./combo-runtime.mjs";
 import { addMomentum, breakthroughPatterns, comboLearningRules, comboMomentumCost, draftOffers, seededRoll, strikeMomentum } from "./learned-combos.mjs";
@@ -2436,10 +2436,22 @@ export class SecondPrintingGame extends Game {
     return this.consumablePlayableIn(card, "incoming-attack");
   }
 
-  canPlayCard(player, card) {
-    if (!super.canPlayCard(player, card)) return false;
+  /** A card with a program must pass its preflight: its mandatory costs payable ("cost"), its "play only if" true ("condition"). */
+  cardPlayBlock(player, card) {
+    const blocked = super.cardPlayBlock(player, card);
+    if (blocked) return blocked;
     const program = this.program(card);
-    return !program || card.subtype === "Attack" || attackPower(card) > 0 || preflightPasses(this.runFor(player, card, "onPlay", { attackCard: null }), program);
+    if (!program || card.subtype === "Attack" || attackPower(card) > 0) return null;
+    return preflightFailure(this.runFor(player, card, "onPlay", { attackCard: null }), program);
+  }
+
+  /** "You cannot play Attacks / Katas" restrictions, and Stapled with nothing left to pull the staple with. */
+  turnPlayRestriction(player, card) {
+    const blocked = super.turnPlayRestriction(player, card);
+    if (blocked) return blocked;
+    if (attackPower(card) > 0 && (this.restricted(player.id, "playAttack") || !this.stapleAllows(player.id, card.instanceId))) return "restricted";
+    if (isKataCard(card) && this.restricted(player.id, "playKata")) return "restricted";
+    return null;
   }
 
   /** A card with a program waits for the Attacks its printed play counts; other cards answer from the registry. */

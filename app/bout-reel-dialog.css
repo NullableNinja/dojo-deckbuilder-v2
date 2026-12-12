@@ -123,3 +123,7 @@
 .reel-status > div { min-width: 0; }
 .reel-status dt { color: var(--pf-brass-on-ink); font: 800 9px/1.3 var(--pf-label); letter-spacing: .1em; text-transform: uppercase; }
 .reel-status dd { margin: 0; font: 800 13px/1.3 var(--pf-mono); overflow-wrap: anywhere; }
+/* Ringside speeds (Story Mode, SM2-135): Step, 1×, 2×, 4× as one radio row; the chosen one inked. */
+.bout-reel__speeds { display: flex; gap: 4px; margin-right: auto; }
+.bout-reel__speeds .button { min-width: 44px; padding-inline: 10px; }
+.bout-reel__speeds .button[aria-checked="true"] { color: var(--pf-on-action); background: var(--pf-action); border-color: var(--pf-action); }

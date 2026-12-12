@@ -48,6 +48,8 @@ export const SAVE_RECORDS: readonly SaveRecordSpec[] = [
   // progress as seed + actions. The story archive (ARCHIVE_KEY) keeps the v1 Story Mode save's permanent finds,
   // union-merged on every load by absorbV1.
   ...local("progress", ["paper-fu-story-saga-v1", "paper-fu-story-archive-v1"]),
+  // How Story Mode v2 plays here (app/saga-prefs.ts): Auto-roll, Auto-steer and Fast animations.
+  ...local("setting", ["paper-fu-story-play-v1"]),
   // Guided tours (docs/spotlight-tutorial-plan.md §3.4): where each spotlight tour stands (in progress at a step,
   // declined, skipped or completed).
   ...local("progress", ["paper-fu-tours-v1"]),
@@ -88,6 +90,8 @@ export const SAVE_RECORDS: readonly SaveRecordSpec[] = [
     "signin-reminder-shown",
     // A sign-in link merged this device with the account: the ID card opens on "Welcome back" after the reload, once.
     "cloud-arrival",
+    // The phone pages' folder tabs (docs/design/pages/pages-plan.md): Home's lower folder, Personnel Files.
+    "paper-fu-home-folder", "paper-fu-personnel-tab",
   ]),
   ...visit(["ddb-reloaded-"], { family: true }),
 ];
