@@ -25,6 +25,7 @@ import { paperScrollBehavior, prefersReducedMotion } from "./paper-toast-context
 import { navigate, serializeRoute } from "./routing";
 import "./fundamentals.css";
 import { HeroIntro } from "./hero-intro";
+import { useMediaQuery } from "./use-media-query";
 
 type Card = { catalogId: string; name: string; cardType: string };
 const CARDS = (cardsJson as unknown as { cards: Card[] }).cards;
@@ -130,7 +131,9 @@ function StudyNotes({ examiner, edition }: { examiner: Examiner; edition: Editio
   const solved = readKataProgress();
   const practice = practiceFor(examiner, edition);
   const techniques = techniquesFor(examiner, edition);
-  return <>
+  // Phones fold the study notes behind one row, so an exhibit is the examiner and the exam (mobile audit reference-5).
+  const phone = useMediaQuery("(max-width: 760px), (max-height: 500px) and (orientation: landscape)");
+  const notes = <>
     <div className="exhibit-practice">
       <h3>Recommended practice <small>· Kata Problems</small></h3>
       <ul>{practice.map((problem) => <li key={problem.id}><button type="button" onClick={() => launchKata(problem)}><span>{solved[problem.id]?.solvedAt ? "✓" : `#${problem.number}`}</span>{problem.title}</button></li>)}</ul>
@@ -140,6 +143,11 @@ function StudyNotes({ examiner, edition }: { examiner: Examiner; edition: Editio
       <ul>{techniques.map((card) => <li key={card.catalogId}><a href={serializeRoute({ page: "cards", cardId: card.catalogId })}>{card.name}</a></li>)}</ul>
     </div>}
   </>;
+  if (!phone) return notes;
+  return <details className="exhibit-study">
+    <summary>Study notes <small>{practice.length} Kata {practice.length === 1 ? "Problem" : "Problems"}{techniques.length ? ` · ${techniques.length} ${techniques.length === 1 ? "card" : "cards"}` : ""}</small></summary>
+    {notes}
+  </details>;
 }
 
 /** The last page: sealed until all four exams are passed, then the certification and where the binder points next. */
