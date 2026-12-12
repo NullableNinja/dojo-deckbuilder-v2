@@ -111,7 +111,8 @@ function FighterPick({ best, onPick }: { best: FieldBest; onPick: (id: string) =
         <span className="field-pick-record">{isChosen && <b aria-hidden="true">✓ </b>}{recordText}</span>
       </button></li>;
     })}</ul>
-    <div className="field-clock-in pf-pinned-cta">
+    {/* Pinned only once a fighter is chosen: before that the greyed bar would float over the references note (ladder-8). */}
+    <div className={`field-clock-in${chosen ? " pf-pinned-cta" : ""}`}>
       <button type="button" className="button primary" disabled={!chosen} onClick={() => chosen && onPick(chosen.catalogId)}>{chosen ? <>Clock in as {shortName(chosen.catalogId)} <span aria-hidden="true">→</span></> : "Pick a fighter to clock in"}</button>
     </div>
   </section>;

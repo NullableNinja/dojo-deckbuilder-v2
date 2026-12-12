@@ -16,6 +16,7 @@ import { MobileDojoHome } from "./mobile-dojo-home";
 import { ModeGate, packsLockedAt, useModeAccess } from "./mode-gate";
 import { awaitingReveal } from "./mode-reveal";
 import { ModeRevealMount, useRevealRecord } from "./mode-reveal-stage";
+import { reprintNoteMayBeOwed } from "./reprinted-cards-gate";
 import { DeferredCeremonyMount } from "./deferred-ceremony-mount";
 import type { ModeAccess } from "./mode-unlocks";
 import { facingProps } from "./fighter-art";
@@ -416,7 +417,7 @@ export default function CompanionApp() {
   // (the Founder's frame) as the sign-in session arrives or leaves.
   const held = useEntitlements();
   const equippedNow = useEquipped();
-  useEffect(() => { applyCosmetics(equipped(), careerSummary?.position ?? 1); }, [careerSummary?.position, held]);
+  useEffect(() => { applyCosmetics(equipped(), careerSummary?.position ?? 1); }, [careerSummary?.position, held, equippedNow]);
   const wornNow = worn(equippedNow, careerSummary?.position ?? 1);
   const wornTitle = wornNow.title === "title:none" ? null : COSMETICS.title.find((entry) => entry.id === wornNow.title)?.name ?? null;
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -662,7 +663,7 @@ export default function CompanionApp() {
     <DeferredCeremonyMount />
     <ModeRevealMount route={route} onNavigate={goRoute} onToast={pushToast} />
     {/* "Your cards were reprinted", once, on a quiet Home after the unlock reveal has nothing left to show. */}
-    <ReprintedCardsMount route={route} />
+    {reprintNoteMayBeOwed() && <ReprintedCardsMount route={route} />}
     <SignInReminder progress={reminderProgress} badgeRef={userMenuButtonRef} onSignIn={openSignIn} onToast={pushToast} />
     {/* A bout handed to Auto plays on here, above whatever page you are on, and its result waits here
         (docs/auto-battle-reel-plan.md §3.1). Right after the top bar, so it comes early in the tab order. */}

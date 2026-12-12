@@ -6,18 +6,19 @@
 // cancels, every seed is played once without an upgrade and once per upgrade with the same bot in both seats, and the
 // change is the paired difference on the same seeds with a 95% interval. Fast-tracked is measured only on seeds whose
 // upgraded fighter has a Belt-gated ability. The results feed content/fighter-upgrades.json `measured`.
-//   node scripts/forge-upgrade-probe.mjs [matches=400] [printing=first|second|both] [difficulty=certified] [only=id,id]
+//   node scripts/forge-upgrade-probe.mjs [matches=400] [printing=second] [difficulty=certified] [only=id,id]
 // Nothing here names a card or a fighter: refined cards are seeded picks from each printing's Common Market Attacks
 // and Defenses costing 3 or 4 Focus.
 import { readFileSync } from "node:fs";
 import { loadGameData } from "../engine/rules-loader.mjs";
-import { createModeGame } from "../engine/game-factory.mjs";
 import { createSecondPrintingData, SecondPrintingGame } from "../engine/second-printing-game.mjs";
 import { difficultyPolicy } from "../engine/difficulty.mjs";
 import { Rng } from "../engine/rng.mjs";
 
 const matches = Math.max(1, Number.parseInt(process.argv[2] ?? "400", 10) || 400);
-const printings = (process.argv[3] ?? "both") === "both" ? ["first", "second"] : [process.argv[3]];
+// The First Printing is retired (cut-over M12): only the Second Printing is measured.
+if ((process.argv[3] ?? "second") !== "second") throw new Error(`Unknown printing ${process.argv[3]}: only "second" is measured`);
+const printings = ["second"];
 const policy = difficultyPolicy(process.argv[4] ?? "certified");
 const MAX_STEPS = 60000;
 const FAVOURITE_STREAM = 0x7e51ab;
@@ -28,9 +29,8 @@ const SECOND_WIND_THRESHOLD = 0.5;
 
 const readJson = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
 
-async function printingTable(printing) {
+async function printingTable() {
   const base = await loadGameData();
-  if (printing === "first") return { data: base, GameClass: createModeGame(base, { mode: "quick-duel" }).constructor };
   const pack = { cards: readJson("../content/editions/second-printing/cards.json").cards, programs: readJson("../content/editions/second-printing/effects.json").programs, statuses: readJson("../content/editions/second-printing/statuses.json") };
   return { data: createSecondPrintingData(base, pack), GameClass: SecondPrintingGame };
 }
@@ -119,7 +119,7 @@ function hasBeltAbility(data, fighter) {
 }
 
 async function probe(printing) {
-  const { data, GameClass } = await printingTable(printing);
+  const { data, GameClass } = await printingTable();
   const rules = data.upgrades;
   const fighters = data.cards.filter((card) => card.cardType === "Character");
   const pools = { attacks: favouritePool(data, "Attack", POWER), defenses: favouritePool(data, "Defense", GUARD) };

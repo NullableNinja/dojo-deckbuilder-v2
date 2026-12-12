@@ -43,6 +43,20 @@
 :root[data-mat-frame="founder"] .playtest-shell--engine .playtest-arena { outline: 5px double var(--pf-brass); outline-offset: 5px; border-radius: 10px; box-shadow: 0 0 0 13px var(--pf-stage-deep), 0 0 0 15px var(--pf-brass); }
 .wardrobe-frame--founder i { outline: 4px double var(--pf-brass); outline-offset: 3px; box-shadow: 0 0 0 9px var(--pf-stage-deep), 0 0 0 10px var(--pf-brass); }
 .wardrobe-title--founder { border: 3px double var(--pf-brass-text); color: var(--pf-brass-text); box-shadow: 2px 2px 0 var(--pf-ink); }
+
+/* Every mat frame on the phone mat too (the owner plays on a phone). The phone mat fills the screen, so a frame is
+   drawn just inside the arena's edge, owned by the arena and moving with it. One rule for the family; each frame names
+   its ink (the diploma colours above set theirs on :root). The Founder's uses tokens, so it holds in light and dark. */
+:root[data-mat-frame]:not([data-mat-frame="none"]) .phone-mat .pm-arena::after { content: ""; position: absolute; inset: 4px; z-index: 5; pointer-events: none; border: 5px double var(--frame-ink, transparent); border-radius: 8px; }
+:root[data-mat-frame="orange-diploma"] { --frame-ink: #e8833a; }
+:root[data-mat-frame="black-diploma"] { --frame-ink: #e3b457; }
+:root[data-mat-frame="tatami"] { --frame-ink: #c9b27a; }
+:root[data-mat-frame="hanko"] { --frame-ink: #a0291f; }
+:root[data-mat-frame="founder"] { --frame-ink: var(--pf-brass); }
+:root[data-mat-frame="black-diploma"] .phone-mat .pm-arena::after { box-shadow: inset 0 0 0 4px #16181b, inset 0 0 0 5px #e3b457; }
+:root[data-mat-frame="tatami"] .phone-mat .pm-arena::after { border-style: solid; box-shadow: inset 0 0 0 2px #16181b; }
+:root[data-mat-frame="hanko"] .phone-mat .pm-arena::after { border-width: 2px; border-style: solid; background: radial-gradient(circle, #a0291f 0 6px, transparent 7px) 0 0 / 16px 16px no-repeat, radial-gradient(circle, #a0291f 0 6px, transparent 7px) 100% 0 / 16px 16px no-repeat, radial-gradient(circle, #a0291f 0 6px, transparent 7px) 0 100% / 16px 16px no-repeat, radial-gradient(circle, #a0291f 0 6px, transparent 7px) 100% 100% / 16px 16px no-repeat; }
+:root[data-mat-frame="founder"] .phone-mat .pm-arena::after { box-shadow: inset 0 0 0 4px var(--pf-stage-deep), inset 0 0 0 5px var(--pf-brass); }
 .diploma-wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
 .diploma-frame { display: block; padding: 8px; border-radius: 3px; background: linear-gradient(135deg, #6b4a2b, #3e2a18); box-shadow: 4px 6px 0 rgba(0, 0, 0, .3); }
 .diploma-paper { position: relative; display: grid; justify-items: center; gap: 6px; padding: 16px 10px 14px; border: 2px solid var(--diploma); color: #17263a; background: #fffaf0; text-align: center; }

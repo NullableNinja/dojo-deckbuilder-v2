@@ -399,11 +399,11 @@ test("the Ladder deals the Second Printing to everyone now the switch is on", as
   assert.equal(editionFor("field-test", { pick: "first-printing", firstPrintingCleared: true }), "second-printing", "an older First Printing pick is ignored");
 });
 
-test("the Forge Five sits at a run's table in either printing (cut-over M7: Second Printing tables play forged programs)", async () => {
+test("the Forge Five sits at a run's Second Printing table, and never at a First Printing one (cut-over M12)", async () => {
   const { forgeFiveSitsOut, withForgeFive } = await import("../app/forge-five.ts");
   const hand = { specs: [{ catalogId: "FORGE-X1", name: "Stapler Parry", kind: "Defense", zone: "Mid", power: 3, effects: [] }], on: true };
   assert.equal(forgeFiveSitsOut("field-test", withEdition({}, "second-printing"), hand), null);
-  assert.equal(forgeFiveSitsOut("field-test", withEdition({}, "first-printing"), hand), null);
+  assert.equal(forgeFiveSitsOut("field-test", withEdition({}, "first-printing"), hand), "printing");
   assert.equal(withForgeFive("field-test", withEdition({}, "second-printing"), hand).customCards.length, 1);
 });
 

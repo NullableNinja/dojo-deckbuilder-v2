@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { loadGameData } from "../engine/rules-loader.mjs";
-import { Game } from "../engine/core.mjs";
+import { loadSecondPrintingGameData } from "../engine/rules-loader.mjs";
+import { SecondPrintingGame } from "../engine/second-printing-game.mjs";
 
 const starterCards = (data) => data.definition.starterDeck
   .map((entry) => data.byId.get(entry.catalogId))
@@ -10,7 +10,7 @@ const starterAttacks = (data) => starterCards(data).filter((card) => Number(card
 const starterDefenses = (data) => starterCards(data).filter((card) => Number(card.stats?.Guard) > 0);
 
 test("engine loads canonical game data without hard-coded inventory assumptions", async () => {
-  const data = await loadGameData();
+  const data = await loadSecondPrintingGameData();
   assert.ok(data.definition, "canonical game definition must load");
   assert.ok(data.definition.rulesVersion, "canonical game definition must identify its rules version");
   assert.ok(Array.isArray(data.cards) && data.cards.length > 0, "canonical card catalog must load");
@@ -19,17 +19,17 @@ test("engine loads canonical game data without hard-coded inventory assumptions"
 });
 
 test("seeded games are deterministic and terminate legally", async () => {
-  const data = await loadGameData();
-  const first = new Game(data, { seed: 42, strategies: ["economy", "aggression"] }).run();
-  const second = new Game(data, { seed: 42, strategies: ["economy", "aggression"] }).run();
+  const data = await loadSecondPrintingGameData();
+  const first = new SecondPrintingGame(data, { seed: 42, strategies: ["economy", "aggression"] }).run();
+  const second = new SecondPrintingGame(data, { seed: 42, strategies: ["economy", "aggression"] }).run();
   assert.deepEqual(first, second);
   assert.ok(first.winner === 0 || first.winner === 1);
   assert.ok(first.rounds <= data.definition.mode.maxRounds + 1);
 });
 
 test("Defense Practice grants printed Focus without changing HP", async () => {
-  const data = await loadGameData();
-  const game = new Game(data, { seed: 3 });
+  const data = await loadSecondPrintingGameData();
+  const game = new SecondPrintingGame(data, { seed: 3 });
   const player = game.players[0];
   const defense = player.hand.find((card) => Number(card.stats?.Guard) > 0) ?? starterDefenses(data)[0];
   assert.ok(defense, "canonical Starter deck must contain a Defense card");
@@ -41,8 +41,8 @@ test("Defense Practice grants printed Focus without changing HP", async () => {
 });
 
 test("played Defense is consumed and cannot block a second Attack", async () => {
-  const data = await loadGameData();
-  const game = new Game(data, { seed: 9 });
+  const data = await loadSecondPrintingGameData();
+  const game = new SecondPrintingGame(data, { seed: 9 });
   const attacker = game.players[0];
   const defender = game.players[1];
   const attacks = starterAttacks(data).slice(0, 2);
@@ -63,8 +63,8 @@ test("played Defense is consumed and cannot block a second Attack", async () => 
 });
 
 test("Market purchase spends only the printed cost and refills one slot", async () => {
-  const data = await loadGameData();
-  const game = new Game(data, { seed: 13 });
+  const data = await loadSecondPrintingGameData();
+  const game = new SecondPrintingGame(data, { seed: 13 });
   const player = game.players[0];
   const bought = game.market.find((card) => Number.parseInt(String(card.fpCost), 10) <= 4) ?? game.market[0];
   assert.ok(bought, "market must contain a purchasable card");
@@ -80,8 +80,8 @@ test("Market purchase spends only the printed cost and refills one slot", async 
 });
 
 test("a turn may play every legal Attack in hand", async () => {
-  const data = await loadGameData();
-  const game = new Game(data, { seed: 21 });
+  const data = await loadSecondPrintingGameData();
+  const game = new SecondPrintingGame(data, { seed: 21 });
   const player = game.players[0];
   const defender = game.players[1];
   const attacks = starterAttacks(data).slice(0, 3);

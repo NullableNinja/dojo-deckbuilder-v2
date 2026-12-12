@@ -3,7 +3,7 @@
 // verdict against printed cards of the same kind and cost. The same rules always give the same report, for everyone.
 import { useEffect, useRef, useState } from "react";
 import type { ForgeDesign } from "./card-forge";
-import { printingOf, specOf } from "./card-forge";
+import { specOf } from "./card-forge";
 import { designRulesHash } from "./forge-ledger";
 // Types only: the study itself (and the engine it runs) loads with the worker, on tap.
 import type { SparringReport, Verdict } from "./forge-sparring";
@@ -12,7 +12,7 @@ import "./forge-record.css";
 /** The default study (about 1 s on a desktop, a few on a phone), and the longer one a player can opt into. */
 const SPARRING_PAIRS = { quick: 24, longer: 72 } as const;
 const VERDICT_LABEL: Record<Verdict, string> = { under: "Under budget", on: "On budget", over: "Over budget" };
-// "Printed cards at this price" is the Field Data of the card's printing; with no printed peers, an even match.
+// "Printed cards at this price" is their Field Data; with no printed peers, an even match.
 const VERDICT_TEXT: Record<Verdict, string> = {
   under: "Buyers did worse with it than with printed cards at this price. It may be worth a little more power or a better effect.",
   on: "Buyers fared about as well as with printed cards at this price.",
@@ -65,7 +65,7 @@ export function ForgeSparring({ design }: { design: ForgeDesign }) {
       if (message.type === "failed") { setRun({ status: "failed" }); stop(); }
     };
     next.onerror = () => { setRun({ status: "failed" }); stop(); };
-    next.postMessage({ spec: specOf(design), pairs, printing: printingOf(design) });
+    next.postMessage({ spec: specOf(design), pairs });
   };
   const cancel = () => { stop(); setRun({ status: "idle" }); };
 

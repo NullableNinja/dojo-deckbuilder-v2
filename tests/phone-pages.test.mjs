@@ -185,7 +185,7 @@ test("mobile audit batch 7: the phone mat, reference pages and Collection keep r
   assert.doesNotMatch(read("app/cosmetics.css"), /\.wardrobe-item\.is-locked \{[^}]*opacity/, "locked text keeps full contrast (collection-9)");
   assert.match(read("app/second-printing-page.tsx"), /<div className="sp-filter-row">/, "the Library's chips share one sideways row (collection-4)");
   assert.match(read("app/forge-builder.tsx"), /window\.scrollTo\(\{ top: 0, behavior: "instant" \}\);/, "the step jump ends before the how-to scrolls (collection-1)");
-  assert.match(read("app/card-forge.css"), /html:has\(main\.forge-page \.forge-dock\.is-fixed\) \{ scroll-padding-bottom: 128px; \}/);
+  assert.match(read("app/card-forge.css"), /html:has\(main\.forge-page \.forge-dock\.is-fixed\) \{ scroll-padding-bottom: 80px; \}/, "scrolled controls stop above the one-row dock (LP-3 shrank it to ~64px)");
 });
 
 test("mobile audit batch 8: phone landscape keeps actions in reach without stacking bars", () => {
@@ -239,4 +239,55 @@ test("mobile audit batch 11: the tour holds the page between steps, the FFA ring
   const home = read("app/companion-app.tsx");
   assert.match(home, /return <main className="home-v3">\n    \{orientationBand\}/, "Orientation Day first for a new player (shell-5)");
   assert.match(read("app/saga.css"), /> \.saga-board \{ position: relative; inset: auto; height: max\(100%, 560px\); \}/, "the board keeps its size and scrolls (story-2)");
+});
+
+test("mobile audit batch 12: coach call fits, Boss named, slimmer landscape bars, one clear button, Top steps aside", () => {
+  assert.match(read("app/quarterly-review.css"), /\.bout-reel:has\(\.qr-call\) \.reel-standee img \{ height: clamp\(80px, 13vh, 120px\); \}/, "the three plans fit a short phone (ladder-5)");
+  assert.match(read("app/quarterly-review.css"), /@media \(max-height: 500px\) and \(orientation: landscape\) \{\n  \.qr-call-plans \{ grid-template-columns: repeat\(3, minmax\(0, 1fr\)\); \}/, "sideways, the plans sit side by side");
+  assert.match(read("app/phone-mat.tsx"), /const seatLabel = seat\.isBoss \? bossTitle\(game\) : name === title \? kicker : name;/, "the Boss's strip names the Boss (modes-13)");
+  assert.match(read("app/play-stepper.css"), /body \.play-ready \{ padding-block: 4px; gap: 10px; \}/, "a slim ready bar sideways (mat-6)");
+  assert.match(read("app/globals.css"), /\.search-box input\[type="search"\]::-webkit-search-cancel-button \{ -webkit-appearance: none; appearance: none; \}/, "one clear button (reference-10)");
+  assert.match(read("app/globals.css"), /:root\[data-app-route="jobs"\] \.back-to-top \{ display: none; \}/, "Top stays off the Job Board's buttons (ladder-7)");
+  assert.match(read("app/field-test-page.tsx"), /className=\{`field-clock-in\$\{chosen \? " pf-pinned-cta" : ""\}`\}/, "the clock-in bar pins once a fighter is chosen (ladder-8)");
+  assert.match(read("app/saga-play.tsx"), /onResume=\{\(\) => \{ setMenu\(false\); window\.requestAnimationFrame\(\(\) => document\.querySelector<HTMLElement>\("\.saga-strip \.saga-icon-button"\)\?\.focus\(\)\); \}\}/, "focus back on the menu button (story-10)");
+  assert.match(read("app/shell.css"), /@media \(max-width: 600px\), \(max-height: 500px\) and \(orientation: landscape\) \{/, "compact notes sideways too");
+});
+
+test("mobile audit batch 13: polish (labels, brass, hover, sheets, tour ring, bulletin, inspector preload)", () => {
+  assert.match(read("app/globals.css"), /--pf-brass-text: #7a5610;/, "light brass text clears 4.5:1 on the dimmest paper (collection-13)");
+  assert.match(read("app/settings-record.css"), /\.settings-row span \{[^}]*-webkit-line-clamp: 2;/, "row subtitles wrap to two lines (shell-8)");
+  assert.match(read("app/second-printing-page.css"), /@media \(hover: hover\) \{ \.sp-tile:hover/, "no sticky hover lift on touch (collection-14)");
+  assert.match(read("app/forge-pose-sheet.tsx"), /if \(at > 0\) cell\?\.scrollIntoView\(\{ block: "nearest" \}\);/, "the pose sheet opens with its close button in view (collection-16)");
+  assert.match(read("app/ffa-ring.css"), /\.hud-target \{[^}]*min-height: 44px;/, "tablet target chips are 44px (modes-14)");
+  assert.match(read("app/quick-duel-table.tsx"), /usePreloadInspector\(\);/, "the inspector chunk loads while the mat is idle (mat-14)");
+  assert.match(read("app/tour/spotlight-geometry.ts"), /export function clampBox\(/, "tour rings stay on screen (shell-11)");
+  assert.match(read("app/bulletin-board.tsx"), /<BulletinSteps cork=\{cork\} \/>/, "the Bulletin says where you are and steps with buttons (shell-9)");
+  for (const file of ["app/collection-page.css", "app/pack-counter.css"]) assert.doesNotMatch(read(file), /font(-size)?:[^;]*\b(9|10|11)px/, `${file}: 12px floor (collection-12)`);
+});
+
+test("mobile audit batch 14: ledger stamps match the picker, binder sheet says its name once, props are named", () => {
+  const ledger = read("app/saga-ledger.tsx");
+  assert.match(ledger, /import \{ sagaSpine \} from "\.\.\/engine\/story\/saga\.mjs";/, "the ledger reads the same open flags as the picker (story-11)");
+  assert.match(ledger, /open=\{arc\.open && \(opens\.get\(chapter\.id\) \?\? false\)\}/);
+  assert.match(read("app/series-binder.tsx"), /className=\{`series-binder-head\$\{preview \? "" : " is-in-sheet"\}`\}/, "the sheet's title is not repeated (collection-15)");
+  assert.match(read("app/forge-art-desk.tsx"), /<small aria-hidden="true">\{prop\.name\}<\/small>/, "props named under their pictures, not by tooltip (collection-14)");
+  assert.doesNotMatch(read("app/forge-art-desk.tsx"), /title=\{prop\.name\}/);
+});
+
+test("mobile audit batch 16: owner calls LP-2, LP-3 and LP-5 (compact Library, folded Collection, mini Forge card, paged Rules)", () => {
+  assert.match(read("app/second-printing-page.css"), /@media \(max-width: 430px\) \{\n  \.sp-grid \{ grid-template-columns: repeat\(3, minmax\(0, 1fr\)\);/, "three compact Library tiles under 430px (LP-2)");
+  const collection = read("app/collection-page.tsx");
+  assert.match(collection, /<details className="collection-more"><summary>More <small>Recently filed<\/small><\/summary><RecentCards/, "recent cards fold behind one More row on phones (LP-3)");
+  assert.ok(collection.indexOf('useMediaQuery("(max-width: 760px)")') < collection.indexOf("if (!summary || !state)"), "the media hook runs before the early return");
+  const builder = read("app/forge-builder.tsx");
+  assert.match(builder, /mini=\{!onePage && FORGE_STEPS\.indexOf\(step\) < 3\}/, "a mini card on Forge steps 1-3 (LP-3)");
+  assert.match(builder, /\{narrow && <DockPrice design=\{design\} \/>\}/, "the price rides in the Back/Next row (LP-3)");
+  assert.doesNotMatch(builder, /CostMeter design=\{design\} compact/);
+  assert.match(read("app/card-forge.css"), /\.forge-dock\.is-fixed \.forge-dock-buttons \{ grid-template-columns: minmax\(76px, auto\) auto minmax\(0, 1fr\);/);
+  const rules = read("app/rules-reader.tsx");
+  assert.match(rules, /\{pageSection && <SectionPager sections=\{selected\.sections\} at=\{sectionAt\} onSection=\{chooseSection\} \/>\}/, "one Rules section per view with Next on phones (LP-5)");
+  assert.match(rules, /\{onLastPage && <footer className="chapter-footer" ref=\{footerRef\}>/, "the chapter footer and its certification wait for the last section");
+  assert.match(rules, /const openedAt = chapterOpenedAt\.current\.at;/, "reading time counts from opening the chapter");
+  assert.match(read("app/reference-pages.tsx"), /<span className="quickstart-hero-more">/, "Quick Start hero keeps one line on phones (LP-5)");
+  assert.match(read("app/mobile-pages.css"), /\.quickstart-v2 \.quickstart-hero-visual, \.quickstart-v2 \.quickstart-hero-more, \.quickstart-v2 \.quickstart-rules-link/);
 });

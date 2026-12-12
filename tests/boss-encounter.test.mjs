@@ -1,15 +1,16 @@
-// Personal Boss encounters (UNI-10, engine/boss-encounter.mjs): an opt-in data contract on Boss Blitz. The fixture
-// below uses existing Boss Arsenal cards only; it is test data, not a Boss that ships.
+// Personal Boss encounters (UNI-10, engine/boss-encounter.mjs): an opt-in data contract on Boss Blitz, played by the
+// Second Printing Boss seat (engine/second-printing-boss.mjs). The fixture below uses existing Boss Arsenal cards only;
+// it is test data, not a Boss that ships.
 import assert from "node:assert/strict";
 import test from "node:test";
-import { loadGameData } from "../engine/rules-loader.mjs";
-import { BossBlitzGame } from "../engine/boss-blitz.mjs";
-import { createModeGame } from "../engine/game-factory.mjs";
+import { loadSecondPrintingGameData } from "../engine/rules-loader.mjs";
+import { SecondPrintingBossGame } from "../engine/second-printing-boss.mjs";
+import { createSecondPrintingModeGame } from "../engine/game-factory.mjs";
 import { baselinePolicy } from "../engine/policies.mjs";
 import { phaseFor, validateEncounter } from "../engine/boss-encounter.mjs";
 import { bossEncounterFixture } from "./fixtures/boss-encounter-fixture.mjs";
 
-const data = await loadGameData();
+const data = await loadSecondPrintingGameData();
 const FIXTURE = bossEncounterFixture(data);
 
 test("an encounter is validated strictly: unknown fields, zones, cards and thresholds are refused", () => {
@@ -21,18 +22,18 @@ test("an encounter is validated strictly: unknown fields, zones, cards and thres
   broken.phases.push({ id: "late", name: "Late", at: { hpFractionAtMost: 0.7 }, intents: [{ id: "x", name: "x", telegraph: "x" }] });
   const errors = validateEncounter(broken, data.byId).join(" | ");
   for (const reason of ['unknown field "mood"', "zone must be High, Mid or Low", "is not a Boss Arsenal card", "thresholds must fall"]) assert.ok(errors.includes(reason), reason);
-  assert.throws(() => new BossBlitzGame(data, { seed: 3, encounters: [broken] }), /Boss encounter/);
+  assert.throws(() => new SecondPrintingBossGame(data, { seed: 3, encounters: [broken] }), /Boss encounter/);
 });
 
 test("a stage without an encounter plays exactly as before", () => {
-  const plain = createModeGame(data, { seed: 21, mode: "dojo-drama" }).run({ policy: baselinePolicy, maxSteps: 60000 });
-  const again = createModeGame(data, { seed: 21, mode: "dojo-drama", encounters: [] }).run({ policy: baselinePolicy, maxSteps: 60000 });
+  const plain = createSecondPrintingModeGame(data, { seed: 21, mode: "dojo-drama" }).run({ policy: baselinePolicy, maxSteps: 60000 });
+  const again = createSecondPrintingModeGame(data, { seed: 21, mode: "dojo-drama", encounters: [] }).run({ policy: baselinePolicy, maxSteps: 60000 });
   assert.deepEqual(again.events.map((event) => event.type), plain.events.map((event) => event.type));
   assert.ok(!plain.events.some((event) => event.type.startsWith("boss-intent")));
 });
 
 test("the encounter's Arsenal families are the Boss's deck, and the telegraph is the next Attack", () => {
-  const game = new BossBlitzGame(data, { seed: 4, encounters: [FIXTURE] });
+  const game = new SecondPrintingBossGame(data, { seed: 4, encounters: [FIXTURE] });
   const families = Object.values(FIXTURE.arsenal).flat();
   const intent = game.events.find((event) => event.type === "boss-intent");
   assert.equal(intent.intent, "sweep");
@@ -50,7 +51,7 @@ test("the encounter's Arsenal families are the Boss's deck, and the telegraph is
 });
 
 test("phases change when the Boss's HP falls to their threshold, never back", () => {
-  const game = new BossBlitzGame(data, { seed: 5, encounters: [FIXTURE] });
+  const game = new SecondPrintingBossGame(data, { seed: 5, encounters: [FIXTURE] });
   const atk = game.boss.atk;
   const deck = game.boss.deck.length;
   game.boss.hp = Math.floor(game.boss.maxHp / 2);
@@ -68,7 +69,7 @@ test("phases change when the Boss's HP falls to their threshold, never back", ()
 });
 
 test("blocking a telegraphed Attack triggers its counter", () => {
-  const game = new BossBlitzGame(data, { seed: 6, encounters: [FIXTURE] });
+  const game = new SecondPrintingBossGame(data, { seed: 6, encounters: [FIXTURE] });
   const telegraphed = game.encounterState.telegraphed;
   game.encounterState.active = telegraphed; game.encounterState.telegraphed = null;
   const hp = game.boss.hp;
@@ -80,7 +81,7 @@ test("blocking a telegraphed Attack triggers its counter", () => {
 test("co-op: a highestHp intent aims the first Attack at the healthiest fighter", () => {
   const encounter = structuredClone(FIXTURE);
   encounter.phases = [encounter.phases[1]]; delete encounter.phases[0].at;
-  const game = new BossBlitzGame(data, { seed: 9, players: 2, encounters: [encounter] });
+  const game = new SecondPrintingBossGame(data, { seed: 9, players: 2, encounters: [encounter] });
   game.players[0].hp = 10; game.players[1].hp = 20;
   game.bossTurn = { attacks: 0, firstTargetId: null };
   assert.equal(game.bossTarget(0).id, 1);
@@ -88,7 +89,7 @@ test("co-op: a highestHp intent aims the first Attack at the healthiest fighter"
 
 test("full Boss Blitz matches with encounters on every stage finish cleanly, and replay the same", () => {
   for (const seed of [1, 2, 3, 4, 5]) {
-    const run = () => createModeGame(data, { seed, mode: "dojo-drama", encounters: [FIXTURE, FIXTURE, FIXTURE] }).run({ policy: baselinePolicy, maxSteps: 80000 });
+    const run = () => createSecondPrintingModeGame(data, { seed, mode: "dojo-drama", encounters: [FIXTURE, FIXTURE, FIXTURE] }).run({ policy: baselinePolicy, maxSteps: 80000 });
     const result = run();
     assert.notEqual(result.winner, null, `seed ${seed} finishes`);
     assert.deepEqual(result.invariantFailures ?? [], [], `seed ${seed} keeps its invariants`);
