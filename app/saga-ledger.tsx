@@ -8,6 +8,11 @@ import { ACTS } from "./story-mode-data";
 import { sagaNames, sagaPortrait } from "./saga-assets";
 import type { RunEnv } from "./saga-view.ts";
 import { useState } from "react";
+import { createChapterRun } from "../engine/story/chapter-run.mjs";
+import { loadSagaChapters } from "./saga-package";
+import { SagaStage } from "./saga-stage";
+import { sceneCount, sceneShelf, type SceneChapter, type SceneEntry } from "./saga-scenes.ts";
+import { cardMotionDisabled } from "./card-motion";
 import { useArchivedMatches } from "./replay-archive.ts";
 import { BINDER_LIMIT, keepBlocker, keepHighlight, readBinder, removeHighlight, storyBouts, type Highlight } from "./saga-binder.ts";
 import { serializeRoute } from "./routing";
@@ -111,8 +116,37 @@ function HighlightBinder() {
   </section>;
 }
 
+type Reading = { env: RunEnv; state: unknown; chapter: SceneChapter; entry: SceneEntry };
+
+/**
+ * Scenes (the Night Book's replays): every story scene you have seen, by arc and chapter, to read again. The chapter
+ * loads when you open one of its scenes; reading changes nothing (a choice is shown, never filed).
+ */
+function SceneShelf({ env, saga }: { env: RunEnv; saga: Saga }) {
+  const shelf = sceneShelf(env.pkg as never, saga as never);
+  const [reading, setReading] = useState<Reading | null>(null);
+  const read = async (chapter: SceneChapter, entry: SceneEntry) => {
+    const loaded = await loadSagaChapters([chapter.chapterId]);
+    setReading({ env: loaded, state: createChapterRun(loaded, { arcId: chapter.arcId, chapterId: chapter.chapterId, seed: 1, replay: true }), chapter, entry });
+  };
+  return <section className="saga-ledger-act saga-scenes" aria-labelledby="saga-scenes-title">
+    <h2 id="saga-scenes-title"><span>Scenes</span> {plural(sceneCount(shelf), "scene")} to read again</h2>
+    {shelf.length ? shelf.map((arc) => <details key={arc.arcId} className="saga-scenes-arc">
+      <summary><b>{sagaNames.fighter(arc.protagonistId)}</b> {arc.title}</summary>
+      {arc.chapters.map((chapter) => <div key={chapter.chapterId} className="saga-scenes-chapter">
+        <h3>Ch {chapter.number} · {chapter.title}</h3>
+        <div className="saga-scenes-row">{chapter.scenes.map((entry) => <button key={entry.sceneId} type="button" className="saga-ghost"
+          onClick={() => void read(chapter, entry)} aria-label={`Read again: ${chapter.title}, ${entry.label}`}>{entry.label}</button>)}</div>
+      </div>)}
+    </details>) : <p className="saga-note">The scenes you see in Story Mode are kept here to read again.</p>}
+    {reading && <SagaStage env={reading.env} state={reading.state as never} sceneId={reading.entry.sceneId} still={cardMotionDisabled()}
+      title={`Ch ${reading.chapter.number} · ${reading.chapter.title}`} onDone={() => setReading(null)} />}
+  </section>;
+}
+
 export default function SagaLedger({ env, saga, onBack }: { env: RunEnv; saga: Saga; onBack: () => void }) {
-  const ledger: Ledger = arcLedger(env.pkg as never, saga, { acts: ACTS.map((act) => ({ id: act.id, title: act.title })), finale: { title: "The Renewal Hearing" } });
+  // The Renewal Hearing is the finale act's last arc, so it is listed with that act.
+  const ledger: Ledger = arcLedger(env.pkg as never, saga, { acts: ACTS.map((act) => ({ id: act.id, title: act.title })) });
   const { totals } = ledger;
   const opens = new Map((sagaSpine(env.pkg as never, saga as never) as { chapters: { id: string; open: boolean }[] }[]).flatMap((arc) => arc.chapters.map((chapter) => [chapter.id, chapter.open] as const)));
   return <section className="saga-ledger" aria-labelledby="saga-ledger-title">
@@ -135,6 +169,7 @@ export default function SagaLedger({ env, saga, onBack }: { env: RunEnv; saga: S
       <p className="saga-note">Being written for the Saga. It opens when every act is filed.</p>
     </section>}
     <HighlightBinder />
+    <SceneShelf env={env} saga={saga} />
     <div className="saga-sheet-actions is-docked">
       <button type="button" className="saga-primary" onClick={onBack}>Back to the chapters</button>
     </div>

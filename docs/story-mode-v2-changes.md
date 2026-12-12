@@ -4,6 +4,7 @@
 
 ## Where it stands
 
+- Dec 12, story-v2-m3: the Night Book's replays are in the Arc Ledger: Scenes lists every story scene seen (the Classic boards' read scenes and won chapters included), by arc and chapter, to read again in the scene player. The Night Shift stays.
 - Dec 12, story-v2-m3: the Classic boards' Boss fights are Saga bouts: every act elite is the Boss Blitz fight of the chapter it stood before, and the Renewal Hearing is the Saga's last arc (claims answered with exhibits, the final bout against the finale's Boss profile, the coda), opening when the finale act's key arcs are complete.
 - Dec 12, story-v2-m3: every fighter's chapters are Saga arcs (41 arcs, 164 chapters): the Classic boards' chapters, cut by scripts/story-classic-plan.mjs from their data, each filing its Living Dojo chapter; acts open as they did on the Classic boards. Chapters load on demand, so the board stays within its budget.
 - Dec 12, story-v2-m3: Story route budgets run in npm run build next to Home's (board ≤ 240 KB JS gzip on top of the shell, Ringside ≤ 575, Arc Ledger ≤ 32; no card database or rules runtime on the board, which reads card faces built at build time). Hand back replays the watched bout's own policy and Ringside resumes at 'Handed back, round N'.
