@@ -7,6 +7,14 @@ const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").re
 /** [fighter slug, actor folder] for every examiner. */
 export const EXAMINER_ACTORS: [string, string][] = config.examiners.map((examiner) => [slug(examiner.name), examiner.actor]);
 
+/** Reserved level-30 fighter IDs use their Fundamentals examiner art. */
+export const EXAMINER_ART_SLUGS = new Map<string, string>([
+  ["DDB-CHR-CORE-042", "the-dummy"],
+  ["DDB-CHR-CORE-043", "alice"],
+  ["DDB-CHR-CORE-044", "bob"],
+  ["DDB-CHR-CORE-045", "formless"],
+]);
+
 /** Actor pose file name -> the mat's pose (app/mat/fighter-sprites.ts). An actor need not have every pose: the mat falls back. */
 export const ACTOR_POSES: Record<string, string> = {
   ready: "ready-stance", "punch-high": "strike-high", "punch-mid": "strike-mid", "kick-low": "strike-low",

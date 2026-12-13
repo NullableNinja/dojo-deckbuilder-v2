@@ -2,7 +2,7 @@
 // pack, and which portraits face left. Split from app/cards/card-art.ts so Home and the shell show fighters without the map of
 // every card picture (docs/performance-audit.md); card-art.ts re-exports all of it.
 import facing from "../assets/fighters/facing.json";
-import { EXAMINER_ACTORS } from "./examiner-actors";
+import { EXAMINER_ACTORS, EXAMINER_ART_SLUGS } from "./examiner-actors";
 
 export type ArtCard = { name: string; catalogId: string; image?: string | null; cardType?: string; edition?: string };
 
@@ -37,5 +37,6 @@ const EXAMINER_PORTRAITS: Record<string, string> = Object.fromEntries(EXAMINER_A
 
 export function fighterIllustrationUrl(card: ArtCard): string | undefined {
   const slug = presentationSlug(card.name);
-  return FIGHTER_ILLUSTRATION_BY_SLUG[slug] ?? EXAMINER_PORTRAITS[slug];
+  const examinerSlug = EXAMINER_ART_SLUGS.get(card.catalogId) ?? slug;
+  return FIGHTER_ILLUSTRATION_BY_SLUG[slug] ?? EXAMINER_PORTRAITS[examinerSlug];
 }
